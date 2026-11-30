@@ -19,14 +19,14 @@
 | --- | --- |
 | 原 backend HEAD | `1ca46851af05ff3150aec49a3a0b3853062e6406` |
 | 原前端 HEAD | `cf8d9634c35d4c368b30a6cc15f335f62241ce90` |
-| 原前端归档引用 | 新中心仓库 `refs/archive/frontend-before-consolidation`，包含其可达历史 |
+| 原前端归档引用 | 新中心仓库 `refs/archive/frontend-before-consolidation`，包含其可达历史（已于 2026-11-30 按用户决定删除） |
 | 工作空间外备份 | `/Users/heyoulin/iot-kura-develop/repository-backups/20261031-233155-management-consolidation/` |
 | 后端/前端 Git bundle | 上述目录 `backend.bundle`、`frontend.bundle`；创建后均通过 `git bundle verify` |
 | 原前端完整目录 | 上述目录 `original-frontend/`，含原 `.git` 与未纳入新仓库的本地构建/依赖目录 |
 | 源清单与哈希 | 上述目录 `manifest.json`，记录两侧 HEAD、origin 和 37 个前端源文件哈希 |
 | 改写前网络方案 | 上述目录 `rust-netplan-wired-plan-before-consolidation.md` |
 
-在新中心仓库可用以下命令查看旧前端历史，不需要恢复同名项目：
+在新中心仓库曾可用以下命令查看旧前端历史（归档引用已于 2026-11-30 删除，命令不再可用，仅作记录）：
 
 ```bash
 git log refs/archive/frontend-before-consolidation
@@ -50,10 +50,9 @@ git show refs/archive/frontend-before-consolidation:package.json
 保留 `kura-management-console` 远端、删除 `kura-management-backend`。现行项目历史（742 个提交，HEAD
 `aa80a66`）用 `--force-with-lease` 推送到 `spnettec/kura-management-console` 的 `heyoulin-kura`，替换了原前端
 同名的 8 个提交（tip `cf8d9634c3`，与主线无共同祖先）；本地 `origin` 已改指向该远端，
-`spnettec/kura-management-backend` 停用、由用户手动删除。原前端历史只保留在本地归档引用
-`refs/archive/frontend-before-consolidation` 和工作空间外 bundle
-（`/Users/heyoulin/iot-kura-develop/repository-backups/<时间戳>-console-remote-correction/`）；
-上文 10-31 的备份目录 `20261031-233155-management-consolidation/` 已不存在。
+`spnettec/kura-management-backend` 停用、由用户手动删除。原前端历史（8 个提交，tip `cf8d9634c3`）随后按用户决定
+彻底删除：本地归档引用 `refs/archive/frontend-before-consolidation` 与切换时临时创建的 bundle 均已移除，
+上文的归档查看命令不再可用。上文 10-31 的备份目录 `20261031-233155-management-consolidation/` 早已不存在。
 
 ## 本次验证
 

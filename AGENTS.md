@@ -79,5 +79,4 @@
   容器 `cd docker && docker compose build`。端点测试与操作手册见 `docs/e2e-scripts-20261126/` 与 `docs/manual/`。
 - 远端：`origin` = `spnettec/kura-management-console`，只保留 `heyoulin-kura` 一个分支。2026-11-30 纠正：此前本地
   `origin` 指向原 backend 远端 `spnettec/kura-management-backend`，该仓库已停用（不再推送），由用户在 GitHub 手动删除。
-  原独立前端的 8 个提交（tip `cf8d9634c3`）已不在任何远端，只保留在本地归档引用
-  `refs/archive/frontend-before-consolidation` 与工作空间外 bundle。
+  原独立前端的 8 个提交（tip `cf8d9634c3`）与本地归档引用已按用户决定删除（2026-11-30），本机与远端均不再保留该历史。
