@@ -46,6 +46,15 @@ git show refs/archive/frontend-before-consolidation:package.json
 将原 backend 远端改名为 console；更新 origin；用正常推送发布主线、迁移变更与旧前端归档分支。
 仓库设置、议题、权限、CI 和克隆 URL 一并核对，不通过强推或删库来解决命名冲突。
 
+**2026-11-30 远端纠正（替代上文“远端状态”）**：用户决定所有远端仓库只保留 `heyoulin-kura` 一个分支，
+保留 `kura-management-console` 远端、删除 `kura-management-backend`。现行项目历史（742 个提交，HEAD
+`aa80a66`）用 `--force-with-lease` 推送到 `spnettec/kura-management-console` 的 `heyoulin-kura`，替换了原前端
+同名的 8 个提交（tip `cf8d9634c3`，与主线无共同祖先）；本地 `origin` 已改指向该远端，
+`spnettec/kura-management-backend` 停用、由用户手动删除。原前端历史只保留在本地归档引用
+`refs/archive/frontend-before-consolidation` 和工作空间外 bundle
+（`/Users/heyoulin/iot-kura-develop/repository-backups/<时间戳>-console-remote-correction/`）；
+上文 10-31 的备份目录 `20261031-233155-management-consolidation/` 已不存在。
+
 ## 本次验证
 
 | 检查 | 结果与范围 |

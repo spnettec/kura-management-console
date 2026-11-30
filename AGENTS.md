@@ -77,5 +77,7 @@
 - 代码发现优先 codebase-memory，选择本仓库真实 root_path；改名后旧 backend 索引不是当前证据。
 - 当前统一构建：服务端 `cargo build --workspace --locked`；前端 `cd frontend/react && npm ci && npm run build`；
   容器 `cd docker && docker compose build`。端点测试与操作手册见 `docs/e2e-scripts-20261126/` 与 `docs/manual/`。
-- 当前本地 `origin` 仍指向原 backend 远端；旧 console 远端已有独立历史。
-  远端整理须保留两套历史，不能将新项目直接强推覆盖旧前端远端。
+- 远端：`origin` = `spnettec/kura-management-console`，只保留 `heyoulin-kura` 一个分支。2026-11-30 纠正：此前本地
+  `origin` 指向原 backend 远端 `spnettec/kura-management-backend`，该仓库已停用（不再推送），由用户在 GitHub 手动删除。
+  原独立前端的 8 个提交（tip `cf8d9634c3`）已不在任何远端，只保留在本地归档引用
+  `refs/archive/frontend-before-consolidation` 与工作空间外 bundle。
