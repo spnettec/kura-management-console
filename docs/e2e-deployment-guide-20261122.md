@@ -1,5 +1,7 @@
 # YOFC Kura 管理体系——全链部署操作手册
 
+> **已被替代（2026-11-27）**：现行手册是 [`manual/e2e-deployment-manual-20261127.html`](manual/e2e-deployment-manual-20261127.html)（同目录有可编辑的 `.pptx`），一键脚本见 [`e2e-scripts-20261126/`](e2e-scripts-20261126/)。本文件保留为 2026-11-22 当天的记录（端口、容器名与安装写法与现行手册不同），不再更新。
+
 2026-11-22。本文档描述从零开始部署完整 YOFC Kura 管理体系的完整步骤，包括中心管理平台（Docker 容器）和 3 台网关设备（OrbStack Linux machine）。
 
 ## 架构概览

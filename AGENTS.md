@@ -8,7 +8,7 @@
 `kura-management-backend` 改名，并吸收原独立前端；不要重新建立同级 backend 项目。
 
 - 完整改造方案与验收边界以 `docs/management-redesign-plan.md` 为准。
-- 最新续接入口为 `docs/management-redesign-handoff-20261101.md`。本轮受限远程配置update和中英文编辑器
+- 11-01/11-02 的交接台账为 `docs/management-redesign-handoff-20261101.md` 与 `docs/management-redesign-handoff-20261102.md`（历史记录，11-08 的交付分组见 `docs/management-delivery-status-20261108.md`）；现行部署以 `docs/manual/e2e-deployment-manual-20261127.html` 与 `docs/e2e-scripts-20261126/` 为准，任务进度在工作空间知识库。11-01 当时的状态：本轮受限远程配置update和中英文编辑器
   已接通（默认关闭、审核PID显式开启），见 `docs/phase2-configuration-update-validation-20261101.md`。
   本轮收尾后用户要求暂停goal；后续pending以最新交接为准，下段按增量保留历史范围。
 - 迁移期 Java/Spring Boot + Vue/MQTT 基线已于 2026-11-28 移除（src/、根 pom.xml、frontend 的 Vue 应用、
