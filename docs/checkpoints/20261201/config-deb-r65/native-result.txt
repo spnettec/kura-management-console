@@ -1,0 +1,20 @@
+/run/kura-key-service/writers/lease.lock
+pid=9697
+provider=org.eclipse.kura.core.configuration version=3.0.0.202612010833
+provider-url=initial@reference:file:../kura/plugins/4s/org.eclipse.kura.core.configuration-3.0.0-SNAPSHOT.jar
+api=org.eclipse.kura.api config-export=1.9.0
+snapshot-one-events=1
+snapshot-two-events=1
+org.eclipse.kura.configuration.ConfigurationRevisionService$Rejected: Error updating Configuration of ConfigurableComponent CONFLICT
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.prepareRollback(ConfigurationServiceImpl.java:1557)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.rollback(ConfigurationServiceImpl.java:1481)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceAuditFacade.lambda$rollback$13(ConfigurationServiceAuditFacade.java:115)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceAuditFacade.audit(ConfigurationServiceAuditFacade.java:132)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceAuditFacade.rollback(ConfigurationServiceAuditFacade.java:115)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.rollback(ConfigurationServiceImpl.java:1470)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceAuditFacade.lambda$rollback$12(ConfigurationServiceAuditFacade.java:110)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceAuditFacade.audit(ConfigurationServiceAuditFacade.java:121)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceAuditFacade.rollback(ConfigurationServiceAuditFacade.java:110)
+	at test.r65.NativeAudit.execute(NativeAudit.java:69)
+	at test.r65.NativeAudit.lambda$start$0(NativeAudit.java:22)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
