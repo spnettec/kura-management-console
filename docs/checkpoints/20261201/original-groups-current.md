@@ -5,7 +5,7 @@
 | 原组 | 当前可核证的部分 | 原要求中仍需核证的部分 |
 | --- | --- | --- |
 | 1 云、Camel 与受限服务生命周期 | [Camel 实际端点](camel-cloud-endpoint-current.md)、[provider](camel-cloud-provider-current.md) | 英文 Linux 编辑、更多受限栈和失败恢复 |
-| 2 截止时间、回滚预检与并发边界 | [配置与操作回执运行测试](config-api-r61/README.md)、[直接写入冲突](direct-cm-r63/README.md) | 任意 SCC、外部所有者、文件及部分写入的并发与耗时边界 |
+| 2 截止时间、回滚预检与并发边界 | [R66 回滚预检及实装成功](rollback-owner-r66/README.md)、 [配置与操作回执运行测试](config-api-r61/README.md)、[直接写入冲突](direct-cm-r63/README.md) | 任意 SCC、外部所有者、文件及部分写入的并发与耗时边界 |
 | 3 双语 provider 交互 | [实装 GWT 下载失败反馈](wires-download-error-current.md) | 各 provider 的双语成功、失败和确认后回读 |
 | 4 配置完整值与类型 | [现行配置测试](config-api-r61/README.md)包含密码更新、回滚等场景 | 各 provider 的归一化、容器和空值、增加及移除字段 |
 | 5 专用编辑入口和依赖 | [Wires 实装导出](wires-download-error-current.md)、[通道数值精度](api-wiring-r62/README.md) | 云、Driver、Asset、通道、CSV 导入克隆以及端口的完整编辑路径 |

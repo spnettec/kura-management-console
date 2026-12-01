@@ -1,0 +1,7 @@
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.596 s <<< FAILURE! -- in org.eclipse.kura.core.configuration.RollbackPreflightTest
+But invoked here:
+-> at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.readSelfConfiguration(ConfigurationServiceImpl.java:2292) with arguments: [Mock for ServiceReference, hashCode: 1350377659]
+But invoked here:
+-> at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.readSelfConfiguration(ConfigurationServiceImpl.java:2292) with arguments: [Mock for ServiceReference, hashCode: 1350377659]
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0
+[ERROR] BUILD FAILURE
