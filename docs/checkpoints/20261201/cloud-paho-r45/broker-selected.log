@@ -1,0 +1,52 @@
+1796147665: New client connected from 127.0.0.1:49812 as r45-dns-wss-base-matching (p2, c1, k2, u'username').
+1796147665: 	$EDC/account-name/r45-dns-wss-base-matching/MQTT/LWT
+1796147665: Sending CONNACK to r45-dns-wss-base-matching (0, 0)
+1796147667: Received PINGREQ from r45-dns-wss-base-matching
+1796147667: Sending PINGRESP to r45-dns-wss-base-matching
+1796147669: Received PINGREQ from r45-dns-wss-base-matching
+1796147669: Sending PINGRESP to r45-dns-wss-base-matching
+1796147671: Received PINGREQ from r45-dns-wss-base-matching
+1796147671: Sending PINGRESP to r45-dns-wss-base-matching
+1796147672: Received PUBLISH from r45-dns-wss-base-matching (d0, q1, r0, m1, 'fixture/r45/wss/delivery', ... (35 bytes))
+1796147672: Sending PUBACK to r45-dns-wss-base-matching (m1, rc0)
+1796147672: Received DISCONNECT from r45-dns-wss-base-matching
+1796147672: Client r45-dns-wss-base-matching disconnected.
+1796147675: New client connected from 127.0.0.1:39552 as r45-dns-wss-base-relaxed-mismatch (p2, c1, k2, u'username').
+1796147675: 	$EDC/account-name/r45-dns-wss-base-relaxed-mismatch/MQTT/LWT
+1796147675: Sending CONNACK to r45-dns-wss-base-relaxed-mismatch (0, 0)
+1796147675: Received PUBLISH from r45-dns-wss-base-relaxed-mismatch (d0, q1, r0, m1, 'fixture/r45/wss/delivery', ... (43 bytes))
+1796147675: Sending PUBACK to r45-dns-wss-base-relaxed-mismatch (m1, rc0)
+1796147675: Received DISCONNECT from r45-dns-wss-base-relaxed-mismatch
+1796147675: Client r45-dns-wss-base-relaxed-mismatch disconnected.
+1796147677: New client connected from 127.0.0.1:39560 as r45-dns-wss-spark-matching (p2, c1, k2).
+1796147677: 	spBv1.0/r45/NDEATH/r45-dns-wss-spark-matching
+1796147677: Sending CONNACK to r45-dns-wss-spark-matching (0, 0)
+1796147677: Received SUBSCRIBE from r45-dns-wss-spark-matching
+1796147677: 	spBv1.0/r45/NCMD/r45-dns-wss-spark-matching (QoS 1)
+1796147677: r45-dns-wss-spark-matching 1 spBv1.0/r45/NCMD/r45-dns-wss-spark-matching
+1796147677: Sending SUBACK to r45-dns-wss-spark-matching
+1796147677: Received PUBLISH from r45-dns-wss-spark-matching (d0, q0, r0, m0, 'spBv1.0/r45/NBIRTH/r45-dns-wss-spark-matching', ... (64 bytes))
+1796147679: Received PINGREQ from r45-dns-wss-spark-matching
+1796147679: Sending PINGRESP to r45-dns-wss-spark-matching
+1796147681: Received PINGREQ from r45-dns-wss-spark-matching
+1796147681: Sending PINGRESP to r45-dns-wss-spark-matching
+1796147683: Received PINGREQ from r45-dns-wss-spark-matching
+1796147683: Sending PINGRESP to r45-dns-wss-spark-matching
+1796147684: Received PUBLISH from r45-dns-wss-spark-matching (d0, q1, r0, m2, 'fixture/r45/wss/delivery', ... (36 bytes))
+1796147684: Sending PUBACK to r45-dns-wss-spark-matching (m2, rc0)
+1796147684: Received PUBLISH from r45-dns-wss-spark-matching (d0, q0, r0, m0, 'spBv1.0/r45/NDEATH/r45-dns-wss-spark-matching', ... (20 bytes))
+1796147684: Received DISCONNECT from r45-dns-wss-spark-matching
+1796147684: Client r45-dns-wss-spark-matching disconnected.
+1796147692: New client connected from 127.0.0.1:45770 as r45-dns-wss-spark-relaxed-mismatch (p2, c1, k2).
+1796147692: 	spBv1.0/r45/NDEATH/r45-dns-wss-spark-relaxed-mismatch
+1796147692: Sending CONNACK to r45-dns-wss-spark-relaxed-mismatch (0, 0)
+1796147692: Received SUBSCRIBE from r45-dns-wss-spark-relaxed-mismatch
+1796147692: 	spBv1.0/r45/NCMD/r45-dns-wss-spark-relaxed-mismatch (QoS 1)
+1796147692: r45-dns-wss-spark-relaxed-mismatch 1 spBv1.0/r45/NCMD/r45-dns-wss-spark-relaxed-mismatch
+1796147692: Sending SUBACK to r45-dns-wss-spark-relaxed-mismatch
+1796147692: Received PUBLISH from r45-dns-wss-spark-relaxed-mismatch (d0, q0, r0, m0, 'spBv1.0/r45/NBIRTH/r45-dns-wss-spark-relaxed-mismatch', ... (64 bytes))
+1796147692: Received PUBLISH from r45-dns-wss-spark-relaxed-mismatch (d0, q1, r0, m2, 'fixture/r45/wss/delivery', ... (44 bytes))
+1796147692: Sending PUBACK to r45-dns-wss-spark-relaxed-mismatch (m2, rc0)
+1796147692: Received PUBLISH from r45-dns-wss-spark-relaxed-mismatch (d0, q0, r0, m0, 'spBv1.0/r45/NDEATH/r45-dns-wss-spark-relaxed-mismatch', ... (20 bytes))
+1796147692: Received DISCONNECT from r45-dns-wss-spark-relaxed-mismatch
+1796147692: Client r45-dns-wss-spark-relaxed-mismatch disconnected.

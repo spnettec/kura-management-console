@@ -1,0 +1,8 @@
+active
+candidate	r45-dns-wss-base-matching	qos1-delivered	after-7s-idle
+candidate	r45-dns-wss-base-strict-mismatch	connection-rejected	KuraConnectException
+candidate	r45-dns-wss-base-relaxed-mismatch	qos1-delivered	immediate
+candidate	r45-dns-wss-spark-matching	qos1-delivered	after-7s-idle
+candidate	r45-dns-wss-spark-strict-mismatch	connection-rejected	KuraConnectException
+candidate	r45-dns-wss-spark-relaxed-mismatch	qos1-delivered	immediate
+result	PASS

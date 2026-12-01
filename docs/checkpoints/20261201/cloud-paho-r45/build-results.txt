@@ -1,0 +1,34 @@
+Apache Maven 3.10.2 (61b8bc355f4c4325463c22aa9afe4e7811a290f8)
+Maven home: /opt/homebrew/Cellar/maven/3.10.2/libexec
+Java version: 21.0.13.1, vendor: Eclipse Adoptium, runtime: /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home
+Default locale: zh_US_#Hans, platform encoding: UTF-8, time zone: Asia/Shanghai
+OS name: "mac os x", version: "27.2.1", arch: "aarch64", family: "mac"
+
+Command
+mvn -B -Dmaven.repo.local=<R45 cache> -Posgi-it -DskipTests=false --fail-at-end clean install
+
+Surefire module	tests	failures	errors	skipped
+org.eclipse.kura.cloud.base.provider	69	0	0	0
+org.eclipse.kura.cloudconnection.eclipseiot.mqtt.provider	13	0	0	0
+org.eclipse.kura.cloudconnection.kapua.mqtt.provider	169	0	0	0
+org.eclipse.kura.cloudconnection.sparkplug.mqtt.provider	155	0	0	0
+org.eclipse.kura.core.cloud.factory	9	0	0	0
+org.eclipse.kura.rest.cloudconnection.provider	22	0	0	0
+TOTAL	437	0	0	0
+
+Failsafe Equinox 14, failures 0, errors 0, skipped 0
+coreHandlersOverMqtt(EquinoxRuntime)
+restFactoryPipeline(EquinoxRuntime)
+restInitialStartup(EquinoxRuntime)
+serviceExistsThroughRealFactory(Scenario, EquinoxRuntime)[1]
+serviceExistsThroughRealFactory(Scenario, EquinoxRuntime)[2]
+serviceExistsThroughRealFactory(Scenario, EquinoxRuntime)[3]
+serviceExistsThroughRealFactory(Scenario, EquinoxRuntime)[4]
+serviceExistsThroughRealFactory(Scenario, EquinoxRuntime)[5]
+sparkplugFactoryPipeline(EquinoxRuntime)
+sparkplugFileStoreRestart(EquinoxRuntime)
+sparkplugTlsFilesystemPipeline(EquinoxRuntime)
+sparkplugWssFilesystemPipeline(EquinoxRuntime)
+tlsFilesystemPipeline(EquinoxRuntime)
+wssFilesystemPipeline(EquinoxRuntime)
+BUILD SUCCESS

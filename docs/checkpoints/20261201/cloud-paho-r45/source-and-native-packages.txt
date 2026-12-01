@@ -1,0 +1,70 @@
+ID: 01M8SB8RA0PW1BF942A0E85472
+Name: yofc-cloud-paho-r45-20261202
+State: running
+
+Distro: debian
+Image version: trixie
+Architecture: arm64
+OS: Debian GNU/Linux 13 (trixie)
+
+Disk usage: 0 B
+
+IPv4: 192.168.139.143
+IPv6: fd07:b51a:cc66:0:f469:a3ff:fe8e:a1b6
+
+aarch64
+13.8
+root=55:257
+boot=348439f2-06da-4132-b08a-48eb2db09437
+10c66ef975eb2b5da743a05c62b4e59bbe07ab5f4e3e68b550bff1408da9ee9f  /etc/machine-id
+Package: kura-cloud
+Version: 3.0.0+api2~git20261201175112.0cbaaa6-1
+Architecture: all
+Pre-Depends: kura-core-osgi-api2
+Version: 3.0.0+api2~git20261201175112.0cbaaa6-1
+org.eclipse.kura.cloud.base.provider Paho 1.2.5 imported, no embedded copy
+org.eclipse.kura.cloudconnection.sparkplug.mqtt.provider Paho 1.2.5 imported, no embedded copy
+45c67791d2a04d74d33b7efd87d993052c048825c2cd8f8d72ab2740bf8c53b2  /opt/eclipse/kura/siblings/cloud/1/org.eclipse.kura.cloud.base.provider-3.0.0-SNAPSHOT.jar
+8a1deb12da4a768ff2403f2e0270b2011bfc8d1d8639a0984c973ad2ed58ad79  /opt/eclipse/kura/siblings/cloud/4s/org.eclipse.kura.cloudconnection.sparkplug.mqtt.provider-3.0.0-SNAPSHOT.jar
+3835a134400d53b7c3249eba26a2d007e88ed3f0a61953c2ffd137807f727339  /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/cloud-paho-r45/artifacts/kura-cloud-candidate.deb
+kura-cloud-candidate.deb: OK
+kura-core-osgi-api2
+kura-core-osgi-api2, kura-core-networking-unit-v2, kura-core-firewall-readback-v1, kura-core-firewall-forwarding-v1, kura-core-firewall-boot-model-v1, kura-core-firewall-boot-step-v1, kura-core-firewall-boot-forwarding-v1, kura-core-firewall-initialize-v1
+older=3.0.0+api2~git20261201171548.82ea366-1
+newer=3.0.0+api2~git20261201175112.0cbaaa6-1
+enabled
+Removed '/etc/systemd/system/multi-user.target.wants/kura.service'.
+8d4d05da477d3781152d7e7ba9e8ec0b430105d45c87b9c1654d136e1f434e5f  /opt/eclipse/kura/user/snapshots/snapshot_1796147431030.xml
+30ec94ec3c2afe7930d6ddabf0d9aa549745628c9107b64dd703342e2357c0c5  /opt/eclipse/kura/data/cloud-paho-r45/broker-trust.jks
+5e95306f762aff2d260069608a671b6a3ba3edc7759b4844d5c6d0a1fe9682c6  /opt/eclipse/kura/plugins/3s/org.eclipse.kura.api-3.0.0-SNAPSHOT.jar
+5e95306f762aff2d260069608a671b6a3ba3edc7759b4844d5c6d0a1fe9682c6  /opt/eclipse/kura/libexec/key-recovery/lib/org.eclipse.kura.api-3.0.0-SNAPSHOT.jar
+59914287adac506a28d5e8172eed262a22605f3df4d426b9d92f41dae2448185  /opt/eclipse/kura_6.0.0-SNAPSHOT_linux/plugins/3/org.eclipse.paho.client.mqttv3-1.2.5.jar
+(Reading database ... 24497 files and directories currently installed.)
+Preparing to unpack ./kura-cloud-candidate.deb ...
+Unpacking kura-cloud (3.0.0+api2~git20261201175112.0cbaaa6-1) over (3.0.0+api2~git20261201171548.82ea366-1) ...
+Processing triggers for kura-core (6.0.0+api2~git20261201153459.8c06309-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+iU  kura-cloud 3.0.0+api2~git20261201175112.0cbaaa6-1
+ii  kura-core 6.0.0+api2~git20261201153459.8c06309-1
+ID: 01M8SB8RA0PW1BF942A0E85472
+State: stopped
+boot=94d9680b-3471-4410-9d60-6e4c1f9d89db
+/opt/eclipse/kura/user/snapshots/snapshot_1796147431030.xml: OK
+/opt/eclipse/kura/data/cloud-paho-r45/broker-trust.jks: OK
+/opt/eclipse/kura/plugins/3s/org.eclipse.kura.api-3.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/libexec/key-recovery/lib/org.eclipse.kura.api-3.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/plugins/3/org.eclipse.paho.client.mqttv3-1.2.5.jar: OK
+Setting up kura-cloud (3.0.0+api2~git20261201175112.0cbaaa6-1) ...
+Installing Kura Cloud addon...
+Kura Cloud addon installation completed.
+ii  kura-cloud 3.0.0+api2~git20261201175112.0cbaaa6-1
+ii  kura-core 6.0.0+api2~git20261201153459.8c06309-1
+/opt/eclipse/kura/user/snapshots/snapshot_1796147431030.xml: OK
+/opt/eclipse/kura/data/cloud-paho-r45/broker-trust.jks: OK
+/opt/eclipse/kura/plugins/3s/org.eclipse.kura.api-3.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/libexec/key-recovery/lib/org.eclipse.kura.api-3.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/plugins/3/org.eclipse.paho.client.mqttv3-1.2.5.jar: OK
+/opt/eclipse/kura/siblings/cloud/1/org.eclipse.kura.cloud.base.provider-3.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/siblings/cloud/4s/org.eclipse.kura.cloudconnection.sparkplug.mqtt.provider-3.0.0-SNAPSHOT.jar: OK
+LISTEN 0      4096   127.0.0.1:18887 0.0.0.0:*

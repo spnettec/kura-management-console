@@ -1,0 +1,14 @@
+HEAD:kura/distrib/kura-netplan-core/resources/launch-netplan.py:71:            '-Dlog4j2.disable.jmx=true', '-Djdk.tls.trustNameService=true', '-Declipse.ignoreApp=true',
+HEAD:kura/distrib/src/main/resources/filtered/pkg/bin/start_kura.sh:105:    -Djdk.tls.trustNameService=true \
+HEAD:kura/distrib/src/main/resources/filtered/pkg/bin/start_kura_background.sh:62:        -Djdk.tls.trustNameService=true \
+HEAD:kura/distrib/src/main/resources/filtered/pkg/bin/start_kura_debug.sh:42:        -Djdk.tls.trustNameService=true \
+-Djdk.tls.trustNameService=true
+127.0.0.1       localhost
+::ffff:0:c612:26b r45-wrong.test
+active
+baseline	r45-wss-base-matching	qos1-delivered	after-7s-idle
+java.lang.IllegalStateException: expected TLS result r45-wss-base-strict-mismatch
+	at org.yofc.kura.r45.PahoProbe.check(PahoProbe.java:176)
+	at org.yofc.kura.r45.PahoProbe.run(PahoProbe.java:113)
+	at org.yofc.kura.r45.PahoProbe.lambda$start$0(PahoProbe.java:42)
+	at java.base/java.lang.Thread.run(Thread.java:1583)

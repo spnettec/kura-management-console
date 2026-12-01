@@ -1,3 +1,7 @@
+## 2026-12-02 R45 Paho 1.2.5 与 Sparkplug WSS
+
+Cloud 本地 `0cbaaa6` 修正 Sparkplug WSS 的 TLS factory 选择及 Kura 主机名验证策略，Core `27924e6e31` 更新 Paho 1.2.5 NOTICE。437 项单测与 14 项 Equinox 集成测试均通过。在新 Debian 13 ARM64 的同 Root 冷续配后，两类实际 provider 各一次连接、三次 PING 和 7 秒后 QoS 1 送达，旧快照、信任库、实装 API2 与 READY 核对。字面 IP 策略另待补证。补父项 #4、#11、#12，累计 **2/12**。 [制品、实传与退出码](../20261201/cloud-paho-websocket-current.md)
+
 ## 2026-12-02 R44 GWT 会话分配与 Core 上游核对
 
 GWT 本地 `7ae1817` 在凭据通过后分配会话。JDK 21 正式构建下 GWT 545 项、Core REST/watchdog 265 项测试通过。独立 Debian 13 ARM64 实装经 Chrome 核验匿名无会话、首次改密轮换会话及 Agent 本机状态读取。原盘冷启后 Core、非 root Agent 自启，READY 验签与原密码连续性通过。补父项 #3、#4、#7、#11、#12，完整累计 **2/12**。 [源流、制品、失败和复验](../20261201/core-gwt-session-current.md)

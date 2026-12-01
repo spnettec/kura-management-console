@@ -1,0 +1,3 @@
+test	baseline	cause
+sparkplugWssFilesystemPipeline(EquinoxRuntime)	FAIL	Paho socket factory type mismatched the WSS URI
+sparkplugTlsFilesystemPipeline(EquinoxRuntime)	FAIL	Paho still verified the hostname when Kura disabled it
