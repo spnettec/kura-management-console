@@ -24,4 +24,4 @@ Core `fb6cf875e9713cf453ae9dd0595aa9be4fbeb197`，Debian ARM64 `6.0.0+api2~git20
 
 - 令牌初始化后探针类属于 root 且模式为 600，非 root 观察器加载失败。仅修正探针类权限，在同一已初始化槽位完成签名。正式 factory 创建已响应 200，首次紧接的 Keystore 查询早于 DS 注册而返回 404，按实际配置和注册日志只读核对后通过。Jetty 重新绑定 connector 时原 PUT 的 curl 为 52，凭实际设置、服务端叶证书和冷启动核定成功，未重发 PUT。初次观察器把 keytool 的 CRLF PEM 与 OpenSSL 的 LF PEM 比较，改为比较 DER 后通过。 [退出码](pkcs11-r15/exit-codes.tsv)
 - 仅清理可重建、无打开文件的本轮 Python 字节码缓存。工作目录计量减少 84 KiB，宿主同次 `df -k` 可用量变化为 0 KiB。保留正式包、签发原件、脚本和本轮 VM。 [测量](pkcs11-r15/disk-cleanup.tsv) · [私有原件](../../../../.management-restart-20261201/pkcs11-r15/)
-- 继续补现行 provider 全量盘点与原子重加密、PKCS#11 运行期令牌缺席和替换、其他 launcher、Jetty 连接器切换响应及整组发行。按原台账逐项核证。
+- 继续补现行 provider 全量盘点与原子重加密、PKCS#11 运行期令牌缺席和替换、其他 launcher 及整组发行。Jetty 连接器切换响应已在[当前候选](jetty-reload-response-current.md)实装复验。按原台账逐项核证。

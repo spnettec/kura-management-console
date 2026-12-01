@@ -1,0 +1,296 @@
+{
+  "cold": {
+    "allowlist": [
+      4443,
+      8447
+    ],
+    "boot": "64aaac23-a161-46e7-8588-d4ce2af08691",
+    "calls": [
+      {
+        "curlExit": 0,
+        "method": "POST",
+        "path": "/services/session/v1/login/password",
+        "port": 8447,
+        "status": 200
+      },
+      {
+        "curlExit": 0,
+        "method": "GET",
+        "path": "/services/session/v1/xsrfToken",
+        "port": 8447,
+        "status": 200
+      },
+      {
+        "curlExit": 0,
+        "method": "POST",
+        "path": "/services/configuration/v2/configurableComponents/configurations/byPid",
+        "port": 8447,
+        "status": 200
+      },
+      {
+        "curlExit": 0,
+        "method": "POST",
+        "path": "/services/configuration/v2/configurableComponents/configurations/byPid",
+        "port": 8447,
+        "status": 200
+      },
+      {
+        "curlExit": 0,
+        "method": "POST",
+        "path": "/services/configuration/v2/configurableComponents/configurations/byPid",
+        "port": 8447,
+        "status": 200
+      }
+    ],
+    "formerPortsClosed": [
+      80,
+      443
+    ],
+    "main": {
+      "capEff": "0000000000000400",
+      "invocation": "ad891735ff0546da8c01cf3a0206bb57",
+      "noNewPrivs": 1,
+      "pid": 871,
+      "ticks": 35688147,
+      "uid": 995
+    },
+    "observerTargetPort": 8447,
+    "persisted": {
+      "http.ports": [],
+      "https.ports": [
+        8447
+      ]
+    },
+    "root": "113:257",
+    "serverLeafSha256": "4b2c332501e13b67d6b581e780048c5832bbde6517dd49d76e6d23edc4bfab1b",
+    "snapshot": {
+      "id": 1796114369978,
+      "name": "snapshot_1796114369978.xml",
+      "sha256": "dafe26647f700eb24f374760b98c6776ddc6ffb2d84d51c184acd01b6163af00"
+    },
+    "stage": "cold"
+  },
+  "online": {
+    "allowlist": [
+      4443,
+      8447
+    ],
+    "boot": "87752cde-908b-4d97-843d-541b1811d4ad",
+    "calls": [
+      {
+        "curlExit": 0,
+        "method": "POST",
+        "path": "/services/session/v1/login/password",
+        "port": 443,
+        "status": 200
+      },
+      {
+        "curlExit": 0,
+        "method": "GET",
+        "path": "/services/session/v1/xsrfToken",
+        "port": 443,
+        "status": 200
+      },
+      {
+        "curlExit": 0,
+        "method": "POST",
+        "path": "/services/session/v1/changePassword",
+        "port": 443,
+        "status": 204
+      },
+      {
+        "curlExit": 0,
+        "method": "GET",
+        "path": "/services/session/v1/xsrfToken",
+        "port": 443,
+        "status": 200
+      },
+      {
+        "curlExit": 0,
+        "method": "POST",
+        "path": "/services/configuration/v2/configurableComponents/configurations/byPid",
+        "port": 443,
+        "status": 200
+      },
+      {
+        "curlExit": 0,
+        "method": "POST",
+        "path": "/services/configuration/v2/configurableComponents/configurations/byPid",
+        "port": 443,
+        "status": 200
+      },
+      {
+        "curlExit": 0,
+        "method": "PUT",
+        "path": "/services/configuration/v2/configurableComponents/configurations/_update",
+        "port": 443,
+        "status": 200
+      },
+      {
+        "curlExit": 0,
+        "method": "POST",
+        "path": "/services/configuration/v2/configurableComponents/configurations/byPid",
+        "port": 443,
+        "status": 200
+      },
+      {
+        "curlExit": 0,
+        "method": "PUT",
+        "path": "/services/configuration/v2/configurableComponents/configurations/_update",
+        "port": 443,
+        "status": 200
+      },
+      {
+        "curlExit": 0,
+        "method": "POST",
+        "path": "/services/session/v1/login/password",
+        "port": 443,
+        "status": 200
+      },
+      {
+        "curlExit": 0,
+        "method": "GET",
+        "path": "/services/session/v1/xsrfToken",
+        "port": 443,
+        "status": 200
+      },
+      {
+        "curlExit": 0,
+        "method": "POST",
+        "path": "/services/configuration/v2/configurableComponents/configurations/byPid",
+        "port": 443,
+        "status": 200
+      },
+      {
+        "curlExit": 0,
+        "method": "PUT",
+        "path": "/services/configuration/v2/configurableComponents/configurations/_update",
+        "port": 443,
+        "status": 200
+      },
+      {
+        "curlExit": 0,
+        "method": "POST",
+        "path": "/services/session/v1/login/password",
+        "port": 8447,
+        "status": 200
+      },
+      {
+        "curlExit": 0,
+        "method": "GET",
+        "path": "/services/session/v1/xsrfToken",
+        "port": 8447,
+        "status": 200
+      },
+      {
+        "curlExit": 0,
+        "method": "POST",
+        "path": "/services/configuration/v2/configurableComponents/configurations/byPid",
+        "port": 8447,
+        "status": 200
+      },
+      {
+        "curlExit": 0,
+        "method": "POST",
+        "path": "/services/configuration/v2/configurableComponents/configurations/byPid",
+        "port": 8447,
+        "status": 200
+      },
+      {
+        "curlExit": 0,
+        "method": "PUT",
+        "path": "/services/configuration/v2/configurableComponents/configurations/_update",
+        "port": 8447,
+        "status": 200
+      },
+      {
+        "curlExit": 0,
+        "method": "POST",
+        "path": "/services/configuration/v2/configurableComponents/configurations/byPid",
+        "port": 8447,
+        "status": 200
+      }
+    ],
+    "changePolicyRequests": [
+      {
+        "curlExit": 0,
+        "method": "PUT",
+        "path": "/services/configuration/v2/configurableComponents/configurations/_update",
+        "port": 443,
+        "status": 200
+      },
+      {
+        "curlExit": 0,
+        "method": "PUT",
+        "path": "/services/configuration/v2/configurableComponents/configurations/_update",
+        "port": 8447,
+        "status": 200
+      }
+    ],
+    "initial": {
+      "http.ports": [
+        80
+      ],
+      "https.ports": [
+        443
+      ]
+    },
+    "initialAllowlist": [
+      443,
+      4443
+    ],
+    "latestSnapshot": {
+      "id": 1796114369978,
+      "name": "snapshot_1796114369978.xml",
+      "sha256": "dafe26647f700eb24f374760b98c6776ddc6ffb2d84d51c184acd01b6163af00"
+    },
+    "main": {
+      "capEff": "0000000000000400",
+      "invocation": "45c915d4634e4b0a9e5f31a257ed20d8",
+      "noNewPrivs": 1,
+      "pid": 12236,
+      "ticks": 35687121,
+      "uid": 995
+    },
+    "observerTargetPort": 443,
+    "persisted": {
+      "http.ports": [],
+      "https.ports": [
+        8447
+      ]
+    },
+    "root": "113:257",
+    "serverLeafSha256": "4b2c332501e13b67d6b581e780048c5832bbde6517dd49d76e6d23edc4bfab1b",
+    "stage": "apply",
+    "transitions": [
+      {
+        "request": {
+          "curlExit": 0,
+          "method": "PUT",
+          "path": "/services/configuration/v2/configurableComponents/configurations/_update",
+          "port": 443,
+          "status": 200
+        },
+        "snapshot": {
+          "id": 1796114369489,
+          "name": "snapshot_1796114369489.xml",
+          "sha256": "3c6f9072b6a8584ffa777499247b9c2b812b135755fadbde74cd82328131fe8d"
+        }
+      },
+      {
+        "request": {
+          "curlExit": 0,
+          "method": "PUT",
+          "path": "/services/configuration/v2/configurableComponents/configurations/_update",
+          "port": 443,
+          "status": 200
+        },
+        "snapshot": {
+          "id": 1796114369732,
+          "name": "snapshot_1796114369732.xml",
+          "sha256": "3dec0fcb87da079b087ad71421321529a3a2b81bc3db2f224002d9cad5278ae0"
+        }
+      }
+    ]
+  }
+}
