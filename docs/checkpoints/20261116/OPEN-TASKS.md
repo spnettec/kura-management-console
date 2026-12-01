@@ -4797,3 +4797,5 @@ firewall-only 已补齐4个JAR Root权限、升级阶段/agent ownership保护�
 本轮关闭的测试备份编号 `cd2ee5cd-1c6c-4e6f-9e82-c545231c50d8`，LEGACY归档 `eb3a5a16-256f-4626-a8b4-8ee7af425b9c`、ADMISSION归档 `47ecb515-0524-4b6f-82b5-1eaed22ac737` 仅保留历史；专用容器和测试秘密已删除。不能重建、重发或在其他Root查询这些编号。原UNKNOWN `767863a9-fe6b-4135-9783-ddcb131030af` 及原startup.stop仍保留在原现场，绝不重发或换ID。
 
 以Git源码和当前环境继续，不依赖旧中间产物或恢复旧证据链。保留原3现场、个人现用配置/密钥/数据及正在运行的target/runtime；确认停用的产物直接删除。JDK最低21，不追加27。周额度耗尽时按用户要求保存必要交接并暂停，只为必要收尾使用少量credits；当前接口周用量显示100%（ordinaryUsageAllowed仍true），按用户额度边界完成必要收尾后暂停；额外credits仅可用于必要交接，不开启新任务。
+
+R68 六组件同装的原 Root 冷升级、真实 Wires Logger 原值回滚及 Agent 远程关闭自启已实证。父项 #1、#3、#4、#12 增量，完整闭环仍为 3/12。详见 [R68 回执](../20261201/six-rollback-r68/README.md)。
