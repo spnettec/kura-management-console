@@ -51,3 +51,5 @@ Core Debian 打包首轮无法连接 Docker，第二轮编译了 ARM64 helper �
 继续完成 Camel 的现行合同验证、Deployment 地址凭据的正式传输边界、旧台账的 shared SLMP 后继逻辑组及候选正式发行。.NET S7 本地移植和旧 Java 祖先审查分别记录源流。原有三类外部延期口径沿用。
 
 2026-12-02 已按原顺序适配 shared SLMP 的五个提交并完成 Java、Go、.NET 联合核对。新上游三个前移引用和 11 项处置见 [R41 当前证据](slmp-upstream-current.md)。
+
+2026-12-02 R52 实装 Core JWT，重新核对 11 个官方游标、7 个 nonfork、CloudCat 独立来源及原 PLC4X 逻辑组，按原冻结合同核证父项 #11 通过。 [原范围和证据](core-jwt-family-current.md#原父项-11-当前结论)

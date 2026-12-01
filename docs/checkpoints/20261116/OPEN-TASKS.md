@@ -1,3 +1,7 @@
+## 2026-12-02 R52 Core JWT 实装与父项 #11 通过
+
+当前 ARM64 Core 正式安装后，实测 JWT 签发、续期、旧代撤销、改密、删除重建和并发控制。同 Root 冷启后两张仍未到期的旧刷新凭据都被拒绝，原签名证书与改后的口令保持，READY 验签通过。重核 18 仓来源、11 个官方及 CloudCat 独立已审查游标，按原冻结范围核证 #11；完整累计 **3/12**。隔离 VM 已关机。 [实装、源码游标和退出码](../20261201/core-jwt-family-current.md)
+
 ## 2026-12-02 R51 原 GWT 冻结上游条目与实际可选服务
 
 GWT 已在本地 `c2e6320` 合入按请求发现与附加 Wires 成对厂商校验。JDK 21 正式 clean install 共 548 项测试通过。独立 Debian 13 ARM64 实装 Wire Graph 与 Drivers and Assets，实际服务缺席时入口隐藏，恢复后 HTTP GWT RPC 均回到成功。同一 Main、Web2、三个 servlet 及 READY 写租约均核对。测试 VM 已正常停放。补父项 #4、#7、#11、#12，完整累计 **2/12**。 [12 项处置、截图与退出码](../20261201/frozen-gwt-current.md)

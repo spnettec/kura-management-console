@@ -1,0 +1,10 @@
+issue-without-credentials	401
+inventory-without-credentials	401
+empty-refresh	400
+oversized-refresh	413
+issue-family-a	200
+Traceback (most recent call last):
+  File "<stdin>", line 207, in <module>
+  File "<stdin>", line 146, in seed
+  File "<stdin>", line 91, in check_pair
+AssertionError: ('issue-family-a', 'access')

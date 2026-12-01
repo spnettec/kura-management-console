@@ -1,0 +1,48 @@
+issue-without-credentials	401
+inventory-without-credentials	401
+empty-refresh	400
+oversized-refresh	413
+issue-family-a	200
+issue-family-a.access.audience-representation	str
+issue-family-a.refresh.audience-representation	str
+issue-family-a.claims	generation=0	family_sha256=a15c0807b16a64fc2953848f47653af088c316c99576515b7a44d41ce2e1fd4a	audience=exact	no-store
+issue-family-b	200
+issue-family-b.access.audience-representation	str
+issue-family-b.refresh.audience-representation	str
+issue-family-b.claims	generation=0	family_sha256=d681acd99cc37fc5d89316990176dce7c9394d580efffcbeed1fc054d952f69c	audience=exact	no-store
+authenticated-access-before-rotation	200
+refresh-credential-rejected-at-access-endpoint	401
+access-credential-rejected-at-refresh-endpoint	401
+rotate-family-a	200
+rotate-family-a.access.audience-representation	str
+rotate-family-a.refresh.audience-representation	str
+rotate-family-a.claims	generation=1	family_sha256=a15c0807b16a64fc2953848f47653af088c316c99576515b7a44d41ce2e1fd4a	audience=exact	no-store
+previous-generation-rejected	401
+revoked-current-generation-rejected	401
+independent-family-b-remains-active	200
+independent-family-b-remains-active.access.audience-representation	str
+independent-family-b-remains-active.refresh.audience-representation	str
+independent-family-b-remains-active.claims	generation=1	family_sha256=d681acd99cc37fc5d89316990176dce7c9394d580efffcbeed1fc054d952f69c	audience=exact	no-store
+ordinary-session-login	200
+authenticated-password-change-xsrf	200
+ordinary-password-change	204
+old-password-family-rejected	401
+old-password-cannot-issue	401
+new-password-can-issue	200
+new-password-can-issue.access.audience-representation	str
+new-password-can-issue.refresh.audience-representation	str
+new-password-can-issue.claims	generation=0	family_sha256=157411585518124b453dca2acc105f083c8a552af9dbab559401802c6dc69940	audience=exact	no-store
+retirement-fixture-issued	200
+retirement-fixture-issued.access.audience-representation	str
+retirement-fixture-issued.refresh.audience-representation	str
+retirement-fixture-issued.claims	generation=0	family_sha256=200ff217d351c16f83bbd612fe8f3452ad74dbc26399b5ddc0610d7b8bd001b0	audience=exact	no-store
+request-retire	retired
+removed-identity-refresh-rejected	401
+removed-identity-access-rejected	401
+request-recreate	recreated
+recreated-identity-does-not-revive-old-family	401
+recreated-identity-can-issue-new-family	200
+recreated-identity-can-issue-new-family.access.audience-representation	str
+recreated-identity-can-issue-new-family.refresh.audience-representation	str
+recreated-identity-can-issue-new-family.claims	generation=0	family_sha256=0f1490d2b773911932ea6360fc7cbc563ad2fd729b0beae4a106f912f5ac73f7	audience=exact	no-store
+seed	PASS

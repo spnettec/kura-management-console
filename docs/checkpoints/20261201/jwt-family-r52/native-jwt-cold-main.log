@@ -1,0 +1,15 @@
+root=70:257
+previous-boot=3f8c9e08-2226-415c-91a9-55234dfaf7c5
+current-boot=01767754-e79e-474f-997e-7f89b4e6b111
+current-main=872
+Uid:	995	995	995	995
+CapEff:	0000000000000400
+NoNewPrivs:	1
+/run/kura-key-service/writers/lease.lock
+running
+/opt/eclipse/kura/data/r52-jwt-family/signing.p12: OK
+phase=cold
+certificate.sha256=b72ac51c5f190687496e6b08bbd4a27dffa993fc300a6ed050580c3a14ee3ca8
+jwt.keystore=fixture.r52.jwt-keystore
+issuer=org.eclipse.kura.core.token.jwt.issuer.JwtIssuingService
+verifier=org.eclipse.kura.core.token.jwt.verifier.JwtVerificationService

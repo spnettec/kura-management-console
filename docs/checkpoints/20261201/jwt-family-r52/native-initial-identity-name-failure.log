@@ -1,0 +1,15 @@
+MainPID=12197
+ActiveState=active
+600 995:988 3426
+89b7caf8e5cc2f1e1fc10451ef1854f0e259f24c257118952135fafa1c7962c0  /opt/eclipse/kura/data/r52-jwt-family/signing.p12
+org.eclipse.kura.KuraException: Invalid parameter. Identity name must be composed of one or more non empty alphanumeric characters sequences separated by the following characters: '.' '_'
+	at org.eclipse.kura.core.identity.ValidationUtil$PunctuatedAlphanumericSequenceValidator.requireNonEmptyAlphanumericString(ValidationUtil.java:118)
+	at org.eclipse.kura.core.identity.ValidationUtil$PunctuatedAlphanumericSequenceValidator.validate(ValidationUtil.java:140)
+	at org.eclipse.kura.core.identity.ValidationUtil.validateNewIdentityName(ValidationUtil.java:54)
+	at org.eclipse.kura.core.identity.IdentityServiceImpl.lambda$createIdentity$0(IdentityServiceImpl.java:129)
+	at org.eclipse.kura.core.identity.IdentityServiceImpl.audit(IdentityServiceImpl.java:551)
+	at org.eclipse.kura.core.identity.IdentityServiceImpl.createIdentity(IdentityServiceImpl.java:128)
+	at org.yofc.kura.r52.JwtFixtureProvisioner.createIdentity(JwtFixtureProvisioner.java:132)
+	at org.yofc.kura.r52.JwtFixtureProvisioner.execute(JwtFixtureProvisioner.java:76)
+	at org.yofc.kura.r52.JwtFixtureProvisioner.lambda$start$0(JwtFixtureProvisioner.java:45)
+	at java.base/java.lang.Thread.run(Thread.java:1583)

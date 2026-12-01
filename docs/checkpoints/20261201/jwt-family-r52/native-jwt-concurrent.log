@@ -1,0 +1,11 @@
+concurrent-fixture-issue	200
+concurrent-fixture-issue.access.audience-representation	str
+concurrent-fixture-issue.refresh.audience-representation	str
+concurrent-fixture-issue.claims	generation=0	family_sha256=a39598989d47ee152fcf94add7f07e38c1ebc20455fde1786037d325220f54ce	audience=exact	no-store
+concurrent-refresh-2	200
+concurrent-refresh-1	401
+unique-concurrent-success.access.audience-representation	str
+unique-concurrent-success.refresh.audience-representation	str
+unique-concurrent-success.claims	generation=1	family_sha256=a39598989d47ee152fcf94add7f07e38c1ebc20455fde1786037d325220f54ce	audience=exact	no-store
+concurrent-family-successor-rejected	401
+concurrent	PASS
