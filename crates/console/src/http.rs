@@ -133,6 +133,22 @@ impl From<PathRejection> for ApiError {
     }
 }
 
+fn deferred_ca_writes() -> Router<App> {
+    // Keep the historical handlers separate from this release's public writes.
+    Router::new()
+        .route("/api/v1/gateway-enrollment-batches", post(ca_enrollment_http::propose))
+        .route("/api/v1/gateway-enrollment-batches/{id}/approve", post(ca_enrollment_http::approve))
+        .route("/api/v1/gateway-enrollment-batches/signing-requests", post(ca_enrollment_http::signing_create))
+        .route("/api/v1/gateway-enrollment-batches/signing-requests/{id}/certificates", post(ca_enrollment_http::signed))
+        .route("/api/v1/settings/client-ca/policy/proposals", post(ca_policy_http::propose))
+        .route("/api/v1/settings/client-ca/policy/proposals/{id}/approve", post(ca_policy_http::approve))
+        .route_layer(axum::middleware::from_fn(
+            |_request: axum::extract::Request, _next: axum::middleware::Next| async {
+                ApiError::new(StatusCode::NOT_FOUND, "NOT_FOUND")
+            },
+        ))
+}
+
 pub fn router(app: App) -> Router {
     let index = ServeFile::new(format!("{}/index.html", app.config.web_dir));
     Router::new()
@@ -145,13 +161,10 @@ pub fn router(app: App) -> Router {
         .route("/api/v1/auth/logout",post(logout))
         .route("/api/v1/session",get(session))
         .route("/api/v1/gateways",get(gateways).post(register_gateway))
-        .route("/api/v1/gateway-enrollment-batches", post(ca_enrollment_http::propose).layer(DefaultBodyLimit::max(crate::ca_enrollment::MAX_BODY)))
+        .merge(deferred_ca_writes())
         .route("/api/v1/gateway-enrollment-batches/{id}", get(ca_enrollment_http::status))
-        .route("/api/v1/gateway-enrollment-batches/{id}/approve", post(ca_enrollment_http::approve))
-        .route("/api/v1/gateway-enrollment-batches/signing-requests", post(ca_enrollment_http::signing_create).layer(DefaultBodyLimit::max(crate::ca_enrollment::MAX_BODY)))
         .route("/api/v1/gateway-enrollment-batches/signing-requests/{id}", get(ca_enrollment_http::signing_status))
         .route("/api/v1/gateway-enrollment-batches/signing-requests/{id}/bundle", get(ca_enrollment_http::signing_download))
-        .route("/api/v1/gateway-enrollment-batches/signing-requests/{id}/certificates", post(ca_enrollment_http::signed).layer(DefaultBodyLimit::max(crate::ca_enrollment::MAX_BODY)))
         .route("/api/v1/gateways/{id}",get(gateway))
         .route("/api/v1/gateways/{id}/identity-bundle",get(identity_bundle))
         .route("/api/v1/gateways/{id}/certificate",post(rotate_gateway_certificate))
@@ -169,9 +182,7 @@ pub fn router(app: App) -> Router {
           .route("/api/v1/settings/tls-activation/approvals/{id}",get(settings_tls_approvals))
           .route("/api/v1/settings/tls-activation/{id}",get(settings_tls_operation))
           .route("/api/v1/settings/client-ca/policy",get(ca_policy_http::overview))
-          .route("/api/v1/settings/client-ca/policy/proposals",post(ca_policy_http::propose))
           .route("/api/v1/settings/client-ca/policy/proposals/{id}",get(ca_policy_http::status))
-          .route("/api/v1/settings/client-ca/policy/proposals/{id}/approve",post(ca_policy_http::approve))
         .route("/api/v1/settings/task-key",get(settings_task_key).post(settings_task_key_backup))
         .route("/api/v1/settings/task-key/rotate",post(settings_task_key_rotate))
         .route("/api/v1/settings/task-key/restore",post(settings_task_key_restore))

@@ -13,7 +13,7 @@ const labels = {
   "en-US": { title: "Activate certificates and trust", apply: "Activate this certificate set", observe: "Read original activation", confirm: "I reviewed both fingerprints and the gateway impact", refresh: "Refresh pending settings", unknown: "The original outcome is unresolved", done: "The original activation has a recorded applied receipt", finish: "Acknowledge and review the next set" },
 };
 
-async function fixture(page: Page, language: keyof typeof labels, mode: "applied" | "lost" | "missing" | "blocked" = "applied", seed = false) {
+async function fixture(page: Page, language: keyof typeof labels, mode: "applied" | "lost" | "missing" | "blocked" = "applied", seed = false, clientCa = false) {
   const writes: unknown[] = [], queries: string[] = [];
   await page.addInitScript(({ language, seed, saved, storage }) => {
     localStorage.setItem("yofc.console.locale", language);
@@ -28,7 +28,7 @@ async function fixture(page: Page, language: keyof typeof labels, mode: "applied
   await page.route("**/api/v1/settings/task-key", r => r.fulfill({ json: { keyFingerprint: "5".repeat(64), pendingRestoreStaged: false } }));
   let pending = true;
   await page.route("**/api/v1/settings/tls-activation", async r => {
-    if (r.request().method() === "GET") return r.fulfill({ json: { generation, healthy: true, certificateFingerprint: "1".repeat(64), caFingerprint: "3".repeat(64), pendingTlsFingerprint: pending ? "2".repeat(64) : null, pendingCaFingerprint: pending ? "4".repeat(64) : null, pendingRevision: revision, activationRequired: pending, registeredGateways: 2, blockingOperationId: mode === "blocked" ? originalId : null } });
+    if (r.request().method() === "GET") return r.fulfill({ json: { generation, healthy: true, certificateFingerprint: "1".repeat(64), caFingerprint: "3".repeat(64), pendingTlsFingerprint: pending ? "2".repeat(64) : null, pendingCaFingerprint: clientCa && pending ? "4".repeat(64) : null, pendingRevision: revision, activationRequired: pending, registeredGateways: 2, blockingOperationId: mode === "blocked" ? originalId : null } });
     const body = r.request().postDataJSON();
     expect(await page.evaluate(storage => JSON.parse(localStorage.getItem(storage)!), storage)).toEqual(body);
     writes.push(body); pending = false;
@@ -41,17 +41,34 @@ async function fixture(page: Page, language: keyof typeof labels, mode: "applied
     const request = writes[0] || saved;
     return r.fulfill({ json: { operationId: id, state: mode === "applied" ? "APPLIED" : "UNKNOWN", observedActive: mode !== "missing", request } });
   });
+  let proposal: typeof saved | undefined;
+  let quorumMet = false;
+  const approval = () => ({ ...proposal, requiredCount: 2, approvedCount: quorumMet ? 2 : 1, quorumMet });
+  if (clientCa) {
+    await page.route("**/api/v1/settings/tls-activation/approvals", r => {
+      expect(r.request().method()).toBe("POST");
+      proposal = r.request().postDataJSON();
+      expect(proposal).toMatchObject({ expectedGeneration: generation, pendingRevision: revision });
+      return r.fulfill({ json: approval() });
+    });
+    await page.route("**/api/v1/settings/tls-activation/approvals/*", r => {
+      expect(r.request().url().split("/").at(-1)).toBe(proposal?.operationId);
+      return r.fulfill({ json: approval() });
+    });
+  }
   await page.goto("/settings");
   const l = labels[language];
   const panel = page.locator(".ant-card").filter({ has: page.locator(".ant-card-head-title", { hasText: l.title }) });
   await expect(panel.getByRole("button", { name: l.refresh, exact: true })).toBeEnabled();
   const approve = () => panel.getByRole("checkbox").check();
-  return { panel, l, writes, queries, approve };
+  return { panel, l, writes, queries, approve, approveAsSecondAdmin: () => { quorumMet = true; }, proposal: () => proposal };
 }
 
 for (const language of ["zh-CN", "en-US"] as const) {
   test(`TLS activation requires review and stores the original id before dispatch in ${language}`, async ({ page }) => {
     const f = await fixture(page, language);
+    const custodyTitle = language === "zh-CN" ? "客户端 CA 保管策略" : "Client CA custody policy";
+    await expect(page.getByText(custodyTitle, { exact: true })).toHaveCount(0);
     const apply = f.panel.getByRole("button", { name: f.l.apply, exact: true });
     await expect(apply).toBeDisabled(); expect(f.writes).toHaveLength(0);
     await f.approve(); await expect(apply).toBeEnabled();
@@ -63,6 +80,30 @@ for (const language of ["zh-CN", "en-US"] as const) {
     await page.reload(); await expect(f.panel).toContainText(f.l.done);
     expect(f.writes).toHaveLength(1);
     if (evidence) { mkdirSync(evidence, { recursive: true }); await f.panel.screenshot({ path: resolve(evidence, `activation-${language}.png`) }); }
+  });
+
+  test(`Client CA activation waits for approval of the same proposal in ${language}`, async ({ page }) => {
+    const f = await fixture(page, language, "applied", false, true);
+    const approve = language === "zh-CN" ? "批准本批 CA 变更" : "Approve this CA change";
+    const read = language === "zh-CN" ? "读取原提案" : "Read proposal";
+    const apply = f.panel.getByRole("button", { name: f.l.apply });
+    await f.approve();
+    await expect(apply).toBeDisabled();
+    await f.panel.getByRole("button", { name: approve, exact: true }).click();
+    await expect(f.panel.getByRole("status")).toContainText("1/2");
+    await f.approve();
+    await expect(apply).toBeDisabled();
+    f.approveAsSecondAdmin();
+    await f.panel.getByRole("button", { name: read, exact: true }).click();
+    await expect(f.panel.getByRole("status")).toContainText("2/2");
+    await f.approve();
+    await apply.click();
+    await expect(f.panel).toContainText(f.l.done);
+    expect(f.writes).toEqual([f.proposal()]);
+    if (evidence) {
+      mkdirSync(evidence, { recursive: true });
+      await f.panel.screenshot({ path: resolve(evidence, `ca-approval-${language}.png`) });
+    }
   });
 
   test(`Lost TLS response survives reload without another POST in ${language}`, async ({ page }) => {

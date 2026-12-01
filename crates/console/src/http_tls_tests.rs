@@ -283,22 +283,49 @@ async fn configured_custody_policy_controls_https_publication_and_grpc_trust() {
     let proposal_path = format!("{policy_path}/proposals/{policy_id}");
     let mut roster = vec![first_id, second_id, third_id];
     roster.sort_unstable();
-    f.client.post(format!("{settings}/client-ca/policy/proposals")).json(&json!({
+    let change = json!({
         "operationId": policy_id, "expectedRevision": 0, "requiredCount": 3, "custodianIds": roster,
-    })).send().await.unwrap().error_for_status().unwrap();
-    let vote = format!("{}/api/v1{proposal_path}/approve", f.origin);
-    let first: Value = f.client.post(&vote).send().await.unwrap()
-        .error_for_status().unwrap().json().await.unwrap();
+    });
+    // Recreate an already published policy from before this release.
+    let administrator = |id, username: &str| auth::Principal {
+        id,
+        tenant_id: "tls-review".into(),
+        username: username.into(),
+        role: "admin".into(),
+        csrf: String::new(),
+        must_change_password: false,
+    };
+    let first_admin = administrator(first_id, "tls-review-admin");
+    let second_admin = administrator(second_id, "custody-second");
+    let pool = &f.app.pool;
+    crate::ca_policy::propose(pool, &first_admin, serde_json::from_value(change.clone()).unwrap())
+        .await.unwrap().unwrap();
+    let first = serde_json::to_value(
+        crate::ca_policy::approve(pool, &first_admin, policy_id).await.unwrap().unwrap(),
+    ).unwrap();
     assert_eq!(first["approvedCount"], 1);
     assert_eq!(read(&f, policy_path).await["policy"]["revision"], 0);
-    f.client.post(&vote).header(reqwest::header::COOKIE, &second).send().await.unwrap()
-        .error_for_status().unwrap();
+    crate::ca_policy::approve(pool, &second_admin, policy_id).await.unwrap().unwrap();
     let published = read(&f, &proposal_path).await;
     assert_eq!(published["approvalRequiredCount"], 2);
     assert_eq!(published["appliedRevision"], 1);
     assert_eq!(published["appliedApproverIds"].as_array().unwrap().len(), 2);
     assert_eq!(read(&f, policy_path).await["policy"],
         json!({"revision": 1, "requiredCount": 3, "custodianIds": roster}));
+    for (path, body) in [
+        ("/gateway-enrollment-batches".into(), json!({})),
+        (format!("/gateway-enrollment-batches/{policy_id}/approve"), json!({})),
+        ("/gateway-enrollment-batches/signing-requests".into(), json!({})),
+        (format!("/gateway-enrollment-batches/signing-requests/{policy_id}/certificates"), json!({})),
+        (format!("{policy_path}/proposals"), change),
+        (format!("{proposal_path}/approve"), json!({})),
+    ] {
+        let response = f.client.post(format!("{}/api/v1{path}", f.origin))
+            .json(&body).send().await.unwrap();
+        assert_eq!(response.status(), reqwest::StatusCode::NOT_FOUND, "{path}");
+        assert_eq!(response.json::<Value>().await.unwrap()["error"]["code"], "NOT_FOUND", "{path}");
+    }
+    assert_eq!(read(&f, &proposal_path).await, published);
     let retired = read(&f, &format!("/settings/tls-activation/approvals/{}", superseded.operation_id)).await;
     assert_eq!(retired["stale"], true);
     assert_eq!(retired["quorumMet"], false);
@@ -566,8 +593,15 @@ async fn tls_runtime_http_and_real_grpc_activation_are_joint_and_idempotent() {
             include_str!("../tests/fixtures/tls-live/client-two.pem"),
         ),
     ] {
-        sqlx::query("INSERT INTO mgmt_gateways(id,tenant_id,name,certificate_sha256,enabled) VALUES($1,'tls-review',$1,$2,true)")
-            .bind(id).bind(crate::settings::certificate_fingerprint(pem).unwrap()).execute(&f.app.pool).await.unwrap();
+        let response = f.client.post(format!("{}/api/v1/gateways", f.origin))
+            .json(&json!({"id":id, "name":id, "clientCertificatePem":pem}))
+            .send().await.unwrap();
+        assert_eq!(response.status(), reqwest::StatusCode::CREATED);
+        let receipt: Value = response.json().await.unwrap();
+        assert_eq!(receipt["id"], id);
+        assert_eq!(receipt["bindingGeneration"], 1);
+        assert_eq!(receipt["certificateSha256"], crate::settings::certificate_fingerprint(pem).unwrap());
+        assert!(receipt.get("identityBundleToken").is_none());
     }
     let (_old_tx, mut old) = hello(&f, "one", "tls-one").await.unwrap();
     assert!(matches!(

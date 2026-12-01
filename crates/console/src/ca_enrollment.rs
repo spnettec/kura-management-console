@@ -10,7 +10,6 @@ use std::{collections::HashSet, sync::Arc};
 use uuid::Uuid;
 
 pub(crate) const MAX_ENTRIES: usize = 32;
-pub(crate) const MAX_BODY: usize = 2 * 1024 * 1024;
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]

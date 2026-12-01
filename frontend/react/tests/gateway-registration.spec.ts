@@ -35,7 +35,10 @@ async function prepare(page: Page) {
   return dialog;
 }
 test("registration requires reviewed material and explicit bilingual confirmation",async({page})=>{
-  const f=await open(page);const d=await prepare(page);
+  const f=await open(page);
+  await expect(page.getByText("批量登记网关", { exact: true })).toHaveCount(0);
+  await expect(page.getByText("批量证书签发交接", { exact: true })).toHaveCount(0);
+  const d=await prepare(page);
   await d.getByLabel("显示名称",{exact:true}).fill("Changed");
   await expect(d.getByRole("button",{name:"确认登记",exact:true})).toBeDisabled();
   await d.getByLabel("显示名称",{exact:true}).fill("网关 Gateway");
