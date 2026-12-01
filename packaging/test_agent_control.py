@@ -79,7 +79,20 @@ class NativeAgentBridgeTests(unittest.TestCase):
         self.current.update(permission='PENDING',requestId=str(uuid.uuid4()))
         with self.assertRaisesRegex(RuntimeError,'original pending'):self.control.request('complete',self.operation,self.initial)
         self.current['requestId']=self.operation
-        self.assertEqual(self.control.request('complete',self.operation,self.initial),self.result)
+        with self.services():
+            self.assertEqual(self.control.request('complete',self.operation,self.initial),self.result)
+
+    def test_original_completion_rechecks_stop_after_overview(self):
+        self.current.update(permission='PENDING',requestId=self.operation,readiness='REFUSED')
+        with self.services():
+            self.assertTrue(self.control.overview()['allStopped'])
+        for raw in [self.observation(active=True),self.observation(connections=1),self.observation().replace('Job=','Job=123')]:
+            with self.subTest(observation=raw):
+                self.calls.clear()
+                with self.services(raw),self.assertRaisesRegex(RuntimeError,'stopped original services'):
+                    self.control.request('complete',self.operation,self.initial)
+                self.assertEqual(self.calls,[('inspect',())])
+                self.assertEqual(self.control.request('status',self.operation,self.initial),self.result)
 
     def test_damaged_public_inspection_never_becomes_a_ready_installation(self):
         for key,value in [('schemaVersion',True),('nativeUid',True),('controlGid',0),('sourceManifestSha256','bad'),

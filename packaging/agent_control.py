@@ -153,10 +153,12 @@ class AgentControl:
                   'status':'kura-remote-switch-status'}
         if action not in commands:raise RuntimeError('Fixed native agent action required')
         if action=='authorize':
-            if current['permission']!='NONE' or current['readiness']!='READY' or not self.stopped(self.services()):
-                raise RuntimeError('Explicit stopped original services and an ungranted native profile required')
+            if current['permission']!='NONE' or current['readiness']!='READY':
+                raise RuntimeError('An ungranted, ready native profile is required')
         elif action=='complete' and (current['permission']!='PENDING' or current['requestId']!=operation):
             raise RuntimeError('Only the original pending native grant may be completed')
+        if action in ('authorize','complete') and not self.stopped(self.services()):
+            raise RuntimeError('Explicit stopped original services required')
         value=self.invoke(commands[action],'--request-id',operation,'--initialization-id',initialization)
         common={'schemaVersion','requestId','state','unitStarted','remoteEnabled','replayed'}
         fields=common|{'currentReadiness','canControl'} if isinstance(value,dict) and value.get('state')=='APPLIED' else common
