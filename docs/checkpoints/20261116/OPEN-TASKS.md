@@ -1,3 +1,7 @@
+## 2026-12-01 当前 G021 实装及 G022 生成复验
+
+G021 在新 Debian 13 ARM64 Root `58:257` 的正式 Core、Cloud 和独立 ARM64 Equinox 上通过 27 项实际 OSGi LDAP 查询，以及 5 个真实 Config Admin 配置创建、读取和移除周期。G022 修复 Python 可选字段生成及 PLC4Net Modbus 模型漂移，三个非 Java Maven Invoker 通过，.NET 1,166 项测试通过，11 个 NuGet 包通过指纹核对，KNX 和 OPC UA 可选生成 reactor 34 个模块通过。Go build 通过，默认 vet 31 条，实际 Apache 对照同样出现其中 30 条。KNX 当前官方数据产生四份文件差异，涉及既有枚举值。Go vet 与 KNX 数据兼容性仍为内部待办，父项累计 **1/12**。[本轮现场、提交、制品和退出码](../20261201/g021-g022-current.md)。
+
 ## 2026-12-01 父项 #2 本版实装验收通过
 
 本版单网关方案 A 在新 Parallels Root `64512:2` 通过 GWT 后端生成首装与续期两个 CSR、独立 CA 签发、真实中心单台登记与续期、GWT 暂存和原编号回执链。真实 Agent mTLS 两次上线，代际 1 和 2 均 `online=true`、`kuraAvailable=true`。两进程保持。客户端信任根默认双人审批、历史策略和退役写入入口已核证。当前父项累计 **1/12**；四网关当前候选部署终验仍待完成。[本轮联合实证](../20261201/client-ca-release-acceptance.md)。
