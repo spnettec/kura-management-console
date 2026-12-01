@@ -26,3 +26,5 @@ YOFC-IOT 源码为 `60d5ec26858b2ce352922cefa10beea72873b248`。该验证覆盖�
 实际制品保存在工作区 `.management-restart-20261201/g022-knx-stable-r25/artifacts/`，编译和验收原始日志保留在同一现场。只清理一份与已提交测试逐字节相同且无消费者的临时副本，目录减少 4 KiB，宿主实测可用空间增加 4 KiB。 [磁盘数据](knx-compatibility-r25/disk-accounting.tsv)
 
 本轮补齐父项 #10 的 KNX 兼容性证据。默认 Go vet 的 30 条诊断仍属该父项内部待办。全目标累计 **1/12**。后续沿原台账继续处理默认 vet，并在正式配对发行时使用该 PLC4X 提交。 [G021/G022 前次检查点](g021-g022-current.md) · [R24 四网关部署](current-release-e2e-r24.md)
+
+R26 修复两个移位诊断和一个不可达诊断，当前默认 vet 保留 27 条既有签名诊断。 [R26 当前证据](go-vet-current.md)

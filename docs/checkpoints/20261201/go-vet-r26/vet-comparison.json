@@ -1,0 +1,37 @@
+{
+  "baseline": 30,
+  "currentDefault": 27,
+  "defaultExit": 1,
+  "remainingAnalyzer": "stdmethods",
+  "separatelyRunStdmethodsOutputMatchesDefault": true,
+  "otherAnalyzersExit": 0,
+  "untouchedDiagnosticFiles": [
+    "spi/transports/mocks_test.go",
+    "spi/utils/ReadBuffer.go",
+    "spi/utils/ReadBufferByteBased.go",
+    "spi/utils/ReadBufferJsonBased.go",
+    "spi/utils/ReadBufferXmlBased.go",
+    "spi/utils/WriteBuffer.go",
+    "spi/utils/WriteBufferBoxBased.go",
+    "spi/utils/WriteBufferByteBased.go",
+    "spi/utils/WriteBufferJsonBased.go",
+    "spi/utils/WriteBufferXmlBased.go",
+    "spi/utils/mocks_test.go",
+    "spi/values/WriteBufferPlcValueBased.go",
+    "spi/values/mocks_test.go"
+  ],
+  "removed": [
+    {
+      "file": "protocols/cbus/readwrite/model/MeasurementDataChannelMeasurementData.go",
+      "diagnostic": "m.GetMsb() (8 bits) too small for shift of 8"
+    },
+    {
+      "file": "protocols/cbus/readwrite/model/MeasurementDataChannelMeasurementData.go",
+      "diagnostic": "msb (8 bits) too small for shift of 8"
+    },
+    {
+      "file": "protocols/knxnetip/readwrite/model/KnxProperty.go",
+      "diagnostic": "unreachable code"
+    }
+  ]
+}

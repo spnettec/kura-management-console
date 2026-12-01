@@ -1,0 +1,8 @@
+--- FAIL: TestMeasurementDataPreservesBothOctets (0.00s)
+    --- FAIL: TestMeasurementDataPreservesBothOctets/mixed_octets (0.00s)
+        MeasurementDataChannelMeasurementData_test.go:49: raw = 52, measured = 1040; want 4660, 93200
+    --- FAIL: TestMeasurementDataPreservesBothOctets/all_ones_with_signed_multiplier (0.00s)
+        MeasurementDataChannelMeasurementData_test.go:49: raw = 255, measured = -5100; want 65535, -1.3107e+06
+FAIL
+FAIL	github.com/apache/plc4x/plc4go/protocols/cbus/readwrite/model	0.364s
+FAIL
