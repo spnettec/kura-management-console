@@ -1,0 +1,22 @@
+{
+  "phase": "boundary",
+  "attempt": "1",
+  "mutations": [
+    {
+      "method": "listArchives"
+    },
+    {
+      "method": "createBackup"
+    },
+    {
+      "method": "getOperation"
+    }
+  ],
+  "keyFingerprint": "e69ef746b8d6a172ccb3f147bd843e46756e167004aa5759d88e4fee77c867b8",
+  "blockedOriginal": {
+    "id": "cc67a014-b5b3-4612-9a80-ee485101ea1a",
+    "http": 200,
+    "didNotSucceed": true
+  },
+  "pass": true
+}
