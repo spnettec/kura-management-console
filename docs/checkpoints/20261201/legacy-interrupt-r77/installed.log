@@ -1,0 +1,27 @@
+Selecting previously unselected package kura-management-agent.
+(Reading database ... 15547 files and directories currently installed.)
+Preparing to unpack .../artifacts/agent.deb ...
+Unpacking kura-management-agent (0.1.0~r76.1.e6a1a92-1) ...
+Setting up kura-management-agent (0.1.0~r76.1.e6a1a92-1) ...
+Local agent started without identity; remote management remains disabled.
+active
+(Reading database ... 15576 files and directories currently installed.)
+Preparing to unpack .../kura-management-agent_0.1.0~r77.1.c791387-1_arm64.deb ...
+Unpacking kura-management-agent (0.1.0~r77.1.c791387-1) over (0.1.0~r76.1.e6a1a92-1) ...
+Setting up kura-management-agent (0.1.0~r77.1.c791387-1) ...
+Retained settings and remote decision; use explicit activate after maintenance.
+Agent setup completed: check
+Agent setup completed: check
+Agent setup refused: Interrupted identity installation: preserve the original local backup
+current_check_rc=1
+Job for kura-management-agent.service failed because the control process exited with error code.
+See "systemctl status kura-management-agent.service" and "journalctl -xeu kura-management-agent.service" for details.
+systemd_start_rc=1
+MainPID=0
+Result=exit-code
+ExecStartPre={ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 -I /usr/lib/kura-management-agent/setup.py check ; ignore_errors=no ; start_time=[Wed 2026-12-02 07:09:26 CST] ; stop_time=[Wed 2026-12-02 07:09:26 CST] ; pid=2615 ; code=exited ; status=1 }
+Dec 02 07:09:26 yofc-legacy-interrupt-r77-20261202 python3[2615]: Agent setup refused: Interrupted identity installation: preserve the original local backup
+/etc/kura-management-agent/agent.env: OK
+/etc/kura-management-agent/local-enrollment-before.env: OK
+961816b29366905c5cbfa99437aac65122686d5322cdd6ec03cb28fb1edc89b5  .management-restart-20261201/legacy-bundle-r76/artifacts/agent.deb
+faeac2eb3ee7b4bfcaf0f0e9a953876d8f16f7fca08ea7ac109350a791b37680  /var/tmp/r77/agent/kura-management-agent_0.1.0~r77.1.c791387-1_arm64.deb
