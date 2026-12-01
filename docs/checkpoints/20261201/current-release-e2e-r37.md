@@ -16,6 +16,9 @@ ARM64 Rust Agent 用已安装的固定 Rust 1.95 工具链重新构建，ELF 与
 
 三台 Debian 的 Rust/React 中心同屏显示 Online、Connected，中心 API 和独立 PostgreSQL 逐行匹配三份叶证书。三个连接纪元、CSR 原号和 SPKI 互不相同。停放后的实装只读复查确认三台 Java Main 均持写租约，NetworkManager 与 Agent 继续运行。 [同屏截图](release-r37/orb-three/three-gateways-console.png) · [实际 PostgreSQL](release-r37/orb-three/postgres-current.csv) · [原申请号和 SPKI](release-r37/orb-three/requests-and-spki.tsv) · [停放后进程](release-r37/orb-three/orb-three-post-parking-runtime.txt)
 
+
+三台 Debian 分别在实际中心界面发出状态查询、快照列表和网络状态读取，九笔新任务均返回 HTTP 202，中心和独立 PostgreSQL 均按原号记录 `SUCCEEDED`。每台快照列表返回三项，网络检查均返回两个接口、修订号 0、无活动事务，当前远程写入关闭。本机 NetworkManager 设备状态另行留证。首次观察器未在浏览器 TLS 信任范围内轮询，原任务已成功。旧测试会话已从正式入口撤销并验证返回 401。第二次完成九笔中的前六笔回读，观察器退出阶段失败。改用同一浏览器会话内验签的读取和退出接口，保留六个原号回读并返回 0，随后三笔网络读取也返回 0。 [状态与快照回执](release-r37/orb-three/gui-read-task-receipts.jsonl) · [网络回执](release-r37/orb-three/gui-network-read-receipts.jsonl) · [网络任务数据库原行](release-r37/orb-three/gui-network-tasks-postgres.csv) · [命令退出码](release-r37/orb-three/gui-read-tasks-exit-codes.tsv)
+
 第四台为新 Ubuntu 26.04.1 ARM64 Parallels，使用独立系统盘和网卡。第一次在安装器默认地域镜像探测停留。原系统盘尚未分区，来宾已证明官方 HTTPS ARM64 源返回 HTTP 200。重新校验官方 ISO，经正常关机后只对该 VM 切换为显式官方 HTTPS 源的自动安装介质。复验进入实际分区、解包和内核安装。后续须完成关机基线还原、正式装机和独立新 CSR，随后核对四条中心和数据库终验并生成 HTML、PPTX。 [包源及磁盘截图](release-r37/parallels-pre-retry-disk.png) · [重制 ISO 指纹](release-r37/parallels-iso-https.sha256) · [写入新系统](release-r37/parallels-https-live-2318.png)
 
 后两台 Debian 的 153 份系统依赖用当前签名 APT 索引逐一核对后预取。清理已完成复制且无消费者的两份中间归档和两份临时索引，目录减少 278,024 KiB，宿主即时可用空间增加 277,948 KiB。旧验收闲置资源正常停放，保留 VM、快照、卷及未决证据。 [依赖摘要](release-r37/debian-dependency-prefetch.sha256) · [目录和宿主磁盘](release-r37/apt-prefetch-disk.tsv) · [停放清单](r37-fixture-parking.md)
