@@ -37,6 +37,12 @@
   </section>
   <section aria-labelledby="legacyCsrTitle"><h2 id="legacyCsrTitle"></h2>
     <button type="button" id="legacyCsrDownload"></button>
+    <label><span id="legacyEndpointLabel"></span><input id="legacyEndpoint" type="url"></label>
+    <label><span id="legacyCaLabel"></span><input id="legacyCa" type="file" accept=".pem,.crt,.cer"></label>
+    <label><span id="legacyCertLabel"></span><input id="legacyCert" type="file" accept=".pem,.crt,.cer"></label>
+    <button type="button" id="legacyReview"></button>
+    <label><input id="legacyConfirm" type="checkbox" disabled><span id="legacyConfirmLabel"></span></label>
+    <button type="button" id="legacyActivate" disabled></button>
     <p id="legacyCsrResult" role="status"></p>
   </section>
   <section id="dockerActions" hidden><h2 id="dockerTitle"></h2><p id="dockerHelp"></p>

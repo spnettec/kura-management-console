@@ -11,6 +11,7 @@ from pathlib import Path
 import re
 import stat
 import subprocess
+import tempfile
 import uuid
 from setup import Setup
 
@@ -91,6 +92,46 @@ class AgentControl:
             raise RuntimeError('Original CSR public key differs')
         return {'gatewayId':record['gatewayId'],'csrPem':pem.decode('ascii'),
                 'csrSha256':hashlib.sha256(pem).hexdigest()}
+
+    def signed_legacy_certificate(self, request, *, apply):
+        if not isinstance(request, dict) or set(request) != {'csrSha256','endpoint','caPem','certPem'}:
+            raise RuntimeError('Expected original CSR and public certificate pair')
+        original = self.legacy_csr()
+        if request['csrSha256'] != original['csrSha256']:
+            raise RuntimeError('Original request changed')
+        endpoint = request['endpoint']
+        if not isinstance(endpoint,str) or len(endpoint)>2048 or not re.fullmatch(r'https://[A-Za-z0-9.:\[\]-]+/?',endpoint):
+            raise RuntimeError('HTTPS endpoint required')
+        with tempfile.TemporaryDirectory(prefix='kura-legacy-public-') as temp:
+            files = {}
+            for name in ('caPem','certPem'):
+                text = request[name]
+                if not isinstance(text,str) or len(text)>65536:
+                    raise RuntimeError('Public certificate required')
+                raw = text.replace('\r\n','\n').strip().encode('ascii') + b'\n'
+                parsed = subprocess.run(['/usr/bin/openssl','x509','-outform','PEM'],input=raw,
+                                        env=ENV,capture_output=True,check=True,timeout=5)
+                if parsed.stdout != raw:
+                    raise RuntimeError('One public PEM certificate per file required')
+                files[name] = Path(temp)/name
+                files[name].write_bytes(raw)
+            def run(*args, data=None):
+                return subprocess.run(args,input=data,env=ENV,capture_output=True,check=True,timeout=15).stdout
+            run('/usr/bin/openssl','verify','-purpose','sslclient','-CAfile',files['caPem'],files['certPem'])
+            key = run('/usr/bin/openssl','x509','-in',files['certPem'],'-pubkey','-noout')
+            if key != run('/usr/bin/openssl','req','-pubkey','-noout',data=original['csrPem'].encode()):
+                raise RuntimeError('Signed certificate differs from original CSR')
+            fingerprint = hashlib.sha256(run('/usr/bin/openssl','x509','-in',files['certPem'],'-outform','DER')).hexdigest()
+            if apply:
+                if self.setup.root != Path('/'):
+                    raise RuntimeError('Installed gateway required')
+                run('/usr/sbin/kura-agent-setup','activate-pending-certificate','--expected-csr-sha256',
+                    original['csrSha256'],'--endpoint',endpoint,'--ca',files['caPem'],'--cert',files['certPem'])
+                installed = self.protected('/etc/kura-management-agent/agent.pem',modes=(0o600,),limit=65536)
+                if installed != files['certPem'].read_bytes():
+                    raise RuntimeError('Installed certificate readback differs')
+            return {'gatewayId':original['gatewayId'],'csrSha256':original['csrSha256'],
+                    'fingerprint':fingerprint,'endpoint':endpoint,'installed':apply}
 
     def verify(self):
         if self.protected(SHARE+'package-v2')!=b'kura-management-agent-v2\n':

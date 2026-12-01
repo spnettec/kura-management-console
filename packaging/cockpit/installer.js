@@ -70,7 +70,7 @@
     'dockerRefresh','dockerImage','dockerArchive','dockerUpload','dockerImport','dockerVerifyImport','dockerName','dockerHttp','dockerGrpc','dockerDeploy','dockerObserve','dockerStatus',
     'dockerFreeze','dockerStop','dockerResume','dockerUpgrade','dockerMaintenanceObserve','dockerVerifyStarted',
     'nativeRefresh','nativePackage','nativeFile','nativeUpload','nativeApprove','nativeInstall','nativeObserve','nativeRetire','nativeVerify','nativeFinalize','nativeFinish',
-    'agentRefresh','agentApprove','agentGrant','agentObserve','agentComplete','legacyCsrDownload'];
+    'agentRefresh','agentApprove','agentGrant','agentObserve','agentComplete','legacyCsrDownload','legacyReview','legacyActivate','legacyEndpoint','legacyCa','legacyCert','legacyConfirm'];
   const nativeUi=window.yofcNativePackages({invoke,action:fn=>action(async()=>{await fn();$('message').textContent='';}),getLanguage:()=>language,getBusy:()=>busy,
     onInstalled:()=>{clear();retireObservation();$('service').textContent='';}});
   const agentUi=window.yofcAgentControl({invoke,action:fn=>action(async()=>{await fn();$('message').textContent='';}),getLanguage:()=>language,getBusy:()=>busy});
@@ -122,10 +122,11 @@
       });
     },1000);
   }
-  async function invoke(action, args) {
+  async function invoke(action, args, input) {
     if (!window.cockpit) throw new Error('host');
-    const output = await window.cockpit.spawn(['/usr/bin/python3', '/usr/lib/kura-management-console/installer.py', action, ...args], {superuser:'require', err:'message'});
-    return JSON.parse(output);
+    const process = window.cockpit.spawn(['/usr/bin/python3', '/usr/lib/kura-management-console/installer.py', action, ...args], {superuser:'require', err:'message'});
+    if (input !== undefined) process.input(JSON.stringify(input));
+    return JSON.parse(await process);
   }
   async function action(fn) {
     if (busy) return;
