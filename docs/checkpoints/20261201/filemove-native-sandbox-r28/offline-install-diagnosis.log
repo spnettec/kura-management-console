@@ -1,0 +1,12 @@
+kura-core absent
+kura-deployment absent
+ssh not-installed
+openssh-server installed
+ssh:
+  Installed: (none)
+  Candidate: 1:10.0p1-7+deb13u4
+  Version table:
+     1:10.0p1-7+deb13u4 500
+        500 http://deb.debian.org/debian trixie/main arm64 Packages
+     1:10.0p1-7+deb13u2 500
+        500 http://deb.debian.org/debian-security trixie-security/main arm64 Packages

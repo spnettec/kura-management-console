@@ -1,0 +1,32 @@
+Stage=sandbox Root=1048640:11054315 Job=28862701197209
+MainPID=2416
+ControlGroup=/system.slice/kura-filemove.service
+CapabilityBoundingSet=
+AmbientCapabilities=
+ReadWritePaths=/opt/eclipse/kura-deployment-files /opt/eclipse/kura-filemove-state /opt/eclipse/kura-filemove-source-receipts
+InaccessiblePaths=-/etc/kura -/var/lib/kura-key-service -/var/lib/kura-key-recovery -/var/lib/kura-clock-broker -/var/lib/kura-reboot-broker -/var/lib/kura-management-agent -/var/lib/kura-management-agent-native -/run/kura-key-service -/opt/eclipse/kura
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectHome=yes
+ProtectSystem=strict
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX
+FragmentPath=/usr/lib/systemd/system/kura-filemove.service
+DropInPaths=
+Uid:	0	0	0	0
+CapInh:	0000000000000000
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	0000000000000000
+CapAmb:	0000000000000000
+NoNewPrivs:	1
+Seccomp:	2
+Seccomp_filters:	14
+actor mount / / ro,nosuid,relatime
+actor mount /dev / ro,nosuid,noexec
+actor mount /etc/kura /systemd/inaccessible/dir ro,nosuid,nodev,noexec,relatime
+actor mount /opt/eclipse/kura-deployment-files /opt/eclipse/kura-deployment-files rw,nosuid,relatime
+actor mount /opt/eclipse/kura-filemove-source-receipts /opt/eclipse/kura-filemove-source-receipts rw,nosuid,relatime
+actor mount /opt/eclipse/kura-filemove-state /opt/eclipse/kura-filemove-state rw,nosuid,relatime
+actor mount /opt/eclipse/kura_6.0.0-SNAPSHOT_linux /systemd/inaccessible/dir ro,nosuid,nodev,noexec,relatime
+actor mount /var/lib/kura-key-service /systemd/inaccessible/dir ro,nosuid,nodev,noexec,relatime

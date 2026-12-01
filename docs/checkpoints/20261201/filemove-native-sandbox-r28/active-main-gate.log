@@ -1,0 +1,19 @@
+Stage=active-main-gate Root=1048640:11054315 Job=28862701197209
+Name:	java
+held writer lease PID=2277 UID=996 startTicks=37171041 boot=0a772a86-c508-404d-8e6a-5f2abbf021ce inode=828
+legal Main PID=2277 UID=996 absent Agent
+(Reading database ... 11422 files and directories currently installed.)
+Removing kura-deployment (2.0.0+api2~git20261201114423.be44884-1) ...
+Deployment Main maintenance: the installed Main must be inactive before changing Deployment code
+dpkg: error processing package kura-deployment (--remove):
+ installed kura-deployment package pre-removal script subprocess returned error exit status 1
+Errors were encountered while processing:
+ kura-deployment
+active Main dpkg remove exit=1
+Deployment Main maintenance: the installed Main must be inactive before changing Deployment code
+/opt/eclipse/kura/siblings/deployment/4s/org.eclipse.kura.core.deployment-2.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/siblings/deployment/5s/org.eclipse.kura.hook.file.move.provider-2.0.0-SNAPSHOT.jar: OK
+/usr/libexec/kura-filemove/broker.py: OK
+/usr/libexec/kura-filemove/main_maintenance.py: OK
+/usr/lib/systemd/system/kura-filemove.socket: OK
+/usr/lib/systemd/system/kura-filemove.service: OK
