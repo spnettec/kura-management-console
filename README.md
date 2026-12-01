@@ -32,6 +32,8 @@ kura-management-console/
 
 ## 构建与运行
 
+中心停机维护期间可从独立 HTTPS 页面执行 [PostgreSQL 备份与恢复](docs/database-recovery.md)。
+
 ```bash
 # 服务端（Rust 1.95，见 rust-toolchain.toml）
 cargo build --release --workspace --locked
