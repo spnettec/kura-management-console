@@ -1,0 +1,45 @@
+Stage=execute Root=1048640:11058601 Job=30668993426267
+s "88e99527a149d7cef0b58a346b0ed1c8"
+Name:	java
+held writer lease PID=481 UID=996 startTicks=37264251 boot=0a772a86-c508-404d-8e6a-5f2abbf021ce inode=203
+legal Main PID=481 UID=996 absent Agent
+REFUSED early-verifier java.io.IOException: SystemUpdate verifier requires the original successful update and an unused claim
+OK update
+OK verify
+update JOB=30668993426267
+update JOB=30668993426267
+Name:	update.sh
+PPid:	481
+Uid:	996	996	996	996
+CapInh:	0000000000000000
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	0000000000000400
+CapAmb:	0000000000000000
+NoNewPrivs:	1
+1048640:11059937 1 996:995 600 52 2026-12-01 13:55:27.176933908 +0000
+f49aeb2b553603b2468bf1c585902235485152968410c6a4eef389fa4ac6fdef
+1048640:11059939 1 996:995 600 52 2026-12-01 13:55:27.185933965 +0000
+f49aeb2b553603b2468bf1c585902235485152968410c6a4eef389fa4ac6fdef
+verify JOB=30668993426267
+verify JOB=30668993426267
+Name:	verify.sh
+PPid:	481
+Uid:	996	996	996	996
+CapInh:	0000000000000000
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	0000000000000400
+CapAmb:	0000000000000000
+NoNewPrivs:	1
+1048640:11059943 1 996:995 600 52 2026-12-01 13:55:28.196940450 +0000
+f49aeb2b553603b2468bf1c585902235485152968410c6a4eef389fa4ac6fdef
+1048640:11059945 1 996:995 600 52 2026-12-01 13:55:28.201940482 +0000
+f49aeb2b553603b2468bf1c585902235485152968410c6a4eef389fa4ac6fdef
+REFUSED duplicate java.io.IOException: SystemUpdate already has an original dispatch claim
+/opt/eclipse/kura/data/system-update-r30/verification/.execution-8f62a06a-7baa-4daa-b8bd-f161524ef1f6-update.sh.claim: OK
+/opt/eclipse/kura/data/system-update-r30/verification/.execution-8f62a06a-7baa-4daa-b8bd-f161524ef1f6-update.sh.success: OK
+/opt/eclipse/kura/data/system-update-r30/verification/.execution-8f62a06a-7baa-4daa-b8bd-f161524ef1f6-verify.sh.claim: OK
+/opt/eclipse/kura/data/system-update-r30/verification/.execution-8f62a06a-7baa-4daa-b8bd-f161524ef1f6-verify.sh.success: OK
+/opt/eclipse/kura/data/system-update-r30/update-witness.txt: OK
+/opt/eclipse/kura/data/system-update-r30/verify-witness.txt: OK
