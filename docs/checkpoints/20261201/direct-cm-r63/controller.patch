@@ -1,0 +1,18 @@
+diff --git a/kura-osgi-tests/src/test/java/org/eclipse/kura/testing/ConfigurationServiceRuntimeIT.java b/kura-osgi-tests/src/test/java/org/eclipse/kura/testing/ConfigurationServiceRuntimeIT.java
+index 414358f9fa..1f63daf499 100644
+--- a/kura-osgi-tests/src/test/java/org/eclipse/kura/testing/ConfigurationServiceRuntimeIT.java
++++ b/kura-osgi-tests/src/test/java/org/eclipse/kura/testing/ConfigurationServiceRuntimeIT.java
+@@ -109,0 +110,5 @@ class ConfigurationServiceRuntimeIT {
++    @Test
++    void directWriterOwnership(EquinoxRuntime runtime) throws Exception {
++        runScenario("directWriterOwnership", runtime);
++    }
++
+@@ -148,0 +154,7 @@ class ConfigurationServiceRuntimeIT {
++                if ("directWriterOwnership".equals(name)) {
++                    var writer = runtime.install(Path.of(System.getenv("R63_ROOT"), "control", "writer.jar"));
++                    writer.start();
++                    writer.loadClass("test.r63.DirectWriter").getMethod("run", BundleContext.class, String.class)
++                            .invoke(null, writer.getBundleContext(), COMPONENT);
++                    return;
++                }
