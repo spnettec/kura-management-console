@@ -1,0 +1,7 @@
+{
+  "phase": "csr",
+  "attempt": "first",
+  "success": false,
+  "error": "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  locator('input[autocomplete=new-password]:visible')\nExpected: 2\nReceived: 0\nTimeout:  18000ms\n\nCall log:\n  - Expect \"toHaveCount\" locator('input[autocomplete=new-password]:visible') with timeout 18000ms\n  - waiting for locator('input[autocomplete=new-password]:visible')\n    40 × locator resolved to 0 elements\n       - unexpected value \"0\"\n\n    at captureRawStack (WORKSPACE/kura-management-console/frontend/react/node_modules/playwright-core/lib/coreBundle.js:9282:17)\n    at callMatcherAsStep (WORKSPACE/kura-management-console/frontend/react/node_modules/playwright/lib/matchers/expect.js:13316:57)\n    at Object.toHaveCount (WORKSPACE/kura-management-console/frontend/react/node_modules/playwright/lib/matchers/expect.js:13308:23)\n    at login (WORKSPACE/.management-restart-20261201/gwt-center-address-r54/control/address-browser.mjs:78:31)\n    at async csr (WORKSPACE/.management-restart-20261201/gwt-center-address-r54/control/address-browser.mjs:100:5)\n    at async file://WORKSPACE/.management-restart-20261201/gwt-center-address-r54/control/address-browser.mjs:214:9",
+  "requests": []
+}

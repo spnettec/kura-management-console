@@ -1,0 +1,19 @@
+{"schemaVersion": 1, "requestId": "1f56eb87-1de2-4b44-a2b5-41baabae31af", "initialized": true, "created": true, "remoteEnabled": false, "unitStarted": false}
+{"schemaVersion": 1, "requestId": "649c2af1-e688-4b5b-9532-a0df91f1e9de", "state": "APPLIED", "unitStarted": false, "kuraUid": 995, "currentReadiness": "READY", "remoteEnabled": false, "replayed": false}
+{"schemaVersion": 1, "requestId": "74c3a7be-c0b4-47e1-9a29-faa6e1169cf2", "state": "APPLIED", "currentReadiness": "READY", "remoteEnabled": false, "unitStarted": false, "replayed": false}
+{"schemaVersion": 1, "requestId": "770da04d-dbb4-4d51-a43c-7aa9db871a80", "state": "APPLIED", "currentReadiness": "READY", "canControl": true, "unitStarted": false, "remoteEnabled": false, "replayed": false}
+AGENT_REMOTE_ENABLED=0
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-management-agent-enrollment.socket' → '/usr/lib/systemd/system/kura-management-agent-enrollment.socket'.
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-management-enrollment-reader.socket' → '/usr/lib/systemd/system/kura-management-enrollment-reader.socket'.
+PID=12857 executable=/usr/lib/jvm/java-21-openjdk-arm64/bin/java
+Uid:	995	995	995	995
+CapEff:	0000000000000400
+NoNewPrivs:	1
+PID=12869 executable=/usr/bin/yofc-management-agent
+Uid:	500	500	500	500
+CapEff:	0000000000000000
+NoNewPrivs:	1
+active
+active
+active
+LISTEN 0      50     *:443 *:*

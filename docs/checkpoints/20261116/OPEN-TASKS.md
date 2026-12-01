@@ -1,3 +1,7 @@
+## 2026-12-02 R54 实装 GWT 中心地址暂存与冷读
+
+新 Debian 13 ARM64 独立 Root 先装正式 Agent，再装 Core 和 GWT。Kura 生成新 CSR，外部 CA 签回，浏览器实测材料缺失无派发、非 HTTPS 拒绝、合法地址暂存、不同地址覆盖拒绝和原号回读。修正 Agent 单元仅临时启动的夹具设置后，完全关机冷启证实 Main 与 Agent 自启、远程仍关闭。新浏览器只读恢复同一暂存和逐字节相同的公开 CSR。隔离 VM 已正常关机。父项 #7、#9、#12 补证，完整累计 **3/12**。 [现场、失败复核与退出码](../20261201/gwt-center-address-current.md)
+
 ## 2026-12-02 R53 实装 GWT 部署包与快照下载
 
 在独立 Debian 13 ARM64 以四份正式包实装 GWT、Deployment 和 Wires。Chrome 验证本地文件和 URL 安装、25 MiB 上限、竞争返回 429、三个实际 OSGi 包全部 ACTIVE、Wires 下载的 503 与恢复，以及指定 PID 的快照下载。四份 DEB、七个已装 JAR、合法 Main 和 Core READY 回执核对通过。测试 VM 已正常关机。补父项 #7、#12，完整累计 **3/12**。 [实装、失败复核和退出码](../20261201/gwt-file-boundaries-current.md)

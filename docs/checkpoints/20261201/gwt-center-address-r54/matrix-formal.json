@@ -1,0 +1,43 @@
+{
+  "phase": "matrix",
+  "attempt": "formal",
+  "original": "856820ac-c6c7-4bf4-a532-8501a4ea2e49",
+  "partial": {
+    "disabledWithTwoCertificates": true,
+    "stagePresent": false,
+    "dispatches": 0
+  },
+  "invalid": {
+    "input": "http://center-r54.test:18444",
+    "http": 200,
+    "rpcRejected": true,
+    "feedbackVisible": true,
+    "stagePresent": false
+  },
+  "valid": {
+    "http": 200,
+    "endpoint": "https://center-r54.test:18444",
+    "hashes": [
+      "a98d133f790197e9be5922f7edbce46d1f86bad3a8467eb58bb93c744a6f4b57  manifest.json",
+      "5a3a840ff036b3adcd91ce95b0413497acca3d2c770320e815fc14982783d7b4  complete"
+    ]
+  },
+  "replacementDraft": {
+    "bindDisabled": true,
+    "originalBytes": true
+  },
+  "recovered": {
+    "sameRequest": true,
+    "sameStage": true,
+    "endpoint": "https://center-r54.test:18444",
+    "agent": "UNBOUND",
+    "stageAttempts": 3,
+    "bindAttempts": 0
+  },
+  "success": true,
+  "requests": [
+    "stageCertificates",
+    "stageCertificates",
+    "stageCertificates"
+  ]
+}
