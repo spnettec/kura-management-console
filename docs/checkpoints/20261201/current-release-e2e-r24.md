@@ -18,6 +18,12 @@ Docker 中心和独立 PostgreSQL 使用新的网络、容器和专用卷。旧�
 
 三台先装 Agent，再装 Core 和 Networking、GWT、Deployment、Wires。六件均已安装，`dpkg --audit` 为空，loader、桥、两份 API JAR、ELF 与 Core 清单的摘要均核对。正式本地授权完成后，NetworkManager 独立运行，Java Main 使用 `kurad` 并持有写租约，三个 Agent 以 UID 500、零 capability 和 `NoNewPrivs=1` 运行。安装批处理首发因 zsh 保留变量退出，在实际三台上确认未写入后重跑。三台后续的安装退出 1 源自过早观察启动进程，真实 Main 就绪后同 Root 只读复核均退出 0。 [网关 1 实装](release-r24/yofc-r24-gw-1/installed-payloads-and-authorities.txt) · [三台进程样例](release-r24/yofc-r24-gw-3/ready-yofc-r24-gw-3.log) · [命令退出码](release-r24/exit-codes.tsv)
 
+## Ubuntu Parallels 关机基线和实装
+
+新机 `{52d50198-846e-4004-8c83-8f1a5e7a1419}` 的交互安装显示可选代理地址的密码占位符。使用核验过的 Ubuntu 26.04.1 ARM64 官方 ISO 构建独立自动安装介质，限定虚拟网卡和专用系统盘。安装器期间内核包下载有一次自动重试，续传后启动引导配置。SSH 以本次测试专用公钥启用，首次启动只读确认密码登录关闭。引导时 DHCP 短暂上报的地址已经离线，SSH 扫描同时输出版本提示和公钥。改用目标 UUID、网卡、实际连接和控制台公钥指纹联合核验，在同一新系统盘上继续。已完成 VM 正常关机及关机快照 `{2e1bd075-6bae-493f-96d7-8639e6d58ab1}` 的还原，确认仍处关机状态后再启动，Root、文件系统和机器标识相同，boot ID 更新。 [原代理画面](release-r24/four/parallels-r24-after-password-report.png) · [官方 ISO 摘要](release-r24/four/ubuntu-original-iso.sha256) · [衍生介质摘要](release-r24/four/ubuntu-iso-remaster.sha256) · [SSH 核验修复](release-r24/four/parallels-ed25519-probe-recovery.txt) · [安装日志画面](release-r24/four/parallels-installer-curtin-log.png) · [关机快照](release-r24/four/parallels-new-baseline-snapshots.json) · [还原前后](release-r24/four/parallels-before-baseline-guest.txt) · [还原后](release-r24/four/parallels-after-baseline-guest.txt)
+
+Ubuntu 先安装 Agent，再安装 Core 和其余四包。实际安装的六包、loader、桥、两份 API2 JAR、ELF 和 Core 清单均与候选匹配。恢复 HTTPS 返回 200，NetworkManager、Agent 与 Core 均运行，Java Main 持写租约，Agent 生效 capability 为零且 NNP 为 1。Wires Timer 在真实运行时向 Logger 交付了 WireEnvelope。Ubuntu 安装器所配虚拟网卡仍由 systemd-networkd 管理，NetworkManager 服务运行，实际 NM/cloud-init 交接继续按原外部延期。原 GWT 生成新 CSR，外部 CA 签发后中心先登记，再由 GWT 按原请求绑定和启用。 [实装载荷和进程](release-r24/yofc-r24-gw-4/installed-payloads-and-authorities.txt) · [实际中心登记](release-r24/yofc-r24-gw-4/center-single-register.json) · [原绑定](release-r24/yofc-r24-gw-4/gwt-scheme-a-bound.png) · [Wires 交付](release-r24/yofc-r24-gw-4/actual-wires-delivery.txt) · [虚拟网卡核验](release-r24/four/parallels-network-boundary.txt) · [命令退出结果](release-r24/four/exit-codes.tsv)
+
 ## 当前实际上线结果
 
 | 网关 | GWT 原 CSR 申请 | 实际状态 |
@@ -25,8 +31,8 @@ Docker 中心和独立 PostgreSQL 使用新的网络、容器和专用卷。旧�
 | Debian 13 网关 1 | `6ad09b42-b23a-471d-9387-42310915ba93` | `online=true`、`kuraAvailable=true` [中心回读](release-r24/yofc-r24-gw-1/online-yofc-r24-gw-1.json) |
 | Debian 13 网关 2 | `ad407eea-9700-4762-aaed-5b8686d0e7ef` | `online=true`、`kuraAvailable=true` [中心回读](release-r24/yofc-r24-gw-2/online-yofc-r24-gw-2.json) |
 | Debian 13 网关 3 | `b57f7d75-d893-4cf2-873f-621ddd0f9004` | `online=true`、`kuraAvailable=true` [中心回读](release-r24/yofc-r24-gw-3/online-yofc-r24-gw-3.json) |
-| Ubuntu 26.04 Parallels 网关 4 | 待生成 | 测试机已进 Ubuntu 安装器，待完成系统安装、独立关机基线及正式登记。 [实际画面](release-r24/parallels-r24-installer.png) |
+| Ubuntu 26.04.1 Parallels 网关 4 | `f6a7e311-6bc0-41b5-98ab-e63740e03882` | `online=true`、`kuraAvailable=true` [中心回读](release-r24/yofc-r24-gw-4/online-yofc-r24-gw-4.json) |
 
 三个 CSR 自签名通过，每个 CSR 与签回叶的 SPKI 完全一致，三机 SPKI 各自不同。独立 PostgreSQL 三行均为绑定代际 1、各自不同连接纪元，只有公开叶证书登记，均报告上线和 Kura 可用。首台浏览器代理曾指向不存在的测试机名称，在导航前中止，修正后沿同一已装现场生成新 CSR。后续中心只读观察器因 API 未返回连接纪元字段退出，重新读取 API 的实际在线状态，并从实际数据库核对连接纪元。三台中心登记先于 GWT 绑定，中心未收到私钥。 [SPKI](release-r24/distinct-csr-spki.tsv) · [实际 PostgreSQL](release-r24/pg-gateway-readback.csv) · [GWT 绑定截图](release-r24/yofc-r24-gw-1/gwt-scheme-a-bound.png)
 
-当前四网关部署点实际通过 **3/4**。完整父项仍为 **1/12**，仅 #2 单网关方案 A。保留三个运行网关、独立中心和 PostgreSQL、Parallels 新旧现场、各制品与原件。四网关正式终验和最终 HTML、PPTX 待该 Ubuntu 网关按相同合同上线后补齐。
+联合终验实际通过 **4/4**。中心 API 与独立 PostgreSQL 的四个原身份结果一致，四份新 CSR、SPKI、叶证书 SHA-256 和连接纪元各自不同，实际绑定代际均为 1。中心登记仅接收公开叶证书，四台均在线且 Kura 可用。完整父项仍为 **1/12**，仅 #2 单网关方案 A。保存四台运行网关、独立中心和 PostgreSQL、各 VM 基线、制品及原件，继续按父项核证其余运行模式、换版、保留重装、移除和正式发行门禁。 [四台 API 核证](release-r24/four/final-four-gateways.json) · [数据库四行](release-r24/four/pg-final-four.csv) · [中心截图](release-r24/four/four-gateways-console.png) · [HTML 手册](../../manual/e2e-deployment-manual-r24.html) · [PPTX](../../manual/e2e-deployment-manual-r24.pptx) · [手册摘要](release-r24/four/manual-artifacts.sha256) · [失败、修复及复验证据](release-r24/four/verification-notes.md) · [磁盘变化](release-r24/four/final-disk-accounting.tsv)

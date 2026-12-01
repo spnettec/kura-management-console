@@ -1,0 +1,13 @@
+/sys/class/net/enp0s5/address
+Ubuntu Ubuntu 26.04.1 LTS
+architecture arm64
+root 2050:2
+root-filesystem 1b279d99-c17c-42ce-a3c9-dac67435ef98
+machine-id-sha256 3a66c1152a1fcb77354a7409a3a10c2183a3a7a70878477242591331eceef40b
+boot-id 0798b9f0-0388-46be-9b5d-25380db689c0
+user-ssh-password no
+guest-network
+2: enp0s5    inet 10.211.55.12/24 metric 100 brd 10.211.55.255 scope global dynamic enp0s5\       valid_lft 1627sec preferred_lft 1627sec
+default via 10.211.55.1 dev enp0s5 proto dhcp src 10.211.55.12 metric 100
+10.211.55.0/24 dev enp0s5 proto kernel scope link src 10.211.55.12 metric 100
+10.211.55.1 dev enp0s5 proto dhcp scope link src 10.211.55.12 metric 100
