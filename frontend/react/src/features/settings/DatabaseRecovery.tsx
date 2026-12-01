@@ -1,6 +1,6 @@
 import { useEffect, useId, useState, type FormEvent } from "react";
 import { Alert, Button, Card, Space, Typography } from "antd";
-import { ApiError } from "../../api/client";
+import { ApiError, saveBlob } from "../../api/client";
 import { errorText, LanguageSwitcher, useI18n } from "../../i18n/I18n";
 
 type Recovery = { installationId: string; targetDatabase: string | null; maxArchiveBytes: number };
@@ -14,7 +14,7 @@ async function request(token: string, route: string, init?: RequestInit) {
   });
   if (!response.ok) {
     const error = await response.json().catch(() => null);
-    throw new ApiError(error?.code ?? "INTERNAL", response.status);
+    throw new ApiError(error?.error?.code ?? "INTERNAL", response.status);
   }
   return response;
 }
@@ -72,12 +72,7 @@ export function DatabaseRecovery() {
     setBackupDone(false);
     try {
       const response = await request(token, "/backup", { method: "POST" });
-      const url = URL.createObjectURL(await response.blob());
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = "console-database.yofcdb";
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(url), 60_000);
+      saveBlob(await response.blob(), "console-database.yofcdb");
       setBackupDone(true);
     } catch (cause) { setError(cause); }
     finally { setBusy(false); }
