@@ -306,7 +306,10 @@ class NativePackages:
                 if active and active['phase'] != 'STOPPED':
                     return {**self.status(operation), 'rejectedBeforeIntent': True}
                 if not control.supported() and self.setup.path('/usr/bin/yofc-management-console').exists():
-                    return {**self.status(operation), 'rejectedBeforeIntent': True}
+                    try:
+                        control.verify_stopped_legacy(active)
+                    except (OSError, RuntimeError):
+                        return {**self.status(operation), 'rejectedBeforeIntent': True}
                 value['maintenanceOperationId'] = active['operationId'] if active else operation
             value.update(phase='SEALING', sealIntent=True)
             self.save(value)

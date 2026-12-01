@@ -15,6 +15,7 @@ import uuid
 
 CONTROL = '/var/lib/yofc-console-maintenance'
 PROVENANCE = '/usr/share/kura-management-console/local-command-provenance.json'
+LEGACY_UNITS = ('kura-management-console.service', 'kura-management-console@.service')
 
 
 class HostControl:
@@ -250,6 +251,97 @@ class HostControl:
                 value['phase']='FROZEN';self.save(value)
             return value
 
+    def adopt_live_legacy(self, identity):
+        identity = self.identity(identity)
+        with self.locked(), self.locked(writers=True):
+            active = self.active()
+            if active is not None:
+                if active['operationId'] != identity:
+                    raise RuntimeError('Another original maintenance operation is active')
+                return self.journal(identity)
+            if (self.package_hold() is not None or self.unresolved()
+                    or self.read('operations/' + identity + '.json', optional=True) is not None):
+                raise RuntimeError('Retain the original maintenance context')
+            if self.supported() or [item.unit for item in self.participants()] != [LEGACY_UNITS[0]]:
+                raise RuntimeError('Live protocol-0 admission requires the reviewed single legacy service')
+            pin = self.setup.legacy_upgrade_pin()
+            self.setup.verify_legacy_upgrade_pin(pin)
+            before = self.state(self.setup)
+            if before['ActiveState'] != 'active' or before['Job'] or self.stopped(before):
+                raise RuntimeError('The original legacy service must be active and settled')
+            descriptor = self.setup.systemctl('show', self.setup.unit, '-p', 'FragmentPath',
+                                              '-p', 'DropInPaths', '-p', 'InvocationID')
+            invocation = dict(line.split('=', 1) for line in descriptor.stdout.splitlines() if '=' in line)
+            if (invocation.get('FragmentPath') != '/usr/lib/systemd/system/' + LEGACY_UNITS[0]
+                    or invocation.get('DropInPaths') != ''
+                    or not re.fullmatch('[a-f0-9]{32}', invocation.get('InvocationID', ''))
+                    or self.setup.active_process_digest(before['MainPID']) != pin['binarySha256']):
+                raise RuntimeError('Legacy service executable or unit invocation differs')
+            uri = self.setup.settings(runtime=False)['DATABASE_URL']
+            self.setup.verify_legacy_database_process(before['MainPID'], uri)
+            root = self.setup.root.stat()
+            boot = self.setup.path('/proc/sys/kernel/random/boot_id').read_text().strip()
+            self.identity(boot)
+            masks = self.setup.path('/etc/systemd/system')
+            if any((masks / unit).exists() or (masks / unit).is_symlink() for unit in LEGACY_UNITS):
+                raise RuntimeError('Existing persistent console unit override requires review')
+            with self.setup.legacy_database_guard(uri) as verify_guard:
+                if self.state(self.setup) != before:
+                    raise RuntimeError('Legacy service changed while acquiring the PostgreSQL guard')
+                self.setup.verify_legacy_upgrade_pin(pin)
+                value = {'schemaVersion': 1, 'operationId': identity, 'phase': 'ADOPTION_INTENT',
+                         'units': [LEGACY_UNITS[0]], 'stopIntents': {}, 'stopReceipts': {},
+                         'ownedMasks': [], 'offlineLegacy': False, 'legacyLive': pin,
+                         'legacyRoot': {'device': root.st_dev, 'inode': root.st_ino}, 'legacyBootId': boot}
+                self.save(value, new=True)
+                self.write('active.json', {'schemaVersion': 1, 'operationId': identity,
+                                           'phase': 'FROZEN', 'scope': 'native-host'}, new=True)
+                for unit in LEGACY_UNITS:
+                    value['ownedMasks'].append(unit)
+                    self.save(value)
+                    self.setup.systemctl('mask', unit)
+                    if not (masks / unit).is_symlink() or os.readlink(masks / unit) != '/dev/null':
+                        raise RuntimeError('Persistent legacy restart mask is unverified')
+                descriptor = os.open(masks, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+                try:
+                    os.fsync(descriptor)
+                finally:
+                    os.close(descriptor)
+                verify_guard()
+                observed = self.setup.systemctl('show', self.setup.unit, '-p', 'InvocationID')
+                if self.state(self.setup) != before or 'InvocationID=' + invocation['InvocationID'] not in observed.stdout.splitlines():
+                    raise RuntimeError('Legacy service changed before stop; retain the original fence')
+                value['phase'] = 'STOPPING'
+                value['stopIntents'][self.setup.unit] = {'before': before, 'commandWillBeIssued': True,
+                                                        'invocationId': invocation['InvocationID']}
+                self.save(value)
+                returned = self.setup.systemctl('stop', self.setup.unit)
+                after = self.state(self.setup)
+                if returned is None or returned.returncode != 0 or not self.stopped(after):
+                    raise RuntimeError('Legacy stop outcome is UNKNOWN; retain the original intent')
+                verify_guard()
+                value['stopReceipts'][self.setup.unit] = {'state': 'APPLIED', 'commandIssued': True,
+                                                         'returncode': 0, 'after': after,
+                                                         'postgresGuardVerifiedAfterStop': True}
+                value['phase'] = 'STOPPED'
+                self.save(value)
+                return value
+
+    def verify_stopped_legacy(self, value):
+        if value is None or value['phase'] != 'STOPPED' or 'legacyLive' not in value:
+            raise RuntimeError('Original verified protocol-0 stop required')
+        self.setup.verify_legacy_upgrade_pin(value['legacyLive'])
+        root = self.setup.root.stat()
+        if value.get('legacyRoot') != {'device': root.st_dev, 'inode': root.st_ino}:
+            raise RuntimeError('The original protocol-0 Root is required')
+        masks = self.setup.path('/etc/systemd/system')
+        if (value['ownedMasks'] != list(LEGACY_UNITS)
+                or any(not (masks / unit).is_symlink() or os.readlink(masks / unit) != '/dev/null'
+                       for unit in LEGACY_UNITS)
+                or value['stopReceipts'].get(LEGACY_UNITS[0], {}).get('postgresGuardVerifiedAfterStop') is not True):
+            raise RuntimeError('Original protocol-0 stop, database guard and persistent masks are required')
+        self.stopped_participants(value)
+
     def stop(self,identity,require_stopped=False):
         with self.locked(),self.locked(writers=True):
             active=self.active()
@@ -439,11 +531,13 @@ class HostControl:
             if value['ownedMasks'] and value['phase']!='COMPLETE':
                 value['phase']='UNMASKING';self.save(value)
             for unit in value['ownedMasks'] if value['phase']!='COMPLETE' else []:
-                mask=self.setup.path('/run/systemd/system')/unit
-                # Fixed root-owned runtime mask; Setup.path deliberately rejects
-                # symlinks, so inspect it through the trusted parent instead.
-                if mask.is_symlink() and os.readlink(mask)=='/dev/null': self.setup.systemctl('unmask','--runtime',unit)
-                elif mask.exists() or mask.is_symlink(): raise RuntimeError('Maintenance runtime mask changed')
+                persistent = 'legacyLive' in value
+                mask = self.setup.path('/etc/systemd/system' if persistent else '/run/systemd/system') / unit
+                # Setup.path deliberately rejects symlinks; inspect the mask via its trusted parent.
+                if mask.is_symlink() and os.readlink(mask) == '/dev/null':
+                    self.setup.systemctl('unmask', *([] if persistent else ['--runtime']), unit)
+                elif persistent or mask.exists() or mask.is_symlink():
+                    raise RuntimeError('Maintenance mask changed')
             value['verifiedPayload']=payload
             if hold is not None:
                 value['packageInstallOperationId'] = hold['packageOperationId']
@@ -472,6 +566,8 @@ class HostControl:
                     or value['stopIntents'].keys()!=value['stopReceipts'].keys():
                 raise RuntimeError('All original stopped participants and receipts required')
             self.stopped_participants(value)
+            if 'legacyLive' in value:
+                self.verify_stopped_legacy(value)
             self.setup.guard_all_instances()
             hold={'schemaVersion':1,'operationId':identity,'packageOperationId':package_operation,
                   'packageSha256':package['archiveSha256'],'binarySha256':package['binarySha256'],

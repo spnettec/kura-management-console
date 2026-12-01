@@ -1,4 +1,5 @@
 import fcntl
+from contextlib import contextmanager
 import json
 import os
 from pathlib import Path
@@ -60,6 +61,51 @@ class MaintenanceTests(unittest.TestCase):
         self.check.side_effect=RuntimeError('unsettled UNKNOWN task')
         with self.assertRaisesRegex(RuntimeError,'unsettled'):self.control.begin(self.id)
         self.assertIsNone(self.control.active());self.assertEqual(self.stops(),[])
+
+    def test_live_protocol_zero_keeps_unknown_stop_and_persistent_masks(self):
+        masks = self.root / 'etc/systemd/system'
+        masks.mkdir(parents=True)
+        boot = self.root / 'proc/sys/kernel/random/boot_id'
+        boot.parent.mkdir(parents=True)
+        boot.write_text(str(uuid.uuid4()) + '\n')
+        attempts = []
+        pin = {'version': '0.1.0', 'binarySha256': 'a' * 64}
+        original = self.run_command
+
+        def command(argv, **options):
+            if 'InvocationID' in argv:
+                return SimpleNamespace(stdout='FragmentPath=/usr/lib/systemd/system/' + self.setup.unit
+                                       + '\nDropInPaths=\nInvocationID=' + 'a' * 32 + '\n', returncode=0)
+            if argv[1] == 'mask':
+                (masks / argv[2]).symlink_to('/dev/null')
+            return original(argv, **options)
+
+        @contextmanager
+        def guard(uri):
+            def verify():
+                attempts.append(self.active)
+                if not self.active:
+                    raise RuntimeError('The original PostgreSQL guard has disappeared')
+            yield verify
+
+        with patch.object(self.setup, 'run', side_effect=command), \
+                patch.object(self.control, 'supported', return_value=False), \
+                patch.object(self.setup, 'legacy_upgrade_pin', return_value=pin), \
+                patch.object(self.setup, 'verify_legacy_upgrade_pin'), \
+                patch.object(self.setup, 'settings', return_value={'DATABASE_URL': 'postgres://fixture'}), \
+                patch.object(self.setup, 'verify_legacy_database_process'), \
+                patch.object(self.setup, 'active_process_digest', return_value='a' * 64), \
+                patch.object(self.setup, 'legacy_database_guard', side_effect=guard):
+            with self.assertRaisesRegex(RuntimeError, 'guard has disappeared'):
+                self.control.adopt_live_legacy(self.id)
+            observed = self.control.adopt_live_legacy(self.id)
+            self.assertEqual(observed['phase'], 'STOPPING')
+            self.assertEqual(observed['stopReceipts'], {})
+            self.assertEqual(attempts, [True, False])
+            self.assertEqual(len(self.stops()), 1)
+            self.assertTrue((masks / self.setup.unit).is_symlink())
+            with self.assertRaisesRegex(RuntimeError, 'Another original'):
+                self.control.adopt_live_legacy(str(uuid.uuid4()))
 
     def test_live_maintenance_requires_the_original_executable_digest(self):
         self.active_proof.stop()

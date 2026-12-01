@@ -217,7 +217,8 @@ def main():
         'native-overview','native-operation','native-upload-prepare','native-install','native-retire','native-verify','native-finalize',
         'docker-overview','docker-operation','docker-upload-prepare','docker-import','docker-verify-import','docker-deploy','docker-status',
         'docker-maintenance-begin','docker-maintenance-stop','docker-maintenance-resume','docker-maintenance-upgrade','docker-maintenance-verify-start',
-        'maintenance-status','maintenance-begin','maintenance-stop','maintenance-complete','maintenance-cancel','maintenance-cancel-finalize','maintenance-adopt-offline'])
+        'maintenance-status','maintenance-begin','maintenance-stop','maintenance-complete','maintenance-cancel','maintenance-cancel-finalize',
+        'maintenance-adopt-offline','maintenance-adopt-live-v0'])
     parser.add_argument('--instance')
     parser.add_argument('--container')
     parser.add_argument('--port', type=int)
@@ -294,6 +295,7 @@ def main():
             identity=control.identity(args.operation or '')
             if args.action in ['maintenance-begin','maintenance-adopt-offline']:
                 value=control.begin(identity,offline_legacy=args.action=='maintenance-adopt-offline')
+            elif args.action=='maintenance-adopt-live-v0': value=control.adopt_live_legacy(identity)
             elif args.action=='maintenance-stop': value=control.stop(identity)
             elif args.action=='maintenance-cancel': value=control.cancel(identity)
             elif args.action=='maintenance-cancel-finalize': value=control.cancel(identity,finalize_only=True)

@@ -9,11 +9,12 @@ import os
 from pathlib import Path
 import pwd
 import re
+import selectors
 import shutil
 import stat
 import subprocess
 import sys
-from contextlib import nullcontext
+from contextlib import contextmanager, nullcontext
 from urllib.parse import parse_qsl, unquote, urlencode, urlsplit, urlunsplit
 from host_control import HostControl
 
@@ -255,6 +256,89 @@ class Setup:
             unsettled = int(result.stdout.strip() or '0')
         if unsettled:
             raise RuntimeError('Settle queued, running or unknown console tasks before package maintenance')
+
+    def legacy_upgrade_pin(self):
+        path = self.path(CONFIG + '/legacy-upgrade.json')
+        descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        with os.fdopen(descriptor, 'rb') as stream:
+            info = os.fstat(stream.fileno())
+            if not stat.S_ISREG(info.st_mode) or info.st_uid != 0 or info.st_mode & 0o022 or info.st_size > 4096:
+                raise RuntimeError('A root-protected legacy release pin is required')
+            value = json.load(stream)
+        keys = {'schemaVersion', 'contract', 'version', 'binarySha256', 'prermSha256', 'unitSha256'}
+        if (set(value) != keys or type(value['schemaVersion']) is not int or value['schemaVersion'] != 1
+                or value['contract'] != 'v0-schema10' or not isinstance(value['version'], str)
+                or any(not re.fullmatch('[a-f0-9]{64}', value[key])
+                       for key in ('binarySha256', 'prermSha256', 'unitSha256'))):
+            raise RuntimeError('Invalid protocol-0 release pin')
+        return value
+
+    def verify_legacy_upgrade_pin(self, pin):
+        if self.debian_package_state() != (pin['version'], 'installed'):
+            raise RuntimeError('The exact reviewed legacy package must be installed')
+        for key, name in [('binarySha256', BINARY),
+                          ('prermSha256', '/var/lib/dpkg/info/kura-management-console.prerm'),
+                          ('unitSha256', '/usr/lib/systemd/system/' + UNIT)]:
+            path = self.path(name)
+            info = path.lstat()
+            if (not stat.S_ISREG(info.st_mode) or info.st_uid != 0 or info.st_mode & 0o022
+                    or hashlib.sha256(path.read_bytes()).hexdigest() != pin[key]):
+                raise RuntimeError('Installed protocol-0 payload differs from the reviewed release')
+
+    def verify_legacy_database_process(self, pid, uri):
+        if not re.fullmatch('[1-9][0-9]*', pid):
+            raise RuntimeError('Invalid legacy process identity')
+        # The helper emits no environment, and receives only a digest of the URI.
+        code = ("import hashlib,sys; pid,expected=sys.argv[1:]; "
+                "values=[x[13:] for x in open('/proc/'+pid+'/environ','rb').read().split(b'\\0') "
+                "if x.startswith(b'DATABASE_URL=')]; "
+                "sys.exit(len(values)!=1 or hashlib.sha256(values[0]).hexdigest()!=expected)")
+        result = self.run(['/usr/bin/setpriv', '--reuid=' + SERVICE_USER, '--regid=' + SERVICE_USER,
+            '--clear-groups', '--bounding-set=-all', '--inh-caps=-all', '--ambient-caps=-all', '--no-new-privs',
+            '/usr/bin/python3', '-I', '-c', code, pid, hashlib.sha256(uri.encode()).hexdigest()],
+            env={'PATH': '/usr/bin'}, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL, timeout=5)
+        if result.returncode:
+            raise RuntimeError('The running legacy console database configuration differs')
+
+    @contextmanager
+    def legacy_database_guard(self, uri):
+        database, credentials = psql_connection(uri)
+        tables = ('_sqlx_migrations', 'mgmt_users', 'mgmt_sessions', 'mgmt_gateways',
+                  'mgmt_tasks', 'mgmt_events', 'mgmt_audit', 'mgmt_task_crypto')
+        qualified = ', '.join('public.' + table for table in tables)
+        relations = ', '.join("'public." + table + "'::regclass" for table in tables)
+        matching_schema = ' AND '.join(f"to_regclass('{table}')='public.{table}'::regclass" for table in tables)
+        check = f"""SELECT CASE WHEN (SELECT count(*) FROM pg_locks
+                    WHERE pid=pg_backend_pid() AND mode='ShareLock' AND granted AND relation IN ({relations}))
+                   ={len(tables)} AND {matching_schema}
+                   AND (SELECT count(*)=10 AND max(version)=10 AND bool_and(success) FROM public._sqlx_migrations)
+                   AND NOT EXISTS (SELECT 1 FROM public.mgmt_tasks WHERE state IN ('QUEUED','RUNNING','UNKNOWN'))
+                   THEN 'QUIET' ELSE 'BLOCKED' END;"""
+        with subprocess.Popen(['/usr/bin/psql', '-XqAtw', '--set=ON_ERROR_STOP=1', database],
+                env={'PATH': '/usr/bin', 'PGCONNECT_TIMEOUT': '5', **credentials},
+                stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as process:
+            def verify(prefix=''):
+                try:
+                    process.stdin.write((prefix + check + '\n').encode())
+                    process.stdin.flush()
+                    with selectors.DefaultSelector() as ready:
+                        ready.register(process.stdout, selectors.EVENT_READ)
+                        result = os.read(process.stdout.fileno(), 64) if ready.select(9) else b''
+                except OSError:
+                    result = b''
+                if result != b'QUIET\n':
+                    raise RuntimeError('Protocol-0 PostgreSQL write guard or settled task state could not be verified')
+            try:
+                # SHARE blocks writers while allowing the installed old package's read-only check.
+                verify("BEGIN; SET LOCAL statement_timeout='5s'; SET LOCAL lock_timeout='2s'; "
+                       "SET LOCAL idle_in_transaction_session_timeout=0; "
+                       f'LOCK TABLE {qualified} IN SHARE MODE; ')
+                yield verify
+            finally:
+                if process.poll() is None:
+                    process.kill()
+                process.wait()
 
     def init_instance(self, quiet=False):
         """Create only instance directories and marker; configuration remains explicit."""
