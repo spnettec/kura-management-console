@@ -93,6 +93,34 @@ class AgentControl:
         return {'gatewayId':record['gatewayId'],'csrPem':pem.decode('ascii'),
                 'csrSha256':hashlib.sha256(pem).hexdigest()}
 
+    def installed_legacy_certificate(self):
+        if self.protected(SHARE+'package-v1') != b'kura-management-agent-v1\n':
+            raise RuntimeError('Legacy gateway package required')
+        config = '/etc/kura-management-agent/'
+        if any(os.path.lexists(self.setup.path(config+flag)) for flag in ('.identity-installing','.identity-transferring')):
+            raise RuntimeError('Original identity maintenance is incomplete')
+        raw = self.protected(config+'agent.env',modes=(0o600,),limit=65536)
+        fields = {}
+        for line in raw.decode().splitlines():
+            key, _, value = line.partition('=')
+            if key in ('AGENT_GATEWAY_ID','AGENT_CONSOLE_ENDPOINT','AGENT_BINDING_GENERATION'):
+                if key in fields:raise RuntimeError('Ambiguous installed identity')
+                fields[key] = value
+        gateway = fields.get('AGENT_GATEWAY_ID','')
+        endpoint = fields.get('AGENT_CONSOLE_ENDPOINT','')
+        generation = fields.get('AGENT_BINDING_GENERATION','')
+        if (not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,127}',gateway)
+                or not re.fullmatch(r'https://[A-Za-z0-9.:\[\]-]+/?',endpoint)
+                or not re.fullmatch(r'[1-9][0-9]{0,17}',generation)):
+            raise RuntimeError('Installed legacy binding required')
+        cert = self.protected(config+'agent.pem',modes=(0o600,),limit=65536)
+        der = subprocess.run(['/usr/bin/openssl','x509','-outform','DER'],input=cert,env=ENV,
+                             capture_output=True,check=True,timeout=5).stdout
+        if raw != self.protected(config+'agent.env',modes=(0o600,),limit=65536):
+            raise RuntimeError('Installed legacy binding changed during observation')
+        return {'gatewayId':gateway,'endpoint':endpoint,'bindingGeneration':generation,
+                'fingerprint':hashlib.sha256(der).hexdigest()}
+
     def signed_legacy_certificate(self, request, *, apply):
         if not isinstance(request, dict) or set(request) != {'csrSha256','endpoint','caPem','certPem'}:
             raise RuntimeError('Expected original CSR and public certificate pair')
