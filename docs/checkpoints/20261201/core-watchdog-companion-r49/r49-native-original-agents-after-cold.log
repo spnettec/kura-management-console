@@ -1,0 +1,26 @@
+/run/kura-key-service/writers/lease.lock
+root=61:257
+boot=fb0fb24c-488f-4ae7-9f9e-5c778ae05060
+pid=1043 executable=/usr/lib/jvm/java-21-openjdk-arm64/bin/java
+Uid:	995	995	995	995
+CapEff:	0000000000000400
+NoNewPrivs:	1
+pid=1149 executable=/usr/bin/yofc-management-agent
+Uid:	500	500	500	500
+CapEff:	0000000000000000
+NoNewPrivs:	1
+MainPID=1043
+ActiveState=active
+
+MainPID=1149
+ActiveState=active
+
+MainPID=206
+ActiveState=active
+socket 660 500:989 /run/kura-management-agent-runtime/control.sock
+NotifyAccess=main
+FragmentPath=/usr/lib/systemd/system/kura.service
+DropInPaths=/usr/lib/systemd/system/kura.service.d/kura-networking.conf /run/systemd/system/service.d/zzz-lxc-service.conf
+running
+AGENT_REMOTE_ENABLED=0
+{"agentAvailable": true, "kuraAvailable": true, "uptimeSeconds": 9, "version": "0.1.0"}

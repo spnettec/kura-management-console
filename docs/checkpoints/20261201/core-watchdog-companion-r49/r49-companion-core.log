@@ -1,0 +1,44 @@
+/var/lib/kura-management-agent-admin/.source-update-pending.json: OK
+(Reading database ... 24513 files and directories currently installed.)
+Preparing to unpack .../kura-core-r48.deb ...
+Kura private encryption key is ready.
+Upgrading KURA: stopping the running instance; snapshots, deployment packages and keys are preserved.
+Kura private encryption key is ready.
+
+Upgrade install of kura-core (in place). Snapshots, deployment packages (.dp) and security keys are preserved.
+Installing Kura...
+
+Unpacking kura-core (6.0.0+api2~git20261201184506.9b76757-1) over (6.0.0+api2~git20261201183006.9f6e625-1) ...
+iU  kura-core 6.0.0+api2~git20261201184506.9b76757-1
+Core maintenance=72669c33-d062-4505-bf2c-29876412910d
+Setting up kura-core (6.0.0+api2~git20261201184506.9b76757-1) ...
+
+Finished. KURA has been UPGRADED in place at /opt/eclipse/kura; existing service enablement is preserved.
+Snapshots, deployment packages and security keys were preserved.
+Other Kura package versions and dpkg states during Core configuration
+    kura-artemis not-installed
+    kura-camel not-installed
+    kura-cloud not-installed
+    kura-core-firewall-boot-forwarding-v1 not-installed
+    kura-core-firewall-boot-model-v1 not-installed
+    kura-core-firewall-boot-step-v1 not-installed
+    kura-core-firewall-forwarding-v1 not-installed
+    kura-core-firewall-initialize-v1 not-installed
+    kura-core-firewall-readback-v1 not-installed
+    kura-core-networking-unit-v2 not-installed
+    kura-core-osgi-api2 not-installed
+    kura-deployment 2.0.0+api2~git20261201150354.411256d-1 installed
+    kura-firewall-only not-installed
+    kura-management-agent 0.1.0~cohort20261201151032.96c493f-1 installed
+    kura-management-ui 3.0.0+api2~git20261201172843.7ae1817-1 installed
+    kura-networking 3.0.0~git20261201150401.3f065f7-1 installed
+    kura-opcua not-installed
+    kura-position not-installed
+    kura-triton not-installed
+    kura-wires 3.0.0+api2~git20261201150418.78a8ddd-1 installed
+
+Kura encryption key is provisioned privately; existing encrypted data was not reencrypted.
+CONFIGURED upgrade /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+/var/lib/kura-management-agent-admin/.source-update-pending.json: OK
+ii  kura-core 6.0.0+api2~git20261201184506.9b76757-1
+ii  kura-networking 3.0.0~git20261201150401.3f065f7-1

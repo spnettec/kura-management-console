@@ -1,0 +1,26 @@
+/var/lib/kura-management-agent-admin/initialization.json: OK
+/var/lib/kura-management-agent-admin/kura-peers/a8c4c50d-dbd1-4e15-a388-4390744b2102/result.json: OK
+/etc/kura-management-runtime/agent.json: OK
+/etc/kura-management-agent-runtime/agent.env: OK
+/etc/kura/credentials/kura_encryption_key: OK
+/opt/eclipse/kura/user/snapshots/snapshot_1796151242881.xml: OK
+/opt/eclipse/kura/plugins/3s/org.eclipse.kura.api-3.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/plugins/3/org.eclipse.paho.client.mqttv3-1.2.5-yofc.1.jar: OK
+/usr/lib/systemd/system/kura.service: OK
+/usr/lib/systemd/system/kura.service.d/kura-networking.conf: OK
+/opt/eclipse/kura/plugins/4/org.eclipse.kura.linux.watchdog-2.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/libexec/key-backup/manifest.json: OK
+/opt/eclipse/kura/libexec/key-recovery/lib/org.eclipse.kura.api-3.0.0-SNAPSHOT.jar: OK
+{"schemaVersion": 1, "requestId": "ca7943ba-a9a7-4594-ae99-233d750cab2a", "state": "APPLIED", "unitStarted": false, "replayed": false}
+{"schemaVersion": 1, "requestId": "a8c4c50d-dbd1-4e15-a388-4390744b2102", "state": "APPLIED", "unitStarted": false, "kuraUid": 995, "currentReadiness": "READY", "remoteEnabled": false, "replayed": false}
+{"schemaVersion": 1, "requestId": "9f2ef2d6-3b63-4773-81f0-af247cf8b118", "state": "APPLIED", "currentReadiness": "READY", "remoteEnabled": false, "unitStarted": false, "replayed": false}
+AGENT_REMOTE_ENABLED=0
+Peer changes: coreUnitSha256 only. Original request and reviewed adapter preserved.
+READY HMAC verified, Core maintenance=72669c33-d062-4505-bf2c-29876412910d
+CONFIGURED HMAC verified, Core maintenance=72669c33-d062-4505-bf2c-29876412910d
+ii  kura-core 6.0.0+api2~git20261201184506.9b76757-1
+ii  kura-deployment 2.0.0+api2~git20261201150354.411256d-1
+ii  kura-management-agent 0.1.0~cohort20261201151032.96c493f-1
+ii  kura-management-ui 3.0.0+api2~git20261201172843.7ae1817-1
+ii  kura-networking 3.0.0~git20261201185005.3f065f7-2
+ii  kura-wires 3.0.0+api2~git20261201150418.78a8ddd-1

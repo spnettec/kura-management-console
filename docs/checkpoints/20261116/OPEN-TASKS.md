@@ -1,3 +1,7 @@
+## 2026-12-02 R49 Core、Networking 与 Agent 原授权配对
+
+独立 Debian 13 ARM64 现场通过正式配对入口，同 Root 和 boot 原号从 `UNKNOWN` 到 `APPLIED`。仅 Core 就绪时完成请求被拒，原围栏保持。两包配置后原 peer、只读材料授权、密钥和数据连续。完全关机再启动后两服务自启，2700 ms 软件刷新、NetworkManager 和真实 UDS 回读通过。Core 已进入本地 `9b76757599`。补父项 #3、#4、#5、#11、#12，完整累计 **2/12**。 [制品和原号证据](../20261201/core-watchdog-companion-current.md)
+
 ## 2026-12-02 R48 Core Main 的 systemd watchdog
 
 Core 隔离提交 `9b76757599` 新增软件 watchdog。六包实装后按原号冷续配，正式 ARM64 制品通过八份前代及主单元配对审核。实机 PID 1 证实启用、关闭和单次超时后恢复 Main，原配置和写租约连续。Agent 按原 peer proof 拒绝新 Main 摘要，待独立现场经正式 companion update 补齐联验。父项累计 **2/12**。 [证据与下一步](../20261201/core-systemd-watchdog-current.md)

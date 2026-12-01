@@ -23,3 +23,5 @@ Config Admin 回读了原 2700 ms。启用软件模式后，PID 1 实际报告 8
 已安装 Agent 的原 peer proof 仍绑定旧 Main 摘要。候选续配后，Agent 按合同拒绝启动，其原授权留存。该差异阻止候选进入本地发行主线。既有正式路径是升级前在原 Root 停 Core 与 Agent，以原初始化号和两份递增、精确的 Core 与 Networking 包准备 `prepare-kura-companion-update`。安装完成后在该路径要求的同 boot 上用原维护号调用 `complete-source-update`，再检查 Agent 自启和原权限。R48 已发生 Core 冷续配，后续在新独立现场按这个顺序重新验收。 [Agent 原拒绝](core-systemd-watchdog-r48/native-agent-first-failure.log) · [正式过渡入口](../../../../kura-management-agent/packaging/runtime_setup.py)
 
 R48 VM 已关机，保留原盘、原失败和制品。测试探针移出自动加载目录，Core 恢复原自启设置。R21 原 boot 与 R35 容器运行集已复核。隔离 Maven 目录供下一轮配对构建复用，本轮目录清理量为 0 KiB。候选保存在隔离工作树的本地提交。 [关闭现场](core-systemd-watchdog-r48/native-r48-parked-orb.txt) · [退出码](core-systemd-watchdog-r48/exit-codes.tsv) · [证据校验](core-systemd-watchdog-r48/evidence.sha256)
+
+2026-12-02 R49 已在独立 Root 用正式两包维护完成原 Agent 授权配对，并通过冷启复验。本 Core 候选已合入本地分支。 [R49 配对证据](core-watchdog-companion-current.md)
