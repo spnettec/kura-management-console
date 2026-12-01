@@ -20,3 +20,5 @@
 外部延期沿用真实 NM/cloud-init/物理硬件交接、amd64、磁盘满或硬断电三类。其余验收按原台账继续。
 
 R68 六组件同装的原 Root 冷升级、真实 Wires Logger 原值回滚及 Agent 远程关闭自启已实证。父项 #1、#3、#4、#12 增量，完整闭环仍为 3/12。详见 [R68 回执](../20261201/six-rollback-r68/README.md)。
+
+R69 已初始化 Agent 跨六组件 Core 冷升级，原身份、远程关闭修订号和本机管理桥连续。停启 Core 期间 Agent 进程保持，kuraAvailable 按实际状态切换。父项 #3、#4、#12 增量，仍为 3/12。[原始回执](../20261201/agent-cold-r69/README.md)

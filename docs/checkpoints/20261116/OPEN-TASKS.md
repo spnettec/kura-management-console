@@ -4799,3 +4799,5 @@ firewall-only 已补齐4个JAR Root权限、升级阶段/agent ownership保护�
 以Git源码和当前环境继续，不依赖旧中间产物或恢复旧证据链。保留原3现场、个人现用配置/密钥/数据及正在运行的target/runtime；确认停用的产物直接删除。JDK最低21，不追加27。周额度耗尽时按用户要求保存必要交接并暂停，只为必要收尾使用少量credits；当前接口周用量显示100%（ordinaryUsageAllowed仍true），按用户额度边界完成必要收尾后暂停；额外credits仅可用于必要交接，不开启新任务。
 
 R68 六组件同装的原 Root 冷升级、真实 Wires Logger 原值回滚及 Agent 远程关闭自启已实证。父项 #1、#3、#4、#12 增量，完整闭环仍为 3/12。详见 [R68 回执](../20261201/six-rollback-r68/README.md)。
+
+R69 已初始化 Agent 跨六组件 Core 冷升级，原身份、远程关闭修订号和本机管理桥连续。停启 Core 期间 Agent 进程保持，kuraAvailable 按实际状态切换。父项 #3、#4、#12 增量，仍为 3/12。[原始回执](../20261201/agent-cold-r69/README.md)
