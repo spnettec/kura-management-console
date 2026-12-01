@@ -1,0 +1,57 @@
+{
+  "graph": {
+    "components": [
+      {
+        "inputPortCount": 0,
+        "outputPortCount": 1,
+        "pid": "kura.keys.r39.20261201.timer",
+        "renderingProperties": {
+          "inputPortNames": {},
+          "outputPortNames": {},
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "inputPortCount": 1,
+        "outputPortCount": 0,
+        "pid": "kura.keys.r39.20261201.logger",
+        "renderingProperties": {
+          "inputPortNames": {},
+          "outputPortNames": {},
+          "position": {
+            "x": 150,
+            "y": 0
+          }
+        }
+      }
+    ],
+    "wires": [
+      {
+        "emitter": "kura.keys.r39.20261201.timer",
+        "emitterPort": 0,
+        "receiver": "kura.keys.r39.20261201.logger",
+        "receiverPort": 0
+      }
+    ]
+  },
+  "loggerFactory": "org.eclipse.kura.wire.Logger",
+  "timerFactory": "org.eclipse.kura.wire.Timer",
+  "timerInterval": 2
+}
+2026-12-01T23:56:12,859 [WiresTimer_kura.keys.r39.20261201.timer_547803838] INFO  o.e.k.i.w.l.Logger - Received WireEnvelope from org.eclipse.kura.wire.Timer-1796140567881-9
+2026-12-01T23:56:14,785 [WiresTimer_kura.keys.r39.20261201.timer_547803838] INFO  o.e.k.i.w.l.Logger - Received WireEnvelope from org.eclipse.kura.wire.Timer-1796140567881-9
+2026-12-01T23:56:16,785 [WiresTimer_kura.keys.r39.20261201.timer_547803838] INFO  o.e.k.i.w.l.Logger - Received WireEnvelope from org.eclipse.kura.wire.Timer-1796140567881-9
+same active Main 3711, unchanged live graph and HTTPS certificate
+/opt/eclipse/kura/siblings/deployment/4s/org.eclipse.kura.core.deployment-2.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/siblings/deployment/5s/org.eclipse.kura.hook.file.move.provider-2.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/siblings/cloud/4s/org.eclipse.kura.cloudconnection.kapua.mqtt.provider-3.0.0-SNAPSHOT.jar: OK
+kura-cloud	3.0.0+api2~git20261201150436.b955d69-1	ii
+kura-core	6.0.0+api2~git20261201153459.8c06309-1	ii
+kura-deployment	2.0.0+api2~git20261201150354.411256d-1	ii
+kura-management-agent	0.1.0~cohort20261201151032.96c493f-1	ii
+kura-management-ui	3.0.0+api2~git20261201150449.6e78516-1	ii
+kura-networking	3.0.0~git20261201150401.3f065f7-1	ii
+kura-wires	3.0.0+api2~git20261201150418.78a8ddd-1	ii

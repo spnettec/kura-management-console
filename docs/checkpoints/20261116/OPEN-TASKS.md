@@ -1,3 +1,7 @@
+## 2026-12-01 四网关联合终验与 R39 冷续配
+
+R37 三台 Debian 13 OrbStack 和一台 Ubuntu 26.04.1 Parallels 四网关终验 **4/4**，由中心 API、React 和独立 PostgreSQL 交叉核对，HTML 与 PPTX 已归档。独立 R39 Debian ARM64 的 R37→R38 实装完成原 Root、原号冷续配，READY 验签、合法 Java Main、原钥和 Wires 原业务数据连续性通过。补父项 #1、#3、#7、#8、#9、#12，完整累计 **1/12**。 [R37 终验、截图及手册](../20261201/current-release-e2e-r37.md) · [R39 后继升级](../20261201/core-cold-successor-r39.md) · [12 父项现状](../20261201/current-parent-audit.md)
+
 ## 2026-12-01 R38 Core 私有 JAR 可重现打包
 
 十二个父项的当前实证及仍缺范围见 [逐项核证](../20261201/current-parent-audit.md)。
