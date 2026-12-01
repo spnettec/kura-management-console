@@ -1,0 +1,25 @@
+{
+  "binarySha256": "86308aec6b414b2c9dd7c6a845985e24f3c8bfba17deb018047c9ad90d764f37",
+  "enrollmentReader": {
+    "files": {
+      "/usr/lib/kura-management-agent/enrollment_reader.py": "a263cd6c7df865956e657eac0a3e93a13dd15724d75aa5ebefcfe9b97573a506",
+      "/usr/lib/systemd/system/kura-management-enrollment-reader.socket": "da8c9d50f047b224d03be59ef1cd9d5ec580e3fb12c8f41044ed6934fb86f3ad",
+      "/usr/lib/systemd/system/kura-management-enrollment-reader@.service": "722b2eb5f6e5c2e2a7693f5d933c82e59bad1bcab366fc4c896c4e6530a3b120"
+    },
+    "protocolVersion": 1,
+    "schemaVersion": 1,
+    "socket": "/run/kura-management-enrollment-reader.sock",
+    "sourceRoot": "/opt/eclipse/kura/data/management-enrollment",
+    "user": "kurad"
+  },
+  "javaBridge": {
+    "coreLoaderProtocol": 1,
+    "coreLoaderSha256": "547a54ef690cb38f4895bfd659883c32a0003addb53bd633a236daffc706b033",
+    "path": "/usr/share/kura-management-agent/java/org.eclipse.kura.management.bridge.jar",
+    "sha256": "0c11defc88fc3c904825e972767131c2cffd461c4afd9d3fbe895afd222c299f",
+    "symbolicName": "org.eclipse.kura.management.bridge",
+    "version": "1.0.0.202612011142"
+  },
+  "sha256": "91fec583c284301272ca040420467e292dc999cbfeb77cf2ed45d9afb239099e",
+  "sourceManifestSha256": "94777d4dfcce6170098c1ede7a07775c8f9c8695175d2c765e4a48765159e29a"
+}

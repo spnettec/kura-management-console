@@ -1,0 +1,23 @@
+kura-core.deb: OK
+kura-deployment.deb: OK
+kura-management-agent.deb: OK
+kura-management-ui.deb: OK
+kura-networking.deb: OK
+kura-wires.deb: OK
+kura-core	6.0.0+api2~git20261201115417.6abcb4f-1	installed
+kura-deployment	2.0.0+api2~git20261201114423.be44884-1	installed
+kura-management-agent	0.1.0~cohort20261201115414.96c493f-1	installed
+kura-management-ui	3.0.0+api2~git20261201114632.6e78516-1	installed
+kura-networking	3.0.0~git20261201114434.3f065f7-1	installed
+kura-wires	3.0.0+api2~git20261201114458.78a8ddd-1	installed
+/opt/eclipse/kura/bin/gen_config_ini.sh: OK
+/usr/share/kura-management-agent/java/org.eclipse.kura.management.bridge.jar: OK
+/opt/eclipse/kura/plugins/3s/org.eclipse.kura.api-3.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/libexec/key-recovery/lib/org.eclipse.kura.api-3.0.0-SNAPSHOT.jar: OK
+/usr/bin/yofc-management-agent: OK
+/opt/eclipse/kura/libexec/key-backup/manifest.json: OK
+recovery HTTPS 200
+{"schemaVersion": 1, "requestId": "56ea7351-47e8-4bd0-8784-ccadcd3b691a", "initialized": true, "created": true, "remoteEnabled": false, "unitStarted": false}
+{"schemaVersion": 1, "requestId": "56b979fb-240a-49b8-a7f2-033e021a28a9", "state": "APPLIED", "unitStarted": false, "kuraUid": 995, "currentReadiness": "READY", "remoteEnabled": false, "replayed": false}
+{"schemaVersion": 1, "requestId": "bee873bb-31ba-4431-a007-bdf4b1e71823", "state": "APPLIED", "currentReadiness": "READY", "remoteEnabled": false, "unitStarted": false, "replayed": false}
+{"schemaVersion": 1, "requestId": "6cd13f28-3140-4d4d-ae2e-e3e5115e6047", "state": "APPLIED", "currentReadiness": "READY", "canControl": true, "unitStarted": false, "remoteEnabled": false, "replayed": false}

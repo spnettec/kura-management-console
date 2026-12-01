@@ -15,3 +15,5 @@
 - 新浏览器会话单独确认原启动号，Root 返回 `SYSTEMD_JOB_ACCEPTED`。实际 Main PID 13783，以 UID 995 运行、`NoNewPrivs=1`、`CapEff=0x400`，FD 9 持有写租约。原 HTTPS 证书、原加密快照与 Wires Timer→Logger 投递再次核对。浏览器另行确认两份原回执，保存完成记录 SHA-256 `00f341f5516a30ccf4049d849edf1cd432c25f5bce35f7e28002c51f55c1d666`。 [原启动](authorization-r23/browser-start.json) · [Wires 原业务](authorization-r23/wires-after-start.log) · [完成截图](authorization-r23/browser-complete.png) · [实际 Main](authorization-r23/native-finished.json)
 
 本轮未更改产品实现。浏览器代理均随验收脚本关闭，测试机、原件、制品和独立数据保留。已补父项 #1、#7、#12 的真实授权证据，完整父项累计仍为 **1/12**，为已通过的 #2 单网关方案 A。 [命令退出码](authorization-r23/exit-codes.tsv)
+
+仅清理已完成的观察器生成字节码，目录计量减少 20 KiB，宿主同次可用量变化 -8 KiB。 [磁盘计量](authorization-r23/disk-cleanup.tsv)
