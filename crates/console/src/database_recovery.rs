@@ -649,8 +649,9 @@ pub(crate) async fn serve() -> Result<()> {
             "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")))
         .with_state(app.clone());
     let listener = crate::listeners::bind(config.http_addr)?;
-    let tls = axum_server::tls_rustls::RustlsConfig::from_pem_file(config.tls_cert, config.tls_key)
-        .await?;
+    let tls = axum_server::tls_rustls::RustlsConfig::from_config(
+        crate::tls_runtime::maintenance_web_config(&config)?,
+    );
     files::publish_replace(&app.directory.join("access.token"), app.token.as_bytes())?;
     axum_server::from_tcp_rustls(listener, tls)?
         .serve(router.into_make_service())

@@ -154,7 +154,7 @@ fn resolve(base: &Config, manifest: &Manifest) -> Result<Active> {
 
 /// Observe only the selected immutable generation. No lease, directories,
 /// pending selection, operation replay, or pointer publication is performed.
-pub(crate) fn readiness_fingerprint(base: &Config) -> Result<String> {
+fn observe_selected(base: &Config) -> Result<Active> {
     rustls::crypto::ring::default_provider().install_default().ok();
     tls_store::reject_legacy(base)?;
     client_ca_store::reject_legacy(base)?;
@@ -165,7 +165,15 @@ pub(crate) fn readiness_fingerprint(base: &Config) -> Result<String> {
         Manifest{schema_version:1,id:Uuid::nil(),tls:tls_store::selection(base,false)?,
             client_ca:client_ca_store::selection(base,false)?,material_digest:String::new()}
     };
-    Ok(resolve(base,&manifest)?.certificate_fingerprint)
+    resolve(base,&manifest)
+}
+
+pub(crate) fn readiness_fingerprint(base: &Config) -> Result<String> {
+    Ok(observe_selected(base)?.certificate_fingerprint)
+}
+
+pub(crate) fn maintenance_web_config(base: &Config) -> Result<Arc<rustls::ServerConfig>> {
+    Ok(observe_selected(base)?.web)
 }
 
 impl TlsRuntime {
