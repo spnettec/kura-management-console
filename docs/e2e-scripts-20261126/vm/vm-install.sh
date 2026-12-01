@@ -59,8 +59,10 @@ systemctl stop kura.service kura-management-agent-v2.service 2>/dev/null || true
 python3 "$SETUP" authorize-kura-peer --request-id "$(uuid)"
 python3 "$SETUP" authorize-enrollment-reader --request-id "$(uuid)"
 
-say "[5/5] start kura.service and kura-management-agent-v2.service"
-systemctl start kura-management-agent-v2.service kura.service
+say "[5/5] enable the local agent at boot and start Kura"
+systemctl enable --now kura-management-agent-v2.service
+systemctl start kura.service
 sleep 3
-systemctl is-active kura.service kura-management-agent-v2.service
+systemctl is-active kura-management-agent-v2.service
+systemctl is-active kura.service
 say "== install done =="
