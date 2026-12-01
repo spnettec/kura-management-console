@@ -1,0 +1,76 @@
+{
+  "boot": "9c1941eb-e125-438e-b064-91fd7e5ec55e",
+  "grant": {
+    "cohortSha256": "5fe44aaa82599bb56f83a0a7ac77313f5bad7689affc517fc5433179b3a400e9",
+    "expiresAt": 1796118831,
+    "handoffId": "c1aab796-5551-4e0a-af52-836fe08783e5",
+    "historySha256": "77dd56fbe07ec15f8ae41769b21960d926efceeff4194f0724b744480e073a96",
+    "issuedAt": 1796117931,
+    "mutationWindowOpen": true,
+    "operator": "admin",
+    "preparationId": "7e78db69-3cbe-4136-9e07-421c90115b05",
+    "publicationId": "e5e7d683-b4cd-45b1-9b0e-456670dfcbae",
+    "ringSha256": "af8836435a6e5acbee8f7cc19ed04a6bb440dad9caa0282985680b7d9885ac36",
+    "schema": 1,
+    "scope": "ORIGINAL_AUTHORIZATION_ONLY",
+    "startOperationId": "676277d3-3c6a-4295-a265-aa318cf49e51",
+    "startupAuthorized": false,
+    "state": "GRANT_RECORDED",
+    "verificationId": "43396c88-73fb-40d2-a9a5-43067e5307f2"
+  },
+  "main": 0,
+  "originalRequests": {
+    "preparationId": {
+      "action": "generation-prepare",
+      "generation": {
+        "activeKeySha256": "6c6ece4f82d91dff9f9cffdf3ad808953a2680370975a3fafb29c3e7a4fc8470",
+        "keySha256s": [
+          "629a6a60fecdcbdbd8c0924bee610cba1adeace80b56fb0ace64b002e98a0173",
+          "6c6ece4f82d91dff9f9cffdf3ad808953a2680370975a3fafb29c3e7a4fc8470"
+        ],
+        "legacyKeySha256": "629a6a60fecdcbdbd8c0924bee610cba1adeace80b56fb0ace64b002e98a0173",
+        "ringSha256": "af8836435a6e5acbee8f7cc19ed04a6bb440dad9caa0282985680b7d9885ac36"
+      },
+      "historySha256": "77dd56fbe07ec15f8ae41769b21960d926efceeff4194f0724b744480e073a96",
+      "operationId": "7e78db69-3cbe-4136-9e07-421c90115b05",
+      "published": false,
+      "requiresExplicitCommit": true,
+      "schema": 1,
+      "source": {
+        "keySha256": "629a6a60fecdcbdbd8c0924bee610cba1adeace80b56fb0ace64b002e98a0173",
+        "ringSha256": null
+      },
+      "state": "SUCCEEDED"
+    },
+    "publicationId": {
+      "action": "generation-publish",
+      "activeKeySha256": "6c6ece4f82d91dff9f9cffdf3ad808953a2680370975a3fafb29c3e7a4fc8470",
+      "cohortSha256": "5fe44aaa82599bb56f83a0a7ac77313f5bad7689affc517fc5433179b3a400e9",
+      "coreStopped": true,
+      "operationId": "e5e7d683-b4cd-45b1-9b0e-456670dfcbae",
+      "preparationId": "7e78db69-3cbe-4136-9e07-421c90115b05",
+      "publicationSha256": "77b881d5cb14f1317540c9afc449e829a3f259503721d885ce16f6b5e20c6338",
+      "requiresExplicitStart": true,
+      "ringSha256": "af8836435a6e5acbee8f7cc19ed04a6bb440dad9caa0282985680b7d9885ac36",
+      "schema": 1,
+      "state": "SUCCEEDED",
+      "verificationId": "43396c88-73fb-40d2-a9a5-43067e5307f2"
+    },
+    "startOperationId": {
+      "schema": 1,
+      "state": "NOT_FOUND"
+    },
+    "verificationId": {
+      "action": "generation-backup-verify",
+      "backupSha256": "4375203b926f30e73e03d382df3d4b10ced3dc71487c1d361e8ef98351fd4111",
+      "operationId": "43396c88-73fb-40d2-a9a5-43067e5307f2",
+      "preparationId": "7e78db69-3cbe-4136-9e07-421c90115b05",
+      "published": false,
+      "requiresExplicitCommit": true,
+      "ringSha256": "af8836435a6e5acbee8f7cc19ed04a6bb440dad9caa0282985680b7d9885ac36",
+      "schema": 1,
+      "state": "SUCCEEDED"
+    }
+  },
+  "root": "95:257"
+}

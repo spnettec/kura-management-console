@@ -1,0 +1,111 @@
+{
+  "workflowStatus": "The original outcome is uncertain. Query the original workflow; do not repeat it or replace its identifiers.",
+  "historyStatus": "The original authorization is recorded for this handoff. Check its status again before continuing.",
+  "queriedAfterHistory": "Original authorization recorded. Read and save your credential before using the independent HTTPS page.",
+  "replies": [
+    {
+      "rpc": "getGenerationOperation",
+      "status": 200,
+      "wirePrefix": "//OK",
+      "states": [
+        "UNKNOWN",
+        "SENDER_INTENT",
+        "UNAVAILABLE"
+      ],
+      "identities": [
+        "preparationId"
+      ]
+    },
+    {
+      "rpc": "getGenerationOperation",
+      "status": 200,
+      "wirePrefix": "//OK",
+      "states": [
+        "UNKNOWN",
+        "SENDER_INTENT",
+        "UNAVAILABLE"
+      ],
+      "identities": [
+        "verificationId"
+      ]
+    },
+    {
+      "rpc": "getHandoff",
+      "status": 200,
+      "wirePrefix": "//OK",
+      "states": [
+        "UNKNOWN",
+        "SENDER_INTENT",
+        "UNAVAILABLE"
+      ],
+      "identities": [
+        "handoffId"
+      ]
+    },
+    {
+      "rpc": "listHandoffs",
+      "status": 200,
+      "wirePrefix": "//OK",
+      "states": [
+        "UNKNOWN",
+        "SENDER_INTENT"
+      ],
+      "identities": []
+    },
+    {
+      "rpc": "getHandoff",
+      "status": 200,
+      "wirePrefix": "//OK",
+      "states": [
+        "GRANT_RECORDED",
+        "ROOT_ORIGINAL"
+      ],
+      "identities": [
+        "handoffId"
+      ]
+    },
+    {
+      "rpc": "getGenerationOperation",
+      "status": 200,
+      "wirePrefix": "//OK",
+      "states": [
+        "SUCCEEDED",
+        "ROOT_ORIGINAL"
+      ],
+      "identities": [
+        "preparationId"
+      ]
+    },
+    {
+      "rpc": "getGenerationOperation",
+      "status": 200,
+      "wirePrefix": "//OK",
+      "states": [
+        "SUCCEEDED",
+        "ROOT_ORIGINAL"
+      ],
+      "identities": [
+        "verificationId"
+      ]
+    },
+    {
+      "rpc": "getHandoff",
+      "status": 200,
+      "wirePrefix": "//OK",
+      "states": [
+        "GRANT_RECORDED",
+        "ROOT_ORIGINAL"
+      ],
+      "identities": [
+        "handoffId"
+      ]
+    }
+  ],
+  "ids": {
+    "preparationId": "7e78db69-3cbe-4136-9e07-421c90115b05",
+    "verificationId": "43396c88-73fb-40d2-a9a5-43067e5307f2",
+    "handoffId": "c1aab796-5551-4e0a-af52-836fe08783e5",
+    "publicationId": "e5e7d683-b4cd-45b1-9b0e-456670dfcbae",
+    "startOperationId": "676277d3-3c6a-4295-a265-aa318cf49e51"
+  }
+}

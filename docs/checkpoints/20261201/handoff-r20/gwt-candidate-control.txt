@@ -1,0 +1,15 @@
+Package: kura-management-ui
+Version: 3.0.0+api2~git20261201094426.6e78516-1
+Section: admin
+Priority: optional
+Architecture: all
+Depends: kura-core (>= 6.0.0~), kura-core (<< 7.0.0~), util-linux
+Pre-Depends: kura-core-osgi-api2
+Conflicts: kura-core (<< 6.0.0+api2~)
+Installed-Size: 33451
+Maintainer: YOFC IoT Edge Team <iot@yofc.com>
+Description: YOFC SMART IOT EDGE GATEWAY - Management UI add-on
+  Provides the GWT-based web management console (org.eclipse.kura.web2) for
+  the YOFC SMART IOT EDGE GATEWAY. Installs the bundle at
+  /opt/eclipse/kura/plugins/6s/ and console resources at /opt/eclipse/kura/console/.
+Homepage: https://eclipse-kura.github.io/kura/

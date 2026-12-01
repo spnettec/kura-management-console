@@ -1,0 +1,53 @@
+sha256 Fingerprint=FB:BD:F2:41:DD:F4:5E:1D:C2:B6:ED:22:66:76:1F:4C:F1:1B:F8:E8:6F:36:2C:33:D7:77:46:FD:42:AA:81:B3
+LISTEN 0      50                 *:443             *:*    users:(("java",pid=13740,fd=143))
+gwt	302
+password-login	200
+xsrf	200
+wires-read	200
+{
+  "graph": {
+    "components": [
+      {
+        "inputPortCount": 0,
+        "outputPortCount": 1,
+        "pid": "kura.keys.r20.20261201.timer",
+        "renderingProperties": {
+          "inputPortNames": {},
+          "outputPortNames": {},
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "inputPortCount": 1,
+        "outputPortCount": 0,
+        "pid": "kura.keys.r20.20261201.logger",
+        "renderingProperties": {
+          "inputPortNames": {},
+          "outputPortNames": {},
+          "position": {
+            "x": 150,
+            "y": 0
+          }
+        }
+      }
+    ],
+    "wires": [
+      {
+        "emitter": "kura.keys.r20.20261201.timer",
+        "emitterPort": 0,
+        "receiver": "kura.keys.r20.20261201.logger",
+        "receiverPort": 0
+      }
+    ]
+  },
+  "loggerFactory": "org.eclipse.kura.wire.Logger",
+  "timerFactory": "org.eclipse.kura.wire.Timer",
+  "timerInterval": 2
+}
+2026-12-01T17:39:39,646 [WiresTimer_kura.keys.r20.20261201.timer_1737557871] INFO  o.e.k.i.w.l.Logger - Received WireEnvelope from org.eclipse.kura.wire.Timer-1796117975176-10
+2026-12-01T17:39:41,649 [WiresTimer_kura.keys.r20.20261201.timer_1737557871] INFO  o.e.k.i.w.l.Logger - Received WireEnvelope from org.eclipse.kura.wire.Timer-1796117975176-10
+2026-12-01T17:39:43,650 [WiresTimer_kura.keys.r20.20261201.timer_1737557871] INFO  o.e.k.i.w.l.Logger - Received WireEnvelope from org.eclipse.kura.wire.Timer-1796117975176-10
+/opt/eclipse/kura/user/snapshots/snapshot_1796117691879.xml: OK

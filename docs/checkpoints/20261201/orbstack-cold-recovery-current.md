@@ -15,7 +15,7 @@
 | 正式包 | Debian 版本 | SHA-256 |
 | --- | --- | --- |
 | 起点 Core | `6.0.0+api2~git20261201083439.91e68da-1` | `3ff2a8e6032e1ae0d93245dee01bca3e2bba15b656f120026d6003b2934dc2ca` |
-| 后继 Core | `6.0.0+api2~git20261201092154.408fed3-1` | `0fce703b79ca66168f4585e34743cb39082eafc06a1a2f1c01ec88f6644047` |
+| 后继 Core | `6.0.0+api2~git20261201092154.408fed3-1` | `0fce703b79ca66168f4585e34743cb39082eafc06a1a1a2f1c01ec88f6644047` |
 | GWT | `3.0.0+api2~git20261201031958.7143fe7-1` | `fbea556ac6123aacfb63ef16706df63c9f3cf43b0adcb5313340dd5269c918cc` |
 | Wires | `3.0.0+api2~git20261201031850.78a8ddd-1` | `82d475032515ebaf8930d3ca4b2e8bf3325cab9f5f93c0fd4033c2b952363b7d` |
 
@@ -36,4 +36,4 @@
 
 保留本轮正反例、测试平台差异、Core trigger 首次失败和正式续配。只清理无消费者且能从保留 DEB 重建的临时解包目录，目录计量减少 201,316 KiB，宿主可用空间同次采样变化 0 KiB。原始制品、控制脚本、隔离缓存、加密备份和原钥保留区继续留存。 [退出码](cold-recovery-r19/exit-codes.tsv) · [空间](cold-recovery-r19/disk-cleanup.tsv) · [本机原件](../../../../.management-restart-20261201/cold-recovery-r19/)
 
-下一段核证双代固定操作交接的浏览器闭环和更完整的中断矩阵。四网关当前终验还需按正式发行门禁完成。
+下一轮已核证双代固定操作交接浏览器闭环及两条写请求的响应丢失。写入过程的中断矩阵和当前四网关终验继续按台账推进。 [固定交接与 GWT 同 Root 冷换版](browser-generation-handoff-current.md)

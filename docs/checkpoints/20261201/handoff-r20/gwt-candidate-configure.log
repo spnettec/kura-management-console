@@ -1,0 +1,62 @@
+865a5497-4325-494f-a509-2dc963848bca
+active
+/opt/eclipse/kura/user/snapshots/snapshot_1796117691879.xml: OK
+Setting up kura-management-ui (3.0.0+api2~git20261201094426.6e78516-1) ...
+Installing Kura Management UI addon...
+Kura Management UI addon installation completed.
+kura-core	6.0.0+api2~git20261201092154.408fed3-1	ii
+kura-management-ui	3.0.0+api2~git20261201094426.6e78516-1	ii
+kura-wires	3.0.0+api2~git20261201031850.78a8ddd-1	ii
+./opt/eclipse/kura/siblings/management-ui/6s/org.eclipse.kura.web2_3.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/user/snapshots/snapshot_1796117691879.xml: OK
+sha256 Fingerprint=FB:BD:F2:41:DD:F4:5E:1D:C2:B6:ED:22:66:76:1F:4C:F1:1B:F8:E8:6F:36:2C:33:D7:77:46:FD:42:AA:81:B3
+LISTEN 0      50                 *:443             *:*    users:(("java",pid=975,fd=107))
+gwt	302
+password-login	200
+xsrf	200
+wires-read	200
+{
+  "graph": {
+    "components": [
+      {
+        "inputPortCount": 0,
+        "outputPortCount": 1,
+        "pid": "kura.keys.r20.20261201.timer",
+        "renderingProperties": {
+          "inputPortNames": {},
+          "outputPortNames": {},
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "inputPortCount": 1,
+        "outputPortCount": 0,
+        "pid": "kura.keys.r20.20261201.logger",
+        "renderingProperties": {
+          "inputPortNames": {},
+          "outputPortNames": {},
+          "position": {
+            "x": 150,
+            "y": 0
+          }
+        }
+      }
+    ],
+    "wires": [
+      {
+        "emitter": "kura.keys.r20.20261201.timer",
+        "emitterPort": 0,
+        "receiver": "kura.keys.r20.20261201.logger",
+        "receiverPort": 0
+      }
+    ]
+  },
+  "loggerFactory": "org.eclipse.kura.wire.Logger",
+  "timerFactory": "org.eclipse.kura.wire.Timer",
+  "timerInterval": 2
+}
+2026-12-01T17:46:25,438 [WiresTimer_kura.keys.r20.20261201.timer_1804901207] INFO  o.e.k.i.w.l.Logger - Received WireEnvelope from org.eclipse.kura.wire.Timer-1796118380858-10
+/opt/eclipse/kura/user/snapshots/snapshot_1796117691879.xml: OK
