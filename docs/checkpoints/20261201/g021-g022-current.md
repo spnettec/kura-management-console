@@ -24,6 +24,8 @@ PLC4X 基线为 `def3dc5ab0c97388dd6f74916a1263dcf68a25ce`，Java 使用 JDK 21 
 
 最初 Maven 模板命令默认跳过 Invoker。显式启用后 C、Go 通过，Python 因生成源码缩进失败。第二次 Python 的 setuptools 下载受限，按声明从 PyPI 恢复依赖后，实际嵌套验证通过。最初 .NET 验证分别遇到 Maven 插件、解释器默认值和 Modbus 生成差异。使用实际 Python 入口、完成重新生成后通过。单独协议帧复测首次因 xUnit 回环受限失败，在隔离目录允许回环后通过。首个 pack 命令没有完成，观察后终止，第二次在未完成 Release 编译时返回 1，完整 Release build 和后续打包均返回 0。Java 离线缺 `xml-maven-plugin:1.4.0`，按正式入口从 Maven Central 补齐后通过。所有失败和复验退出码保留。[完整退出码](../../../../.management-restart-20261201/g021-g022/evidence/g022-current-exit-codes.tsv) · [NuGet SHA-256](../../../../.management-restart-20261201/g021-g022/evidence/g022-nuget-packages.sha256) · [可选 Java JAR SHA-256](../../../../.management-restart-20261201/g021-g022/evidence/g022-java-optional-jars.sha256) · [KNX 差异](../../../../.management-restart-20261201/g021-g022/evidence/g022-java-optional-changes.json) · [Go 对照](../../../../.management-restart-20261201/g021-g022/evidence/g022-go-vet-actual-comparison.json)。
 
+KNX 追加核对覆盖原有 356 个 DPT。原 DPT 的标准主编号、子编号、ID 及值类型一致。当前驱动和 ETS 查找使用标准主子编号。生成枚举的 `getValue()` 及 `enumForValue()` 公开接口仍受 133 个数值重排影响。用实际生成 JAR 和驱动的缓冲区选项，新增 `14.081`、`251.601`、`252.601`、`254.601` 四个 DPT 均通过读值、长度和逐字节重编码。探针前两次各因少带 API JAR 和缓冲区编码选项退出 1，补齐后退出 0。[标准标识对照](../../../../.management-restart-20261201/g021-g022/evidence/g022-knx-dpt-identity-compatibility.json) · [四个编解码结果](../../../../.management-restart-20261201/g021-g022/evidence/g022-knx-data-runtime.tsv) · [探针及退出码 SHA-256](../../../../.management-restart-20261201/g021-g022/evidence/g022-knx-additional-evidence.sha256)。
+
 ## 保留与续接
 
 仅删除确认无消费者且字节已收进正式测试 JAR 的探针编译目录，目录减少 24 KiB，宿主实测可用空间读数仍为 428,000,000 KiB。隔离现场、依赖及制品留存。历史现场只保留核证资料，本轮未调度其操作。[清理测量](../../../../.management-restart-20261201/g021-g022/evidence/g021-probe-classes-cleanup.tsv)。
