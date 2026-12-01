@@ -1,0 +1,631 @@
+{
+  "native": [
+    {
+      "artifact": "/opt/eclipse/kura/siblings/cloud/4s/org.eclipse.kura.cloudconnection.eclipseiot.mqtt.provider-3.0.0-SNAPSHOT.jar",
+      "jarSha256": "79a0c74be2ca70a2c0a8c68a8887b4ce663219f344050820b895178a19e82d1f",
+      "descriptor": "OSGI-INF/cloudConnectionFactory.xml",
+      "descriptorSha256": "0ea4be839f2576f32ef61273e5513af5a3d1ba6f88fa17936f5ff859eb4f975e",
+      "descriptorSameAsHistory": true,
+      "bundle": "org.eclipse.kura.cloudconnection.eclipseiot.mqtt.provider",
+      "servicePid": "org.eclipse.kura.cloudconnection.eclipseiot.mqtt.DefaultCloudConnectionFactory"
+    },
+    {
+      "artifact": "/opt/eclipse/kura/siblings/cloud/4s/org.eclipse.kura.cloudconnection.kapua.mqtt.provider-3.0.0-SNAPSHOT.jar",
+      "jarSha256": "2bc38f8d1ebd00fd28f861f4127ef16f4339e56c74a9ac4c80eff83c57a56a09",
+      "descriptor": "OSGI-INF/cloudCall.xml",
+      "descriptorSha256": "029fee1b4d0df14cccb91883fc388f626e6ef6f334b2019ecfd01d4157122889",
+      "descriptorSameAsHistory": true,
+      "bundle": "org.eclipse.kura.cloudconnection.kapua.mqtt.provider",
+      "servicePid": "org.eclipse.kura.cloud.CloudCallService"
+    },
+    {
+      "artifact": "/opt/eclipse/kura/siblings/cloud/4s/org.eclipse.kura.cloudconnection.raw.mqtt.provider-3.0.0-SNAPSHOT.jar",
+      "jarSha256": "33cf6df2cff9d288842a708fe9966017757d2b995a23f1e6c7388dc02065a6d2",
+      "descriptor": "OSGI-INF/cloudServiceFactory.xml",
+      "descriptorSha256": "50007980ae7444cd633d61e5b9591b921e2b9891550858ab4043076bc26736c7",
+      "descriptorSameAsHistory": true,
+      "bundle": "org.eclipse.kura.cloudconnection.raw.mqtt.provider",
+      "servicePid": "org.eclipse.kura.cloudconnection.raw.mqtt.factory.RawMqttCloudConnectionFactory"
+    },
+    {
+      "artifact": "/opt/eclipse/kura/siblings/cloud/4s/org.eclipse.kura.cloudconnection.sparkplug.mqtt.provider-3.0.0-SNAPSHOT.jar",
+      "jarSha256": "d9b6a0ec3ed67888726bb4f686fd9406fffc32b8e26420b176ecfb43ab26ed49",
+      "descriptor": "OSGI-INF/SparkplugCloudConnectionFactory.xml",
+      "descriptorSha256": "bf02f9d57c27c9ebbfec94947f9049801fcef9f79e94d18fe1bea397b64ebe2e",
+      "descriptorSameAsHistory": true,
+      "bundle": "org.eclipse.kura.cloudconnection.sparkplug.mqtt.provider",
+      "servicePid": "org.eclipse.kura.cloudconnection.sparkplug.mqtt.factory.SparkplugCloudConnectionFactory"
+    },
+    {
+      "artifact": "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/plugins/4s/org.eclipse.kura.core.certificates-2.0.0-SNAPSHOT.jar",
+      "jarSha256": "d25e393360712b11a9fe81163270721e664489ab133834bdaef23294c44e27d5",
+      "descriptor": "OSGI-INF/CertificatesService.xml",
+      "descriptorSha256": "cf7ae9fffb2498d747881d54057d980001fcd45178ac4cb40308f38cff2efcdc",
+      "descriptorSameAsHistory": true,
+      "bundle": "org.eclipse.kura.core.certificates",
+      "servicePid": "org.eclipse.kura.certificate.CertificatesService"
+    },
+    {
+      "artifact": "/opt/eclipse/kura/siblings/cloud/4s/org.eclipse.kura.core.cloud.factory-3.0.0-SNAPSHOT.jar",
+      "jarSha256": "a4d3a2e824434093edf27a598ee39ecb8a27f05b5b96f8ac4a77c63fc0ab0063",
+      "descriptor": "OSGI-INF/cloudServiceFactory.xml",
+      "descriptorSha256": "f828ad97a47d9642c3d14231a9cf58f62e20dd738549b2a92ed2ceedeb70bcbc",
+      "descriptorSameAsHistory": true,
+      "bundle": "org.eclipse.kura.core.cloud.factory",
+      "servicePid": "org.eclipse.kura.core.cloud.factory.DefaultCloudServiceFactory"
+    },
+    {
+      "artifact": "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/plugins/4s/org.eclipse.kura.core.comm-2.0.0-SNAPSHOT.jar",
+      "jarSha256": "2db030a58a96d21c48bc9e563d8254f155a3392434c0ae41becad1af17fc29bf",
+      "descriptor": "OSGI-INF/comm.xml",
+      "descriptorSha256": "da7321f840d1040893cf5b50c90dbb4c39a39a9f2a76aaed9bd208c7ec740524",
+      "descriptorSameAsHistory": true,
+      "bundle": "org.eclipse.kura.core.comm",
+      "servicePid": "org.eclipse.kura.core.comm.CommConnectionFactory"
+    },
+    {
+      "artifact": "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/plugins/4s/org.eclipse.kura.core.configuration-3.0.0-SNAPSHOT.jar",
+      "jarSha256": "adcbc6d698ae861bebcbc71f420bb88902ca6b1560622f5f3d0c48ec4dfec046",
+      "descriptor": "OSGI-INF/configuration.xml",
+      "descriptorSha256": "95d8689ee07ee4bdace6f11cd99aa6273c5dd0e908e7b2f080f66fefd5fd6c99",
+      "descriptorSameAsHistory": true,
+      "bundle": "org.eclipse.kura.core.configuration",
+      "servicePid": "org.eclipse.kura.configuration.ConfigurationService"
+    },
+    {
+      "artifact": "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/plugins/3s/org.eclipse.kura.core.crypto-2.0.0-SNAPSHOT.jar",
+      "jarSha256": "32a01dcdae94f10cb18e11bd7adfe5286bc185d74a2ff13bcdd1ea52ebb6a55d",
+      "descriptor": "OSGI-INF/crypto.xml",
+      "descriptorSha256": "f516ca73b8257ad408ea69cfd03cfbb9c6e302eb9769f14a7444dbfe3ca4b521",
+      "descriptorSameAsHistory": true,
+      "bundle": "org.eclipse.kura.core.crypto",
+      "servicePid": "org.eclipse.kura.crypto.CryptoService"
+    },
+    {
+      "artifact": "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/plugins/4s/org.eclipse.kura.core.inventory-2.0.0-SNAPSHOT.jar",
+      "jarSha256": "0b1056a0dfb5b5c024d733b85cf105fefb5d525397576977dc950174ccb0a3be",
+      "descriptor": "OSGI-INF/inventory.xml",
+      "descriptorSha256": "15744c2edd04883590203e9a0197029305b8dcbabf01a57c1327710f48c5387a",
+      "descriptorSameAsHistory": true,
+      "bundle": "org.eclipse.kura.core.inventory",
+      "servicePid": "org.eclipse.kura.core.inventory.InventoryHandlerV1"
+    },
+    {
+      "artifact": "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/plugins/4/org.eclipse.kura.core.status-2.0.0-SNAPSHOT.jar",
+      "jarSha256": "e67d815172e24a121b591af021ae50fd2bd647dfb1330f14147287ed8e3df1c3",
+      "descriptor": "OSGI-INF/status.xml",
+      "descriptorSha256": "e5ffa7b66c610465e43b0e540f28439bd50016b4174008dec25ead555edda079",
+      "descriptorSameAsHistory": true,
+      "bundle": "org.eclipse.kura.core.status",
+      "servicePid": "org.eclipse.kura.status.CloudConnectionStatusService"
+    },
+    {
+      "artifact": "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/plugins/4s/org.eclipse.kura.core.system-2.0.0-SNAPSHOT.jar",
+      "jarSha256": "0318c2dcd155e20502c02ac01529b564dd598834131023419c24079ce3456c62",
+      "descriptor": "OSGI-INF/systemAdmin.xml",
+      "descriptorSha256": "f4b8599ca731ff8a281089674d6cc226103faab4b09a4e679ec9fff6422a5458",
+      "descriptorSameAsHistory": true,
+      "bundle": "org.eclipse.kura.core.system",
+      "servicePid": "org.eclipse.kura.system.SystemAdminService"
+    },
+    {
+      "artifact": "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/plugins/4s/org.eclipse.kura.core.system-2.0.0-SNAPSHOT.jar",
+      "jarSha256": "0318c2dcd155e20502c02ac01529b564dd598834131023419c24079ce3456c62",
+      "descriptor": "OSGI-INF/system.xml",
+      "descriptorSha256": "8c1797ac7ceb42302b7394b390d3381e92b4fe4e5c599ce860a2ba03f48b8da9",
+      "descriptorSameAsHistory": true,
+      "bundle": "org.eclipse.kura.core.system",
+      "servicePid": "org.eclipse.kura.system.SystemService"
+    },
+    {
+      "artifact": "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/plugins/4s/org.eclipse.kura.driver.helper.provider-2.0.0-SNAPSHOT.jar",
+      "jarSha256": "dfafa24a216996c807921fee378e37e176d78685331d434ebbd48c027a428bc7",
+      "descriptor": "OSGI-INF/DriverDescriptorComponent.xml",
+      "descriptorSha256": "28b9bd76203089382a79b66b7379b2528440e8633de579dcdebca28465578e77",
+      "descriptorSameAsHistory": true,
+      "bundle": "org.eclipse.kura.driver.helper.provider",
+      "servicePid": "org.eclipse.kura.driver.descriptor.DriverDescriptorService"
+    },
+    {
+      "artifact": "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/plugins/3s/org.eclipse.kura.json.marshaller.unmarshaller.provider-2.0.0-SNAPSHOT.jar",
+      "jarSha256": "973469a3b5f854ca5d936e3c68786871d58818ec22bcc4e111c6c0e3b98dcfee",
+      "descriptor": "OSGI-INF/JsonMarshallerUnmarshallerComponent.xml",
+      "descriptorSha256": "0968c89d6163b3df6ed70f70cde1625e758bb93c036f5520b1b9b5f408319c8d",
+      "descriptorSameAsHistory": true,
+      "bundle": "org.eclipse.kura.json.marshaller.unmarshaller.provider",
+      "servicePid": "org.eclipse.kura.json.marshaller.unmarshaller.provider"
+    },
+    {
+      "artifact": "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/plugins/4/org.eclipse.kura.linux.usb-2.0.0-SNAPSHOT.jar",
+      "jarSha256": "7cccc54416f541433b6d81fffdd1e6f7dc35cacce7c644a078fa5194b882a0ef",
+      "descriptor": "OSGI-INF/usb.xml",
+      "descriptorSha256": "148d778fc15997f43c01cfc4b79cdff04c7cdde2cf239e61c41a5b78820f2419",
+      "descriptorSameAsHistory": true,
+      "bundle": "org.eclipse.kura.linux.usb",
+      "servicePid": "org.eclipse.kura.usb.UsbService"
+    },
+    {
+      "artifact": "/opt/eclipse/kura/siblings/cloud/6s/org.eclipse.kura.rest.cloudconnection.provider-3.0.0-SNAPSHOT.jar",
+      "jarSha256": "0a95dd79f84699161aa19885b7bd91a745724f0e0f51baebc95a227cf0bf9f46",
+      "descriptor": "OSGI-INF/CloudConnectionRestService.xml",
+      "descriptorSha256": "dd1146e50228ceeb600f72eeca77b1b5dd9de41e6085a4889985c351223b3b8e",
+      "descriptorSameAsHistory": true,
+      "bundle": "org.eclipse.kura.rest.cloudconnection.provider",
+      "servicePid": "org.eclipse.kura.internal.rest.cloudconnection.provider.CloudConnectionRestService"
+    },
+    {
+      "artifact": "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/plugins/4s/org.eclipse.kura.rest.configuration.provider-2.0.0-SNAPSHOT.jar",
+      "jarSha256": "a84f24251c9afd0e617641af916024b44150d0ac5486a3398303a01fff191f20",
+      "descriptor": "OSGI-INF/configuration_rest_service.xml",
+      "descriptorSha256": "3a9038376b6ad1b5e43ed894b0e8a2a0c6dc95b96de8ca502e7497bd618d2946",
+      "descriptorSameAsHistory": false,
+      "bundle": "org.eclipse.kura.rest.configuration.provider",
+      "servicePid": "org.eclipse.kura.internal.rest.configuration.ConfigurationRestService"
+    },
+    {
+      "artifact": "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/plugins/4s/org.eclipse.kura.rest.inventory.provider-2.0.0-SNAPSHOT.jar",
+      "jarSha256": "d706c226c6c733dc4c2114f5002e3dc8e6502853453e1b4c50dd4a3883b29083",
+      "descriptor": "OSGI-INF/inventory_rest_service.xml",
+      "descriptorSha256": "56adf8004e587917c5b37290e9f16bf2a07ccf337cb9c18d34d082bb0ef5d669",
+      "descriptorSameAsHistory": true,
+      "bundle": "org.eclipse.kura.rest.inventory.provider",
+      "servicePid": "org.eclipse.kura.internal.rest.inventory.InventoryRestService"
+    },
+    {
+      "artifact": "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/plugins/4s/org.eclipse.kura.rest.keystore.provider-1.0.0-SNAPSHOT.jar",
+      "jarSha256": "5d9d35f0288c1672651026d32d731f013bc1fe8fb6f1e3b3b092a5f61d448261",
+      "descriptor": "OSGI-INF/org.eclipse.kura.internal.rest.keystore.provider.KeystoreRestServiceV1.xml",
+      "descriptorSha256": "fddf281e0a8d2270f36c7eb13a9874ad518d3ec9d62deba261fa1b47c4f3e9c5",
+      "descriptorSameAsHistory": true,
+      "bundle": "org.eclipse.kura.rest.keystore.provider",
+      "servicePid": "org.eclipse.kura.internal.rest.keystore.provider.KeystoreRestServiceV1"
+    },
+    {
+      "artifact": "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/plugins/4s/org.eclipse.kura.rest.keystore.provider-1.0.0-SNAPSHOT.jar",
+      "jarSha256": "5d9d35f0288c1672651026d32d731f013bc1fe8fb6f1e3b3b092a5f61d448261",
+      "descriptor": "OSGI-INF/org.eclipse.kura.internal.rest.keystore.provider.KeystoreRestServiceV2.xml",
+      "descriptorSha256": "b8720f5779beaa4dd974583ce9294688022151ff97be8e55ba89efa2e7bb6fd5",
+      "descriptorSameAsHistory": true,
+      "bundle": "org.eclipse.kura.rest.keystore.provider",
+      "servicePid": "org.eclipse.kura.internal.rest.keystore.provider.KeystoreRestServiceV2"
+    },
+    {
+      "artifact": "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/plugins/4s/org.eclipse.kura.rest.security.provider-2.0.0-SNAPSHOT.jar",
+      "jarSha256": "50bda04009c2956de300ee6cb65747dc12ac5196db13edfc6e34a4453bde5924",
+      "descriptor": "OSGI-INF/SecurityRestServiceV1.xml",
+      "descriptorSha256": "24399a60f79019fa4eb0964f3bde50b84853d6f198a64cc066005ec5437b1887",
+      "descriptorSameAsHistory": true,
+      "bundle": "org.eclipse.kura.rest.security.provider",
+      "servicePid": "org.eclipse.kura.internal.rest.security.provider.SecurityRestServiceV1"
+    },
+    {
+      "artifact": "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/plugins/4s/org.eclipse.kura.rest.security.provider-2.0.0-SNAPSHOT.jar",
+      "jarSha256": "50bda04009c2956de300ee6cb65747dc12ac5196db13edfc6e34a4453bde5924",
+      "descriptor": "OSGI-INF/SecurityRestServiceV2.xml",
+      "descriptorSha256": "a14f8d55c679e4b574dd2107dbcba7dffb408bec56ff3e26ba42d766e9c29959",
+      "descriptorSameAsHistory": true,
+      "bundle": "org.eclipse.kura.rest.security.provider",
+      "servicePid": "org.eclipse.kura.internal.rest.security.provider.SecurityRestServiceV2"
+    },
+    {
+      "artifact": "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/plugins/4s/org.eclipse.kura.rest.system.provider-2.0.0-SNAPSHOT.jar",
+      "jarSha256": "a1c7e54ee040332c03f02ae95e8cf21ebd4e73a3868b6b090e5fb3701e1f809f",
+      "descriptor": "OSGI-INF/SystemRestService.xml",
+      "descriptorSha256": "c6ca808482e8e7396847f9b705750b7562c3e03b9b88821ef6d5badf54184b22",
+      "descriptorSameAsHistory": true,
+      "bundle": "org.eclipse.kura.rest.system.provider",
+      "servicePid": "org.eclipse.kura.rest.system.SystemRestService"
+    },
+    {
+      "artifact": "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/plugins/3s/org.eclipse.kura.xml.marshaller.unmarshaller.provider-2.0.0-SNAPSHOT.jar",
+      "jarSha256": "ee4d1c00ed35a0e1b8ec1ae6b6af9e8bae8a365ec949366c1a4eb39367dc95cd",
+      "descriptor": "OSGI-INF/XmlMarshallerUnmarshallerComponent.xml",
+      "descriptorSha256": "117fab9b2430e828a195ebb02083cca030f297e259215bbab7ca5f94e8d04370",
+      "descriptorSameAsHistory": true,
+      "bundle": "org.eclipse.kura.xml.marshaller.unmarshaller.provider",
+      "servicePid": "org.eclipse.kura.xml.marshaller.unmarshaller.provider"
+    }
+  ],
+  "emulator": [
+    {
+      "artifact": "org.eclipse.kura.emulator.net-2.0.0-SNAPSHOT.jar",
+      "jarSha256": "9385dd175b44ea41795f92b5bd8e285affb85398c9bb2090e2a6b06b604b75b2",
+      "jarSameAsHistory": false,
+      "descriptor": "OSGI-INF/network.xml",
+      "descriptorSha256": "2a3ebd0fd74d16f4d7f2a19431c0defee1954ef420c7e3b157784d506b74eb48",
+      "bundle": "org.eclipse.kura.emulator.net",
+      "servicePid": "org.eclipse.kura.net.NetworkService"
+    },
+    {
+      "artifact": "org.eclipse.kura.emulator.usb-2.0.0-SNAPSHOT.jar",
+      "jarSha256": "b92345ad5622dbcef38030c681182fbd3c2fe5263185fc0de8c8b473463fe457",
+      "jarSameAsHistory": false,
+      "descriptor": "OSGI-INF/usb.xml",
+      "descriptorSha256": "5d2a119d2d11d73f387406a6975bf292d1a597b8fa37b9f0786f8aede119839e",
+      "bundle": "org.eclipse.kura.emulator.usb",
+      "servicePid": "org.eclipse.kura.usb.UsbService"
+    }
+  ],
+  "observations": [
+    [
+      "native",
+      "org.eclipse.kura.cloudconnection.eclipseiot.mqtt.DefaultCloudConnectionFactory",
+      "org.eclipse.kura.cloudconnection.eclipseiot.mqtt.provider",
+      "org.eclipse.kura.cloudconnection.factory.CloudConnectionFactory",
+      "134",
+      "String",
+      "false"
+    ],
+    [
+      "native",
+      "org.eclipse.kura.cloud.CloudCallService",
+      "org.eclipse.kura.cloudconnection.kapua.mqtt.provider",
+      "org.eclipse.kura.cloud.CloudCallService",
+      "139",
+      "String",
+      "false"
+    ],
+    [
+      "native",
+      "org.eclipse.kura.cloudconnection.raw.mqtt.factory.RawMqttCloudConnectionFactory",
+      "org.eclipse.kura.cloudconnection.raw.mqtt.provider",
+      "org.eclipse.kura.cloudconnection.factory.CloudConnectionFactory",
+      "140",
+      "String",
+      "false"
+    ],
+    [
+      "native",
+      "org.eclipse.kura.cloudconnection.sparkplug.mqtt.factory.SparkplugCloudConnectionFactory",
+      "org.eclipse.kura.cloudconnection.sparkplug.mqtt.provider",
+      "org.eclipse.kura.cloudconnection.factory.CloudConnectionFactory",
+      "141",
+      "String",
+      "false"
+    ],
+    [
+      "native",
+      "org.eclipse.kura.certificate.CertificatesService",
+      "org.eclipse.kura.core.certificates",
+      "org.eclipse.kura.certificate.CertificatesService",
+      "75",
+      "String",
+      "false"
+    ],
+    [
+      "native",
+      "org.eclipse.kura.core.cloud.factory.DefaultCloudServiceFactory",
+      "org.eclipse.kura.core.cloud.factory",
+      "org.eclipse.kura.cloudconnection.factory.CloudConnectionFactory",
+      "142",
+      "String",
+      "false"
+    ],
+    [
+      "native",
+      "org.eclipse.kura.core.comm.CommConnectionFactory",
+      "org.eclipse.kura.core.comm",
+      "org.eclipse.kura.comm.CommConnectionFactory",
+      "70",
+      "String",
+      "false"
+    ],
+    [
+      "native",
+      "org.eclipse.kura.configuration.ConfigurationService",
+      "org.eclipse.kura.core.configuration",
+      "org.eclipse.kura.configuration.ConfigurationService",
+      "74",
+      "String",
+      "false"
+    ],
+    [
+      "native",
+      "org.eclipse.kura.crypto.CryptoService",
+      "org.eclipse.kura.core.crypto",
+      "org.eclipse.kura.crypto.CryptoService",
+      "72",
+      "String",
+      "false"
+    ],
+    [
+      "native",
+      "org.eclipse.kura.core.inventory.InventoryHandlerV1",
+      "org.eclipse.kura.core.inventory",
+      "org.eclipse.kura.core.inventory.InventoryHandlerV1",
+      "90",
+      "String",
+      "false"
+    ],
+    [
+      "native",
+      "org.eclipse.kura.status.CloudConnectionStatusService",
+      "org.eclipse.kura.core.status",
+      "org.eclipse.kura.status.CloudConnectionStatusService",
+      "73",
+      "String",
+      "false"
+    ],
+    [
+      "native",
+      "org.eclipse.kura.system.SystemAdminService",
+      "org.eclipse.kura.core.system",
+      "org.eclipse.kura.system.SystemAdminService",
+      "94",
+      "String",
+      "false"
+    ],
+    [
+      "native",
+      "org.eclipse.kura.system.SystemService",
+      "org.eclipse.kura.core.system",
+      "org.eclipse.kura.system.SystemService",
+      "71",
+      "String",
+      "false"
+    ],
+    [
+      "native",
+      "org.eclipse.kura.driver.descriptor.DriverDescriptorService",
+      "org.eclipse.kura.driver.helper.provider",
+      "org.eclipse.kura.driver.descriptor.DriverDescriptorService",
+      "95",
+      "String",
+      "false"
+    ],
+    [
+      "native",
+      "org.eclipse.kura.json.marshaller.unmarshaller.provider",
+      "org.eclipse.kura.json.marshaller.unmarshaller.provider",
+      "org.eclipse.kura.marshalling.Marshaller",
+      "65",
+      "String",
+      "false"
+    ],
+    [
+      "native",
+      "org.eclipse.kura.usb.UsbService",
+      "org.eclipse.kura.linux.usb",
+      "org.eclipse.kura.usb.UsbService",
+      "67",
+      "String",
+      "false"
+    ],
+    [
+      "native",
+      "org.eclipse.kura.internal.rest.cloudconnection.provider.CloudConnectionRestService",
+      "org.eclipse.kura.rest.cloudconnection.provider",
+      "org.eclipse.kura.internal.rest.cloudconnection.provider.CloudConnectionRestService",
+      "153",
+      "String",
+      "false"
+    ],
+    [
+      "native",
+      "org.eclipse.kura.internal.rest.configuration.ConfigurationRestService",
+      "org.eclipse.kura.rest.configuration.provider",
+      "org.eclipse.kura.internal.rest.configuration.ConfigurationRestService",
+      "99",
+      "String",
+      "false"
+    ],
+    [
+      "native",
+      "org.eclipse.kura.internal.rest.inventory.InventoryRestService",
+      "org.eclipse.kura.rest.inventory.provider",
+      "org.eclipse.kura.internal.rest.inventory.InventoryRestService",
+      "100",
+      "String",
+      "false"
+    ],
+    [
+      "native",
+      "org.eclipse.kura.internal.rest.keystore.provider.KeystoreRestServiceV1",
+      "org.eclipse.kura.rest.keystore.provider",
+      "org.eclipse.kura.internal.rest.keystore.provider.KeystoreRestService",
+      "101",
+      "String",
+      "false"
+    ],
+    [
+      "native",
+      "org.eclipse.kura.internal.rest.keystore.provider.KeystoreRestServiceV2",
+      "org.eclipse.kura.rest.keystore.provider",
+      "org.eclipse.kura.internal.rest.keystore.provider.KeystoreRestService",
+      "104",
+      "String",
+      "false"
+    ],
+    [
+      "native",
+      "org.eclipse.kura.internal.rest.security.provider.SecurityRestServiceV1",
+      "org.eclipse.kura.rest.security.provider",
+      "org.eclipse.kura.internal.rest.security.provider.SecurityRestServiceV1",
+      "105",
+      "String",
+      "false"
+    ],
+    [
+      "native",
+      "org.eclipse.kura.internal.rest.security.provider.SecurityRestServiceV2",
+      "org.eclipse.kura.rest.security.provider",
+      "org.eclipse.kura.internal.rest.security.provider.SecurityRestServiceV2",
+      "109",
+      "String",
+      "false"
+    ],
+    [
+      "native",
+      "org.eclipse.kura.rest.system.SystemRestService",
+      "org.eclipse.kura.rest.system.provider",
+      "org.eclipse.kura.rest.system.SystemRestService",
+      "113",
+      "String",
+      "false"
+    ],
+    [
+      "native",
+      "org.eclipse.kura.xml.marshaller.unmarshaller.provider",
+      "org.eclipse.kura.xml.marshaller.unmarshaller.provider",
+      "org.eclipse.kura.marshalling.Marshaller",
+      "66",
+      "String",
+      "false"
+    ],
+    [
+      "emulator",
+      "org.eclipse.kura.net.NetworkService",
+      "org.eclipse.kura.emulator.net",
+      "org.eclipse.kura.net.NetworkService",
+      "53",
+      "String",
+      "false"
+    ],
+    [
+      "emulator",
+      "org.eclipse.kura.usb.UsbService",
+      "org.eclipse.kura.emulator.usb",
+      "org.eclipse.kura.usb.UsbService",
+      "54",
+      "String",
+      "false"
+    ]
+  ],
+  "configurationCycles": [
+    [
+      "native",
+      "org.eclipse.kura.cloudconnection.raw.mqtt.factory.RawMqttCloudConnectionFactory",
+      "org.eclipse.kura.cloudconnection.raw.mqtt.provider",
+      "org.eclipse.kura.cloudconnection.factory.CloudConnectionFactory",
+      "140",
+      "String",
+      "absent"
+    ],
+    [
+      "native",
+      "org.eclipse.kura.cloudconnection.raw.mqtt.factory.RawMqttCloudConnectionFactory",
+      "org.eclipse.kura.cloudconnection.raw.mqtt.provider",
+      "org.eclipse.kura.cloudconnection.factory.CloudConnectionFactory",
+      "183",
+      "String",
+      "present"
+    ],
+    [
+      "native",
+      "org.eclipse.kura.cloudconnection.raw.mqtt.factory.RawMqttCloudConnectionFactory",
+      "org.eclipse.kura.cloudconnection.raw.mqtt.provider",
+      "org.eclipse.kura.cloudconnection.factory.CloudConnectionFactory",
+      "184",
+      "String",
+      "removed"
+    ],
+    [
+      "native",
+      "org.eclipse.kura.json.marshaller.unmarshaller.provider",
+      "org.eclipse.kura.json.marshaller.unmarshaller.provider",
+      "org.eclipse.kura.marshalling.Marshaller",
+      "65",
+      "String",
+      "absent"
+    ],
+    [
+      "native",
+      "org.eclipse.kura.json.marshaller.unmarshaller.provider",
+      "org.eclipse.kura.json.marshaller.unmarshaller.provider",
+      "org.eclipse.kura.marshalling.Marshaller",
+      "186",
+      "String",
+      "present"
+    ],
+    [
+      "native",
+      "org.eclipse.kura.json.marshaller.unmarshaller.provider",
+      "org.eclipse.kura.json.marshaller.unmarshaller.provider",
+      "org.eclipse.kura.marshalling.Marshaller",
+      "190",
+      "String",
+      "removed"
+    ],
+    [
+      "native",
+      "org.eclipse.kura.xml.marshaller.unmarshaller.provider",
+      "org.eclipse.kura.xml.marshaller.unmarshaller.provider",
+      "org.eclipse.kura.marshalling.Marshaller",
+      "66",
+      "String",
+      "absent"
+    ],
+    [
+      "native",
+      "org.eclipse.kura.xml.marshaller.unmarshaller.provider",
+      "org.eclipse.kura.xml.marshaller.unmarshaller.provider",
+      "org.eclipse.kura.marshalling.Marshaller",
+      "195",
+      "String",
+      "present"
+    ],
+    [
+      "native",
+      "org.eclipse.kura.xml.marshaller.unmarshaller.provider",
+      "org.eclipse.kura.xml.marshaller.unmarshaller.provider",
+      "org.eclipse.kura.marshalling.Marshaller",
+      "214",
+      "String",
+      "removed"
+    ],
+    [
+      "emulator",
+      "org.eclipse.kura.net.NetworkService",
+      "org.eclipse.kura.emulator.net",
+      "org.eclipse.kura.net.NetworkService",
+      "53",
+      "String",
+      "absent"
+    ],
+    [
+      "emulator",
+      "org.eclipse.kura.net.NetworkService",
+      "org.eclipse.kura.emulator.net",
+      "org.eclipse.kura.net.NetworkService",
+      "56",
+      "String",
+      "present"
+    ],
+    [
+      "emulator",
+      "org.eclipse.kura.net.NetworkService",
+      "org.eclipse.kura.emulator.net",
+      "org.eclipse.kura.net.NetworkService",
+      "57",
+      "String",
+      "removed"
+    ],
+    [
+      "emulator",
+      "org.eclipse.kura.usb.UsbService",
+      "org.eclipse.kura.emulator.usb",
+      "org.eclipse.kura.usb.UsbService",
+      "54",
+      "String",
+      "absent"
+    ],
+    [
+      "emulator",
+      "org.eclipse.kura.usb.UsbService",
+      "org.eclipse.kura.emulator.usb",
+      "org.eclipse.kura.usb.UsbService",
+      "59",
+      "String",
+      "present"
+    ],
+    [
+      "emulator",
+      "org.eclipse.kura.usb.UsbService",
+      "org.eclipse.kura.emulator.usb",
+      "org.eclipse.kura.usb.UsbService",
+      "60",
+      "String",
+      "removed"
+    ]
+  ]
+}

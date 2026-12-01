@@ -1,6 +1,6 @@
 # 父项 #10 当前 G021/G022 复验
 
-2026-12-01。G021 当前实装证据齐全。G022 的非 Java 生成、可选 Java 生成和 .NET 制品已经复验，Go 默认 vet 及 KNX 数据兼容性仍属内部待办。父项累计 **1/12**，仅父项 #2 按本版口径闭环。外部延期仍为原台账的三项。[本轮源码和证据 SHA-256](../../../../.management-restart-20261201/g021-g022/evidence/g021-g022-reviewed-evidence.sha256)。
+2026-12-01。G021 当前实装证据齐全。G022 的非 Java 生成、可选 Java 生成和 .NET 制品已经复验，KNX 数据兼容性已在 R25 验证。默认 Go vet 仍属内部待办。父项累计 **1/12**，仅父项 #2 按本版口径闭环。外部延期仍为原台账的三项。[本轮源码和证据 SHA-256](../../../../.management-restart-20261201/g021-g022/evidence/g021-g022-reviewed-evidence.sha256)。
 
 ## G021 实际 OSGi LDAP 与 Config Admin
 
@@ -9,7 +9,9 @@
 | Debian 13 ARM64 正式安装 | OrbStack `yofc-g021-r5-20261201`，ID `01M8QZZC56ZBXFK953JCEC56H4`，Root `58:257`，boot `d014ca49-d97c-4665-af51-3e1aa0639cc0`。正式配对 Core `0a47bc7e95`、Cloud `0f42bd494a` 和 JDK `21.0.13.1`。 | 25 次 LDAP 查到预期 bundle、组件和 String PID，启动时 Config Admin 均无匹配项。JSON、XML、Raw MQTT 三个工厂分别通过 absent → present → removed。全过程同一 Main PID `12443` 和 InvocationID `625eabb6cace415790bccd6257fd2c78`。 |
 | 独立 ARM64 Equinox | `yofc-g021-emulator-r5-20261201`，容器 `4da6d527a3211871d7055216c285234c427d875149e7925b95236832877855d1`，镜像 `sha256:05e5dc64672d5a2233e7a3c7b527b43d6e7d0bb8231d21582c1729282404d259`。Equinox `3.24.100`，网络 `none`，源挂载和根文件系统只读。 | 34 个 bundle ACTIVE。NetworkService、UsbService 实际 LDAP 查询通过，均为 String PID，两个真实 Config Admin 配置周期通过。 |
 
-Core Debian 的 SHA-256 为 `d4df8e107ef41383bb5086a8666fb5d08c98fa8a354cc76fe5b89caaa127f17c`，Cloud 为 `632b3cfde34309b574253b158c3b167b97de3171e6d289e4ecf2583efe750372`。实际探针 JAR 的 SHA-256 为 `ee22884290a3bb317331d6d0043d4d01ceb716a2d29a041949d42d238dd79adc`，从 Core 已有测试资源重新编译。实装包校验和 `dpkg --audit` 通过。25 份原生描述符中 24 份与历史逐字节一致，Configuration REST 的当前描述符新增 `IdentityService` 动态引用，实际 String PID 仍通过。首次描述符检查以文件名精确比对，因 Cloud 的 `Service-Component` 使用 `OSGI-INF/*.xml` 而退出 1。改为按打包清单展开通配符后重新核对，之后才启动 Main。现场 Main UID 995、有效 capability `0x400`、`NoNewPrivs=0`，这组结果用于 G021 PID 和配置合约。测试结束后 Main 正常停机、探针移出加载目录，两处现场均停放并保留。同一历史编号的运行证据沿用历史检查点。[逐 PID 观察和描述符指纹](../../../../.management-restart-20261201/g021-g022/evidence/g021-runtime-summary.json) · [命令退出码](../../../../.management-restart-20261201/g021-g022/evidence/g021-exit-codes.tsv)。
+Core Debian 的 SHA-256 为 `d4df8e107ef41383bb5086a8666fb5d08c98fa8a354cc76fe5b89caaa127f17c`，Cloud 为 `632b3cfde34309b574253b158c3b167b97de3171e6d289e4ecf2583efe750372`。实际探针 JAR 的 SHA-256 为 `ee22884290a3bb317331d6d0043d4d01ceb716a2d29a041949d42d238dd79adc`，从 Core 已有测试资源重新编译。实装包校验和 `dpkg --audit` 通过。2026-12-02 冷读核对 25 项实装和 2 项独立 Equinox 与描述符逐行对应，27/27 的 bundle 和 PID 匹配，均为 String。三组实装和两组 Equinox 配置合计 5/5 通过，每组保留 absent → present → removed 的原记录。 [描述符和实际观测](g021-runtime/g021-runtime-summary.json) · [实装配置周期](g021-runtime/g021-native-cycles.tsv) · [Equinox 配置周期](g021-runtime/g021-emulator-cycles.tsv) · [制品](g021-runtime/g021-artifact-sha256.txt) · [证据 SHA-256](g021-runtime/evidence.sha256)
+
+25 份原生描述符中 24 份与历史逐字节一致，Configuration REST 的当前描述符新增 `IdentityService` 动态引用，实际 String PID 仍通过。首次描述符检查以文件名精确比对，因 Cloud 的 `Service-Component` 使用 `OSGI-INF/*.xml` 而退出 1。改为按打包清单展开通配符后重新核对，之后才启动 Main。现场 Main UID 995、有效 capability `0x400`、`NoNewPrivs=0`，这组结果用于 G021 PID 和配置合约。测试结束后 Main 正常停机、探针移出加载目录，两处现场均停放并保留。同一历史编号的运行证据沿用历史检查点。[逐 PID 观察和描述符指纹](../../../../.management-restart-20261201/g021-g022/evidence/g021-runtime-summary.json) · [命令退出码](../../../../.management-restart-20261201/g021-g022/evidence/g021-exit-codes.tsv)。
 
 ## G022 PLC4X 生成、构建和产物
 
@@ -38,4 +40,4 @@ Go 全模块 build 返回 0，BACnet、KNX 和缓冲区三个包测试返回 0�
 
 父项 #10 继续处理默认 vet 的 30 条诊断和 KNX 公开枚举值兼容性。父项 #11 继续按组件和依赖核对其余已登记上游逻辑。当前候选四网关终验仍在原台账内。
 
-R25 已验证 KNX 公开编号及编解码兼容性，默认 vet 的 30 条诊断继续待办。 [当前核验](knx-data-compatibility-current.md)
+R25 已验证 KNX 公开编号及编解码兼容性。R26 处理 C-Bus 移位和 KNX 生成后，默认 vet 余 27 条。 [KNX](knx-data-compatibility-current.md) · [R26 Go 门禁](go-vet-current.md)
