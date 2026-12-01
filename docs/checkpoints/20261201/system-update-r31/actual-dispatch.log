@@ -1,0 +1,17 @@
+Stage=dispatch Root=1048640:11060036 Job=31527429082610
+Name:	java
+held writer lease PID=1765 UID=996 startTicks=37292379 boot=0a772a86-c508-404d-8e6a-5f2abbf021ce inode=484
+legal Main PID=1765 UID=996 absent Agent
+APPROVED
+UNKNOWN org.eclipse.kura.core.deployment.install.InstallImpl$SystemUpdateUncertainException: Unable to execute system process SystemUpdate completion is UNKNOWN
+java.io.IOException: SystemUpdate script completion could not be confirmed
+update JOB=31527429082610
+update JOB=31527429082610
+PPid:	1765
+Uid:	996	996	996	996
+CapEff:	0000000000000000
+NoNewPrivs:	1
+REFUSED original SystemUpdate already has an original dispatch claim
+REFUSED verifier SystemUpdate verifier requires the original successful update and an unused claim
+REFUSED replacement Preserve the original SystemUpdate dispatch and its unresolved records
+REFUSED retirement Preserve the original SystemUpdate dispatch and its unresolved records
