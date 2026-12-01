@@ -1,0 +1,10 @@
+user r35-gateway
+topic read EDC/r35-account/r35-gateway/DEPLOY-V2/#
+topic write EDC/r35-account/r35-gateway/MQTT/#
+topic write EDC/r35-account/r35-requester/DEPLOY-V2/#
+
+user r35-requester
+topic write EDC/r35-account/r35-gateway/DEPLOY-V2/EXEC/download
+topic write EDC/r35-account/r35-gateway/DEPLOY-V2/EXEC/install
+topic write EDC/r35-account/r35-gateway/DEPLOY-V2/GET/install/result
+topic read EDC/r35-account/r35-requester/DEPLOY-V2/#

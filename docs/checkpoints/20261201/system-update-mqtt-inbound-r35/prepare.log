@@ -1,0 +1,9 @@
+SSL factory=org.eclipse.kura.core
+Trust alias=isolated-broker-ca
+Hostname verification=true
+Deployment DS=org.eclipse.kura.core.deployment.CloudDeploymentHandlerV2
+Cloud=yofc-r35-cloud
+MQTT=ssl://r35-broker:8883
+Transport=org.eclipse.kura.core.data.transport.mqtt.MqttDataTransport-1796135597620
+MainPID=3243
+ActiveState=active

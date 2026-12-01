@@ -1,0 +1,10 @@
+org.eclipse.kura.KuraRuntimeException: An internal error occurred. {0}
+	at org.eclipse.kura.core.ssl.SslManagerServiceImpl.getKeyManagers(SslManagerServiceImpl.java:391)
+	at org.eclipse.kura.core.ssl.SslManagerServiceImpl.getSSLContextInternal(SslManagerServiceImpl.java:253)
+	at org.eclipse.kura.core.ssl.SslManagerServiceImpl.getSSLContext(SslManagerServiceImpl.java:386)
+	at org.eclipse.kura.core.ssl.SslManagerServiceImpl.getSSLContext(SslManagerServiceImpl.java:200)
+	at org.eclipse.kura.core.ssl.SslManagerServiceImpl.getSSLContext(SslManagerServiceImpl.java:191)
+	at org.eclipse.kura.core.ssl.SslManagerServiceImpl.getSSLSocketFactory(SslManagerServiceImpl.java:205)
+	at testing.yofc.r35.MqttDeploymentConfiguration.configure(MqttDeploymentConfiguration.java:61)
+	at testing.yofc.r35.MqttDeploymentConfiguration.lambda$start$0(MqttDeploymentConfiguration.java:34)
+	at java.base/java.lang.Thread.run(Thread.java:1583)

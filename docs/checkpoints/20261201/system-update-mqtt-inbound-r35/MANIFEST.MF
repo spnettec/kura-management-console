@@ -1,0 +1,8 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-SymbolicName: testing.yofc.r35.mqtt.config
+Bundle-Version: 1.0.2
+Bundle-Activator: testing.yofc.r35.MqttDeploymentConfiguration
+Import-Package: org.osgi.framework,org.eclipse.kura,org.eclipse.kura.configuration,
+ org.eclipse.kura.cloudconnection,org.eclipse.kura.cloudconnection.factory,
+ org.eclipse.kura.data,org.eclipse.kura.security.keystore,org.eclipse.kura.ssl

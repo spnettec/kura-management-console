@@ -1,0 +1,17 @@
+Name:	java
+held writer lease PID=3243 UID=996 startTicks=37497562 boot=0a772a86-c508-404d-8e6a-5f2abbf021ce inode=493
+legal Main PID=3243 UID=996 absent Agent
+Root=1048640:11067328 OriginalJob=35671583533234 OriginalUUID=9eef32af-1f4d-4aa0-adbc-6f0ffbf3e087 Main=3243
+127.0.0.1 - - [01/Dec/2026 14:34:36] "GET /update HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 14:34:36] "GET /missing HTTP/1.1" 404 -
+127.0.0.1 - - [01/Dec/2026 14:36:05] "GET /update HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 14:36:05] "GET /missing HTTP/1.1" 404 -
+127.0.0.1 - - [01/Dec/2026 14:36:05] "GET /update HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 14:36:05] "GET /verify HTTP/1.1" 200 -
+APPROVED
+root:root 444 /opt/eclipse/kura-deployment-approvals/35671583533234/authority
+root:root 555 /opt/eclipse/kura-deployment-approvals/35671583533234/update.sh
+root:root 555 /opt/eclipse/kura-deployment-approvals/35671583533234/verify.sh
+/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/data/system-update-r35/downloads/r35-update-1.0.sh: OK
+/opt/eclipse/kura/data/persistance/verification/r35-update-1.0.sh_verifier.sh: OK
+/opt/eclipse/kura/data/persistance/verification/.publication-d407304313eccc7f6ef62c3917490e1d4065d250aa261572ce8fc0e49bfb44da.properties: OK

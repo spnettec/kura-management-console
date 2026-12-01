@@ -1,0 +1,10 @@
+2026-12-01T14:34:36,790 [MQTT Call: r35-gateway] INFO  o.e.k.c.c.CloudServiceImpl - Message arrived on topic: EDC/r35-account/r35-gateway/DEPLOY-V2/EXEC/download
+Caused by: java.util.concurrent.ExecutionException: org.eclipse.kura.KuraConnectException: "Connection failed. Download server returned HTTP 404"
+Caused by: org.eclipse.kura.KuraConnectException: "Connection failed. Download server returned HTTP 404"
+2026-12-01T14:35:40,673 [MQTT Call: r35-gateway] INFO  o.e.k.c.c.CloudServiceImpl - Message arrived on topic: EDC/r35-account/r35-gateway/DEPLOY-V2/EXEC/download
+2026-12-01T14:35:40,675 [pool-15-thread-2] INFO  o.e.k.c.d.CloudDeploymentHandlerV2 - Malformed download request!
+2026-12-01T14:36:05,072 [MQTT Call: r35-gateway] INFO  o.e.k.c.c.CloudServiceImpl - Message arrived on topic: EDC/r35-account/r35-gateway/DEPLOY-V2/EXEC/download
+Caused by: java.util.concurrent.ExecutionException: org.eclipse.kura.KuraConnectException: "Connection failed. Download server returned HTTP 404"
+Caused by: org.eclipse.kura.KuraConnectException: "Connection failed. Download server returned HTTP 404"
+2026-12-01T14:36:05,857 [MQTT Call: r35-gateway] INFO  o.e.k.c.c.CloudServiceImpl - Message arrived on topic: EDC/r35-account/r35-gateway/DEPLOY-V2/EXEC/download
+2026-12-01T14:37:07,229 [MQTT Call: r35-gateway] INFO  o.e.k.c.c.CloudServiceImpl - Message arrived on topic: EDC/r35-account/r35-gateway/DEPLOY-V2/EXEC/install

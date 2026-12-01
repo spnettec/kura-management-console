@@ -1,0 +1,121 @@
+kura-cloud.deb: OK
+ssh.deb: OK
+kura-core.deb: OK
+kura-deployment-candidate.deb: OK
+Selecting previously unselected package ssh.
+(Reading database ... 10685 files and directories currently installed.)
+Preparing to unpack ./ssh.deb ...
+Unpacking ssh (1:10.0p1-7+deb13u4) ...
+Setting up ssh (1:10.0p1-7+deb13u4) ...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Suggested packages:
+  kura-artemis kura-camel kura-deployment kura-management-ui kura-networking
+  kura-opcua kura-position kura-triton kura-wires
+The following NEW packages will be installed:
+  kura-core
+0 upgraded, 1 newly installed, 0 to remove and 5 not upgraded.
+Need to get 0 B/205 MB of archives.
+After this operation, 220 MB of additional disk space will be used.
+Get:1 /srv/yofc-r35/kura-core.deb kura-core arm64 6.0.0+api2~git20261201115417.6abcb4f-1 [205 MB]
+Selecting previously unselected package kura-core.
+(Reading database ...
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 10690 files and directories currently installed.)
+Preparing to unpack /srv/yofc-r35/kura-core.deb ...
+Kura private encryption key is ready.
+
+Installing Kura...
+
+Unpacking kura-core (6.0.0+api2~git20261201115417.6abcb4f-1) ...
+Setting up kura-core (6.0.0+api2~git20261201115417.6abcb4f-1) ...
+
+Finished. KURA has been installed to /opt/eclipse/kura.
+
+Kura encryption key is provisioned privately; existing encrypted data was not reencrypted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following NEW packages will be installed:
+  kura-cloud kura-deployment
+0 upgraded, 2 newly installed, 0 to remove and 5 not upgraded.
+Need to get 0 B/4469 kB of archives.
+After this operation, 4598 kB of additional disk space will be used.
+Get:1 /srv/yofc-r35/kura-cloud.deb kura-cloud all 3.0.0+api2~git20261201114522.0f42bd4-1 [4178 kB]
+Get:2 /srv/yofc-r35/kura-deployment-candidate.deb kura-deployment all 2.0.0+api2~git20261201142330.f2eb5fb-1 [291 kB]
+Selecting previously unselected package kura-cloud.
+(Reading database ...
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 11407 files and directories currently installed.)
+Preparing to unpack /srv/yofc-r35/kura-cloud.deb ...
+Unpacking kura-cloud (3.0.0+api2~git20261201114522.0f42bd4-1) ...
+Selecting previously unselected package kura-deployment.
+Preparing to unpack .../kura-deployment-candidate.deb ...
+Unpacking kura-deployment (2.0.0+api2~git20261201142330.f2eb5fb-1) ...
+Setting up kura-cloud (3.0.0+api2~git20261201114522.0f42bd4-1) ...
+Installing Kura Cloud addon...
+Kura Cloud addon installation completed.
+Setting up kura-deployment (2.0.0+api2~git20261201142330.f2eb5fb-1) ...
+Installing Kura Deployment addon...
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-filemove.socket' -> '/usr/lib/systemd/system/kura-filemove.socket'.
+Kura Deployment addon installation completed.
+Processing triggers for kura-core (6.0.0+api2~git20261201115417.6abcb4f-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+/opt/eclipse/kura/plugins/3s/org.eclipse.kura.api-3.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/libexec/key-recovery/lib/org.eclipse.kura.api-3.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/libexec/key-backup/manifest.json: OK
+/opt/eclipse/kura/bin/gen_config_ini.sh: OK
+/opt/eclipse/kura/siblings/cloud/1/org.eclipse.kura.cloud.base.provider-3.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/siblings/cloud/4s/org.eclipse.kura.cloudconnection.kapua.mqtt.provider-3.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/siblings/deployment/4s/org.eclipse.kura.core.deployment-2.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/siblings/deployment/5s/org.eclipse.kura.hook.file.move.provider-2.0.0-SNAPSHOT.jar: OK
+/usr/libexec/kura-filemove/broker.py: OK
+/usr/libexec/kura-filemove/main_maintenance.py: OK
+/usr/lib/systemd/system/kura-filemove.socket: OK
+/usr/lib/systemd/system/kura-filemove.service: OK
+kura-cloud	3.0.0+api2~git20261201114522.0f42bd4-1	installed
+kura-core	6.0.0+api2~git20261201115417.6abcb4f-1	installed
+kura-deployment	2.0.0+api2~git20261201142330.f2eb5fb-1	installed
+148af13bd9db967788e312f7aa32bb19dc405a899151673a8e4621b21d07503f  /var/lib/kura-package-configure/f59357a5-73a1-4f07-8a89-142da983cde1/ready.json
+HTTPS recovery 9443 200
