@@ -1,3 +1,7 @@
+## 2026-12-01 旧中心协议 0 的受控过渡
+
+从历史 Git 重建协议 0 正式包，在新 Debian 13 ARM64 Root `76:257` 实测。真实旧 `prerm` 在排队任务检查前停了原服务。新版安装器在 `QUEUED` 和实际 PostgreSQL 锁忙两类情况下先拒绝、旧 PID 保持。任务结清后原号停机，PostgreSQL 锁复核和持久 mask 跨同 Root 新 boot，正式原号 Debian 操作为 `APPLIED`。同一数据和原端口启动新服务，数据库 schema 10→32，原账号及加密任务可读。补 #7、#8、#12，父项累计 **1/12**。[本轮源码、制品、命令与回执](../20261201/legacy-protocol-zero-current.md)。
+
 ## 2026-12-01 当前管理协议归档和 ARM64 配对实装
 
 中心与 Agent 加入 Git 绑定的协议 crate 发行及消费入口。归档可重现，实际本地 Cargo 仓库消费通过，篡改归档被拒。新 Debian 13 ARM64 Root `81:257` 实装六组件，Agent 先于 Core。真实 GWT 新 CSR、外部签发、先登记后绑定和 mTLS 上线通过，中心两项原只读任务 `SUCCEEDED`，实际 PostgreSQL 终态一致。已关闭远程通道并停放本轮现场。原合同的协议 0 是中心旧 Debian 维护协议，旧 `prerm` 先于新 `preinst` 的在线过渡仍待验。补 #4、#8、#12，累计 **1/12**。[本轮实装、归档及退出码](../20261201/protocol-release-current.md)。

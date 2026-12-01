@@ -1,0 +1,43 @@
+2026-12-01T14:51:26+08:00
+raw-dpkg exit=1
+(Reading database ... 16784 files and directories currently installed.)
+Preparing to unpack .../raw-successor.deb ...
+D000002: fork/exec /var/lib/dpkg/info/kura-management-console.prerm ( upgrade 0.1.0~20261201.e24f627-1 )
+Traceback (most recent call last):
+  File "/var/lib/dpkg/info/kura-management-console.prerm", line 255, in <module>
+    lifecycle(SCRIPT_NAME, sys.argv[1] if len(sys.argv) > 1 else '')
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/dpkg/info/kura-management-console.prerm", line 243, in lifecycle
+    setup.guard_tasks()
+    ~~~~~~~~~~~~~~~~~^^
+  File "/var/lib/dpkg/info/kura-management-console.prerm", line 127, in guard_tasks
+    raise RuntimeError('Settle queued, running or unknown console tasks before package maintenance')
+RuntimeError: Settle queued, running or unknown console tasks before package maintenance
+dpkg: warning: old kura-management-console package pre-removal script subprocess returned error exit status 1
+dpkg: trying script from the new package instead ...
+D000002: fork/exec /var/lib/dpkg/tmp.ci/prerm ( failed-upgrade 0.1.0~20261102.458fad7-1 0.1.0~20261201.e24f627-1 )
+dpkg: ... it looks like that went OK
+D000002: fork/exec /var/lib/dpkg/tmp.ci/preinst ( upgrade 0.1.0~20261102.458fad7-1 0.1.0~20261201.e24f627-1 )
+Traceback (most recent call last):
+  File "/var/lib/dpkg/tmp.ci/preinst", line 1307, in <module>
+    lifecycle(SCRIPT_NAME, sys.argv[1] if len(sys.argv) > 1 else '', sys.argv[2] if len(sys.argv) > 2 else '')
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/dpkg/tmp.ci/preinst", line 1252, in lifecycle
+    control.begin(identity)
+    ~~~~~~~~~~~~~^^^^^^^^^^
+  File "/var/lib/dpkg/tmp.ci/preinst", line 233, in begin
+    raise RuntimeError('Old packages require explicit offline adoption; no stop was accepted')
+RuntimeError: Old packages require explicit offline adoption; no stop was accepted
+dpkg: error processing archive /var/tmp/kura-legacy-r10/raw-successor.deb (--unpack):
+ new kura-management-console package pre-installation script subprocess returned error exit status 1
+D000002: fork/exec /var/lib/dpkg/tmp.ci/postrm ( abort-upgrade 0.1.0~20261102.458fad7-1 0.1.0~20261201.e24f627-1 )
+D000002: fork/exec /var/lib/dpkg/info/kura-management-console.postinst ( abort-upgrade 0.1.0~20261201.e24f627-1 )
+Errors were encountered while processing:
+ /var/tmp/kura-legacy-r10/raw-successor.deb
+MainPID=0
+ActiveState=inactive
+Job=
+InvocationID=cc20aba452494a2d87eacb99b1ddbb57
+0.1.0~20261102.458fad7-1	ii
+686d9497ab9fda467543705156e3a84fbc3a90823082ed883cf12497417d6a0c  /usr/bin/yofc-management-console
+240a9a8445582f63c4c26d59c83c134713bd909cfd451da8a391c6d8cadc24ec  /var/lib/dpkg/info/kura-management-console.prerm
