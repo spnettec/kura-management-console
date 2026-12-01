@@ -26,8 +26,14 @@ PLC4X 基线为 `def3dc5ab0c97388dd6f74916a1263dcf68a25ce`，Java 使用 JDK 21 
 
 KNX 追加核对覆盖原有 356 个 DPT。原 DPT 的标准主编号、子编号、ID 及值类型一致。当前驱动和 ETS 查找使用标准主子编号。生成枚举的 `getValue()` 及 `enumForValue()` 公开接口仍受 133 个数值重排影响。用实际生成 JAR 和驱动的缓冲区选项，新增 `14.081`、`251.601`、`252.601`、`254.601` 四个 DPT 均通过读值、长度和逐字节重编码。探针前两次各因少带 API JAR 和缓冲区编码选项退出 1，补齐后退出 0。[标准标识对照](../../../../.management-restart-20261201/g021-g022/evidence/g022-knx-dpt-identity-compatibility.json) · [四个编解码结果](../../../../.management-restart-20261201/g021-g022/evidence/g022-knx-data-runtime.tsv) · [探针及退出码 SHA-256](../../../../.management-restart-20261201/g021-g022/evidence/g022-knx-additional-evidence.sha256)。
 
+## 父项 #10 和 #11 的 BACnet 上游逻辑续接
+
+从已审查的 Apache 祖先中按原顺序应用 `37954815dc`、`90fef0cf8d`、`4451e13370`、`40f040dfd7`，在 Go、Java 两个独立导出目录验证。首次从仅有 Go 文件的导出目录检查补丁时发现 `90fef0cf8d` 还修改了三个 Java 生成模型和共享 MSPEC。补齐对应目录后按原顺序完整应用。正式分支的 20 个暂存路径与已测源码逐字节相同，提交 `76c54006e327de3378bc0c0be6b23ac5111631a1`，tree `4ec3c1d97e8e99e447da49ca73e16645639508ea`。
+
+Go 全模块 build 返回 0，BACnet、KNX 和缓冲区三个包测试返回 0，重复运行四个补丁引入的 17 个上游回归全部通过。默认 vet 仍返回 1，当前 30 条与 Apache 对照逐项一致，分别是 27 条签名检查、1 条 KNX 不可达代码、2 条 C-Bus 移位。Java 从根使用 `-Pwith-java -pl :plc4j-driver-bacnet -am test --fail-at-end`。首轮 exit 1，Mockito 测试 JVM 无法自附加。使用 POM 声明的 Mockito 5.24.0 预加载后，45 个模块通过，报告 9,460 项测试、8 跳过、0 失败。该版本待纳入后续发行配对构建。[补丁 SHA-256](../../../../.management-restart-20261201/g021-g022/evidence/g022-bacnet-upstream-patches.sha256) · [退出码与验收 SHA-256](../../../../.management-restart-20261201/g021-g022/evidence/g022-bacnet-port-reviewed-evidence.sha256)。
+
 ## 保留与续接
 
 仅删除确认无消费者且字节已收进正式测试 JAR 的探针编译目录，目录减少 24 KiB，宿主实测可用空间读数仍为 428,000,000 KiB。隔离现场、依赖及制品留存。历史现场只保留核证资料，本轮未调度其操作。[清理测量](../../../../.management-restart-20261201/g021-g022/evidence/g021-probe-classes-cleanup.tsv)。
 
-父项 #10 继续核对 Apache BACnet 后续补丁的依赖及当前分支影响，处理默认 vet 的其余诊断并复验。KNX 先核对内部值的消费者及新 DPT 的编解码，再确定接纳的数据版本。父项 #11 的 PLC4X 逻辑同步审查可直接使用本轮上游哈希和诊断对照。当前候选四网关终验仍在原台账内。
+父项 #10 继续处理默认 vet 的 30 条诊断和 KNX 公开枚举值兼容性。父项 #11 继续按组件和依赖核对其余已登记上游逻辑。当前候选四网关终验仍在原台账内。

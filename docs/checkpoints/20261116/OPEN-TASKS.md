@@ -1,6 +1,6 @@
 ## 2026-12-01 当前 G021 实装及 G022 生成复验
 
-G021 在新 Debian 13 ARM64 Root `58:257` 的正式 Core、Cloud 和独立 ARM64 Equinox 上通过 27 项实际 OSGi LDAP 查询，以及 5 个真实 Config Admin 配置创建、读取和移除周期。G022 修复 Python 可选字段生成及 PLC4Net Modbus 模型漂移，三个非 Java Maven Invoker 通过，.NET 1,166 项测试通过，11 个 NuGet 包通过指纹核对，KNX 和 OPC UA 可选生成 reactor 34 个模块通过。Go build 通过，默认 vet 31 条，实际 Apache 对照同样出现其中 30 条。KNX 当前官方数据产生四份文件差异，涉及既有枚举值。Go vet 与 KNX 数据兼容性仍为内部待办，父项累计 **1/12**。[本轮现场、提交、制品和退出码](../20261201/g021-g022-current.md)。
+G021 在新 Debian 13 ARM64 Root `58:257` 的正式 Core、Cloud 和独立 ARM64 Equinox 上通过 27 项实际 OSGi LDAP 查询，以及 5 个真实 Config Admin 配置创建、读取和移除周期。G022 修复 Python 可选字段生成及 PLC4Net Modbus 模型漂移，三个非 Java Maven Invoker 通过，.NET 1,166 项测试通过，11 个 NuGet 包通过指纹核对，KNX 和 OPC UA 可选生成 reactor 34 个模块通过。按 Apache 原顺序移植并实测四个 BACnet 修复，Go build 通过，默认 vet 从 31 条降为 30 条，余下诊断与实际 Apache 对照一致。KNX 新增四个 DPT 实际编解码通过，133 个既有枚举的数值兼容性继续内部待办。父项累计 **1/12**。[本轮现场、提交、制品和退出码](../20261201/g021-g022-current.md)。
 
 ## 2026-12-01 父项 #2 本版实装验收通过
 
