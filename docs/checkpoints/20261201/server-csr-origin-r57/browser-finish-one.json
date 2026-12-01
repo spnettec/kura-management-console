@@ -1,0 +1,49 @@
+{
+  "phase": "finish",
+  "attempt": "one",
+  "writes": [
+    {
+      "method": "PUT",
+      "path": "/api/setup/server-csr/203ad104-a2b5-4349-8c5d-3cc8bb900620/certificate",
+      "operationId": "c5b78c2a-a8ff-453e-869d-a467be066b5f"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/setup/server-csr/203ad104-a2b5-4349-8c5d-3cc8bb900620/certificate",
+      "operationId": "7fd2d70c-ca96-4675-8352-a430d8598e28"
+    },
+    {
+      "method": "POST",
+      "path": "/api/setup/operations",
+      "operationId": "8525ae7d-ecc7-4c63-b2d0-859c5ce1d6d6",
+      "serverCsrId": "203ad104-a2b5-4349-8c5d-3cc8bb900620",
+      "privateKeyFieldEmpty": true
+    }
+  ],
+  "originalReads": [
+    "/api/setup/server-csr/203ad104-a2b5-4349-8c5d-3cc8bb900620",
+    "/api/setup/server-csr/203ad104-a2b5-4349-8c5d-3cc8bb900620/imports/c5b78c2a-a8ff-453e-869d-a467be066b5f",
+    "/api/setup/server-csr/203ad104-a2b5-4349-8c5d-3cc8bb900620/imports/7fd2d70c-ca96-4675-8352-a430d8598e28"
+  ],
+  "rejected": {
+    "operationId": "c5b78c2a-a8ff-453e-869d-a467be066b5f",
+    "dispatchHttp": 200,
+    "validation": "REJECTED",
+    "certificateSha256": "719c24481f4e51eab52d6dc83d5dfdd924f8ab29111903b7eec89ddf32bd387d"
+  },
+  "signed": {
+    "operationId": "7fd2d70c-ca96-4675-8352-a430d8598e28",
+    "dispatchHttp": 200,
+    "validation": "APPLIED",
+    "certificateSha256": "3f589ea26ebe19823d74a5c3c77b57dc0581b020d095bff17ee48e074f450dd2"
+  },
+  "installed": {
+    "requestId": "203ad104-a2b5-4349-8c5d-3cc8bb900620",
+    "setupOperationId": "8525ae7d-ecc7-4c63-b2d0-859c5ce1d6d6",
+    "certificateFingerprint": "44cbb1b4cb74347c10ba11adb36696d39e7b6c72f869ebcabd14b1c4d6bceebe",
+    "csrState": "INSTALLED",
+    "installationState": "APPLIED",
+    "originalImportState": "APPLIED"
+  },
+  "success": true
+}

@@ -1,0 +1,22 @@
+{
+  "phase": "renewal",
+  "attempt": "one",
+  "writes": [
+    {
+      "method": "POST",
+      "path": "/api/v1/settings/server-csr",
+      "requestId": "eaf68194-207a-44bf-9dd8-348ef02589a8"
+    }
+  ],
+  "originalReads": [
+    "/api/v1/settings/server-csr/203ad104-a2b5-4349-8c5d-3cc8bb900620",
+    "/api/v1/settings/server-csr/203ad104-a2b5-4349-8c5d-3cc8bb900620/imports/7fd2d70c-ca96-4675-8352-a430d8598e28"
+  ],
+  "renewal": {
+    "requestId": "eaf68194-207a-44bf-9dd8-348ef02589a8",
+    "originalStillInstalled": true,
+    "originalImportStillApplied": true,
+    "origin": "https://localhost:22447"
+  },
+  "success": true
+}

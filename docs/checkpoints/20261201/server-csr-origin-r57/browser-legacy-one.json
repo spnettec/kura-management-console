@@ -1,0 +1,26 @@
+{
+  "phase": "legacy",
+  "attempt": "one",
+  "writes": [
+    {
+      "method": "PUT",
+      "path": "/api/v1/settings/server-csr/eaf68194-207a-44bf-9dd8-348ef02589a8/certificate"
+    }
+  ],
+  "originalReads": [
+    "/api/v1/settings/server-csr/eaf68194-207a-44bf-9dd8-348ef02589a8",
+    "/api/v1/settings/server-csr/eaf68194-207a-44bf-9dd8-348ef02589a8",
+    "/api/v1/settings/server-csr/eaf68194-207a-44bf-9dd8-348ef02589a8"
+  ],
+  "legacy": {
+    "http": 200,
+    "requestId": "eaf68194-207a-44bf-9dd8-348ef02589a8",
+    "state": "SIGNED",
+    "hasOperationReceipt": false,
+    "nonPublicValuePresent": false,
+    "certificateSha256": "10c44170a2bf12b782ad76efba2d01da5fc8fb8f6d7bc424c7ac7b4db41a1288",
+    "browserRemainsUnknown": true,
+    "canReplaceOrStage": false
+  },
+  "success": true
+}

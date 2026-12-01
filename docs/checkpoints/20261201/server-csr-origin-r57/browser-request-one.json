@@ -1,0 +1,27 @@
+{
+  "phase": "request",
+  "attempt": "one",
+  "writes": [
+    {
+      "method": "POST",
+      "path": "/api/setup/pair",
+      "installationId": "90be5e84-d6fa-4ca8-b915-8a60f1974652"
+    },
+    {
+      "method": "POST",
+      "path": "/api/setup/server-csr",
+      "requestId": "203ad104-a2b5-4349-8c5d-3cc8bb900620"
+    }
+  ],
+  "originalReads": [
+    "/api/setup/server-csr/203ad104-a2b5-4349-8c5d-3cc8bb900620"
+  ],
+  "request": {
+    "requestId": "203ad104-a2b5-4349-8c5d-3cc8bb900620",
+    "csrSha256": "022f66cddfc1aabaf0c1c1f867a9e2e78ebe71d06740575d88f4c201d8d8635a",
+    "unauthenticated": 401,
+    "certificateFingerprint": "d6973d585cd6f90f1208c4bf65781d68311e03b3fde7c635d8d5c3f7da30223d",
+    "origin": "https://localhost:22447"
+  },
+  "success": true
+}
