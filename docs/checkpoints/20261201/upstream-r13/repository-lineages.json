@@ -1,0 +1,213 @@
+[
+  {
+    "repo": "kura",
+    "kind": "fork",
+    "origin": "eclipse/kura.git",
+    "fork": "spnettec/kura.git",
+    "head": "e7ed828cdf15253cb8cac8b9c79df82a528bb07d",
+    "reviewCursorBeforeAndAfter": "e2d2f098e2d3c2f359369edee59bae9159f15f2b",
+    "observedDevelop": "92f9fbb27b890bc6b8057ac1cdd44b4a739fd2bb",
+    "newCommits": [
+      {
+        "sha": "9a2e30bfed7fd7416b2d0e1ab271e3c8d4208d00%09fix(core.keystore): CRL manager lifecycle, thread safety and CRL validation (#6594)"
+      },
+      {
+        "sha": "2646463f9e499cc9b824bc507422852e66544de7%09fix: do not delete the newest snapshot when kura.snapshots.count is below 2 (#6637)"
+      },
+      {
+        "sha": "08131ff947a9d767ad7ebaceeced7dedd29bbe85%09build: contribute Spotless configuration (again) (#6426)"
+      },
+      {
+        "sha": "27784a21bf1bc1b0004a85155e2c9aeebd475867%09style: apply Palantir style (#6646)"
+      },
+      {
+        "sha": "4677319cf0adf3051eb71c67acfd4d3560fb8758%09docs: remove redundant documents (#6647)"
+      },
+      {
+        "sha": "92f9fbb27b890bc6b8057ac1cdd44b4a739fd2bb%09chore(git): ignore reformat commit in blame (#6649)"
+      }
+    ]
+  },
+  {
+    "repo": "kura-artemis",
+    "kind": "fork",
+    "origin": "eclipse-kura/kura-artemis.git",
+    "fork": "spnettec/kura-artemis.git",
+    "head": "29af8b9e2c0cfcc2b75ff647c2c7ccfff39c0bca",
+    "reviewCursorBeforeAndAfter": "2027759c0b206ea2855927d2f52e5a95a6012ffa",
+    "observedDevelop": "2027759c0b206ea2855927d2f52e5a95a6012ffa",
+    "newCommits": []
+  },
+  {
+    "repo": "kura-camel",
+    "kind": "fork",
+    "origin": "eclipse-kura/kura-camel.git",
+    "fork": "spnettec/kura-camel.git",
+    "head": "d829cbf44aeb05094370652ef0d64266426a879d",
+    "reviewCursorBeforeAndAfter": "9a9789bf4e4ac20f6dc80ccd1f633bcb05cc2c30",
+    "observedDevelop": "bad610527edbd836bad0c3402556c84473d7412d",
+    "newCommits": [
+      {
+        "sha": "bad610527edbd836bad0c3402556c84473d7412d%09refactor(camel)!: replace CloudService with CloudEndpoint and CloudConnectionFactory (#17)"
+      }
+    ]
+  },
+  {
+    "repo": "kura-deployment",
+    "kind": "fork",
+    "origin": "eclipse-kura/kura-deployment.git",
+    "fork": "spnettec/kura-deployment.git",
+    "head": "be44884fcc611cea9b85a53cab40e7757ddf3a8e",
+    "reviewCursorBeforeAndAfter": "05e5922fbe4c83991fc0094b6d5615f1f2b42006",
+    "observedDevelop": "ecb31c22a4b6292301709303bf3f662ad1590274",
+    "newCommits": [
+      {
+        "sha": "ecb31c22a4b6292301709303bf3f662ad1590274%09feat(deployment.agent): send credentials embedded in package URLs as basic authentication (#21)"
+      }
+    ]
+  },
+  {
+    "repo": "kura-management-ui",
+    "kind": "fork",
+    "origin": "eclipse-kura/kura-management-ui.git",
+    "fork": "spnettec/kura-management-ui.git",
+    "head": "65cc7deeacd580c7047dad4dc2c19471cf04ab44",
+    "reviewCursorBeforeAndAfter": "039252d1f99f2550c4195da80bd6d401bfd9883a",
+    "observedDevelop": "5656ea1b8eff39bd1276fe4beec6c4f2f0cadc3d",
+    "newCommits": [
+      {
+        "sha": "5656ea1b8eff39bd1276fe4beec6c4f2f0cadc3d%09fix(web2): avoid logging package URLs that may contain credentials (#91)"
+      }
+    ]
+  },
+  {
+    "repo": "kura-networking",
+    "kind": "fork",
+    "origin": "eclipse-kura/kura-networking.git",
+    "fork": "spnettec/kura-networking.git",
+    "head": "3f065f740ec4445898dfddee95fcac303a5c639f",
+    "reviewCursorBeforeAndAfter": "8949a323888bbdf9a9bd26452f7a214768242a46",
+    "observedDevelop": "8949a323888bbdf9a9bd26452f7a214768242a46",
+    "newCommits": []
+  },
+  {
+    "repo": "kura-opcua",
+    "kind": "fork",
+    "origin": "eclipse-kura/kura-opcua.git",
+    "fork": "spnettec/kura-opcua.git",
+    "head": "31c6363c7550fa7b2e61bba642b7d24192714f92",
+    "reviewCursorBeforeAndAfter": "ffbb2381152cb5e5491d959209eee38712572f7d",
+    "observedDevelop": "a97dd44e7d01a3544797af3bba4004c9cc3fe50f",
+    "newCommits": [
+      {
+        "sha": "a97dd44e7d01a3544797af3bba4004c9cc3fe50f%09docs: contribute missing LICENSE file (#24)"
+      }
+    ]
+  },
+  {
+    "repo": "kura-position",
+    "kind": "fork",
+    "origin": "eclipse-kura/kura-position.git",
+    "fork": "spnettec/kura-position.git",
+    "head": "9a6c0ea2f87c9af7cdb461620d648d9185d761ce",
+    "reviewCursorBeforeAndAfter": "5ac55b1c6cd32f5c7c3115435307a0bd29a171c6",
+    "observedDevelop": "b46522ec7032fc96814e15f2cdfa84330a975cae",
+    "newCommits": [
+      {
+        "sha": "b46522ec7032fc96814e15f2cdfa84330a975cae%09docs: contribute missing LICENSE file (#44)"
+      }
+    ]
+  },
+  {
+    "repo": "kura-triton",
+    "kind": "fork",
+    "origin": "eclipse-kura/kura-triton.git",
+    "fork": "spnettec/kura-triton.git",
+    "head": "7642e95d97ef5acd69587c362b4191015b30859f",
+    "reviewCursorBeforeAndAfter": "7ce2fc9c57a6434ff18ea2673c3fc4c966fb0ae0",
+    "observedDevelop": "7ce2fc9c57a6434ff18ea2673c3fc4c966fb0ae0",
+    "newCommits": []
+  },
+  {
+    "repo": "kura-wires",
+    "kind": "fork",
+    "origin": "eclipse-kura/kura-wires.git",
+    "fork": "spnettec/kura-wires.git",
+    "head": "78a8ddd27bfd38795f9ff9c1de62f069e57f7cb5",
+    "reviewCursorBeforeAndAfter": "00862eceaca2f536163d0ef3e7e57d53e085ac44",
+    "observedDevelop": "00862eceaca2f536163d0ef3e7e57d53e085ac44",
+    "newCommits": []
+  },
+  {
+    "repo": "plc4x-yofc",
+    "kind": "fork",
+    "origin": "apache/plc4x.git",
+    "fork": "spnettec/plc4x.git",
+    "head": "7a9a3dc84315d75931d67e07d0975c1192b73106",
+    "reviewCursorBeforeAndAfter": "32b77c96fe6984d1982bd556a5ac481493fdcf73",
+    "observedDevelop": "4b610814b9a9d833fd6e8ff37e7a1612d85cebc1",
+    "newCommits": [
+      {
+        "sha": "4b610814b9a9d833fd6e8ff37e7a1612d85cebc1%09feat(plc4net/s7): add numeric arrays, polling subscriptions, and character tags (#2901)"
+      }
+    ]
+  },
+  {
+    "repo": "kura-cloud",
+    "kind": "nonfork",
+    "remotes": {
+      "heyoulin": "spnettec/kura-cloud.git"
+    },
+    "head": "0f42bd494a986dd4e76b4dbca4dcc058215a13a1"
+  },
+  {
+    "repo": "kura-container",
+    "kind": "nonfork",
+    "remotes": {
+      "heyoulin": "spnettec/kura-container.git"
+    },
+    "head": "edb013a75ed017325d6bb1d99b02150584974dff"
+  },
+  {
+    "repo": "kura-docker",
+    "kind": "nonfork",
+    "remotes": {
+      "heyoulin": "spnettec/kura-docker.git",
+      "origin": "spnettec/kura-docker.git"
+    },
+    "head": "15b895160b419160c55c3fba34718a179e588e06"
+  },
+  {
+    "repo": "kura-management-agent",
+    "kind": "nonfork",
+    "remotes": {
+      "heyoulin": "spnettec/kura-management-agent.git",
+      "origin": "spnettec/kura-management-agent.git"
+    },
+    "head": "96c493f9f188402ad729d46d682e18b87ea2d259"
+  },
+  {
+    "repo": "kura-management-console",
+    "kind": "nonfork",
+    "remotes": {
+      "origin": "spnettec/kura-management-console.git"
+    },
+    "head": "34d405ce9596823b86b2c6e03d759764e1c45412"
+  },
+  {
+    "repo": "kura-yofc-runtime",
+    "kind": "nonfork",
+    "remotes": {
+      "origin": "spnettec/kura-yofc-runtime.git"
+    },
+    "head": "b48f7ead90ca399b47077d9306ccd26bcd7a95ba"
+  },
+  {
+    "repo": "yofc-iot",
+    "kind": "nonfork",
+    "remotes": {
+      "origin": "spnettec/kura-iot.git"
+    },
+    "head": "60d5ec26858b2ce352922cefa10beea72873b248"
+  }
+]

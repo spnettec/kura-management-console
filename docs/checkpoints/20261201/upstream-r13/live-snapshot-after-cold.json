@@ -1,0 +1,57 @@
+{
+  "phase": "after-cold",
+  "boot": "21b200ae-daf0-4216-abf4-92dbb63131fc",
+  "actualMainPID": 913,
+  "values": [
+    {
+      "interval": 2,
+      "newSnapshot": 1796112019566,
+      "snapshotFiles": {
+        "0": "235a128f7b6f39c01626be20500587388d38afc573309a12e2de0e9e1a6aa6d3",
+        "1796112019566": "c06dfabb32c7eaf82f0944855a9b1d115b664b48f7c3fae8838b2aa212cf6a12"
+      }
+    },
+    {
+      "interval": 3,
+      "newSnapshot": 1796112019610,
+      "snapshotFiles": {
+        "0": "235a128f7b6f39c01626be20500587388d38afc573309a12e2de0e9e1a6aa6d3",
+        "1796112019610": "2068b52293bb02664dd7cde494e5e13303f869997d1ab50ce2fabb2dc91f37ab"
+      }
+    },
+    {
+      "interval": 4,
+      "newSnapshot": 1796112019669,
+      "snapshotFiles": {
+        "0": "235a128f7b6f39c01626be20500587388d38afc573309a12e2de0e9e1a6aa6d3",
+        "1796112019669": "b834a15e4e08b0b35604cff7797f4015f6f7f12943f4aec6b268cf46608f8bfc"
+      }
+    }
+  ],
+  "retained": {
+    "0": "235a128f7b6f39c01626be20500587388d38afc573309a12e2de0e9e1a6aa6d3",
+    "1796112019669": "b834a15e4e08b0b35604cff7797f4015f6f7f12943f4aec6b268cf46608f8bfc"
+  },
+  "http": [
+    {
+      "method": "POST",
+      "path": "/services/session/v1/login/password",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/services/session/v1/xsrfToken",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/services/wire/v1/graph/snapshot",
+      "status": 200
+    }
+  ],
+  "gwtTlsCertificateSha256": "4ffcd7b0e2750226407ac29a7910a3b111378a67a54e1cd1142251685a17adc8",
+  "wireTimer": "kura.retention.r13.20261201.timer",
+  "wireLogger": "kura.retention.r13.20261201.logger",
+  "wireInterval": 4,
+  "freshTimerDelivery": true
+}
