@@ -1,0 +1,1059 @@
+{
+  "schemaVersion": 1,
+  "siblingSourceRequired": false,
+  "build": "frontend/react npm ci && npm run build; cargo build --release",
+  "sourceFiles": [
+    {
+      "path": "Cargo.toml",
+      "sha256": "6f784b5c827bd9369da43979e281069d9ca34271f24d8d2d0a6fe2c5f1b65110"
+    },
+    {
+      "path": "Cargo.lock",
+      "sha256": "f6ffea4401185a8edb190a10dabac4a37d886dc73644400018b5e988326111f5"
+    },
+    {
+      "path": "rust-toolchain.toml",
+      "sha256": "7d21c66a15f41bad66b82ed06a289f5dc8a6e3751951d2696bbf20ce296f2b0f"
+    },
+    {
+      "path": "docs/openapi-v1.json",
+      "sha256": "cd8656d5198b79b051735b636aa8b1405865f354cc2bff2607d48aa74d8276d8"
+    },
+    {
+      "path": "docs/console-first-setup-platform-v1.md",
+      "sha256": "514f47bda3cea9a9e1e6326635b4e12b343df8373218990c6bab70250fa7587e"
+    },
+    {
+      "path": "crates/console/src/auth.rs",
+      "sha256": "b7c98426c8016eaed8fdf48b175e25a333544383ce20cb2783e4b7425224d2dd"
+    },
+    {
+      "path": "crates/console/src/ca_enrollment.rs",
+      "sha256": "b5cc929c4d2f2673b79c5cc64272aff0676e30e118c71a216974df3857f6e1cb"
+    },
+    {
+      "path": "crates/console/src/ca_enrollment_http.rs",
+      "sha256": "b60565100191f175c14ec8af9eeb461dc7d4c97b3ff34cc395f10bfbf1e61ffd"
+    },
+    {
+      "path": "crates/console/src/ca_policy.rs",
+      "sha256": "4f6cabee1e477dd40f15022ba8cb2dd32702d4648d4458fdc640a062f9040a4d"
+    },
+    {
+      "path": "crates/console/src/ca_policy_http.rs",
+      "sha256": "45b4517ba99242dc0cad717e2272e2c1604bc55f3d75125dcdd60272aa2b984f"
+    },
+    {
+      "path": "crates/console/src/ca_quorum.rs",
+      "sha256": "d22a1b0a02b0403d12702a6359c1245f4ec22e74eac48dacdad7aa84433c4848"
+    },
+    {
+      "path": "crates/console/src/ca_signing.rs",
+      "sha256": "a63ed0cfdcb48c97ff630b6028dd17f0836e2d202c43f78991b86548728e442b"
+    },
+    {
+      "path": "crates/console/src/cli.rs",
+      "sha256": "3c2d85772a8be784a6a268e91007f279bb319da52b0c64537bc845ba103c7095"
+    },
+    {
+      "path": "crates/console/src/client_ca_store.rs",
+      "sha256": "cf6da2f47c717066e8727c75325275a0495a6fddf22e663fd37722e72ac2e01b"
+    },
+    {
+      "path": "crates/console/src/client_ca_tests.rs",
+      "sha256": "086e2f321897497af84c8e299b38ba4d79c4e7a7773e12f11624bfaa13a3e55e"
+    },
+    {
+      "path": "crates/console/src/config.rs",
+      "sha256": "f9c52c19035a70f0255a962dfe8a073ee89cadbd80e38bfdb4bfadead0b3aa34"
+    },
+    {
+      "path": "crates/console/src/console_settings.rs",
+      "sha256": "ce16d7fb3ea7245ae14b9678b2a1ac281f43197e61893c081862a5f4abbe3ae1"
+    },
+    {
+      "path": "crates/console/src/database_recovery.rs",
+      "sha256": "2aaca2f7e81643e7c5f7ec0d67e33c18872cd461bef2b0acf14a819271396d8b"
+    },
+    {
+      "path": "crates/console/src/db.rs",
+      "sha256": "57a436d9f498424488cd6fe11a3480bff519f19f461c18c007821f9cfee71aae"
+    },
+    {
+      "path": "crates/console/src/firewall_http_tests.rs",
+      "sha256": "91c23bea319c05400e5fa84590ec608265b3bd8e2c64b66955528ec1b6ae70b2"
+    },
+    {
+      "path": "crates/console/src/firewall_tasks.rs",
+      "sha256": "9f6b600d9e45cf8c51bbbda2c929b6ba02b11a15e3f30df306240689e3d0f900"
+    },
+    {
+      "path": "crates/console/src/gateway_certificate.rs",
+      "sha256": "ce712139ee7bdefd2b0d6fe0bc0ee5352a8bc61b59181a3ddc98f9277ce9611d"
+    },
+    {
+      "path": "crates/console/src/gateway_registration.rs",
+      "sha256": "517f07d2aca6fa6a7997801a588fdc461635bb4de03ea6a2e38c01afd0fc7799"
+    },
+    {
+      "path": "crates/console/src/grpc.rs",
+      "sha256": "5dc268c0c15174e0c2f524a4b7b0f2f33e7673458a12b7d0c6f8140c5bc812b5"
+    },
+    {
+      "path": "crates/console/src/http.rs",
+      "sha256": "59847139059002e4c2fa9a44a6f29abfe7cd0d59c155cb59ca53a9ce2feba8c3"
+    },
+    {
+      "path": "crates/console/src/http_tls_tests.rs",
+      "sha256": "21508b23f7c11299d3e87c175f75221894a0d3a46e2f178f7b6e7fd08469530a"
+    },
+    {
+      "path": "crates/console/src/imported_tasks/pg_tests.rs",
+      "sha256": "5ccf5e9e02b62dcbb4d5e8de1202e47bc0fbb104a0356dd18956e11f0ff616cf"
+    },
+    {
+      "path": "crates/console/src/imported_tasks.rs",
+      "sha256": "36e9c16e6a686c23447465c53ae408dd7894f8d43ca7f1b721927f11c705444a"
+    },
+    {
+      "path": "crates/console/src/initial_setup.rs",
+      "sha256": "6e672ba8b799255cef26cab4e9869d4586d2b13da7bbc33ddb2cd5b34e2040f4"
+    },
+    {
+      "path": "crates/console/src/initial_setup_csr.rs",
+      "sha256": "3dbb779915aac34917db8db98f559fd545c0c99efa3ba8f2f1f67abd1189ab76"
+    },
+    {
+      "path": "crates/console/src/initial_setup_tests.rs",
+      "sha256": "b0e61bb6004340f92441333e40bb7b11887faccc08057dd18bf3a230564cf50b"
+    },
+    {
+      "path": "crates/console/src/key_lifecycle_tests.rs",
+      "sha256": "eaaaf497d836d676b41fc82cd490eb8dc0cb1c83124dd1b7dadf1602b9b0f3ef"
+    },
+    {
+      "path": "crates/console/src/listeners.rs",
+      "sha256": "5f107c6ad72895f189bdb9eec45eec4bac7c6f6591a2b6ac29341acfb2914c69"
+    },
+    {
+      "path": "crates/console/src/main.rs",
+      "sha256": "62c0c5106429f12647d07bd376db645a084400112d52149486f685e721e3a2f1"
+    },
+    {
+      "path": "crates/console/src/maintenance.rs",
+      "sha256": "0dfbb130d168c4c52ef810035640445cf93292bd05769f6f06a1da8628522679"
+    },
+    {
+      "path": "crates/console/src/nm_http_tests.rs",
+      "sha256": "cf1ac12948764e3fa74ea736fb776c0af058b72a614cc92c85b306e33721b769"
+    },
+    {
+      "path": "crates/console/src/nm_tasks.rs",
+      "sha256": "1db3fa43b7087172bfe4faadb9fdc053c5f67376b70539f6aedd9272efeeb390"
+    },
+    {
+      "path": "crates/console/src/provisioning.rs",
+      "sha256": "1e5c44e7e972b4e4de881fba1fd2f745b75eb2854291f31b6542b8cbac6d7176"
+    },
+    {
+      "path": "crates/console/src/server_csr.rs",
+      "sha256": "ffc04590b185edc5270279c4785e304c24cb8379657fe221c58eb405dcb2ff96"
+    },
+    {
+      "path": "crates/console/src/server_csr_http.rs",
+      "sha256": "685db2662f8bad13a19ff50e3b2f96574d2a49f8e60bf01a2c5e24f9950cca1e"
+    },
+    {
+      "path": "crates/console/src/server_csr_import.rs",
+      "sha256": "479363fda4f625810696485c44134b010e9081a22202a61cad1e15b8a63023db"
+    },
+    {
+      "path": "crates/console/src/server_csr_import_tests.rs",
+      "sha256": "c4f4f199a765c440b481e9e4a51078a1f12efd0ee124ebb363ee280c729a0db3"
+    },
+    {
+      "path": "crates/console/src/server_csr_tests.rs",
+      "sha256": "c0115205bb87c3160da25c57de0013f627209b0f275e74be745ae73d289cb90d"
+    },
+    {
+      "path": "crates/console/src/settings.rs",
+      "sha256": "74bd82932c4b90c3380aa6b850438f613883b3126a6ec60397078b9bfc54dd4f"
+    },
+    {
+      "path": "crates/console/src/settings_files.rs",
+      "sha256": "1727dfa2e578ffcfa9374966f8c66bde7e6b59e96a7cee62afbeef6939f2410e"
+    },
+    {
+      "path": "crates/console/src/system_control_http_tests.rs",
+      "sha256": "b31f2d6f1bc7732c9247f3c4218a61f592dfce07e9bcbf848306da0f8b2a49c5"
+    },
+    {
+      "path": "crates/console/src/system_control_tests.rs",
+      "sha256": "9398618d8b02b94ed98b60d0d3591c9066d9ce1b40cf33095fdfa41122c12914"
+    },
+    {
+      "path": "crates/console/src/task_crypto.rs",
+      "sha256": "a055a0ed06f809a7d85cfb2aade84eede877651d19f14bc77e2cf4ec14313871"
+    },
+    {
+      "path": "crates/console/src/task_key_store.rs",
+      "sha256": "174e51d6ad38f97d9dbdf1dbdad1ffc23da2a8fdd2c826d1bd4b273136dd5e12"
+    },
+    {
+      "path": "crates/console/src/task_lifecycle.rs",
+      "sha256": "584c57d8de4228b56a782e5a3fc7200585e8a4fe9db37146db214f8c00a6ff1e"
+    },
+    {
+      "path": "crates/console/src/task_storage_upgrade_tests.rs",
+      "sha256": "4bad0149a237fafdab75061ba52a9587304e005f07a53c0e8a2e094429a4ebe4"
+    },
+    {
+      "path": "crates/console/src/tls_runtime.rs",
+      "sha256": "ce55e67b5b27b4232ae274b76c8eaaef00145cf3159f64ff76eec9a0065d5c4a"
+    },
+    {
+      "path": "crates/console/src/tls_runtime_tests.rs",
+      "sha256": "d2082b383efb6c54ac0004882d8e9b5c1c77be87adee467db0475254ea651ae7"
+    },
+    {
+      "path": "crates/console/src/tls_store.rs",
+      "sha256": "bef4261367227f9224806174600561460d7276db81397be06c19381718b408db"
+    },
+    {
+      "path": "crates/console/src/tls_transport.rs",
+      "sha256": "8717f82c6f41cfab72029745c41a7709558913363c348319f67db9bfc5c61f5d"
+    },
+    {
+      "path": "crates/console/src/transfer.rs",
+      "sha256": "13d820ee0105a3e98fd05a11ea1968c856c00e299117463546ba23793c52039c"
+    },
+    {
+      "path": "crates/console/tests/mtls.rs",
+      "sha256": "33154cc881ee2a54b9c0f2d9720c3dc71881bca769cf698bc4c27319bba56c0f"
+    },
+    {
+      "path": "crates/management-protocol/build.rs",
+      "sha256": "eb45f8a420124c6fcde016ff0e4bdb9f0f8c25deaad7f1ce87a32d30b90dcb43"
+    },
+    {
+      "path": "crates/management-protocol/src/firewall.rs",
+      "sha256": "6291178ae48d1bafe2c7e91bcdb3ae9969234a51697b6f175443082c1597c9dc"
+    },
+    {
+      "path": "crates/management-protocol/src/imported.rs",
+      "sha256": "04459973f4bf8a802cda505471c0b6788e4b92500e81b0c619ccbdd7e598a014"
+    },
+    {
+      "path": "crates/management-protocol/src/lib.rs",
+      "sha256": "47b7ab26bd0297d712399d24bd6489cd8ba0dc5fd1f69857263dbc25e9e7dedb"
+    },
+    {
+      "path": "crates/management-protocol/src/nm.rs",
+      "sha256": "89f40c31acb91fd243c906bf11ba686bd1bd0f83761f8f1dada7ff277ec96a29"
+    },
+    {
+      "path": "crates/console/Cargo.toml",
+      "sha256": "13d80bb764e6212c8f4fbd991e3619748de96a2cf680e54599d30c687b2cb662"
+    },
+    {
+      "path": "crates/management-protocol/Cargo.toml",
+      "sha256": "0d1185a2dfa904960d59c0d75dd5bb9fd89c23ce498700f0494fa1360ef99c9c"
+    },
+    {
+      "path": "crates/management-protocol/proto/management/v1/control.proto",
+      "sha256": "35365c29892ee26fdafa140eaf3c6605551101e5192b74a009b57e7df3ae6439"
+    },
+    {
+      "path": "crates/console/tests/fixtures/registration-client.pem",
+      "sha256": "47ce1f12846c78bc5ce74610bd1fdf0f1dcbf3675e3acf3c4ed33f47419dd245"
+    },
+    {
+      "path": "crates/console/tests/fixtures/registration-other.pem",
+      "sha256": "28c58f81384f4fdcaaf46a95ea44a2803eb0c12a80189a267ac64219f8111d2e"
+    },
+    {
+      "path": "crates/console/tests/fixtures/review-ca-no-sign.pem",
+      "sha256": "e45f5c74a293915bcd28e03fd053a46644e1d347bef8d18420b2fb23bd46c6a6"
+    },
+    {
+      "path": "crates/console/tests/fixtures/review-ca-one.pem",
+      "sha256": "1b67ff85cdc841dd0785fdcbf4871b9e80e6bf7cbec2cde9b86ed11c15f8d0a6"
+    },
+    {
+      "path": "crates/console/tests/fixtures/review-ca-two.pem",
+      "sha256": "b87b7fea8f5362e059e1484f85350217c84bac1cacc7183d97d4531d56b7c108"
+    },
+    {
+      "path": "crates/console/tests/fixtures/review-not-ca.pem",
+      "sha256": "ea71a415fe33505f17ec7dbcb0cbd1efb1366b885e12f0576d143edc3ff6dd98"
+    },
+    {
+      "path": "crates/console/tests/fixtures/tls-live/README.md",
+      "sha256": "139848e6827a7c78fb6ebcba805cd066bad8ebee3007da9eda97896bf9051b0f"
+    },
+    {
+      "path": "crates/console/tests/fixtures/tls-live/ca-one.pem",
+      "sha256": "6981f70340ed9a99dfb342057675e2e0d9d4f494875e1d301d613998f9085936"
+    },
+    {
+      "path": "crates/console/tests/fixtures/tls-live/ca-two.pem",
+      "sha256": "2127eb6ae7c4378fbc0c0d870dc05afa16393cc83617263db7bcbbe8191fbc24"
+    },
+    {
+      "path": "crates/console/tests/fixtures/tls-live/client-one.csr.pem",
+      "sha256": "ca9eb54ba33a789c9eb3b34963cf1f8f8df5d2f0a69ac5550b2eade1147f4b91"
+    },
+    {
+      "path": "crates/console/tests/fixtures/tls-live/client-one.key",
+      "sha256": "323254c85d111a1073772332f4fd5d4f88944b0207b1cd0402a78c8fd7a3ae44"
+    },
+    {
+      "path": "crates/console/tests/fixtures/tls-live/client-one.pem",
+      "sha256": "1717045a9512a4dc1ee080f07b419fdfa8f2d46a582443ec09e33935cb893668"
+    },
+    {
+      "path": "crates/console/tests/fixtures/tls-live/client-two.key",
+      "sha256": "d134daa21650ab815c2b6652fde23ea1153389d32e05cf9752b4f5d45977c44f"
+    },
+    {
+      "path": "crates/console/tests/fixtures/tls-live/client-two.pem",
+      "sha256": "b3797656a78820d595bb52dbbba79b4ee69b90cd2aaff13c51b24f1db4cdff33"
+    },
+    {
+      "path": "crates/console/tests/fixtures/tls-live/server-one.key",
+      "sha256": "f0580d74a0c617568a68464e080231b20a0e34ebb5eb314d0550d0fb45ee80db"
+    },
+    {
+      "path": "crates/console/tests/fixtures/tls-live/server-one.pem",
+      "sha256": "34f28ea109922feaad7e9513ac3d2f31d3cd745ce9e9d095aa3ff27bd44c1209"
+    },
+    {
+      "path": "crates/console/tests/fixtures/tls-live/server-two.key",
+      "sha256": "3618395bb3e2fa76cec9ee98e9e02d8371c3b0487df5bfcf756ce111424cbb58"
+    },
+    {
+      "path": "crates/console/tests/fixtures/tls-live/server-two.pem",
+      "sha256": "b43614f209def14316c50f8ecbb66cf7073e6880bb33384b51e871e2b08b7646"
+    },
+    {
+      "path": "migrations/0001_management.sql",
+      "sha256": "5fdf89b110ca57d898dc1b7b400f8029831e0ef3d85ed75cb63788c071c9e401"
+    },
+    {
+      "path": "migrations/0002_active_tasks.sql",
+      "sha256": "cc70cd8370850107867901ef879dcfd5ed699239d84fc176db0af6519691cc95"
+    },
+    {
+      "path": "migrations/0003_network_tasks.sql",
+      "sha256": "9463e092ea093bb6d76cb5209c6259e509d69e1e3d3625b5fa7cfa7be8f5589e"
+    },
+    {
+      "path": "migrations/0004_network_takeover.sql",
+      "sha256": "fb7e751d41ed39e71d89e65e138752fe8a9fce3b4c043dd1f68eacad4b766c05"
+    },
+    {
+      "path": "migrations/0005_configuration_read.sql",
+      "sha256": "aa82e4a29eec73e619fa963b3029ceb378d2f35e1ccf8a888aee0d5b7604b16d"
+    },
+    {
+      "path": "migrations/0006_task_reconciliation.sql",
+      "sha256": "782331b9b46afbe1f01b5dd66ec04ad14a2421dd0cfe5593e7cb5a8ee587220c"
+    },
+    {
+      "path": "migrations/0007_task_payload_encryption.sql",
+      "sha256": "cc5b3078a040f95026f5f2a19d4f2a7d146e98d31be7fb4bbd2d0a0aafe33641"
+    },
+    {
+      "path": "migrations/0008_configuration_update.sql",
+      "sha256": "182ebb2a92d2359908cc69e85b96328da063d08437b85ebc2d57cab86915283b"
+    },
+    {
+      "path": "migrations/0009_snapshot_actions.sql",
+      "sha256": "dd577ad49c52580d685fe2d41e7edbcb2b68e4d12bad32c9abddab52cc149db6"
+    },
+    {
+      "path": "migrations/0010_task_key_rotation.sql",
+      "sha256": "88c88902f06a7e17cde8037c9de710de79a38c022447dcd411158189f458d208"
+    },
+    {
+      "path": "migrations/0011_binding_generation.sql",
+      "sha256": "11c74c0d0622f707f023459ed779dd31fc580d9a9e149579391433729ad3e922"
+    },
+    {
+      "path": "migrations/0012_task_binding_generation.sql",
+      "sha256": "204e1107f970d8629306dfa4e38f884bfd67fe317f754bca266dc2cde6abe4d8"
+    },
+    {
+      "path": "migrations/0013_transfer_authority.sql",
+      "sha256": "f11b2749b4dbd9e58827b630523e59caabe0e4e180aed8b217acf94af0753ea8"
+    },
+    {
+      "path": "migrations/0014_transfer_revocation.sql",
+      "sha256": "5dd51d15609aea9aedda439e5ff398826cbe2a9dd4fa6e1b4dee818153d9e6d8"
+    },
+    {
+      "path": "migrations/0015_bootstrap_admin.sql",
+      "sha256": "61ccb5b92cecbfb169d15c080f3628def100de4def0ab5b178f3afda4b666cbc"
+    },
+    {
+      "path": "migrations/0016_ordinary_boot_tasks.sql",
+      "sha256": "6a19c9c5905484e551722c3b83a29e4f234b3b649e7c01c9eea43e075922e3ba"
+    },
+    {
+      "path": "migrations/0017_ordinary_handoff_tasks.sql",
+      "sha256": "abd5c998032038be4fbaf7ba0ff8df2afffaab2675962885089469d7ed646bcc"
+    },
+    {
+      "path": "migrations/0018_system_control_tasks.sql",
+      "sha256": "2255b63f8dbacc5c11be53d34c00871479c0067e2fac93c396d54c224211d07f"
+    },
+    {
+      "path": "migrations/0019_ordinary_handoff_cancel.sql",
+      "sha256": "edb7b57810c3428a8c1d36649d7e0d45316e6e3a272835c4f07077d4efdd4c2a"
+    },
+    {
+      "path": "migrations/0020_firewall_tasks.sql",
+      "sha256": "fe19c284e15c6babf62b6ed66216e1fd0828eed938db6f03be9c75845cfff195"
+    },
+    {
+      "path": "migrations/0021_nm_tasks.sql",
+      "sha256": "113b2ada4417fc5aa77ef71a76a9e652ddee748b8bddeac527c5bac77586df75"
+    },
+    {
+      "path": "migrations/0022_identity_bundle.sql",
+      "sha256": "a4c1a741f122a5acfb590b56ca4cb964d05fc5adb984e2b6ab9a417be5bc5652"
+    },
+    {
+      "path": "migrations/0023_imported_firewall_tasks.sql",
+      "sha256": "2f23894ca9661fbaf7c77c9caba0d4fa1962583a433cb99166d04f978cc10c36"
+    },
+    {
+      "path": "migrations/0024_console_installation.sql",
+      "sha256": "3aacab940be34e98ce8b62d8fcd1a0ce743324ffc44cf6ec391dab8b3807bba8"
+    },
+    {
+      "path": "migrations/0025_gateway_certificate_receipts.sql",
+      "sha256": "e6c727da353b5defa5ac8ccb5a28e0e43bed237561c4f04ca6d0b9bf5fae0489"
+    },
+    {
+      "path": "migrations/0026_gateway_certificate_generations.sql",
+      "sha256": "dc9257f89092e4bb35be693b811d0e98ed0f7e20eab96708c8232d81aa4935c3"
+    },
+    {
+      "path": "migrations/0027_ca_operation_quorum.sql",
+      "sha256": "4047e37f4049835deef274b8bf66a0ccec902009348db4fa5e81b07fff41fd40"
+    },
+    {
+      "path": "migrations/0028_ca_activation_binding.sql",
+      "sha256": "8d7be0c7beda877f1c583480bce5b79f6fc262e4e7104b71619f451757b63d39"
+    },
+    {
+      "path": "migrations/0029_ca_custodian_policy.sql",
+      "sha256": "ce469ded6b8cfc92ee3fcd5f84e53776ca612e6b1a5245a118728f40d39bc448"
+    },
+    {
+      "path": "migrations/0030_ca_enrollment_batches.sql",
+      "sha256": "174555460e5b6e797c12be4775e41a03ee5f4913ce8d860d168a130293d9087d"
+    },
+    {
+      "path": "migrations/0031_ca_signing_requests.sql",
+      "sha256": "a703165ea284cb8d91869b0baeadcae0f4d5a223a9ecdb2da9741fb996ad7951"
+    },
+    {
+      "path": "migrations/0032_ca_enrollment_renewal.sql",
+      "sha256": "a5a7f59ab10a062bf2af892b282d5e2d48a51c0fd187dab2999e4f38f7b1368d"
+    },
+    {
+      "path": "frontend/react/package.json",
+      "sha256": "34e37e9c1e9b4ad44c25ba232c6ad4824d2dd3573e2c47627c4eb95b5bb917f3"
+    },
+    {
+      "path": "frontend/react/package-lock.json",
+      "sha256": "c512ef433b51c3db3ab174ca6ab45dbe81918f0675ce992b164d3730448c3ec2"
+    },
+    {
+      "path": "frontend/react/index.html",
+      "sha256": "82d727d5aeaba0d42e08a1076ec6d862ce2a99f9c84e96473b2230de286026e7"
+    },
+    {
+      "path": "frontend/react/tsconfig.json",
+      "sha256": "63616155e76a6a112a1b559784eef0528bde6cce985785c1e1b8ce7f9dcecd92"
+    },
+    {
+      "path": "frontend/react/vite.config.ts",
+      "sha256": "21eba396999afe6e4fa3dbd7ac6908caa56aa3e4109ee755dfffaba5be9b2d96"
+    },
+    {
+      "path": "frontend/react/gwt.playwright.config.ts",
+      "sha256": "b00ba0be93ef59e76b4a2a714986367535112c6256156a4fd92e02e35ef089c3"
+    },
+    {
+      "path": "frontend/react/playwright.config.ts",
+      "sha256": "b6cfa5e16876630b6616e72f96ecadfc03d4ddf2efe63d0ccd4d4c85efff7e26"
+    },
+    {
+      "path": "frontend/react/playwright.csr.config.ts",
+      "sha256": "079c8612bd3c45edf1822269583d0598f831cb6f71bd20d6d2ee899b29831b34"
+    },
+    {
+      "path": "frontend/react/playwright.imported.config.ts",
+      "sha256": "773cd7b7dfe9bd74c9d45eb5286948017f9e80b3b2a1fffb7b7e040627a3f6d1"
+    },
+    {
+      "path": "frontend/react/playwright.installer.config.ts",
+      "sha256": "896d64858f34e515ef0e9b09a61454aa9ac5f993ec0d30a27b0fb563b298fb52"
+    },
+    {
+      "path": "frontend/react/playwright.nat.config.ts",
+      "sha256": "24b1262c8afa8deb8776115ebee7c7cd1dd430dc8efe9b06c05e294ca84df347"
+    },
+    {
+      "path": "frontend/react/playwright.native-package.config.ts",
+      "sha256": "e6174e2d41592e67e03cf15e0da81913275b585c8c6dce2e829a11d54767c960"
+    },
+    {
+      "path": "frontend/react/playwright.readonly.config.ts",
+      "sha256": "c7b58230d30962793aa67affe4509d1b397b0b3372bfc02a37de23311318b9d9"
+    },
+    {
+      "path": "frontend/react/playwright.rotation.config.ts",
+      "sha256": "f37279763618811c5ca0fb33f5ba8a5f83d29e25158012eef66f432c374795be"
+    },
+    {
+      "path": "frontend/react/playwright.setup-contract.config.ts",
+      "sha256": "7f3956b35964b9ee3c760b58e38217cc695dad61942bd87077266c1029584a82"
+    },
+    {
+      "path": "frontend/react/playwright.setup.config.ts",
+      "sha256": "229250ac5ba3da6ac488b14a8064cccca1e350e78824556ead914f6512a6b31b"
+    },
+    {
+      "path": "frontend/react/playwright.tls.config.ts",
+      "sha256": "7ff6530fe91844e901dc93eb5c65dfa52abd363b7f302f85f1af70e7e4694131"
+    },
+    {
+      "path": "frontend/react/vite.csr.config.ts",
+      "sha256": "7d160187782d6dfefb97ed34c053273e4d909c537749726582502739a977fcb4"
+    },
+    {
+      "path": "frontend/react/src/api/client.ts",
+      "sha256": "c37d77efb5bcb14b193f19915b0b0ff9ab7a0dd2cd626c5e280e07f237ff89ef"
+    },
+    {
+      "path": "frontend/react/src/api/schema.d.ts",
+      "sha256": "884c80ab881c0317dadc0262ca1bc397fba904a70137dd981a837b9d2136c212"
+    },
+    {
+      "path": "frontend/react/src/api/setup.ts",
+      "sha256": "f5d82511f02e700ed9b69741541b797a3228f7e14df3f868a8dace07feecbcfa"
+    },
+    {
+      "path": "frontend/react/src/features/access/ChangePassword.tsx",
+      "sha256": "883753a53c52e43219042669a2e124cbfcd4929fe7afd66a41207d671218a12e"
+    },
+    {
+      "path": "frontend/react/src/features/access/InitialSetup.tsx",
+      "sha256": "09fde0f5271fb96b90bdc11a7e8a756f225be4b8aafeb934ba2ef5c8b3c783aa"
+    },
+    {
+      "path": "frontend/react/src/features/access/Login.tsx",
+      "sha256": "55de411a8c339e099efaf6037993e3ce1ade38bcfd5b483e2eadfffb045833df"
+    },
+    {
+      "path": "frontend/react/src/features/commands/Commands.tsx",
+      "sha256": "2c7e62ddbca886ecd2772dc1ebe695914e10780ba5f70a37c288cea04d17de59"
+    },
+    {
+      "path": "frontend/react/src/features/configuration/ConfigurationEditor.tsx",
+      "sha256": "7da402090cb578de1a9833fefa7796e6838421fe17cf611feb19126d85582c0d"
+    },
+    {
+      "path": "frontend/react/src/features/configuration/ConfigurationPanel.tsx",
+      "sha256": "e3a7cbebe47fd3d41d5c2845f8c06d8b59245073e5886ee78ec22cacc61de679"
+    },
+    {
+      "path": "frontend/react/src/features/configuration/model.ts",
+      "sha256": "e85aa09f224c89fd80b836c69ef48cfb9c2fcb13eeab576e9d63f68c0477862f"
+    },
+    {
+      "path": "frontend/react/src/features/gateways/BootPanel.tsx",
+      "sha256": "ed6081e430ff371a9508fbd07f86309d9c8fc328f685d484e597da13c2fa9576"
+    },
+    {
+      "path": "frontend/react/src/features/gateways/FirewallEditor.tsx",
+      "sha256": "2eddfd1ffd757526ef188f3fe6191482e59080a5a9a2731d6f7b6c551c0ccf16"
+    },
+    {
+      "path": "frontend/react/src/features/gateways/FirewallPanel.tsx",
+      "sha256": "d33a3ac45892a639e6bcf46bb88561a628aee04d15304c476ed4e5d317fcaa37"
+    },
+    {
+      "path": "frontend/react/src/features/gateways/Gateways.tsx",
+      "sha256": "4b55c0ffe44eee511b25ef1e361bd93d2f44188cd998603faaf7574768920927"
+    },
+    {
+      "path": "frontend/react/src/features/gateways/HandoffPanel.tsx",
+      "sha256": "44df3087530e1d3d12746e65a8699a83b30a5ef0dbc8f2e0c25b107b6865f853"
+    },
+    {
+      "path": "frontend/react/src/features/gateways/ImportedFirewallPanel.tsx",
+      "sha256": "0f22bea5f0670eb366a8218521e967dcb37913ae17d744925462880c9810877f"
+    },
+    {
+      "path": "frontend/react/src/features/gateways/NetworkPanel.tsx",
+      "sha256": "4b34082846cdb898a0b8a4a0ecced76644f2a41323227f0ad4a2e6fc45538e51"
+    },
+    {
+      "path": "frontend/react/src/features/gateways/NmPanel.tsx",
+      "sha256": "4e4451b475b5ad0efa0f973f230b3a750d274d29be655fb8f546fdda0446869a"
+    },
+    {
+      "path": "frontend/react/src/features/gateways/RegisterGateway.tsx",
+      "sha256": "4ef9a8a2da3b7af1af67af520b0dde72d4dc9c7c91e64746ae362a517f5e0977"
+    },
+    {
+      "path": "frontend/react/src/features/gateways/RotateCertificate.tsx",
+      "sha256": "bddadb146c9a308413a0c58b627d946ae52b1076765b37abcc40d4a3ee3883a4"
+    },
+    {
+      "path": "frontend/react/src/features/gateways/SystemControlPanel.tsx",
+      "sha256": "e52b214637500b6d23a6611fd413f15447b487073958bdeb4c9725d8e52e2130"
+    },
+    {
+      "path": "frontend/react/src/features/gateways/TransferPanel.tsx",
+      "sha256": "80dc82a94d9914228b222623681b1e917314c558803f66d2676b6579eaa3d54a"
+    },
+    {
+      "path": "frontend/react/src/features/gateways/firewallModel.ts",
+      "sha256": "87364e38da84bd45f0f2f0fc5919e9eea6cfea37ead64a258bc703de2731d80e"
+    },
+    {
+      "path": "frontend/react/src/features/gateways/importedModel.ts",
+      "sha256": "0fdd964cecded031a7722fe20dfc233822175ef02a576bd07d07628ec34c7b23"
+    },
+    {
+      "path": "frontend/react/src/features/gateways/nmModel.ts",
+      "sha256": "56ed91dad0449cc1a28412f71124cbbea8584a77bb23b28d460a48ba216264d8"
+    },
+    {
+      "path": "frontend/react/src/features/settings/DatabaseRecovery.tsx",
+      "sha256": "6d63ee5c5d08574a57427252ea60b9246d23b559c85309f5174391757fcb0c4c"
+    },
+    {
+      "path": "frontend/react/src/features/settings/ServerCsr.tsx",
+      "sha256": "6f42418b365b866171b5a270646763774e85e04f284d52b970ce123465c2e5df"
+    },
+    {
+      "path": "frontend/react/src/features/settings/Settings.tsx",
+      "sha256": "f87c450e7403fc19f624a7076e6aecbd62a1e880d8e71c514dae22c42cf74daf"
+    },
+    {
+      "path": "frontend/react/src/features/settings/TlsActivation.tsx",
+      "sha256": "4a073875e7ceab864b0fa02153f8132e8b6b551b1b7291d189cd1e9fcbaedc18"
+    },
+    {
+      "path": "frontend/react/src/features/snapshots/SnapshotPanel.tsx",
+      "sha256": "e38678b3a703e631cd9ac2b6a9ce13659875884bf5cc6f64a7b3c40dcb97462a"
+    },
+    {
+      "path": "frontend/react/src/i18n/I18n.tsx",
+      "sha256": "85d7677017b3b6337c8277c86b125db61aecbd8907269451e8802f8c9f02257c"
+    },
+    {
+      "path": "frontend/react/src/i18n/core.ts",
+      "sha256": "1321ddc10a6f65bfb3ea760f4673875ce53036a6986c6f2892ccb25b4f7ec67a"
+    },
+    {
+      "path": "frontend/react/src/i18n/messages.ts",
+      "sha256": "a076e4a6d0f765afcfa02a73945bfac1aa9e4bfa88ce16d6fb535d92d8341e54"
+    },
+    {
+      "path": "frontend/react/src/main.tsx",
+      "sha256": "ecb03d8c3beea86ec76807e5c204bd66bbee055561466713dc0f5394c620e2d7"
+    },
+    {
+      "path": "frontend/react/src/style.css",
+      "sha256": "4e937593cdb4459c5be4283b5456e7906f5acbedffece20e840b94e1ac3dffea"
+    },
+    {
+      "path": "frontend/react/tests/agent-control.spec.ts",
+      "sha256": "f75260cc66a5f2e4c363e6edb61e6bc3bd4516f5193ebada3adbabb88cccfe43"
+    },
+    {
+      "path": "frontend/react/tests/boot-outcome-live.spec.ts",
+      "sha256": "f2b7997f83f5cb989db8eac10d086726b9d224778bfd70f443aecf3cb7d79ea0"
+    },
+    {
+      "path": "frontend/react/tests/boot-outcome.spec.ts",
+      "sha256": "854efa619f885c8de54f0af045b2e50f47248dab30344d92a23a3110d06b4182"
+    },
+    {
+      "path": "frontend/react/tests/bootstrap-password.spec.ts",
+      "sha256": "8e2726ba744025d9be9feb45811aa12088bda481c9a24fd8068f4d89c63e0bfb"
+    },
+    {
+      "path": "frontend/react/tests/configuration-containers.spec.ts",
+      "sha256": "51a986f127fa72a2c7d099ebef14d3c299359fa8b54517805146ad631f506c3c"
+    },
+    {
+      "path": "frontend/react/tests/configuration-live.spec.ts",
+      "sha256": "d9eae516bbb05ff5a8f1cd1443734b71cd41d52a0437807e70d374007bd8eb50"
+    },
+    {
+      "path": "frontend/react/tests/configuration-outcome-snapshot-live.spec.ts",
+      "sha256": "ddd367140f2af728733d756f2856fdcaec454251e21fc20d20bb1582ab1da216"
+    },
+    {
+      "path": "frontend/react/tests/configuration-update-live.spec.ts",
+      "sha256": "569d89c8da6890adab484f56f3d8de58bc8a0bacf97ac0e11d761ce63267ce95"
+    },
+    {
+      "path": "frontend/react/tests/configuration-update.spec.ts",
+      "sha256": "22ee3fae79bd674e6394e58bc88dee702e560c814978870e89f0f92d3411b42a"
+    },
+    {
+      "path": "frontend/react/tests/configuration-value-shape.spec.ts",
+      "sha256": "56162298bc110d0908c76f4d05d4dc40e34f41777b5e14d0592c16789c4d6dc2"
+    },
+    {
+      "path": "frontend/react/tests/configuration.spec.ts",
+      "sha256": "437906bf6653f7d0151d385eb5ed6a65373e77b6902f7e35cf7b9cdc8279c486"
+    },
+    {
+      "path": "frontend/react/tests/console.spec.ts",
+      "sha256": "378ba65b43c3e2fe7f4effe7b62823311b0f16cbacaa540dbbedccfb195353a4"
+    },
+    {
+      "path": "frontend/react/tests/firewall-host-live.spec.ts",
+      "sha256": "9b7ec88a171242a0ad134360c77b47aec690327cd0c7fc73ca445026c5c5e6e5"
+    },
+    {
+      "path": "frontend/react/tests/firewall-linux-live.spec.ts",
+      "sha256": "0c8ddc2bdad96b8622bc8d0945c95e0ae9e7702905051994d9edf20a54e0b24f"
+    },
+    {
+      "path": "frontend/react/tests/firewall-proof.spec.ts",
+      "sha256": "7759831b69c20852538061bb5e86758a6e8f3152923d5af9909435bc6bf87bda"
+    },
+    {
+      "path": "frontend/react/tests/firewall-stream-loss-live.spec.ts",
+      "sha256": "48225d79b709453274df7c56742f54a57eff678c2b159322d1ebc139470cffc2"
+    },
+    {
+      "path": "frontend/react/tests/firewall.spec.ts",
+      "sha256": "2329e526e66d905e338a8add5c29b3bafed69cd3cefb1966af56232ec65e0a2a"
+    },
+    {
+      "path": "frontend/react/tests/gateway-certificate.spec.ts",
+      "sha256": "6b1c642c60c69f603e068d4a05a13429eae0ff2216e380df595580666eae6e39"
+    },
+    {
+      "path": "frontend/react/tests/gateway-registration-live.spec.ts",
+      "sha256": "6dd6f9903473e5ab6d6fb4c74a6b2303217d3ba65d45dba974708f71028833cc"
+    },
+    {
+      "path": "frontend/react/tests/gateway-registration.spec.ts",
+      "sha256": "db08d83113502145061aa09a0e9d0ad2851c282f8e4f76ee4f5dddc355e76867"
+    },
+    {
+      "path": "frontend/react/tests/gwt-configuration-concurrency.spec.ts",
+      "sha256": "7047fbbc88f94609b8bd04e4a521a34ad226ea8777e8b9aa223bb0cb7c0c2593"
+    },
+    {
+      "path": "frontend/react/tests/handoff-outcome-live.spec.ts",
+      "sha256": "a9df3d0d71b71c8a1ee7aaf1e3659d46625cfd3e6543f85b227e8d098f55f4ec"
+    },
+    {
+      "path": "frontend/react/tests/handoff-outcome.spec.ts",
+      "sha256": "80e4a0268541e8f45cd3375cc35b0edaba3e240ce5b6c55424a8c83bdea9b52b"
+    },
+    {
+      "path": "frontend/react/tests/host-installer.spec.ts",
+      "sha256": "5c8dc6e791a82e9041c63c22778460ad9a28046cccf7feda32095533f64ae172"
+    },
+    {
+      "path": "frontend/react/tests/i18n-core.spec.ts",
+      "sha256": "c8e497d4f7b8bfcbeeff5574af7dbaf26b1ae9f7ddb1b25da62ff28a0d84495d"
+    },
+    {
+      "path": "frontend/react/tests/i18n.spec.ts",
+      "sha256": "fb423c2d2e35c027ecc02f0fb3653d535172225bbfdae58c120cd7a2ed74c451"
+    },
+    {
+      "path": "frontend/react/tests/imported-firewall.spec.ts",
+      "sha256": "da88c387e7fe657d584699188c6cc84f5f024147ea3b350f3a2734307d0dfcc4"
+    },
+    {
+      "path": "frontend/react/tests/initial-configuration-en.spec.ts",
+      "sha256": "eb819661efa3355d568c358aa2eff5bf48956847f88a8f79725afcc7ce1bae00"
+    },
+    {
+      "path": "frontend/react/tests/initial-configuration.spec.ts",
+      "sha256": "8a6bab71689415e40fbdaa00c41aa75f4a568079813e1b6e04b001120c6fbde8"
+    },
+    {
+      "path": "frontend/react/tests/initial-setup-defaults.spec.ts",
+      "sha256": "63eefef4fd7573cc667896371d255a5155251a4e5c1ddc2d3b07bd92cfcddac2"
+    },
+    {
+      "path": "frontend/react/tests/initial-setup-live.spec.ts",
+      "sha256": "b10be182ff09b526df23d2ce2dc03dc3a4cab1b0db7dbd02cb93a181da3fd97e"
+    },
+    {
+      "path": "frontend/react/tests/native-package.spec.ts",
+      "sha256": "e7a3b28a15ba87fb54cade873844095439be9b6a4469900966cdafbf13e4128d"
+    },
+    {
+      "path": "frontend/react/tests/network-write.spec.ts",
+      "sha256": "18f5d8ea052ef98513ef2637fdfa3b3edc12bd610e317309770d6bd33e8705a7"
+    },
+    {
+      "path": "frontend/react/tests/nm-nat.spec.ts",
+      "sha256": "1f661e7f4d9b412ba3f8b9674902ef62c6ff7f1aae537f7bea5bc61e07f30f37"
+    },
+    {
+      "path": "frontend/react/tests/nm-readonly.spec.ts",
+      "sha256": "75a9ce502c8ce144ef6820eef8914cf01736eda4b8f0fd398315cd7421c18796"
+    },
+    {
+      "path": "frontend/react/tests/ordinary-boot-live.spec.ts",
+      "sha256": "ff4ac96fe05b3c656f851903b57f966daf997934b73123286ebb4dd594641a9f"
+    },
+    {
+      "path": "frontend/react/tests/ordinary-boot.spec.ts",
+      "sha256": "40e93e2c5450851e9a6349cd74bff979edfb141c2ee44277223bcc9787d5b82c"
+    },
+    {
+      "path": "frontend/react/tests/ordinary-handoff-cancel-live.spec.ts",
+      "sha256": "81e0f3e9733ee8bd62644382b98e2e7c7f398e399b7086fb5829f29136f5d23b"
+    },
+    {
+      "path": "frontend/react/tests/ordinary-handoff-cancel.spec.ts",
+      "sha256": "8560abe7159cfd02a4a4f1c9546f3a539c22e85462584f9f3164177891b3a9cd"
+    },
+    {
+      "path": "frontend/react/tests/ordinary-handoff-live.spec.ts",
+      "sha256": "275a0bb1369d52fb298a4102f78968a630a12c502750ddb099521edd42c49b42"
+    },
+    {
+      "path": "frontend/react/tests/ordinary-handoff.spec.ts",
+      "sha256": "e800822a5749136a54a5a32530e93c4270500196f7e2509b1d19887f358c22d4"
+    },
+    {
+      "path": "frontend/react/tests/package-center-live.spec.ts",
+      "sha256": "7ea941cc7b0241d629a6275cc30958337612fc03d5c9837b7c762637317358c2"
+    },
+    {
+      "path": "frontend/react/tests/parallels-observe.spec.ts",
+      "sha256": "5a3a470dd0d50018be81a51f664ead5133ac84be0b80e4a744bc093c672d778f"
+    },
+    {
+      "path": "frontend/react/tests/server-csr.spec.ts",
+      "sha256": "09b3f12068b1a4a99bb36a5fe5e013510092a3ff6beb00a6e25da1948f90cf48"
+    },
+    {
+      "path": "frontend/react/tests/settings-files.spec.ts",
+      "sha256": "5bb77a5917e8335c832261f726cb05c96bdd43bb2c4d905daeb028aa30505d91"
+    },
+    {
+      "path": "frontend/react/tests/snapshot-actions.spec.ts",
+      "sha256": "44f3f59b2b31ebd3a62b3bddeb47620e49e908b319607a51aea0d49723af487e"
+    },
+    {
+      "path": "frontend/react/tests/system-control-live.spec.ts",
+      "sha256": "8bf5f0080aecb9c621d1b38369fab204c47664a6fc2513fa930cdddbefae473d"
+    },
+    {
+      "path": "frontend/react/tests/system-control.spec.ts",
+      "sha256": "99d5cab43b15a3878606e813358fb9b1078f5fdd519167b5a5fe66288f53e9b6"
+    },
+    {
+      "path": "frontend/react/tests/system-proof.spec.ts",
+      "sha256": "c84ba5eef112a67351143d040106029842b253290bfd8c5930fc51a29cf3f5d5"
+    },
+    {
+      "path": "frontend/react/tests/takeover-live.spec.ts",
+      "sha256": "a96846e2e9102d9f58a8742e1372f47e95e5b88c77cb1bc56d6429ef2fc64be6"
+    },
+    {
+      "path": "frontend/react/tests/takeover-ui.spec.ts",
+      "sha256": "f62c73b25ea03aa05314d57fd32f3b24af68e40a2901ca56a7de1477abaf734f"
+    },
+    {
+      "path": "frontend/react/tests/task-reconciliation.spec.ts",
+      "sha256": "b157a83b34369545d28fc9d11e728357ac837ba0c96e86002daa3b5017b22b07"
+    },
+    {
+      "path": "frontend/react/tests/tls-activation.spec.ts",
+      "sha256": "44b470c38377acce7863f6d898544fbf8d731adee319985433deb7279f1c501a"
+    },
+    {
+      "path": "frontend/react/tests/transfer-approval.spec.ts",
+      "sha256": "4e402820b05949b059053680f17cae7fdb739ffc94063ac8d5454215d301593d"
+    },
+    {
+      "path": "frontend/react/tests/transfer-revocation-live.spec.ts",
+      "sha256": "9855afcdc736b0b6f5a3642ae9a206e50d851ca8a5e2a23184ebf80b0d3091ee"
+    },
+    {
+      "path": "packaging/kura-management-console.service",
+      "sha256": "c22e7f22feba9c5d1cbef5daad07eeaaf2db2bf82d3ae256d9f856cd9330c6ea"
+    },
+    {
+      "path": "packaging/kura-management-console@.service",
+      "sha256": "1e24f9466b20046f2e4c33c229ee014ed092656d68709a0c877f0b970a245eb7"
+    },
+    {
+      "path": "packaging/console.env.example",
+      "sha256": "26422643136b4c6a5b952d287140089c0396255f268c94c7f4b06e4aca8b9a59"
+    },
+    {
+      "path": "packaging/console-instance.env.example",
+      "sha256": "5986801ef83580eddf1f0a0503e4249afe879039919ba05939ed2323e41220ef"
+    },
+    {
+      "path": "packaging/setup.py",
+      "sha256": "5fca0c396b05869b7cdd40ec2ee2d010ecef17ab65539476b76a535f54a0c64d"
+    },
+    {
+      "path": "packaging/lifecycle.py",
+      "sha256": "43f130370f78bc34a8ba8b9e56c0553ff093716b7de1e4275f2a806a3dfd5771"
+    },
+    {
+      "path": "packaging/build.py",
+      "sha256": "b1fa3abdd1952f895771fa5e4bdaa8419b6b019b9c00828513c3408e6fb9eb29"
+    },
+    {
+      "path": "packaging/installer.py",
+      "sha256": "3294088dec3b544ef19d27b409c8cd8ef4fe39e7cbc1420ca14747fac56b9665"
+    },
+    {
+      "path": "packaging/host_control.py",
+      "sha256": "188098ad752a0f6dfbc10384d066b5e55c985cd9e58a1eca25b4c4470811f5b2"
+    },
+    {
+      "path": "packaging/docker_control.py",
+      "sha256": "a289d671c08ad981a3f1450e7c3526683d718196e641f69c5604d7dfd13cbdcb"
+    },
+    {
+      "path": "packaging/docker_maintenance.py",
+      "sha256": "6ac358fc25a76b3bc8a389e0aa95bbd70aee68b040cd3a1625d5c97f9c2d3d36"
+    },
+    {
+      "path": "packaging/native_packages.py",
+      "sha256": "be7928554f8edddebebfd2d62a6b28b793102df80a5a5137e473fbe982a37230"
+    },
+    {
+      "path": "packaging/agent_control.py",
+      "sha256": "87bc384e12fbeefa26c46ad35ec59f8c529438e509ab5ee8ca5e44be6a0602b8"
+    },
+    {
+      "path": "packaging/images.json",
+      "sha256": "920e0e3e92ace4dd387f8c06ae9b2ef5e9d19b9ee54c2188fa3a39340d234b44"
+    },
+    {
+      "path": "packaging/test_agent_control.py",
+      "sha256": "5e7618739f27a7d657d9f742181d9f555e3d209cc9b5c2ab055dd9f59d3209db"
+    },
+    {
+      "path": "packaging/test_docker_control.py",
+      "sha256": "15440f908df639d5840d825f44359e50ca752dfa87e2dcd1bc6e6ac17cc87e6a"
+    },
+    {
+      "path": "packaging/test_docker_maintenance.py",
+      "sha256": "30ae20807d42d922df8748227ff6f3eb5e464fca642a735717bb7ac5fbc41e09"
+    },
+    {
+      "path": "packaging/test_host_control.py",
+      "sha256": "8e6a2b5d8f3b8cecd2ae99f2217de3f01b0eaf318a6a9f85c82b372c6cd7ac54"
+    },
+    {
+      "path": "packaging/test_host_ui.py",
+      "sha256": "f97e87e6069ebf2e34b503c54a19deef4b13121425a323573e1f8431b806ebb7"
+    },
+    {
+      "path": "packaging/test_installer_package.py",
+      "sha256": "122962b0fe6db7e5c5b186b3305d08455dfccd3227f4d513a195f847c9d2cd7c"
+    },
+    {
+      "path": "packaging/test_native_packages.py",
+      "sha256": "c3bf30b8644c954a2ab2c5394b4379c6ee7b71587b3cd7ed4ba2a4d21e08e0d0"
+    },
+    {
+      "path": "packaging/test_platform_installer.py",
+      "sha256": "fd96ff72b8602022a070af6a1d4c79a1a7da14203ed260009b8d7190c463fa69"
+    },
+    {
+      "path": "packaging/test_platform_setup.py",
+      "sha256": "9cc31a6c3d1a41b6286092cc2710ca14c7734f86292ad56dd3de68de13813422"
+    },
+    {
+      "path": "packaging/test_readiness.py",
+      "sha256": "a51781db34b710ff2af7380b4689c47f5a83f27f42b1b42a89251fcea4c7e4b9"
+    },
+    {
+      "path": "packaging/test_release_sources.py",
+      "sha256": "1834c9490ccecf53f9fbcff77c2f827cf7cec738921ff31363f627a6faf83036"
+    },
+    {
+      "path": "packaging/test_setup.py",
+      "sha256": "a4afc1dfcfa3a632f23f4fe0c7fdcbb87f788bb884d19e76e04cb0d74e11c780"
+    },
+    {
+      "path": "packaging/cockpit/agent-control.js",
+      "sha256": "311cb8ccfc570864d796c8676d1d09abe82feeb2eb002615d683c5084214e126"
+    },
+    {
+      "path": "packaging/cockpit/index.html",
+      "sha256": "09c51207999d85f48194b1279c5244ab99904cf760747f04d1acd99c713080b7"
+    },
+    {
+      "path": "packaging/cockpit/installer.css",
+      "sha256": "8f36b35ad0e2cd76d53c57718f468e326ee59f66a5c1c864ca58453e40bd77ee"
+    },
+    {
+      "path": "packaging/cockpit/installer.js",
+      "sha256": "a43ea3605384251eade6b58063deb76e72ac6e33ff528697b268882ed8fff830"
+    },
+    {
+      "path": "packaging/cockpit/manifest.json",
+      "sha256": "9d2c7de630c81139429b44340c7e1a50b3022aebd7f87c213b74fe62d941f396"
+    },
+    {
+      "path": "packaging/cockpit/native-packages.js",
+      "sha256": "23c6569bc8263bea934e0fca7e2be154ffa53cb0e21a9bca8ef686be722fe664"
+    },
+    {
+      "path": "packaging/desktop/com.yofc.KuraConsoleSetup.desktop",
+      "sha256": "d404ea2333907f4749e73ec3dd4b34395f58028a656e99d43d1c5f65c88e6277"
+    },
+    {
+      "path": "packaging/desktop/com.yofc.console.host-ui.policy",
+      "sha256": "583f47cdf10e03c24a5830b8de8902dfc955cf739c27cf6bea27816c8f4a5a2b"
+    },
+    {
+      "path": "packaging/host_ui.py",
+      "sha256": "a7b8866a4a8c298522910c17221950c895f848284d5b03996f14ec9522cbc3bf"
+    },
+    {
+      "path": "docker/Dockerfile",
+      "sha256": "11f8c934275ca84c9eb0317ed79beb9859363ff8694eaf85753cc09efd34368d"
+    },
+    {
+      "path": "docker/entrypoint.sh",
+      "sha256": "181c2bd15fe183a074bbf6cef26084c178e3a31eab76bec9397883792ed2171d"
+    },
+    {
+      "path": "docker/compose.yml",
+      "sha256": "e6f9cb925144b42726ee0d8f3e095e529cbd8e96973d0eb12b973b207c45d942"
+    },
+    {
+      "path": "docker/compose-legacy.yml",
+      "sha256": "9b2e1efd70d1f4fed6bcee063b5a35ccc10e106df5b6a9d1c60e084bba5ab271"
+    },
+    {
+      "path": "docker/README.md",
+      "sha256": "d4928cea459dc9439d08c401592ed828f65b18f352dc8bb3ade2324ee7e50fd5"
+    }
+  ]
+}
