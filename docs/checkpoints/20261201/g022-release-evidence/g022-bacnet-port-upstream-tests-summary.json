@@ -1,0 +1,22 @@
+{
+  "topLevel": 17,
+  "names": [
+    "TestReadBuffer_signedNarrowerThanItsTypeKeepsItsSign",
+    "Test_Writer_Write_confirmsSixBitValueEchoedFromTheWire",
+    "TestReadEnumGenericFailing_EveryPrivateEnumTaggedParses",
+    "TestParseReadPropertyAck_NetworkPortBacnetIpMode",
+    "TestParseReadPropertyAck_EventTransitionBitsAreTyped",
+    "TestParseReadPropertyAck_MultiStateInterfaceValueIsUnsigned",
+    "TestNativeBacnetRead_EnumReplyKeepsConnectionUsable",
+    "TestAppTagToPlcValue_signedOfEveryLengthFromTheWire",
+    "TestPlcValueToApplicationTag_octetStringOnTheWire",
+    "TestCreateBACnetContextTagOctetString_lengthIsTheNumberOfOctets",
+    "TestBuildServiceRequest_octetStringWritePropertyOnTheWire",
+    "TestPlcValueToApplicationTag_integersOnTheWire",
+    "TestPlcValueToApplicationTag_enumeratedAbove32BitsIsRefused",
+    "TestTagsOfZeroCarryOneDataOctet",
+    "TestEnumeratedZeroReadsBack",
+    "TestBuildServiceRequest_binaryInactiveOnTheWire",
+    "TestTaggedEnumLengthMatchesItsOctets"
+  ]
+}
