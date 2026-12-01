@@ -28,3 +28,5 @@ JDK 21 与 Maven 正式构建离线恢复工具，再按 `:gateway -am -Parch-aa
 - 初次打包缺独立离线工具 target，按正式入口补建。Linux 测试夹具补齐只读源树和独立 `/run` 后复验。Core 冷续配后首次正常 Main 已采用新属性，测试探针随旧安装布局移出，按原哈希重放到测试插件目录后正常启动。随后分别保留 Paho 的带异常因果链和 Sparkplug 的包装错误，补完未执行的用例。 [首次 Main 状态](core-tls-r46/native-first-candidate-main.txt) · [首次矩阵](core-tls-r46/native-candidate-probe.log) · [补跑前矩阵](core-tls-r46/native-candidate-complete-probe.log) · [退出码](core-tls-r46/exit-codes.tsv)
 
 Core 候选已合入本地 `heyoulin-kura`。R46 虚机、broker 和两个测试服务已正常关闭，保留原盘及可核证的前后制品。R21 的原 boot 与 R35 原三容器不变。清理仅涉及无消费者的 R46 Maven 副本，目录计量减少 17,336,056 KiB，宿主可用空间同期增加 27,880 KiB。已发布代的实机换版、Paho IPv6 和 Core systemd watchdog 继续纳入原台账。 [停放与原现场](core-tls-r46/retained-runtime.txt) · [磁盘计量](core-tls-r46/disk-accounting.tsv)
+
+2026-12-02 R47 已补齐实机共享 Paho 的 IPv6 TLS/WSS 正反对照。 [R47 实测记录](paho-ipv6-current.md)

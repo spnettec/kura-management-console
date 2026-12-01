@@ -1,3 +1,7 @@
+## 2026-12-02 R47 共享 Paho IPv6 TLS 和 WSS
+
+Core 本地 `9f6e625cc7` 构建共用 Paho `1.2.5-yofc.1`，Cloud 本地 `3fe51ee` 增补四项 IPv6 集成回归。正式 Core ARM64 绑定八份前代，原号冷续配验证 READY、合法 Main、Agent 自启及原数据。实际 Cloud/Sparkplug 通过 12 条 QoS 1 投递和 8 条 IP 证书拒绝。完整父项累计 **2/12**，本轮补 #3、#4、#11、#12。 [源码、制品与退出码](../20261201/paho-ipv6-current.md)
+
 ## 2026-12-02 R46 Core TLS 端点身份与原号冷续配
 
 Core 本地 `76226c0495` 在共同受管入口修复 TLS 字面 IP 身份，保留三份已签名启动器及模板字节。ARM64 新件绑定七份前代，正式 iU 同 Root 同围栏冷续配到 ii，原信任库、快照和密钥连续，READY 验签与合法 Main、Agent 自启通过。54 项回归通过。实际 Cloud/Sparkplug 有 8 条正对照和 4 条 IPv4 证书拒绝，Core 直接 IPv6 TLS 两条通过，共享 Paho 的 4 条 IPv6 用例在 SNI 阶段失败并登记。补父项 #3、#4、#11、#12，累计 **2/12**。 [制品、原号、日志及退出码](../20261201/core-tls-endpoint-identity-current.md)
