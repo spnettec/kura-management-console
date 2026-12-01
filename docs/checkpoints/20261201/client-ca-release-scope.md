@@ -23,6 +23,12 @@ React 收起保管策略编辑和两个批量操作界面。服务端让六个�
 
 去敏退出码、日志、浏览器截图和制品清单位于 [ca-release/evidence](../../../../.management-restart-20261201/ca-release/evidence)。清理本轮 Rust 可重建增量目录，目录分配减少 856,372 KiB。宿主同一时间段 `df -k` 可用量从 448,000,000 到 452,000,000 KiB。保留测试二进制、原编号、数据库、日志和截图。
 
+## 当前 ARM64 中心实装
+
+从 Git `4b27f2320a0861997393eee6c89ae9ca9e3c1d9b` 的独立 `git archive` 构建 Linux ARM64，镜像 `sha256:4c6fde12c176e5067b7a475aa2a2c6237a0f11fcac3a0880ed0a2d92d00feca3`，镜像内 Rust 可执行文件 `a3dac08b613c84fb0c21b047ec335a01b8c26cc180c1918d424fe2306b309fe0`。同源构建层复验镜像 ID 一致。中心通过独立卷 `yofc-ca-r4-live-state-20261201` 和独立 ARM64 PostgreSQL 容器启动。管理 HTTPS 仅绑定宿主回环 `19443`，gRPC 在 Parallels 共享网络宿主地址发布 `19444`，数据库未发布端口。签发目录与中心运行卷、数据库、网关分开，中心只接收网关 CA 的公开证书。
+
+安装 ID `16265d04-857a-4461-8c20-73b9f2033746`，正式 `pair → operations` 原号 `15a1a170-7da6-40f8-8f35-64053051daf3`。第一次读取凭据用 root 被卷所有权检查拒绝，退出 1，尚未发送 `pair`。复核 `console` UID 999 后，用服务身份读取凭据及配对，后续配置、`configured=true` 和带签发 CA 验证的 HTTPS `ready` 成功。真实部署 React 登录和界面检查退出 0，登记入口及信任根生效入口可见，三个退役入口缺席。[网关页](../../../../.management-restart-20261201/ca-release/evidence/live-gateways.png) · [设置页](../../../../.management-restart-20261201/ca-release/evidence/live-settings.png)。
+
 ## 待核
 
 现有 2026-11-27 四网关部署通过记录保留。其中网关 keygen 由验收脚本调用的本地工具完成。本版父项 #2 仍需当前已安装的 Kura 后端生成新 CSR，从独立 CA 签发、中心公开证书登记、GWT 导入，到真实 Agent mTLS 的联合证据，以及单网关续期和原回执复核。完整父项状态仍为 **0/12**。
