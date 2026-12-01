@@ -1,0 +1,19 @@
+0000
+uid=0(root) gid=0(root) groups=0(root)
+/usr/lib/python3.14/ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0xffffae4be7a0>
+  return compile(source, filename, mode, flags,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+F
+======================================================================
+FAIL: test_changed_retained_snapshot_refuses_before_rebuilding_private_index (test_native_remote_switch.NativeRemoteSwitchTests.test_changed_retained_snapshot_refuses_before_rebuilding_private_index)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/r81/packaging/test_native_remote_switch.py", line 128, in test_changed_retained_snapshot_refuses_before_rebuilding_private_index
+    self.assertFalse(self.setup.path(self.switch.RECORDS).exists())
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 1 test in 0.576s
+
+FAILED (failures=1)
