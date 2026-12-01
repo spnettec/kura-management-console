@@ -1,0 +1,240 @@
+{
+  "date": "2026-12-01",
+  "parent": 1,
+  "fullyClosedParentCount": 0,
+  "scope": "Current Debian ARM64 standalone Core, actual two-generation publish and original-set restore",
+  "fixture": {
+    "name": "yofc-keys-r2-20261201",
+    "orbStackId": "01M8QTJBNWMJV3HH2PEM55Q42R",
+    "rootDeviceInode": "45:257",
+    "architecture": "arm64",
+    "image": "Debian 13.7",
+    "machineIdSha256": "d10eed5b6ef6d855190a2019afc2b87f8ab6b4c0943e39b69a9fadfc9ed4d23f",
+    "finalState": "stopped",
+    "managementAgentInstalled": false,
+    "systemdMainFinalState": "disabled/inactive"
+  },
+  "inputs": {
+    "kura-core.deb": "d4df8e107ef41383bb5086a8666fb5d08c98fa8a354cc76fe5b89caaa127f17c",
+    "kura-management-ui.deb": "fbea556ac6123aacfb63ef16706df63c9f3cf43b0adcb5313340dd5269c918cc",
+    "kura-wires-successor.deb": "82d475032515ebaf8930d3ca4b2e8bf3325cab9f5f93c0fd4033c2b952363b7d"
+  },
+  "coreRevision": "0a47bc7e9587a1cb054e10498a3cb41f405d577a",
+  "prepare": {
+    "action": "generation-prepare",
+    "generation": {
+      "activeKeySha256": "8ba41994552c6cc37f6da611ee317cc9b5a6c6d55eccdec3df9a28e0cd3bfe0a",
+      "keySha256s": [
+        "dc1b9ff2474a6414a08e56860f26e14bdfa05fc1b5561897f6ed2fc214a78618",
+        "8ba41994552c6cc37f6da611ee317cc9b5a6c6d55eccdec3df9a28e0cd3bfe0a"
+      ],
+      "legacyKeySha256": "dc1b9ff2474a6414a08e56860f26e14bdfa05fc1b5561897f6ed2fc214a78618",
+      "ringSha256": "235cc39a5f9402236bf0c5c4d58b99d5f16b906929f6dd9d00de7f6f9853a4d4"
+    },
+    "historySha256": "b0f6b4de69f9516871e809fdbb44be1007bd6e19f7c81ecdb0b28a61dd6a61b6",
+    "operationId": "62ba118a-2b45-47d6-883b-c68248782f3c",
+    "published": false,
+    "requiresExplicitCommit": true,
+    "schema": 1,
+    "source": {
+      "keySha256": "dc1b9ff2474a6414a08e56860f26e14bdfa05fc1b5561897f6ed2fc214a78618",
+      "ringSha256": null
+    },
+    "state": "SUCCEEDED"
+  },
+  "verify": {
+    "action": "generation-backup-verify",
+    "backupSha256": "43e1812e30e93f981bde3e962b340d61daca062f4a8ade0c9683c37d2bebe3ef",
+    "operationId": "93167a31-4cec-456e-8a60-fdab3aad3e0c",
+    "preparationId": "62ba118a-2b45-47d6-883b-c68248782f3c",
+    "published": false,
+    "requiresExplicitCommit": true,
+    "ringSha256": "235cc39a5f9402236bf0c5c4d58b99d5f16b906929f6dd9d00de7f6f9853a4d4",
+    "schema": 1,
+    "state": "SUCCEEDED"
+  },
+  "publicationPlan": {
+    "cohortSha256": "6d049ebafc4e782f617530f979ca52ae940f1ed28a2095a4e12b3707ea8b958c",
+    "corePid": 13096,
+    "preparationId": "62ba118a-2b45-47d6-883b-c68248782f3c",
+    "requiresExplicitCommit": true,
+    "ringSha256": "235cc39a5f9402236bf0c5c4d58b99d5f16b906929f6dd9d00de7f6f9853a4d4",
+    "schema": 1,
+    "state": "PUBLICATION_PLAN",
+    "verificationId": "93167a31-4cec-456e-8a60-fdab3aad3e0c"
+  },
+  "publication": {
+    "action": "generation-publish",
+    "activeKeySha256": "8ba41994552c6cc37f6da611ee317cc9b5a6c6d55eccdec3df9a28e0cd3bfe0a",
+    "cohortSha256": "6d049ebafc4e782f617530f979ca52ae940f1ed28a2095a4e12b3707ea8b958c",
+    "coreStopped": true,
+    "operationId": "f3d3a39a-f387-4bf9-b0f0-29601683ccfa",
+    "preparationId": "62ba118a-2b45-47d6-883b-c68248782f3c",
+    "publicationSha256": "41e4ba467f35f794d2b9098b77d22dafb2faf3e278ea51249f2cb7c857ad5784",
+    "requiresExplicitStart": true,
+    "ringSha256": "235cc39a5f9402236bf0c5c4d58b99d5f16b906929f6dd9d00de7f6f9853a4d4",
+    "schema": 1,
+    "state": "SUCCEEDED",
+    "verificationId": "93167a31-4cec-456e-8a60-fdab3aad3e0c"
+  },
+  "backup": {
+    "action": "generation-backup-create",
+    "operationId": "c9a833a3-2577-4d98-ad8e-277b74832a0d",
+    "schema": 1,
+    "state": "SUCCEEDED"
+  },
+  "start": {
+    "action": "generation-core-start",
+    "activeKeySha256": "8ba41994552c6cc37f6da611ee317cc9b5a6c6d55eccdec3df9a28e0cd3bfe0a",
+    "cohortSha256": "6d049ebafc4e782f617530f979ca52ae940f1ed28a2095a4e12b3707ea8b958c",
+    "jobPath": "/org/freedesktop/systemd1/job/3944",
+    "operationId": "a202122d-9b8a-4c54-8acb-d35842ab86b9",
+    "publicationId": "f3d3a39a-f387-4bf9-b0f0-29601683ccfa",
+    "ringSha256": "235cc39a5f9402236bf0c5c4d58b99d5f16b906929f6dd9d00de7f6f9853a4d4",
+    "schema": 1,
+    "scope": "SYSTEMD_JOB_ACCEPTED",
+    "state": "SUCCEEDED"
+  },
+  "snapshotRewrap": {
+    "changed": true,
+    "currentSha256": "e3d14e17933323cd916532ebf82b0712c9a7474d362b1c63efcad33550ceb281",
+    "intentSha256": "2b2fde5187bfb675e29c664cd144c9b1fffbb3a6b45a3efc394a37f4264f717f",
+    "namespaceSha256": "52792dafd6955ac0dd5772c714418346180bb156f95bf1ad435189c53ba8c9a1",
+    "operationId": "2d0f0fb2-66da-4ebd-8089-b32298945f61",
+    "originalSha256": "4bae8c5823c7202291abc298f472528f401edfa01987839390608f0f4990cbfd",
+    "publicationId": "f3d3a39a-f387-4bf9-b0f0-29601683ccfa",
+    "schema": 1,
+    "snapshotId": "1796096167822",
+    "state": "SUCCEEDED"
+  },
+  "originalRestore": {
+    "bothOriginalsRetained": true,
+    "digests": {
+      "keySha256": "8ba41994552c6cc37f6da611ee317cc9b5a6c6d55eccdec3df9a28e0cd3bfe0a",
+      "ringSha256": "235cc39a5f9402236bf0c5c4d58b99d5f16b906929f6dd9d00de7f6f9853a4d4"
+    },
+    "readOriginalState": "SUCCEEDED",
+    "receipt": {
+      "action": "generation-restore",
+      "activeKeyRestored": true,
+      "activeKeySha256": "8ba41994552c6cc37f6da611ee317cc9b5a6c6d55eccdec3df9a28e0cd3bfe0a",
+      "existingReceiptPreserved": true,
+      "keyringRestored": true,
+      "operationId": "4baf2725-9c04-4fa8-869e-48244dba7cf9",
+      "ringSha256": "235cc39a5f9402236bf0c5c4d58b99d5f16b906929f6dd9d00de7f6f9853a4d4",
+      "schema": 1,
+      "state": "SUCCEEDED"
+    },
+    "receiptDigests": {
+      "key-generations.json": "dbeec82c9cddaf2eeb52c88f41b1528ec30700e277773e3913365f4c5e619042",
+      "provisioned.json": "e8cb36a24109e287d4a18ff3e26062ac1a560c1967db13c1c8f4f27961c41a73"
+    }
+  },
+  "readOriginalOperations": [
+    {
+      "label": "backup",
+      "state": "SUCCEEDED",
+      "operationId": "c9a833a3-2577-4d98-ad8e-277b74832a0d"
+    },
+    {
+      "label": "prepare",
+      "state": "SUCCEEDED",
+      "operationId": "62ba118a-2b45-47d6-883b-c68248782f3c"
+    },
+    {
+      "label": "publish",
+      "state": "SUCCEEDED",
+      "operationId": "f3d3a39a-f387-4bf9-b0f0-29601683ccfa"
+    },
+    {
+      "label": "start",
+      "state": "SUCCEEDED",
+      "operationId": "a202122d-9b8a-4c54-8acb-d35842ab86b9"
+    },
+    {
+      "label": "verify",
+      "state": "SUCCEEDED",
+      "operationId": "93167a31-4cec-456e-8a60-fdab3aad3e0c"
+    },
+    {
+      "label": "restore",
+      "state": "SUCCEEDED",
+      "operationId": "4baf2725-9c04-4fa8-869e-48244dba7cf9"
+    }
+  ],
+  "dataContinuity": {
+    "wireGraphSha256": "926139e4b111a70860c3d61714a3b632e3c0ab0b4d6a715e053d23ff25d1ec96",
+    "encryptedBackupsSha256": {
+      "proposed-encrypted-backup.json": "60997981ab288ca50ccab29c09e5e5be05fc4b614feff7627eb41f937ae902fc",
+      "published-encrypted-backup.json": "89412e94aa54c76b0351f1ea1607ff5753dd70217b9172761f59657281aa7184"
+    },
+    "httpsCertificateSha256": "c52523f009f8ea04ee71f8d2357addc316c9c6de0a526cb650af0539db7ea2cb",
+    "wires": "Authenticated read 200 and real Timer-to-Logger delivery after publish, rewrap, and restore",
+    "mainAfterRestore": {
+      "pid": 15651,
+      "uid": 995,
+      "capEffective": "0x400",
+      "noNewPrivileges": true,
+      "writerLeaseFd": 9
+    }
+  },
+  "coldRecoveryHttps": {
+    "state": "internal pending",
+    "observedUnitResult": "exit-code 2",
+    "causeObserved": "OrbStack global service drop-in clears LoadCredential",
+    "mainAndRootSocketAvailable": true
+  },
+  "configuredProviderStorePresent": false,
+  "cleanup": {
+    "removedBytes": 0,
+    "hostAvailableBytesAtSeal": 466944000000,
+    "note": "Original test credentials and encrypted backups remain in the stopped fixture"
+  },
+  "exitCodes": [
+    {
+      "step": "isolated-standalone-core-install",
+      "exit": 3
+    },
+    {
+      "step": "seed-provider",
+      "exit": 0
+    },
+    {
+      "step": "generation-prepare-verify-plan",
+      "exit": 0
+    },
+    {
+      "step": "generation-publish",
+      "exit": 0
+    },
+    {
+      "step": "generation-start",
+      "exit": 0
+    },
+    {
+      "step": "provider-after-rotation",
+      "exit": 3
+    },
+    {
+      "step": "provider-after-rotation-readonly",
+      "exit": 0
+    },
+    {
+      "step": "formal-snapshot-and-store-rewrap",
+      "exit": 0
+    },
+    {
+      "step": "strict-original-restore",
+      "exit": 0
+    },
+    {
+      "step": "key-lifecycle-final-readback-stop",
+      "exit": 0
+    },
+    {
+      "step": "key-lifecycle-orb-stop",
+      "exit": 0
+    }
+  ],
+  "evidence": ".management-restart-20261201/key-lifecycle/evidence"
+}

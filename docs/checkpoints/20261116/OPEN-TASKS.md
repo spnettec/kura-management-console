@@ -1,3 +1,9 @@
+## 2026-12-01 当前独立 Core 双代发布、原快照重包与原钥恢复
+
+新 Debian ARM64 隔离 Root `45:257` 用首轮正式 Core、GWT、Wires，在 Agent 缺席时完成独立启动。真实 Root sender 准备、验证并发布双代，独立启动确认后对原加密快照跨代重包，保留原密文。在停放两份 canonical 原件后用原备份正式恢复活动钥和 keyring，同 Root 原六号只读为 `SUCCEEDED`，同一 HTTPS 证书和原 Wires 图再送达。夹具已正常停放。独立冷恢复 HTTPS 在 OrbStack 全局 `LoadCredential` 覆盖下失败，保留为内部待核；`store.save` 及其他 provider 继续补证。
+
+补父项 #1，冻结 **0/12**。[现场说明](../20261201/key-generation-original-restore.md)及[制品与退出码](../20261201/key-generation-original-restore.json)。
+
 ## 2026-12-01 当前六组件首装与 Wires 后继同 Root 冷续配
 
 登记 18 仓 `heyoulin-kura` 当前源码。在新的 Debian 13 ARM64、Root `44:257` 隔离机器完成六组件正式 APT 首装，Agent 先于 Core。Wires 祖先 `ff26c25` 到后继 `78a8ddd` 通过 Debian 版本比较、一次 `iU` 解包和新 boot 的原 Root 一次配置。原 Agent 三个编号 `READY`、远程 OFF。合法 Main 加载当前 Wires REST，原合成 Timer→Logger 图再送达，注册表、快照及数据连续性核验通过，已正常停放。保留首次冷启动 Main 自启及配置前置检查退出的原记录。
