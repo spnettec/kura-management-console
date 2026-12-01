@@ -1,0 +1,19 @@
+# R37 当前候选四网关部署
+
+补父项 #3、#7、#8、#9、#12。完整父项仍为 **1/12**，为用户核定的 #2 单网关方案 A。四网关联合验收仍在推进。
+
+## 源码与制品
+
+锁定 18 仓当前 `heyoulin-kura` Git 提交到各自干净的独立工作树。相对 R24，Cloud `b955d695d4`、Deployment `411256d780`、中心 `f1f959f149` 和 PLC4X `7072744d92` 有变化。PLC4X Java 先安装到独立 Maven 缓存，核对 C-Bus、KNX 的实际新 JAR。JDK 21.0.13.1、Maven 3.10.2 经现行 `build-all.sh` 完成 17 次 reactor。本轮生产打包使用 `RUN_TESTS=0`，此前台账的功能回归继续单独记录。开发运行集按独立 `KURA_DEV_HOME` 重建，首次构建触达默认目录，元数据核对未发现写入。 [18 仓提交](release-r37/source-lineage.tsv) · [相对 R24 差异](release-r37/source-delta.tsv) · [实际 PLC4X 输入](release-r37/plc4x-current-inputs.tsv) · [构建退出码](release-r37/candidate-exit-codes.tsv)
+
+Core 首次正式前代绑定拒绝了两个私有 JAR 摘要差异。逐成员核对只发现 ZIP 中记录的权限不同。基于本轮完整构建的文件归一两份权限元数据，结果与已发版 JAR 逐字节相同。正式 Core 入口随后绑定全部五份精确前代清单。核心 API2、恢复 API2 与独立 Maven 缓存来源一致。Deployment、FileMove 和 Kapua 的包内 JAR 与各自 reactor 完全相同。 [JAR 元数据差异](release-r37/core-private-jar-members.tsv) · [复现与摘要](release-r37/private-jar-reproduction.tsv) · [Core 清单](release-r37/core-bound-manifest.json) · [发行前代摘要](release-r37/release-predecessors.txt)
+
+ARM64 Rust Agent 用已安装的固定 Rust 1.95 工具链重新构建，ELF 与 R24 字节相同。正式 Debian 打包用 `native-nonroot-v1` 并绑定当前 Networking 桥、Core loader 和源归档摘要。首个打包目标目录已存在，保留现场并换新输出目录后通过。七件 Debian 版本均高于 R24，分别记录包 SHA-256 和 Debian 字段。Rust/React 中心重新构建，实际 Rust 可执行文件、入口和 React 资产与前代逐项匹配。 [Agent 构建](release-r37/agent-provenance.json) · [七包 SHA-256](release-r37/seven-candidate.sha256) · [版本合同](release-r37/package-controls.txt) · [中心镜像](release-r37/console-image-lineage.txt)
+
+## 实装进度
+
+新中心用独立卷及 PostgreSQL，先 `pair` 再执行 `operations`，初始数据库登记为 0。已确认脚本旧删除目标和卷的历史归属，本轮使用独立资源。三台 Debian 从各自 Root 先装 Agent，再装 Core，随后安装 Networking、GWT、Deployment、Wires、Cloud。APT audit 为空，九处关键载荷核对通过，恢复 HTTPS 200，三项 Agent 授权为 READY，Java Main 持写租约。网关 1 已完成实际 Wires 投递、从原 GWT 生成 CSR、外部签发、中心先登记，再以原号绑定并启用。首轮启用遇到 Main OOM，另一次浏览器因旧代理端口文件未开始导航。停放旧现场释放内存后使用本次代理端口，沿原绑定完成操作，中心 `online=true`、`kuraAvailable=true`。另外两台在内存恢复后依次上线，三台均用各自的真实 GWT 新 CSR 与独立叶证书。当前部署累计实测 3/4。 [网关 1](release-r37/yofc-r37-gw-1-actual-install.txt) · [网关 2](release-r37/yofc-r37-gw-2-actual-install.txt) · [网关 3](release-r37/yofc-r37-gw-3-actual-install.txt) · [独立中心卷](release-r37/center-volume-consumers.tsv) · [实际 OOM](release-r37/orb1-enroll-restart-observed.txt) · [原绑定截图](release-r37/gwt-scheme-a-bound.png) · [三条中心记录](release-r37/orb-three-online.jsonl)
+
+第四台为新 Ubuntu 26.04.1 ARM64 Parallels，使用独立系统盘和网卡。第一次在安装器默认地域镜像探测停留。原系统盘尚未分区，来宾已证明官方 HTTPS ARM64 源返回 HTTP 200。重新校验官方 ISO，经正常关机后只对该 VM 切换为显式官方 HTTPS 源的自动安装介质。复验进入实际分区、解包和内核安装。后续须完成关机基线还原、正式装机和独立新 CSR，随后核对四条中心和数据库终验并生成 HTML、PPTX。 [包源及磁盘截图](release-r37/parallels-pre-retry-disk.png) · [重制 ISO 指纹](release-r37/parallels-iso-https.sha256) · [写入新系统](release-r37/parallels-https-live-2318.png)
+
+后两台 Debian 的 153 份系统依赖用当前签名 APT 索引逐一核对后预取。清理已完成复制且无消费者的两份中间归档和两份临时索引，目录减少 278,024 KiB，宿主即时可用空间增加 277,948 KiB。旧验收闲置资源正常停放，保留 VM、快照、卷及未决证据。 [依赖摘要](release-r37/debian-dependency-prefetch.sha256) · [目录和宿主磁盘](release-r37/apt-prefetch-disk.tsv) · [停放清单](r37-fixture-parking.md)

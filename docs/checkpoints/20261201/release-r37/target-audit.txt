@@ -1,0 +1,25 @@
+compose owners and destructive commands
+10:        orbctl delete "$gw" >/dev/null 2>&1 || die "删除 ${gw} 失败"
+18:(cd "$CONSOLE_REPO/docker" && docker compose down -v --remove-orphans) >/dev/null 2>&1
+20:if docker rm -f -v yofc-e2e-pg >/dev/null 2>&1; then note "已删除 PostgreSQL 容器"; else note "PostgreSQL 容器不存在"; fi
+22:    running) prlctl stop "$PARALLELS_VM" >/dev/null 2>&1 && note "Parallels 虚拟机已停机" || die "Parallels 虚拟机停机失败";;
+historical named gateway matches
+{"name":"yofc-r24-gw-1","id":"01M8RQA3X05KRWAR2PXB09KE69","state":"running","config":{"isolated":true}}
+{"name":"yofc-r24-gw-2","id":"01M8RQAT5KM2BXQQW8MXD2T557","state":"running","config":{"isolated":true}}
+{"name":"yofc-r24-gw-3","id":"01M8RQBJX8K4J757HVCSDS8D1V","state":"running","config":{"isolated":true}}
+historical named center/database candidates
+39ead0927c5d yofc-e2e-r24-center-20261201 Up 3 hours (healthy)
+e6b4e3f4394d yofc-e2e-r24-pg-20261201 Up 3 hours
+yofc-e2e-pg absent
+docker_console-data local {"com.docker.compose.config-hash":"1e6d6dee392b943c5a5b066881bd9c2a03ce2caa2573ab8b957f6560c0e9c519","com.docker.compose.project":"docker","com.docker.compose.version":"5.5.0","com.docker.compose.volume":"console-data"}
+yofc-e2e-r24-center-state-20261201 local {"com.yofc.acceptance.run":"r24-20261201"}
+39ead0927c5d yofc-e2e-r24-center-20261201 Up 3 hours (healthy)
+yofc-e2e-r24-pg-data-20261201 local {"com.yofc.acceptance.run":"r24-20261201"}
+e6b4e3f4394d yofc-e2e-r24-pg-20261201 Up 3 hours
+candidate resources absent
+absent container yofc-e2e-r37-center-20261201
+absent container yofc-e2e-r37-pg-20261201
+absent volume yofc-e2e-r37-center-state-20261201
+absent volume yofc-e2e-r37-pg-data-20261201
+port 21443 available
+port 21444 available
