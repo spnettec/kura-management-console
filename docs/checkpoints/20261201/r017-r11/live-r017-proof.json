@@ -1,0 +1,411 @@
+{
+  "installTools": {
+    "package": "output/kura-management-console-installer_0.1.0~20261201073400.073cfe1-1_all.deb",
+    "sha256": "41d9bff28b9a3dd98206e233cc1a9e1043d8d7fb2789ef7f35a86cf955948f2c",
+    "version": "0.1.0~20261201073400.073cfe1-1",
+    "architecture": "all",
+    "sourceManifestSha256": "c8f2da2e6abe835ca8a07e99c5ba8b13e9dffd93d8e2b8b44001ebdfbaf6471b",
+    "serverStopOrStartRequired": false,
+    "maintainerScripts": [],
+    "criticalFiles": [
+      {
+        "path": "/usr/lib/kura-management-console/setup.py",
+        "sha256": "5fca0c396b05869b7cdd40ec2ee2d010ecef17ab65539476b76a535f54a0c64d"
+      },
+      {
+        "path": "/usr/lib/kura-management-console/installer.py",
+        "sha256": "dae003f72e904340401adf91ca6a05b4bb724c4e95bdb9875ed7f8bcbc46965b"
+      },
+      {
+        "path": "/usr/lib/kura-management-console/host_control.py",
+        "sha256": "188098ad752a0f6dfbc10384d066b5e55c985cd9e58a1eca25b4c4470811f5b2"
+      },
+      {
+        "path": "/usr/lib/kura-management-console/docker_control.py",
+        "sha256": "a289d671c08ad981a3f1450e7c3526683d718196e641f69c5604d7dfd13cbdcb"
+      },
+      {
+        "path": "/usr/lib/kura-management-console/docker_maintenance.py",
+        "sha256": "6ac358fc25a76b3bc8a389e0aa95bbd70aee68b040cd3a1625d5c97f9c2d3d36"
+      },
+      {
+        "path": "/usr/lib/kura-management-console/native_packages.py",
+        "sha256": "be7928554f8edddebebfd2d62a6b28b793102df80a5a5137e473fbe982a37230"
+      },
+      {
+        "path": "/usr/lib/kura-management-console/agent_control.py",
+        "sha256": "ac686b874050618f3e0d5baf5caf1c1b0449568f8810783a17ec2bea7787c5ac"
+      },
+      {
+        "path": "/usr/share/kura-management-console-installer/images.json",
+        "sha256": "920e0e3e92ace4dd387f8c06ae9b2ef5e9d19b9ee54c2188fa3a39340d234b44"
+      },
+      {
+        "path": "/usr/share/cockpit/yofc-console-setup/agent-control.js",
+        "sha256": "c65465ea1308718a4c05fa6461ae2bfde2cc782d6d67bca1c9dee169ec137680"
+      },
+      {
+        "path": "/usr/share/cockpit/yofc-console-setup/index.html",
+        "sha256": "ac8583ef97b940dd58bdfa6a87331730565d9f8dee7a1c5ae8a3a8c501e3ace5"
+      },
+      {
+        "path": "/usr/share/cockpit/yofc-console-setup/installer.css",
+        "sha256": "8f36b35ad0e2cd76d53c57718f468e326ee59f66a5c1c864ca58453e40bd77ee"
+      },
+      {
+        "path": "/usr/share/cockpit/yofc-console-setup/installer.js",
+        "sha256": "121f1b6d66e9639e6a3be9996149d3348cee9b0ee6e344d3e8deeb9e1427fca8"
+      },
+      {
+        "path": "/usr/share/cockpit/yofc-console-setup/manifest.json",
+        "sha256": "9d2c7de630c81139429b44340c7e1a50b3022aebd7f87c213b74fe62d941f396"
+      },
+      {
+        "path": "/usr/share/cockpit/yofc-console-setup/native-packages.js",
+        "sha256": "23c6569bc8263bea934e0fca7e2be154ffa53cb0e21a9bca8ef686be722fe664"
+      },
+      {
+        "path": "/usr/share/applications/com.yofc.KuraConsoleSetup.desktop",
+        "sha256": "d404ea2333907f4749e73ec3dd4b34395f58028a656e99d43d1c5f65c88e6277"
+      },
+      {
+        "path": "/usr/share/polkit-1/actions/com.yofc.console.host-ui.policy",
+        "sha256": "583f47cdf10e03c24a5830b8de8902dfc955cf739c27cf6bea27816c8f4a5a2b"
+      },
+      {
+        "path": "/usr/lib/kura-management-console/host_ui.py",
+        "sha256": "a7b8866a4a8c298522910c17221950c895f848284d5b03996f14ec9522cbc3bf"
+      },
+      {
+        "path": "/usr/sbin/kura-console-setup",
+        "sha256": "0c863d9fc3c751bed2e1173143af621998cf6baf697d7e2875ac91d000ad4b1a"
+      },
+      {
+        "path": "/usr/sbin/kura-console-host-ui",
+        "sha256": "b6a709fd309bc670ead1ebec71e9bbd20809c7ec848e0adb751d12c9971b810e"
+      },
+      {
+        "path": "/usr/share/kura-management-console-installer/packages.json",
+        "sha256": "b9200584d618aaed7cb9a01d2f7a36c73f8562af6733cddb93f5ca791410901b"
+      }
+    ],
+    "guiEntrypointDependency": true,
+    "desktopEntrypoint": "com.yofc.KuraConsoleSetup.desktop",
+    "hostUiBootstrapProtocolVersion": 1,
+    "approvedNativePackages": 0,
+    "nativePackageCatalogSha256": "b9200584d618aaed7cb9a01d2f7a36c73f8562af6733cddb93f5ca791410901b"
+  },
+  "viewer": {
+    "login": "r017viewer",
+    "restricted": true,
+    "identityPublished": false,
+    "grantEnabled": false
+  },
+  "original": {
+    "schemaVersion": 1,
+    "initializationId": "e206b792-0905-45dd-892c-16b2a85da012",
+    "requestId": "8e2fea38-f068-4f96-9e68-1d58e0f30fe4",
+    "step": "APPLIED"
+  },
+  "before": {
+    "root": "77:257",
+    "mode": "before",
+    "overview": {
+      "schemaVersion": 1,
+      "profile": "native-nonroot-v1",
+      "initializationId": "e206b792-0905-45dd-892c-16b2a85da012",
+      "sourceManifestSha256": "94777d4dfcce6170098c1ede7a07775c8f9c8695175d2c765e4a48765159e29a",
+      "nativeUid": 500,
+      "controlGid": 989,
+      "permission": "NONE",
+      "requestId": null,
+      "readiness": "READY",
+      "services": [
+        {
+          "unit": "kura.service",
+          "state": "active",
+          "pid": 15635,
+          "connections": null,
+          "jobPending": false
+        },
+        {
+          "unit": "kura-management-agent-v2.service",
+          "state": "active",
+          "pid": 15302,
+          "connections": null,
+          "jobPending": false
+        },
+        {
+          "unit": "kura-management-agent-enrollment.socket",
+          "state": "active",
+          "pid": null,
+          "connections": 0,
+          "jobPending": false
+        },
+        {
+          "unit": "kura-management-enrollment-reader.socket",
+          "state": "active",
+          "pid": null,
+          "connections": 0,
+          "jobPending": false
+        },
+        {
+          "unit": "kura-management-agent.service",
+          "state": "inactive",
+          "pid": 0,
+          "connections": null,
+          "jobPending": false
+        }
+      ],
+      "allStopped": false
+    },
+    "remoteGateEnvironment": "OFF"
+  },
+  "stoppedForGrant": {
+    "schemaVersion": 1,
+    "profile": "native-nonroot-v1",
+    "initializationId": "e206b792-0905-45dd-892c-16b2a85da012",
+    "sourceManifestSha256": "94777d4dfcce6170098c1ede7a07775c8f9c8695175d2c765e4a48765159e29a",
+    "nativeUid": 500,
+    "controlGid": 989,
+    "permission": "NONE",
+    "requestId": null,
+    "readiness": "READY",
+    "services": [
+      {
+        "unit": "kura.service",
+        "state": "inactive",
+        "pid": 0,
+        "connections": null,
+        "jobPending": false
+      },
+      {
+        "unit": "kura-management-agent-v2.service",
+        "state": "inactive",
+        "pid": 0,
+        "connections": null,
+        "jobPending": false
+      },
+      {
+        "unit": "kura-management-agent-enrollment.socket",
+        "state": "inactive",
+        "pid": null,
+        "connections": 0,
+        "jobPending": false
+      },
+      {
+        "unit": "kura-management-enrollment-reader.socket",
+        "state": "inactive",
+        "pid": null,
+        "connections": 0,
+        "jobPending": false
+      },
+      {
+        "unit": "kura-management-agent.service",
+        "state": "inactive",
+        "pid": 0,
+        "connections": null,
+        "jobPending": false
+      }
+    ],
+    "allStopped": true
+  },
+  "grantReceiptWithServicesStopped": {
+    "root": "77:257",
+    "mode": "grant",
+    "overview": {
+      "schemaVersion": 1,
+      "profile": "native-nonroot-v1",
+      "initializationId": "e206b792-0905-45dd-892c-16b2a85da012",
+      "sourceManifestSha256": "94777d4dfcce6170098c1ede7a07775c8f9c8695175d2c765e4a48765159e29a",
+      "nativeUid": 500,
+      "controlGid": 989,
+      "permission": "GRANTED",
+      "requestId": "8e2fea38-f068-4f96-9e68-1d58e0f30fe4",
+      "readiness": "READY",
+      "services": [
+        {
+          "unit": "kura.service",
+          "state": "inactive",
+          "pid": 0,
+          "connections": null,
+          "jobPending": false
+        },
+        {
+          "unit": "kura-management-agent-v2.service",
+          "state": "inactive",
+          "pid": 0,
+          "connections": null,
+          "jobPending": false
+        },
+        {
+          "unit": "kura-management-agent-enrollment.socket",
+          "state": "inactive",
+          "pid": null,
+          "connections": 0,
+          "jobPending": false
+        },
+        {
+          "unit": "kura-management-enrollment-reader.socket",
+          "state": "inactive",
+          "pid": null,
+          "connections": 0,
+          "jobPending": false
+        },
+        {
+          "unit": "kura-management-agent.service",
+          "state": "inactive",
+          "pid": 0,
+          "connections": null,
+          "jobPending": false
+        }
+      ],
+      "allStopped": true
+    },
+    "remoteGateEnvironment": "OFF",
+    "environmentChange": "AGENT_KURA_REMOTE_MANAGEMENT 0 -> 1",
+    "allNineFilesPreserved": true,
+    "publishedGrant": {
+      "canControl": true,
+      "controlGid": 989,
+      "initializationId": "e206b792-0905-45dd-892c-16b2a85da012",
+      "kuraGid": 986,
+      "kuraUid": 995,
+      "nativeUid": 500,
+      "peerAuthorizationId": "880d6f33-5a51-4566-9734-51a34c047fad",
+      "peerAuthorizationResultSha256": "3725087671322425529f7194c8d6bd23c8ced6ac5a0e0b57891b15234568f180",
+      "profile": "local-kura-remote-switch-v1",
+      "remoteEnabled": false,
+      "requestId": "8e2fea38-f068-4f96-9e68-1d58e0f30fe4",
+      "schemaVersion": 1,
+      "unitStarted": false
+    },
+    "originalReadOnlyReceipt": {
+      "schemaVersion": 1,
+      "requestId": "8e2fea38-f068-4f96-9e68-1d58e0f30fe4",
+      "state": "APPLIED",
+      "currentReadiness": "READY",
+      "canControl": true,
+      "unitStarted": false,
+      "remoteEnabled": false,
+      "replayed": false
+    }
+  },
+  "liveOriginalObservedInCockpit": {
+    "requestId": "8e2fea38-f068-4f96-9e68-1d58e0f30fe4",
+    "running": {
+      "notice": "The original grant is published. Complete startup using the host service states, then control the channel on the Kura remote management page.",
+      "identity": "Local installation ID: e206b792-0905-45dd-892c-16b2a85da012\nCurrent source fingerprint: 94777d4dfcce6170098c1ede7a07775c8f9c8695175d2c765e4a48765159e29a\nOriginal grant ID: 8e2fea38-f068-4f96-9e68-1d58e0f30fe4",
+      "services": "Service states\nkura.service: active \u00b7 process 19071\nkura-management-agent-v2.service: active \u00b7 process 18748\nkura-management-agent-enrollment.socket: active \u00b7 connections 0\nkura-management-enrollment-reader.socket: active \u00b7 connections 0\nkura-management-agent.service: inactive \u00b7 process 0"
+    }
+  },
+  "afterStart": {
+    "root": "77:257",
+    "mode": "after-start",
+    "overview": {
+      "schemaVersion": 1,
+      "profile": "native-nonroot-v1",
+      "initializationId": "e206b792-0905-45dd-892c-16b2a85da012",
+      "sourceManifestSha256": "94777d4dfcce6170098c1ede7a07775c8f9c8695175d2c765e4a48765159e29a",
+      "nativeUid": 500,
+      "controlGid": 989,
+      "permission": "GRANTED",
+      "requestId": "8e2fea38-f068-4f96-9e68-1d58e0f30fe4",
+      "readiness": "READY",
+      "services": [
+        {
+          "unit": "kura.service",
+          "state": "active",
+          "pid": 19071,
+          "connections": null,
+          "jobPending": false
+        },
+        {
+          "unit": "kura-management-agent-v2.service",
+          "state": "active",
+          "pid": 18748,
+          "connections": null,
+          "jobPending": false
+        },
+        {
+          "unit": "kura-management-agent-enrollment.socket",
+          "state": "active",
+          "pid": null,
+          "connections": 0,
+          "jobPending": false
+        },
+        {
+          "unit": "kura-management-enrollment-reader.socket",
+          "state": "active",
+          "pid": null,
+          "connections": 0,
+          "jobPending": false
+        },
+        {
+          "unit": "kura-management-agent.service",
+          "state": "inactive",
+          "pid": 0,
+          "connections": null,
+          "jobPending": false
+        }
+      ],
+      "allStopped": false
+    },
+    "remoteGateEnvironment": "OFF",
+    "environmentChange": "AGENT_KURA_REMOTE_MANAGEMENT 0 -> 1",
+    "allNineFilesPreserved": true,
+    "publishedGrant": {
+      "canControl": true,
+      "controlGid": 989,
+      "initializationId": "e206b792-0905-45dd-892c-16b2a85da012",
+      "kuraGid": 986,
+      "kuraUid": 995,
+      "nativeUid": 500,
+      "peerAuthorizationId": "880d6f33-5a51-4566-9734-51a34c047fad",
+      "peerAuthorizationResultSha256": "3725087671322425529f7194c8d6bd23c8ced6ac5a0e0b57891b15234568f180",
+      "profile": "local-kura-remote-switch-v1",
+      "remoteEnabled": false,
+      "requestId": "8e2fea38-f068-4f96-9e68-1d58e0f30fe4",
+      "schemaVersion": 1,
+      "unitStarted": false
+    },
+    "originalReadOnlyReceipt": {
+      "schemaVersion": 1,
+      "requestId": "8e2fea38-f068-4f96-9e68-1d58e0f30fe4",
+      "state": "APPLIED",
+      "currentReadiness": "READY",
+      "canControl": true,
+      "unitStarted": false,
+      "remoteEnabled": false,
+      "replayed": false
+    },
+    "processes": {
+      "kura.service": {
+        "Uid": "995\t995\t995\t995",
+        "Gid": "986\t986\t986\t986",
+        "CapInh": "0000000000000400",
+        "CapPrm": "0000000000000400",
+        "CapEff": "0000000000000400",
+        "CapBnd": "0000000000000400",
+        "CapAmb": "0000000000000400",
+        "NoNewPrivs": "1"
+      },
+      "kura-management-agent-v2.service": {
+        "Uid": "500\t500\t500\t500",
+        "Gid": "989\t989\t989\t989",
+        "CapInh": "0000000000000000",
+        "CapPrm": "0000000000000000",
+        "CapEff": "0000000000000000",
+        "CapBnd": "0000000000000000",
+        "CapAmb": "0000000000000000",
+        "NoNewPrivs": "1"
+      }
+    }
+  },
+  "uniquePublishedReceipt": "Root 77:257 original receipt directory count 1, original request 8e2fea38-f068-4f96-9e68-1d58e0f30fe4, pending intent absent",
+  "parked": {
+    "id": "01M8R6GPK8NSVJ8ZNH8GXQSHSB",
+    "name": "yofc-r017-r11-20261201",
+    "state": "stopped"
+  }
+}
