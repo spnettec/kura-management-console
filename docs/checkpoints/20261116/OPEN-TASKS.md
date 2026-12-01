@@ -1,3 +1,7 @@
+## 2026-12-02 R40 Artemis XML MQTT 保留式独立 purge
+
+新 Debian 13 ARM64 Root 用已登记的 R38 Core 和 R37 Artemis 等六个配对包实装。以实际双向 TLS 写入并验证一条 QoS 1 保留消息。Artemis 独立 remove、purge，原 Core 可用。经 `iU` 关机和同 Root 冷启，注册锁竞争的原配置进入 `iF`，释放后正式续配至 `ii`，通过 Core READY 验签及合法 Main、原只读配置和原消息回读。现场停放，补父项 #3、#4、#12，完整累计 **2/12**。 [现场、退出码与 SHA-256](../20261201/artemis-retained-current.md)
+
 ## 2026-12-02 G021/G022 闭环
 
 PLC4X `fd5670f184` 已按正式入口重生和核验。Go 默认 vet 从基线 27 条诊断降到 0，完整短测 14,460 个测试通过事件，72 个跳过。G021 的 27 项 LDAP 实测和 5 个配置周期、G022 三类非 Java 模板、可选生成和 .NET 包证据均已核对。父项 #10 关闭，完整累计 **2/12**。 [命令、制品和退出码](../20261201/g022-byte-fields-current.md) · [12 父项现状](../20261201/current-parent-audit.md)

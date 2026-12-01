@@ -1,0 +1,3 @@
+2026-12-02T00:25:14,379 [ConfigurationListener Event Queue] WARN  o.a.a.a.c.server - AMQ222080: Error creating acceptor: r40-mqtt-tls
+java.lang.IllegalStateException: Unable to create NettyAcceptor for 127.0.0.1:28983
+Caused by: java.lang.Exception: Failed to find a store at /etc/kura/r40-artemis/broker-key.p12
