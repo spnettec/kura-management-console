@@ -1,3 +1,7 @@
+## 2026-12-02 R50 消息 API 2.0 删除项和实际 BIRTH
+
+现行 Core 和 Cloud 已包含上游等价迁移。JDK 21 的 17 次正式构建全部完成，21 个生产消费者、1 个可选配置 fixture 核对通过。独立 Debian 13 ARM64 以正式包启动 Core 和两只 Cloud provider，READY、最小权限和实际 API 接线均通过。实际 Kapua 和 EclipseIoT 各送达 JSON、Protobuf 两条 QoS 1 BIRTH，旧、新字段兼容。测试 VM 已停放。补父项 #4、#11、#12，完整累计 **2/12**。 [制品、报文和退出码](../20261201/message-api-current.md)
+
 ## 2026-12-02 R49 Core、Networking 与 Agent 原授权配对
 
 独立 Debian 13 ARM64 现场通过正式配对入口，同 Root 和 boot 原号从 `UNKNOWN` 到 `APPLIED`。仅 Core 就绪时完成请求被拒，原围栏保持。两包配置后原 peer、只读材料授权、密钥和数据连续。完全关机再启动后两服务自启，2700 ms 软件刷新、NetworkManager 和真实 UDS 回读通过。Core 已进入本地 `9b76757599`。补父项 #3、#4、#5、#11、#12，完整累计 **2/12**。 [制品和原号证据](../20261201/core-watchdog-companion-current.md)

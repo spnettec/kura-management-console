@@ -26,7 +26,7 @@ GWT 适配上游 `79659e4b7381dfd1f21747b545e157cb2a098d19`，凭据和首次改
 | --- | --- | --- |
 | Core JWT `eb0c9a1eac` | `ec8e7d8ae4` 已携带 token family 撤销，现行 REST provider 回归通过。 | 在正式联合发行覆盖实际 token family 状态转换。 |
 | Core watchdog `2089abcb16`、`f7717a30cb` | 现行 watchdog 状态与配对 broker 路径 114 项回归通过。上游 systemd notify 后端、单元及状态迁移与现行权限边界不同。 | 在一次性隔离现场按原权限合同适配并核证正式通知与实际后端选择。 |
-| Core API `e3b1f8bc9b` | 已拆出的 API 中，Kapua 和 EclipseIoT 仍依赖消息 payload/profile 类型。 | 先为真实消费者验证兼容迁移及已装载荷，再核对删除范围。 |
+| Core API `e3b1f8bc9b` | R44 登记 Kapua 和 EclipseIoT 的真实消费者待核。 | R50 确认三个废弃入口已经随本地 API 2.0 迁移删除，实装与 BIRTH 兼容通过。 [R50 复验](message-api-current.md) |
 | Paho `e89a223766` | 实装 Core 已由包管理发布独立 Paho 1.2.5 JAR，实机路径及哈希已读回。 | 在现行 Cloud 及 Sparkplug 核对 WebSocket 空闲行为与选项差异。 |
 | GWT 其余登记项 | 当前源码已有 RequestQueue 异步读取及单次排序处理 `23de647`，DHCP 原值 `9495468`、按 factory PID 发现 `1c51246`、watchdog 状态 `4c9b9b8` 相关测试通过。`05b1613` 涉及已移除的 Command 页。 | 单独核证上传边界、动态可选服务、旧 Cloud service 及 Wires factory 差异。 |
 

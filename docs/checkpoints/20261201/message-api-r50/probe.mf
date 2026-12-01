@@ -1,0 +1,11 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-SymbolicName: org.yofc.kura.message.r50.probe
+Bundle-Version: 1.0.0
+Bundle-Activator: org.yofc.kura.r50.MessageWireProbe
+Import-Package: org.osgi.framework,org.osgi.framework.wiring,
+ org.eclipse.kura,org.eclipse.kura.cloud,org.eclipse.kura.cloudconnection,
+ org.eclipse.kura.cloudconnection.factory,org.eclipse.kura.configuration,
+ org.eclipse.kura.data,org.eclipse.kura.marshalling,org.eclipse.kura.message,
+ org.eclipse.kura.system,org.eclipse.paho.client.mqttv3,
+ org.eclipse.paho.client.mqttv3.persist
