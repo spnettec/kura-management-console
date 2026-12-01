@@ -1,0 +1,30 @@
+{
+  "phase": "tls-first",
+  "attempt": "durable",
+  "setupDispatches": [],
+  "activationDispatches": [
+    "593c9ab8-f9e2-4158-bff4-d547694582a0"
+  ],
+  "originalActivationReads": [
+    "593c9ab8-f9e2-4158-bff4-d547694582a0",
+    "593c9ab8-f9e2-4158-bff4-d547694582a0"
+  ],
+  "pending": {
+    "oldGeneration": "374e4135-13ce-4e3e-b4cf-9ef13d437153",
+    "expectedPendingRevision": "d18ca9a0401c56ba13b32da0237f27e3d35f006c783b6535af9baf7fe8f011e2",
+    "pendingTlsFingerprint": "ea7ea0eda9e85b4db9733f74399af34184c6603ec7b2f0211bf6010ecfbf5d13",
+    "unchangedCa": "7a30970f20ff98c515527c742cdbdf3846bdc9b48bfcdc389e435915b0075c1c"
+  },
+  "fault": {
+    "operationId": "593c9ab8-f9e2-4158-bff4-d547694582a0",
+    "kind": "receipt-path-collision-before-dispatch"
+  },
+  "outcome": {
+    "operationId": "593c9ab8-f9e2-4158-bff4-d547694582a0",
+    "state": "UNKNOWN",
+    "observedActive": true,
+    "targetGeneration": "593c9ab8-f9e2-4158-bff4-d547694582a0",
+    "blockingOperationId": "593c9ab8-f9e2-4158-bff4-d547694582a0"
+  },
+  "success": true
+}

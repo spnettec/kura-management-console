@@ -1,0 +1,14 @@
+{
+  "phase": "setup",
+  "attempt": "first",
+  "setupDispatches": [
+    {
+      "operationId": "dcd5247e-fd19-4112-b377-b18c82b04d20",
+      "origin": "https://r55-wrong.invalid:22443"
+    }
+  ],
+  "activationDispatches": [],
+  "originalActivationReads": [],
+  "success": false,
+  "error": "apiRequestContext.get: self-signed certificate; if the root CA is installed locally, try running Node.js with --use-system-ca\nCall log:\n\u001b[2m  - \u2192 GET https://localhost:22443/api/setup/operations/dcd5247e-fd19-4112-b377-b18c82b04d20\u001b[22m\n\u001b[2m    - user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\u001b[2m    - cookie: <redacted>\u001b[22m\n\n    at setup (WORKSPACE/.management-restart-20261201/console-tls-first-r55/control/center-browser.mjs:123:41)\n    at async file://WORKSPACE/.management-restart-20261201/console-tls-first-r55/control/center-browser.mjs:158:28"
+}

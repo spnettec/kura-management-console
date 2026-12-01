@@ -1,0 +1,28 @@
+{
+  "phase": "setup-resume",
+  "attempt": "corrected",
+  "setupDispatches": [
+    {
+      "operationId": "b231d780-7591-45d8-85f4-4d2e25499d2c",
+      "origin": "https://localhost:22443"
+    }
+  ],
+  "activationDispatches": [],
+  "originalActivationReads": [],
+  "rejected": {
+    "operationId": "dcd5247e-fd19-4112-b377-b18c82b04d20",
+    "origin": "https://r55-wrong.invalid:22443",
+    "state": "REJECTED",
+    "publicTables": 0,
+    "durableReject": true
+  },
+  "configured": {
+    "operationId": "b231d780-7591-45d8-85f4-4d2e25499d2c",
+    "origin": "https://localhost:22443",
+    "state": "APPLIED",
+    "bootstrapFingerprint": "3ee0b05a91f171d1c5be0430e19b69cbf2b6ddbd7453244a8fc1be364d8a2aa8",
+    "serverFingerprint": "0596da711fa4bcacba8cece22cfbddbfeefbeb08f904db29288d58f7eb4437ad",
+    "publicTables": 22
+  },
+  "success": true
+}
