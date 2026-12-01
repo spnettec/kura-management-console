@@ -8,6 +8,8 @@ import re
 import shutil
 import struct
 import subprocess
+import tarfile
+import tempfile
 from native_packages import NativePackages
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -88,6 +90,55 @@ def stage(destination):
               'sourceFiles': records}
     (destination / 'source-manifest.json').write_text(json.dumps(result, indent=2) + '\n')
     return result
+
+
+def protocol_release(revision, destination):
+    if not re.fullmatch('[0-9a-f]{40}', revision):
+        raise RuntimeError('An exact console Git commit is required')
+    destination = destination.resolve()
+    if destination.exists():
+        raise RuntimeError('Keep prior protocol releases; select a new destination')
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix='protocol-release-', dir=destination.parent) as scratch:
+        source = Path(scratch) / 'console'
+        target = Path(scratch) / 'target'
+        subprocess.run(['git', 'clone', '--quiet', '--shared', '--no-checkout', str(ROOT), str(source)], check=True)
+        subprocess.run(['git', '-c', 'core.hooksPath=/dev/null', 'checkout', '--quiet', '--detach', revision],
+                       cwd=source, check=True)
+        name = 'yofc-management-protocol'
+        metadata = json.loads(subprocess.check_output(
+            ['cargo', 'metadata', '--no-deps', '--format-version', '1', '--frozen'], cwd=source))
+        (version,) = (item['version'] for item in metadata['packages'] if item['name'] == name)
+        subprocess.run(['cargo', 'package', '-p', name, '--frozen', '--target-dir', str(target)], cwd=source, check=True)
+        cargo = subprocess.check_output(['cargo', '--version'], cwd=source, text=True).strip()
+        prefix = f'{name}-{version}'
+        archive = target / 'package' / f'{prefix}.crate'
+        crate_source = 'crates/management-protocol'
+        paths = subprocess.check_output(['git', 'ls-tree', '-r', '--name-only', '-z', revision, '--', crate_source],
+                                        cwd=source, text=True).rstrip('\0').split('\0')
+        contents = {f'{prefix}/{Path(path).relative_to(crate_source)}': source / path for path in paths}
+        contents[f'{prefix}/Cargo.toml.orig'] = contents.pop(f'{prefix}/Cargo.toml')
+        with tarfile.open(archive, 'r:gz') as package:
+            with package.extractfile(f'{prefix}/.cargo_vcs_info.json') as stream:
+                vcs = json.load(stream)
+            generated = {f'{prefix}/{file}' for file in ('.cargo_vcs_info.json', 'Cargo.toml', 'Cargo.lock')}
+            members = package.getmembers()
+            if (vcs != {'git': {'sha1': revision}, 'path_in_vcs': crate_source}
+                    or len(members) != len(generated) + len(contents)
+                    or any(not item.isfile() for item in members)
+                    or {item.name for item in members} != generated | contents.keys()):
+                raise RuntimeError('Cargo archive does not bind the requested protocol Git source')
+            for file, path in contents.items():
+                with package.extractfile(file) as stream:
+                    if stream.read() != path.read_bytes():
+                        raise RuntimeError('Protocol archive content differs from Git: ' + file)
+        result = {'schemaVersion': 1, 'name': name, 'version': version, 'file': archive.name,
+                  'archiveSize': archive.stat().st_size, 'sha256': sha(archive), 'consoleRevision': revision, 'cargo': cargo}
+        destination.mkdir()
+        shutil.copyfile(archive, destination / archive.name)
+        (destination / 'SHA256SUMS').write_text(f"{result['sha256']}  {archive.name}\n")
+        (destination / 'protocol-release.json').write_text(json.dumps(result, indent=2) + '\n')
+        return result
 
 
 def web_manifest(web_dist):
@@ -307,6 +358,9 @@ if __name__ == '__main__':
     sub = parser.add_subparsers(dest='action', required=True)
     source = sub.add_parser('source')
     source.add_argument('--destination', type=Path, required=True)
+    protocol = sub.add_parser('protocol-release')
+    protocol.add_argument('--revision', required=True)
+    protocol.add_argument('--destination', type=Path, required=True)
     package = sub.add_parser('deb')
     package.add_argument('--binary', type=Path, required=True)
     package.add_argument('--sha256', required=True)
@@ -324,6 +378,8 @@ if __name__ == '__main__':
     args = parser.parse_args()
     if args.action == 'source':
         result = stage(args.destination)
+    elif args.action == 'protocol-release':
+        result = protocol_release(args.revision, args.destination)
     elif args.action=='installer-deb':
         result=installer_deb(args.version,args.destination,args.source_manifest,args.native_package_receipt,not args.without_cockpit)
     else:

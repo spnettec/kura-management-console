@@ -4,6 +4,8 @@ version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
+description = "Versioned wire contracts for the YOFC Kura management console and agent"
+repository = "https://github.com/spnettec/kura-management-console"
 include = ["src/**", "proto/**", "build.rs", "Cargo.toml"]
 
 [dependencies]
