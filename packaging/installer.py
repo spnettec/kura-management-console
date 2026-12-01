@@ -213,7 +213,7 @@ def probe_listener(description,readiness=False):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=['status','start','credential','containers',
-        'agent-overview','agent-authorize','agent-complete','agent-status',
+        'agent-legacy-csr','agent-overview','agent-authorize','agent-complete','agent-status',
         'native-overview','native-operation','native-upload-prepare','native-install','native-retire','native-verify','native-finalize',
         'docker-overview','docker-operation','docker-upload-prepare','docker-import','docker-verify-import','docker-deploy','docker-status',
         'docker-maintenance-begin','docker-maintenance-stop','docker-maintenance-resume','docker-maintenance-upgrade','docker-maintenance-verify-start',
@@ -236,9 +236,11 @@ def main():
     verify_installer_payload()
     if args.action.startswith('agent-'):
         supplied={key for key in ['operation','initialization','package','instance','container','port','image','name','http_port','grpc_port','deployment'] if getattr(args,key) is not None}
-        allowed=set() if args.action=='agent-overview' else {'operation','initialization'}
+        allowed=set() if args.action in ('agent-overview','agent-legacy-csr') else {'operation','initialization'}
         if supplied!=allowed:raise RuntimeError('Fixed local native agent action arguments required')
         control=AgentControl()
+        if args.action=='agent-legacy-csr':
+            print(json.dumps(control.legacy_csr()));return
         value=control.overview() if args.action=='agent-overview' else control.request(
             args.action.removeprefix('agent-'),args.operation,args.initialization)
         print(json.dumps(value));return

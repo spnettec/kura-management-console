@@ -47,7 +47,7 @@ class AgentControl:
             return value
         return json.loads(raw,object_pairs_hook=unique)
 
-    def protected(self,name):
+    def protected(self,name, *, modes=(0o644,), limit=2*1024*1024):
         path=self.setup.path(name)
         for parent in path.parents:
             info=parent.lstat()
@@ -58,13 +58,36 @@ class AgentControl:
         with os.fdopen(fd,'rb') as stream:
             info=os.fstat(stream.fileno())
             if (not stat.S_ISREG(info.st_mode) or info.st_uid!=0 or info.st_gid!=0
-                    or stat.S_IMODE(info.st_mode)!=0o644 or info.st_nlink!=1 or info.st_size>2*1024*1024):
+                    or stat.S_IMODE(info.st_mode) not in modes or info.st_nlink!=1 or info.st_size>limit):
                 raise RuntimeError('Native control requires Root-owned packaged files')
-            raw=stream.read(2*1024*1024+1);after=os.fstat(stream.fileno())
+            raw=stream.read(limit+1);after=os.fstat(stream.fileno())
             stable=lambda x:(x.st_dev,x.st_ino,x.st_mode,x.st_uid,x.st_gid,x.st_nlink,x.st_size,x.st_mtime_ns,x.st_ctime_ns)
-            if len(raw)>2*1024*1024 or stable(info)!=stable(after) or stable(info)!=stable(path.lstat()):
+            if len(raw)>limit or stable(info)!=stable(after) or stable(info)!=stable(path.lstat()):
                 raise RuntimeError('Native control payload changed during inspection')
             return raw
+
+    def legacy_csr(self):
+        if self.protected(SHARE+'package-v1') != b'kura-management-agent-v1\n':
+            raise RuntimeError('Legacy gateway package required')
+        directory = '/var/lib/kura-management-agent/certificate-requests/'
+        record = self.decode(self.protected(directory+'pending.json', modes=(0o600,), limit=4096))
+        if (not isinstance(record, dict) or record.get('schema') != 'yofc.agent.certificate-request.v1'
+                or not isinstance(record.get('gatewayId'), str)
+                or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,127}', record['gatewayId'])):
+            raise RuntimeError('Invalid original CSR record')
+        pem = self.protected(directory+'request.csr', modes=(0o600,0o644), limit=16384)
+        def openssl(*args):
+            return subprocess.run(['/usr/bin/openssl','req',*args],input=pem,capture_output=True,
+                                  env=ENV,check=True,timeout=5)
+        verified = openssl('-verify','-noout','-subject','-nameopt','RFC2253')
+        if (b'verify OK' not in verified.stderr or verified.stdout.decode().strip().replace('subject= ', 'subject=') != 'subject=CN='+record['gatewayId']
+                or openssl('-outform','PEM').stdout != pem):
+            raise RuntimeError('Original public CSR verification failed')
+        public_key = openssl('-pubkey','-noout').stdout
+        if hashlib.sha256(public_key).hexdigest() != record.get('publicKeySha256'):
+            raise RuntimeError('Original CSR public key differs')
+        return {'gatewayId':record['gatewayId'],'csrPem':pem.decode('ascii'),
+                'csrSha256':hashlib.sha256(pem).hexdigest()}
 
     def verify(self):
         if self.protected(SHARE+'package-v2')!=b'kura-management-agent-v2\n':
