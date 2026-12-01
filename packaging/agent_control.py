@@ -140,6 +140,25 @@ class AgentControl:
                 raise RuntimeError('Installed legacy identity differs from the reviewed bundle')
         return {field:value[field] for field in ('gatewayId','endpoint','fingerprint','caFingerprint','bundleSha256')}
 
+    def recover_local_import(self, operation=None):
+        if self.protected(SHARE+'package-v1') != b'kura-management-agent-v1\n':
+            raise RuntimeError('Legacy gateway package required')
+        def invoke(*args):
+            return self.decode(subprocess.run(['/usr/sbin/kura-agent-setup',*args], env=ENV,
+                                              capture_output=True, check=True, timeout=30).stdout)
+        record = invoke('inspect-local-import')
+        if operation is None:
+            return record
+        if self.identity(operation) != record['operationId']:
+            raise RuntimeError('Original import operation required')
+        result = invoke('finish-local-import', '--operation', operation)
+        if result != {'operationId':operation, 'state':'COMPLETE'}:
+            raise RuntimeError('Unverified local import result')
+        installed = self.installed_legacy_certificate()
+        if any(installed[field] != record[field] for field in ('gatewayId','endpoint','fingerprint')):
+            raise RuntimeError('Installed legacy identity differs from recovered import')
+        return {**record, 'state':'COMPLETE'}
+
     def signed_legacy_certificate(self, request, *, apply):
         if not isinstance(request, dict) or set(request) != {'csrSha256','endpoint','caPem','certPem'}:
             raise RuntimeError('Expected original CSR and public certificate pair')
