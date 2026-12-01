@@ -17,6 +17,25 @@ from agent_control import AgentControl,FILES,SHARE,UNITS
 from setup import Setup
 
 
+class LegacyBundleTests(unittest.TestCase):
+    def test_apply_verifies_installed_identity_and_review_digest(self):
+        control = AgentControl()
+        public = dict(gatewayId='gw', endpoint='https://center', fingerprint='1'*64,
+                      caFingerprint='2'*64, bundleSha256='3'*64)
+        result = subprocess.CompletedProcess([], 0, json.dumps(public).encode())
+        with patch.object(control, 'protected', return_value=b'kura-management-agent-v1\n'), \
+                patch.object(module.subprocess, 'run', return_value=result) as run, \
+                patch.object(control, 'installed_legacy_certificate', return_value=public) as installed:
+            self.assertEqual(control.local_identity_bundle(), public)
+            installed.assert_not_called()
+            self.assertEqual(control.local_identity_bundle(public['bundleSha256']), public)
+            self.assertEqual(run.call_args.args[0], ['/usr/sbin/kura-agent-setup','import-local-bundle',
+                                                     '--expected-sha256',public['bundleSha256']])
+            installed.return_value = dict(public, gatewayId='other')
+            with self.assertRaisesRegex(RuntimeError, 'differs'):
+                control.local_identity_bundle(public['bundleSha256'])
+
+
 class NativeAgentBridgeTests(unittest.TestCase):
     def setUp(self):
         self.control=AgentControl();self.initial=str(uuid.uuid4());self.operation=str(uuid.uuid4());self.calls=[]

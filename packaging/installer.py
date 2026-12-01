@@ -213,7 +213,7 @@ def probe_listener(description,readiness=False):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=['status','start','credential','containers',
-        'agent-legacy-csr','agent-legacy-installed','agent-legacy-review','agent-legacy-activate','agent-overview','agent-authorize','agent-complete','agent-status',
+        'agent-bundle-review','agent-bundle-import','agent-legacy-csr','agent-legacy-installed','agent-legacy-review','agent-legacy-activate','agent-overview','agent-authorize','agent-complete','agent-status',
         'native-overview','native-operation','native-upload-prepare','native-install','native-retire','native-verify','native-finalize',
         'docker-overview','docker-operation','docker-upload-prepare','docker-import','docker-verify-import','docker-deploy','docker-status',
         'docker-maintenance-begin','docker-maintenance-stop','docker-maintenance-resume','docker-maintenance-upgrade','docker-maintenance-verify-start',
@@ -236,9 +236,18 @@ def main():
     verify_installer_payload()
     if args.action.startswith('agent-'):
         supplied={key for key in ['operation','initialization','package','instance','container','port','image','name','http_port','grpc_port','deployment'] if getattr(args,key) is not None}
-        allowed=set() if args.action in ('agent-overview','agent-legacy-csr','agent-legacy-installed','agent-legacy-review','agent-legacy-activate') else {'operation','initialization'}
+        allowed=set() if args.action in ('agent-overview','agent-bundle-review','agent-bundle-import','agent-legacy-csr','agent-legacy-installed','agent-legacy-review','agent-legacy-activate') else {'operation','initialization'}
         if supplied!=allowed:raise RuntimeError('Fixed local native agent action arguments required')
         control=AgentControl()
+        if args.action=='agent-bundle-review':
+            print(json.dumps(control.local_identity_bundle()));return
+        if args.action=='agent-bundle-import':
+            raw=sys.stdin.buffer.read(129)
+            if len(raw)>128:raise RuntimeError('Reviewed bundle digest required')
+            request=control.decode(raw)
+            if not isinstance(request,dict) or set(request)!={'bundleSha256'} or not isinstance(request['bundleSha256'],str):
+                raise RuntimeError('Reviewed bundle digest required')
+            print(json.dumps(control.local_identity_bundle(request['bundleSha256'])));return
         if args.action in ('agent-legacy-review','agent-legacy-activate'):
             raw=sys.stdin.buffer.read(150001)
             if len(raw)>150000:raise RuntimeError('Certificate input too large')

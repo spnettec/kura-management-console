@@ -70,7 +70,7 @@
     'dockerRefresh','dockerImage','dockerArchive','dockerUpload','dockerImport','dockerVerifyImport','dockerName','dockerHttp','dockerGrpc','dockerDeploy','dockerObserve','dockerStatus',
     'dockerFreeze','dockerStop','dockerResume','dockerUpgrade','dockerMaintenanceObserve','dockerVerifyStarted',
     'nativeRefresh','nativePackage','nativeFile','nativeUpload','nativeApprove','nativeInstall','nativeObserve','nativeRetire','nativeVerify','nativeFinalize','nativeFinish',
-    'agentRefresh','agentApprove','agentGrant','agentObserve','agentComplete','legacyCsrDownload','legacyReadInstalled','legacyReview','legacyActivate','legacyEndpoint','legacyCa','legacyCert','legacyConfirm'];
+    'agentRefresh','agentApprove','agentGrant','agentObserve','agentComplete','legacyCsrDownload','legacyReadInstalled','legacyReview','legacyActivate','legacyEndpoint','legacyCa','legacyCert','legacyConfirm','bundleReview','bundleImport','bundleConfirm'];
   const nativeUi=window.yofcNativePackages({invoke,action:fn=>action(async()=>{await fn();$('message').textContent='';}),getLanguage:()=>language,getBusy:()=>busy,
     onInstalled:()=>{clear();retireObservation();$('service').textContent='';}});
   const agentUi=window.yofcAgentControl({invoke,action:fn=>action(async()=>{await fn();$('message').textContent='';}),getLanguage:()=>language,getBusy:()=>busy});

@@ -121,6 +121,25 @@ class AgentControl:
         return {'gatewayId':gateway,'endpoint':endpoint,'bindingGeneration':generation,
                 'fingerprint':hashlib.sha256(der).hexdigest()}
 
+    def local_identity_bundle(self, expected_digest=None):
+        if self.protected(SHARE+'package-v1') != b'kura-management-agent-v1\n':
+            raise RuntimeError('Legacy gateway package required')
+        command = ['/usr/sbin/kura-agent-setup']
+        if expected_digest is None:
+            command.append('review-local-bundle')
+        else:
+            if not isinstance(expected_digest, str) or not re.fullmatch('[0-9a-f]{64}', expected_digest):
+                raise RuntimeError('Reviewed bundle digest required')
+            command.extend(['import-local-bundle','--expected-sha256',expected_digest])
+        result = subprocess.run(command, env=ENV, capture_output=True, check=True, timeout=30)
+        value = self.decode(result.stdout)
+        if expected_digest is not None:
+            installed = self.installed_legacy_certificate()
+            if value['bundleSha256'] != expected_digest or any(
+                    value[field] != installed[field] for field in ('gatewayId','endpoint','fingerprint')):
+                raise RuntimeError('Installed legacy identity differs from the reviewed bundle')
+        return {field:value[field] for field in ('gatewayId','endpoint','fingerprint','caFingerprint','bundleSha256')}
+
     def signed_legacy_certificate(self, request, *, apply):
         if not isinstance(request, dict) or set(request) != {'csrSha256','endpoint','caPem','certPem'}:
             raise RuntimeError('Expected original CSR and public certificate pair')
