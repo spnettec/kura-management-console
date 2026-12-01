@@ -1,0 +1,187 @@
+{
+  "guestIdentity": [
+    "machine-id SHA-256: f4027765074de54ffb741e9d94f29e18dde6ffb7921bbe813e11ab0d22723a95",
+    "ROOT 66306:2",
+    "FS UUID 8258b753-4359-4c95-81bf-0b7cb1c2c9f9",
+    "ROOT_SOURCE /dev/nvme0n1p2",
+    "BOOT 1e04f84e-64d0-4008-bce5-2c6696bd6c84",
+    "MAC 00:1c:42:3b:ff:0f",
+    "256 SHA256:VyyWbDx+qAS7eo9HbeJGCmSi/wv6uiH85jGFfy7UXgM yofc-r12-fixture-host (ED25519)"
+  ],
+  "artifactInstallAndRuntime": [
+    "",
+    "No containers need to be restarted.",
+    "",
+    "No user sessions are running outdated binaries.",
+    "",
+    "No VM guests are running outdated hypervisor (qemu) binaries on this host.",
+    "kura-core\t6.0.0+api2~git20261201055029.228e0f2-1\tii ",
+    "kura-management-ui\t3.0.0+api2~git20261201031958.7143fe7-1\tii ",
+    "kura-wires\t3.0.0+api2~git20261201031850.78a8ddd-1\tii ",
+    "openjdk version \"21.0.13.1\" 2026-11-17",
+    "OpenJDK Runtime Environment (build 21.0.13.1+2-1-26.04.1-Ubuntu)",
+    "OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-26.04.1-Ubuntu, mixed mode, sharing)",
+    "ActiveState=active",
+    "FragmentPath=/usr/lib/systemd/system/kura-key-recovery.service",
+    "DropInPaths=",
+    "MainPID=4697",
+    "User=kura-key-recovery",
+    "440 0:0 /run/credentials/kura-key-recovery.service/tls.crt",
+    "440 0:0 /run/credentials/kura-key-recovery.service/tls.key",
+    "sha256 Fingerprint=58:5C:07:95:93:ED:C9:44:E3:77:81:27:DD:28:A7:ED:7C:A8:82:26:EB:8A:1E:F0:89:59:B8:8A:9E:B7:6B:31",
+    "X509v3 Subject Alternative Name: ",
+    "    DNS:localhost, IP Address:127.0.0.1",
+    "cold-recovery HTTPS 200",
+    "sha256 Fingerprint=2C:BB:28:DF:DF:86:5E:8C:A1:CB:B1:4D:05:D4:AB:FE:F4:F8:E6:D9:6A:88:C1:0D:F7:1D:26:AF:8F:10:8A:AB",
+    "LISTEN 0      50                 *:443             *:*    users:((\"java\",pid=10763,fd=141))",
+    "preRecoveryMainPid=10763"
+  ],
+  "vm": {
+    "ID": "3b8c696d-4ba3-43e3-b422-635a8384499a",
+    "Name": "YOFC Recovery ARM64 R12 20261201",
+    "State": "stopped"
+  },
+  "mediaSha256": "04b8fbf0661d83af4fed82b59555f0e7bc1c23e2fa5fc670548ae6086eaa308b",
+  "encryptedBackupSha256": "5b67afc639c29878412809eece8ddc44b1637b1298053ec6e755ae780a607f54",
+  "backup": {
+    "intent": {
+      "operationId": "5e85cd85-e4db-4169-93bf-f628a3193515",
+      "action": "backup-create",
+      "expectedKeySha256": "48631f0411c98f2b43172890d8fa7dc49f5b3bcf3b4f2f3ec148d94413861ff9"
+    },
+    "observation": "ROOT_ORIGINAL retrieved by original UUID through GWT",
+    "tlsFingerprint": "2C:BB:28:DF:DF:86:5E:8C:A1:CB:B1:4D:05:D4:AB:FE:F4:F8:E6:D9:6A:88:C1:0D:F7:1D:26:AF:8F:10:8A:AB"
+  },
+  "tlsFailureBeforeIntake": {
+    "canonicalKeyStillMissing": true,
+    "restoreIntakeCount": 0,
+    "pendingRecovery": false,
+    "nativeOriginals": [
+      {
+        "operationId": "5e85cd85-e4db-4169-93bf-f628a3193515",
+        "action": "backup-create",
+        "state": "SUCCEEDED"
+      }
+    ]
+  },
+  "browserOriginalUnconfirmed": {
+    "schema": 1,
+    "operationId": "47ce1e14-3709-426b-95b9-25d9209e6f85",
+    "expectedKeySha256": "48631f0411c98f2b43172890d8fa7dc49f5b3bcf3b4f2f3ec148d94413861ff9"
+  },
+  "sameRootAfterUnconfirmed": {
+    "operationId": "47ce1e14-3709-426b-95b9-25d9209e6f85",
+    "keyPresent": true,
+    "rootRecords": [
+      {
+        "operationId": "47ce1e14-3709-426b-95b9-25d9209e6f85",
+        "action": "restore",
+        "state": "SUCCEEDED"
+      },
+      {
+        "operationId": "5e85cd85-e4db-4169-93bf-f628a3193515",
+        "action": "backup-create",
+        "state": "SUCCEEDED"
+      }
+    ],
+    "rootOriginalExists": true,
+    "rootResponse": {
+      "action": "restore",
+      "keyChanged": true,
+      "keySha256": "48631f0411c98f2b43172890d8fa7dc49f5b3bcf3b4f2f3ec148d94413861ff9",
+      "operationId": "47ce1e14-3709-426b-95b9-25d9209e6f85",
+      "state": "SUCCEEDED"
+    },
+    "pendingOperationId": "47ce1e14-3709-426b-95b9-25d9209e6f85",
+    "admissionMatches": 1,
+    "mainPid": "0"
+  },
+  "readOriginalThroughRecoveryUi": {
+    "action": "restore",
+    "existingReceiptPreserved": true,
+    "keyChanged": true,
+    "keySha256": "48631f0411c98f2b43172890d8fa7dc49f5b3bcf3b4f2f3ec148d94413861ff9",
+    "operationId": "47ce1e14-3709-426b-95b9-25d9209e6f85",
+    "resultSource": "ROOT_ORIGINAL",
+    "schema": 1,
+    "state": "SUCCEEDED"
+  },
+  "rootBeforeStart": {
+    "phase": "before-start",
+    "filesystem": "8258b753-4359-4c95-81bf-0b7cb1c2c9f9",
+    "restoreOperationId": "47ce1e14-3709-426b-95b9-25d9209e6f85",
+    "rootRecordState": "SUCCEEDED",
+    "canonicalRecreated": true,
+    "originalCopyStillRetained": true,
+    "originalProvisioningReceiptUnchanged": true,
+    "keySha256": "48631f0411c98f2b43172890d8fa7dc49f5b3bcf3b4f2f3ec148d94413861ff9",
+    "rootOperationCount": 2,
+    "MainPID": 0
+  },
+  "startOperation": {
+    "action": "core-start",
+    "jobPath": "/org/freedesktop/systemd1/job/14204",
+    "keySha256": "48631f0411c98f2b43172890d8fa7dc49f5b3bcf3b4f2f3ec148d94413861ff9",
+    "operationId": "ae0a30d8-3a5d-4754-bc13-3f6e6ff7de2b",
+    "restoreOperationId": "47ce1e14-3709-426b-95b9-25d9209e6f85",
+    "resultSource": "ROOT_ORIGINAL",
+    "schema": 1,
+    "scope": "SYSTEMD_JOB_ACCEPTED",
+    "state": "SUCCEEDED"
+  },
+  "rootAfterStart": {
+    "phase": "after-start",
+    "filesystem": "8258b753-4359-4c95-81bf-0b7cb1c2c9f9",
+    "restoreOperationId": "47ce1e14-3709-426b-95b9-25d9209e6f85",
+    "rootRecordState": "SUCCEEDED",
+    "canonicalRecreated": true,
+    "originalCopyStillRetained": true,
+    "originalProvisioningReceiptUnchanged": true,
+    "keySha256": "48631f0411c98f2b43172890d8fa7dc49f5b3bcf3b4f2f3ec148d94413861ff9",
+    "rootOperationCount": 2,
+    "MainPID": 13578,
+    "startOperationId": "ae0a30d8-3a5d-4754-bc13-3f6e6ff7de2b",
+    "actualMainUID": "995",
+    "actualMainEffectiveCapabilities": "0000000000000400",
+    "mainNoNewPrivs": true
+  },
+  "provider": {
+    "originalEncryptedSnapshot": {
+      "name": "snapshot_1796110153992.xml",
+      "sha256": "3c5aa1d8300451ca7743f6618dd1e685bfa6514e4efb147b7f9861b5c5c25d48",
+      "bytes": 58161,
+      "wireNamesNotPlaintext": true
+    },
+    "before": [
+      "2026-12-01T07:29:15,956 [WiresTimer_kura.recovery.r12.20261201.timer_947762041] INFO  o.e.k.i.w.l.Logger - Received WireEnvelope from org.eclipse.kura.wire.Timer-1796110153930-10"
+    ],
+    "after": [
+      "2026-12-01T07:31:59,454 [WiresTimer_kura.recovery.r12.20261201.timer_1650486830] INFO  o.e.k.i.w.l.Logger - Received WireEnvelope from org.eclipse.kura.wire.Timer-1796110315327-9"
+    ]
+  },
+  "completedOriginalThroughRecoveryUi": {
+    "originalStart": {
+      "action": "core-start",
+      "jobPath": "/org/freedesktop/systemd1/job/14204",
+      "keySha256": "48631f0411c98f2b43172890d8fa7dc49f5b3bcf3b4f2f3ec148d94413861ff9",
+      "operationId": "ae0a30d8-3a5d-4754-bc13-3f6e6ff7de2b",
+      "restoreOperationId": "47ce1e14-3709-426b-95b9-25d9209e6f85",
+      "resultSource": "ROOT_ORIGINAL",
+      "schema": 1,
+      "scope": "SYSTEMD_JOB_ACCEPTED",
+      "state": "SUCCEEDED"
+    },
+    "completion": {
+      "action": "core-start",
+      "jobPath": "/org/freedesktop/systemd1/job/14204",
+      "keySha256": "48631f0411c98f2b43172890d8fa7dc49f5b3bcf3b4f2f3ec148d94413861ff9",
+      "operationId": "ae0a30d8-3a5d-4754-bc13-3f6e6ff7de2b",
+      "restoreOperationId": "47ce1e14-3709-426b-95b9-25d9209e6f85",
+      "resultSource": "ROOT_ORIGINAL",
+      "schema": 1,
+      "scope": "SYSTEMD_JOB_ACCEPTED",
+      "state": "SUCCEEDED"
+    }
+  },
+  "rootAfterCompletion": "Root receipts retained for 47ce1e14-3709-426b-95b9-25d9209e6f85 and ae0a30d8-3a5d-4754-bc13-3f6e6ff7de2b; pending marker absent; same active Main 13578"
+}

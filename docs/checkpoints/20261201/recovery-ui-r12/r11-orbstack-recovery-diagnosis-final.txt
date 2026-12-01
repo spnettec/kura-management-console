@@ -1,0 +1,13 @@
+root=77:257 boot=064373fd-945a-496c-9dce-171f1faf502c
+MainPID=0
+ExecMainStatus=2
+ActiveState=failed
+FragmentPath=/usr/lib/systemd/system/kura-key-recovery.service
+DropInPaths=/run/systemd/system/service.d/zzz-lxc-service.conf
+# /usr/lib/systemd/system/kura-key-recovery.service
+LoadCredential=tls.crt:/etc/kura/recovery-tls/server.crt
+LoadCredential=tls.key:/etc/kura/recovery-tls/server.key
+# /run/systemd/system/service.d/zzz-lxc-service.conf
+LoadCredential=
+LoadCredential=
+active

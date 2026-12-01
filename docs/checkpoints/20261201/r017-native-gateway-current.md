@@ -20,6 +20,7 @@
 - 第一次工具打包退出 `127`，Python 依赖尚未装妥。第二次退出 `1`，打包器拒绝初次 Mac 归档带来的 AppleDouble 旁文件；清单中 263 个声明文件的 SHA-256 均匹配。用禁用附带元数据的归档重新传输同一源码后打包退出 `0`。首个 Cockpit 主机名 HTTPS 检查退出 `60`，实际证书 SAN 仅包括 `localhost` 与 `127.0.0.1`；改用证书声明的身份后退出 `0`。
 - 初次 Playwright 缺缓存的配套 Chromium，改用宿主 Chrome。实机界面的服务跳转、禁用单元状态文案和 socket 名显示与首版观测器假设不同；三次停服观测退出 `1`。每次先只读核对已经停止的单元、Root 和未出现授权编号，再修正定位并从实际状态继续。最后停服与授权退出 `0`。重启点击已生效，第一次同时刷新权限页的观测退出 `1`；独立核对四项 active 和原回执后，只读回到 Cockpit，核对退出 `0`。没有重发授权或重启已经 active 的单元。Python 现有控制测试 16/16 通过。 [退出码](r017-r11/exit-codes.tsv)
 - `kura-key-recovery.service` 在首装时曾启动后退出 `2`，日志为 `Kura cold recovery unavailable`；同机还报告 debug mount、chrony 和 dnsmasq failed。这些单元的结果保留供对应父项续查。R017 本机开关授权、四个相关单元、GWT HTTPS 和原编号验证均已通过。
+- 后续已核实 OrbStack 实际清空了 `LoadCredential`。原生 Ubuntu ARM64 的独立新 Root 已完成网页恢复与原数据核对。 [冷恢复复验](native-cold-recovery-ui-current.md)
 - 本轮专用 VM 正常停放，回环隧道已关闭。保留 VM、制品、出错日志、原状态和安装清单。只清理宿主两份可从 Git 重建的中间源码目录，目录计量减少 `54,552 KiB`，同次 `df -k` 宿主可用量变化 `0 KiB`。 [原始证据与制品](../../../../.management-restart-20261201/r017-r11/)
 
 ## 待核证
