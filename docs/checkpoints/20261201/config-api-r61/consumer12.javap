@@ -1,0 +1,48 @@
+Compiled from "Probe.java"
+public class compat.v12.Probe {
+  public compat.v12.Probe();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static java.lang.String run(org.osgi.framework.BundleContext, java.lang.String) throws java.lang.Exception;
+    descriptor: (Lorg/osgi/framework/BundleContext;Ljava/lang/String;)Ljava/lang/String;
+    Code:
+       0: aload_0
+       1: ldc           #7                  // class org/eclipse/kura/configuration/ConfigurationService
+       3: invokeinterface #9,  2            // InterfaceMethod org/osgi/framework/BundleContext.getServiceReference:(Ljava/lang/Class;)Lorg/osgi/framework/ServiceReference;
+       8: astore_2
+       9: aload_0
+      10: aload_2
+      11: invokeinterface #15,  2           // InterfaceMethod org/osgi/framework/BundleContext.getService:(Lorg/osgi/framework/ServiceReference;)Ljava/lang/Object;
+      16: checkcast     #7                  // class org/eclipse/kura/configuration/ConfigurationService
+      19: astore_3
+      20: aload_2
+      21: invokeinterface #19,  1           // InterfaceMethod org/osgi/framework/ServiceReference.getBundle:()Lorg/osgi/framework/Bundle;
+      26: invokeinterface #25,  1           // InterfaceMethod org/osgi/framework/Bundle.getSymbolicName:()Ljava/lang/String;
+      31: astore        4
+      33: aload_3
+      34: invokeinterface #31,  1           // InterfaceMethod org/eclipse/kura/configuration/ConfigurationService.getConfigurableComponentPids:()Ljava/util/Set;
+      39: aload_1
+      40: invokeinterface #35,  2           // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+      45: ifeq          67
+      48: aload_1
+      49: aload_3
+      50: aload_1
+      51: invokeinterface #41,  2           // InterfaceMethod org/eclipse/kura/configuration/ConfigurationService.getComponentConfiguration:(Ljava/lang/String;)Lorg/eclipse/kura/configuration/ComponentConfiguration;
+      56: invokeinterface #45,  1           // InterfaceMethod org/eclipse/kura/configuration/ComponentConfiguration.getPid:()Ljava/lang/String;
+      61: invokevirtual #50                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      64: ifne          75
+      67: new           #55                 // class java/lang/AssertionError
+      70: dup
+      71: invokespecial #57                 // Method java/lang/AssertionError."<init>":()V
+      74: athrow
+      75: aload_0
+      76: aload_2
+      77: invokeinterface #58,  2           // InterfaceMethod org/osgi/framework/BundleContext.ungetService:(Lorg/osgi/framework/ServiceReference;)Z
+      82: pop
+      83: aload         4
+      85: areturn
+}

@@ -1,0 +1,32 @@
+diff --git a/kura-osgi-tests/src/test/java/org/eclipse/kura/testing/ConfigurationServiceRuntimeIT.java b/kura-osgi-tests/src/test/java/org/eclipse/kura/testing/ConfigurationServiceRuntimeIT.java
+index 414358f9fa..58fb47d00d 100644
+--- a/kura-osgi-tests/src/test/java/org/eclipse/kura/testing/ConfigurationServiceRuntimeIT.java
++++ b/kura-osgi-tests/src/test/java/org/eclipse/kura/testing/ConfigurationServiceRuntimeIT.java
+@@ -109,0 +110,22 @@ class ConfigurationServiceRuntimeIT {
++    @Test
++    void historicalConfigurationConsumers(EquinoxRuntime runtime) throws Exception {
++        runScenario("consumerCompatibility", runtime);
++    }
++
++    private static void checkHistoricalConsumers(EquinoxRuntime runtime) throws Exception {
++        for (String cohort : List.of("12", "18")) {
++            Bundle client = runtime.install(Path.of(System.getenv("R61_ROOT"), "artifacts", "consumer" + cohort + ".jar"));
++            client.start();
++            var wires = client.adapt(org.osgi.framework.wiring.BundleWiring.class).getRequiredWires("osgi.wiring.package");
++            var wire = wires.stream().filter(w -> "org.eclipse.kura.configuration".equals(
++                    w.getCapability().getAttributes().get("osgi.wiring.package"))).findFirst().orElseThrow();
++            assertEquals("org.eclipse.kura.api", wire.getProvider().getSymbolicName());
++            assertEquals("1.9.0", wire.getCapability().getAttributes().get("version").toString());
++            Object provider = client.loadClass("compat.v" + cohort + ".Probe").getMethod("run", BundleContext.class, String.class)
++                    .invoke(null, client.getBundleContext(), COMPONENT);
++            assertEquals(CORE, provider);
++            System.out.println("R61 consumer=" + cohort + " export=1.9.0 api=" + wire.getProvider().getSymbolicName()
++                    + " service=" + provider + " pid=" + COMPONENT);
++        }
++    }
++
+@@ -148,0 +171,4 @@ class ConfigurationServiceRuntimeIT {
++                if ("consumerCompatibility".equals(name)) {
++                    checkHistoricalConsumers(runtime);
++                    return;
++                }
