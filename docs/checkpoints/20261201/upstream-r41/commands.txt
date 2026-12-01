@@ -1,0 +1,17 @@
+git ls-remote --exit-code origin refs/heads/develop
+git fetch --no-tags --no-write-fetch-head --refmap= origin refs/heads/develop:refs/review/yofc-20261202-r41/develop
+git cherry-pick --no-commit for the five registered SLMP commits in order
+Maven resolves from the isolated cache used in this run
+mvn -o -B -Pwith-java,with-go,update-generated-code -pl :plc4j-driver-slmp,:plc4x-code-generation-language-go -am -Dmaven.test.skip=true install --fail-at-end
+mvn -o -B -f plc4go/pom.xml -Pupdate-generated-code org.apache.plc4x.plugins:plc4x-maven-plugin:1.9.0:generate-driver@generate-driver-slmp
+gofmt -w and go tool -modfile=tools.mod goimports-reviser for the generated Go files
+mvn -o -B -Pwith-java -pl :plc4j-driver-slmp -DskipTests=false verify --fail-at-end
+dotnet restore plc4net.sln --disable-parallel --ignore-failed-sources
+dotnet test plc4net.sln --no-restore --disable-build-servers -m:1 --logger 'trx;LogFilePrefix=slmp-r41'
+mvn -B -f plc4net/pom.xml -Pcheck-generated-code -Dpython.executable=python3 verify --fail-at-end
+dotnet build plc4net.sln -c Release --no-restore --disable-build-servers -m:1 -p:Version=2.0.0-B-SNAPSHOT
+dotnet pack plc4net.sln -c Release --no-build --disable-build-servers -m:1 -p:Version=2.0.0-B-SNAPSHOT
+go test -p 1 -mod=readonly -short -v ./protocols/slmp/readwrite/model ./internal/slmp
+go build -p 1 -mod=readonly ./...
+go vet -p 1 -mod=readonly ./...
+go test -p 1 -mod=readonly -short -timeout 5m -json ./...

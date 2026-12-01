@@ -49,3 +49,5 @@ Core Debian 打包首轮无法连接 Docker，第二轮编译了 ARM64 helper �
 只清理已完成且无消费者的基线 Maven 副本。该副本计量 `17,333,684 KiB`，本轮目录总计量减少 `17,348,224 KiB`，宿主同次 `df -k` 可用量增加 `30,600 KiB`。原基线 Maven、复验证据、四个 deb、11 个 NuGet 包和本轮 VM 均保留。 [私有原件](../../../../.management-restart-20261201/upstream-r13/) · [清理测量](upstream-r13/disk-cleanup.tsv)
 
 继续完成 Camel 的现行合同验证、Deployment 地址凭据的正式传输边界、旧台账的 shared SLMP 后继逻辑组及候选正式发行。.NET S7 本地移植和旧 Java 祖先审查分别记录源流。原有三类外部延期口径沿用。
+
+2026-12-02 已按原顺序适配 shared SLMP 的五个提交并完成 Java、Go、.NET 联合核对。新上游三个前移引用和 11 项处置见 [R41 当前证据](slmp-upstream-current.md)。

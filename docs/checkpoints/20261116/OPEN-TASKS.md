@@ -1,3 +1,7 @@
+## 2026-12-02 R41 SLMP 原逻辑组和上游核对
+
+PLC4X `4c0a4a72d4` 补齐从原祖先遗漏的 SLMP 随机写、多块写及局部 bit 范围保留，五笔上游改动按逻辑顺序应用。Java、Go 和 .NET 用固定报文核证，.NET 1,226 项、Java 89 项、Go 短测 14,462 个通过事件，默认 vet 通过。另核对 18 仓、11 个官方远端和三个变动引用，逐条记录最新提交。补父项 #11、#10、#12，完整累计 **2/12**。 [源码、制品及退出码](../20261201/slmp-upstream-current.md)
+
 ## 2026-12-02 R40 Artemis XML MQTT 保留式独立 purge
 
 新 Debian 13 ARM64 Root 用已登记的 R38 Core 和 R37 Artemis 等六个配对包实装。以实际双向 TLS 写入并验证一条 QoS 1 保留消息。Artemis 独立 remove、purge，原 Core 可用。经 `iU` 关机和同 Root 冷启，注册锁竞争的原配置进入 `iF`，释放后正式续配至 `ii`，通过 Core READY 验签及合法 Main、原只读配置和原消息回读。现场停放，补父项 #3、#4、#12，完整累计 **2/12**。 [现场、退出码与 SHA-256](../20261201/artemis-retained-current.md)

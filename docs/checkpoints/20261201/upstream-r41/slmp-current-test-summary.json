@@ -1,0 +1,454 @@
+{
+  "dotnet": [
+    {
+      "result": "slmp-r41_net8.0_20261202003312.trx",
+      "total": 328,
+      "passed": 328,
+      "failed": 0,
+      "slmpResults": 0
+    },
+    {
+      "result": "slmp-r41_net8.0_20261202003324.trx",
+      "total": 148,
+      "passed": 148,
+      "failed": 0,
+      "slmpResults": 1
+    },
+    {
+      "result": "slmp-r41_net8.0_20261202003330.trx",
+      "total": 262,
+      "passed": 262,
+      "failed": 0,
+      "slmpResults": 0
+    },
+    {
+      "result": "slmp-r41_net8.0_20261202003334.trx",
+      "total": 334,
+      "passed": 334,
+      "failed": 0,
+      "slmpResults": 0
+    },
+    {
+      "result": "slmp-r41_net8.0_20261202003337.trx",
+      "total": 154,
+      "passed": 154,
+      "failed": 0,
+      "slmpResults": 154
+    }
+  ],
+  "dotnetTotalPassed": 1226,
+  "dotnetSelectedSlmp": [
+    [
+      "org.apache.plc4net.test.slmp.SlmpConnectionTests.Write_rejects_a_range_with_the_wrong_value_count_without_sending",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpRandomWriteTests.Pre_cancelled_write_stops_before_encoding_or_transport",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpRandomReadRegressionTests.Array_blocks_and_explicit_single_ranges_keep_list_semantics_and_result_order",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpMessageCodecTests.Multi_block_writes_match_fixed_wire_bytes",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpMultiBlockWriteTests.More_than_120_blocks_split_into_multi_block_then_batch_write",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpMultiBlockWriteTests.Pre_cancelled_write_stops_before_sending_a_frame",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpConnectionTests.Write_builder_preserves_a_single_value_explicit_range",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpMessageCodecTests.Partial_frames_wait_without_consuming_bytes(split: 7)",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpRandomWriteTests.Bit_and_range_writes_keep_using_batch_write",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpMessageCodecTests.Partial_frames_wait_without_consuming_bytes(split: 8)",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpMultiBlockReadTests.More_than_960_points_split_at_the_combined_point_limit",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpMultiBlockWriteTests.Partial_bit_ranges_use_exact_batch_write_for_every_supported_device(address: \"B0x0\", deviceCode: 160, quantity: 33)",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpRandomReadRegressionTests.A_queued_random_group_shares_the_existing_polling_exchange_gate",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpMultiBlockReadTests.Word_and_bit_ranges_share_one_multi_block_read_and_keep_request_order",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpMultiBlockReadTests.Multi_block_read_applies_frame_errors_to_every_grouped_tag(endCode: 4660, dataHex: \"\", expected: RemoteError)",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpConnectionTests.Write_builder_accepts_multiple_typed_values_for_a_range",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpTagTests.Parses_device_selection_and_word_footprint(text: \"D100[4..4]:INT\", device: D, number: 104, type: INT, quantity: 1, range: True, points: 1)",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpTagTests.Parses_device_selection_and_word_footprint(text: \"W0X1A:UINT\", device: W, number: 26, type: UINT, quantity: 1, range: False, points: 1)",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpConnectionTests.Read_returns_a_list_for_an_explicit_range_including_one_element",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpMultiBlockReadTests.Multi_block_read_applies_frame_errors_to_every_grouped_tag(endCode: 0, dataHex: \"3412\", expected: InvalidData)",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpMessageCodecTests.Partial_frames_wait_without_consuming_bytes(split: 12)",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpRandomReadRegressionTests.A_random_group_error_does_not_replace_a_separate_successful_batch_result",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpMessageCodecTests.Multi_block_writes_parse_the_generated_payload",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpMultiBlockReadTests.More_than_120_blocks_split_into_multi_block_then_batch_read",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpMessageCodecTests.Partial_frames_wait_without_consuming_bytes(split: 10)",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpMultiBlockWriteTests.Partial_bit_ranges_use_exact_batch_write_for_every_supported_device(address: \"X0x0\", deviceCode: 156, quantity: 17)",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpRandomWriteTests.Scalar_word_and_double_word_values_share_one_random_write",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpTagTests.Parses_device_selection_and_word_footprint(text: \"WFFFFFF\", device: W, number: 16777215, type: WORD, quantity: 1, range: False, points: 1)",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpTagTests.Parses_device_selection_and_word_footprint(text: \"R200[0..3]:REAL\", device: R, number: 200, type: REAL, quantity: 4, range: True, points: 8)",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpMultiBlockWriteTests.Partial_bit_ranges_use_exact_batch_write_for_every_supported_device(address: \"M0\", deviceCode: 144, quantity: 15)",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpMultiBlockWriteTests.Word_aligned_bit_ranges_share_multi_block_write(firstAddress: \"M0\", secondAddress: \"M64\", quantity: 16)",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpConnectionTests.Write_encodes_an_explicit_range_from_a_plc_list",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpTagTests.Parses_device_selection_and_word_footprint(text: \"D100[4]:DINT\", device: D, number: 108, type: DINT, quantity: 1, range: False, points: 2)",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpTagTests.Parses_device_selection_and_word_footprint(text: \"D350\", device: D, number: 350, type: WORD, quantity: 1, range: False, points: 1)",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpRandomReadRegressionTests.Cancelling_a_sent_random_group_keeps_the_uncorrelated_connection_unusable",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpMultiBlockWriteTests.Adjacent_ranges_can_share_multi_block_write",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpTagTests.Parses_device_selection_and_word_footprint(text: \"w1a[0..9]:word\", device: W, number: 26, type: WORD, quantity: 10, range: True, points: 10)",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpTagTests.Parses_device_selection_and_word_footprint(text: \"D100[4..5]:UDINT\", device: D, number: 108, type: UDINT, quantity: 2, range: True, points: 4)",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpMultiBlockWriteTests.Group_maps_unexpected_data_timeout_and_invalid_connection",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpMultiBlockWriteTests.Word_aligned_bit_ranges_share_multi_block_write(firstAddress: \"X0x0\", secondAddress: \"X0x40\", quantity: 32)",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpMultiBlockWriteTests.Word_aligned_bit_ranges_share_multi_block_write(firstAddress: \"Y0x0\", secondAddress: \"Y0x40\", quantity: 16)",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpMultiBlockWriteTests.Non_word_aligned_bit_ranges_keep_using_batch_write",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpMessageCodecTests.Random_word_writes_match_fixed_wire_bytes",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpMultiBlockWriteTests.Word_and_bit_ranges_share_one_multi_block_write",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpRandomReadTests.Multiple_scalar_word_devices_share_one_random_read_and_keep_request_order",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpMessageCodecTests.Partial_frames_wait_without_consuming_bytes(split: 9)",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpRandomWriteTests.Overlapping_scalar_addresses_keep_using_ordered_batch_writes",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpRandomReadTests.More_than_192_mixed_points_split_into_random_read_then_batch_read",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpRandomWriteTests.Batch_write_keeps_its_position_between_random_write_groups",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpMultiBlockWriteTests.Scalar_write_keeps_its_position_between_multi_block_groups",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpRandomReadTests.Random_read_and_batch_fallback_can_share_one_api_request",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpConnectionTests.Write_bit_range_packs_odd_point_count_and_zero_padding",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpRandomReadTests.Random_read_applies_frame_errors_to_every_grouped_tag(endCode: 0, dataHex: \"3412\", expected: InvalidData)",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpRandomWriteTests.Random_write_applies_a_remote_error_to_every_grouped_tag",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpRandomWriteTests.More_than_160_points_split_into_random_write_then_batch_write",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpMultiBlockWriteTests.Multi_block_remote_error_applies_to_every_grouped_tag",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpRandomReadTests.Random_read_applies_frame_errors_to_every_grouped_tag(endCode: 4660, dataHex: \"\", expected: RemoteError)",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpMessageCodecTests.Partial_frames_wait_without_consuming_bytes(split: 1)",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpTagTests.Parses_device_selection_and_word_footprint(text: \"D0[0..959]\", device: D, number: 0, type: WORD, quantity: 960, range: True, points: 960)",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpRandomReadRegressionTests.A_full_double_word_group_uses_192_points_and_keeps_all_value_boundaries",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpMultiBlockReadTests.A_partial_bit_block_falls_back_to_batch_read",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpTagTests.Parses_device_selection_and_word_footprint(text: \"D0[0..479]:REAL\", device: D, number: 0, type: REAL, quantity: 480, range: True, points: 960)",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpMultiBlockWriteTests.Cost_limit_splits_only_above_960_points(secondPoints: 476, first: 5126, second: 0)",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpMultiBlockWriteTests.Partial_bit_ranges_use_exact_batch_write_for_every_supported_device(address: \"Y0x0\", deviceCode: 157, quantity: 31)",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpRandomReadTests.A_single_random_read_candidate_keeps_batch_request_order",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpMultiBlockWriteTests.Cost_limit_splits_only_above_960_points(secondPoints: 477, first: 5121, second: 5121)",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpMultiBlockWriteTests.Overlapping_ranges_keep_using_ordered_batch_writes",
+      "Passed"
+    ],
+    [
+      "org.apache.plc4net.test.slmp.SlmpMultiBlockWriteTests.Word_aligned_bit_ranges_share_multi_block_write(firstAddress: \"B0x0\", secondAddress: \"B0x40\", quantity: 32)",
+      "Passed"
+    ]
+  ],
+  "java": [
+    {
+      "suite": "surefire-reports",
+      "name": "org.apache.plc4x.java.slmp.SlmpBitUnitsTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "suite": "surefire-reports",
+      "name": "org.apache.plc4x.java.slmp.SlmpConnectionFailurePathTest",
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "suite": "surefire-reports",
+      "name": "org.apache.plc4x.java.slmp.SlmpConnectionWritePathTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "suite": "surefire-reports",
+      "name": "org.apache.plc4x.java.slmp.SlmpDataTypeDecodeTest",
+      "tests": "8",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "suite": "surefire-reports",
+      "name": "org.apache.plc4x.java.slmp.SlmpDataTypeEncodeTest",
+      "tests": "11",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "suite": "surefire-reports",
+      "name": "org.apache.plc4x.java.slmp.SlmpDriverTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "suite": "surefire-reports",
+      "name": "org.apache.plc4x.java.slmp.SlmpErrorMappingTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "suite": "surefire-reports",
+      "name": "org.apache.plc4x.java.slmp.SlmpParserSerializerTest",
+      "tests": "10",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "suite": "surefire-reports",
+      "name": "org.apache.plc4x.java.slmp.SlmpRequestBuildTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "suite": "surefire-reports",
+      "name": "org.apache.plc4x.java.slmp.config.SlmpConfigurationTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "suite": "surefire-reports",
+      "name": "org.apache.plc4x.java.slmp.tag.SlmpArrayParityTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "suite": "surefire-reports",
+      "name": "org.apache.plc4x.java.slmp.tag.SlmpLegacyAddressTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "suite": "surefire-reports",
+      "name": "org.apache.plc4x.java.slmp.tag.SlmpSelectionOffsetTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "suite": "surefire-reports",
+      "name": "org.apache.plc4x.java.slmp.tag.SlmpTagHandlerTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "suite": "surefire-reports",
+      "name": "org.apache.plc4x.java.slmp.tag.SlmpTagTest",
+      "tests": "14",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "suite": "failsafe-reports",
+      "name": "org.apache.plc4x.java.slmp.SlmpDriverDriverTestsuiteIT",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    }
+  ],
+  "javaTotal": 89,
+  "goCrossLanguageChecks": [
+    "--- PASS: TestSlmpBitAndWordWireFormats (0.00s)",
+    "--- PASS: TestSlmpBitAndWordWireFormats/read-three-bits (0.00s)",
+    "--- PASS: TestSlmpBitAndWordWireFormats/write-three-bits (0.00s)",
+    "--- PASS: TestSlmpBitAndWordWireFormats/write-four-bits (0.00s)",
+    "--- PASS: TestSlmpBitAndWordWireFormats/write-one-word (0.00s)",
+    "--- PASS: TestSlmpRandomWriteWireFormat (0.00s)",
+    "--- PASS: TestSlmpMultiBlockWriteWireFormat (0.00s)"
+  ]
+}

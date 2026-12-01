@@ -1,0 +1,12 @@
+repository	commit	disposition	basis
+kura	3742aac47bc6b567af7ecedf43b63f9234d129e2	保留本地	Core README 的本地贡献指南存在且受 Git 跟踪。保留独立发布时可冷读的入口。
+kura-management-ui	b98d56b4ec82a8489b2340ec735166ed13fe0c3c	当前已无相应文件	GWT 分支无 CONTRIBUTING.md，现行构建目录无相应删除。
+kura-management-ui	596e721d7b10cc85004d1e9ba8c007bb862a63f2	当前已无相应文件	GWT 分支无根 README.md，当前入口与包构建保留。
+plc4x-yofc	384aaf2a0d0e2b981e6a0ab606181e2e66a92421	待依赖实证	Awaitility 4.4.0、Groovy 6.0.1、Karaf 4.5.0、Mockito 5.25.0，需 JDK 21/Maven 3 reactor 与实际消费者验证。
+plc4x-yofc	9a607f97eac0fede1ee16f9d7b53fd1250a9bec7	待依赖实证	本分支 gopacket 1.7.7，上游变化为 1.8.0 到 1.8.1，记录组合前驱与协议消费核对需求。
+plc4x-yofc	575b7b2f0289432b17dc2d99605019ef7077627d	保留本地	本地工作空间规则和 Git 工作流继续生效。上游 POM 只给新增代理文档设置 RAT 排除。
+plc4x-yofc	515840f3fe384c47ba5b0003c3773a17637d691a	保留本地	CI 依赖上游新生成的代理文档，与当前没有导入的规则成组处置。
+plc4x-yofc	30f34f7a18813993b20911cd6f4ca696081fc5ba	按本地合同适配	更新六份开发文档的 JDK 21、Maven 3.9+、Wrapper 路径与实际代码生成 profile。
+plc4x-yofc	08133c22d34990c44b6ebf286b62f4b0d4402b7b	保留本地	相关贡献要求位于本轮不导入的上游代理工作流中。当前交付仅本地提交。
+plc4x-yofc	5c007dfaa2f1abf41eb398a119b1475b8699ad01	待实际修复	上游增加 BACnet 分段读取的缓冲界限与失败处理。下一候选需验证实际运行路径及当前 Go 模块门禁。
+plc4x-yofc	517a9499f9a8157c827318345e9ab24a405d2684	待与实现同步	新的 BACnetIP 威胁模型声明须和被采用的边界代码一并核证。
