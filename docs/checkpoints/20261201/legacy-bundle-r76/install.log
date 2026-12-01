@@ -1,0 +1,23 @@
+Selecting previously unselected package kura-management-agent.
+(Reading database ... 18408 files and directories currently installed.)
+Preparing to unpack .../kura-management-agent_0.1.0~r76.1.e6a1a92-1_arm64.deb ...
+Unpacking kura-management-agent (0.1.0~r76.1.e6a1a92-1) ...
+Selecting previously unselected package kura-management-console-installer.
+Preparing to unpack .../kura-management-console-installer_0.1.0~r76.1.1ed54df-1_all.deb ...
+Unpacking kura-management-console-installer (0.1.0~r76.1.1ed54df-1) ...
+Setting up kura-management-agent (0.1.0~r76.1.e6a1a92-1) ...
+Local agent started without identity; remote management remains disabled.
+dpkg: dependency problems prevent configuration of kura-management-console-installer:
+ kura-management-console-installer depends on postgresql-client; however:
+  Package postgresql-client is not installed.
+ kura-management-console-installer depends on xdg-utils; however:
+  Package xdg-utils is not installed.
+ kura-management-console-installer depends on python3-gi; however:
+  Package python3-gi is not installed.
+ kura-management-console-installer depends on gir1.2-gtk-3.0; however:
+  Package gir1.2-gtk-3.0 is not installed.
+
+dpkg: error processing package kura-management-console-installer (--install):
+ dependency problems - leaving unconfigured
+Errors were encountered while processing:
+ kura-management-console-installer
