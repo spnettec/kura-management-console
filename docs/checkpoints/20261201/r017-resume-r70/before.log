@@ -1,0 +1,32 @@
+FFF
+======================================================================
+FAIL: test_original_completion_rechecks_stop_after_overview (test_agent_control.NativeAgentBridgeTests.test_original_completion_rechecks_stop_after_overview) (observation='Id=kura.service\nActiveState=active\nJob=\nMainPID=42\n\nId=kura-management-agent-v2.service\nActiveState=active\nJob=\nMainPID=42\n\nId=kura-management-agent-enrollment.socket\nActiveState=active\nJob=\nNConnections=0\n\nId=kura-management-enrollment-reader.socket\nActiveState=active\nJob=\nNConnections=0\n\nId=kura-management-agent.service\nActiveState=active\nJob=\nMainPID=42\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/heyoulin/iot-kura-develop/git/kura-management-console/packaging/test_agent_control.py", line 92, in test_original_completion_rechecks_stop_after_overview
+    with self.services(raw),self.assertRaisesRegex(RuntimeError,'stopped original services'):
+                            ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+======================================================================
+FAIL: test_original_completion_rechecks_stop_after_overview (test_agent_control.NativeAgentBridgeTests.test_original_completion_rechecks_stop_after_overview) (observation='Id=kura.service\nActiveState=inactive\nJob=\nMainPID=0\n\nId=kura-management-agent-v2.service\nActiveState=inactive\nJob=\nMainPID=0\n\nId=kura-management-agent-enrollment.socket\nActiveState=inactive\nJob=\nNConnections=1\n\nId=kura-management-enrollment-reader.socket\nActiveState=inactive\nJob=\nNConnections=1\n\nId=kura-management-agent.service\nActiveState=inactive\nJob=\nMainPID=0\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/heyoulin/iot-kura-develop/git/kura-management-console/packaging/test_agent_control.py", line 92, in test_original_completion_rechecks_stop_after_overview
+    with self.services(raw),self.assertRaisesRegex(RuntimeError,'stopped original services'):
+                            ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+======================================================================
+FAIL: test_original_completion_rechecks_stop_after_overview (test_agent_control.NativeAgentBridgeTests.test_original_completion_rechecks_stop_after_overview) (observation='Id=kura.service\nActiveState=inactive\nJob=123\nMainPID=0\n\nId=kura-management-agent-v2.service\nActiveState=inactive\nJob=123\nMainPID=0\n\nId=kura-management-agent-enrollment.socket\nActiveState=inactive\nJob=123\nNConnections=0\n\nId=kura-management-enrollment-reader.socket\nActiveState=inactive\nJob=123\nNConnections=0\n\nId=kura-management-agent.service\nActiveState=inactive\nJob=123\nMainPID=0\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/heyoulin/iot-kura-develop/git/kura-management-console/packaging/test_agent_control.py", line 92, in test_original_completion_rechecks_stop_after_overview
+    with self.services(raw),self.assertRaisesRegex(RuntimeError,'stopped original services'):
+                            ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=3)

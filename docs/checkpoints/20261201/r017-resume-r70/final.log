@@ -1,0 +1,10 @@
+{"schemaVersion": 1, "requestId": "d758f183-06c0-43c7-99ca-9b7934b79729", "state": "APPLIED", "currentReadiness": "READY", "canControl": true, "unitStarted": false, "remoteEnabled": false, "replayed": false}
+{"schemaVersion": 1, "profile": "native-nonroot-v1", "initializationId": "87cfb115-842a-4df2-9b74-fddf2037a77c", "sourceManifestSha256": "8c37f4745cfcfbfc5c69fa9491191e1af2a1ac47365dcc85291af4ab9a59964b", "nativeUid": 500, "controlGid": 989, "permission": "GRANTED", "requestId": "d758f183-06c0-43c7-99ca-9b7934b79729", "readiness": "READY", "services": [{"unit": "kura.service", "state": "inactive", "pid": 0, "connections": null, "jobPending": false}, {"unit": "kura-management-agent-v2.service", "state": "inactive", "pid": 0, "connections": null, "jobPending": false}, {"unit": "kura-management-agent-enrollment.socket", "state": "inactive", "pid": null, "connections": 0, "jobPending": false}, {"unit": "kura-management-enrollment-reader.socket", "state": "inactive", "pid": null, "connections": 0, "jobPending": false}, {"unit": "kura-management-agent.service", "state": "inactive", "pid": 0, "connections": null, "jobPending": false}], "allStopped": true}
+kura-core	6.0.0+api2~git20261201220556.4322e80-1
+kura-management-agent	0.1.0~cohort20261201151032.96c493f-1
+kura-management-console-installer	0.1.0~20261202063200.c7d012d-1
+7a7255eb8f2f7981f0bf296d821869a2814d07086b84e452a18fe49d894c0624  ./out-complete/kura-management-console-installer_0.1.0~20261202063200.c7d012d-1_all.deb
+05d93f54ce4a636f91ef528ecaa0a45a18a0da9f27d19593128b01f91ce2e69a  ./successor.deb
+0c11db8938e88ee93fad55a6ce1c694e69e78072dff5850ca4f8f39bc3f8032c  ./agent.deb
+bb345c697cdfb7f286f8d80e41d1bfed085d688bfe33689851a8185a4d9029e3  /usr/lib/kura-management-console/agent_control.py
+original-data-verified

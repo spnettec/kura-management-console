@@ -4801,3 +4801,5 @@ firewall-only 已补齐4个JAR Root权限、升级阶段/agent ownership保护�
 R68 六组件同装的原 Root 冷升级、真实 Wires Logger 原值回滚及 Agent 远程关闭自启已实证。父项 #1、#3、#4、#12 增量，完整闭环仍为 3/12。详见 [R68 回执](../20261201/six-rollback-r68/README.md)。
 
 R69 已初始化 Agent 跨六组件 Core 冷升级，原身份、远程关闭修订号和本机管理桥连续。停启 Core 期间 Agent 进程保持，kuraAvailable 按实际状态切换。父项 #3、#4、#12 增量，仍为 3/12。[原始回执](../20261201/agent-cold-r69/README.md)
+
+R70 在新的 Debian ARM64 原 Root 上完成 R017 本机开关授权中断后的同号 Cockpit 补全，核对 UNKNOWN 到 APPLIED/READY。历史 inactive 导入、CSR 升级、TLS reload 和公开材料界面待验。仍为 3/12。[R70 原件](../20261201/r017-resume-r70/README.md)
