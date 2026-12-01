@@ -1,0 +1,41 @@
+before [ERROR] Tests run: 2, Failures: 2, Errors: 0, Skipped: 0
+before [ERROR] BUILD FAILURE
+after [ERROR] Tests run: 308, Failures: 1, Errors: 0, Skipped: 0
+after [ERROR] BUILD FAILURE
+final [INFO] Tests run: 308, Failures: 0, Errors: 0, Skipped: 0
+final [INFO] BUILD SUCCESS
+writers R64 writer=test.r64.writer.a value=1
+writers R64 event=org.eclipse.equinox.cm type=CM_UPDATED changeCountDelta=1 retainedValue=1
+writers R64 writer=test.r64.writer.b value=2
+writers R64 event=org.eclipse.equinox.cm type=CM_UPDATED changeCountDelta=1 retainedValue=2
+writers R64 independent unsubmitted Core ID=NOT_FOUND
+writers R64 identified Core plan=CORE_COMMITTED businessHealthVerified=false
+writers [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+writers R64 writer=test.r64.writer.a value=1
+writers R64 event=org.eclipse.equinox.cm type=CM_UPDATED changeCountDelta=1 retainedValue=1
+writers R64 writer=test.r64.writer.b value=2
+writers R64 event=org.eclipse.equinox.cm type=CM_UPDATED changeCountDelta=1 retainedValue=2
+writers R64 independent unsubmitted Core ID=NOT_FOUND
+writers R64 identified Core plan=CORE_COMMITTED businessHealthVerified=false
+writers [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+writers [INFO] BUILD SUCCESS
+event-before R64 successful snapshots=2 rollback=1 sessionEvents=4
+event-before [ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0
+event-before [ERROR] BUILD FAILURE
+event-after R64 writer=test.r64.writer.a value=1
+event-after R64 event=org.eclipse.equinox.cm type=CM_UPDATED changeCountDelta=1 retainedValue=1
+event-after R64 writer=test.r64.writer.b value=2
+event-after R64 event=org.eclipse.equinox.cm type=CM_UPDATED changeCountDelta=1 retainedValue=2
+event-after R64 independent unsubmitted Core ID=NOT_FOUND
+event-after R64 identified Core plan=CORE_COMMITTED businessHealthVerified=false
+event-after R64 successful snapshots=2 rollback=1 sessionEvents=3
+event-after [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+event-after R64 writer=test.r64.writer.a value=1
+event-after R64 event=org.eclipse.equinox.cm type=CM_UPDATED changeCountDelta=1 retainedValue=1
+event-after R64 writer=test.r64.writer.b value=2
+event-after R64 event=org.eclipse.equinox.cm type=CM_UPDATED changeCountDelta=1 retainedValue=2
+event-after R64 independent unsubmitted Core ID=NOT_FOUND
+event-after R64 identified Core plan=CORE_COMMITTED businessHealthVerified=false
+event-after R64 successful snapshots=2 rollback=1 sessionEvents=3
+event-after [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+event-after [INFO] BUILD SUCCESS

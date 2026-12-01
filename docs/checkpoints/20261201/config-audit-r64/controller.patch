@@ -1,0 +1,42 @@
+diff --git a/kura-osgi-tests/src/test/java/org/eclipse/kura/testing/ConfigurationServiceRuntimeIT.java b/kura-osgi-tests/src/test/java/org/eclipse/kura/testing/ConfigurationServiceRuntimeIT.java
+index 414358f9fa..62ca04084f 100644
+--- a/kura-osgi-tests/src/test/java/org/eclipse/kura/testing/ConfigurationServiceRuntimeIT.java
++++ b/kura-osgi-tests/src/test/java/org/eclipse/kura/testing/ConfigurationServiceRuntimeIT.java
+@@ -109,0 +110,10 @@ class ConfigurationServiceRuntimeIT {
++    @Test
++    void compareCmWriterEvents(EquinoxRuntime runtime) throws Exception {
++        runScenario("compareCmWriterEvents", runtime);
++    }
++
++    @Test
++    void snapshotEvents(EquinoxRuntime runtime) throws Exception {
++        runScenario("snapshotEvents", runtime);
++    }
++
+@@ -116 +126,4 @@ class ConfigurationServiceRuntimeIT {
+-                    bundles.add(runtime.install(jar));
++                    String candidate = System.getenv("R64_PROVIDER");
++                    Path payload = candidate != null && jar.getFileName().toString().equals(CORE + ".jar")
++                            ? Path.of(candidate) : jar;
++                    bundles.add(runtime.install(payload));
+@@ -148,0 +162,20 @@ class ConfigurationServiceRuntimeIT {
++                if ("snapshotEvents".equals(name)) {
++                    Bundle b = runtime.install(Path.of(System.getenv("R64_ROOT"), "control", "positive.jar"));
++                    b.start();
++                    b.loadClass("test.r64.SnapshotEvents").getMethod("run").invoke(null);
++                    return;
++                }
++                if ("compareCmWriterEvents".equals(name)) {
++                    List<Class<?>> writers = new ArrayList<>();
++                    for (String file : List.of("a.jar", "b.jar")) {
++                        Bundle b = runtime.install(Path.of(System.getenv("R64_ROOT"), "control", file));
++                        b.start();
++                        writers.add(b.loadClass("test.r64.Writer"));
++                    }
++                    assertFalse(writers.get(0) == writers.get(1));
++                    writers.get(0).getMethod("observe", Class.class).invoke(null, writers.get(1));
++                    String operation = (String) invokeScenario(runtime.bundle(FIXTURE), IDENTIFIED_PLAN);
++                    assertCoreCommit(runtime, operation);
++                    System.out.println("R64 identified Core plan=CORE_COMMITTED businessHealthVerified=false");
++                    return;
++                }
