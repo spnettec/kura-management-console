@@ -1,0 +1,82 @@
+ID: 01M8SCCEKS0ZB1YXFRKNYTP435
+Name: yofc-core-tls-identity-r46-20261202
+State: running
+
+Distro: debian
+Image version: trixie
+Architecture: arm64
+OS: Debian GNU/Linux 13 (trixie)
+
+Disk usage: 0 B
+
+IPv4: 192.168.139.39
+IPv6: fd07:b51a:cc66:0:94ef:b0ff:fe75:7813
+
+aarch64
+13.8
+root=56:257
+boot=b9d07a17-7d11-4ed1-b61f-0c7d1813c1e3
+bce136358bef70eefb59fd1462a27ff868a36db81393e68981454b70715a586c  /etc/machine-id
+older=6.0.0+api2~git20261201153459.8c06309-1
+newer=6.0.0+api2~git20261201180628.76226c0-1
+kura-core-candidate.deb: OK
+active
+Removed '/etc/systemd/system/multi-user.target.wants/kura.service'.
+(Reading database ... 24497 files and directories currently installed.)
+Preparing to unpack ./kura-core-candidate.deb ...
+Kura private encryption key is ready.
+Upgrading KURA: stopping the running instance; snapshots, deployment packages and keys are preserved.
+Kura private encryption key is ready.
+
+Upgrade install of kura-core (in place). Snapshots, deployment packages (.dp) and security keys are preserved.
+Installing Kura...
+
+Unpacking kura-core (6.0.0+api2~git20261201180628.76226c0-1) over (6.0.0+api2~git20261201153459.8c06309-1) ...
+original-maintenance=ec3c49ad-b545-4606-8ca2-4de1728670f3
+iU  6.0.0+api2~git20261201180628.76226c0-1
+ID: 01M8SCCEKS0ZB1YXFRKNYTP435
+State: stopped
+/var/lib/kura-key-service/maintenance.json: OK
+/opt/eclipse/.kura-preserve/.capture.json: OK
+/opt/eclipse/.kura-preserve/.payload-issued.json: OK
+root=56:257
+boot=aa9fb5ae-1e9d-455d-801c-a4247f99a9b9
+Setting up kura-core (6.0.0+api2~git20261201180628.76226c0-1) ...
+
+Finished. KURA has been UPGRADED in place at /opt/eclipse/kura; existing service enablement is preserved.
+Snapshots, deployment packages and security keys were preserved.
+Other Kura package versions and dpkg states during Core configuration
+    kura-artemis not-installed
+    kura-camel not-installed
+    kura-cloud 3.0.0+api2~git20261201175112.0cbaaa6-1 installed
+    kura-core-firewall-boot-forwarding-v1 not-installed
+    kura-core-firewall-boot-model-v1 not-installed
+    kura-core-firewall-boot-step-v1 not-installed
+    kura-core-firewall-forwarding-v1 not-installed
+    kura-core-firewall-initialize-v1 not-installed
+    kura-core-firewall-readback-v1 not-installed
+    kura-core-networking-unit-v2 not-installed
+    kura-core-osgi-api2 not-installed
+    kura-deployment not-installed
+    kura-firewall-only not-installed
+    kura-management-agent 0.1.0~cohort20261201151032.96c493f-1 installed
+    kura-management-ui not-installed
+    kura-networking not-installed
+    kura-opcua not-installed
+    kura-position not-installed
+    kura-triton not-installed
+    kura-wires not-installed
+
+Kura encryption key is provisioned privately; existing encrypted data was not reencrypted.
+CONFIGURED upgrade /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+/etc/kura/credentials/kura_encryption_key: OK
+/etc/kura/credentials/provisioned.json: OK
+/opt/eclipse/kura/user/snapshots/snapshot_1796148681700.xml: OK
+/opt/eclipse/kura/data/core-tls-identity-r46/peer-trust.jks: OK
+/opt/eclipse/kura/plugins/3s/org.eclipse.kura.api-3.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/libexec/key-recovery/lib/org.eclipse.kura.api-3.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/plugins/3/org.eclipse.paho.client.mqttv3-1.2.5.jar: OK
+/opt/eclipse/kura/libexec/key-backup/manifest.json: OK
+READY HMAC verified, operation=ec3c49ad-b545-4606-8ca2-4de1728670f3, predecessor=9502003f-d6f4-4910-b92d-29a299958222
+CONFIGURED HMAC verified, operation=ec3c49ad-b545-4606-8ca2-4de1728670f3, predecessor=9502003f-d6f4-4910-b92d-29a299958222
+ii  6.0.0+api2~git20261201180628.76226c0-1

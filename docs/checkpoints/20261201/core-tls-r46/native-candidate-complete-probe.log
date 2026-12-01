@@ -1,0 +1,24 @@
+active
+r46-peer-base-wss-dns	qos1-delivered
+r46-peer-base-wss-ipv4	qos1-delivered
+r46-peer-base-wss-ipv4-needs-ip-san	peer-identity-rejected
+r46-peer-base-ssl-dns	qos1-delivered
+r46-peer-base-ssl-ipv4	qos1-delivered
+r46-peer-base-ssl-ipv4-needs-ip-san	peer-identity-rejected
+r46-peer-base-ssl-ipv6	paho-ipv6-sni-failure
+r46-peer-base-ssl-ipv6-needs-ip-san	paho-ipv6-sni-failure
+r46-peer-spark-wss-dns	qos1-delivered
+r46-peer-spark-wss-ipv4	qos1-delivered
+r46-peer-spark-wss-ipv4-needs-ip-san	peer-identity-rejected
+r46-peer-spark-ssl-dns	qos1-delivered
+r46-peer-spark-ssl-ipv4	qos1-delivered
+r46-peer-spark-ssl-ipv4-needs-ip-san	peer-identity-rejected
+org.eclipse.kura.KuraConnectException: "Connection failed. MqttException (0) - java.lang.IllegalArgumentException: Contains non-LDH ASCII characters"
+	at org.eclipse.kura.cloudconnection.sparkplug.mqtt.transport.SparkplugMqttClient$SessionStatus.toEstablishing(SparkplugMqttClient.java:102)
+	at org.eclipse.kura.cloudconnection.sparkplug.mqtt.transport.SparkplugMqttClient$Terminated.establishSession(SparkplugMqttClient.java:230)
+	at org.eclipse.kura.cloudconnection.sparkplug.mqtt.transport.SparkplugMqttClient.establishSession(SparkplugMqttClient.java:320)
+	at org.eclipse.kura.cloudconnection.sparkplug.mqtt.transport.SparkplugDataTransport.connect(SparkplugDataTransport.java:144)
+	at org.yofc.kura.r46.EndpointIdentityProbe.verifyTransport(EndpointIdentityProbe.java:197)
+	at org.yofc.kura.r46.EndpointIdentityProbe.verify(EndpointIdentityProbe.java:129)
+	at org.yofc.kura.r46.EndpointIdentityProbe.lambda$start$0(EndpointIdentityProbe.java:64)
+	at java.base/java.lang.Thread.run(Thread.java:1583)

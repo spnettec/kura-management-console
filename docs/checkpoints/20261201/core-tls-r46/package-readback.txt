@@ -1,0 +1,18 @@
+changed_files:
+opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/kura_key_store.py
+opt/eclipse/kura_6.0.0-SNAPSHOT_linux/libexec/key-backup/manifest.json
+unchanged 332744e4b5313ecbce71f3daf171a98da194828269e71974978804680c8fdc10 opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/start_kura.sh
+unchanged 5d926733f0de0983bfea7d96b4c24e70cca4fe00d6333f25b097b9c66747362f opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/start_kura_background.sh
+unchanged b5bb6848eb7091030e974fb380037d5f922664a95603a95b0fc89bc287d74108 opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/start_kura_debug.sh
+unchanged 332744e4b5313ecbce71f3daf171a98da194828269e71974978804680c8fdc10 opt/eclipse/kura_6.0.0-SNAPSHOT_linux/libexec/key-backup/launchers/start_kura.sh
+unchanged 5d926733f0de0983bfea7d96b4c24e70cca4fe00d6333f25b097b9c66747362f opt/eclipse/kura_6.0.0-SNAPSHOT_linux/libexec/key-backup/launchers/start_kura_background.sh
+unchanged b5bb6848eb7091030e974fb380037d5f922664a95603a95b0fc89bc287d74108 opt/eclipse/kura_6.0.0-SNAPSHOT_linux/libexec/key-backup/launchers/start_kura_debug.sh
+manifest_sha256 688c5cba2543813e39b31e74dd77672fdad81cf3b39db173a42287a29218aa92
+predecessors 7
+unchanged 5e95306f762aff2d260069608a671b6a3ba3edc7759b4844d5c6d0a1fe9682c6 opt/eclipse/kura_6.0.0-SNAPSHOT_linux/plugins/3s/org.eclipse.kura.api-3.0.0-SNAPSHOT.jar
+unchanged 5e95306f762aff2d260069608a671b6a3ba3edc7759b4844d5c6d0a1fe9682c6 opt/eclipse/kura_6.0.0-SNAPSHOT_linux/libexec/key-recovery/lib/org.eclipse.kura.api-3.0.0-SNAPSHOT.jar
+unchanged 59914287adac506a28d5e8172eed262a22605f3df4d426b9d92f41dae2448185 opt/eclipse/kura_6.0.0-SNAPSHOT_linux/plugins/3/org.eclipse.paho.client.mqttv3-1.2.5.jar
+Package: kura-core
+Version: 6.0.0+api2~git20261201180628.76226c0-1
+Architecture: arm64
+Provides: kura-core-osgi-api2, kura-core-networking-unit-v2, kura-core-firewall-readback-v1, kura-core-firewall-forwarding-v1, kura-core-firewall-boot-model-v1, kura-core-firewall-boot-step-v1, kura-core-firewall-boot-forwarding-v1, kura-core-firewall-initialize-v1

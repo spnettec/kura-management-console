@@ -1,0 +1,24 @@
+active
+r46-peer-base-wss-dns	qos1-delivered
+r46-peer-base-wss-ipv4	qos1-delivered
+r46-peer-base-wss-ipv4-needs-ip-san	peer-identity-rejected
+r46-peer-base-ssl-dns	qos1-delivered
+r46-peer-base-ssl-ipv4	qos1-delivered
+r46-peer-base-ssl-ipv4-needs-ip-san	peer-identity-rejected
+org.eclipse.kura.KuraConnectException: "Connection failed. Cannot connect"
+	at org.eclipse.kura.core.data.transport.mqtt.MqttDataTransport.connect(MqttDataTransport.java:367)
+	at org.yofc.kura.r46.EndpointIdentityProbe.verifyTransport(EndpointIdentityProbe.java:141)
+	at org.yofc.kura.r46.EndpointIdentityProbe.verify(EndpointIdentityProbe.java:124)
+	at org.yofc.kura.r46.EndpointIdentityProbe.lambda$start$0(EndpointIdentityProbe.java:60)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: MqttException (0) - java.lang.IllegalArgumentException: Contains non-LDH ASCII characters
+	at org.eclipse.paho.client.mqttv3.internal.ExceptionHelper.createMqttException(ExceptionHelper.java:38)
+	at org.eclipse.paho.client.mqttv3.internal.ClientComms$ConnectBG.run(ClientComms.java:738)
+	... 1 more
+Caused by: java.lang.IllegalArgumentException: Contains non-LDH ASCII characters
+	at java.base/java.net.IDN.toASCIIInternal(IDN.java:314)
+	at java.base/java.net.IDN.toASCII(IDN.java:138)
+	at java.base/javax.net.ssl.SNIHostName.<init>(SNIHostName.java:100)
+	at org.eclipse.paho.client.mqttv3.internal.SSLNetworkModule.start(SSLNetworkModule.java:142)
+	at org.eclipse.paho.client.mqttv3.internal.ClientComms$ConnectBG.run(ClientComms.java:724)
+	... 1 more

@@ -1,3 +1,7 @@
+## 2026-12-02 R46 Core TLS 端点身份与原号冷续配
+
+Core 本地 `76226c0495` 在共同受管入口修复 TLS 字面 IP 身份，保留三份已签名启动器及模板字节。ARM64 新件绑定七份前代，正式 iU 同 Root 同围栏冷续配到 ii，原信任库、快照和密钥连续，READY 验签与合法 Main、Agent 自启通过。54 项回归通过。实际 Cloud/Sparkplug 有 8 条正对照和 4 条 IPv4 证书拒绝，Core 直接 IPv6 TLS 两条通过，共享 Paho 的 4 条 IPv6 用例在 SNI 阶段失败并登记。补父项 #3、#4、#11、#12，累计 **2/12**。 [制品、原号、日志及退出码](../20261201/core-tls-endpoint-identity-current.md)
+
 ## 2026-12-02 R45 Paho 1.2.5 与 Sparkplug WSS
 
 Cloud 本地 `0cbaaa6` 修正 Sparkplug WSS 的 TLS factory 选择及 Kura 主机名验证策略，Core `27924e6e31` 更新 Paho 1.2.5 NOTICE。437 项单测与 14 项 Equinox 集成测试均通过。在新 Debian 13 ARM64 的同 Root 冷续配后，两类实际 provider 各一次连接、三次 PING 和 7 秒后 QoS 1 送达，旧快照、信任库、实装 API2 与 READY 核对。字面 IP 策略另待补证。补父项 #4、#11、#12，累计 **2/12**。 [制品、实传与退出码](../20261201/cloud-paho-websocket-current.md)

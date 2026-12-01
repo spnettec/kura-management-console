@@ -1,0 +1,16 @@
+Apache Maven 3.10.2 (61b8bc355f4c4325463c22aa9afe4e7811a290f8)
+Maven home: /opt/homebrew/Cellar/maven/3.10.2/libexec
+Java version: 21.0.13.1, vendor: Eclipse Adoptium, runtime: /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home
+Default locale: zh_US_#Hans, platform encoding: UTF-8, time zone: Asia/Shanghai
+OS name: "mac os x", version: "27.2.1", arch: "aarch64", family: "mac"
+mvn -B -Dmaven.repo.local=<R46 cache> -f kura/distrib/pom.xml -pl :gateway -am -Parch-aarch64 -DskipTests=false --fail-at-end clean package
+/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/core-tls-identity-r46/evidence/explicit-netplan-profile-unit.log:OK
+/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/core-tls-identity-r46/evidence/core-offline-tool-build.log:[INFO] BUILD SUCCESS
+/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/core-tls-identity-r46/evidence/core-offline-tool-build.log:[INFO] Total time:  14.243 s
+/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/core-tls-identity-r46/evidence/linux-jdk21-writer-and-generation-final.log:Ran 15 tests in 1.286s
+/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/core-tls-identity-r46/evidence/linux-jdk21-writer-and-generation-final.log:OK
+/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/core-tls-identity-r46/evidence/linux-jdk21-writer-and-generation-final.log:Ran 26 tests in 1.533s
+/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/core-tls-identity-r46/evidence/linux-jdk21-writer-and-generation-final.log:OK
+/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/core-tls-identity-r46/evidence/core-final-build.log:[INFO] BUILD SUCCESS
+/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/core-tls-identity-r46/evidence/core-final-build.log:[INFO] Total time:  54.863 s
+Ran 13 tests in 0.090s
