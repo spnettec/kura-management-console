@@ -122,6 +122,10 @@ pub(crate) fn ensure_legacy_allowed(root: &Path, configured: bool) -> Result<()>
     if configured {
         return Ok(());
     }
+    ensure!(
+        !crate::initial_setup::bootstrap_preparation_exists(root)?,
+        "unpublished bootstrap preparation forbids legacy fallback"
+    );
     let history = root.join("setup-operations");
     if !history.try_exists()? {
         return Ok(());

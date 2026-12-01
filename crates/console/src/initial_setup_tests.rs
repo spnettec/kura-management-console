@@ -279,6 +279,93 @@ async fn initial_setup_credential_is_private_leaf_identity_and_never_regenerated
 }
 
 #[tokio::test]
+async fn initial_setup_completes_only_the_missing_bootstrap_parts() {
+    let (original, _) = fixture().await;
+    for count in 0..=BOOTSTRAP_FILES.len() {
+        let state = tempfile::tempdir().unwrap();
+        fs::set_permissions(state.path(), fs::Permissions::from_mode(0o700)).unwrap();
+        let staged = state.path().join(BOOTSTRAP_PREPARING);
+        files::directory(&staged).unwrap();
+        for name in &BOOTSTRAP_FILES[..count] {
+            let bytes = files::read_private(&original.path().join("setup").join(name)).unwrap();
+            files::write_new(&staged.join(name), &bytes).unwrap();
+        }
+        assert!(installer_credential(state.path()).is_err());
+        assert!(console_settings::ensure_legacy_allowed(state.path(), false).is_err());
+        assert!(maintenance_records(state.path()).is_err());
+        let returned = credential(state.path()).await.unwrap();
+        assert!(!staged.exists());
+        let exported = installer_credential(state.path()).unwrap();
+        assert_eq!(
+            exported["installationId"],
+            returned.installation_id.to_string()
+        );
+        assert_eq!(exported["token"], returned.token);
+        for name in &BOOTSTRAP_FILES[..count] {
+            assert_eq!(
+                files::read_private(&state.path().join("setup").join(name)).unwrap(),
+                files::read_private(&original.path().join("setup").join(name)).unwrap()
+            );
+        }
+    }
+}
+
+#[tokio::test]
+async fn initial_setup_does_not_overwrite_invalid_bootstrap_preparation() {
+    let state = tempfile::tempdir().unwrap();
+    fs::set_permissions(state.path(), fs::Permissions::from_mode(0o700)).unwrap();
+    let staged = state.path().join(BOOTSTRAP_PREPARING);
+    files::directory(&staged).unwrap();
+    let key = staged.join("bootstrap.key");
+    files::write_new(&key, b"interrupted private key write").unwrap();
+    assert!(
+        credential(state.path())
+            .await
+            .err()
+            .unwrap()
+            .to_string()
+            .contains("bootstrap certificate generator failed")
+    );
+    assert_eq!(
+        files::read_private(&key).unwrap(),
+        b"interrupted private key write"
+    );
+    assert_eq!(fs::read_dir(&staged).unwrap().count(), 1);
+    assert!(!state.path().join("setup").exists());
+}
+
+#[tokio::test]
+async fn initial_setup_bootstrap_preparation_cannot_bypass_original_operations() {
+    let state = tempfile::tempdir().unwrap();
+    let root = state.path();
+    fs::set_permissions(root, fs::Permissions::from_mode(0o700)).unwrap();
+    let staged = root.join(BOOTSTRAP_PREPARING);
+    files::directory(&staged).unwrap();
+    let before = bootstrap_key().unwrap();
+    files::write_new(&staged.join("bootstrap.key"), &before).unwrap();
+    files::directory(&root.join("setup-operations")).unwrap();
+    let original = operation_path(root, Uuid::new_v4(), "accepted");
+    files::write_new(&original, b"protected original setup record").unwrap();
+    assert!(
+        credential(root)
+            .await
+            .err()
+            .unwrap()
+            .to_string()
+            .contains("existing setup history")
+    );
+    assert_eq!(
+        files::read_private(&original).unwrap(),
+        b"protected original setup record"
+    );
+    assert_eq!(
+        files::read_private(&staged.join("bootstrap.key")).unwrap(),
+        before
+    );
+    assert!(!root.join("setup").exists());
+}
+
+#[tokio::test]
 async fn initial_setup_pairing_requires_installation_identity_origin_and_csrf() {
     let (_dir, setup) = fixture().await;
     let bad = pairing(

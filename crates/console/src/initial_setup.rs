@@ -652,33 +652,145 @@ async fn openssl(args: &[&str]) -> Result<Vec<u8>> {
     );
     Ok(output.stdout)
 }
+
+const BOOTSTRAP_PREPARING: &str = "setup-preparing-v1";
+const BOOTSTRAP_FILES: [&str; 4] = [
+    "bootstrap.key",
+    "bootstrap-request.cnf",
+    "bootstrap.pem",
+    "installation-credential.json",
+];
+const BOOTSTRAP_REQUEST: &[u8] =
+    b"[req]\nprompt=no\ndistinguished_name=dn\n[dn]\nCN=YOFC installation setup\n";
+
+fn present(path: &FsPath) -> Result<bool> {
+    match fs::symlink_metadata(path) {
+        Ok(_) => Ok(true),
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(false),
+        Err(error) => Err(error.into()),
+    }
+}
+
+pub(crate) fn bootstrap_preparation_exists(root: &FsPath) -> Result<bool> {
+    present(&root.join(BOOTSTRAP_PREPARING))
+}
+
 async fn credential(root: &FsPath) -> Result<Credential> {
+    private_directory(root)?;
     let setup = root.join("setup");
-    files::directory(&setup)?;
-    let path = setup.join("installation-credential.json");
-    if path.try_exists()? {
-        return load_credential(root);
+    if present(&setup)? {
+        private_directory(&setup)?;
+        if fs::read_dir(&setup)?.next().is_some() {
+            // Previously published installations use the same filenames. A
+            // missing member here has no proof that pairing never started.
+            return load_credential(root)
+                .context("published bootstrap identity is incomplete or requires review");
+        }
+    }
+    for name in ["setup-operations", "installation-generations"] {
+        let path = root.join(name);
+        if present(&path)? {
+            private_directory(&path)?;
+            ensure!(
+                fs::read_dir(path)?.next().is_none(),
+                "existing setup history requires the original installation identity"
+            );
+        }
     }
     ensure!(
-        !setup.join("bootstrap.key").try_exists()? && !setup.join("bootstrap.pem").try_exists()?,
-        "incomplete bootstrap generation must be preserved and reviewed"
+        !present(&root.join("console-config-active.json"))?
+            && !present(&root.join("server-csr-requests"))?,
+        "existing setup history requires the original installation identity"
     );
-    let key = bootstrap_key()?;
-    files::write_new(&setup.join("bootstrap.key"), &key)?;
-    let keypath = setup.join("bootstrap.key");
-    let request_config = setup.join("bootstrap-request.cnf");
-    files::write_new(
-        &request_config,
-        b"[req]\nprompt=no\ndistinguished_name=dn\n[dn]\nCN=YOFC installation setup\n",
+
+    // serve holds the state lease. The installer and HTTPS routes can only
+    // see the canonical directory, published once the staged identity is whole.
+    let preparing = root.join(BOOTSTRAP_PREPARING);
+    files::directory(&preparing)?;
+    let credential = prepare_bootstrap(&preparing).await?;
+    for name in BOOTSTRAP_FILES {
+        fs::File::open(preparing.join(name))?.sync_all()?;
+    }
+    fs::File::open(&preparing)?.sync_all()?;
+    fs::rename(&preparing, &setup)?;
+    files::sync_parent(&setup)?;
+    Ok(credential)
+}
+
+async fn prepare_bootstrap(directory: &FsPath) -> Result<Credential> {
+    let [key, request, certificate, credential] = BOOTSTRAP_FILES.map(|name| directory.join(name));
+    for entry in fs::read_dir(directory)? {
+        let entry = entry?;
+        ensure!(
+            BOOTSTRAP_FILES.iter().any(|name| entry.file_name() == *name)
+                && entry.file_type()?.is_file(),
+            "unrecognized file in bootstrap preparation"
+        );
+    }
+    // Only prefixes of the actual write sequence may be resumed. In
+    // particular, a sealed credential must keep its original signed material.
+    let mut missing = false;
+    for path in [&key, &request, &certificate, &credential] {
+        if present(path)? {
+            ensure!(!missing, "bootstrap preparation files are out of order");
+        } else {
+            missing = true;
+        }
+    }
+    if !present(&key)? {
+        files::write_new(&key, &bootstrap_key()?)?;
+    } else if !present(&certificate)? {
+        // A failed or truncated private-key write cannot be completed. Check
+        // it before creating a request file or generating any other material.
+        files::read_private(&key)?;
+        openssl(&[
+            "pkey",
+            "-in",
+            key.to_str().context("non-UTF8 state")?,
+            "-check",
+            "-noout",
+        ])
+        .await?;
+    }
+    if !present(&request)? {
+        files::write_new(&request, BOOTSTRAP_REQUEST)?;
+    }
+    ensure!(
+        files::read_private(&request)? == BOOTSTRAP_REQUEST,
+        "bootstrap request parameters changed"
+    );
+    let key_bytes = files::read_private(&key)?;
+    if !present(&certificate)? {
+        files::sync_parent(&key)?;
+        let cert = bootstrap_certificate(&key, &request).await?;
+        files::write_new(&certificate, &cert)?;
+    }
+    let fingerprint = crate::tls_store::validate_pair(
+        std::str::from_utf8(&files::read_private(&certificate)?)?,
+        std::str::from_utf8(&key_bytes)?,
     )?;
-    let cert = openssl(&[
+    if present(&credential)? {
+        return read_bootstrap_credential(&credential, &fingerprint);
+    }
+    let value = Credential {
+        schema_version: 1,
+        installation_id: Uuid::new_v4(),
+        token: auth::random_token(),
+        certificate_fingerprint: fingerprint,
+    };
+    files::write_new(&credential, &serde_json::to_vec(&value)?)?;
+    Ok(value)
+}
+
+async fn bootstrap_certificate(key: &FsPath, request: &FsPath) -> Result<Vec<u8>> {
+    openssl(&[
         "req",
         "-new",
         "-x509",
         "-key",
-        keypath.to_str().context("non-UTF8 state")?,
+        key.to_str().context("non-UTF8 state")?,
         "-config",
-        request_config.to_str().context("non-UTF8 state")?,
+        request.to_str().context("non-UTF8 state")?,
         "-days",
         "7",
         "-subj",
@@ -690,19 +802,7 @@ async fn credential(root: &FsPath) -> Result<Credential> {
         "-addext",
         "subjectAltName=DNS:localhost,IP:127.0.0.1",
     ])
-    .await?;
-    files::write_new(&setup.join("bootstrap.pem"), &cert)?;
-    let c = Credential {
-        schema_version: 1,
-        installation_id: Uuid::new_v4(),
-        token: auth::random_token(),
-        certificate_fingerprint: crate::tls_store::validate_pair(
-            std::str::from_utf8(&cert)?,
-            std::str::from_utf8(&key)?,
-        )?,
-    };
-    files::publish_new(&path, &serde_json::to_vec(&c)?)?;
-    Ok(c)
+    .await
 }
 
 fn private_directory(path: &FsPath) -> Result<()> {
@@ -717,21 +817,28 @@ fn private_directory(path: &FsPath) -> Result<()> {
 
 fn load_credential(root: &FsPath) -> Result<Credential> {
     private_directory(root)?;
+    ensure!(
+        !bootstrap_preparation_exists(root)?,
+        "bootstrap preparation has not been published"
+    );
     let setup = root.join("setup");
     private_directory(&setup)?;
-    let credential: Credential = serde_json::from_slice(&files::read_private(
-        &setup.join("installation-credential.json"),
-    )?)?;
-    ensure!(
-        credential.schema_version == 1
-            && credential.token.len() == 64
-            && credential.token.bytes().all(|v| v.is_ascii_hexdigit()),
-        "invalid installation credential"
-    );
     let fingerprint = crate::tls_store::validate_pair(
         std::str::from_utf8(&files::read_private(&setup.join("bootstrap.pem"))?)?,
         std::str::from_utf8(&files::read_private(&setup.join("bootstrap.key"))?)?,
     )?;
+    read_bootstrap_credential(&setup.join("installation-credential.json"), &fingerprint)
+}
+
+fn read_bootstrap_credential(path: &FsPath, fingerprint: &str) -> Result<Credential> {
+    let credential: Credential = serde_json::from_slice(&files::read_private(path)?)?;
+    ensure!(
+        credential.schema_version == 1
+            && !credential.installation_id.is_nil()
+            && credential.token.len() == 64
+            && credential.token.bytes().all(|v| v.is_ascii_hexdigit()),
+        "invalid installation credential"
+    );
     ensure!(
         fingerprint == credential.certificate_fingerprint,
         "bootstrap identity changed"
@@ -762,6 +869,10 @@ pub(crate) fn installation_status(root: &FsPath) -> Result<Value> {
     let config=if let Some(saved)=configured {
         Some(Config::overrides(saved.settings.config)?)
     }else if crate::config::setting("CONSOLE_ORIGIN")?.is_some(){
+        ensure!(
+            !bootstrap_preparation_exists(root)?,
+            "unpublished bootstrap preparation forbids legacy fallback"
+        );
         Some(Config::load()?)
     }else{None};
     if let Some(config)=config {
@@ -777,6 +888,10 @@ pub(crate) fn installation_status(root: &FsPath) -> Result<Value> {
 }
 
 pub(crate) fn maintenance_records(root: &FsPath) -> Result<()> {
+    ensure!(
+        !bootstrap_preparation_exists(root)?,
+        "unpublished bootstrap preparation requires starting the original installation before maintenance"
+    );
     private_directory(root)?;
     let history = root.join("setup-operations");
     if history.try_exists()? {
