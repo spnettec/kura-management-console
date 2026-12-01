@@ -1,0 +1,38 @@
+{
+  "before": [
+    "141a891c981d5189bfa61fb35e17c4ecee5d4e7a45a385e7425ffdffb657faea",
+    "141a891c981d5189bfa61fb35e17c4ecee5d4e7a45a385e7425ffdffb657faea"
+  ],
+  "writes": [
+    {
+      "method": "POST",
+      "path": "/api/v1/settings/server-csr"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/settings/server-csr/8a180d49-7ff6-413c-9379-67787d386ba8/certificate"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/settings/server-csr/8a180d49-7ff6-413c-9379-67787d386ba8/stage"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/settings/tls-activation"
+    }
+  ],
+  "generationBefore": "fd94fe26-c027-4f09-84da-5284198a2f72",
+  "caBefore": "dc1496537a8e10f36ac5356d163559b060a24473f8a0fd18a5664ab701de6d02",
+  "csr": "8a180d49-7ff6-413c-9379-67787d386ba8",
+  "newFingerprint": "822cdddc8aed4144de800fc853bea9c47f64fffd4c4c93b457ec1b465c749485",
+  "stagedServesOld": true,
+  "after": [
+    "822cdddc8aed4144de800fc853bea9c47f64fffd4c4c93b457ec1b465c749485",
+    "822cdddc8aed4144de800fc853bea9c47f64fffd4c4c93b457ec1b465c749485"
+  ],
+  "operation": "5c175bc8-7bea-460d-a412-57066090c45f",
+  "state": "APPLIED",
+  "generationAfter": "5c175bc8-7bea-460d-a412-57066090c45f",
+  "caAfter": "dc1496537a8e10f36ac5356d163559b060a24473f8a0fd18a5664ab701de6d02",
+  "csrSha256": "cc9c0a972918a9e12b10b2c3f80d2afabdc7002832cb884f05434243da33ea05"
+}
