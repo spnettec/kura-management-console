@@ -1,0 +1,35 @@
+MainPID=12846
+ActiveState=active
+InvocationID=6de63377c1124bd99125e33a49923967
+1796115048: New client connected from 127.0.0.1:41396 as r17-gateway (p2, c1, k30, u'camel-r17').
+1796115048: New client connected from 127.0.0.1:41408 as r17-independent-observer (p2, c1, k60, u'camel-r17').
+1796115048: 	r17-account/r17-gateway/R17_NATIVE/# (QoS 1)
+1796115048: r17-independent-observer 1 r17-account/r17-gateway/R17_NATIVE/#
+1796115051: 	r17-account/r17-gateway/R17_NATIVE/in (QoS 1)
+1796115051: r17-gateway 1 r17-account/r17-gateway/R17_NATIVE/in
+1796115051: Received PUBLISH from r17-gateway (d0, q1, r0, m4, 'r17-account/r17-gateway/R17_NATIVE/native-out', ... (44 bytes))
+1796115051: Sending PUBLISH to r17-independent-observer (d0, q1, r0, m1, 'r17-account/r17-gateway/R17_NATIVE/native-out', ... (44 bytes))
+1796115051: Received PUBLISH from r17-gateway (d0, q1, r0, m5, 'r17-account/r17-gateway/R17_NATIVE/legacy-out', ... (44 bytes))
+1796115051: Sending PUBLISH to r17-independent-observer (d0, q1, r0, m2, 'r17-account/r17-gateway/R17_NATIVE/legacy-out', ... (44 bytes))
+1796115051: Received PUBLISH from r17-independent-observer (d0, q1, r0, m2, 'r17-account/r17-gateway/R17_NATIVE/in', ... (52 bytes))
+1796115051: Sending PUBLISH to r17-gateway (d0, q1, r0, m1, 'r17-account/r17-gateway/R17_NATIVE/in', ... (52 bytes))
+1796115051: Sending PUBLISH to r17-independent-observer (d0, q1, r0, m3, 'r17-account/r17-gateway/R17_NATIVE/in', ... (52 bytes))
+1796115052: Received PUBLISH from r17-gateway (d0, q1, r0, m6, 'r17-account/r17-gateway/R17_NATIVE/echo', ... (52 bytes))
+1796115052: Sending PUBLISH to r17-independent-observer (d0, q1, r0, m4, 'r17-account/r17-gateway/R17_NATIVE/echo', ... (52 bytes))
+1796115052: Client r17-gateway disconnected.
+1796115053: New client connected from 127.0.0.1:41424 as r17-gateway (p2, c1, k30, u'camel-r17').
+1796115053: 	r17-account/r17-gateway/R17_NATIVE/in (QoS 1)
+1796115053: r17-gateway 1 r17-account/r17-gateway/R17_NATIVE/in
+1796115053: Received PUBLISH from r17-independent-observer (d0, q1, r0, m3, 'r17-account/r17-gateway/R17_NATIVE/in', ... (44 bytes))
+1796115053: Sending PUBLISH to r17-gateway (d0, q1, r0, m1, 'r17-account/r17-gateway/R17_NATIVE/in', ... (44 bytes))
+1796115053: Sending PUBLISH to r17-independent-observer (d0, q1, r0, m5, 'r17-account/r17-gateway/R17_NATIVE/in', ... (44 bytes))
+1796115053: Received PUBLISH from r17-gateway (d0, q1, r0, m10, 'r17-account/r17-gateway/R17_NATIVE/echo', ... (44 bytes))
+1796115053: Sending PUBLISH to r17-independent-observer (d0, q1, r0, m6, 'r17-account/r17-gateway/R17_NATIVE/echo', ... (44 bytes))
+1796115053: 	r17-account/r17-gateway/R17_NATIVE/in
+1796115053: r17-gateway r17-account/r17-gateway/R17_NATIVE/in
+1796115054: Received PUBLISH from r17-independent-observer (d0, q1, r0, m4, 'r17-account/r17-gateway/R17_NATIVE/in', ... (52 bytes))
+1796115054: Sending PUBLISH to r17-independent-observer (d0, q1, r0, m7, 'r17-account/r17-gateway/R17_NATIVE/in', ... (52 bytes))
+1796115056: Client r17-gateway disconnected.
+/opt/eclipse/kura/plugins/6s/camel-r17-test-probe.jar: OK
+/srv/kura-camel-r17/retired-probe.jar: OK
+/var/lib/kura-package-configure/7dca3d1c-b686-46e3-8c6c-25a7acd1e725/ready.json

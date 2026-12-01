@@ -1,3 +1,7 @@
+## 2026-12-01 当前 Camel 命名路由 CloudEndpoint 实装
+
+Camel `c122e2a` 从上游移植命名路由对 CloudEndpoint 的发送和订阅，并保留原 CloudService 路由。正式 API2 配对 Core、Cloud、Camel 在新 Debian 13 ARM64 Root `85:257` 使用实际 Kapua 和回环认证 MQTT。两种路由分别送达，原 CamelContext 断线重连后仍回送，正式删路由后取消订阅并无回送。67 项测试通过。补 #4、#11、#12，累计 **1/12**。继续适配反向 CamelCloudService、工厂和默认解析。 [提交、制品及实证](../20261201/camel-cloud-endpoint-current.md)
+
 ## 2026-12-01 当前 Jetty 配置更新响应与 HTTPS 端口迁移
 
 Core `91e68da558` 新增最长 5 秒的连接排空。旧单次 TLS 用例失败，候选 Jetty 管理 16 项通过。正式 Debian 13 ARM64 在 Root `84:257` 核实独立 REST 允许列表在未经登记的 8447 保持 404。同一候选在 Root `113:257` 先登记新允许端口，随后关闭 80 并迁移 443→8447，两次 Jetty 配置请求均从原 HTTPS 入口完成 HTTP 200。正常冷启读回原加密快照与新允许列表。补 #4、#12，累计 **1/12**。两现场已停放。 [制品、实际调用和退出码](../20261201/jetty-reload-response-current.md)

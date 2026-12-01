@@ -9,7 +9,7 @@
 | Core `2646463f9e` | 移植保留量最小为 2，允许数字周围空白。配置服务同时为替代 `SystemService` 守住下限，每次修剪先保留最新项，即使旧文件删除失败。保留 seed 语义。Core 本地 `e7ed828cdf`。 |
 | Core `9a2e30bfed` | 现行 Core 本地 `fb6cf875e9` 适配生命周期、同步与验签。文件型 Keystore 已通过在线吊销、旧签名列表拒绝及同 Root 离线冷启。 [FILE 核证](crl-lifecycle-current.md) · [PKCS#11 核证](pkcs11-crl-current.md) |
 | Core `08131ff947`、`27784a21bf`、`4677319cf0`、`92f9fbb27b` | 保留现有格式及 Maven 入口。上游 Spotless 配置涉及 46 个 XML，格式化提交涉及 1,385 个 Java 和 97 个 XML。保留本仓现有 `CONTRIBUTING.md` 和 `SECURITY.md`，格式提交对应的 blame 项随格式变更一起处置。 |
-| Camel `bad6105` | 42 文件的 `CloudService` 替换，跨越 Camel 工厂、命名端点、消费者接收、缓存和测试。当前索引仍有相应 CloudService 实现和消费者，后续按 YOFC 的 CloudService 合同逐路径适配。 |
+| Camel `bad6105` | 本地 `c122e2a` 已适配命名路由 CloudEndpoint 消费、发送和订阅。正式 Debian ARM64 的实际 Kapua 与本机认证 MQTT 实测新旧路由、断线重连和解除订阅。反向服务、工厂和默认解析待办。 [当前实装](camel-cloud-endpoint-current.md) |
 | Deployment `ecb31c2` | 已适配诊断边界。安装提交、云下载和 REST 安装失败记录阶段及错误类型，下载地址继续供原任务相关性使用。携带地址凭据的下载仍需单独核对 TLS 及重定向合同。Deployment 本地 `be44884`。 |
 | GWT `5656ea1` | 适配已合并的 FileServlet 和跟踪器。异步安装提交失败只返回原有通用错误并关闭跟踪器，服务注销日志省略包地址。GWT 本地 `65cc7de`。 |
 | OPC UA `a97dd44`、Position `b46522e` | 按原提交增加 `LICENSE`，Git blob 与上游一致，两份 SHA-256 都是 `8c349f80764d0648e645f41ef23772a70c995a0924b5235f735f4a3d09df127c`。本地分别 `31c6363`、`9a6c0ea`。 |
