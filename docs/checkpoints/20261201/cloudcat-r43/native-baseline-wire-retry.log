@@ -1,0 +1,17 @@
+0c94f2222668924bfac91c5e8275bcc039cf0f6087e44f408fede6b1fca3881e  /opt/eclipse/kura/plugins/6s/cloudcat-r43-test-probe.jar
+java.lang.AssertionError: No broker delivery on EDC/r43acct-b/r43dev-b/R43_CAT_B/control/first
+	at org.yofc.kura.r43.CloudCatProbe.receive(CloudCatProbe.java:283)
+	at org.yofc.kura.r43.CloudCatProbe.sendAndCheck(CloudCatProbe.java:237)
+	at org.yofc.kura.r43.CloudCatProbe.run(CloudCatProbe.java:140)
+	at org.yofc.kura.r43.CloudCatProbe.lambda$start$0(CloudCatProbe.java:61)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+	Suppressed: Client is connected (32100)
+		at org.eclipse.paho.client.mqttv3.internal.ExceptionHelper.createMqttException(ExceptionHelper.java:31)
+		at org.eclipse.paho.client.mqttv3.internal.ClientComms.close(ClientComms.java:239)
+		at org.eclipse.paho.client.mqttv3.MqttAsyncClient.close(MqttAsyncClient.java:1615)
+		at org.eclipse.paho.client.mqttv3.MqttClient.close(MqttClient.java:613)
+		at org.yofc.kura.r43.CloudCatProbe.run(CloudCatProbe.java:110)
+		... 2 more
+kapuaPassiveCapability	false
+unchangedPidsAndBlankControlSubscriptions	PASS
+retainedReplayBodyQosAndFlag	PASS

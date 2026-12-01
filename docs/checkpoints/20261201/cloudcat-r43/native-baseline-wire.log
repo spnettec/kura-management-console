@@ -1,0 +1,16 @@
+80516f72acde8a49cbba5e26f75ad21458585f2257e2796b204bee73d3a2d318  /opt/eclipse/kura/plugins/6s/cloudcat-r43-test-probe.jar
+LISTEN 0      100        127.0.0.1:18885      0.0.0.0:*
+java.lang.AssertionError: Timed out waiting for registered relay applications
+	at org.yofc.kura.r43.CloudCatProbe.await(CloudCatProbe.java:336)
+	at org.yofc.kura.r43.CloudCatProbe.run(CloudCatProbe.java:128)
+	at org.yofc.kura.r43.CloudCatProbe.lambda$start$0(CloudCatProbe.java:60)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+	Suppressed: Client is connected (32100)
+		at org.eclipse.paho.client.mqttv3.internal.ExceptionHelper.createMqttException(ExceptionHelper.java:31)
+		at org.eclipse.paho.client.mqttv3.internal.ClientComms.close(ClientComms.java:239)
+		at org.eclipse.paho.client.mqttv3.MqttAsyncClient.close(MqttAsyncClient.java:1615)
+		at org.eclipse.paho.client.mqttv3.MqttClient.close(MqttClient.java:613)
+		at org.yofc.kura.r43.CloudCatProbe.run(CloudCatProbe.java:109)
+		... 2 more
+kapuaPassiveCapability	false
+unchangedPidsAndBlankControlSubscriptions	PASS

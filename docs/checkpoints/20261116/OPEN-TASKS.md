@@ -1,3 +1,7 @@
+## 2026-12-02 R43 CloudCat 原配置迁移
+
+Cloud 本地 `82ea366` 适配 CloudEndpoint，保留原控制订阅语义及旧 CloudService 入口。正式包 437 项测试通过。独立 Debian 13 ARM64 在同 Root 冷续配，原配置、实装 API2/JAR、READY 与合法 Main 均核对。真实 Kapua 与 broker 覆盖双向转发、停用、旧过滤撤回、保留消息和旧入口。补父项 #4、#11、#12，累计 **2/12**。 [源流、制品和退出码](../20261201/cloudcat-endpoint-current.md)
+
 ## 2026-12-02 R42 PLC4X 依赖与 BACnet 分段接收
 
 PLC4X 本地 `657e1de4af` 完成 BACnet 分段接收、Go 依赖及四个 Maven 依赖版本。97 个 Java 模块完成测试与安装，Go 短测 14,467 个通过事件，实际下游 DP 的 37 个 PLC4J JAR 逐件核证。独立 CloudCat 上游出现端点接口和控制订阅默认值变化，待现行配置和实际转发验证。补父项 #11、#10、#12，完整累计 **2/12**。 [源码、制品与退出码](../20261201/plc4x-dependency-bacnet-current.md)
