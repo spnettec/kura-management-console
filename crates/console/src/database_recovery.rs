@@ -195,6 +195,7 @@ fn private_error(_: impl std::fmt::Display) -> ApiError {
 async fn bound_database(state: &Recovery, database: &Database) -> Result<String> {
     let pool = database.connect().await?;
     console_settings::verify_database(&pool, &state.installation).await?;
+    crate::initial_setup::require_settled_tasks(&pool).await?;
     let cipher = task_key_store::recover(&pool, &state.key_path, &state.root).await?;
     ensure!(cipher.matches_storage(&pool).await?, "no matching task key");
     pool.close().await;

@@ -831,19 +831,24 @@ pub(crate) async fn maintenance_check(root: &FsPath) -> Result<()> {
         .connect(&database)
         .await?;
     console_settings::verify_database(&pool, &saved).await?;
+    require_settled_tasks(&pool).await?;
+    pool.close().await;
+    Ok(())
+}
+
+pub(crate) async fn require_settled_tasks(pool: &sqlx::PgPool) -> Result<()> {
     let unsettled: i64 = tokio::time::timeout(
         std::time::Duration::from_secs(5),
         sqlx::query_scalar(
             "SELECT count(*) FROM mgmt_tasks WHERE state IN ('QUEUED','RUNNING','UNKNOWN')",
         )
-        .fetch_one(&pool),
+        .fetch_one(pool),
     )
     .await??;
     ensure!(
         unsettled == 0,
-        "unsettled console tasks forbid package maintenance"
+        "unsettled console tasks forbid offline maintenance"
     );
-    pool.close().await;
     Ok(())
 }
 
