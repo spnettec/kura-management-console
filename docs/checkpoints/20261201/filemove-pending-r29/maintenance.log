@@ -1,0 +1,63 @@
+Installed package payloads
+kura-core	6.0.0+api2~git20261201115417.6abcb4f-1	installed
+kura-deployment	2.0.0+api2~git20261201114423.be44884-1	installed
+/opt/eclipse/kura/plugins/3s/org.eclipse.kura.api-3.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/libexec/key-recovery/lib/org.eclipse.kura.api-3.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/libexec/key-backup/manifest.json: OK
+/opt/eclipse/kura/bin/gen_config_ini.sh: OK
+/opt/eclipse/kura/siblings/deployment/4s/org.eclipse.kura.core.deployment-2.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/siblings/deployment/5s/org.eclipse.kura.hook.file.move.provider-2.0.0-SNAPSHOT.jar: OK
+/usr/libexec/kura-filemove/broker.py: OK
+/usr/libexec/kura-filemove/main_maintenance.py: OK
+/usr/lib/systemd/system/kura-filemove.socket: OK
+/usr/lib/systemd/system/kura-filemove.service: OK
+392391e802184477aa5db6e7705bbd8bf28921523c2eb357954af2721962b2c3  /var/lib/kura-package-configure/bd550134-f8ee-48a2-b5aa-20eda1105f21/ready.json
+recovery HTTPS 200
+
+remove
+Stage=remove Root=1048640:11057144 Job=29253262794051
+(Reading database ... 11422 files and directories currently installed.)
+Removing kura-deployment (2.0.0+api2~git20261201114423.be44884-1) ...
+Removed '/etc/systemd/system/sockets.target.wants/kura-filemove.socket'.
+Processing triggers for kura-core (6.0.0+api2~git20261201115417.6abcb4f-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+
+purge
+Stage=purge Root=1048640:11057144 Job=29253262794051
+(Reading database ... 11406 files and directories currently installed.)
+Purging configuration files for kura-deployment (2.0.0+api2~git20261201114423.be44884-1) ...
+dpkg: warning: while removing kura-deployment, directory '/opt/eclipse/kura/libexec' not empty so not removed
+dpkg: warning: while removing kura-deployment, directory '/opt/eclipse/kura/siblings' not empty so not removed
+Processing triggers for kura-core (6.0.0+api2~git20261201115417.6abcb4f-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+
+unpack
+Stage=unpack Root=1048640:11057144 Job=29253262794051
+kura-deployment.deb: OK
+Selecting previously unselected package kura-deployment.
+(Reading database ... 11407 files and directories currently installed.)
+Preparing to unpack .../yofc-r29/kura-deployment.deb ...
+Unpacking kura-deployment (2.0.0+api2~git20261201114423.be44884-1) ...
+Processing triggers for kura-core (6.0.0+api2~git20261201115417.6abcb4f-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+
+configure
+Stage=configure Root=1048640:11057144 Job=29253262794051
+Setting up kura-deployment (2.0.0+api2~git20261201114423.be44884-1) ...
+Installing Kura Deployment addon...
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-filemove.socket' -> '/usr/lib/systemd/system/kura-filemove.socket'.
+Kura Deployment addon installation completed.
+/opt/eclipse/kura/siblings/deployment/4s/org.eclipse.kura.core.deployment-2.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/siblings/deployment/5s/org.eclipse.kura.hook.file.move.provider-2.0.0-SNAPSHOT.jar: OK
+/usr/libexec/kura-filemove/broker.py: OK
+/usr/libexec/kura-filemove/main_maintenance.py: OK
+/usr/lib/systemd/system/kura-filemove.socket: OK
+/usr/lib/systemd/system/kura-filemove.service: OK
+Name:	java
+held writer lease PID=1337 UID=996 startTicks=37228000 boot=0a772a86-c508-404d-8e6a-5f2abbf021ce inode=339
+legal Main PID=1337 UID=996 absent Agent
+YOFC_R29 FILEMOVE_PROVIDER org.eclipse.kura.hook.file.move.provider pid=1337
+FileMove 29253262794051 ALREADY_APPLIED

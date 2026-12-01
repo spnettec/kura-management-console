@@ -1,0 +1,13 @@
+Stage=dispatch Root=1048640:11057144 Job=29253262794051
+active
+/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/data/filemove-r29-probe/original-download.txt overlay
+APPROVED
+Name:	java
+held writer lease PID=1766 UID=996 startTicks=37225451 boot=0a772a86-c508-404d-8e6a-5f2abbf021ce inode=484
+legal Main PID=1766 UID=996 absent Agent
+FileMove 29253262794051 DESTINATION_APPLIED_SOURCE_PENDING
+YOFC_R29 FILEMOVE_PROVIDER org.eclipse.kura.hook.file.move.provider pid=1766
+org.eclipse.kura.core.deployment.hook.DeploymentHookOutcomeUncertainException: Unable to execute system process Deployment hook outcome is UNKNOWN
+java.nio.file.FileSystemException: /opt/eclipse/kura_6.0.0-SNAPSHOT_linux/data/filemove-r29-probe/original-download.txt -> /opt/eclipse/kura_6.0.0-SNAPSHOT_linux/data/filemove-r29-probe/.kura-filemove-e666db5c-f9df-45de-abff-6b24eda45564/source: Device or resource busy
+/opt/eclipse/kura-deployment-files/r29-retained.txt 1048640:11058395 1 0:0 644 61 2026-12-01 13:48:59.296167469 +0000
+6b07c7dfdb84d0e5251de67a61c66b60e7527fb240647b86aeeb51b42ebe995c  /opt/eclipse/kura-deployment-files/r29-retained.txt

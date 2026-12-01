@@ -1,0 +1,58 @@
+Stage=pending-gate Root=1048640:11057144 Job=29253262794051
+FileMove 29253262794051 DESTINATION_APPLIED_SOURCE_PENDING
+Removed '/etc/systemd/system/multi-user.target.wants/kura.service'.
+active
+(Reading database ... 11422 files and directories currently installed.)
+Removing kura-deployment (2.0.0+api2~git20261201114423.be44884-1) ...
+FileMove: original FileMove job 29253262794051 is DESTINATION_APPLIED_SOURCE_PENDING; keep the installed package and records
+dpkg: error processing package kura-deployment (--remove):
+ installed kura-deployment package pre-removal script subprocess returned error exit status 1
+Errors were encountered while processing:
+ kura-deployment
+pending dpkg remove exit=1
+FileMove: original FileMove job 29253262794051 is DESTINATION_APPLIED_SOURCE_PENDING; keep the installed package and records
+/opt/eclipse/kura/siblings/deployment/4s/org.eclipse.kura.core.deployment-2.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/siblings/deployment/5s/org.eclipse.kura.hook.file.move.provider-2.0.0-SNAPSHOT.jar: OK
+/usr/libexec/kura-filemove/broker.py: OK
+/usr/libexec/kura-filemove/main_maintenance.py: OK
+/usr/lib/systemd/system/kura-filemove.socket: OK
+/usr/lib/systemd/system/kura-filemove.service: OK
+FileMove 29253262794051 DESTINATION_APPLIED_SOURCE_PENDING
+(Reading database ... 11422 files and directories currently installed.)
+Removing kura-deployment (2.0.0+api2~git20261201114423.be44884-1) ...
+FileMove: original FileMove job 29253262794051 is DESTINATION_APPLIED_SOURCE_PENDING; keep the installed package and records
+dpkg: error processing package kura-deployment (--purge):
+ installed kura-deployment package pre-removal script subprocess returned error exit status 1
+Errors were encountered while processing:
+ kura-deployment
+pending dpkg purge exit=1
+FileMove: original FileMove job 29253262794051 is DESTINATION_APPLIED_SOURCE_PENDING; keep the installed package and records
+/opt/eclipse/kura/siblings/deployment/4s/org.eclipse.kura.core.deployment-2.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/siblings/deployment/5s/org.eclipse.kura.hook.file.move.provider-2.0.0-SNAPSHOT.jar: OK
+/usr/libexec/kura-filemove/broker.py: OK
+/usr/libexec/kura-filemove/main_maintenance.py: OK
+/usr/lib/systemd/system/kura-filemove.socket: OK
+/usr/lib/systemd/system/kura-filemove.service: OK
+FileMove 29253262794051 DESTINATION_APPLIED_SOURCE_PENDING
+Selecting previously unselected package kura-deployment.
+(Reading database ... 11424 files and directories currently installed.)
+Preparing to unpack .../yofc-r29/kura-deployment.deb ...
+FileMove: original FileMove job 29253262794051 is DESTINATION_APPLIED_SOURCE_PENDING; keep the installed package and records
+dpkg: warning: old kura-deployment package pre-removal script subprocess returned error exit status 1
+dpkg: trying script from the new package instead ...
+FileMove: original FileMove job 29253262794051 is DESTINATION_APPLIED_SOURCE_PENDING; keep the installed package and records
+dpkg: error processing archive /srv/yofc-r29/kura-deployment.deb (--unpack):
+ new kura-deployment package pre-removal script subprocess returned error exit status 1
+Errors were encountered while processing:
+ /srv/yofc-r29/kura-deployment.deb
+pending dpkg unpack exit=1
+FileMove: original FileMove job 29253262794051 is DESTINATION_APPLIED_SOURCE_PENDING; keep the installed package and records
+FileMove: original FileMove job 29253262794051 is DESTINATION_APPLIED_SOURCE_PENDING; keep the installed package and records
+/opt/eclipse/kura/siblings/deployment/4s/org.eclipse.kura.core.deployment-2.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/siblings/deployment/5s/org.eclipse.kura.hook.file.move.provider-2.0.0-SNAPSHOT.jar: OK
+/usr/libexec/kura-filemove/broker.py: OK
+/usr/libexec/kura-filemove/main_maintenance.py: OK
+/usr/lib/systemd/system/kura-filemove.socket: OK
+/usr/lib/systemd/system/kura-filemove.service: OK
+FileMove 29253262794051 DESTINATION_APPLIED_SOURCE_PENDING
+s "e2e08c799fd2823b418c0ae86b0ecff6"
