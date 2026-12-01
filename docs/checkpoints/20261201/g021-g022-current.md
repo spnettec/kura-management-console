@@ -1,6 +1,6 @@
 # 父项 #10 当前 G021/G022 复验
 
-2026-12-01。G021 当前实装证据齐全。G022 的非 Java 生成、可选 Java 生成和 .NET 制品已经复验，KNX 数据兼容性已在 R25 验证。默认 Go vet 仍属内部待办。父项累计 **1/12**，仅父项 #2 按本版口径闭环。外部延期仍为原台账的三项。[本轮源码和证据 SHA-256](../../../../.management-restart-20261201/g021-g022/evidence/g021-g022-reviewed-evidence.sha256)。
+2026-12-01。G021 当前实装证据齐全。G022 的非 Java 生成、可选 Java 生成和 .NET 制品已经复验，KNX 数据兼容性已在 R25 验证。2026-12-02，默认 Go vet 和全模块短测已复验通过。父项 #10 按原范围闭环，完整累计 **2/12**。 [最新门禁结果](g022-byte-fields-current.md)外部延期仍为原台账的三项。[本轮源码和证据 SHA-256](../../../../.management-restart-20261201/g021-g022/evidence/g021-g022-reviewed-evidence.sha256)。
 
 ## G021 实际 OSGi LDAP 与 Config Admin
 
@@ -40,6 +40,6 @@ Go 全模块 build 返回 0，BACnet、KNX 和缓冲区三个包测试返回 0�
 
 仅删除确认无消费者且字节已收进正式测试 JAR 的探针编译目录，目录减少 24 KiB，宿主实测可用空间读数仍为 428,000,000 KiB。隔离现场、依赖及制品留存。历史现场只保留核证资料，本轮未调度其操作。[清理测量](../../../../.management-restart-20261201/g021-g022/evidence/g021-probe-classes-cleanup.tsv)。
 
-父项 #10 继续处理默认 vet 的 30 条诊断和 KNX 公开枚举值兼容性。父项 #11 继续按组件和依赖核对其余已登记上游逻辑。当前候选四网关终验仍在原台账内。
+父项 #11 继续按组件和依赖核对其余已登记上游逻辑。四网关部署终验见原台账。 [R37](current-release-e2e-r37.md)
 
-R25 已验证 KNX 公开编号及编解码兼容性。R26 处理 C-Bus 移位和 KNX 生成后，默认 vet 余 27 条。 [KNX](knx-data-compatibility-current.md) · [R26 Go 门禁](go-vet-current.md)
+R25 已验证 KNX 公开编号及编解码兼容性。R26 处理 C-Bus 移位和 KNX 生成后余 27 条，2026-12-02 当前复验已归零。 [KNX](knx-data-compatibility-current.md) · [R26 Go 门禁](go-vet-current.md)

@@ -1,0 +1,27 @@
+spi/transports/mocks_test.go:259:40: method ReadByte() *transports.MockExtendedReader_ReadByte_Call should have signature ReadByte() (byte, error)
+spi/values/WriteBufferPlcValueBased.go:98:36: method WriteByte(logicalName string, value byte, _ ...utils.WithWriterArgs) error should have signature WriteByte(byte) error
+spi/values/mocks_test.go:601:44: method WriteByte(logicalName string, value byte, writerArgs ...utils.WithWriterArgs) error should have signature WriteByte(byte) error
+spi/values/mocks_test.go:632:50: method WriteByte(logicalName any, value any, writerArgs ...any) *values.MockWriteBufferPlcValueBased_WriteByte_Call should have signature WriteByte(byte) error
+spi/utils/ReadBuffer.go:36:2: method ReadByte(logicalName string, readerArgs ...utils.WithReaderArgs) (byte, error) should have signature ReadByte() (byte, error)
+spi/utils/ReadBufferByteBased.go:199:27: method ReadByte(_ string, _ ...utils.WithReaderArgs) (byte, error) should have signature ReadByte() (byte, error)
+spi/utils/ReadBufferJsonBased.go:159:26: method ReadByte(logicalName string, readerArgs ...utils.WithReaderArgs) (byte, error) should have signature ReadByte() (byte, error)
+spi/utils/ReadBufferXmlBased.go:173:25: method ReadByte(logicalName string, readerArgs ...utils.WithReaderArgs) (byte, error) should have signature ReadByte() (byte, error)
+spi/utils/WriteBuffer.go:33:2: method WriteByte(logicalName string, value byte, writerArgs ...utils.WithWriterArgs) error should have signature WriteByte(byte) error
+spi/utils/WriteBufferBoxBased.go:159:28: method WriteByte(logicalName string, value byte, writerArgs ...utils.WithWriterArgs) error should have signature WriteByte(byte) error
+spi/utils/WriteBufferByteBased.go:121:28: method WriteByte(_ string, value byte, _ ...utils.WithWriterArgs) error should have signature WriteByte(byte) error
+spi/utils/WriteBufferJsonBased.go:141:27: method WriteByte(logicalName string, value byte, writerArgs ...utils.WithWriterArgs) error should have signature WriteByte(byte) error
+spi/utils/WriteBufferXmlBased.go:137:26: method WriteByte(logicalName string, value byte, writerArgs ...utils.WithWriterArgs) error should have signature WriteByte(byte) error
+spi/utils/mocks_test.go:1157:30: method ReadByte(logicalName string, readerArgs ...utils.WithReaderArgs) (byte, error) should have signature ReadByte() (byte, error)
+spi/utils/mocks_test.go:1196:36: method ReadByte(logicalName any, readerArgs ...any) *utils.MockReadBuffer_ReadByte_Call should have signature ReadByte() (byte, error)
+spi/utils/mocks_test.go:3039:39: method ReadByte(logicalName string, readerArgs ...utils.WithReaderArgs) (byte, error) should have signature ReadByte() (byte, error)
+spi/utils/mocks_test.go:3078:45: method ReadByte(logicalName any, readerArgs ...any) *utils.MockReadBufferByteBased_ReadByte_Call should have signature ReadByte() (byte, error)
+spi/utils/mocks_test.go:4904:31: method WriteByte(logicalName string, value byte, writerArgs ...utils.WithWriterArgs) error should have signature WriteByte(byte) error
+spi/utils/mocks_test.go:4935:37: method WriteByte(logicalName any, value any, writerArgs ...any) *utils.MockWriteBuffer_WriteByte_Call should have signature WriteByte(byte) error
+spi/utils/mocks_test.go:6673:39: method WriteByte(logicalName string, value byte, writerArgs ...utils.WithWriterArgs) error should have signature WriteByte(byte) error
+spi/utils/mocks_test.go:6704:45: method WriteByte(logicalName any, value any, writerArgs ...any) *utils.MockWriteBufferBoxBased_WriteByte_Call should have signature WriteByte(byte) error
+spi/utils/mocks_test.go:8417:40: method WriteByte(logicalName string, value byte, writerArgs ...utils.WithWriterArgs) error should have signature WriteByte(byte) error
+spi/utils/mocks_test.go:8448:46: method WriteByte(logicalName any, value any, writerArgs ...any) *utils.MockWriteBufferByteBased_WriteByte_Call should have signature WriteByte(byte) error
+spi/utils/mocks_test.go:10124:40: method WriteByte(logicalName string, value byte, writerArgs ...utils.WithWriterArgs) error should have signature WriteByte(byte) error
+spi/utils/mocks_test.go:10155:46: method WriteByte(logicalName any, value any, writerArgs ...any) *utils.MockWriteBufferJsonBased_WriteByte_Call should have signature WriteByte(byte) error
+spi/utils/mocks_test.go:11822:39: method WriteByte(logicalName string, value byte, writerArgs ...utils.WithWriterArgs) error should have signature WriteByte(byte) error
+spi/utils/mocks_test.go:11853:45: method WriteByte(logicalName any, value any, writerArgs ...any) *utils.MockWriteBufferXmlBased_WriteByte_Call should have signature WriteByte(byte) error

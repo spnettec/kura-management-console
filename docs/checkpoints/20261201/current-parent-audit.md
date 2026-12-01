@@ -1,6 +1,6 @@
 # 2026-12-01 原 12 个父项当前核证
 
-完整通过 **1/12**，为用户确认的父项 #2 单网关方案 A。R24 曾以此前制品通过四网关部署。R37 用登记的当前七包通过四网关部署终验，三台 Debian 还完成中心只读业务。R39 独立 Debian 已验证 R37 到 R38 的同 Root 后继冷续配和原 Wires 数据。后续继续以 [冻结完整台账](../20261116/OPEN-TASKS.md#冻结完整台账) 中的原合同逐项核证。
+截至 2026-12-02，完整通过 **2/12**，为用户确认范围的父项 #2 和经本轮复验的父项 #10。R24 曾以此前制品通过四网关部署。R37 用登记的当前七包通过四网关部署终验，三台 Debian 还完成中心只读业务。R39 独立 Debian 已验证 R37 到 R38 的同 Root 后继冷续配和原 Wires 数据。后续继续以 [冻结完整台账](../20261116/OPEN-TASKS.md#冻结完整台账) 中的原合同逐项核证。
 
 | 父项 | 已验收范围 | 尚需的证据 |
 | --- | --- | --- |
@@ -13,7 +13,7 @@
 | #7 中心与部署 GUI | 当前数据库恢复切换 GUI、真实恢复页、单网关 GWT 证书流程、R24 和 R37 各通过 4/4 四网关部署。 [数据库 GUI](database-recovery-current.md) · [原生恢复页](native-cold-recovery-ui-current.md) · [R37](current-release-e2e-r37.md) | 中心地址、历史 CSR、半凭据及原 TLS UNKNOWN，主机、实例、容器的完整界面维护和错误恢复，容量及历史归档。 |
 | #8 数据库与协议 | 合成 PostgreSQL 库 GUI 备份和恢复，默认协议 0 的真实受控切换，Git 绑定 crate 在本地 Cargo 仓及真实 ARM64 中心和 Agent 经过消费验证。 [数据库](database-recovery-current.md) · [协议 0](legacy-protocol-zero-current.md) · [crate](protocol-release-current.md) | 经授权的真实客户旧加密库原件与迁移，其他旧实例形态，正式外部 crate 发行和完整跨组件联合代际。 |
 | #9 R017 与文档 | Debian ARM64 的 Cockpit 本机停服、授权、原回执和重新激活，方案 A 的实际 GWT 首装和续期，R24 存档双格式手册。 [R017](r017-native-gateway-current.md) · [R24 部署手册](current-release-e2e-r24.md) · [R37 手册及演示](current-release-e2e-r37.md) | 初始授权中断的同号补全，历史 inactive 导入及 CSR 升级，TLS reload 及公开证书材料界面。 |
-| #10 G021/G022 | 真实 LDAP 和 Config Admin。已复验三个非 Java 模板、可选生成和 .NET。BACnet、KNX、C-Bus 逻辑移植有制品和运行实证。 [G021/G022](g021-g022-current.md) · [KNX](knx-data-compatibility-current.md) · [C-Bus](go-vet-current.md) | Go 默认 vet 尚有 27 条标准方法签名诊断，须完成默认门禁和相关 API 兼容核对。 |
+| #10 G021/G022 | **通过**。G021 27/27 LDAP 和 5 个 Config Admin 周期。G022 三类非 Java 模板、可选生成、11 个 .NET 包、协议回归和 Go 默认门禁均通过。Go 全模块短测 14,460 个测试通过事件。 [G021 和 G022 原件](g021-g022-current.md) · [Go 默认门禁](g022-byte-fields-current.md) | 已按父项原范围核证。 |
 | #11 上游逻辑同步 | 11 fork、7 nonfork 的实际源流记录，Core、Camel、Deployment、GWT、PLC4X 等逐提交分类和实测。 [上游核对](upstream-logical-sync-current.md) | 继续按原台账处理 PLC4X 剩余逻辑组和跨仓兼容范围，并核对下一候选的逻辑祖先和依赖。 |
 | #12 正式源码与发行门禁 | R37 登记 18 仓、JDK 21 真实 17 reactor、正式 Agent 和七个包。R38 在干净 Git 工作树以受限权限产出正式 ARM64 Core 并绑定精确六份前代清单。R39 实装该后继并用原号冷续配，原数据和 Wires 投递连续。 [R39](core-cold-successor-r39.md) · [R37](current-release-e2e-r37.md) · [R38](private-jar-reproducibility-current.md) | 补其他后继和组件生命周期场景的原数据及全盘门禁复核，再依据全套证据关闭发行父项。 |
 

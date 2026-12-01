@@ -1,3 +1,7 @@
+## 2026-12-02 G021/G022 闭环
+
+PLC4X `fd5670f184` 已按正式入口重生和核验。Go 默认 vet 从基线 27 条诊断降到 0，完整短测 14,460 个测试通过事件，72 个跳过。G021 的 27 项 LDAP 实测和 5 个配置周期、G022 三类非 Java 模板、可选生成和 .NET 包证据均已核对。父项 #10 关闭，完整累计 **2/12**。 [命令、制品和退出码](../20261201/g022-byte-fields-current.md) · [12 父项现状](../20261201/current-parent-audit.md)
+
 ## 2026-12-01 四网关联合终验与 R39 冷续配
 
 R37 三台 Debian 13 OrbStack 和一台 Ubuntu 26.04.1 Parallels 四网关终验 **4/4**，由中心 API、React 和独立 PostgreSQL 交叉核对，HTML 与 PPTX 已归档。独立 R39 Debian ARM64 的 R37→R38 实装完成原 Root、原号冷续配，READY 验签、合法 Java Main、原钥和 Wires 原业务数据连续性通过。补父项 #1、#3、#7、#8、#9、#12，完整累计 **1/12**。 [R37 终验、截图及手册](../20261201/current-release-e2e-r37.md) · [R39 后继升级](../20261201/core-cold-successor-r39.md) · [12 父项现状](../20261201/current-parent-audit.md)

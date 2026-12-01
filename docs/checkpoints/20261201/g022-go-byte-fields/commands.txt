@@ -1,0 +1,15 @@
+Host: macOS ARM64, Go 1.27.4, GOMAXPROCS=2 during the candidate build, GOTOOLCHAIN=local, GOWORK=off, GOFLAGS=-p=1
+Baseline lock: PLC4X 7072744d927deebb0bcae8747d02cbf074a193ee
+Go caches: explicitly selected R26 dependency and content-addressed build caches within the isolated workspace
+Maven cache: this round's APFS clone of the isolated R26 cache
+Baseline: go vet -p 2 -mod=readonly ./...
+Tools: go get -modfile=tools.mod golang.org/x/tools@v0.52.0
+Mocks: go tool -modfile=tools.mod mockery --log-level info
+Go template: mvn -o -B -Dmaven.repo.local=<isolated-cache> -Dmaven.build.cache.enabled=false -Ddevelocity.supplementary.enabled=false -Pwith-go -pl :plc4x-code-generation-language-go -am -Dskip-code-generation-tests=false install --fail-at-end
+Protocol JARs: mvn -o -B -Dmaven.repo.local=<isolated-cache> -Dmaven.build.cache.enabled=false -pl :plc4x-protocols-bacnetip,:plc4x-protocols-c-bus,:plc4x-protocols-knxnetip -am -DskipTests install --fail-at-end
+Driver generation, separately for bacnetip, c-bus, knxnetip: mvn -o -B -Dmaven.repo.local=<isolated-cache> -Dmaven.build.cache.enabled=false -f plc4go/pom.xml -Pupdate-generated-code org.apache.plc4x.plugins:plc4x-maven-plugin:1.9.0:generate-driver@generate-driver-<protocol>
+Formatting: gofmt -w <generated-files>; go tool -modfile=tools.mod goimports-reviser -excludes .idea,.git <generated-files>
+C-Bus internal Go generator: go generate -mod=readonly ./internal/cbus
+Build: go build -p 1 -mod=readonly ./...
+Default vet: go vet -p 1 -mod=readonly ./...
+Tests: go test -p 1 -mod=readonly -short -timeout 5m -json ./...

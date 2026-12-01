@@ -18,3 +18,5 @@
 已验证制品保留于工作区 `.management-restart-20261201/g022-go-vet-r26/artifacts/`。仅移除与已跟踪 Maven 扩展配置逐字节相同且没有打开句柄的隔离副本，目录计量减少 4 KiB，同期宿主实际可用空间减少 20 KiB。 [磁盘测量](go-vet-r26/disk-accounting.tsv)
 
 父项 #10 的真实移位和不可达诊断已修复。剩余 27 条方法签名仍属默认门禁待办，完整父项累计 **1/12**。后续沿原验收台账推进正式发行和其他父项。 [R25 KNX 验收](knx-data-compatibility-current.md)
+
+2026-12-02 当前复验已消除剩余 27 条诊断，全模块默认 vet 返回 0。父项 #10 完整验收证据见 [当前门禁](g022-byte-fields-current.md)。
