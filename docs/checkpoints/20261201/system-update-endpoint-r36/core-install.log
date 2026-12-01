@@ -1,0 +1,61 @@
+ssh.deb: OK
+kura-core.deb: OK
+Selecting previously unselected package ssh.
+(Reading database ... 10685 files and directories currently installed.)
+Preparing to unpack ./ssh.deb ...
+Unpacking ssh (1:10.0p1-7+deb13u4) ...
+Setting up ssh (1:10.0p1-7+deb13u4) ...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Suggested packages:
+  kura-artemis kura-camel kura-deployment kura-management-ui kura-networking
+  kura-opcua kura-position kura-triton kura-wires
+The following NEW packages will be installed:
+  kura-core
+0 upgraded, 1 newly installed, 0 to remove and 5 not upgraded.
+Need to get 0 B/205 MB of archives.
+After this operation, 220 MB of additional disk space will be used.
+Get:1 /srv/yofc-r36/kura-core.deb kura-core arm64 6.0.0+api2~git20261201115417.6abcb4f-1 [205 MB]
+Selecting previously unselected package kura-core.
+(Reading database ...
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 10690 files and directories currently installed.)
+Preparing to unpack /srv/yofc-r36/kura-core.deb ...
+Kura private encryption key is ready.
+
+Installing Kura...
+
+Unpacking kura-core (6.0.0+api2~git20261201115417.6abcb4f-1) ...
+Setting up kura-core (6.0.0+api2~git20261201115417.6abcb4f-1) ...
+
+Finished. KURA has been installed to /opt/eclipse/kura.
+
+Kura encryption key is provisioned privately; existing encrypted data was not reencrypted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+/opt/eclipse/kura/plugins/3s/org.eclipse.kura.api-3.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/libexec/key-recovery/lib/org.eclipse.kura.api-3.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/libexec/key-backup/manifest.json: OK
+/opt/eclipse/kura/bin/gen_config_ini.sh: OK
+kura-core	6.0.0+api2~git20261201115417.6abcb4f-1	installed
+f19b52f4544f7f76c92b59a6a69597f44ca72116e7bf1aeda40e5eeab5da6a20  /var/lib/kura-package-configure/9430b359-b094-49c9-bbdc-3b97f1b69cde/ready.json
+Recovery endpoint HTTPS 200

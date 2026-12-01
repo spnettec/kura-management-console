@@ -1,0 +1,9 @@
+Exception in thread "r36-fixture-configuration" java.lang.NoClassDefFoundError: org/eclipse/kura/cloudconnection/publisher/CloudNotificationPublisher
+	at testing.yofc.r36.MqttDeploymentConfiguration.connectAndRecord(MqttDeploymentConfiguration.java:170)
+	at testing.yofc.r36.MqttDeploymentConfiguration.configure(MqttDeploymentConfiguration.java:120)
+	at testing.yofc.r36.MqttDeploymentConfiguration.lambda$start$0(MqttDeploymentConfiguration.java:37)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: java.lang.ClassNotFoundException: org.eclipse.kura.cloudconnection.publisher.CloudNotificationPublisher cannot be found by testing.yofc.r36.mqtt.config_1.0.0
+	at org.eclipse.osgi.internal.loader.BundleLoader.generateException(BundleLoader.java:570)
+	at org.eclipse.osgi.internal.loader.BundleLoader.findClass0(BundleLoader.java:564)
+	at org.eclipse.osgi.internal.loader.BundleLoader.findClass(BundleLoader.java:439)

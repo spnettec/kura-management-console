@@ -1,0 +1,9 @@
+cloud predecessor regression: 6 tests, 1 failures, 0 errors, 0 skipped, BUILD FAILURE
+[ERROR] org.eclipse.kura.core.cloud.CloudServiceImplTest.notificationPublisherRegistrationContainsTheConfiguredEndpoint -- Time elapsed: 0.020 s <<< FAILURE!
+-> at org.eclipse.kura.core.cloud.CloudServiceImplTest.notificationPublisherRegistrationContainsTheConfiguredEndpoint(CloudServiceImplTest.java:95)
+	at org.eclipse.kura.core.cloud.CloudServiceImplTest.notificationPublisherRegistrationContainsTheConfiguredEndpoint(CloudServiceImplTest.java:95)
+[ERROR]   CloudServiceImplTest.notificationPublisherRegistrationContainsTheConfiguredEndpoint:95
+-> at org.eclipse.kura.core.cloud.CloudServiceImplTest.notificationPublisherRegistrationContainsTheConfiguredEndpoint(CloudServiceImplTest.java:95)
+cloud candidate: 436 tests, 0 failures, 0 errors, 0 skipped, BUILD SUCCESS
+deployment candidate: 264 tests, 0 failures, 0 errors, 0 skipped, BUILD SUCCESS
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.895 s -- in org.eclipse.kura.core.deployment.install.InstallImplTest
