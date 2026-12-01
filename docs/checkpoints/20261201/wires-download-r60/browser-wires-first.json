@@ -1,0 +1,17 @@
+{
+  "mode": "wires",
+  "attempt": "first",
+  "xml": {
+    "format": "XML",
+    "name": "graph_snapshot_1796160327551.xml",
+    "bytes": 925,
+    "sha256": "7246ab8252fc454cddf3f51021d7db38be4aefee71f8361d11c8097004c44969",
+    "graphPidPresent": true
+  },
+  "unavailable": {
+    "http": 503,
+    "typed": true
+  },
+  "success": false,
+  "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByText('Wire Graph is unavailable. Try downloading again when the Wires service is running.', { exact: true })\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByText('Wire Graph is unavailable. Try downloading again when the Wires service is running.', { exact: true }) with timeout 15000ms\n  - waiting for getByText('Wire Graph is unavailable. Try downloading again when the Wires service is running.', { exact: true })\n\n    at captureRawStack (/Users/heyoulin/iot-kura-develop/git/kura-management-console/frontend/react/node_modules/playwright-core/lib/coreBundle.js:9282:17)\n    at callMatcherAsStep (/Users/heyoulin/iot-kura-develop/git/kura-management-console/frontend/react/node_modules/playwright/lib/matchers/expect.js:13316:57)\n    at Object.toBeVisible (/Users/heyoulin/iot-kura-develop/git/kura-management-console/frontend/react/node_modules/playwright/lib/matchers/expect.js:13308:23)\n    at wiredDownloads (/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/wires-download-r60/control/wires-ui.mjs:269:56)\n    at async file:///Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/wires-download-r60/control/wires-ui.mjs:327:9"
+}
