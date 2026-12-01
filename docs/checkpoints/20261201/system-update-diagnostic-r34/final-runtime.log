@@ -1,0 +1,23 @@
+Root=1048640:11065787
+MachineSHA=38994238e343763f34c34237eed5f7811d3059e17665892ab066bebee656e29d
+Main=2201
+active
+/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/data/system-update-r34/downloads/update-r34-1.0.sh: OK
+/opt/eclipse/kura/data/system-update-r34/persistance/verification/update-r34-1.0.sh_verifier.sh: OK
+/opt/eclipse/kura/data/system-update-r34/persistance/verification/.publication-71b2094474342207f8c39144d37437dedab58e478008528b46e513a199cc16bd.properties: OK
+/var/lib/kura-package-configure/8b8f7fb8-6c7b-4eef-94a8-03f38a319d73/ready.json: OK
+/opt/eclipse/kura/siblings/deployment/4s/org.eclipse.kura.core.deployment-2.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/siblings/deployment/5s/org.eclipse.kura.hook.file.move.provider-2.0.0-SNAPSHOT.jar: OK
+/usr/libexec/kura-filemove/broker.py: OK
+/usr/libexec/kura-filemove/main_maintenance.py: OK
+/usr/lib/systemd/system/kura-filemove.socket: OK
+/usr/lib/systemd/system/kura-filemove.service: OK
+127.0.0.1 - - [01/Dec/2026 14:26:17] "GET /update HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 14:26:17] "GET /missing HTTP/1.1" 404 -
+127.0.0.1 - - [01/Dec/2026 14:26:18] "GET /update HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 14:26:18] "GET /verify HTTP/1.1" 200 -
+recovery HTTPS 9443 / 200
+Kura application log /var/log/kura.log
+Caused by: java.util.concurrent.ExecutionException: org.eclipse.kura.KuraConnectException: "Connection failed. Download server returned HTTP 404"
+Caused by: org.eclipse.kura.KuraConnectException: "Connection failed. Download server returned HTTP 404"
+The complete fixture source URL is absent from the application log and service journal

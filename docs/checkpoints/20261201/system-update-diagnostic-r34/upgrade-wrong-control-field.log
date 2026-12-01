@@ -1,0 +1,8 @@
+Root=1048640:11065787
+MachineSHA=38994238e343763f34c34237eed5f7811d3059e17665892ab066bebee656e29d
+kura-deployment-candidate.deb: OK
+/var/lib/kura-package-configure/8b8f7fb8-6c7b-4eef-94a8-03f38a319d73/ready.json: OK
+2.0.0+api2~git20261201140856.a880ba4-1 < 2.0.0+api2~git20261201142330.f2eb5fb-1, exit=0
+Package: kura-deployment
+Architecture: all
+Depends: kura-core (>= 6.0.0~), kura-core (<< 7.0.0~), util-linux, python3

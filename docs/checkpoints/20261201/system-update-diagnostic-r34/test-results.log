@@ -1,0 +1,11 @@
+[ERROR] Tests run: 5, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 2.150 s <<< FAILURE! -- in org.eclipse.kura.core.deployment.download.impl.DownloadImplITTest
+org.opentest4j.AssertionFailedError: expected: <Download server returned HTTP 404> but was: <https://localhost:57373/services/test/missing>
+[ERROR]   DownloadImplITTest.shouldReportTheHttpStatusOnceWhenTheArtifactIsMissing:136 expected: <Download server returned HTTP 404> but was: <https://localhost:57373/services/test/missing>
+[ERROR] Tests run: 5, Failures: 1, Errors: 0, Skipped: 0
+[ERROR] BUILD FAILURE
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Tests run: 150, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 59, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 54, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

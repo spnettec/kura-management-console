@@ -1,0 +1,24 @@
+Stage=setup Root=1048640:11065787 Job=34109340133760
+Running as unit: yofc-r34-http.service; invocation ID: 52cfea787a2d4c7ab96f2c2c85c90c8c
+LISTEN 0      5          127.0.0.1:18034      0.0.0.0:*
+Name:	java
+held writer lease PID=2201 UID=996 startTicks=37449027 boot=0a772a86-c508-404d-8e6a-5f2abbf021ce inode=546
+legal Main PID=2201 UID=996 absent Agent
+org.eclipse.kura.cloudconnection.kapua.mqtt.provider
+org.eclipse.kura.cloud.publisher.CloudNotificationPublisher
+RETURNED missing-verifier
+RETURNED download
+e8759fd8c6380fccb6d7e69aa9220485b699438a833c71b9d11d4af63d76b43d  /opt/eclipse/kura_6.0.0-SNAPSHOT_linux/data/system-update-r34/downloads/update-r34-1.0.sh
+55dc740b2f1d0f6d644f17256d5e26ba07dbf12fedd9b96497cc0ca8ebff8efb  /opt/eclipse/kura/data/system-update-r34/persistance/verification/update-r34-1.0.sh_verifier.sh
+26757618d252f7906ad02d77606d1b3edc248e0faa54c3ee6443151bd4e861f7  /opt/eclipse/kura/data/system-update-r34/persistance/verification/.publication-71b2094474342207f8c39144d37437dedab58e478008528b46e513a199cc16bd.properties
+127.0.0.1 - - [01/Dec/2026 14:26:17] "GET /update HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 14:26:17] "GET /missing HTTP/1.1" 404 -
+127.0.0.1 - - [01/Dec/2026 14:26:18] "GET /update HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 14:26:18] "GET /verify HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 14:26:17] "GET /missing HTTP/1.1" 404 -
+127.0.0.1 - - [01/Dec/2026 14:26:18] "GET /verify HTTP/1.1" 200 -
+id=9f2fd3b9-1427-4e97-865e-f1510fa95f69
+job=34109340133760
+phase=COMMITTED
+scriptSha256=e8759fd8c6380fccb6d7e69aa9220485b699438a833c71b9d11d4af63d76b43d
+verifierSha256=55dc740b2f1d0f6d644f17256d5e26ba07dbf12fedd9b96497cc0ca8ebff8efb
