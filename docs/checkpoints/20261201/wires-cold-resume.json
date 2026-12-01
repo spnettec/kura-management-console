@@ -1,0 +1,591 @@
+{
+  "date": "2026-12-01",
+  "scope": "Installed six-component Debian ARM64 cohort and real Wires successor cold configure on a fresh OrbStack machine",
+  "parentsWithAdditionalEvidence": [
+    3,
+    4,
+    9,
+    12
+  ],
+  "fullyClosedParentCount": 0,
+  "goalParentCount": 12,
+  "sourceCohort": [
+    {
+      "repository": "kura-artemis",
+      "branch": "heyoulin-kura",
+      "commit": "29af8b9e2c0cfcc2b75ff647c2c7ccfff39c0bca",
+      "tree": "c4a40263e1c6266e63c70d42cc847f8d089e9f76"
+    },
+    {
+      "repository": "kura-camel",
+      "branch": "heyoulin-kura",
+      "commit": "d829cbf44aeb05094370652ef0d64266426a879d",
+      "tree": "3c01a05c6d94a25e988948624510d58f85e6cb78"
+    },
+    {
+      "repository": "kura-cloud",
+      "branch": "heyoulin-kura",
+      "commit": "0f42bd494a986dd4e76b4dbca4dcc058215a13a1",
+      "tree": "873e355ebb39785f75124a8d78ce5bf75fe5491f"
+    },
+    {
+      "repository": "kura-container",
+      "branch": "heyoulin-kura",
+      "commit": "edb013a75ed017325d6bb1d99b02150584974dff",
+      "tree": "cebd096dfdc806c5b9ba6d3ea74789161a64b56b"
+    },
+    {
+      "repository": "kura-deployment",
+      "branch": "heyoulin-kura",
+      "commit": "cc7e0d8cdc8e07e4e6e74e407de17cbb8d0a9586",
+      "tree": "e8b9ba80e70a151cff04d27e763536c8c51c2263"
+    },
+    {
+      "repository": "kura-docker",
+      "branch": "heyoulin-kura",
+      "commit": "15b895160b419160c55c3fba34718a179e588e06",
+      "tree": "fa924ad4d23a7cf32c7be4efd1c3504a0f15da16"
+    },
+    {
+      "repository": "kura-management-agent",
+      "branch": "heyoulin-kura",
+      "commit": "8faf8df9e41558c893fa270b66f3d2335908b54f",
+      "tree": "e8df0f3facc583d0d78968c6c2cf2b4e53e43028"
+    },
+    {
+      "repository": "kura-management-console",
+      "branch": "heyoulin-kura",
+      "commit": "a4ea4dbc0bd06ed5d47fe672d8506923a783bb80",
+      "tree": "2f39ef0e2ba1d2f9c0ea16abef95f38a73897b18"
+    },
+    {
+      "repository": "kura-management-ui",
+      "branch": "heyoulin-kura",
+      "commit": "7143fe728f47a85421c733312e3ea0eb9465110f",
+      "tree": "7f2e1ff1e6f5bfa888b0adc3669b84f620aeaf71"
+    },
+    {
+      "repository": "kura-networking",
+      "branch": "heyoulin-kura",
+      "commit": "3f065f740ec4445898dfddee95fcac303a5c639f",
+      "tree": "d95f428ebdd8a1c3e82b5a56749f144c625e21c5"
+    },
+    {
+      "repository": "kura-opcua",
+      "branch": "heyoulin-kura",
+      "commit": "b41d61c9e45908221bdcafe873abdf74e063cc14",
+      "tree": "5b094dd7ad07163175bbdfd289f3b8e5ab2771f6"
+    },
+    {
+      "repository": "kura-position",
+      "branch": "heyoulin-kura",
+      "commit": "46d872af3d2a574411a0e6554eefd4a5d93582c8",
+      "tree": "598591a47be7ae6bc26b13f52e8188f2c91390ad"
+    },
+    {
+      "repository": "kura-triton",
+      "branch": "heyoulin-kura",
+      "commit": "7642e95d97ef5acd69587c362b4191015b30859f",
+      "tree": "018e5d1aee076ed277aa063dedbce37e6ba32b54"
+    },
+    {
+      "repository": "kura-wires",
+      "branch": "heyoulin-kura",
+      "commit": "78a8ddd27bfd38795f9ff9c1de62f069e57f7cb5",
+      "tree": "33a4945b4ad804c5fb5737e40778cbb6fa16f582"
+    },
+    {
+      "repository": "kura-yofc-runtime",
+      "branch": "heyoulin-kura",
+      "commit": "b48f7ead90ca399b47077d9306ccd26bcd7a95ba",
+      "tree": "1580a22695554d5f66701271b29e4b33949cb3ff"
+    },
+    {
+      "repository": "kura",
+      "branch": "heyoulin-kura",
+      "commit": "0a47bc7e9587a1cb054e10498a3cb41f405d577a",
+      "tree": "3880295cbf53a5f34db2117302e19729c93811f4"
+    },
+    {
+      "repository": "plc4x-yofc",
+      "branch": "heyoulin-kura",
+      "commit": "def3dc5ab0c97388dd6f74916a1263dcf68a25ce",
+      "tree": "67476fd14fe753f05987bafc6846a19a45cb50aa"
+    },
+    {
+      "repository": "yofc-iot",
+      "branch": "heyoulin-kura",
+      "commit": "60d5ec26858b2ce352922cefa10beea72873b248",
+      "tree": "5fb0a8bc2a3c2395e9dc9a12ea1e3aba178ed35a"
+    }
+  ],
+  "packages": {
+    "kura-core": {
+      "bytes": 205332034,
+      "commit": "0a47bc7e9587a1cb054e10498a3cb41f405d577a",
+      "file": "kura-core.deb",
+      "sha256": "d4df8e107ef41383bb5086a8666fb5d08c98fa8a354cc76fe5b89caaa127f17c",
+      "sourceFile": "kura_6.0.0+api2~git20261201032141.0a47bc7-1_arm64.deb",
+      "tree": "3880295cbf53a5f34db2117302e19729c93811f4",
+      "control": {
+        "Architecture": "arm64",
+        "Breaks": "kura-networking (<< 3.0.0~git202611210559.d0a80e0-1), kura-firewall-only (<< 3.0.0~git202611210524.71f30b6-1), kura-camel (<< 1.0.0+api2~), kura-cloud (<< 3.0.0+api2~), kura-deployment (<< 2.0.0+api2~), kura-management-ui (<< 3.0.0+api2~), kura-opcua (<< 2.0.0+api2~), kura-position (<< 2.0.0+api2~), kura-wires (<< 3.0.0+api2~)",
+        "Conflicts": "",
+        "Depends": "systemd, kmod, python3-dbus, openjdk-21-jre-headless | temurin-21-jdk | openjdk-25-jre-headless | temurin-25-jdk, setserial, zip, gzip, unzip, procps, usbutils, socat, gawk, sed, inetutils-telnet, iputils-ping, ssh | openssh, openssl, busybox, openvpn, chrony, chronyc | chrony, cron | cronie, network-manager | networkmanager, bind9 | bind, dnsmasq | isc-dhcp-server, isc-dhcp-client | dhcpcd, iw, iptables, modemmanager, logrotate, gpsd",
+        "Package": "kura-core",
+        "Pre-Depends": "python3, polkitd (>= 0.106)",
+        "Provides": "kura-core-osgi-api2, kura-core-networking-unit-v2, kura-core-firewall-readback-v1, kura-core-firewall-forwarding-v1, kura-core-firewall-boot-model-v1, kura-core-firewall-boot-step-v1, kura-core-firewall-boot-forwarding-v1, kura-core-firewall-initialize-v1",
+        "Version": "6.0.0+api2~git20261201032141.0a47bc7-1"
+      }
+    },
+    "kura-deployment": {
+      "bytes": 289236,
+      "commit": "cc7e0d8cdc8e07e4e6e74e407de17cbb8d0a9586",
+      "file": "kura-deployment.deb",
+      "sha256": "13a1f4e4f90dd75104a81a8129f8dfc9b2d8679919545435307920aca06227a7",
+      "sourceFile": "kura-deployment_2.0.0+api2~git20261201031828.cc7e0d8-1_all.deb",
+      "tree": "e8b9ba80e70a151cff04d27e763536c8c51c2263",
+      "control": {
+        "Architecture": "all",
+        "Breaks": "",
+        "Conflicts": "kura-core (<< 6.0.0+api2~)",
+        "Depends": "kura-core (>= 6.0.0~), kura-core (<< 7.0.0~), util-linux, python3",
+        "Package": "kura-deployment",
+        "Pre-Depends": "kura-core-osgi-api2",
+        "Provides": "",
+        "Version": "2.0.0+api2~git20261201031828.cc7e0d8-1"
+      }
+    },
+    "kura-management-agent": {
+      "bytes": 6210456,
+      "commit": "8faf8df9e41558c893fa270b66f3d2335908b54f",
+      "file": "kura-management-agent.deb",
+      "runtimeProfile": "native-nonroot-v1",
+      "sha256": "acfc783349c58bd94d97f9ced5bf747c75b7ebeaec146815a1ef350224d73e7e",
+      "sourceFile": "kura-management-agent_0.1.0~cohort20261130145539.8faf8df-1_arm64.deb",
+      "tree": "e8df0f3facc583d0d78968c6c2cf2b4e53e43028",
+      "control": {
+        "Architecture": "arm64",
+        "Breaks": "",
+        "Conflicts": "",
+        "Depends": "libc6 (>= 2.39), libgcc-s1, openssl, systemd, passwd, iproute2, util-linux",
+        "Package": "kura-management-agent",
+        "Pre-Depends": "python3",
+        "Provides": "",
+        "Version": "0.1.0~cohort20261130145539.8faf8df-1"
+      }
+    },
+    "kura-management-ui": {
+      "bytes": 34137434,
+      "commit": "7143fe728f47a85421c733312e3ea0eb9465110f",
+      "file": "kura-management-ui.deb",
+      "sha256": "fbea556ac6123aacfb63ef16706df63c9f3cf43b0adcb5313340dd5269c918cc",
+      "sourceFile": "kura-management-ui_3.0.0+api2~git20261201031958.7143fe7-1_all.deb",
+      "tree": "7f2e1ff1e6f5bfa888b0adc3669b84f620aeaf71",
+      "control": {
+        "Architecture": "all",
+        "Breaks": "",
+        "Conflicts": "kura-core (<< 6.0.0+api2~)",
+        "Depends": "kura-core (>= 6.0.0~), kura-core (<< 7.0.0~), util-linux",
+        "Package": "kura-management-ui",
+        "Pre-Depends": "kura-core-osgi-api2",
+        "Provides": "",
+        "Version": "3.0.0+api2~git20261201031958.7143fe7-1"
+      }
+    },
+    "kura-networking": {
+      "bytes": 9416444,
+      "commit": "3f065f740ec4445898dfddee95fcac303a5c639f",
+      "file": "kura-networking.deb",
+      "sha256": "ff5d1f9c2676e9119e0e7febab8e57f2b9ec3b43317a3f60615a3f739530edca",
+      "sourceFile": "kura-networking-3.0.0~git20261201031834.3f065f7-1_all.deb",
+      "tree": "d95f428ebdd8a1c3e82b5a56749f144c625e21c5",
+      "control": {
+        "Architecture": "all",
+        "Breaks": "",
+        "Conflicts": "kura-firewall-only",
+        "Depends": "kura-core (>= 6.0.0~), kura-core (<< 7.0.0~), kura-core-firewall-forwarding-v1, kura-core-firewall-boot-step-v1, kura-core-firewall-boot-forwarding-v1, kura-core-networking-unit-v2, util-linux, python3, network-manager | networkmanager, bind9 | bind, dnsmasq, isc-dhcp-client | dhcpcd, iw, iptables, modemmanager",
+        "Package": "kura-networking",
+        "Pre-Depends": "kura-core-firewall-initialize-v1",
+        "Provides": "",
+        "Version": "3.0.0~git20261201031834.3f065f7-1"
+      }
+    },
+    "kura-wires-baseline": {
+      "bytes": 119523826,
+      "commit": "ff26c25ea950bc2cfa9d7a919f05cc5cd3bbf5d3",
+      "file": "kura-wires-baseline.deb",
+      "sha256": "d337d97becd89abf85c04df1193169e397488f80aaaa667b9cad2208cd810c41",
+      "sourceFile": "kura-wires_3.0.0+api2~git20261126143229.ff26c25-1_all.deb",
+      "tree": "0c35dd58b79474560283e2d41cb7b66046c7ada8",
+      "control": {
+        "Architecture": "all",
+        "Breaks": "",
+        "Conflicts": "kura-core (<< 6.0.0+api2~)",
+        "Depends": "kura-core (>= 6.0.0~), kura-core (<< 7.0.0~), util-linux",
+        "Package": "kura-wires",
+        "Pre-Depends": "kura-core-osgi-api2",
+        "Provides": "",
+        "Version": "3.0.0+api2~git20261126143229.ff26c25-1"
+      }
+    },
+    "kura-wires-successor": {
+      "bytes": 119524108,
+      "commit": "78a8ddd27bfd38795f9ff9c1de62f069e57f7cb5",
+      "file": "kura-wires-successor.deb",
+      "sha256": "82d475032515ebaf8930d3ca4b2e8bf3325cab9f5f93c0fd4033c2b952363b7d",
+      "sourceFile": "kura-wires_3.0.0+api2~git20261201031850.78a8ddd-1_all.deb",
+      "tree": "33a4945b4ad804c5fb5737e40778cbb6fa16f582",
+      "control": {
+        "Architecture": "all",
+        "Breaks": "",
+        "Conflicts": "kura-core (<< 6.0.0+api2~)",
+        "Depends": "kura-core (>= 6.0.0~), kura-core (<< 7.0.0~), util-linux",
+        "Package": "kura-wires",
+        "Pre-Depends": "kura-core-osgi-api2",
+        "Provides": "",
+        "Version": "3.0.0+api2~git20261201031850.78a8ddd-1"
+      }
+    }
+  },
+  "fixture": {
+    "name": "yofc-wires-r1-20261201",
+    "orbStackId": "01M8QS8QYEKX20HE5D0M6A65RX",
+    "os": "Debian GNU/Linux 13.7 (trixie)",
+    "architecture": "arm64",
+    "rootDeviceInode": "44:257",
+    "machineIdSha256": "91b4c6c0cfb3c36ecbd9bc689e0f96ceaf2ade8858944b35c916468fc51c5d09",
+    "isolated": true,
+    "networkIsolated": true,
+    "unpackBootId": "4b4408b7-0074-4666-b2c1-ee6903c12749",
+    "configureBootId": "5be4a34e-6c72-4a3d-910c-1bbabffe58a1",
+    "unpackStatus": "iU",
+    "finalStatus": "stopped",
+    "mainUnit": "disabled/inactive",
+    "agentUnit": "disabled/inactive",
+    "configureCallsIssued": 1,
+    "graphWriteCallsIssued": 1
+  },
+  "build": {
+    "jdk": "Temurin 21.0.13.1",
+    "maven": "3.10.2",
+    "mavenMode": "offline with rebuilt local project coordinates",
+    "mavenSuccessfulInvocations": 17,
+    "agentRust": "1.95.0 ARM64",
+    "agentTestsPassed": 808,
+    "agentTestsIgnored": 50,
+    "wiresTestsPassed": 50,
+    "agentBinarySha256": "83ec2f4fc68995211fced5033895c00515480cb72f9405b01829f0ce0bab7ccb",
+    "agentSourceManifestSha256": "202582665c38545b045c3a23c7f287c70f6a16eb1f55c0d812c5a5c9d61bc403",
+    "protocolCrateSha256": "a0de503ac1004eb82b4288e35856c1a00c32dc40fd2eea7640ec955c2f71502a",
+    "maximumGlibc": "2.34",
+    "positionSpi": {
+      "positionArchive": "kura-position_2.0.0+api2~git20261201031817.46d872a-1_all.deb",
+      "positionArchiveSha256": "0c5ed74ac6cd428eff6b286f93ec2512dfd94e5061d731fa6c9f803a0e0729db",
+      "positionSpiSha256": "54befb1004f196481a615aadb7b2d13d04bccc2f5871d40cf01d3121fc78b25a",
+      "positionSpiCommImport": "org.eclipse.kura.comm;version=\"[2.0,3.0)\""
+    }
+  },
+  "lifeCycle": {
+    "agentOriginalReceipts": [
+      {
+        "schemaVersion": 1,
+        "requestId": "3af54112-e492-4612-9e04-c86fa2244b6d",
+        "state": "APPLIED",
+        "currentReadiness": "READY",
+        "replayed": false
+      },
+      {
+        "schemaVersion": 1,
+        "requestId": "6b7607cf-5be3-42fc-99b6-a7582dba0a69",
+        "state": "APPLIED",
+        "unitStarted": false,
+        "kuraUid": 999,
+        "currentReadiness": "READY",
+        "remoteEnabled": false,
+        "replayed": false
+      },
+      {
+        "schemaVersion": 1,
+        "requestId": "a91160cb-1e16-44bc-8f91-1b8fe63ba2a3",
+        "state": "APPLIED",
+        "currentReadiness": "READY",
+        "remoteEnabled": false,
+        "unitStarted": false,
+        "replayed": false
+      }
+    ],
+    "mainPID": 1597,
+    "agentPID": 1231,
+    "mainUid": 999,
+    "agentUid": 499,
+    "mainCapEff": "0x400",
+    "agentCapEff": "0x0",
+    "mainNoNewPrivs": true,
+    "agentNoNewPrivs": true,
+    "mainWriterLeaseFd": 9,
+    "gwtHttpStatus": 302,
+    "wiresAuthenticatedHttpStatus": 200,
+    "graphSha256": "8a9b5c4dad56d38516592f781a02666bda2d4554cbe1905f24f5a48a995a2e83",
+    "delivery": "Original Timer-to-Logger graph delivered before unpack and after configure",
+    "networkManager": "active/connected",
+    "continuityRecordSha256": {
+      "before": "2ed6fd435dcbf9bc160d14e6dd7333979fd3724cc57a95262a52e28f5605154a",
+      "unpacked": "2ed6fd435dcbf9bc160d14e6dd7333979fd3724cc57a95262a52e28f5605154a",
+      "cold": "2ed6fd435dcbf9bc160d14e6dd7333979fd3724cc57a95262a52e28f5605154a",
+      "configured": "2ed6fd435dcbf9bc160d14e6dd7333979fd3724cc57a95262a52e28f5605154a"
+    }
+  },
+  "loadout": {
+    "packagesInstalledAfterConfigure": [
+      "kura-core",
+      "kura-management-agent",
+      "kura-networking",
+      "kura-management-ui",
+      "kura-deployment",
+      "kura-wires"
+    ],
+    "dpkgAudit": "empty",
+    "byteIdenticalRegularFiles": 687,
+    "byteIdenticalJars": 264,
+    "byteIdenticalControlScripts": 21,
+    "coreInstallTemplatesRemoved": 73,
+    "coreVerifiedRenderedOrMutablePaths": [
+      "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/start_kura.sh",
+      "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/start_kura_background.sh",
+      "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/start_kura_debug.sh",
+      "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/framework/kura.properties",
+      "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/user/kura_custom.properties",
+      "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/user/snapshots/snapshot_0.xml"
+    ],
+    "loadedJarsComparedToArchives": {
+      "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/siblings/deployment/5s/org.eclipse.kura.deployment.agent-2.0.0-SNAPSHOT.jar": {
+        "sha256": "7376f00be7bdbf669337f7262a3197a3feaf190e745bae41b2f3afae95ef9fd1",
+        "archiveEntry": "kura-deployment:/opt/eclipse/kura/siblings/deployment/5s/org.eclipse.kura.deployment.agent-2.0.0-SNAPSHOT.jar"
+      },
+      "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/siblings/management-ui/6s/org.eclipse.kura.web2_3.0.0-SNAPSHOT.jar": {
+        "sha256": "cabbb6bd9b09fb2f1ee1acf1792c58ce17728892d31c3b5fcfdb227c985c908b",
+        "archiveEntry": "kura-management-ui:/opt/eclipse/kura/siblings/management-ui/6s/org.eclipse.kura.web2_3.0.0-SNAPSHOT.jar"
+      },
+      "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/siblings/wires/6s/org.eclipse.kura.rest.wire.provider-3.0.0-SNAPSHOT.jar": {
+        "sha256": "d64077b8933672cbee5b47a3aad9ed79c3b128030e14ccb415b370eef377c4d5",
+        "archiveEntry": "kura-wires-successor:/opt/eclipse/kura/siblings/wires/6s/org.eclipse.kura.rest.wire.provider-3.0.0-SNAPSHOT.jar"
+      },
+      "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/siblings/networking/5s/org.eclipse.kura.nm-2.0.0-SNAPSHOT.jar": {
+        "sha256": "eedbef76867be87dddb866fec431ef1c885893f92e81d295ccc8ac721a17ac81",
+        "archiveEntry": "kura-networking:/opt/eclipse/kura/siblings/networking/5s/org.eclipse.kura.nm-2.0.0-SNAPSHOT.jar"
+      }
+    }
+  },
+  "exitCodes": [
+    {
+      "step": "git-clone-and-lineage",
+      "exit": 0
+    },
+    {
+      "step": "protocol-package",
+      "exit": 0
+    },
+    {
+      "step": "agent-stage",
+      "exit": 0
+    },
+    {
+      "step": "agent-cargo-build",
+      "exit": 125
+    },
+    {
+      "step": "rust-arm64-image-pull",
+      "exit": 0
+    },
+    {
+      "step": "guest-prerequisites",
+      "exit": 0
+    },
+    {
+      "step": "maven-cache-bootstrap",
+      "exit": 0
+    },
+    {
+      "step": "agent-cargo-build-arm64",
+      "exit": 1
+    },
+    {
+      "step": "plc4x-build",
+      "exit": 1
+    },
+    {
+      "step": "agent-cargo-build-pinned",
+      "exit": 0
+    },
+    {
+      "step": "plc4x-build-retry",
+      "exit": 0
+    },
+    {
+      "step": "build-all",
+      "exit": 1
+    },
+    {
+      "step": "read-only-resource-inventory",
+      "exit": 0
+    },
+    {
+      "step": "agent-cargo-test",
+      "exit": 0
+    },
+    {
+      "step": "fixture-tool-transfer",
+      "exit": 0
+    },
+    {
+      "step": "wires-baseline-build",
+      "exit": 0
+    },
+    {
+      "step": "wires-java-test",
+      "exit": 0
+    },
+    {
+      "step": "build-all-native-git",
+      "exit": 0
+    },
+    {
+      "step": "build-all",
+      "exit": 0
+    },
+    {
+      "step": "agent-package",
+      "exit": 0
+    },
+    {
+      "step": "stage-fixture",
+      "exit": 1
+    },
+    {
+      "step": "check-cohort-retry",
+      "exit": 0
+    },
+    {
+      "step": "stage-fixture",
+      "exit": 0
+    },
+    {
+      "step": "nested-spi-pairing",
+      "exit": 0
+    },
+    {
+      "step": "guest-install",
+      "exit": 0
+    },
+    {
+      "step": "installed-before",
+      "exit": 1
+    },
+    {
+      "step": "installed-before-reviewed",
+      "exit": 0
+    },
+    {
+      "step": "guest-start-before",
+      "exit": 0
+    },
+    {
+      "step": "wires-before-readonly-verification",
+      "exit": 0
+    },
+    {
+      "step": "wires-before",
+      "exit": 1
+    },
+    {
+      "step": "guest-stop-before-cold",
+      "exit": 0
+    },
+    {
+      "step": "guest-unpack-before-cold",
+      "exit": 0
+    },
+    {
+      "step": "orb-cold-stop",
+      "exit": 0
+    },
+    {
+      "step": "orb-cold-start",
+      "exit": 0
+    },
+    {
+      "step": "guest-configure-after-cold",
+      "exit": 1
+    },
+    {
+      "step": "fixture-disable-main-autostart",
+      "exit": 0
+    },
+    {
+      "step": "orb-recovery-stop",
+      "exit": 0
+    },
+    {
+      "step": "orb-recovery-start",
+      "exit": 0
+    },
+    {
+      "step": "guest-formal-configure",
+      "exit": 0
+    },
+    {
+      "step": "installed-after-strict",
+      "exit": 1
+    },
+    {
+      "step": "installed-after-reviewed",
+      "exit": 0
+    },
+    {
+      "step": "guest-start-after",
+      "exit": 0
+    },
+    {
+      "step": "wires-after-verified",
+      "exit": 0
+    },
+    {
+      "step": "duplicate-zip-lsof",
+      "exit": 1
+    },
+    {
+      "step": "main-final-runtime",
+      "exit": 0
+    },
+    {
+      "step": "guest-final-stop",
+      "exit": 0
+    },
+    {
+      "step": "wires-after",
+      "exit": 1
+    },
+    {
+      "step": "orb-final-stop",
+      "exit": 0
+    },
+    {
+      "step": "duplicate-zip-cleanup",
+      "exit": 0
+    }
+  ],
+  "cleanup": {
+    "removed": "source/kura/kura/distrib/kura-core/target/kura_6.0.0-SNAPSHOT_linux.zip",
+    "retainedSameInode": "cache/maven/org/eclipse/kura/gateway/6.0.0-SNAPSHOT/gateway-6.0.0-SNAPSHOT.zip",
+    "archiveSha256": "174ceb7af5394e6b1a17f157034b42a912d13a3220a493aab63b5556d2135003",
+    "logicalFileBytes": 204356867,
+    "targetAllocatedBytesBefore": 850571264,
+    "targetAllocatedBytesAfter": 632414208,
+    "targetAllocatedBytesDecrease": 218157056,
+    "hostAvailableBefore": 471040000000,
+    "hostAvailableAfter": 471040000000,
+    "hostAvailableDelta": 0
+  },
+  "localEvidenceDirectory": ".management-restart-20261201/wires-successor/evidence"
+}

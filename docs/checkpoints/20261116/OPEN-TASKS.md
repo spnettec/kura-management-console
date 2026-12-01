@@ -1,3 +1,9 @@
+## 2026-12-01 当前六组件首装与 Wires 后继同 Root 冷续配
+
+登记 18 仓 `heyoulin-kura` 当前源码。在新的 Debian 13 ARM64、Root `44:257` 隔离机器完成六组件正式 APT 首装，Agent 先于 Core。Wires 祖先 `ff26c25` 到后继 `78a8ddd` 通过 Debian 版本比较、一次 `iU` 解包和新 boot 的原 Root 一次配置。原 Agent 三个编号 `READY`、远程 OFF。合法 Main 加载当前 Wires REST，原合成 Timer→Logger 图再送达，注册表、快照及数据连续性核验通过，已正常停放。保留首次冷启动 Main 自启及配置前置检查退出的原记录。
+
+补父项 #3、#4、#9、#12，冻结 **0/12**。[现场说明](../20261201/wires-cold-resume.md)及[制品与退出码](../20261201/wires-cold-resume.json)。
+
 ## 2026-11-27 合并后源码四网关 E2E 一次跑通与 HTML 手册
 
 18 个仓库归一为 heyoulin-kura 后，从合并后的源码重新编译三个交付物（Core `56f59db2`：`kura/build-all.sh` 17 次 Maven 调用全部成功、195 个模块结果 0 失败；agent `3a713f5`；管理中心 `871f60f`），在清空的环境中由 `docs/e2e-scripts-20261126/00-run-all.sh` 一次跑完：12 步全部 OK，3 台 OrbStack（Debian 13）+ 1 台 Parallels（Ubuntu 26.04）网关全部 online=true 且 kuraAvailable=true，用时 18 分 25 秒。全部日志扫描错误类 0 行，警告类 20 行均出自第三方依赖包的维护脚本（setserial、chrony、ca-certificates）。证据与截图在 `docs/manual/evidence-e2e-20261127/`、`docs/manual/screenshots-e2e-20261127/`，手册为 `docs/manual/e2e-deployment-manual-20261127.html`（同目录有 `.pptx`）。
