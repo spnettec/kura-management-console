@@ -653,8 +653,28 @@ pub(crate) async fn serve() -> Result<()> {
         crate::tls_runtime::maintenance_web_config(&config)?,
     );
     files::publish_replace(&app.directory.join("access.token"), app.token.as_bytes())?;
-    axum_server::from_tcp_rustls(listener, tls)?
-        .serve(router.into_make_service())
-        .await?;
+    let handle = axum_server::Handle::new();
+    let mut terminate = tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate())?;
+    let server = axum_server::from_tcp_rustls(listener, tls)?
+        .handle(handle.clone())
+        .serve(router.into_make_service());
+    tokio::pin!(server);
+    let stopping = async {
+        tokio::select! {
+            interrupt = tokio::signal::ctrl_c() => interrupt,
+            _ = terminate.recv() => Ok(()),
+        }
+    };
+    tokio::select! {
+        result = &mut server => result?,
+        signal = stopping => {
+            signal?;
+            handle.graceful_shutdown(Some(Duration::from_secs(30)));
+            server.await?;
+            // An accepted restore also owns the operation lock after its
+            // HTTP response. Keep the installation lease through its receipt.
+            let _operation = app.operation.lock().await;
+        }
+    }
     Ok(())
 }
