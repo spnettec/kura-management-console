@@ -33,6 +33,7 @@ kura-management-console/
 ## 构建与运行
 
 中心停机维护期间可从独立 HTTPS 页面执行 [PostgreSQL 备份与恢复](docs/database-recovery.md)。
+中心与 Agent 的 Cargo 归档、来源校验和配对步骤见 [管理协议 crate 发行](docs/protocol-release.md)。
 
 ```bash
 # 服务端（Rust 1.95，见 rust-toolchain.toml）
