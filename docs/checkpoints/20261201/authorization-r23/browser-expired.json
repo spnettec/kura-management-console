@@ -1,0 +1,73 @@
+{
+  "ids": {
+    "preparationId": "341ecace-c9de-46f7-8bec-22ed38cd5ad4",
+    "verificationId": "bfee7263-ef77-431b-aa94-fecee14c445f",
+    "handoffId": "09e2fc62-5a83-4d7f-afc1-4b98eb6f05bc",
+    "publicationId": "00dd4195-18e5-4168-900e-b872efbef4e6",
+    "startOperationId": "197ccf88-5400-4483-9926-701b8eecfdf4"
+  },
+  "writerCount": 0,
+  "handoff": {
+    "cohortSha256": "84a68234e00973ad59447ef5f74c90cedee8c33d12f6957dd946ade3751b17ed",
+    "expiresAt": 1796126108,
+    "handoffId": "09e2fc62-5a83-4d7f-afc1-4b98eb6f05bc",
+    "historySha256": "83c49c11902cd8c8835e4b24063d0e7ece318630f253be8f697f41457ff18a78",
+    "issuedAt": 1796125208,
+    "mutationWindowOpen": false,
+    "operator": "admin",
+    "preparationId": "341ecace-c9de-46f7-8bec-22ed38cd5ad4",
+    "publicationId": "00dd4195-18e5-4168-900e-b872efbef4e6",
+    "ringSha256": "cf6415163d1b846d1633fa0800a2903890b574fba7146fde9fddf64714ab91a5",
+    "schema": 1,
+    "scope": "ORIGINAL_AUTHORIZATION_ONLY",
+    "startOperationId": "197ccf88-5400-4483-9926-701b8eecfdf4",
+    "startupAuthorized": false,
+    "state": "GRANT_RECORDED",
+    "verificationId": "bfee7263-ef77-431b-aa94-fecee14c445f"
+  },
+  "publication": {
+    "activeKeySha256": "3fc58712cc495f895bf787c68e96036a5320ff021867430a5801df77615782fe",
+    "operationId": "00dd4195-18e5-4168-900e-b872efbef4e6",
+    "publicationSha256": "aeef2740bef28454f879fd2dcbcde9c9c07092c174860b383f3e555ee861c06f",
+    "recoveryReceiptSha256": "33bc9e50ec0f938a3cea7ef72920d909d7d449adbb0c391fb937c7b8e19645ba",
+    "resultSource": "ROOT_ORIGINAL",
+    "state": "SUCCEEDED"
+  },
+  "start": {
+    "operationId": "197ccf88-5400-4483-9926-701b8eecfdf4",
+    "recoveryReceiptSha256": null,
+    "resultSource": "ROOT_ABSENCE",
+    "state": "NOT_RECORDED"
+  },
+  "senderIntents": {
+    "continue": false,
+    "publish": true,
+    "start": false
+  },
+  "allowed": {
+    "continue": false,
+    "publish": false,
+    "start": false
+  },
+  "completed": false,
+  "retired": false,
+  "denial": {
+    "command": "start",
+    "http": 400,
+    "error": "UNRESOLVED_OPERATION"
+  },
+  "renewalAllowed": true,
+  "startAuthorization": {
+    "handoffId": "09e2fc62-5a83-4d7f-afc1-4b98eb6f05bc",
+    "publicationId": "00dd4195-18e5-4168-900e-b872efbef4e6",
+    "publicationSha256": "aeef2740bef28454f879fd2dcbcde9c9c07092c174860b383f3e555ee861c06f",
+    "renewalAllowed": true,
+    "renewalOperationId": null,
+    "schema": 1,
+    "scope": "ORIGINAL_FIRST_START_ONLY",
+    "startOperationId": "197ccf88-5400-4483-9926-701b8eecfdf4",
+    "state": "START_LEASE_STATUS",
+    "windowOpen": false
+  },
+  "startRenewals": []
+}
