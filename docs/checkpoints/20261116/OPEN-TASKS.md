@@ -1,3 +1,7 @@
+## 2026-12-02 R53 实装 GWT 部署包与快照下载
+
+在独立 Debian 13 ARM64 以四份正式包实装 GWT、Deployment 和 Wires。Chrome 验证本地文件和 URL 安装、25 MiB 上限、竞争返回 429、三个实际 OSGi 包全部 ACTIVE、Wires 下载的 503 与恢复，以及指定 PID 的快照下载。四份 DEB、七个已装 JAR、合法 Main 和 Core READY 回执核对通过。测试 VM 已正常关机。补父项 #7、#12，完整累计 **3/12**。 [实装、失败复核和退出码](../20261201/gwt-file-boundaries-current.md)
+
 ## 2026-12-02 R52 Core JWT 实装与父项 #11 通过
 
 当前 ARM64 Core 正式安装后，实测 JWT 签发、续期、旧代撤销、改密、删除重建和并发控制。同 Root 冷启后两张仍未到期的旧刷新凭据都被拒绝，原签名证书与改后的口令保持，READY 验签通过。重核 18 仓来源、11 个官方及 CloudCat 独立已审查游标，按原冻结范围核证 #11；完整累计 **3/12**。隔离 VM 已关机。 [实装、源码游标和退出码](../20261201/core-jwt-family-current.md)

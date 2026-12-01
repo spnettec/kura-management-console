@@ -1,0 +1,51 @@
+Could not find or decode certificate from WORKSPACE/.management-restart-20261201/gwt-file-boundaries-r53/evidence/gwt-public-tls.pem
+node:internal/errors:985
+  const err = new Error(message);
+              ^
+
+Error: Command failed: openssl x509 -in WORKSPACE/.management-restart-20261201/gwt-file-boundaries-r53/evidence/gwt-public-tls.pem -pubkey -noout
+Could not find or decode certificate from WORKSPACE/.management-restart-20261201/gwt-file-boundaries-r53/evidence/gwt-public-tls.pem
+
+    at genericNodeError (node:internal/errors:985:15)
+    at wrappedFn (node:internal/errors:539:14)
+    at checkExecSyncError (node:child_process:925:11)
+    at execFileSync (node:child_process:961:15)
+    at file://WORKSPACE/.management-restart-20261201/gwt-file-boundaries-r53/control/gwt-file-matrix.mjs:15:19
+    at ModuleJob.run (node:internal/modules/esm/module_job:437:25)
+    at async node:internal/modules/esm/loader:639:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  status: 1,
+  signal: null,
+  output: [
+    null,
+    Buffer(0) [Uint8Array] [],
+    Buffer(160) [Uint8Array] [
+       67, 111, 117, 108, 100,  32, 110, 111, 116,  32, 102, 105,
+      110, 100,  32, 111, 114,  32, 100, 101,  99, 111, 100, 101,
+       32,  99, 101, 114, 116, 105, 102, 105,  99,  97, 116, 101,
+       32, 102, 114, 111, 109,  32,  47,  85, 115, 101, 114, 115,
+       47, 104, 101, 121, 111, 117, 108, 105, 110,  47, 105, 111,
+      116,  45, 107, 117, 114,  97,  45, 100, 101, 118, 101, 108,
+      111, 112,  47, 103, 105, 116,  47,  46, 109,  97, 110,  97,
+      103, 101, 109, 101, 110, 116,  45, 114, 101, 115, 116,  97,
+      114, 116,  45,  50,
+      ... 60 more items
+    ]
+  ],
+  pid: 90028,
+  stdout: Buffer(0) [Uint8Array] [],
+  stderr: Buffer(160) [Uint8Array] [
+     67, 111, 117, 108, 100,  32, 110, 111, 116,  32, 102, 105,
+    110, 100,  32, 111, 114,  32, 100, 101,  99, 111, 100, 101,
+     32,  99, 101, 114, 116, 105, 102, 105,  99,  97, 116, 101,
+     32, 102, 114, 111, 109,  32,  47,  85, 115, 101, 114, 115,
+     47, 104, 101, 121, 111, 117, 108, 105, 110,  47, 105, 111,
+    116,  45, 107, 117, 114,  97,  45, 100, 101, 118, 101, 108,
+    111, 112,  47, 103, 105, 116,  47,  46, 109,  97, 110,  97,
+    103, 101, 109, 101, 110, 116,  45, 114, 101, 115, 116,  97,
+    114, 116,  45,  50,
+    ... 60 more items
+  ]
+}
+
+Node.js v24.15.0
