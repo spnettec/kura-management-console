@@ -5,7 +5,7 @@ use anyhow::{Result,ensure};
 use std::{fs,path::Path};
 use uuid::Uuid;
 #[derive(Clone,Copy,Debug,PartialEq,Eq)]
-pub(crate) enum Kind{Serve,ServeMaintenance,ReadOnly,Maintenance,Offline,Database}
+pub(crate) enum Kind{Serve,ServeMaintenance,ReadOnly,Maintenance,Offline,Database,DatabaseRecovery}
 
 fn identifier(value:&str)->Result<()>{ensure!(crate::transfer::valid_identifier(value),"invalid identifier");Ok(())}
 fn uuid(value:&str)->Result<()>{ensure!(Uuid::parse_str(value).is_ok_and(|id|!id.is_nil()),"expected non-nil UUID");Ok(())}
@@ -22,6 +22,7 @@ pub(crate) fn validate(a:&[String])->Result<Kind>{
     let (arity,kind)=match name{
         "serve"=>(2,Kind::Serve),
         "serve-maintenance"=>(3,Kind::ServeMaintenance),
+        "serve-database-recovery"=>(2,Kind::DatabaseRecovery),
         "installation-status"|"installation-credential"|"installation-maintenance-check"=>(2,Kind::ReadOnly),
         "maintenance-status"=>(2,Kind::Maintenance),
         "maintenance-begin"|"maintenance-complete"=>(3,Kind::Maintenance),

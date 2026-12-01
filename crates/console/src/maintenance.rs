@@ -111,6 +111,14 @@ impl Gate {
         Ok(Permit{_file:file})
     }
 
+    pub(crate) fn enter_offline_database_recovery(&self) -> Result<Permit> {
+        let file = self.lock(true)?;
+        if self.status()?.is_some() {
+            return Err(Blocked::Frozen.into());
+        }
+        Ok(Permit { _file: file })
+    }
+
     /// An explicitly selected container generation may initialize its runtime
     /// under the original private fence. Only startup owns this exclusive lease;
     /// HTTP, gRPC and ordinary CLI writers still use enter() and remain blocked.

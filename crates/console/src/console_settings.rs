@@ -178,6 +178,7 @@ pub(crate) async fn connect_database(url: &str, saved: Option<&Loaded>) -> Resul
     // An advanced URL override must prove the existing installation identity
     // before any DDL or key binding touches the selected database.
     verify_database(&pool, saved).await?;
+    crate::database_recovery::verify_cutover(Path::new(&saved.settings.config.state_dir), &pool).await?;
     sqlx::migrate!("../../migrations").run(&pool).await?;
     Ok(pool)
 }

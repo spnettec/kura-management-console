@@ -19,7 +19,7 @@ RUN cargo build --release --workspace --locked --message-format=json
 
 FROM ubuntu:24.04
 RUN apt-get update \
- && apt-get install -y --no-install-recommends ca-certificates curl openssl util-linux \
+ && apt-get install -y --no-install-recommends ca-certificates curl openssl postgresql-client-16 util-linux \
  && rm -rf /var/lib/apt/lists/*
 RUN groupadd -r console && useradd -r -g console -d /var/lib/kura-management-console -s /usr/sbin/nologin console
 COPY --from=rust /build/target/release/yofc-management-console /usr/local/bin/yofc-management-console

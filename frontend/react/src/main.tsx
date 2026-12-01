@@ -18,6 +18,7 @@ import {
 import { Login } from "./features/access/Login";
 import { InitialSetup } from "./features/access/InitialSetup";
 import { Settings } from "./features/settings/Settings";
+import { DatabaseRecovery } from "./features/settings/DatabaseRecovery";
 import { ChangePassword } from "./features/access/ChangePassword";
 import { Gateways } from "./features/gateways/Gateways";
 import { Commands } from "./features/commands/Commands";
@@ -314,7 +315,8 @@ function TagRole({ role }: { role: string }) {
 createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <I18nProvider>
-        {location.pathname === "/setup" ? <InitialSetup /> : <App />}
+        {location.pathname === "/database-recovery" ? <DatabaseRecovery /> :
+          location.pathname === "/setup" ? <InitialSetup /> : <App />}
     </I18nProvider>
   </React.StrictMode>,
 );

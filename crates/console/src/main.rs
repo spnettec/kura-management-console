@@ -6,6 +6,7 @@ mod maintenance;
 mod cli;
 mod initial_setup;
 mod db;
+mod database_recovery;
 mod firewall_tasks;
 mod nm_tasks;
 mod imported_tasks;
@@ -132,6 +133,9 @@ async fn main() -> Result<()> {
         .init();
     let args: Vec<String> = env::args().collect();
     let command = cli::validate(&args)?;
+    if command == cli::Kind::DatabaseRecovery {
+        return database_recovery::serve().await;
+    }
     // Read-only host probes remain available while the coordinator owns the
     // exclusive lease. Validate every command before touching state or the DB.
     if command == cli::Kind::Maintenance {

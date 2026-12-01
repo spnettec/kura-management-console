@@ -64,14 +64,7 @@ pub fn prepare(state: &Path, old: &TaskCipher, new: &TaskCipher) -> Result<PathB
     retain(state, new)
 }
 
-pub async fn recover(pool: &PgPool, active: &Path, state: &Path) -> Result<TaskCipher> {
-    let bound: bool =
-        sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM mgmt_task_crypto WHERE singleton)")
-            .fetch_one(pool)
-            .await?;
-    if !bound {
-        return TaskCipher::load(active);
-    }
+fn candidates(active: &Path, state: &Path) -> Result<Vec<TaskCipher>> {
     let mut candidates = Vec::new();
     if let Ok(cipher) = TaskCipher::load(active) {
         candidates.push(cipher);
@@ -96,6 +89,22 @@ pub async fn recover(pool: &PgPool, active: &Path, state: &Path) -> Result<TaskC
             }
         }
     }
+    Ok(candidates)
+}
+
+pub(crate) fn has_retained_key(active: &Path, state: &Path, fingerprint: &str) -> Result<bool> {
+    Ok(candidates(active, state)?.iter().any(|cipher| cipher.fingerprint() == fingerprint))
+}
+
+pub async fn recover(pool: &PgPool, active: &Path, state: &Path) -> Result<TaskCipher> {
+    let bound: bool =
+        sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM mgmt_task_crypto WHERE singleton)")
+            .fetch_one(pool)
+            .await?;
+    if !bound {
+        return TaskCipher::load(active);
+    }
+    let mut candidates = candidates(active, state)?;
     let restore = state.join("pending/task-data.key");
     if restore.exists() {
         let cipher = TaskCipher::load(&restore)?;
