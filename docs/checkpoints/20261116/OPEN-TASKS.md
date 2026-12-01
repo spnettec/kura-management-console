@@ -4805,3 +4805,5 @@ R69 已初始化 Agent 跨六组件 Core 冷升级，原身份、远程关闭修
 R70 在新的 Debian ARM64 原 Root 上完成 R017 本机开关授权中断后的同号 Cockpit 补全，核对 UNKNOWN 到 APPLIED/READY。历史 inactive 导入、CSR 升级、TLS reload 和公开材料界面待验。仍为 3/12。[R70 原件](../20261201/r017-resume-r70/README.md)
 
 R71 中心 CSR 公开下载和签回上传、服务端证书暂存及同进程 TLS 生效通过。HTTPS、gRPC 两端口与原卷重启均核对证书，原操作 APPLIED。父项 #9 的历史 inactive 导入和 CSR 升级待核，仍为 3/12。[证书与回执](../20261201/tls-reload-r71/README.md)
+
+R72 正式 legacy-root-v1 前后代完成 inactive 冷升级，历史合成待签材料同钥续配通过，错误签回额外遗留私钥的问题已修复。历史操作的产品界面仍待核证，3/12。[R72 证据](../20261201/legacy-csr-r72/README.md)
