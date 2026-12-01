@@ -1,0 +1,64 @@
+Root 140:257 boot ef9ca98b-1be5-4469-9abb-0ef7c7ec8fe5
+active
+MainPID=908
+Uid:	995	995	995	995
+CapEff:	0000000000000400
+NoNewPrivs:	1
+/var/lib/kura-key-service/generations/fe56ee58-da06-411e-a706-8df68192936a/publication-recovery.json: OK
+/var/lib/kura-key-service/generations/fe56ee58-da06-411e-a706-8df68192936a/publication.json: OK
+/var/lib/kura-key-recovery/handoffs/e1a51c8e-aebe-42c4-b36c-c55bba572cf4/completed.json: OK
+/var/lib/kura-key-service/generation-current.json: OK
+/var/lib/kura-key-service/operations/7e312305-bb20-473c-bb70-3a77a758fca6.json: OK
+/var/lib/kura-key-service/operations/75855ff7-ba61-4711-9505-0d0db4e05f49.json: OK
+/var/lib/kura-generation-credentials/kura_encryption_keyring: OK
+/opt/eclipse/kura/user/snapshots/snapshot_1796120434893.xml: OK
+sha256 Fingerprint=9F:24:20:0F:E0:5B:85:CD:63:88:74:BE:32:D0:38:A2:62:24:C4:8C:5B:4B:28:A6:32:0D:5D:4F:1D:BF:94:50
+LISTEN 0      50                 *:443             *:*    users:(("java",pid=908,fd=141))
+gwt	302
+password-login	200
+xsrf	200
+wires-read	200
+{
+  "graph": {
+    "components": [
+      {
+        "inputPortCount": 0,
+        "outputPortCount": 1,
+        "pid": "kura.keys.r22.20261201.timer",
+        "renderingProperties": {
+          "inputPortNames": {},
+          "outputPortNames": {},
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "inputPortCount": 1,
+        "outputPortCount": 0,
+        "pid": "kura.keys.r22.20261201.logger",
+        "renderingProperties": {
+          "inputPortNames": {},
+          "outputPortNames": {},
+          "position": {
+            "x": 150,
+            "y": 0
+          }
+        }
+      }
+    ],
+    "wires": [
+      {
+        "emitter": "kura.keys.r22.20261201.timer",
+        "emitterPort": 0,
+        "receiver": "kura.keys.r22.20261201.logger",
+        "receiverPort": 0
+      }
+    ]
+  },
+  "loggerFactory": "org.eclipse.kura.wire.Logger",
+  "timerFactory": "org.eclipse.kura.wire.Timer",
+  "timerInterval": 2
+}
+2026-12-01T19:33:57,123 [WiresTimer_kura.keys.r22.20261201.timer_2070573721] INFO  o.e.k.i.w.l.Logger - Received WireEnvelope from org.eclipse.kura.wire.Timer-1796124832586-10

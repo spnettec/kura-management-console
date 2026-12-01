@@ -1,0 +1,7 @@
+/var/lib/kura-generation-credentials 0:0 700 140:32177
+ReadWritePaths=/etc/kura/credentials /var/lib/kura-key-service -/etc/systemd/system/kura.service.d /var/lib/kura-generation-credentials
+ProtectSystem=strict
+NoNewPrivileges=yes
+DropInPaths=/run/systemd/system/service.d/zzz-lxc-service.conf /etc/systemd/system/kura-key-service.service.d/zzzz-kura-container.conf
+/var/lib/kura-generation-credentials rw,nosuid,noatime
+/ ro,nosuid,noatime

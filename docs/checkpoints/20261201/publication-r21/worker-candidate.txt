@@ -1,0 +1,16 @@
+MainPID=16081
+ReadWritePaths=/etc/kura/credentials /var/lib/kura-key-service -/etc/systemd/system/kura.service.d
+ReadOnlyPaths=/opt/eclipse
+ProtectSystem=strict
+NoNewPrivileges=yes
+ActiveState=active
+DropInPaths=/run/systemd/system/service.d/zzz-lxc-service.conf /etc/systemd/system/kura-key-service.service.d/zzzz-kura-container.conf
+1 mnt:[4026532295]
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+NoNewPrivs:	0
+16081 mnt:[4026532726]
+CapEff:	0000000000000000
+CapBnd:	0000000000000000
+NoNewPrivs:	1
+/etc/kura/credentials shared,slave

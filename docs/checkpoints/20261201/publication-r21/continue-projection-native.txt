@@ -1,0 +1,11 @@
+MainPID=0
+ActiveState=inactive
+
+MainPID=16903
+ActiveState=active
+/ ro,nosuid,noatime shared,slave
+absent /var/lib/kura-generation-credentials
+absent /var/lib/kura-key-service/generation-current.json
+absent /var/lib/kura-key-service/generations/3df58f8f-4f71-4ec3-ac01-123a9e82e0d2/publication.json
+present /etc/kura/credentials/key-generations.json 0:0 600 32266
+present /etc/systemd/system/kura.service.d/40-kura-key-generations.conf 0:0 400 32267
