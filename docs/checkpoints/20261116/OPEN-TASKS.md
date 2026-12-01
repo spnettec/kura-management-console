@@ -1,3 +1,7 @@
+## 2026-12-02 R44 GWT 会话分配与 Core 上游核对
+
+GWT 本地 `7ae1817` 在凭据通过后分配会话。JDK 21 正式构建下 GWT 545 项、Core REST/watchdog 265 项测试通过。独立 Debian 13 ARM64 实装经 Chrome 核验匿名无会话、首次改密轮换会话及 Agent 本机状态读取。原盘冷启后 Core、非 root Agent 自启，READY 验签与原密码连续性通过。补父项 #3、#4、#7、#11、#12，完整累计 **2/12**。 [源流、制品、失败和复验](../20261201/core-gwt-session-current.md)
+
 ## 2026-12-02 R43 CloudCat 原配置迁移
 
 Cloud 本地 `82ea366` 适配 CloudEndpoint，保留原控制订阅语义及旧 CloudService 入口。正式包 437 项测试通过。独立 Debian 13 ARM64 在同 Root 冷续配，原配置、实装 API2/JAR、READY 与合法 Main 均核对。真实 Kapua 与 broker 覆盖双向转发、停用、旧过滤撤回、保留消息和旧入口。补父项 #4、#11、#12，累计 **2/12**。 [源流、制品和退出码](../20261201/cloudcat-endpoint-current.md)
