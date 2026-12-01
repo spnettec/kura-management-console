@@ -1,0 +1,24 @@
+result	PASS
+kura.service: Sent signal SIGSTOP to main process 3571 (java) on client request.
+kura.service: Watchdog timeout (limit 8.100000s)!
+kura.service: Failed with result 'watchdog'.
+kura.service: Scheduled restart job, restart counter is at 1.
+Started kura.service - Kura.
+Recovered MainPID=4640 original=3571 PID1 timestamps=390199727999,390202429072
+NotifyAccess=main
+MainPID=4640
+Result=success
+NRestarts=0
+ActiveState=active
+/etc/kura/credentials/kura_encryption_key: OK
+/etc/kura/credentials/provisioned.json: OK
+/opt/eclipse/kura/user/snapshots/snapshot_1796150674816.xml: OK
+/opt/eclipse/kura/plugins/3s/org.eclipse.kura.api-3.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/libexec/key-recovery/lib/org.eclipse.kura.api-3.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/plugins/3/org.eclipse.paho.client.mqttv3-1.2.5-yofc.1.jar: OK
+ii  kura-core 6.0.0+api2~git20261201184506.9b76757-1
+ii  kura-deployment 2.0.0+api2~git20261201150354.411256d-1
+ii  kura-management-agent 0.1.0~cohort20261201151032.96c493f-1
+ii  kura-management-ui 3.0.0+api2~git20261201172843.7ae1817-1
+ii  kura-networking 3.0.0~git20261201150401.3f065f7-1
+ii  kura-wires 3.0.0+api2~git20261201150418.78a8ddd-1

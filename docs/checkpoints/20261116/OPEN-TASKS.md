@@ -1,3 +1,7 @@
+## 2026-12-02 R48 Core Main 的 systemd watchdog
+
+Core 隔离提交 `9b76757599` 新增软件 watchdog。六包实装后按原号冷续配，正式 ARM64 制品通过八份前代及主单元配对审核。实机 PID 1 证实启用、关闭和单次超时后恢复 Main，原配置和写租约连续。Agent 按原 peer proof 拒绝新 Main 摘要，待独立现场经正式 companion update 补齐联验。父项累计 **2/12**。 [证据与下一步](../20261201/core-systemd-watchdog-current.md)
+
 ## 2026-12-02 R47 共享 Paho IPv6 TLS 和 WSS
 
 Core 本地 `9f6e625cc7` 构建共用 Paho `1.2.5-yofc.1`，Cloud 本地 `3fe51ee` 增补四项 IPv6 集成回归。正式 Core ARM64 绑定八份前代，原号冷续配验证 READY、合法 Main、Agent 自启及原数据。实际 Cloud/Sparkplug 通过 12 条 QoS 1 投递和 8 条 IP 证书拒绝。完整父项累计 **2/12**，本轮补 #3、#4、#11、#12。 [源码、制品与退出码](../20261201/paho-ipv6-current.md)

@@ -1,0 +1,22 @@
+kura.service
+MainPID=4640
+ActiveState=active
+UnitFileState=disabled
+/usr/lib/jvm/java-21-openjdk-arm64/bin/java
+Uid:	995	995	995	995
+CapEff:	0000000000000400
+NoNewPrivs:	1
+/run/kura-key-service/writers/lease.lock
+kura-management-agent-v2.service
+MainPID=0
+ActiveState=activating
+UnitFileState=enabled
+NetworkManager.service
+MainPID=192
+ActiveState=active
+UnitFileState=enabled
+/usr/sbin/NetworkManager
+Uid:	0	0	0	0
+CapEff:	00000000200534e2
+NoNewPrivs:	0
+mnt:[4026532290]
