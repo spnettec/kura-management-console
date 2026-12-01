@@ -1,0 +1,21 @@
+kura-core	6.0.0+api2~git20261201081239.fb6cf87-1	ii
+libsofthsm2	2.6.1-3	ii
+openjdk-21-jre-headless:arm64	21.0.13.1+2-1~deb13u1	ii
+softhsm2	2.6.1-3	ii
+MainPID=863
+User=kurad
+Group=kurad
+NoNewPrivileges=no
+Id=kura.service
+ActiveState=active
+InvocationID=30c810aaa3464763afac2ab7c549a52a
+Uid:	995	995	995	995
+Gid:	987	987	987	987
+CapEff:	0000000000000400
+NoNewPrivs:	1
+/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/plugins/4s/org.eclipse.kura.core.keystore-2.0.0-SNAPSHOT.jar: OK
+boot=65665068-e060-416f-a70a-85430751a583
+{"encryptedSnapshot": {"name": "snapshot_1796113529714.xml", "sha256": "6174dac5f3066462c3b1d342309276aef8e3dd89aa5413cd9744be4265e815fb"}, "testSeedPinReadableByMain": false}
+2026-12-01T16:25:01,078 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - PKCSR15Keystore....Done
+2026-12-01T16:27:49,274 [ConfigurationListener Event Queue] INFO  o.e.k.c.k.c.CRLStore - loaded CRL for CN=YOFC R15 isolated CRL acceptance CA
+2026-12-01T16:27:49,592 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - PKCSR15Keystore....Done

@@ -1,0 +1,318 @@
+{
+  "after-cold": {
+    "encryptedSnapshot": {
+      "name": "snapshot_1796113529714.xml",
+      "sha256": "6174dac5f3066462c3b1d342309276aef8e3dd89aa5413cd9744be4265e815fb"
+    },
+    "testSeedPinReadableByMain": false
+  },
+  "before-cold": {
+    "encryptedSnapshot": {
+      "name": "snapshot_1796113529714.xml",
+      "sha256": "6174dac5f3066462c3b1d342309276aef8e3dd89aa5413cd9744be4265e815fb"
+    },
+    "testSeedPinReadableByMain": false
+  },
+  "initialHandshakes": {
+    "TLSv1_2": {
+      "none": {
+        "outcome": "tls-alert",
+        "reason": "SSLV3_ALERT_HANDSHAKE_FAILURE"
+      },
+      "retained": {
+        "outcome": "http",
+        "protocol": "TLSv1.2",
+        "status": 404
+      },
+      "retired": {
+        "outcome": "http",
+        "protocol": "TLSv1.2",
+        "status": 404
+      },
+      "untrusted": {
+        "outcome": "tls-alert",
+        "reason": "SSLV3_ALERT_CERTIFICATE_UNKNOWN"
+      }
+    },
+    "TLSv1_3": {
+      "none": {
+        "outcome": "tls-alert",
+        "reason": "TLSV13_ALERT_CERTIFICATE_REQUIRED"
+      },
+      "retained": {
+        "outcome": "http",
+        "protocol": "TLSv1.3",
+        "status": 404
+      },
+      "retired": {
+        "outcome": "http",
+        "protocol": "TLSv1.3",
+        "status": 404
+      },
+      "untrusted": {
+        "outcome": "tls-alert",
+        "reason": "SSLV3_ALERT_CERTIFICATE_UNKNOWN"
+      }
+    },
+    "actualProviderFactory": "org.eclipse.kura.core.keystore.PKCS11KeystoreServiceImpl",
+    "boot": "b1153593-c921-42ee-8fde-9fde7fadfa28",
+    "cache": {
+      "bodies": {
+        "004fb2b103ffc343e732da34d1c75f697bcc028b5e929bd3ccb3800fa11c1618": "004fb2b103ffc343e732da34d1c75f697bcc028b5e929bd3ccb3800fa11c1618.crl"
+      },
+      "indexSha256": "31bdbd5ba633f0a1f1a73605bcb01ffc2c6399e49888e6e0faef05a196609d73"
+    },
+    "http": [
+      {
+        "method": "POST",
+        "path": "/services/session/v1/login/password",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/services/session/v1/xsrfToken",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/services/configuration/v2/configurableComponents/configurations/byPid",
+        "status": 200
+      }
+    ],
+    "main": {
+      "invocation": "66b4c491218d446480c5bb85022bebb2",
+      "noNewPrivs": 1,
+      "pid": 12793,
+      "ticks": 35595589,
+      "uid": 995
+    },
+    "mode": "configure-readback",
+    "revocationMode": "CRL_ONLY",
+    "root": "83:257",
+    "serverLeafSha256": "07bd2bb20f0695bc2e07c0b70b82383f2c77300a3919b326d27d213f5baf3fb7",
+    "softFail": false,
+    "tokenObjects": {
+      "caa02777-d5be-41fd-dd53-5b13ad53c796/2266639c-c7e1-ed5a-153f-ce8006847410.object": "9a275f1082bb84e542e128894779c586f639fc230dd0e8fedbe78bfe0085ea7f",
+      "caa02777-d5be-41fd-dd53-5b13ad53c796/4ea4fd9b-a775-31db-b974-47b1115eb46e.object": "9c085380322b63c9621bbe13f63d23f6a0c5311c5eade76ea172bd13ff72235f",
+      "caa02777-d5be-41fd-dd53-5b13ad53c796/c2d9ccaa-5107-2719-b6ed-2d9a03074468.object": "4a82cd60fea49076559b7c1e893fb446a43f326e6d6833d4147356e5c7f0a52c"
+    }
+  },
+  "offlineSameRootColdStart": {
+    "TLSv1_2": {
+      "none": {
+        "outcome": "tls-alert",
+        "reason": "SSLV3_ALERT_HANDSHAKE_FAILURE"
+      },
+      "retained": {
+        "outcome": "http",
+        "protocol": "TLSv1.2",
+        "status": 404
+      },
+      "retired": {
+        "outcome": "tls-alert",
+        "reason": "SSLV3_ALERT_CERTIFICATE_UNKNOWN"
+      },
+      "untrusted": {
+        "outcome": "tls-alert",
+        "reason": "SSLV3_ALERT_CERTIFICATE_UNKNOWN"
+      }
+    },
+    "TLSv1_3": {
+      "none": {
+        "outcome": "tls-alert",
+        "reason": "TLSV13_ALERT_CERTIFICATE_REQUIRED"
+      },
+      "retained": {
+        "outcome": "http",
+        "protocol": "TLSv1.3",
+        "status": 404
+      },
+      "retired": {
+        "outcome": "tls-alert",
+        "reason": "SSLV3_ALERT_CERTIFICATE_UNKNOWN"
+      },
+      "untrusted": {
+        "outcome": "tls-alert",
+        "reason": "SSLV3_ALERT_CERTIFICATE_UNKNOWN"
+      }
+    },
+    "boot": "65665068-e060-416f-a70a-85430751a583",
+    "cache": {
+      "bodies": {
+        "3c9e85b41a25dfbcb2335d61b842723de98f51e63c62f0ecf768373594549456": "3c9e85b41a25dfbcb2335d61b842723de98f51e63c62f0ecf768373594549456.crl"
+      },
+      "indexSha256": "998f2b599161109500f67f867cd27393126790c7ad4cc5d94940c22967eab9e2"
+    },
+    "http": [],
+    "main": {
+      "invocation": "30c810aaa3464763afac2ab7c549a52a",
+      "noNewPrivs": 1,
+      "pid": 863,
+      "ticks": 35617473,
+      "uid": 995
+    },
+    "mode": "cold",
+    "root": "83:257",
+    "serverLeafSha256": "07bd2bb20f0695bc2e07c0b70b82383f2c77300a3919b326d27d213f5baf3fb7",
+    "sourceOffline": true,
+    "tokenObjects": {
+      "caa02777-d5be-41fd-dd53-5b13ad53c796/2266639c-c7e1-ed5a-153f-ce8006847410.object": "9a275f1082bb84e542e128894779c586f639fc230dd0e8fedbe78bfe0085ea7f",
+      "caa02777-d5be-41fd-dd53-5b13ad53c796/4ea4fd9b-a775-31db-b974-47b1115eb46e.object": "9c085380322b63c9621bbe13f63d23f6a0c5311c5eade76ea172bd13ff72235f",
+      "caa02777-d5be-41fd-dd53-5b13ad53c796/c2d9ccaa-5107-2719-b6ed-2d9a03074468.object": "4a82cd60fea49076559b7c1e893fb446a43f326e6d6833d4147356e5c7f0a52c"
+    }
+  },
+  "rollbackRejected": {
+    "boot": "b1153593-c921-42ee-8fde-9fde7fadfa28",
+    "cache": {
+      "bodies": {
+        "3c9e85b41a25dfbcb2335d61b842723de98f51e63c62f0ecf768373594549456": "3c9e85b41a25dfbcb2335d61b842723de98f51e63c62f0ecf768373594549456.crl"
+      },
+      "indexSha256": "998f2b599161109500f67f867cd27393126790c7ad4cc5d94940c22967eab9e2"
+    },
+    "http": [],
+    "main": {
+      "invocation": "66b4c491218d446480c5bb85022bebb2",
+      "noNewPrivs": 1,
+      "pid": 12793,
+      "ticks": 35595589,
+      "uid": 995
+    },
+    "mode": "rollback",
+    "olderSignedCrlSha256": "004fb2b103ffc343e732da34d1c75f697bcc028b5e929bd3ccb3800fa11c1618",
+    "retained": {
+      "outcome": "http",
+      "protocol": "TLSv1.2",
+      "status": 404
+    },
+    "retired": {
+      "outcome": "tls-alert",
+      "reason": "SSLV3_ALERT_CERTIFICATE_UNKNOWN"
+    },
+    "root": "83:257",
+    "serverLeafSha256": "07bd2bb20f0695bc2e07c0b70b82383f2c77300a3919b326d27d213f5baf3fb7",
+    "sourceRequestCountAfter": 6,
+    "sourceRequestCountBefore": 5,
+    "tokenObjects": {
+      "caa02777-d5be-41fd-dd53-5b13ad53c796/2266639c-c7e1-ed5a-153f-ce8006847410.object": "9a275f1082bb84e542e128894779c586f639fc230dd0e8fedbe78bfe0085ea7f",
+      "caa02777-d5be-41fd-dd53-5b13ad53c796/4ea4fd9b-a775-31db-b974-47b1115eb46e.object": "9c085380322b63c9621bbe13f63d23f6a0c5311c5eade76ea172bd13ff72235f",
+      "caa02777-d5be-41fd-dd53-5b13ad53c796/c2d9ccaa-5107-2719-b6ed-2d9a03074468.object": "4a82cd60fea49076559b7c1e893fb446a43f326e6d6833d4147356e5c7f0a52c"
+    }
+  },
+  "selectedProvider": {
+    "actualProviderFactory": "org.eclipse.kura.core.keystore.PKCS11KeystoreServiceImpl",
+    "boot": "b1153593-c921-42ee-8fde-9fde7fadfa28",
+    "fileServerLeafSha256": "607f18a612fd25cc5ccae20fa4b10c8b02688b790d87f0659d86a7e0d6a4261c",
+    "http": [
+      {
+        "method": "POST",
+        "path": "/services/session/v1/login/password",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/services/session/v1/xsrfToken",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/services/keystores/v1/entries?keystoreServicePid=PKCSR15Keystore",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/services/configuration/v2/configurableComponents/configurations/byPid",
+        "status": 200
+      }
+    ],
+    "httpsSelectionCurlExit": 52,
+    "initialCache": {
+      "bodies": {
+        "004fb2b103ffc343e732da34d1c75f697bcc028b5e929bd3ccb3800fa11c1618": "004fb2b103ffc343e732da34d1c75f697bcc028b5e929bd3ccb3800fa11c1618.crl"
+      },
+      "indexSha256": "31bdbd5ba633f0a1f1a73605bcb01ffc2c6399e49888e6e0faef05a196609d73"
+    },
+    "main": {
+      "invocation": "66b4c491218d446480c5bb85022bebb2",
+      "noNewPrivs": 1,
+      "pid": 12793,
+      "ticks": 35595589,
+      "uid": 995
+    },
+    "mode": "configure",
+    "protectedSnapshotId": "snapshot_1796113500933",
+    "root": "83:257",
+    "serverLeafSha256": "07bd2bb20f0695bc2e07c0b70b82383f2c77300a3919b326d27d213f5baf3fb7",
+    "slot": 760465302,
+    "tokenObjects": {
+      "caa02777-d5be-41fd-dd53-5b13ad53c796/2266639c-c7e1-ed5a-153f-ce8006847410.object": "9a275f1082bb84e542e128894779c586f639fc230dd0e8fedbe78bfe0085ea7f",
+      "caa02777-d5be-41fd-dd53-5b13ad53c796/4ea4fd9b-a775-31db-b974-47b1115eb46e.object": "9c085380322b63c9621bbe13f63d23f6a0c5311c5eade76ea172bd13ff72235f",
+      "caa02777-d5be-41fd-dd53-5b13ad53c796/c2d9ccaa-5107-2719-b6ed-2d9a03074468.object": "4a82cd60fea49076559b7c1e893fb446a43f326e6d6833d4147356e5c7f0a52c"
+    },
+    "tokenPrivateKeyExportable": false
+  },
+  "updated": {
+    "boot": "b1153593-c921-42ee-8fde-9fde7fadfa28",
+    "cache": {
+      "bodies": {
+        "3c9e85b41a25dfbcb2335d61b842723de98f51e63c62f0ecf768373594549456": "3c9e85b41a25dfbcb2335d61b842723de98f51e63c62f0ecf768373594549456.crl"
+      },
+      "indexSha256": "998f2b599161109500f67f867cd27393126790c7ad4cc5d94940c22967eab9e2"
+    },
+    "handshakes": {
+      "TLSv1_2": {
+        "none": {
+          "outcome": "tls-alert",
+          "reason": "SSLV3_ALERT_HANDSHAKE_FAILURE"
+        },
+        "retained": {
+          "outcome": "http",
+          "protocol": "TLSv1.2",
+          "status": 404
+        },
+        "retired": {
+          "outcome": "tls-alert",
+          "reason": "SSLV3_ALERT_CERTIFICATE_UNKNOWN"
+        },
+        "untrusted": {
+          "outcome": "tls-alert",
+          "reason": "SSLV3_ALERT_CERTIFICATE_UNKNOWN"
+        }
+      },
+      "TLSv1_3": {
+        "none": {
+          "outcome": "tls-alert",
+          "reason": "TLSV13_ALERT_CERTIFICATE_REQUIRED"
+        },
+        "retained": {
+          "outcome": "http",
+          "protocol": "TLSv1.3",
+          "status": 404
+        },
+        "retired": {
+          "outcome": "tls-alert",
+          "reason": "SSLV3_ALERT_CERTIFICATE_UNKNOWN"
+        },
+        "untrusted": {
+          "outcome": "tls-alert",
+          "reason": "SSLV3_ALERT_CERTIFICATE_UNKNOWN"
+        }
+      }
+    },
+    "http": [],
+    "main": {
+      "invocation": "66b4c491218d446480c5bb85022bebb2",
+      "noNewPrivs": 1,
+      "pid": 12793,
+      "ticks": 35595589,
+      "uid": 995
+    },
+    "mode": "updated",
+    "root": "83:257",
+    "serverLeafSha256": "07bd2bb20f0695bc2e07c0b70b82383f2c77300a3919b326d27d213f5baf3fb7",
+    "tokenObjects": {
+      "caa02777-d5be-41fd-dd53-5b13ad53c796/2266639c-c7e1-ed5a-153f-ce8006847410.object": "9a275f1082bb84e542e128894779c586f639fc230dd0e8fedbe78bfe0085ea7f",
+      "caa02777-d5be-41fd-dd53-5b13ad53c796/4ea4fd9b-a775-31db-b974-47b1115eb46e.object": "9c085380322b63c9621bbe13f63d23f6a0c5311c5eade76ea172bd13ff72235f",
+      "caa02777-d5be-41fd-dd53-5b13ad53c796/c2d9ccaa-5107-2719-b6ed-2d9a03074468.object": "4a82cd60fea49076559b7c1e893fb446a43f326e6d6833d4147356e5c7f0a52c"
+    }
+  }
+}

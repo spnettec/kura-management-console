@@ -19,4 +19,4 @@ JDK 21.0.13.1、Maven 3.10.2，隔离 Maven 缓存。按现行构建顺序在登
 - JDK keystore 115 项全部通过，含回环 CRL 集成 14 项。新增用例核对重载前待写缓存被持久化、已分发的 CertStore 立即遵循选项、切回兼容策略仍能读原件。原测试夹具改为断言实际 CRL 执行器已由服务停掉。PKCS11 本轮通过源码测试，实装只覆盖 FILE Provider。 [测试汇总](upstream-r14/keystore-test-summary.txt)
 - 首次传输留下 macOS 文件元数据，按七个实际文件核验后补装缺少的 Python。Jetty 修改配置时重建正在响应的 HTTPS connector，原 PUT 的 curl 为 52。随后在原 Main 上只读核对实际配置及缓存，通过冷启动核证持久化。观察器按 Python 3.13 严格 CA 模式验证产品自签名叶时失败，改为校验并逐字节固定该叶证书。首份输出还因 JSON 同时使用字符串和空键而截断，保留原件后修正输出。最终未重放 Jetty 配置 PUT。 [命令退出码](upstream-r14/exit-codes.tsv)
 - 仅删除可从同次发行 ZIP 重建、无打开文件的解包暂存目录。工作目录计量减少 212,940 KiB，宿主同次 `df -k` 可用量变化为 0 KiB。保留正式包、签发原件、候选源码、缓存、日志和本轮 VM。 [清理测量](upstream-r14/disk-cleanup.tsv)
-- 继续核对当前版本 PKCS11 实装、Jetty 配置响应在 connector 重建时的处理、Camel 后续逻辑移植和整组发行门禁。 [同机私有原件](../../../../.management-restart-20261201/crl-r14/)
+- 当前版本的 PKCS#11 已完成[独立实装](pkcs11-crl-current.md)。继续核对 Jetty 配置响应在 connector 重建时的处理、Camel 后续逻辑移植和整组发行门禁。 [同机私有原件](../../../../.management-restart-20261201/crl-r14/)

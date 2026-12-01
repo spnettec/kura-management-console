@@ -1,0 +1,19 @@
+kura-core	6.0.0+api2~git20261201081239.fb6cf87-1	ii
+libsofthsm2	2.6.1-3	ii
+openjdk-21-jre-headless:arm64	21.0.13.1+2-1~deb13u1	ii
+softhsm2	2.6.1-3	ii
+MainPID=12793
+User=kurad
+Group=kurad
+NoNewPrivileges=no
+Id=kura.service
+ActiveState=active
+InvocationID=66b4c491218d446480c5bb85022bebb2
+Uid:	995	995	995	995
+Gid:	987	987	987	987
+CapEff:	0000000000000400
+NoNewPrivs:	1
+/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/plugins/4s/org.eclipse.kura.core.keystore-2.0.0-SNAPSHOT.jar: OK
+boot=b1153593-c921-42ee-8fde-9fde7fadfa28
+{"encryptedSnapshot": {"name": "snapshot_1796113529714.xml", "sha256": "6174dac5f3066462c3b1d342309276aef8e3dd89aa5413cd9744be4265e815fb"}, "testSeedPinReadableByMain": false}
+2026-12-01T16:27:36,045 [CRLManager-update] WARN  o.e.k.c.k.c.CRLManager - CRL verification failed: the CRL downloaded from [http://127.0.0.1:18072/clients.crl] is older than the stored one
