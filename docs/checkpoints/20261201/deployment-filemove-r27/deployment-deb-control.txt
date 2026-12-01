@@ -1,0 +1,13 @@
+Package: kura-deployment
+Version: 2.0.0+api2~git20261201114423.be44884-1
+Section: admin
+Priority: optional
+Architecture: all
+Depends: kura-core (>= 6.0.0~), kura-core (<< 7.0.0~), util-linux, python3
+Pre-Depends: kura-core-osgi-api2
+Conflicts: kura-core (<< 6.0.0+api2~)
+Installed-Size: 334
+Maintainer: Eclipse Kura Developers <kura-dev@eclipse.org>
+Description: Kura addon for Deployment package
+  This add-on provides support for the installation and management of the deployment packages.
+Homepage: https://eclipse-kura.github.io/kura/latest/deployment-service/

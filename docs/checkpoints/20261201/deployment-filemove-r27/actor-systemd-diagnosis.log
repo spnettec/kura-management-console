@@ -1,0 +1,33 @@
+MainPID=15241
+ExecMainPID=15241
+ControlGroup=/system.slice/kura-filemove.service
+CapabilityBoundingSet=
+AmbientCapabilities=
+NoNewPrivileges=no
+FragmentPath=/usr/lib/systemd/system/kura-filemove.service
+DropInPaths=/run/systemd/system/service.d/zzz-lxc-service.conf
+NeedDaemonReload=no
+/usr/bin/python3.13
+/usr/bin/python3 -I -B /usr/libexec/kura-filemove/broker.py serve
+Name:	python3
+Uid:	0	0	0	0
+CapInh:	0000000000000000
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	0000000000000000
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+Seccomp:	2
+# /usr/lib/systemd/system/kura-filemove.service
+ExecStart=/usr/bin/python3 -I -B /usr/libexec/kura-filemove/broker.py serve
+NoNewPrivileges=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+# /run/systemd/system/service.d/zzz-lxc-service.conf
+NoNewPrivileges=no
+NoNewPrivileges=no
+DropInPaths=/usr/lib/systemd/system/kura.service.d/kura-networking.conf /run/systemd/system/service.d/zzz-lxc-service.conf
+control prctl: NoNewPrivs:	1
+systemd 257 (257.13-1~deb13u1)
++PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +SYSVINIT +LIBARCHIVE
+Started kura-filemove.service - YOFC Kura protected FileMove actor.

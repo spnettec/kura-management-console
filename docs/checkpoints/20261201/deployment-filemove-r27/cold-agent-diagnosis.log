@@ -1,0 +1,19 @@
+MainPID=0
+Result=success
+LoadState=loaded
+ActiveState=inactive
+SubState=dead
+FragmentPath=/usr/lib/systemd/system/kura-management-agent-v2.service
+DropInPaths=/run/systemd/system/service.d/zzz-lxc-service.conf
+UnitFileState=disabled
+ConditionResult=no
+AssertResult=no
+ActiveState=active
+FragmentPath=/usr/lib/systemd/system/kura-management-agent-enrollment.socket
+UnitFileState=enabled
+
+ActiveState=active
+FragmentPath=/usr/lib/systemd/system/kura-management-enrollment-reader.socket
+UnitFileState=enabled
+a36a3a2d429b0976a6285d335de01a20b87eaf2066caf650e37b8438edc6cd4f  /var/lib/kura-package-configure/1a5c2aa9-6297-4aa0-ba80-6579d6242cec/ready.json
+recovery HTTPS 200

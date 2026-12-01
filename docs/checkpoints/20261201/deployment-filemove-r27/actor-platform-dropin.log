@@ -1,0 +1,24 @@
+[Service]
+ProcSubset=all
+ProtectProc=default
+ProtectControlGroups=no
+ProtectKernelTunables=no
+NoNewPrivileges=no
+LoadCredential=
+PrivateNetwork=no
+ImportCredential=
+ProtectHome=no
+ProtectSystem=no
+PrivateDevices=no
+PrivateTmp=no
+ProtectKernelLogs=no
+ProtectKernelModules=no
+ReadWritePaths=
+ReadOnlyPaths=
+ReadWritePaths=
+InaccessiblePaths=-/etc/kura -/var/lib/kura-key-service -/var/lib/kura-key-recovery -/var/lib/kura-clock-broker -/var/lib/kura-reboot-broker -/var/lib/kura-management-agent -/var/lib/kura-management-agent-native -/run/kura-key-service -/opt/eclipse/kura
+PrivateTmp=no
+PrivateDevices=no
+ProtectHome=no
+ProtectSystem=no
+NoNewPrivileges=no

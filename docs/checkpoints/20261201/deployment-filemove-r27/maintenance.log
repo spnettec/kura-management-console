@@ -1,0 +1,111 @@
+Six-package first install
+kura-core.deb: OK
+kura-deployment.deb: OK
+kura-management-agent.deb: OK
+kura-management-ui.deb: OK
+kura-networking.deb: OK
+kura-wires.deb: OK
+/opt/eclipse/kura/siblings/deployment/4s/org.eclipse.kura.core.deployment-2.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/siblings/deployment/5s/org.eclipse.kura.hook.file.move.provider-2.0.0-SNAPSHOT.jar: OK
+/usr/libexec/kura-filemove/broker.py: OK
+/usr/libexec/kura-filemove/main_maintenance.py: OK
+/usr/lib/systemd/system/kura-filemove.socket: OK
+/usr/lib/systemd/system/kura-filemove.service: OK
+kura-core	6.0.0+api2~git20261201115417.6abcb4f-1	installed
+kura-deployment	2.0.0+api2~git20261201114423.be44884-1	installed
+kura-management-agent	0.1.0~cohort20261201115414.96c493f-1	installed
+kura-management-ui	3.0.0+api2~git20261201114632.6e78516-1	installed
+kura-networking	3.0.0~git20261201114434.3f065f7-1	installed
+kura-wires	3.0.0+api2~git20261201114458.78a8ddd-1	installed
+/opt/eclipse/kura/bin/gen_config_ini.sh: OK
+/usr/share/kura-management-agent/java/org.eclipse.kura.management.bridge.jar: OK
+/opt/eclipse/kura/plugins/3s/org.eclipse.kura.api-3.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/libexec/key-recovery/lib/org.eclipse.kura.api-3.0.0-SNAPSHOT.jar: OK
+/usr/bin/yofc-management-agent: OK
+/opt/eclipse/kura/libexec/key-backup/manifest.json: OK
+recovery HTTPS 200
+openjdk version "21.0.13.1" 2026-11-17
+
+dispatch
+stage=dispatch boot=c65f00fc-e682-41e3-b18f-a6302ed02cfd Root=1048636:257 job=27486596220455
+active
+APPROVED
+legal Main PID 14921
+YOFC_R27 FILEMOVE_PROVIDER org.eclipse.kura.hook.file.move.provider pid=14921
+
+remove
+stage=remove boot=c65f00fc-e682-41e3-b18f-a6302ed02cfd Root=1048636:257 job=27486596220455
+(Reading database ... 24511 files and directories currently installed.)
+Removing kura-deployment (2.0.0+api2~git20261201114423.be44884-1) ...
+Removed '/etc/systemd/system/sockets.target.wants/kura-filemove.socket'.
+Processing triggers for kura-core (6.0.0+api2~git20261201115417.6abcb4f-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Main after remove=inactive
+
+purge
+stage=purge boot=c65f00fc-e682-41e3-b18f-a6302ed02cfd Root=1048636:257 job=27486596220455
+(Reading database ... 24495 files and directories currently installed.)
+Purging configuration files for kura-deployment (2.0.0+api2~git20261201114423.be44884-1) ...
+{"type":"s","data":["75246d31143b16a4c14933ac6b0eca81"]}
+
+cold-unpack
+stage=cold-unpack boot=c2c96656-fedb-4f9d-b329-f5e4b69587bf Root=1048636:257 job=27486596220455
+{"type":"s","data":["95c889edf8d7a69a0669a1bd6b0ecb64"]}
+kura-deployment.deb: OK
+Selecting previously unselected package kura-deployment.
+(Reading database ... 24497 files and directories currently installed.)
+Preparing to unpack .../yofc-r27/kura-deployment.deb ...
+Unpacking kura-deployment (2.0.0+api2~git20261201114423.be44884-1) ...
+Processing triggers for kura-core (6.0.0+api2~git20261201115417.6abcb4f-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+
+cold-configure
+stage=cold-configure boot=c2c96656-fedb-4f9d-b329-f5e4b69587bf Root=1048636:257 job=27486596220455
+Setting up kura-deployment (2.0.0+api2~git20261201114423.be44884-1) ...
+Installing Kura Deployment addon...
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-filemove.socket' -> '/usr/lib/systemd/system/kura-filemove.socket'.
+Kura Deployment addon installation completed.
+deployment
+/opt/eclipse/kura/siblings/deployment/4s/org.eclipse.kura.core.deployment-2.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/siblings/deployment/5s/org.eclipse.kura.hook.file.move.provider-2.0.0-SNAPSHOT.jar: OK
+/usr/libexec/kura-filemove/broker.py: OK
+/usr/libexec/kura-filemove/main_maintenance.py: OK
+/usr/lib/systemd/system/kura-filemove.socket: OK
+/usr/lib/systemd/system/kura-filemove.service: OK
+legal Main PID 1793
+YOFC_R27 FILEMOVE_PROVIDER org.eclipse.kura.hook.file.move.provider pid=1793
+active
+inactive
+active
+
+agent-enable
+AGENT_REMOTE_ENABLED=0
+[5/5] enable the local agent at boot and start Kura
+Created symlink '/etc/systemd/system/multi-user.target.wants/kura-management-agent-v2.service' → '/usr/lib/systemd/system/kura-management-agent-v2.service'.
+active
+active
+== install done ==
+
+agent-boot-verify
+Root=1048636:257 boot=d90173dd-ab5f-433d-b646-ca65d0db4792
+/etc/kura-management-agent-runtime/agent.env: OK
+AGENT_REMOTE_ENABLED=0
+enabled
+active
+active
+MainPID=1015
+ActiveState=active
+UnitFileState=enabled
+InvocationID=06ee258939be46839ad1199c27daf911
+Uid:	500	500	500	500
+CapEff:	0000000000000000
+NoNewPrivs:	1
+
+Existing source tests on Linux ARM64
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.019s
+
+OK
