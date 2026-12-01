@@ -7,7 +7,7 @@
 | 仓库及上游提交 | 本轮处置 |
 | --- | --- |
 | Core `2646463f9e` | 移植保留量最小为 2，允许数字周围空白。配置服务同时为替代 `SystemService` 守住下限，每次修剪先保留最新项，即使旧文件删除失败。保留 seed 语义。Core 本地 `e7ed828cdf`。 |
-| Core `9a2e30bfed` | CRL 生命周期、同步和校验涉及 18 个文件。待与现行 Core 的实际 keystore、TLS 和持久组件生命周期一起验收。 |
+| Core `9a2e30bfed` | 现行 Core 本地 `fb6cf875e9` 适配生命周期、同步与验签。文件型 Keystore 已通过在线吊销、旧签名列表拒绝及同 Root 离线冷启。 [当前核证](crl-lifecycle-current.md) |
 | Core `08131ff947`、`27784a21bf`、`4677319cf0`、`92f9fbb27b` | 保留现有格式及 Maven 入口。上游 Spotless 配置涉及 46 个 XML，格式化提交涉及 1,385 个 Java 和 97 个 XML。保留本仓现有 `CONTRIBUTING.md` 和 `SECURITY.md`，格式提交对应的 blame 项随格式变更一起处置。 |
 | Camel `bad6105` | 42 文件的 `CloudService` 替换，跨越 Camel 工厂、命名端点、消费者接收、缓存和测试。当前索引仍有相应 CloudService 实现和消费者，后续按 YOFC 的 CloudService 合同逐路径适配。 |
 | Deployment `ecb31c2` | 已适配诊断边界。安装提交、云下载和 REST 安装失败记录阶段及错误类型，下载地址继续供原任务相关性使用。携带地址凭据的下载仍需单独核对 TLS 及重定向合同。Deployment 本地 `be44884`。 |
@@ -48,4 +48,4 @@ Core Debian 打包首轮无法连接 Docker，第二轮编译了 ARM64 helper �
 
 只清理已完成且无消费者的基线 Maven 副本。该副本计量 `17,333,684 KiB`，本轮目录总计量减少 `17,348,224 KiB`，宿主同次 `df -k` 可用量增加 `30,600 KiB`。原基线 Maven、复验证据、四个 deb、11 个 NuGet 包和本轮 VM 均保留。 [私有原件](../../../../.management-restart-20261201/upstream-r13/) · [清理测量](upstream-r13/disk-cleanup.tsv)
 
-继续完成 CRL 和 Camel 的现行合同验证、Deployment 地址凭据的正式传输边界、旧台账的 shared SLMP 后继逻辑组及候选正式发行。.NET S7 本地移植和旧 Java 祖先审查分别记录源流。原有三类外部延期口径沿用。
+继续完成 CRL 的 PKCS11 实装及 Camel 的现行合同验证、Deployment 地址凭据的正式传输边界、旧台账的 shared SLMP 后继逻辑组及候选正式发行。.NET S7 本地移植和旧 Java 祖先审查分别记录源流。原有三类外部延期口径沿用。

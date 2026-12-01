@@ -1,0 +1,206 @@
+{
+  "initial": {
+    "actualKeystoreProvider": "org.eclipse.kura.core.keystore.FilesystemKeystoreServiceImpl",
+    "boot": "4e6ba6cb-d84e-43fd-9df5-cbf4774bf18e",
+    "cache": {
+      "bodies": {
+        "aad18cf454d6b180f766bc5f4db89ff22f8ca2e8179f7b8d01e0877d6d9721fc": "aad18cf454d6b180f766bc5f4db89ff22f8ca2e8179f7b8d01e0877d6d9721fc.crl"
+      },
+      "indexSha256": "642d9f125e5b915e6d41a66bc34612cfdbfa9d923f805735e5e966d1a88b6068"
+    },
+    "configReadback": {
+      "crlVerificationDefault": true,
+      "revocation": "CRL_ONLY",
+      "softFail": false
+    },
+    "http": [
+      {
+        "method": "POST",
+        "path": "/services/session/v1/login/password",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/services/session/v1/xsrfToken",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/services/keystores/v1/entries/entry?keystoreServicePid=HttpsKeystore&alias=crl-r14-external-ca",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/services/configuration/v2/configurableComponents/configurations/byPid",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/services/configuration/v2/configurableComponents/configurations/byPid",
+        "status": 200
+      }
+    ],
+    "main": {
+      "invocation": "fbff36acea0a4ee29ffeb13bbcb4b206",
+      "noNewPrivs": 1,
+      "pid": 12416,
+      "ticks": 35543017,
+      "uid": 995
+    },
+    "mode": "configure",
+    "priorPutCurlExit": 52,
+    "root": "79:257",
+    "serverLeafSha256": "13bb8b6239b0c7f94981a56bd7daa0b6553b28869ed9f2d4387c2ce7c037e736",
+    "tls12": {
+      "none": {
+        "outcome": "tls-alert",
+        "reason": "SSLV3_ALERT_HANDSHAKE_FAILURE"
+      },
+      "retained": {
+        "outcome": "http",
+        "protocol": "TLSv1.2",
+        "status": 404
+      },
+      "retired": {
+        "outcome": "http",
+        "protocol": "TLSv1.2",
+        "status": 404
+      }
+    }
+  },
+  "offlineSameRootColdStart": {
+    "TLSv1_2": {
+      "none": {
+        "outcome": "tls-alert",
+        "reason": "SSLV3_ALERT_HANDSHAKE_FAILURE"
+      },
+      "retained": {
+        "outcome": "http",
+        "protocol": "TLSv1.2",
+        "status": 404
+      },
+      "retired": {
+        "outcome": "tls-alert",
+        "reason": "SSLV3_ALERT_CERTIFICATE_UNKNOWN"
+      }
+    },
+    "TLSv1_3": {
+      "none": {
+        "outcome": "tls-alert",
+        "reason": "TLSV13_ALERT_CERTIFICATE_REQUIRED"
+      },
+      "retained": {
+        "outcome": "http",
+        "protocol": "TLSv1.3",
+        "status": 404
+      },
+      "retired": {
+        "outcome": "tls-alert",
+        "reason": "SSLV3_ALERT_CERTIFICATE_UNKNOWN"
+      }
+    },
+    "boot": "3ccab401-92a4-4cfb-a9ef-dfc82cab381c",
+    "cache": {
+      "bodies": {
+        "7f5ad5f5f06cbf51e7b7b95a970113ef134e1106029893bb888de2ddeae21166": "7f5ad5f5f06cbf51e7b7b95a970113ef134e1106029893bb888de2ddeae21166.crl"
+      },
+      "indexSha256": "61ee97cb6a7dbed757cd639ce44e2c61a279dafa7844b3d153a284e52067a5cb"
+    },
+    "http": [],
+    "main": {
+      "invocation": "18c3e181b80b45038effdc2ab4950aa8",
+      "noNewPrivs": 1,
+      "pid": 863,
+      "ticks": 35563455,
+      "uid": 995
+    },
+    "mode": "cold",
+    "root": "79:257",
+    "serverLeafSha256": "13bb8b6239b0c7f94981a56bd7daa0b6553b28869ed9f2d4387c2ce7c037e736",
+    "sourceOffline": true
+  },
+  "rollbackRejected": {
+    "boot": "4e6ba6cb-d84e-43fd-9df5-cbf4774bf18e",
+    "cache": {
+      "bodies": {
+        "7f5ad5f5f06cbf51e7b7b95a970113ef134e1106029893bb888de2ddeae21166": "7f5ad5f5f06cbf51e7b7b95a970113ef134e1106029893bb888de2ddeae21166.crl"
+      },
+      "indexSha256": "61ee97cb6a7dbed757cd639ce44e2c61a279dafa7844b3d153a284e52067a5cb"
+    },
+    "http": [],
+    "main": {
+      "invocation": "fbff36acea0a4ee29ffeb13bbcb4b206",
+      "noNewPrivs": 1,
+      "pid": 12416,
+      "ticks": 35543017,
+      "uid": 995
+    },
+    "mode": "rollback",
+    "olderSignedCrlSha256": "aad18cf454d6b180f766bc5f4db89ff22f8ca2e8179f7b8d01e0877d6d9721fc",
+    "retained": {
+      "outcome": "http",
+      "protocol": "TLSv1.2",
+      "status": 404
+    },
+    "retired": {
+      "outcome": "tls-alert",
+      "reason": "SSLV3_ALERT_CERTIFICATE_UNKNOWN"
+    },
+    "root": "79:257",
+    "serverLeafSha256": "13bb8b6239b0c7f94981a56bd7daa0b6553b28869ed9f2d4387c2ce7c037e736",
+    "sourceRequestCountAfter": 7,
+    "sourceRequestCountBefore": 6
+  },
+  "updated": {
+    "boot": "4e6ba6cb-d84e-43fd-9df5-cbf4774bf18e",
+    "cache": {
+      "bodies": {
+        "7f5ad5f5f06cbf51e7b7b95a970113ef134e1106029893bb888de2ddeae21166": "7f5ad5f5f06cbf51e7b7b95a970113ef134e1106029893bb888de2ddeae21166.crl"
+      },
+      "indexSha256": "61ee97cb6a7dbed757cd639ce44e2c61a279dafa7844b3d153a284e52067a5cb"
+    },
+    "handshakes": {
+      "TLSv1_2": {
+        "none": {
+          "outcome": "tls-alert",
+          "reason": "SSLV3_ALERT_HANDSHAKE_FAILURE"
+        },
+        "retained": {
+          "outcome": "http",
+          "protocol": "TLSv1.2",
+          "status": 404
+        },
+        "retired": {
+          "outcome": "tls-alert",
+          "reason": "SSLV3_ALERT_CERTIFICATE_UNKNOWN"
+        }
+      },
+      "TLSv1_3": {
+        "none": {
+          "outcome": "tls-alert",
+          "reason": "TLSV13_ALERT_CERTIFICATE_REQUIRED"
+        },
+        "retained": {
+          "outcome": "http",
+          "protocol": "TLSv1.3",
+          "status": 404
+        },
+        "retired": {
+          "outcome": "tls-alert",
+          "reason": "SSLV3_ALERT_CERTIFICATE_UNKNOWN"
+        }
+      }
+    },
+    "http": [],
+    "main": {
+      "invocation": "fbff36acea0a4ee29ffeb13bbcb4b206",
+      "noNewPrivs": 1,
+      "pid": 12416,
+      "ticks": 35543017,
+      "uid": 995
+    },
+    "mode": "updated",
+    "root": "79:257",
+    "serverLeafSha256": "13bb8b6239b0c7f94981a56bd7daa0b6553b28869ed9f2d4387c2ce7c037e736"
+  }
+}

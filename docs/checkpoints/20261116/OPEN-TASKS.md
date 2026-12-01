@@ -1,3 +1,7 @@
+## 2026-12-01 当前 Core CRL 在线吊销与同 Root 离线冷启
+
+Core `fb6cf875e9` 适配上游 CRL 管理改动，保留默认验签。Keystore 115 项测试通过。新 Debian 13 ARM64 Root `79:257` 的正式包通过 Jetty TLS 1.2/1.3 在线吊销及旧签名列表拒绝。Main 在线保持。正常冷启后发布源离线，仍读回同一已签名缓存并拒绝已撤销客户端。补 #1、#11、#12，累计 **1/12**。本轮 FILE 实装通过，当前 PKCS11 实装和 Jetty 更新响应继续待办。 [源码、制品和现场回执](../20261201/crl-lifecycle-current.md)
+
 ## 2026-12-01 旧中心协议 0 的受控过渡
 
 从历史 Git 重建协议 0 正式包，在新 Debian 13 ARM64 Root `76:257` 实测。真实旧 `prerm` 在排队任务检查前停了原服务。新版安装器在 `QUEUED` 和实际 PostgreSQL 锁忙两类情况下先拒绝、旧 PID 保持。任务结清后原号停机，PostgreSQL 锁复核和持久 mask 跨同 Root 新 boot，正式原号 Debian 操作为 `APPLIED`。同一数据和原端口启动新服务，数据库 schema 10→32，原账号及加密任务可读。补 #7、#8、#12，父项累计 **1/12**。[本轮源码、制品、命令与回执](../20261201/legacy-protocol-zero-current.md)。
