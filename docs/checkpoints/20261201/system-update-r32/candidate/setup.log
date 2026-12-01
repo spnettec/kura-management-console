@@ -1,0 +1,25 @@
+Stage=setup Root=1048640:11062816 Job=32562548635814
+Running as unit: yofc-r32-http.service; invocation ID: 5e1db9345d6c4e26a5adcf962642d91c
+LISTEN 0      5          127.0.0.1:18032      0.0.0.0:*
+Name:	java
+held writer lease PID=2002 UID=996 startTicks=37355152 boot=0a772a86-c508-404d-8e6a-5f2abbf021ce inode=543
+legal Main PID=2002 UID=996 absent Agent
+RETURNED missing-verifier
+DEPLOY-V2 download 32562548635815 FAILED 1 yofc-r32-local-requester
+RETURNED download
+DEPLOY-V2 download 32562548635814 COMPLETED 0 yofc-r32-local-requester
+DEPLOY-V2 download 32562548635814 COMPLETED 1 yofc-r32-local-requester
+65ff098f43cfe64dfd146fd90d992b4e726d1852b8151bbcc070b42c2e5449b2  /opt/eclipse/kura_6.0.0-SNAPSHOT_linux/data/system-update-r32/downloads/update-r32-1.0.sh
+86e06640b59273e225cbb1e9894439fbe57c942524d11387020977412544e20a  /opt/eclipse/kura/data/system-update-r32/persistance/verification/update-r32-1.0.sh_verifier.sh
+6997e3ac7599b834916aae0e3a8ca4bba260003e0f0524c07e8b717f43ab4bd8  /opt/eclipse/kura/data/system-update-r32/persistance/verification/.publication-9fcaa6e1d4b9c2717e972a5c5a9dece9f73854a4c896dc7167ddbfd3f89ac640.properties
+127.0.0.1 - - [01/Dec/2026 14:10:36] "GET /update HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 14:10:36] "GET /missing HTTP/1.1" 404 -
+127.0.0.1 - - [01/Dec/2026 14:10:36] "GET /update HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 14:10:36] "GET /verify HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 14:10:36] "GET /missing HTTP/1.1" 404 -
+127.0.0.1 - - [01/Dec/2026 14:10:36] "GET /verify HTTP/1.1" 200 -
+id=bc691682-1a42-410f-97d6-87c76700b69c
+job=32562548635814
+phase=COMMITTED
+scriptSha256=65ff098f43cfe64dfd146fd90d992b4e726d1852b8151bbcc070b42c2e5449b2
+verifierSha256=86e06640b59273e225cbb1e9894439fbe57c942524d11387020977412544e20a

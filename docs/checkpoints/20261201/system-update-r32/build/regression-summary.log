@@ -1,0 +1,18 @@
+Parent TLS regression on predecessor
+org.opentest4j.AssertionFailedError: expected: <1> but was: <2>
+org.opentest4j.AssertionFailedError: expected: <1> but was: <2>
+[ERROR]   DownloadImplITTest.shouldRejectMismatchedHostnameWithVerificationEnabled:111->assertRejectedHostname:129 expected: <1> but was: <2>
+[ERROR]   DownloadImplITTest.shouldStillRejectMismatchedHostnameWhenOnlySslManagerVerificationIsDisabled:105->assertRejectedHostname:129 expected: <1> but was: <2>
+
+Initial source change
+[ERROR]   DownloadImplITTest.shouldRejectMismatchedHostnameWithVerificationEnabled:111->assertRejectedHostname:129 Expected hostname-specific TLS failure: [Error during download process and verification!] ==> expected: <true> but was: <false>
+[ERROR]   DownloadImplITTest.shouldStillRejectMismatchedHostnameWhenOnlySslManagerVerificationIsDisabled:105->assertRejectedHostname:129 Expected hostname-specific TLS failure: [Error during download process and verification!] ==> expected: <true> but was: <false>
+
+Archive packaging diagnostic
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-antrun-plugin:3.1.0:run (read-package-git-head) on project kura-deployment.distrib: An Ant BuildException has occured: exec returned: 128
+
+Final real checkout reactor
+[INFO] Tests run: 149, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 59, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 54, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

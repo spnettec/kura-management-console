@@ -1,0 +1,23 @@
+kura-deployment-candidate.deb: OK
+kura-core-osgi-api2
+Deployment predecessor=2.0.0+api2~git20261201114423.be44884-1 candidate=2.0.0+api2~git20261201140856.a880ba4-1
+(Reading database ... 11424 files and directories currently installed.)
+Preparing to unpack .../kura-deployment-candidate.deb ...
+Unpacking kura-deployment (2.0.0+api2~git20261201140856.a880ba4-1) over (2.0.0+api2~git20261201114423.be44884-1) ...
+Processing triggers for kura-core (6.0.0+api2~git20261201115417.6abcb4f-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Setting up kura-deployment (2.0.0+api2~git20261201140856.a880ba4-1) ...
+Installing Kura Deployment addon...
+Kura Deployment addon installation completed.
+/opt/eclipse/kura/siblings/deployment/4s/org.eclipse.kura.core.deployment-2.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/siblings/deployment/5s/org.eclipse.kura.hook.file.move.provider-2.0.0-SNAPSHOT.jar: OK
+/usr/libexec/kura-filemove/broker.py: OK
+/usr/libexec/kura-filemove/main_maintenance.py: OK
+/usr/lib/systemd/system/kura-filemove.socket: OK
+/usr/lib/systemd/system/kura-filemove.service: OK
+/opt/eclipse/kura/plugins/3s/org.eclipse.kura.api-3.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/libexec/key-recovery/lib/org.eclipse.kura.api-3.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/libexec/key-backup/manifest.json: OK
+/opt/eclipse/kura/bin/gen_config_ini.sh: OK
+/var/lib/kura-package-configure/5784cc1f-e70f-4027-a4a2-f377cf3e45bc/ready.json: OK
