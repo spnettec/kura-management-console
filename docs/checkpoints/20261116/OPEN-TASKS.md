@@ -1,3 +1,7 @@
+## 2026-12-01 新 Parallels 原生 systemd 与冷恢复 HTTPS
+
+新 Ubuntu 26.04 ARM64 Parallels Root `64512:2`，在完全关机后还原自有 `poweroff` 基线并复核同 Root、新 boot。JDK 21 六件配对制品按 Agent、Core、四 sibling 正式安装。Main 停机时独立 Core 恢复服务加载真实 systemd 凭据，TLS 9443 返回 200。随后正式启动常驻 Agent 和 Main，Agent 远程 OFF。保留原暂停测试机及新机安装阶段的 panic 和恢复证据。补父项 #1、#3、#9、#12，冻结 **0/12**。[本轮证据](../20261201/parallels-native-systemd.md)。
+
 ## 2026-12-01 实装 PKCS12 与密码存储跨代核证
 
 新 Debian ARM64 Root `49:257` 以首轮 Core/GWT 实装件创建合成 PKCS12。经正式双代发布、独立启动、停机后执行一次 `store.save` 跨代重加密，保留原密文。Main 重启后原 PKCS12 同 inode、同 SHA-256、同公钥可签新 CSR。旧启动门禁拒绝及原编号状态已留证，夹具正常停放。补父项 #1，冻结 **0/12**。[本轮证据](../20261201/provider-store-rewrap.md)。
