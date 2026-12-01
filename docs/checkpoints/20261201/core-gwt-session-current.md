@@ -28,6 +28,6 @@ GWT 适配上游 `79659e4b7381dfd1f21747b545e157cb2a098d19`，凭据和首次改
 | Core watchdog `2089abcb16`、`f7717a30cb` | 现行 watchdog 状态与配对 broker 路径 114 项回归通过。上游 systemd notify 后端、单元及状态迁移与现行权限边界不同。 | 在一次性隔离现场按原权限合同适配并核证正式通知与实际后端选择。 |
 | Core API `e3b1f8bc9b` | R44 登记 Kapua 和 EclipseIoT 的真实消费者待核。 | R50 确认三个废弃入口已经随本地 API 2.0 迁移删除，实装与 BIRTH 兼容通过。 [R50 复验](message-api-current.md) |
 | Paho `e89a223766` | 实装 Core 已由包管理发布独立 Paho 1.2.5 JAR，实机路径及哈希已读回。 | 在现行 Cloud 及 Sparkplug 核对 WebSocket 空闲行为与选项差异。 |
-| GWT 其余登记项 | 当前源码已有 RequestQueue 异步读取及单次排序处理 `23de647`，DHCP 原值 `9495468`、按 factory PID 发现 `1c51246`、watchdog 状态 `4c9b9b8` 相关测试通过。`05b1613` 涉及已移除的 Command 页。 | 单独核证上传边界、动态可选服务、旧 Cloud service 及 Wires factory 差异。 |
+| GWT 其余登记项 | 当前源码已有 RequestQueue 异步读取及单次排序处理 `23de647`，DHCP 原值 `9495468`、按 factory PID 发现 `1c51246`、watchdog 状态 `4c9b9b8` 相关测试通过。`05b1613` 涉及已移除的 Command 页。 | R51 完成冻结条目处置，实际验证动态可选服务和成对 Wires 厂商校验。现行 Cloud 兼容路径保持。上传及下载的实装 GUI 边界并入后续。 [R51](frozen-gwt-current.md) |
 
 GWT 候选已快进到本地 `heyoulin-kura`。R44 VM 和专用隧道已正常关闭，原盘、凭据和正式包保留。R21 原 boot 与 R35 容器身份不变。仅清理已核对无消费者的 R44 Maven 副本，目录计量减少 17,335,968 KiB，宿主同期可用增加 48,992 KiB。后续继续核对 Core watchdog 与 Cloud 客户端，再将候选纳入正式配对发行和最终四网关联验。 [资源与载荷](core-gwt-r44/native-readback.txt) · [磁盘计量](core-gwt-r44/disk-cleanup.tsv)

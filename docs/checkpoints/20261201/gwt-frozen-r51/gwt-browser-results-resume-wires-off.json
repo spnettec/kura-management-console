@@ -1,0 +1,31 @@
+{
+  "ready": {
+    "drivers": {
+      "method": "getDriverAndAssetInfo",
+      "http": 200,
+      "rpc": "//OK"
+    }
+  },
+  "resumedWiresUnavailableSameMain": true,
+  "wiresUnavailable": {
+    "http": 200,
+    "rpc": "//EX",
+    "menuHidden": true
+  },
+  "wiresRestored": {
+    "method": "getWireGraph",
+    "http": 200,
+    "rpc": "//OK"
+  },
+  "driverUnavailable": {
+    "http": 200,
+    "rpc": "//EX",
+    "menuHidden": true
+  },
+  "driverRestored": {
+    "method": "getDriverAndAssetInfo",
+    "http": 200,
+    "rpc": "//OK"
+  },
+  "success": true
+}
