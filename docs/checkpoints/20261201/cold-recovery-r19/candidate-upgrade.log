@@ -1,0 +1,63 @@
+kura-core-r19.deb: OK
+kura-core-osgi-api2, kura-core-networking-unit-v2, kura-core-firewall-readback-v1, kura-core-firewall-forwarding-v1, kura-core-firewall-boot-model-v1, kura-core-firewall-boot-step-v1, kura-core-firewall-boot-forwarding-v1, kura-core-firewall-initialize-v1
+Removed '/etc/systemd/system/multi-user.target.wants/kura.service'.
+(Reading database ... 24411 files and directories currently installed.)
+Preparing to unpack kura-core-r19.deb ...
+Kura private encryption key is ready.
+Upgrading KURA: stopping the running instance; snapshots, deployment packages and keys are preserved.
+Kura private encryption key is ready.
+Upgrade install of kura-core (in place). Snapshots, deployment packages (.dp) and security keys are preserved.
+Installing Kura...
+Unpacking kura-core (6.0.0+api2~git20261201092154.408fed3-1) over (6.0.0+api2~git20261201083439.91e68da-1) ...
+kura-core	6.0.0+api2~git20261201092154.408fed3-1	iU
+Setting up kura-core (6.0.0+api2~git20261201092154.408fed3-1) ...
+Finished. KURA has been UPGRADED in place at /opt/eclipse/kura; existing service enablement is preserved.
+Snapshots, deployment packages and security keys were preserved.
+Other Kura package versions and dpkg states during Core configuration
+    kura-artemis not-installed
+    kura-camel not-installed
+    kura-cloud not-installed
+    kura-core-firewall-boot-forwarding-v1 not-installed
+    kura-core-firewall-boot-model-v1 not-installed
+    kura-core-firewall-boot-step-v1 not-installed
+    kura-core-firewall-forwarding-v1 not-installed
+    kura-core-firewall-initialize-v1 not-installed
+    kura-core-firewall-readback-v1 not-installed
+    kura-core-networking-unit-v2 not-installed
+    kura-core-osgi-api2 not-installed
+    kura-deployment not-installed
+    kura-firewall-only not-installed
+    kura-management-ui 3.0.0+api2~git20261201031958.7143fe7-1 installed
+    kura-networking not-installed
+    kura-opcua not-installed
+    kura-position not-installed
+    kura-triton not-installed
+    kura-wires 3.0.0+api2~git20261201031850.78a8ddd-1 installed
+Kura encryption key is provisioned privately; existing encrypted data was not reencrypted.
+CONFIGURED upgrade /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+kura-core	6.0.0+api2~git20261201092154.408fed3-1	ii
+kura-management-ui	3.0.0+api2~git20261201031958.7143fe7-1	ii
+kura-wires	3.0.0+api2~git20261201031850.78a8ddd-1	ii
+/opt/eclipse/kura/user/snapshots/snapshot_1796116889627.xml: OK
+/run/systemd/system/service.d/zzz-lxc-service.conf: OK
+Original root-owned TLS material preserved across Core upgrade
+MainPID=0
+verified HTTPS 9443: 200
+MainPID=15550
+User=kura-key-recovery
+ReadWritePaths=/var/lib/kura-key-recovery
+ReadOnlyPaths=/opt/eclipse
+InaccessiblePaths=/etc/kura/credentials /etc/kura/recovery-tls /var/lib/kura-key-service /opt/eclipse/kura/user /opt/eclipse/kura/data /opt/eclipse/kura/packages /opt/eclipse/kura/log /opt/eclipse/kura/.data
+ProtectSystem=strict
+NoNewPrivileges=yes
+ActiveState=active
+DropInPaths=/run/systemd/system/service.d/zzz-lxc-service.conf /etc/systemd/system/kura-key-recovery.service.d/zzzz-kura-container.conf
+Uid:	994	994	994	994
+CapEff:	0000000000000000
+CapBnd:	0000000000000000
+NoNewPrivs:	1
+400 994:985 /run/credentials/kura-key-recovery.service/tls.crt
+400 994:985 /run/credentials/kura-key-recovery.service/tls.key
+sha256 Fingerprint=DF:16:1D:65:05:5F:B9:09:6E:91:F1:6C:FC:F3:30:B2:50:B9:70:78:E4:D0:3C:CF:FA:AF:DB:1A:CA:0C:88:C7
+95efa48563a96a16697137c70e6f80af7c85acf231d29461624b54a589afbfbd  /run/systemd/system/service.d/zzz-lxc-service.conf
+7b685752caee4b3b1b0c9d8cae4dba6d98b61b12136ccf8210cca27ec846a383  /etc/systemd/system/kura-key-recovery.service.d/zzzz-kura-container.conf

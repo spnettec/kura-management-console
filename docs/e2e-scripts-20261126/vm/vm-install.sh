@@ -45,6 +45,12 @@ dpkg-query -W -f='${Package} ${db:Status-Status} ${Version}\n' kura-core kura-ma
 [ "$(dpkg-query -W -f='${db:Status-Status}' kura-management-agent)" = installed ]
 say "      $(dpkg-query -W -f='${Package}=${Version}' kura-core)  $(dpkg-query -W -f='${Package}=${Version}' kura-management-agent)"
 
+say "      verify native recovery TLS before starting Core"
+recovery_status=$(curl --fail --silent --show-error --retry 8 --retry-connrefused --max-time 3 \
+    --noproxy '*' --cacert /etc/kura/recovery-tls/server.crt -o /dev/null -w '%{http_code}' https://localhost:9443/)
+[ "$recovery_status" = 200 ]
+systemctl is-active --quiet kura-key-recovery.service
+
 say "[4/5] initialize, stop units, authorize-kura-peer, authorize-enrollment-reader"
 # 两个服务装完不会自启；初始化与授权期间必须处于停止状态。
 systemctl stop kura.service kura-management-agent-v2.service 2>/dev/null || true

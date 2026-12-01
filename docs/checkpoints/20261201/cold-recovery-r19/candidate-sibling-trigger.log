@@ -1,0 +1,116 @@
+Reading package lists...
+Building dependency tree...
+Reading state information...
+0 upgraded, 0 newly installed, 1 reinstalled, 0 to remove and 18 not upgraded.
+Need to get 0 B/120 MB of archives.
+After this operation, 0 B of additional disk space will be used.
+Get:1 /srv/yofc-r19/kura-wires.deb kura-wires all 3.0.0+api2~git20261201031850.78a8ddd-1 [120 MB]
+(Reading database ...
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 24411 files and directories currently installed.)
+Preparing to unpack /srv/yofc-r19/kura-wires.deb ...
+Unpacking kura-wires (3.0.0+api2~git20261201031850.78a8ddd-1) over (3.0.0+api2~git20261201031850.78a8ddd-1) ...
+Setting up kura-wires (3.0.0+api2~git20261201031850.78a8ddd-1) ...
+Installing Kura Wires addon...
+Kura Wires addon installation completed.
+Processing triggers for kura-core (6.0.0+api2~git20261201092154.408fed3-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED upgrade /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+kura-core	6.0.0+api2~git20261201092154.408fed3-1	ii
+kura-management-ui	3.0.0+api2~git20261201031958.7143fe7-1	ii
+kura-wires	3.0.0+api2~git20261201031850.78a8ddd-1	ii
+package-owned overlay remains at inode 87:32200 367 600 0:0
+MainPID=0
+verified HTTPS 9443: 200
+MainPID=15550
+User=kura-key-recovery
+ReadWritePaths=/var/lib/kura-key-recovery
+ReadOnlyPaths=/opt/eclipse
+InaccessiblePaths=/etc/kura/credentials /etc/kura/recovery-tls /var/lib/kura-key-service /opt/eclipse/kura/user /opt/eclipse/kura/data /opt/eclipse/kura/packages /opt/eclipse/kura/log /opt/eclipse/kura/.data
+ProtectSystem=strict
+NoNewPrivileges=yes
+ActiveState=active
+DropInPaths=/run/systemd/system/service.d/zzz-lxc-service.conf /etc/systemd/system/kura-key-recovery.service.d/zzzz-kura-container.conf
+Uid:	994	994	994	994
+CapEff:	0000000000000000
+CapBnd:	0000000000000000
+NoNewPrivs:	1
+400 994:985 /run/credentials/kura-key-recovery.service/tls.crt
+400 994:985 /run/credentials/kura-key-recovery.service/tls.key
+sha256 Fingerprint=DF:16:1D:65:05:5F:B9:09:6E:91:F1:6C:FC:F3:30:B2:50:B9:70:78:E4:D0:3C:CF:FA:AF:DB:1A:CA:0C:88:C7
+95efa48563a96a16697137c70e6f80af7c85acf231d29461624b54a589afbfbd  /run/systemd/system/service.d/zzz-lxc-service.conf
+7b685752caee4b3b1b0c9d8cae4dba6d98b61b12136ccf8210cca27ec846a383  /etc/systemd/system/kura-key-recovery.service.d/zzzz-kura-container.conf
+eff687891d36b57ef4b14faa0a0b3b547cb2410d347f8c3260e6415799c6075d  bin/kura_key_service_lifecycle.py
+83456845031f0bced2f7803292358aa6ce0cdfcace2381a0e834e9783c2b1e0a  libexec/key-backup/manifest.json
+5e95306f762aff2d260069608a671b6a3ba3edc7759b4844d5c6d0a1fe9682c6  plugins/3s/org.eclipse.kura.api-3.0.0-SNAPSHOT.jar
+ca1b8361b17ed195df56cd3dd3dd250b5b614432e59247094d447f2fa348cce5  /usr/lib/systemd/system/kura-key-recovery.service
+sha256 Fingerprint=F1:4C:9B:65:E8:57:76:86:7F:4C:26:21:11:4B:40:08:17:C9:2B:D4:8C:CE:CB:2D:69:7E:BC:3F:2A:AF:4A:B4
+LISTEN 0      50                 *:443             *:*    users:(("java",pid=16998,fd=141))
+gwt	302
+password-login	200
+xsrf	200
+wires-read	200
+{
+  "graph": {
+    "components": [
+      {
+        "inputPortCount": 0,
+        "outputPortCount": 1,
+        "pid": "kura.keys.r19.20261201.timer",
+        "renderingProperties": {
+          "inputPortNames": {},
+          "outputPortNames": {},
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "inputPortCount": 1,
+        "outputPortCount": 0,
+        "pid": "kura.keys.r19.20261201.logger",
+        "renderingProperties": {
+          "inputPortNames": {},
+          "outputPortNames": {},
+          "position": {
+            "x": 150,
+            "y": 0
+          }
+        }
+      }
+    ],
+    "wires": [
+      {
+        "emitter": "kura.keys.r19.20261201.timer",
+        "emitterPort": 0,
+        "receiver": "kura.keys.r19.20261201.logger",
+        "receiverPort": 0
+      }
+    ]
+  },
+  "loggerFactory": "org.eclipse.kura.wire.Logger",
+  "timerFactory": "org.eclipse.kura.wire.Timer",
+  "timerInterval": 2
+}
+2026-12-01T17:24:41,402 [WiresTimer_kura.keys.r19.20261201.timer_32686127] INFO  o.e.k.i.w.l.Logger - Received WireEnvelope from org.eclipse.kura.wire.Timer-1796117076711-9
+/opt/eclipse/kura/user/snapshots/snapshot_1796116889627.xml: OK

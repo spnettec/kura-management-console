@@ -1,0 +1,85 @@
+{"name":"yofc-cold-recovery-r19-20261201","id":"01M8RE1BJNH67X7C0EG4P9WX7A","state":"running"}
+Created symlink '/etc/systemd/system/multi-user.target.wants/kura.service' → '/usr/lib/systemd/system/kura.service'.
+{"name":"yofc-cold-recovery-r19-20261201","id":"01M8RE1BJNH67X7C0EG4P9WX7A","state":"stopped"}
+boot 669990e7-3d04-43d4-abe1-345e3716e608
+MainPID=912
+ActiveState=active
+UnitFileState=enabled
+InvocationID=74cfd1195d314a41901e77d0a74f88b8
+Uid:	995	995	995	995
+CapEff:	0000000000000400
+NoNewPrivs:	1
+MainPID=912
+verified HTTPS 9443: 200
+MainPID=251
+User=kura-key-recovery
+ReadWritePaths=/var/lib/kura-key-recovery
+ReadOnlyPaths=/opt/eclipse
+InaccessiblePaths=/etc/kura/credentials /etc/kura/recovery-tls /var/lib/kura-key-service /opt/eclipse/kura/user /opt/eclipse/kura/data /opt/eclipse/kura/packages /opt/eclipse/kura/log /opt/eclipse/kura/.data
+ProtectSystem=strict
+NoNewPrivileges=yes
+ActiveState=active
+DropInPaths=/run/systemd/system/service.d/zzz-lxc-service.conf /etc/systemd/system/kura-key-recovery.service.d/zzzz-kura-container.conf
+Uid:	994	994	994	994
+CapEff:	0000000000000000
+CapBnd:	0000000000000000
+NoNewPrivs:	1
+400 994:985 /run/credentials/kura-key-recovery.service/tls.crt
+400 994:985 /run/credentials/kura-key-recovery.service/tls.key
+sha256 Fingerprint=DF:16:1D:65:05:5F:B9:09:6E:91:F1:6C:FC:F3:30:B2:50:B9:70:78:E4:D0:3C:CF:FA:AF:DB:1A:CA:0C:88:C7
+95efa48563a96a16697137c70e6f80af7c85acf231d29461624b54a589afbfbd  /run/systemd/system/service.d/zzz-lxc-service.conf
+7b685752caee4b3b1b0c9d8cae4dba6d98b61b12136ccf8210cca27ec846a383  /etc/systemd/system/kura-key-recovery.service.d/zzzz-kura-container.conf
+sha256 Fingerprint=F1:4C:9B:65:E8:57:76:86:7F:4C:26:21:11:4B:40:08:17:C9:2B:D4:8C:CE:CB:2D:69:7E:BC:3F:2A:AF:4A:B4
+LISTEN 0      50                 *:443             *:*    users:(("java",pid=912,fd=116))
+gwt	302
+password-login	200
+xsrf	200
+wires-read	200
+{
+  "graph": {
+    "components": [
+      {
+        "inputPortCount": 0,
+        "outputPortCount": 1,
+        "pid": "kura.keys.r19.20261201.timer",
+        "renderingProperties": {
+          "inputPortNames": {},
+          "outputPortNames": {},
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "inputPortCount": 1,
+        "outputPortCount": 0,
+        "pid": "kura.keys.r19.20261201.logger",
+        "renderingProperties": {
+          "inputPortNames": {},
+          "outputPortNames": {},
+          "position": {
+            "x": 150,
+            "y": 0
+          }
+        }
+      }
+    ],
+    "wires": [
+      {
+        "emitter": "kura.keys.r19.20261201.timer",
+        "emitterPort": 0,
+        "receiver": "kura.keys.r19.20261201.logger",
+        "receiverPort": 0
+      }
+    ]
+  },
+  "loggerFactory": "org.eclipse.kura.wire.Logger",
+  "timerFactory": "org.eclipse.kura.wire.Timer",
+  "timerInterval": 2
+}
+2026-12-01T17:26:59,394 [WiresTimer_kura.keys.r19.20261201.timer_686696881] INFO  o.e.k.i.w.l.Logger - Received WireEnvelope from org.eclipse.kura.wire.Timer-1796117214906-9
+/opt/eclipse/kura/user/snapshots/snapshot_1796116889627.xml: OK
+Core READY 18497a0a-38e3-4b59-a58b-f5606738eb76 558798a5e217c58858bb648a0abc7f3bcb9490b6bb790ed5e4ea1bfd44a93bb8
+Core READY 8e30a07f-ec95-42eb-a1ee-b7db8cdb2111 f9efb8fa79eb00e532a4e4e3a6a1ebe1ef854c6848b021988cc546735acb75d9
+{"name":"yofc-cold-recovery-r19-20261201","id":"01M8RE1BJNH67X7C0EG4P9WX7A","state":"stopped"}

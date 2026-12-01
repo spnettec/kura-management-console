@@ -27,6 +27,6 @@
 
 首次测试仍检查旧消费队列和清理实现，已按实际共享路由和资源释放更新。随后 68 项测试通过，测试生命周期在 jdeb 打包阶段因 reactor 尚未产出 JAR 退出。第一次 `clean install` 退出 0，Git 的 macOS 沙箱告警污染 Debian 版本，同一提交在正常主机权限下离线复建后通过。正式续配后的即时 Main 观测脚本退出 1，随后只读实查确认合法 Main 和完整 provider 回执。 [命令退出码](camel-provider-r18/exit-codes.tsv)
 
-本机正常冷启时，独立 `kura-key-recovery.service` 退出 2，只记录通用的“cold recovery unavailable”。此次保留日志和现场，列入 #1 冷恢复核证，继续区分冷启动环境和已签发恢复材料的状态。 [恢复单元输出](camel-provider-r18/native-key-recovery-observed.log)
+本机正常冷启时，独立 `kura-key-recovery.service` 退出 2，只记录通用的“cold recovery unavailable”。现场和日志已保留。后继 Core 已复核到 OrbStack 的全局凭据设置，并在独立 Root 通过正式包验证原钥冷恢复。 [恢复单元输出](camel-provider-r18/native-key-recovery-observed.log) · [后继包实证](orbstack-cold-recovery-current.md)
 
 正常停止 Kura，将已核验的临时探针移出加载路径，恢复原 Core 自启配置并停放 VM。只清理能从保留发行包和探针源码重建的临时解包与编译目录，共减少 30,864 KiB，同次宿主可用空间变化 0 KiB。原始包、隔离缓存和控制脚本保存在本轮目录。 [停放](camel-provider-r18/native-parked.log) · [空间测量](camel-provider-r18/disk-cleanup.tsv) · [本机原件](../../../../.management-restart-20261201/camel-provider-r18/)

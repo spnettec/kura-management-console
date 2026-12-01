@@ -1,3 +1,7 @@
+## 2026-12-01 当前 OrbStack 独立恢复服务与双代原钥冷恢复
+
+Core `408fed301e` 在已审查的 LXC 运行时为恢复单元安装固定的凭据和沙箱配置，保留对任意覆盖的拒绝。新 Debian 13 ARM64 Root `87:257` 正式升级及重装 Wires 触发 Core 均通过。双代活动钥/keyring 缺失时，同 Root 冷启的实际 9443 按原备份恢复两份原件，独立服务重启后仍能只读回查。同一 Root 另号启动合法 Main，实际 Wires 使用原图继续投递。普通冷启同时核验独立 9443 与合法 Main。Linux ARM64 185 项通过。补 #1、#3、#12，累计 **1/12**。 [本轮制品、原号及回执](../20261201/orbstack-cold-recovery-current.md)
+
 ## 2026-12-01 当前 Camel 云工厂同 Root 冷续配
 
 Camel `89b93a3` 让现有 Camel 工厂实例同时提供 CloudEndpoint 和 CloudConnectionManager，保留原 CamelCloudService。正式 API2 包在新 Debian 13 ARM64 Root `86:257` 从 `c122e2a` 解包、关机并正式续配。原加密快照、HTTPS 证书和逻辑 PID 保持。实际 OSGi 新旧订阅共享一路，带版本的工厂新建、冲突、改名、换代、删除均通过。69 项测试通过。首次冷启 Core 自启动及独立密钥恢复单元退出均留证。补 #4、#11、#12，累计 **1/12**。 [本轮源码、制品及实证](../20261201/camel-cloud-provider-current.md)

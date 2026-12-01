@@ -1,0 +1,83 @@
+recovery PID before 241
+MainPID=0
+curl: (7) Failed to connect to localhost port 9443 after 0 ms: Could not connect to server
+verified HTTPS 9443: 200
+MainPID=713
+User=kura-key-recovery
+ReadWritePaths=/var/lib/kura-key-recovery
+ReadOnlyPaths=/opt/eclipse
+InaccessiblePaths=/etc/kura/credentials /etc/kura/recovery-tls /var/lib/kura-key-service /opt/eclipse/kura/user /opt/eclipse/kura/data /opt/eclipse/kura/packages /opt/eclipse/kura/log /opt/eclipse/kura/.data
+ProtectSystem=strict
+NoNewPrivileges=yes
+ActiveState=active
+DropInPaths=/run/systemd/system/service.d/zzz-lxc-service.conf /etc/systemd/system/kura-key-recovery.service.d/zzzz-kura-container.conf
+Uid:	994	994	994	994
+CapEff:	0000000000000000
+CapBnd:	0000000000000000
+NoNewPrivs:	1
+400 994:985 /run/credentials/kura-key-recovery.service/tls.crt
+400 994:985 /run/credentials/kura-key-recovery.service/tls.key
+sha256 Fingerprint=DF:16:1D:65:05:5F:B9:09:6E:91:F1:6C:FC:F3:30:B2:50:B9:70:78:E4:D0:3C:CF:FA:AF:DB:1A:CA:0C:88:C7
+95efa48563a96a16697137c70e6f80af7c85acf231d29461624b54a589afbfbd  /run/systemd/system/service.d/zzz-lxc-service.conf
+7b685752caee4b3b1b0c9d8cae4dba6d98b61b12136ccf8210cca27ec846a383  /etc/systemd/system/kura-key-recovery.service.d/zzzz-kura-container.conf
+{"action": "generation-restore", "activeKeyRestored": true, "activeKeySha256": "58705ca4907ebdcf0788e13cae7ee518b846be3b8ab19a9315f7086b1dadda33", "existingReceiptPreserved": true, "keyringRestored": true, "operationId": "da532d14-4af7-4b9a-b389-56160ba2603b", "resultSource": "ROOT_ORIGINAL", "ringSha256": "4d95259fe5e75b317fa8dab4f3c3c8f53f10384175bb8dbb1b86b48302122f0d", "schema": 1, "state": "SUCCEEDED"}
+{"action": "core-start", "jobPath": "/org/freedesktop/systemd1/job/608", "keySha256": "58705ca4907ebdcf0788e13cae7ee518b846be3b8ab19a9315f7086b1dadda33", "operationId": "bb41af7f-7b41-42ad-a521-da194257c340", "restoreOperationId": "da532d14-4af7-4b9a-b389-56160ba2603b", "resultSource": "ROOT_ORIGINAL", "schema": 1, "scope": "SYSTEMD_JOB_ACCEPTED", "state": "SUCCEEDED"}
+MainPID=1065
+InvocationID=c885ac31e54e444e8f0bffb1f52dc52b
+ActivationDetails=[unprintable]
+Uid:	995	995	995	995
+CapEff:	0000000000000400
+NoNewPrivs:	1
+writer lease held on FD 9
+sha256 Fingerprint=F1:4C:9B:65:E8:57:76:86:7F:4C:26:21:11:4B:40:08:17:C9:2B:D4:8C:CE:CB:2D:69:7E:BC:3F:2A:AF:4A:B4
+LISTEN 0      50                 *:443             *:*    users:(("java",pid=1065,fd=141))
+gwt	302
+password-login	200
+xsrf	200
+wires-read	200
+{
+  "graph": {
+    "components": [
+      {
+        "inputPortCount": 0,
+        "outputPortCount": 1,
+        "pid": "kura.keys.r19.20261201.timer",
+        "renderingProperties": {
+          "inputPortNames": {},
+          "outputPortNames": {},
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "inputPortCount": 1,
+        "outputPortCount": 0,
+        "pid": "kura.keys.r19.20261201.logger",
+        "renderingProperties": {
+          "inputPortNames": {},
+          "outputPortNames": {},
+          "position": {
+            "x": 150,
+            "y": 0
+          }
+        }
+      }
+    ],
+    "wires": [
+      {
+        "emitter": "kura.keys.r19.20261201.timer",
+        "emitterPort": 0,
+        "receiver": "kura.keys.r19.20261201.logger",
+        "receiverPort": 0
+      }
+    ]
+  },
+  "loggerFactory": "org.eclipse.kura.wire.Logger",
+  "timerFactory": "org.eclipse.kura.wire.Timer",
+  "timerInterval": 2
+}
+2026-12-01T17:26:27,269 [WiresTimer_kura.keys.r19.20261201.timer_1006065897] INFO  o.e.k.i.w.l.Logger - Received WireEnvelope from org.eclipse.kura.wire.Timer-1796117182761-9
+/opt/eclipse/kura/user/snapshots/snapshot_1796116889627.xml: OK
+{"action": "core-start", "jobPath": "/org/freedesktop/systemd1/job/608", "keySha256": "58705ca4907ebdcf0788e13cae7ee518b846be3b8ab19a9315f7086b1dadda33", "operationId": "bb41af7f-7b41-42ad-a521-da194257c340", "restoreOperationId": "da532d14-4af7-4b9a-b389-56160ba2603b", "resultSource": "ROOT_ORIGINAL", "schema": 1, "scope": "SYSTEMD_JOB_ACCEPTED", "state": "SUCCEEDED"}

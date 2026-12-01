@@ -1,0 +1,35 @@
+Job for yofc-r19-credential-probe.service failed because the control process exited with error code.
+See "systemctl status yofc-r19-credential-probe.service" and "journalctl -xeu yofc-r19-credential-probe.service" for details.
+base systemctl exit=1
+Result=exit-code
+ExecMainStatus=42
+LoadCredential=[unprintable]
+ProtectSystem=no
+NoNewPrivileges=no
+DropInPaths=/run/systemd/system/service.d/zzz-lxc-service.conf
+hardening-specific systemctl exit=0
+Result=success
+ExecMainStatus=0
+LoadCredential=[unprintable]
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectSystem=strict
+NoNewPrivileges=yes
+DropInPaths=/run/systemd/system/service.d/zzz-lxc-service.conf /etc/systemd/system/yofc-r19-credential-probe.service.d/zzzz-yofc-r19-probe.conf
+Dec 01 17:13:37 yofc-cold-recovery-r19-20261201 systemd[1]: /etc/systemd/system/yofc-r19-credential-probe.service:3: Special user nobody configured, this is not safe!
+Dec 01 17:13:37 yofc-cold-recovery-r19-20261201 systemd[1]: Starting yofc-r19-credential-probe.service...
+Dec 01 17:13:37 yofc-cold-recovery-r19-20261201 systemd[1]: yofc-r19-credential-probe.service: Main process exited, code=exited, status=42/n/a
+Dec 01 17:13:37 yofc-cold-recovery-r19-20261201 systemd[1]: yofc-r19-credential-probe.service: Failed with result 'exit-code'.
+Dec 01 17:13:37 yofc-cold-recovery-r19-20261201 systemd[1]: Failed to start yofc-r19-credential-probe.service.
+Dec 01 17:13:37 yofc-cold-recovery-r19-20261201 systemd[1]: /etc/systemd/system/yofc-r19-credential-probe.service:3: Special user nobody configured, this is not safe!
+Dec 01 17:13:37 yofc-cold-recovery-r19-20261201 systemd[1]: Starting yofc-r19-credential-probe.service...
+Dec 01 17:13:37 yofc-cold-recovery-r19-20261201 check-credential[1559]: CapEff:        0000000000000000
+Dec 01 17:13:37 yofc-cold-recovery-r19-20261201 check-credential[1559]: CapBnd:        0000000000000000
+Dec 01 17:13:37 yofc-cold-recovery-r19-20261201 check-credential[1559]: NoNewPrivs:        1
+Dec 01 17:13:37 yofc-cold-recovery-r19-20261201 check-credential[1554]: CREDENTIAL_PROBE_PASSED
+Dec 01 17:13:37 yofc-cold-recovery-r19-20261201 systemd[1]: yofc-r19-credential-probe.service: Deactivated successfully.
+Dec 01 17:13:37 yofc-cold-recovery-r19-20261201 systemd[1]: Finished yofc-r19-credential-probe.service.
+Dec 01 17:13:37 yofc-cold-recovery-r19-20261201 systemd[1]: /etc/systemd/system/yofc-r19-credential-probe.service:3: Special user nobody configured, this is not safe!

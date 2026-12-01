@@ -1,0 +1,24 @@
+command	exit	result
+inspect then repark R18	0	exact platform drop-in reset LoadCredential and recovery exit 2
+create new isolated Debian 13 ARM64 VM	0	identity and Root recorded
+synthetic systemd probe before and after service-specific settings	1,0	missing credentials before, zero capabilities plus NoNewPrivs 1 after
+baseline Core and GWT installation	0	packages ii and recovery service failed under LXC overlay
+experimental unit profile using removed staging path	1	no drop-in published
+experimental unit profile comparing the verified archive	0	9443 HTTP 200 with effective hardening
+baseline Wires installation with experimental profile	100	Wires ii, Core iF on trigger refusing the custom profile
+baseline dpkg --configure kura-core after preserving only experiment file	0	all three packages ii and dpkg audit empty
+baseline Wires REST and runtime delivery	0	actual encrypted snapshot and Timer Logger dispatch
+local source tests without loopback sandbox permission	1	8 bind errors
+local source tests with loopback	0	78 tests, 1 Linux-only skipped
+exploratory adjacent tests on macOS	1	Linux GNU commands and cohort input requirements, retested on Linux
+offline-recovery and distrib Maven clean install	0,0	JDK 21 package build and API2 verified
+first host archive extraction	127	zsh special path variable shadowed PATH, retried with separate member name
+candidate dpkg unpack and configure	0	iU to ii, exact root TLS and snapshot preserved
+candidate Wires reinstalls and Core trigger	0	all packages ii, overlay inode unchanged, original graph delivered
+generation prepare, verify, publish, pair backup, explicit start	0	Root original IDs and actual business delivery
+healthy HTTPS inspection and synthetic original preservation	0	full key readiness and restoreAllowed false
+same Root missing-pair cold boot	0	Main 0, 9443 HTTP 200, original encrypted snapshot hash unchanged
+one HTTPS generation restore	0	RESTORE ROOT_ORIGINAL, pair and receipts match, Main 0
+restart recovery, read same UUID, separate start and complete	0	START ROOT_ORIGINAL and actual Main Wires delivery
+ordinary cold boot then park the same VM	0	9443 and ordinary Main both active, Wires delivered, VM stopped
+Linux ARM64 paired source regressions and cohort	0,0	160 + 25 passed

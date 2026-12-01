@@ -1,0 +1,58 @@
+{"action": "generation-prepare", "generation": {"activeKeySha256": "58705ca4907ebdcf0788e13cae7ee518b846be3b8ab19a9315f7086b1dadda33", "keySha256s": ["24c93353e20dfd7bc5c8e07e5ad3df350e94a1398f4819e5c1123de1a0b08a26", "58705ca4907ebdcf0788e13cae7ee518b846be3b8ab19a9315f7086b1dadda33"], "legacyKeySha256": "24c93353e20dfd7bc5c8e07e5ad3df350e94a1398f4819e5c1123de1a0b08a26", "ringSha256": "4d95259fe5e75b317fa8dab4f3c3c8f53f10384175bb8dbb1b86b48302122f0d"}, "historySha256": "5a7746bf22a4dcf254440bccb4d9ef6b4cd0e9c599f734c0ffa95071038114b0", "operationId": "6183025c-145f-47c7-97ce-9920179d4778", "published": false, "requiresExplicitCommit": true, "schema": 1, "source": {"keySha256": "24c93353e20dfd7bc5c8e07e5ad3df350e94a1398f4819e5c1123de1a0b08a26", "ringSha256": null}, "state": "SUCCEEDED"}
+{"action": "generation-backup-verify", "backupSha256": "9310d2becfe15a9fbadad0e714fa608e66391d2efccd0b1c1faf6638c874f105", "operationId": "cf777242-98ca-439c-afa3-7d1a6bceecfd", "preparationId": "6183025c-145f-47c7-97ce-9920179d4778", "published": false, "requiresExplicitCommit": true, "ringSha256": "4d95259fe5e75b317fa8dab4f3c3c8f53f10384175bb8dbb1b86b48302122f0d", "schema": 1, "state": "SUCCEEDED"}
+{"cohortSha256": "5fe44aaa82599bb56f83a0a7ac77313f5bad7689affc517fc5433179b3a400e9", "corePid": 16998, "preparationId": "6183025c-145f-47c7-97ce-9920179d4778", "requiresExplicitCommit": true, "ringSha256": "4d95259fe5e75b317fa8dab4f3c3c8f53f10384175bb8dbb1b86b48302122f0d", "schema": 1, "state": "PUBLICATION_PLAN", "verificationId": "cf777242-98ca-439c-afa3-7d1a6bceecfd"}
+{"action": "generation-publish", "activeKeySha256": "58705ca4907ebdcf0788e13cae7ee518b846be3b8ab19a9315f7086b1dadda33", "cohortSha256": "5fe44aaa82599bb56f83a0a7ac77313f5bad7689affc517fc5433179b3a400e9", "coreStopped": true, "operationId": "e85b1a55-3d4e-40e7-8875-4e45e7082134", "preparationId": "6183025c-145f-47c7-97ce-9920179d4778", "publicationSha256": "304019c597097792dbd98f6dab1999392027862d0c3697cfc59e8e14728e1d1c", "requiresExplicitStart": true, "ringSha256": "4d95259fe5e75b317fa8dab4f3c3c8f53f10384175bb8dbb1b86b48302122f0d", "schema": 1, "state": "SUCCEEDED", "verificationId": "cf777242-98ca-439c-afa3-7d1a6bceecfd"}
+{"action": "generation-backup-create", "operationId": "1ba15f46-ade5-4716-8de5-96c5fbd67650", "schema": 1, "state": "SUCCEEDED"}
+{"action": "generation-core-start", "activeKeySha256": "58705ca4907ebdcf0788e13cae7ee518b846be3b8ab19a9315f7086b1dadda33", "cohortSha256": "5fe44aaa82599bb56f83a0a7ac77313f5bad7689affc517fc5433179b3a400e9", "jobPath": "/org/freedesktop/systemd1/job/5165", "operationId": "ee7a0d13-9e70-4a97-8f25-ef4ded963a91", "publicationId": "e85b1a55-3d4e-40e7-8875-4e45e7082134", "ringSha256": "4d95259fe5e75b317fa8dab4f3c3c8f53f10384175bb8dbb1b86b48302122f0d", "schema": 1, "scope": "SYSTEMD_JOB_ACCEPTED", "state": "SUCCEEDED"}
+sha256 Fingerprint=F1:4C:9B:65:E8:57:76:86:7F:4C:26:21:11:4B:40:08:17:C9:2B:D4:8C:CE:CB:2D:69:7E:BC:3F:2A:AF:4A:B4
+LISTEN 0      50                 *:443             *:*    users:(("java",pid=17794,fd=143))
+gwt	302
+password-login	200
+xsrf	200
+wires-read	200
+{
+  "graph": {
+    "components": [
+      {
+        "inputPortCount": 0,
+        "outputPortCount": 1,
+        "pid": "kura.keys.r19.20261201.timer",
+        "renderingProperties": {
+          "inputPortNames": {},
+          "outputPortNames": {},
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "inputPortCount": 1,
+        "outputPortCount": 0,
+        "pid": "kura.keys.r19.20261201.logger",
+        "renderingProperties": {
+          "inputPortNames": {},
+          "outputPortNames": {},
+          "position": {
+            "x": 150,
+            "y": 0
+          }
+        }
+      }
+    ],
+    "wires": [
+      {
+        "emitter": "kura.keys.r19.20261201.timer",
+        "emitterPort": 0,
+        "receiver": "kura.keys.r19.20261201.logger",
+        "receiverPort": 0
+      }
+    ]
+  },
+  "loggerFactory": "org.eclipse.kura.wire.Logger",
+  "timerFactory": "org.eclipse.kura.wire.Timer",
+  "timerInterval": 2
+}
+2026-12-01T17:25:10,604 [WiresTimer_kura.keys.r19.20261201.timer_1159588379] INFO  o.e.k.i.w.l.Logger - Received WireEnvelope from org.eclipse.kura.wire.Timer-1796117106012-9
+/opt/eclipse/kura/user/snapshots/snapshot_1796116889627.xml: OK
+56006f271b4dbae1fb789f06297de9b98198cb370a1db5c418b6ee66fcd8009d  /srv/yofc-r19/material/published-encrypted-backup.json

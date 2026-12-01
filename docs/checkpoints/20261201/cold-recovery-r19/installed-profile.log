@@ -1,0 +1,22 @@
+recovery-profile-v2.sh: OK
+Recovery HTTPS 9443 status 200, service PID 12385, capabilities 0, NoNewPrivs 1
+/run/systemd/system/service.d/zzz-lxc-service.conf: OK
+Root-owned TLS files and platform drop-in preserved
+Private root TLS path inaccessible to both service UIDs
+Recovery HTTPS 9443 status 200, service PID 12385, capabilities 0, NoNewPrivs 1
+Recovery HTTPS 9443 status 200, service PID 12385, capabilities 0, NoNewPrivs 1
+400 994:985 /run/credentials/kura-key-recovery.service/tls.crt
+400 994:985 /run/credentials/kura-key-recovery.service/tls.key
+sha256 Fingerprint=DF:16:1D:65:05:5F:B9:09:6E:91:F1:6C:FC:F3:30:B2:50:B9:70:78:E4:D0:3C:CF:FA:AF:DB:1A:CA:0C:88:C7
+MainPID=12385
+ReadWritePaths=/var/lib/kura-key-recovery
+ReadOnlyPaths=/opt/eclipse
+InaccessiblePaths=/etc/kura/credentials /etc/kura/recovery-tls /var/lib/kura-key-service /opt/eclipse/kura/user /opt/eclipse/kura/data /opt/eclipse/kura/packages /opt/eclipse/kura/log /opt/eclipse/kura/.data
+ProtectSystem=strict
+NoNewPrivileges=yes
+ActiveState=active
+DropInPaths=/run/systemd/system/service.d/zzz-lxc-service.conf /etc/systemd/system/kura-key-recovery.service.d/zzzz-yofc-recovery.conf
+Uid:	994	994	994	994
+CapEff:	0000000000000000
+CapBnd:	0000000000000000
+NoNewPrivs:	1
