@@ -1,0 +1,231 @@
+{
+  "jar_path": "yofc-consumer/com.yofc.iot.apps/com.yofc.iot.apps.opcuaserver/target/yofc-iot-apps-opcuaserver-0.0.1-SNAPSHOT.jar",
+  "jar_sha256": "6df80b702c3444d55d8c86379b30bf1b619a466e19b3f964ad1959635031ab46",
+  "dp_path": "yofc-consumer/com.yofc.iot.apps/com.yofc.iot.apps.opcuaserver/target/yofc-iot-apps-opcuaserver_0.0.1-SNAPSHOT.dp",
+  "dp_sha256": "d96adca70c59d11eb20815d1128769064347d93f1e414548b47ba71703c85398",
+  "dp_bundle_path": "com.yofc.iot.yofc-iot-apps-opcuaserver_0.0.1.SNAPSHOT.jar",
+  "plc4j_artifacts": [
+    {
+      "archive_path": "lib/plc4j-api-2.0.0.B-SNAPSHOT.jar",
+      "reactor_path": "plc4j/api/target/plc4j-api-2.0.0.B-SNAPSHOT.jar",
+      "cache_coordinate": "org.apache.plc4x:plc4j-api:2.0.0.B-SNAPSHOT",
+      "sha256": "eda53ce3da8f8d835466fda03b0c621946e7b1c9c667aaadbf473de1ec7bdf4e"
+    },
+    {
+      "archive_path": "lib/plc4j-driver-ab-eth-2.0.0.B-SNAPSHOT.jar",
+      "reactor_path": "plc4j/drivers/ab-eth/target/plc4j-driver-ab-eth-2.0.0.B-SNAPSHOT.jar",
+      "cache_coordinate": "org.apache.plc4x:plc4j-driver-ab-eth:2.0.0.B-SNAPSHOT",
+      "sha256": "1f199a14f79a20aa50c9248fd5a5d4eea21ef288c332a0c55487d1a0818c91f2"
+    },
+    {
+      "archive_path": "lib/plc4j-driver-ads-2.0.0.B-SNAPSHOT.jar",
+      "reactor_path": "plc4j/drivers/ads/target/plc4j-driver-ads-2.0.0.B-SNAPSHOT.jar",
+      "cache_coordinate": "org.apache.plc4x:plc4j-driver-ads:2.0.0.B-SNAPSHOT",
+      "sha256": "8778b577b74b0724de4edf2b1f644649f84b4b853235293e434871ea9d8d66f6"
+    },
+    {
+      "archive_path": "lib/plc4j-driver-can-2.0.0.B-SNAPSHOT.jar",
+      "reactor_path": "plc4j/drivers/can/target/plc4j-driver-can-2.0.0.B-SNAPSHOT.jar",
+      "cache_coordinate": "org.apache.plc4x:plc4j-driver-can:2.0.0.B-SNAPSHOT",
+      "sha256": "da4945bb7842a6af69c48bc7b15f2b04dfc5e5017678878e151a028e5f3314d0"
+    },
+    {
+      "archive_path": "lib/plc4j-driver-canopen-2.0.0.B-SNAPSHOT.jar",
+      "reactor_path": "plc4j/drivers/canopen/target/plc4j-driver-canopen-2.0.0.B-SNAPSHOT.jar",
+      "cache_coordinate": "org.apache.plc4x:plc4j-driver-canopen:2.0.0.B-SNAPSHOT",
+      "sha256": "f57b7127ab8eec8170d2b8c9e3c39aa3f966ade272af0f1b6cfaf1c7fec5afff"
+    },
+    {
+      "archive_path": "lib/plc4j-driver-eip-2.0.0.B-SNAPSHOT.jar",
+      "reactor_path": "plc4j/drivers/eip/target/plc4j-driver-eip-2.0.0.B-SNAPSHOT.jar",
+      "cache_coordinate": "org.apache.plc4x:plc4j-driver-eip:2.0.0.B-SNAPSHOT",
+      "sha256": "69f280923161589453ff2d9ee0c380b381d8feaa5e4ff3c81308a7bfc39468d9"
+    },
+    {
+      "archive_path": "lib/plc4j-driver-firmata-2.0.0.B-SNAPSHOT.jar",
+      "reactor_path": "plc4j/drivers/firmata/target/plc4j-driver-firmata-2.0.0.B-SNAPSHOT.jar",
+      "cache_coordinate": "org.apache.plc4x:plc4j-driver-firmata:2.0.0.B-SNAPSHOT",
+      "sha256": "20d8b116ee0749840d83454f6f153a413484296d3d9340d1c2490b46cf5cd010"
+    },
+    {
+      "archive_path": "lib/plc4j-driver-knxnetip-2.0.0.B-SNAPSHOT.jar",
+      "reactor_path": "plc4j/drivers/knxnetip/target/plc4j-driver-knxnetip-2.0.0.B-SNAPSHOT.jar",
+      "cache_coordinate": "org.apache.plc4x:plc4j-driver-knxnetip:2.0.0.B-SNAPSHOT",
+      "sha256": "713d88f18f2d6d395bdd7902567f66449b49f3f59dee3257d2ca042ddc7ab967"
+    },
+    {
+      "archive_path": "lib/plc4j-driver-modbus-2.0.0.B-SNAPSHOT.jar",
+      "reactor_path": "plc4j/drivers/modbus/target/plc4j-driver-modbus-2.0.0.B-SNAPSHOT.jar",
+      "cache_coordinate": "org.apache.plc4x:plc4j-driver-modbus:2.0.0.B-SNAPSHOT",
+      "sha256": "8ba370d1c62ad429fdb719f3fc66834d5ac4174e646f25dab9344badc071a292"
+    },
+    {
+      "archive_path": "lib/plc4j-driver-opcua-2.0.0.B-SNAPSHOT.jar",
+      "reactor_path": "plc4j/drivers/opcua/target/plc4j-driver-opcua-2.0.0.B-SNAPSHOT.jar",
+      "cache_coordinate": "org.apache.plc4x:plc4j-driver-opcua:2.0.0.B-SNAPSHOT",
+      "sha256": "13fc20dce8d1c5ea533889bf88c41a1e701cc944c864f148c136c6c1cce45b74"
+    },
+    {
+      "archive_path": "lib/plc4j-driver-plc4x-2.0.0.B-SNAPSHOT.jar",
+      "reactor_path": "plc4j/drivers/plc4x/target/plc4j-driver-plc4x-2.0.0.B-SNAPSHOT.jar",
+      "cache_coordinate": "org.apache.plc4x:plc4j-driver-plc4x:2.0.0.B-SNAPSHOT",
+      "sha256": "c9b709fa7632bf0b6548da242c96032c781863890c7b925395854d93418a24e6"
+    },
+    {
+      "archive_path": "lib/plc4j-driver-s7-2.0.0.B-SNAPSHOT.jar",
+      "reactor_path": "plc4j/drivers/s7/target/plc4j-driver-s7-2.0.0.B-SNAPSHOT.jar",
+      "cache_coordinate": "org.apache.plc4x:plc4j-driver-s7:2.0.0.B-SNAPSHOT",
+      "sha256": "cb1723700d0c88dc918a76f323813b799d5986988f8e34620c5c923b05082ce5"
+    },
+    {
+      "archive_path": "lib/plc4j-driver-simulated-2.0.0.B-SNAPSHOT.jar",
+      "reactor_path": "plc4j/drivers/simulated/target/plc4j-driver-simulated-2.0.0.B-SNAPSHOT.jar",
+      "cache_coordinate": "org.apache.plc4x:plc4j-driver-simulated:2.0.0.B-SNAPSHOT",
+      "sha256": "ec432f21c8853f35b114fda25fb3182eb3b77da56739b222627e3b343e553df5"
+    },
+    {
+      "archive_path": "lib/plc4j-plc4x-server-2.0.0.B-SNAPSHOT.jar",
+      "reactor_path": "plc4j/tools/plc4x-server/target/plc4j-plc4x-server-2.0.0.B-SNAPSHOT.jar",
+      "cache_coordinate": "org.apache.plc4x:plc4j-plc4x-server:2.0.0.B-SNAPSHOT",
+      "sha256": "ddd267f85697d19c0fadc344d7e0dfeafef5a11b215ef1f5eba23f0e09f39548"
+    },
+    {
+      "archive_path": "lib/plc4j-spi-buffers-api-2.0.0.B-SNAPSHOT.jar",
+      "reactor_path": "plc4j/spi/buffers/api/target/plc4j-spi-buffers-api-2.0.0.B-SNAPSHOT.jar",
+      "cache_coordinate": "org.apache.plc4x:plc4j-spi-buffers-api:2.0.0.B-SNAPSHOT",
+      "sha256": "6bc0aa34dd394df4af43ec90a3ec4ed607116eed6b12a3bc8c3af58117cfe14a"
+    },
+    {
+      "archive_path": "lib/plc4j-spi-buffers-byte-2.0.0.B-SNAPSHOT.jar",
+      "reactor_path": "plc4j/spi/buffers/byte/target/plc4j-spi-buffers-byte-2.0.0.B-SNAPSHOT.jar",
+      "cache_coordinate": "org.apache.plc4x:plc4j-spi-buffers-byte:2.0.0.B-SNAPSHOT",
+      "sha256": "6cd70d8a4f672ef43ecc50fcc6c30d71639ee5e231db2e09baf5d43933ded58a"
+    },
+    {
+      "archive_path": "lib/plc4j-spi-config-2.0.0.B-SNAPSHOT.jar",
+      "reactor_path": "plc4j/spi/config/target/plc4j-spi-config-2.0.0.B-SNAPSHOT.jar",
+      "cache_coordinate": "org.apache.plc4x:plc4j-spi-config:2.0.0.B-SNAPSHOT",
+      "sha256": "5a83af3446c7bfc14c3e0363085fdeb5c77b29269dad6da096aac4e2d3672942"
+    },
+    {
+      "archive_path": "lib/plc4j-spi-drivers-2.0.0.B-SNAPSHOT.jar",
+      "reactor_path": "plc4j/spi/drivers/target/plc4j-spi-drivers-2.0.0.B-SNAPSHOT.jar",
+      "cache_coordinate": "org.apache.plc4x:plc4j-spi-drivers:2.0.0.B-SNAPSHOT",
+      "sha256": "ea52ef5f621d0ac614f2d56878a34baf93454c7219690b3aeab59e29210d07de"
+    },
+    {
+      "archive_path": "lib/plc4j-spi-fields-2.0.0.B-SNAPSHOT.jar",
+      "reactor_path": "plc4j/spi/fields/target/plc4j-spi-fields-2.0.0.B-SNAPSHOT.jar",
+      "cache_coordinate": "org.apache.plc4x:plc4j-spi-fields:2.0.0.B-SNAPSHOT",
+      "sha256": "b546a6472887cab3ec9ac8600e5ad9ab75db78815f71d805cd6dbb20070b5125"
+    },
+    {
+      "archive_path": "lib/plc4j-spi-utils-2.0.0.B-SNAPSHOT.jar",
+      "reactor_path": "plc4j/spi/utils/target/plc4j-spi-utils-2.0.0.B-SNAPSHOT.jar",
+      "cache_coordinate": "org.apache.plc4x:plc4j-spi-utils:2.0.0.B-SNAPSHOT",
+      "sha256": "33c00bbbe7e3b4022e993a94930ea8c088709ef696b41749d7fbcf7d563e8e79"
+    },
+    {
+      "archive_path": "lib/plc4j-spi-values-2.0.0.B-SNAPSHOT.jar",
+      "reactor_path": "plc4j/spi/values/target/plc4j-spi-values-2.0.0.B-SNAPSHOT.jar",
+      "cache_coordinate": "org.apache.plc4x:plc4j-spi-values:2.0.0.B-SNAPSHOT",
+      "sha256": "1473f8cea8b1d9988d14d7eccfe9c75505e6afe00d48e3ad85486ee19b36e9b3"
+    },
+    {
+      "archive_path": "lib/plc4j-tools-connection-cache-2.0.0.B-SNAPSHOT.jar",
+      "reactor_path": "plc4j/tools/connection-cache/target/plc4j-tools-connection-cache-2.0.0.B-SNAPSHOT.jar",
+      "cache_coordinate": "org.apache.plc4x:plc4j-tools-connection-cache:2.0.0.B-SNAPSHOT",
+      "sha256": "af5146ad2da0469ef011d5e6db0b6ecbb409135df3a1b4197896b0bbf080daae"
+    },
+    {
+      "archive_path": "lib/plc4j-tools-event-pump-2.0.0.B-SNAPSHOT.jar",
+      "reactor_path": "plc4j/tools/event-pump/target/plc4j-tools-event-pump-2.0.0.B-SNAPSHOT.jar",
+      "cache_coordinate": "org.apache.plc4x:plc4j-tools-event-pump:2.0.0.B-SNAPSHOT",
+      "sha256": "6ea25e82ffda518dbcd402475c1dde4b00821a2722bc1b0ce2f16d78efbf100e"
+    },
+    {
+      "archive_path": "lib/plc4j-transports-api-2.0.0.B-SNAPSHOT.jar",
+      "reactor_path": "plc4j/transports/api/target/plc4j-transports-api-2.0.0.B-SNAPSHOT.jar",
+      "cache_coordinate": "org.apache.plc4x:plc4j-transports-api:2.0.0.B-SNAPSHOT",
+      "sha256": "97b3cf23526ec0519023b263fe38bd9e4361cd7b10d6e131c5bef338d9829730"
+    },
+    {
+      "archive_path": "lib/plc4j-transports-can-2.0.0.B-SNAPSHOT.jar",
+      "reactor_path": "plc4j/transports/can/target/plc4j-transports-can-2.0.0.B-SNAPSHOT.jar",
+      "cache_coordinate": "org.apache.plc4x:plc4j-transports-can:2.0.0.B-SNAPSHOT",
+      "sha256": "d5f06b9c02f4a93d227ecfcf0ee421a2357c94d6d7a38b7fd1e522cfbf3449e3"
+    },
+    {
+      "archive_path": "lib/plc4j-transports-can-socketcan-2.0.0.B-SNAPSHOT.jar",
+      "reactor_path": "plc4j/transports/can-socketcan/target/plc4j-transports-can-socketcan-2.0.0.B-SNAPSHOT.jar",
+      "cache_coordinate": "org.apache.plc4x:plc4j-transports-can-socketcan:2.0.0.B-SNAPSHOT",
+      "sha256": "4d1927fe98f07668df0e6fc292eb40283a25798feb86dd6edc6664f9b81dba2a"
+    },
+    {
+      "archive_path": "lib/plc4j-transports-cotp-2.0.0.B-SNAPSHOT.jar",
+      "reactor_path": "plc4j/transports/cotp/target/plc4j-transports-cotp-2.0.0.B-SNAPSHOT.jar",
+      "cache_coordinate": "org.apache.plc4x:plc4j-transports-cotp:2.0.0.B-SNAPSHOT",
+      "sha256": "c33ea73fbf6dc4a04a8d7579e376330de86ce650670f55ead4531c51094775a5"
+    },
+    {
+      "archive_path": "lib/plc4j-transports-pcap-replay-2.0.0.B-SNAPSHOT.jar",
+      "reactor_path": "plc4j/transports/pcap-replay/target/plc4j-transports-pcap-replay-2.0.0.B-SNAPSHOT.jar",
+      "cache_coordinate": "org.apache.plc4x:plc4j-transports-pcap-replay:2.0.0.B-SNAPSHOT",
+      "sha256": "4e3332a5359a42989b1fdaafe7c2e7bdf0a3469f770e6654884b000407463d45"
+    },
+    {
+      "archive_path": "lib/plc4j-transports-raw-socket-2.0.0.B-SNAPSHOT.jar",
+      "reactor_path": "plc4j/transports/raw-socket/target/plc4j-transports-raw-socket-2.0.0.B-SNAPSHOT.jar",
+      "cache_coordinate": "org.apache.plc4x:plc4j-transports-raw-socket:2.0.0.B-SNAPSHOT",
+      "sha256": "34a82ba6daf126e0f6bf146e2b5441fcc2e7abd243e94d6cdbb64149fefd40cf"
+    },
+    {
+      "archive_path": "lib/plc4j-transports-serial-2.0.0.B-SNAPSHOT.jar",
+      "reactor_path": "plc4j/transports/serial/target/plc4j-transports-serial-2.0.0.B-SNAPSHOT.jar",
+      "cache_coordinate": "org.apache.plc4x:plc4j-transports-serial:2.0.0.B-SNAPSHOT",
+      "sha256": "13b9c08faab68749f1165ccf9dafa00e31b0ca5a9f494efe95789b64ce0590f6"
+    },
+    {
+      "archive_path": "lib/plc4j-transports-tcp-2.0.0.B-SNAPSHOT.jar",
+      "reactor_path": "plc4j/transports/tcp/target/plc4j-transports-tcp-2.0.0.B-SNAPSHOT.jar",
+      "cache_coordinate": "org.apache.plc4x:plc4j-transports-tcp:2.0.0.B-SNAPSHOT",
+      "sha256": "0a20c53dd67774653416e68785908a153d75bde8abd9fcbf050d29447514caf8"
+    },
+    {
+      "archive_path": "lib/plc4j-transports-tls-2.0.0.B-SNAPSHOT.jar",
+      "reactor_path": "plc4j/transports/tls/target/plc4j-transports-tls-2.0.0.B-SNAPSHOT.jar",
+      "cache_coordinate": "org.apache.plc4x:plc4j-transports-tls:2.0.0.B-SNAPSHOT",
+      "sha256": "8254305d0ceadd09eb59120c3de7fe6ef7691f559309950f73f9ac7c456956a9"
+    },
+    {
+      "archive_path": "lib/plc4j-transports-udp-2.0.0.B-SNAPSHOT.jar",
+      "reactor_path": "plc4j/transports/udp/target/plc4j-transports-udp-2.0.0.B-SNAPSHOT.jar",
+      "cache_coordinate": "org.apache.plc4x:plc4j-transports-udp:2.0.0.B-SNAPSHOT",
+      "sha256": "f8e2d4013d5ef83af4d3aa2a9a0a1fca057e34c69a0a78554e6be057ae07ff2c"
+    },
+    {
+      "archive_path": "lib/plc4j-utils-audit-log-api-2.0.0.B-SNAPSHOT.jar",
+      "reactor_path": "plc4j/utils/audit-log/api/target/plc4j-utils-audit-log-api-2.0.0.B-SNAPSHOT.jar",
+      "cache_coordinate": "org.apache.plc4x:plc4j-utils-audit-log-api:2.0.0.B-SNAPSHOT",
+      "sha256": "b22df45559521226c4b85e6c22c673320ce821f21928a0bc00f8554eb5b7a9ba"
+    },
+    {
+      "archive_path": "lib/plc4j-utils-audit-log-impl-2.0.0.B-SNAPSHOT.jar",
+      "reactor_path": "plc4j/utils/audit-log/impl/target/plc4j-utils-audit-log-impl-2.0.0.B-SNAPSHOT.jar",
+      "cache_coordinate": "org.apache.plc4x:plc4j-utils-audit-log-impl:2.0.0.B-SNAPSHOT",
+      "sha256": "dbcb74853b689547a9019abbb53fe1a61f54328eef2c1706e6fc577ef88d1865"
+    },
+    {
+      "archive_path": "lib/plc4j-utils-raw-sockets-2.0.0.B-SNAPSHOT.jar",
+      "reactor_path": "plc4j/utils/raw-sockets/target/plc4j-utils-raw-sockets-2.0.0.B-SNAPSHOT.jar",
+      "cache_coordinate": "org.apache.plc4x:plc4j-utils-raw-sockets:2.0.0.B-SNAPSHOT",
+      "sha256": "7d726b07f8d2f8ee7013f7a364d84b0a94f88576f361bc43b00f69d0577e77fc"
+    },
+    {
+      "archive_path": "lib/plc4j-utils-subscription-emulation-2.0.0.B-SNAPSHOT.jar",
+      "reactor_path": "plc4j/utils/subscription-emulation/target/plc4j-utils-subscription-emulation-2.0.0.B-SNAPSHOT.jar",
+      "cache_coordinate": "org.apache.plc4x:plc4j-utils-subscription-emulation:2.0.0.B-SNAPSHOT",
+      "sha256": "a31c2ec6571bf31c96406e0eaa79353307a27f308c65c7c9dce735d5464ad695"
+    }
+  ]
+}

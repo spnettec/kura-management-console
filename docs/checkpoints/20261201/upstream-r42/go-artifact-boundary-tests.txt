@@ -1,0 +1,29 @@
+=== RUN   TestReader_segmentedResponseBeyondAdvertisedSegmentsIsAborted
+{"level":"trace","time":"2026-12-02T01:03:54+08:00","message":"Reading"}
+{"level":"debug","workLogLen":1,"numberOfConcurrentRequests":1,"time":"2026-12-02T01:03:54+08:00","message":"Processing work log with size of workLogLen (numberOfConcurrentRequests concurrent requests allowed)"}
+{"level":"debug","next":"╔═requestTransaction═══════════════════════════╗\n║╔═transactionId╗╔═transactionInfo╗╔═completed╗║\n║║ 0x00000000 0 ║║      read      ║║ b0 false ║║\n║╚══════════0/4═╝╚════════════4/4═╝╚════8/0.1═╝║\n╚══════════════════════════════════════════════╝","nRunningRequests":0,"time":"2026-12-02T01:03:54+08:00","message":"Handling next. (Adding to running requests (length: nRunningRequests))"}
+{"level":"trace","time":"2026-12-02T01:03:54+08:00","message":"Send "}
+{"level":"trace","time":"2026-12-02T01:03:54+08:00","message":"convert response to "}
+{"level":"trace","invokeId":0,"time":"2026-12-02T01:03:54+08:00","message":"segmented read response — starting reassembly"}
+{"level":"debug","workLogLen":0,"numberOfConcurrentRequests":1,"time":"2026-12-02T01:03:54+08:00","message":"Processing work log with size of workLogLen (numberOfConcurrentRequests concurrent requests allowed)"}
+{"level":"debug","error":"error accepting segment: segment 4 of 1000 bytes after 4000 bytes (limits: 4 segments, 5904 bytes): segmented response exceeds the advertised segment limit","time":"2026-12-02T01:03:54+08:00","message":"segmented read failed"}
+--- PASS: TestReader_segmentedResponseBeyondAdvertisedSegmentsIsAborted (0.00s)
+=== RUN   TestInboundReassembler_ThreeSegments
+--- PASS: TestInboundReassembler_ThreeSegments (0.00s)
+=== RUN   TestInboundReassembler_RejectsOutOfOrder
+--- PASS: TestInboundReassembler_RejectsOutOfOrder (0.00s)
+=== RUN   TestInboundReassembler_RejectsInvokeIdMismatch
+--- PASS: TestInboundReassembler_RejectsInvokeIdMismatch (0.00s)
+=== RUN   TestInboundReassembler_RejectsNonSegmented
+--- PASS: TestInboundReassembler_RejectsNonSegmented (0.00s)
+=== RUN   TestInboundReassembler_SinglePositiveAckAfterFinalSegment
+--- PASS: TestInboundReassembler_SinglePositiveAckAfterFinalSegment (0.00s)
+=== RUN   TestInboundReassembler_RejectsSegmentBeyondSegmentLimit
+--- PASS: TestInboundReassembler_RejectsSegmentBeyondSegmentLimit (0.00s)
+=== RUN   TestInboundReassembler_FinalSegmentAtSegmentLimitCompletes
+--- PASS: TestInboundReassembler_FinalSegmentAtSegmentLimitCompletes (0.00s)
+=== RUN   TestInboundReassembler_RejectsSegmentBeyondByteLimit
+--- PASS: TestInboundReassembler_RejectsSegmentBeyondByteLimit (0.00s)
+=== RUN   TestInboundReassembler_ZeroSegmentLimitMeansUnspecified
+--- PASS: TestInboundReassembler_ZeroSegmentLimitMeansUnspecified (0.00s)
+PASS

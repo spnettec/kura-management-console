@@ -1,0 +1,10 @@
+ kura-apps-distrib/kura-examples/cloudcat/pom.xml   |   2 +-
+ .../META-INF/MANIFEST.MF                           |   8 +-
+ .../OSGI-INF/CloudCat.xml                          |  26 +--
+ .../org.eclipse.kura.misc.cloudcat.CloudCat.xml    |  84 +++----
+ .../kura/internal/misc/cloudcat/CloudCat.java      | 241 ++++++++-------------
+ .../internal/misc/cloudcat/CloudCatOptions.java    |   4 +-
+ .../internal/misc/cloudcat/CloudClientRelay.java   | 185 ----------------
+ .../internal/misc/cloudcat/CloudEndpointRelay.java | 173 +++++++++++++++
+ kura-examples/bundles/cloudcat/pom.xml             |  14 ++
+ 9 files changed, 343 insertions(+), 394 deletions(-)

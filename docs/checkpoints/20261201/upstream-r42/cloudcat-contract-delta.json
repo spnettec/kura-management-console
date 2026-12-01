@@ -1,0 +1,69 @@
+{
+  "upstream_tip": "019199c19c4a6a6988e6203cb80094ba37b0fc7a",
+  "original_configuration_keys": [
+    "first.cloud.client.app.id",
+    "first.cloud.client.control.subscriptions",
+    "first.cloud.client.data.subscriptions",
+    "first.cloud.service.pid",
+    "relay.enable",
+    "second.cloud.client.app.id",
+    "second.cloud.client.control.subscriptions",
+    "second.cloud.client.data.subscriptions",
+    "second.cloud.service.pid"
+  ],
+  "upstream_configuration_keys": [
+    "first.cloud.client.app.id",
+    "first.cloud.client.control.subscriptions",
+    "first.cloud.client.data.subscriptions",
+    "first.cloud.service.pid",
+    "relay.enable",
+    "second.cloud.client.app.id",
+    "second.cloud.client.control.subscriptions",
+    "second.cloud.client.data.subscriptions",
+    "second.cloud.service.pid"
+  ],
+  "dropped_configuration_keys": [],
+  "added_configuration_keys": [],
+  "same_key_type_or_default_changes": {
+    "first.cloud.client.control.subscriptions": {
+      "local": {
+        "type": "String",
+        "default": ""
+      },
+      "upstream": {
+        "type": "String",
+        "default": "#;1"
+      }
+    },
+    "second.cloud.client.control.subscriptions": {
+      "local": {
+        "type": "String",
+        "default": ""
+      },
+      "upstream": {
+        "type": "String",
+        "default": "#;1"
+      }
+    }
+  },
+  "upstream_cloudcat_manifest": {
+    "Bundle-SymbolicName": "org.eclipse.kura.misc.cloudcat;singleton:=true",
+    "Import-Package": "org.eclipse.kura;version=\"[1.3,2.0)\",org.eclipse.kura.cloudconnection;version=\"[1.0,2.0)\",org.eclipse.kura.cloudconnection.message;version=\"[1.0,2.0)\",org.eclipse.kura.cloudconnection.subscriber.listener;version=\"[1.0,2.0)\",org.eclipse.kura.configuration;version=\"[1.1,2.0)\",org.eclipse.kura.message;version=\"[2.0,3.0)\",org.osgi.framework;version=\"1.8.0\",org.osgi.service.component;version=\"1.2.0\",org.osgi.util.tracker;version=\"1.5.0\",org.slf4j;version=\"1.6.4\""
+  },
+  "local_cloudcat_manifest": {
+    "Bundle-SymbolicName": "org.eclipse.kura.misc.cloudcat;singleton:=true",
+    "Import-Package": "org.eclipse.kura;version=\"[1.3,2.0)\",org.eclipse.kura.cloud;version=\"[1.1,2.0)\",org.eclipse.kura.configuration;version=\"[1.1,3.0)\",org.eclipse.kura.message;version=\"[2.0,3.0)\",org.osgi.framework;version=\"1.8.0\",org.osgi.service.component;version=\"1.2.0\",org.osgi.util.tracker;version=\"1.5.0\",org.slf4j;version=\"[1.7.0,3)\""
+  },
+  "current_core_api_exports": {
+    "org.eclipse.kura.cloud": "1.1.0",
+    "org.eclipse.kura.cloudconnection": "1.0.0",
+    "org.eclipse.kura.cloudconnection.factory": "1.0.0",
+    "org.eclipse.kura.cloudconnection.listener": "1.0.0",
+    "org.eclipse.kura.cloudconnection.message": "1.0.0",
+    "org.eclipse.kura.cloudconnection.publisher": "1.0.0",
+    "org.eclipse.kura.cloudconnection.request": "1.0.0",
+    "org.eclipse.kura.cloudconnection.subscriber": "1.0.0",
+    "org.eclipse.kura.cloudconnection.subscriber.listener": "1.0.0",
+    "org.eclipse.kura.message": "2.0.0"
+  }
+}

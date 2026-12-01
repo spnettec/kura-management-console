@@ -1,0 +1,51 @@
+{
+  "go-bacnet-target.log": {
+    "events": {
+      "pass": 301,
+      "skip": 1
+    },
+    "packages": {
+      "pass": 1
+    },
+    "selected_package_results": {
+      "github.com/apache/plc4x/plc4go/internal/bacnetip": "pass"
+    },
+    "segmentation_checks": [
+      "TestInboundReassembler_FinalSegmentAtSegmentLimitCompletes",
+      "TestInboundReassembler_RejectsInvokeIdMismatch",
+      "TestInboundReassembler_RejectsNonSegmented",
+      "TestInboundReassembler_RejectsOutOfOrder",
+      "TestInboundReassembler_RejectsSegmentBeyondByteLimit",
+      "TestInboundReassembler_RejectsSegmentBeyondSegmentLimit",
+      "TestInboundReassembler_SinglePositiveAckAfterFinalSegment",
+      "TestInboundReassembler_ThreeSegments",
+      "TestInboundReassembler_ZeroSegmentLimitMeansUnspecified"
+    ]
+  },
+  "go-full-test.log": {
+    "events": {
+      "pass": 14467,
+      "skip": 72
+    },
+    "packages": {
+      "skip": 35,
+      "pass": 55
+    },
+    "selected_package_results": {
+      "github.com/apache/plc4x/plc4go/internal/bacnetip": "pass",
+      "github.com/apache/plc4x/plc4go/spi/transports/pcap": "pass"
+    },
+    "segmentation_checks": [
+      "TestInboundReassembler_FinalSegmentAtSegmentLimitCompletes",
+      "TestInboundReassembler_RejectsInvokeIdMismatch",
+      "TestInboundReassembler_RejectsNonSegmented",
+      "TestInboundReassembler_RejectsOutOfOrder",
+      "TestInboundReassembler_RejectsSegmentBeyondByteLimit",
+      "TestInboundReassembler_RejectsSegmentBeyondSegmentLimit",
+      "TestInboundReassembler_SinglePositiveAckAfterFinalSegment",
+      "TestInboundReassembler_ThreeSegments",
+      "TestInboundReassembler_ZeroSegmentLimitMeansUnspecified",
+      "TestReader_segmentedResponseBeyondAdvertisedSegmentsIsAborted"
+    ]
+  }
+}

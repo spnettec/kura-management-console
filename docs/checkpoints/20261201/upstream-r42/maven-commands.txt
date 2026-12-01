@@ -1,0 +1,4 @@
+mvn -B -Dmaven.repo.local=<R42-private> -Dscan=false -Pwith-java -pl !website --fail-at-end install
+./mvnw -B -o -Dmaven.repo.local=<R42-private> -Dscan=false -Pwith-java -pl !website --fail-at-end validate
+mvn -B -Dmaven.repo.local=<R42-private> -Ddevelocity.enabled=false -pl :yofc-iot-apps-opcuaserver -am --fail-at-end package
+./mvnw -B -Dmaven.repo.local=<R42-private> -Ddevelocity.enabled=false -Pwith-java -pl !website --fail-at-end validate
