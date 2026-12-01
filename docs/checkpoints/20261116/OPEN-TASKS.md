@@ -1,3 +1,7 @@
+## 2026-12-01 当前 Agent 独立保留 purge 与 Core 独立运行
+
+新 Debian 13 ARM64 Root `74:257` 用当前六组件正式装机。实际未授权 remove 被拒绝，随后沿同一新维护号完成 Agent remove、独立 purge、解包、正常关机和同 Root 冷续配。Agent 缺席时合法 Main 持写租约，原 Wires 图实际投递。冷续配后同一原号 `REINSTALLED`，原三项授权 READY，68 条原路径指纹保持。现场发现首次 REST 改密返回 204 时角色快照尚未保存。Core `228e0f2e4d` 修复后在独立 Root `75:257` 正式实装，204 返回时快照已存在，6.836 ms 后请求正常停机，冷启新口令 200、初始口令 401。两夹具已停放。补父项 #3、#7、#9、#12，累计 **1/12**。[本轮记录与证据](../20261201/agent-retained-current.md)。
+
 ## 2026-12-01 当前 G021 实装及 G022 生成复验
 
 G021 在新 Debian 13 ARM64 Root `58:257` 的正式 Core、Cloud 和独立 ARM64 Equinox 上通过 27 项实际 OSGi LDAP 查询，以及 5 个真实 Config Admin 配置创建、读取和移除周期。G022 修复 Python 可选字段生成及 PLC4Net Modbus 模型漂移，三个非 Java Maven Invoker 通过，.NET 1,166 项测试通过，11 个 NuGet 包通过指纹核对，KNX 和 OPC UA 可选生成 reactor 34 个模块通过。按 Apache 原顺序移植并实测四个 BACnet 修复，Go build 通过，默认 vet 从 31 条降为 30 条，余下诊断与实际 Apache 对照一致。KNX 新增四个 DPT 实际编解码通过，133 个既有枚举的数值兼容性继续内部待办。父项累计 **1/12**。[本轮现场、提交、制品和退出码](../20261201/g021-g022-current.md)。
