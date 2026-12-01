@@ -265,24 +265,30 @@ class Setup:
             if not stat.S_ISREG(info.st_mode) or info.st_uid != 0 or info.st_mode & 0o022 or info.st_size > 4096:
                 raise RuntimeError('A root-protected legacy release pin is required')
             value = json.load(stream)
-        keys = {'schemaVersion', 'contract', 'version', 'binarySha256', 'prermSha256', 'unitSha256'}
-        if (set(value) != keys or type(value['schemaVersion']) is not int or value['schemaVersion'] != 1
+        keys = {'schemaVersion', 'contract', 'version', 'binarySha256', 'prermSha256', 'unitSha256', 'dropInSha256'}
+        if (not isinstance(value, dict) or set(value) != keys
+                or type(value['schemaVersion']) is not int or value['schemaVersion'] != 1
                 or value['contract'] != 'v0-schema10' or not isinstance(value['version'], str)
-                or any(not re.fullmatch('[a-f0-9]{64}', value[key])
-                       for key in ('binarySha256', 'prermSha256', 'unitSha256'))):
+                or any(not isinstance(value[key], str) or not re.fullmatch('[a-f0-9]{64}', value[key])
+                       for key in ('binarySha256', 'prermSha256', 'unitSha256'))
+                or not isinstance(value['dropInSha256'], dict)
+                or any(not re.fullmatch(r'/(?:etc|run|usr/lib)/systemd/system/[A-Za-z0-9_@.\-/]+\.conf', name)
+                       or '..' in Path(name).parts or str(Path(name)) != name
+                       or not isinstance(digest, str) or not re.fullmatch('[a-f0-9]{64}', digest)
+                       for name, digest in value['dropInSha256'].items())):
             raise RuntimeError('Invalid protocol-0 release pin')
         return value
 
     def verify_legacy_upgrade_pin(self, pin):
         if self.debian_package_state() != (pin['version'], 'installed'):
             raise RuntimeError('The exact reviewed legacy package must be installed')
-        for key, name in [('binarySha256', BINARY),
-                          ('prermSha256', '/var/lib/dpkg/info/kura-management-console.prerm'),
-                          ('unitSha256', '/usr/lib/systemd/system/' + UNIT)]:
+        expected = {BINARY: pin['binarySha256'], '/var/lib/dpkg/info/kura-management-console.prerm': pin['prermSha256'],
+                    '/usr/lib/systemd/system/' + UNIT: pin['unitSha256'], **pin['dropInSha256']}
+        for name, digest in expected.items():
             path = self.path(name)
             info = path.lstat()
             if (not stat.S_ISREG(info.st_mode) or info.st_uid != 0 or info.st_mode & 0o022
-                    or hashlib.sha256(path.read_bytes()).hexdigest() != pin[key]):
+                    or hashlib.sha256(path.read_bytes()).hexdigest() != digest):
                 raise RuntimeError('Installed protocol-0 payload differs from the reviewed release')
 
     def verify_legacy_database_process(self, pid, uri):

@@ -69,13 +69,13 @@ class MaintenanceTests(unittest.TestCase):
         boot.parent.mkdir(parents=True)
         boot.write_text(str(uuid.uuid4()) + '\n')
         attempts = []
-        pin = {'version': '0.1.0', 'binarySha256': 'a' * 64}
+        pin = {'version': '0.1.0', 'binarySha256': 'a' * 64, 'dropInSha256': {}}
         original = self.run_command
 
         def command(argv, **options):
             if 'InvocationID' in argv:
                 return SimpleNamespace(stdout='FragmentPath=/usr/lib/systemd/system/' + self.setup.unit
-                                       + '\nDropInPaths=\nInvocationID=' + 'a' * 32 + '\n', returncode=0)
+                                       + '\nDropInPaths=\nKillMode=control-group\nInvocationID=' + 'a' * 32 + '\n', returncode=0)
             if argv[1] == 'mask':
                 (masks / argv[2]).symlink_to('/dev/null')
             return original(argv, **options)

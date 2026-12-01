@@ -269,11 +269,14 @@ class HostControl:
             before = self.state(self.setup)
             if before['ActiveState'] != 'active' or before['Job'] or self.stopped(before):
                 raise RuntimeError('The original legacy service must be active and settled')
-            descriptor = self.setup.systemctl('show', self.setup.unit, '-p', 'FragmentPath',
-                                              '-p', 'DropInPaths', '-p', 'InvocationID')
+            descriptor = self.setup.systemctl('show', '--all', self.setup.unit, '-p', 'FragmentPath',
+                                              '-p', 'DropInPaths', '-p', 'InvocationID', '-p', 'KillMode',
+                                              '-p', 'ExecStop', '-p', 'ExecStopPost')
             invocation = dict(line.split('=', 1) for line in descriptor.stdout.splitlines() if '=' in line)
             if (invocation.get('FragmentPath') != '/usr/lib/systemd/system/' + LEGACY_UNITS[0]
-                    or invocation.get('DropInPaths') != ''
+                    or set(invocation.get('DropInPaths', '').split()) != pin['dropInSha256'].keys()
+                    or invocation.get('KillMode') != 'control-group'
+                    or invocation.get('ExecStop') or invocation.get('ExecStopPost')
                     or not re.fullmatch('[a-f0-9]{32}', invocation.get('InvocationID', ''))
                     or self.setup.active_process_digest(before['MainPID']) != pin['binarySha256']):
                 raise RuntimeError('Legacy service executable or unit invocation differs')
