@@ -29,6 +29,6 @@ React 收起保管策略编辑和两个批量操作界面。服务端让六个�
 
 安装 ID `16265d04-857a-4461-8c20-73b9f2033746`，正式 `pair → operations` 原号 `15a1a170-7da6-40f8-8f35-64053051daf3`。第一次读取凭据用 root 被卷所有权检查拒绝，退出 1，尚未发送 `pair`。复核 `console` UID 999 后，用服务身份读取凭据及配对，后续配置、`configured=true` 和带签发 CA 验证的 HTTPS `ready` 成功。真实部署 React 登录和界面检查退出 0，登记入口及信任根生效入口可见，三个退役入口缺席。[网关页](../../../../.management-restart-20261201/ca-release/evidence/live-gateways.png) · [设置页](../../../../.management-restart-20261201/ca-release/evidence/live-settings.png)。
 
-## 待核
+## 当前实机验收
 
-现有 2026-11-27 四网关部署通过记录保留。其中网关 keygen 由验收脚本调用的本地工具完成。本版父项 #2 仍需当前已安装的 Kura 后端生成新 CSR，从独立 CA 签发、中心公开证书登记、GWT 导入，到真实 Agent mTLS 的联合证据，以及单网关续期和原回执复核。完整父项状态仍为 **0/12**。
+本版在新 Parallels Root 以实装 Kura 后端为同一网关生成两份独立 CSR，完成外部签发、中心公开证书登记、GWT 首次绑定与续期，实际 Agent 在代际 1 和 2 都经 mTLS 上线。信任根双人审批保留并通过真实 HTTPS、gRPC 与独立 PostgreSQL 的集成复验。父项 #2 已验收，累计 **1/12**。[实装、原回执、失败与修复](client-ca-release-acceptance.md)。2026-11-27 的四网关首装仍作为历史基线。
