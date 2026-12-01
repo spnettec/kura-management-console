@@ -18,6 +18,18 @@ from setup import Setup
 
 
 class LegacyBundleTests(unittest.TestCase):
+    def test_installer_dispatches_inspection_and_fixed_operation(self):
+        import installer
+        operation = str(uuid.uuid4())
+        with patch.object(installer.os, 'geteuid', return_value=0), patch.object(installer, 'verify_installer_payload'), \
+                patch.object(installer, 'AgentControl') as bridge, redirect_stdout(io.StringIO()):
+            bridge.return_value.recover_local_import.return_value = {}
+            for action, args, expected in [('agent-bundle-inspect', [], None),
+                                          ('agent-bundle-finish', ['--operation', operation], operation)]:
+                with patch.object(sys, 'argv', ['installer.py', action, *args]):
+                    installer.main()
+                bridge.return_value.recover_local_import.assert_called_with(expected)
+
     def test_apply_verifies_installed_identity_and_review_digest(self):
         control = AgentControl()
         public = dict(gatewayId='gw', endpoint='https://center', fingerprint='1'*64,

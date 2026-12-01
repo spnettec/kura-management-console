@@ -239,9 +239,9 @@ def main():
         allowed=set() if args.action in ('agent-overview','agent-bundle-inspect','agent-bundle-review','agent-bundle-import','agent-legacy-csr','agent-legacy-installed','agent-legacy-review','agent-legacy-activate') else {'operation','initialization'}
         if args.action=='agent-bundle-finish':allowed={'operation'}
         if supplied!=allowed:raise RuntimeError('Fixed local native agent action arguments required')
+        control=AgentControl()
         if args.action in ('agent-bundle-inspect','agent-bundle-finish'):
             print(json.dumps(control.recover_local_import(args.operation)));return
-        control=AgentControl()
         if args.action=='agent-bundle-review':
             print(json.dumps(control.local_identity_bundle()));return
         if args.action=='agent-bundle-import':
