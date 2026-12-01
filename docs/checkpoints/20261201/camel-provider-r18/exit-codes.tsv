@@ -1,0 +1,15 @@
+command	exit	result
+initial tests	1	legacy route and cleanup tests still expected the previous internal implementation
+reactor clean test	1	Camel 60 + factory 8 passed; jdeb copy-dependencies needs a packaged reactor
+sandboxed clean install	0	DEB discarded after Git stderr contaminated the generated Debian version
+unsandboxed JDK 21 offline clean install from 89b93a3	0	Camel 61 + factory 8 passed
+guest baseline packages and Config Admin seed	0	old Camel factory record persisted; Kura stopped
+guest dpkg --unpack	0	new version iU, original snapshot hash matches
+first guest shutdown and cold boot	0	new boot; sampled before service autostart, later Main PID 891
+first combined configure entry	1	Main was active; guard rejected before dpkg
+stop and disable for isolated test; cold boot; wait multi-user.target	0	guard confirms original iU and no eligible Main
+dpkg --configure kura-camel	0	completed once; ii and matching payloads
+initial immediate Main observer	1	post-start assertion exited; no further mutation in observer
+same Root direct Main/HTTPS/OSGi readback	0	legal Main, original certificate and snapshot, all provider checks passed
+kura-key-recovery.service on boot	2	cold recovery unavailable; generic message preserved
+park guest and retire test probe	0	original enabled state restored; guest stopped

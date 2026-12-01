@@ -1,3 +1,7 @@
+## 2026-12-01 当前 Camel 云工厂同 Root 冷续配
+
+Camel `89b93a3` 让现有 Camel 工厂实例同时提供 CloudEndpoint 和 CloudConnectionManager，保留原 CamelCloudService。正式 API2 包在新 Debian 13 ARM64 Root `86:257` 从 `c122e2a` 解包、关机并正式续配。原加密快照、HTTPS 证书和逻辑 PID 保持。实际 OSGi 新旧订阅共享一路，带版本的工厂新建、冲突、改名、换代、删除均通过。69 项测试通过。首次冷启 Core 自启动及独立密钥恢复单元退出均留证。补 #4、#11、#12，累计 **1/12**。 [本轮源码、制品及实证](../20261201/camel-cloud-provider-current.md)
+
 ## 2026-12-01 当前 Camel 命名路由 CloudEndpoint 实装
 
 Camel `c122e2a` 从上游移植命名路由对 CloudEndpoint 的发送和订阅，并保留原 CloudService 路由。正式 API2 配对 Core、Cloud、Camel 在新 Debian 13 ARM64 Root `85:257` 使用实际 Kapua 和回环认证 MQTT。两种路由分别送达，原 CamelContext 断线重连后仍回送，正式删路由后取消订阅并无回送。67 项测试通过。补 #4、#11、#12，累计 **1/12**。继续适配反向 CamelCloudService、工厂和默认解析。 [提交、制品及实证](../20261201/camel-cloud-endpoint-current.md)

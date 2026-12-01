@@ -30,4 +30,4 @@ Camel 本地 `c122e2a73d639f4d65b5f4173fa6c0d5e013288a` 以 `d829cbf` 为基线�
 
 仅删除已收入测试 JAR、没有打开文件且可重建的探针编译目录。本轮目录计量减少 24 KiB，宿主同次 df 可用空间变化为 0 KiB。保留源码、依赖、候选、脚本和原现场。 [空间测量](camel-endpoint-r17/disk-cleanup.tsv) · [本机原件](../../../../.management-restart-20261201/camel-endpoint-r17/)
 
-上游反向 CamelCloudService 发布、CloudConnectionFactory 注册和默认组件解析继续待适配。按原台账继续验收整组发行矩阵。
+反向 CamelCloudService 发布、CloudConnectionFactory 注册和默认组件解析随后已适配。按原台账继续验收整组发行矩阵。 [新版工厂变更及冷续配实装](camel-cloud-provider-current.md)

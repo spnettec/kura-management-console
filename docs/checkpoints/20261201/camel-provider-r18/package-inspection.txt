@@ -1,0 +1,16 @@
+Package: kura-camel
+Version: 1.0.0+api2~git20261201090601.89b93a3-1
+Section: admin
+Priority: optional
+Architecture: all
+Depends: kura-core (>= 6.0.0~), kura-core (<< 7.0.0~), util-linux
+Pre-Depends: kura-core-osgi-api2
+Conflicts: kura-core (<< 6.0.0+api2~)
+Installed-Size: 30942
+Maintainer: Eclipse Kura Developers <kura-dev@eclipse.org>
+Description: Eclipse Kura Camel addon
+  Addon for Eclipse Kura that provides Apache Camel routing, Camel-based cloud factories, XML routes, and a Camel-driven Wires component.
+Homepage: https://eclipse-kura.github.io/kura/
+./opt/eclipse/kura/siblings/camel/4s/org.eclipse.kura.camel-2.0.0-SNAPSHOT.jar
+./opt/eclipse/kura/siblings/camel/5s/org.eclipse.kura.camel.cloud.factory-2.0.0-SNAPSHOT.jar
+./opt/eclipse/kura/siblings/camel/5s/org.eclipse.kura.camel.xml-2.0.0-SNAPSHOT.jar

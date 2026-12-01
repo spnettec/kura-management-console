@@ -1,0 +1,64 @@
+{
+  "boot": "2fb0b04a-41ab-4f22-888e-73d95096d5a4",
+  "configXmlSha256": "039f1be170493af36dfbf3fc44ddf2fd698855e664107b80521cf5b01a8f4264",
+  "http": [
+    {
+      "curlExit": 0,
+      "method": "POST",
+      "path": "/services/session/v1/login/password",
+      "port": 443,
+      "status": 200
+    },
+    {
+      "curlExit": 0,
+      "method": "GET",
+      "path": "/services/session/v1/xsrfToken",
+      "port": 443,
+      "status": 200
+    },
+    {
+      "curlExit": 0,
+      "method": "POST",
+      "path": "/services/session/v1/changePassword",
+      "port": 443,
+      "status": 204
+    },
+    {
+      "curlExit": 0,
+      "method": "GET",
+      "path": "/services/session/v1/xsrfToken",
+      "port": 443,
+      "status": 200
+    },
+    {
+      "curlExit": 0,
+      "method": "POST",
+      "path": "/services/configuration/v2/factoryComponents",
+      "port": 443,
+      "status": 200
+    },
+    {
+      "curlExit": 0,
+      "method": "POST",
+      "path": "/services/configuration/v2/configurableComponents/configurations/byPid",
+      "port": 443,
+      "status": 200
+    }
+  ],
+  "main": {
+    "capEff": "0000000000000400",
+    "invocation": "c13c2c6f2f6d444882ad08bd1186b4fc",
+    "noNewPrivs": 1,
+    "pid": 12388,
+    "ticks": 35848840,
+    "uid": 995
+  },
+  "pid": "r18-seeded-provider-20261201",
+  "root": "86:257",
+  "serverLeafSha256": "f115f1dcfe0ee46ca616f70b1976152cd8f10e79c8d223b58ea584416f2a5921",
+  "snapshot": {
+    "id": 1796115987520,
+    "name": "snapshot_1796115987520.xml",
+    "sha256": "65f28006589db64c28d0e5750c9be9480063e88b7e492d0d6c98a43f1468bd9e"
+  }
+}
