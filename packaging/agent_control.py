@@ -79,8 +79,11 @@ class AgentControl:
         def openssl(*args):
             return subprocess.run(['/usr/bin/openssl','req',*args],input=pem,capture_output=True,
                                   env=ENV,check=True,timeout=5)
-        verified = openssl('-verify','-noout','-subject','-nameopt','RFC2253')
-        if (b'verify OK' not in verified.stderr or verified.stdout.decode().strip().replace('subject= ', 'subject=') != 'subject=CN='+record['gatewayId']
+        verified = openssl('-verify','-noout')
+        messages = (verified.stdout + verified.stderr).splitlines()
+        subject = openssl('-noout','-subject','-nameopt','RFC2253').stdout.decode().strip()
+        if (b'Certificate request self-signature verify OK' not in messages
+                or subject.removeprefix('subject=').strip() != 'CN='+record['gatewayId']
                 or openssl('-outform','PEM').stdout != pem):
             raise RuntimeError('Original public CSR verification failed')
         public_key = openssl('-pubkey','-noout').stdout
