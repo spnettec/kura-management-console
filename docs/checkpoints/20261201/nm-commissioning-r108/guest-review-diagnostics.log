@@ -1,0 +1,17 @@
+0:0 700 directory /var/lib/kura-management-nm-writer
+0:0 755 directory /etc/kura
+0:0 600 regular file /etc/kura-management-nm-observer/config.json
+No journal files were found.
+Failed to add filter for units: No data available
+Id=kura.service
+ActiveState=active
+MainPID=24903
+
+Id=kura-management-agent-v2.service
+ActiveState=active
+MainPID=24601
+
+Id=NetworkManager.service
+ActiveState=active
+MainPID=2028
+Counter({'metainfo': 1})

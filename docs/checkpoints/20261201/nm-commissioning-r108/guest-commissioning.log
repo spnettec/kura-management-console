@@ -1,0 +1,25 @@
+Connection 'r108-paired-source' (184d2953-0a9d-41a8-b891-214972b57a12) successfully added.
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/2)
+wrong-initialization-exit 1
+{"schemaVersion": 1, "initializationId": "7298cf92-02d4-4460-a090-1798f910d1c2", "rootProvisioned": true}
+Id=kura.service
+ActiveState=active
+MainPID=24903
+
+Id=kura-management-agent-v2.service
+ActiveState=active
+MainPID=24601
+
+Id=NetworkManager.service
+ActiveState=active
+MainPID=2028
+/run/kura-key-service/writers/lease.lock
+{"actualKura": true, "actualNetworkManager": true, "operationId": "e22b1165-e032-48ef-8cdd-165294627f59", "review": {"error": "UNSUPPORTED"}}
+template-journal absent
+ownership-journal absent
+{"networkManager":"ABSENT","nmOwnership":"ABSENT"}
+/usr/sbin/nft
+kura-management-agent	0.1.0~r108.1.65585bf-1
+kura-management-nm-observer	0.1.0~r108.1.65585bf-1
+network-manager	1.54.3-2ubuntu3.2
+nftables	1.1.6-1

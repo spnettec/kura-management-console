@@ -86,3 +86,5 @@ R105 将正式写入审查的原租约同 Agent 实际注册的 JVM 所有者绑
 R106 将五种 NetworkManager 副作用绑定原事务的已验阶段、主意图与动作记录。ARM64 正式包和真实 NM 的持久写入、设备应用、确认与回滚通过；换锁拒绝并保留新原号。补父项 #3、#6、#12，完整仍为 3/12。正式非 root 受托写入、当前接管租约、NAT 与 R017 继续待验。[R106](nm-bound-effects-r106/README.md)
 
 R107 正式 ARM64 非 root Agent 增加独立 Root broker 的受托事务入口。实机通过缺原租约时禁写及参数拒绝。R017 直接读取专用写入 Root，在有 PREPARED 夹具事务时拒绝停机并保留原件。补 #3、#5、#6、#9、#12，完整仍为 3/12。正式接管租约的产生、真实委托五种写入及 NAT/期限恢复仍待实证。[R107](nm-delegated-writer-r107/README.md)
+
+R108 正式初始化专用 writer Root，并接入按原号预览、准备、一次性密文分片和核定。实机实际 Kura 的角色和存储源成功，writer 模型返回 UNSUPPORTED，未进入派发且未生成事务。补 #3、#5、#6、#12，完整仍为 3/12。先补正式 Kura 防火墙源，再验原号导出和实际接管。[R108](nm-commissioning-r108/README.md)

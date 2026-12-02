@@ -1,3 +1,7 @@
+## 2026-12-02 R108 新 writer Root 与注册 Kura 接管入口
+
+正式 ARM64 Agent 验证专用 Root 原号初始化和接管预览。实际 JVM 在 writer 模型查询返回 UNSUPPORTED，原角色和存储防火墙读取成功，未创建导出或接管意图。ARM64 定向 164 项通过。补 #3、#5、#6、#12，完整 3/12。[R108 源码、制品和实证](../20261201/nm-commissioning-r108/README.md)
+
 ## 2026-12-02 R107 受托入口与 R017 写入日志门禁
 
 正式 ARM64 Agent 的受托入口在缺原租约时禁写。正式 R017 从独立写入 Root 读到当前协调器的 PREPARED 夹具后拒绝停机。真实 Kura 租约及经 broker 的实机写入仍待验。补 #3、#5、#6、#9、#12，完整 3/12。[R107 源码、制品和实装](../20261201/nm-delegated-writer-r107/README.md)
