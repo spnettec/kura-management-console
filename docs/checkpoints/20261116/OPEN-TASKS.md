@@ -1,3 +1,7 @@
+## 2026-12-02 R114 正式配对的启动配置
+
+正式 ARM64 包加上可审查的 opt-in Core 启动配置，Rust 310 项和 Root Python 41 项通过。实机核对包内容及有效配置。首装遇到克隆回环解析，续跑的路径错误导致 SSH 中断，ACPI 超时后 R114 被强停停放。尚无实际 startup peer 准入和 broker 写入证据。补 #3、#5、#6、#12，完整 3/12。[R114 证据](../20261201/nm-native-startup-r114/README.md)
+
 ## 2026-12-02 R113 正式启动准入
 
 ARM64 Agent 接入原号启动控制器，正式打包和软件包实装通过。Core 合法 Main 启动并持锁，Agent 正式预启动检查拒绝新增 JVM 参数 drop-in。未生成 writer Root、围栏或原接管 ID。下一轮补正式包准入，再核证新 JVM 提交原租约和实际 broker 写入。补 #3、#5、#6、#12，完整 3/12。[R113 实装与拒绝证据](../20261201/nm-native-startup-r113/README.md)

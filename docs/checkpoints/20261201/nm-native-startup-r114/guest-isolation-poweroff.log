@@ -1,0 +1,7 @@
+12-02 15:51:21.026 F /StateMachine:55602:1b1c90b/ VM state(VmStateRunning): enqueued 'VmLocalCmdAcpiShutdown'(20011) command
+12-02 15:51:21.026 F /StateMachine:55602:1b1c90a/ VM state(VmStateRunning): started 'VmTimerShutdownAcpi' timer, delay 120000 ms, times to fire 1
+12-02 15:53:21.213 F /StateMachine:55602:1b1c90a/ VM state(VmStateRunning): fired 'VmTimerShutdownAcpi' timer
+12-02 15:53:21.213 F /vm:55602:1b1c90a/ Unable to shutdown VM. Timed out.
+12-02 15:53:21.213 F /vm:55602:1b1c90a/ Stop VM forcefully.
+12-02 15:53:21.217 F /StateMachine:55602:1b1c90a/ VM state(VmStateStopped): completed shutdown 'VmLocalCmdAcpiShutdown'(20011) command with result 0x0
+12-02 15:53:21.479 F /vm:55602:1b1c90a/ VM successfully stopped.

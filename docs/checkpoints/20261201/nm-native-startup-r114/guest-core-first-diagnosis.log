@@ -1,0 +1,36 @@
+Host lookup
+<isolated-guest-address> yofc-nm-native-startup-r114-20261202
+<isolated-guest-address> yofc-nm-native-startup-r114-20261202
+Primary
+no
+disabled
+inactive
+Id=kura.service
+ActiveState=inactive
+SubState=dead
+MainPID=0
+Result=success
+ExecMainStatus=0
+
+Id=kura-management-agent-v2.service
+ActiveState=inactive
+SubState=dead
+MainPID=0
+Result=success
+ExecMainStatus=0
+
+Id=firewall.service
+ActiveState=inactive
+SubState=dead
+MainPID=0
+Result=success
+ExecMainStatus=0
+absent /etc/sysconfig/iptables
+absent /etc/sysconfig/ip6tables
+absent /etc/init.d/firewall_cust
+absent /etc/kura/firewall-owner-agent
+absent /etc/kura/network-owner-agent
+absent /var/lib/kura-legacy-firewall/boot-restore/pending.json
+absent /etc/kura-startup/nm-owner.jvm.args
+absent /etc/systemd/system/kura.service.d/60-kura-nm-startup.conf
+connection-field-count 4
