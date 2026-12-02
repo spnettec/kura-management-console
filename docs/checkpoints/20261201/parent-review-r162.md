@@ -22,3 +22,5 @@
 R170 补一个 launcher 组合。Debian 13.7 ARM64 实装 Cockpit 对 `enabled-runtime` 的 vendor Main 按原号明确停机。正式 Core 后继解包和配置保持原停机回执、临时启动选择和原数据。新浏览器按原号显式激活，合法 Java Main、恢复 HTTPS 与四个原单元均通过。本轮覆盖同一 boot 的这组 launcher 与发行件。其余存储和 launcher、历史 v1 连续性及候选跨平台部署继续验收。完整父项 3/12。[R170 正式回执](r017-runtime-upgrade-r170/README.md)
 
 R176 已补配对 linked-runtime 与文件型 H2 路径。实装 Cockpit 和正式包先拒绝直接维护，按管理员停 Main、移除 Networking、配对迁移并重装的顺序转为 disabled vendor。之后通过同一 R017 原号停妥、正式解包续配并显式激活。原启停回执、停机 H2 文件和业务记录连续。旧 v1 原件、其他存储组合及最终候选四机仍按原要求核证。[R176 证据](r017-linked-migration-r176/README.md)
+
+R177 已核证 SQLCipher 加密 SQLite 组合。正式 GWT 安装 DP，实际 R017 同号跨 Deployment 与原生库 purge、重装和显式激活，原加密 QoS 1 记录与 DP 注册保持。新 Main 的实际 JNI 摘要与部署件一致，继续保留 noexec 的 /tmp。直接更换已配对 Core 后的旧授权拒绝另有原件，配套升级待走正式原 scope 维护。历史 v1 和四机终验仍待核证。[R177](r017-sqlcipher-r177/README.md)

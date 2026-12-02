@@ -1,0 +1,67 @@
+{"authorizationId": null, "currentStopped": true, "initializationId": "47d5bb90-bc21-4f27-8bb5-c0b0070f9041", "operationId": "60b7612a-6366-4c52-82ee-03cca5876179", "state": "STOPPED"}
+4ca150df2e8aaad16031c64dc09083411cf8ab773b2460083a6126426bd894c5  /opt/eclipse/kura/data/r177b-sqlcipher-evidence/business.sqlite
+2faf53343f1e09fc33f79d2026d4fcc92bd6ed1fea3c14a7ee55e0fc9b93bee3  /opt/eclipse/kura/packages/dpa.properties
+4417fb95511aabfa13c401ad081b1e3ff1578c33f2550a05855e453eb763c9d3  /opt/eclipse/kura/packages/kura-sqlite-dp_6.0.0.1796252130.dp
+7f7555bd9ced399c7f9231eb756f057072a683e1361ffcf79879d44a049e1c4e  /var/lib/yofc-gateway-maintenance/operations/60b7612a-6366-4c52-82ee-03cca5876179.json
+Stock SQLite cannot read the original encrypted file
+(Reading database ... 18944 files and directories currently installed.)
+Removing kura-deployment (2.0.0+api2~git20261201150354.411256d-1) ...
+Removed '/etc/systemd/system/sockets.target.wants/kura-filemove.socket'.
+Processing triggers for kura-core (6.0.0+api2~git20261202230028.c9f6513-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+COMMAND	deployment-remove	0
+rc  kura-deployment 2.0.0+api2~git20261201150354.411256d-1
+(Reading database ... 18928 files and directories currently installed.)
+Purging configuration files for kura-deployment (2.0.0+api2~git20261201150354.411256d-1) ...
+COMMAND	deployment-purge	0
+/opt/eclipse/kura/data/r177b-sqlcipher-evidence/business.sqlite: OK
+/opt/eclipse/kura/packages/dpa.properties: OK
+/opt/eclipse/kura/packages/kura-sqlite-dp_6.0.0.1796252130.dp: OK
+/var/lib/yofc-gateway-maintenance/operations/60b7612a-6366-4c52-82ee-03cca5876179.json: OK
+(Reading database ... 18928 files and directories currently installed.)
+Removing libsqlcipher1:arm64 (4.6.1-2) ...
+Processing triggers for libc-bin (2.41-12+deb13u4) ...
+COMMAND	sqlcipher-purge	0
+/opt/eclipse/kura/data/r177b-sqlcipher-evidence/business.sqlite: OK
+/opt/eclipse/kura/packages/dpa.properties: OK
+/opt/eclipse/kura/packages/kura-sqlite-dp_6.0.0.1796252130.dp: OK
+/var/lib/yofc-gateway-maintenance/operations/60b7612a-6366-4c52-82ee-03cca5876179.json: OK
+Selecting previously unselected package kura-deployment.
+(Reading database ... 18922 files and directories currently installed.)
+Preparing to unpack /srv/yofc-r177b/deployment.deb ...
+Unpacking kura-deployment (2.0.0+api2~git20261201150354.411256d-1) ...
+Processing triggers for kura-core (6.0.0+api2~git20261202230028.c9f6513-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+COMMAND	deployment-unpack	0
+MainPID=0
+LoadState=loaded
+DropInPaths=/run/systemd/generator.early/kura.service.d/90-kura-deployment-maintenance.conf /usr/lib/systemd/system/kura.service.d/kura-networking.conf
+AssertResult=yes
+The following packages have been unpacked but not yet configured.
+They must be configured using dpkg --configure or the configure
+menu option in dselect for them to work:
+ kura-deployment      Kura addon for Deployment package
+
+/opt/eclipse/kura/data/r177b-sqlcipher-evidence/business.sqlite: OK
+/opt/eclipse/kura/packages/dpa.properties: OK
+/opt/eclipse/kura/packages/kura-sqlite-dp_6.0.0.1796252130.dp: OK
+/var/lib/yofc-gateway-maintenance/operations/60b7612a-6366-4c52-82ee-03cca5876179.json: OK
+Selecting previously unselected package libsqlcipher1:arm64.
+(Reading database ... 18938 files and directories currently installed.)
+Preparing to unpack .../yofc-r177b/libsqlcipher.deb ...
+Unpacking libsqlcipher1:arm64 (4.6.1-2) ...
+Setting up libsqlcipher1:arm64 (4.6.1-2) ...
+Processing triggers for libc-bin (2.41-12+deb13u4) ...
+COMMAND	sqlcipher-install	0
+Setting up kura-deployment (2.0.0+api2~git20261201150354.411256d-1) ...
+Installing Kura Deployment addon...
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-filemove.socket' -> '/usr/lib/systemd/system/kura-filemove.socket'.
+Kura Deployment addon installation completed.
+COMMAND	deployment-configure	0
+/opt/eclipse/kura/data/r177b-sqlcipher-evidence/business.sqlite: OK
+/opt/eclipse/kura/packages/dpa.properties: OK
+/opt/eclipse/kura/packages/kura-sqlite-dp_6.0.0.1796252130.dp: OK
+/var/lib/yofc-gateway-maintenance/operations/60b7612a-6366-4c52-82ee-03cca5876179.json: OK
+{"authorizationId": null, "currentStopped": true, "initializationId": "47d5bb90-bc21-4f27-8bb5-c0b0070f9041", "operationId": "60b7612a-6366-4c52-82ee-03cca5876179", "state": "STOPPED"}

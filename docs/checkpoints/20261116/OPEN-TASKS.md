@@ -1,3 +1,7 @@
+## 2026-12-03 R177 SQLCipher 原生发行与 R017 加密业务保全
+
+父项 #9，关联 #3、#4、#12。恢复 125 项 H2 与 SQLite provider 回归所需的共同测试合同。修复 SQLCipher DP 原生声明及正式 Core 的私有框架缓存。实际 JVM 保持 /tmp noexec，按制品摘要加载 JNI。用当前 Core 与 Agent 的新授权现场通过 GWT DP 安装、R017 原号停启、Deployment 和原生库独立 purge、重装及原加密业务读回。原现场的直接换版为旧 peer scope 拒绝，无 R017 派发。历史 v1、其余组合和最新候选四机继续待验，完整 3/12。[R177](../20261201/r017-sqlcipher-r177/README.md)
+
 ## 2026-12-03 R176 linked-runtime 迁移、R017 与 H2 原数据
 
 父项 #9，关联 #3、#4、#12。实际 linked-runtime 正式拒绝直接迁移，按已装 Cockpit 停 Main、Networking 正式移除、配对迁移、原包重装后成为 disabled vendor。相同 R017 回执经 Core 当前后继正式解包、配置和单次显式激活。原文件型 H2 数据和原配置号读回，七包 273 件载荷及 API2 核对通过。历史 v1 原根与围栏、其他组合及候选四机继续待验，完整 3/12。[R176 证据](../20261201/r017-linked-migration-r176/README.md)
