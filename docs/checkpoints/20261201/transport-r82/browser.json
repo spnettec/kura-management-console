@@ -1,0 +1,25 @@
+{
+  "scenario": "browser with stubbed host controller",
+  "calls": [
+    [
+      "agent-transport-configure",
+      [
+        "--initialization",
+        "5eae6e40-f730-46ee-9d75-444a7ef77063",
+        "--operation",
+        "e0c0d29d-f57d-4d63-b55e-f0253faf0bc6",
+        "--port",
+        "19444"
+      ]
+    ],
+    [
+      "agent-transport-complete",
+      [
+        "--initialization",
+        "5eae6e40-f730-46ee-9d75-444a7ef77063",
+        "--operation",
+        "e0c0d29d-f57d-4d63-b55e-f0253faf0bc6"
+      ]
+    ]
+  ]
+}
