@@ -1,0 +1,10 @@
+/var/lib/kura-management-nm-writer/nm-ownership/dd550f7f-6ca7-4fbd-97a3-ee8b456aaeb0.lease.json: OK
+/var/lib/kura-management-nm-writer/nm/nat-confirmed.json: OK
+/var/lib/kura-management-nm-writer/nm/history/ccac49d2-b2b7-4b33-a27a-1157ef590ebe.receipt.json: OK
+Traceback (most recent call last):
+  File "<stdin>", line 74, in <module>
+  File "<stdin>", line 52, in stable_files
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 655, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/kura-management-nm-writer/firewall/initialization.json'

@@ -1,0 +1,12 @@
+/var/lib/kura-management-nm-writer/nm-ownership/dd550f7f-6ca7-4fbd-97a3-ee8b456aaeb0.lease.json: OK
+/var/lib/kura-management-nm-writer/nm/nat-confirmed.json: OK
+/var/lib/kura-management-nm-writer/nm/history/ccac49d2-b2b7-4b33-a27a-1157ef590ebe.receipt.json: OK
+R128 original system Root, writer Root, boot and operation pair verified 1577a140-63fc-41e1-9ef1-e7e7547ccb48
+live Core gate 1 Error: CONFLICT: fixed startup unit has not stopped
+wrong operation 1 Error: FORBIDDEN: original native NM startup operation required
+wrong token 1 Error: FORBIDDEN: original ownership actor and token required
+nonroot gate 1 Error: FORBIDDEN: installed Root native startup executable required
+First stopped-source result {"cohortDigest": "0211700b1776e7694fbdb1728615c5d2cb19156539aae16353df50bd7efa7534", "kernelEffect": false, "operationId": "dd550f7f-6ca7-4fbd-97a3-ee8b456aaeb0", "ownerGrant": false, "physicalEpoch": {"bootId": "1577a140-63fc-41e1-9ef1-e7e7547ccb48", "namespaceDevice": 5, "namespaceInode": 4026531833}, "revision": 1, "runtimeSha256": "06af2be832ada952c3e45eab819d40dce805b92bbf78974c3b61271a82ec10ce", "schemaVersion": 1, "sourceDigest": "1b9ac7542b2649216c605a14737fce67a02d8a4d6054583718e4d22edcbbf667", "state": "STOPPED_SOURCE_VERIFIED"}
+Repeated stopped-source result identical
+Original receipt, file identity, fences, current NAT and NM profiles unchanged
+Legal Core restarted with original FD9 and original read-only proofs intact 1847 -> 3637

@@ -1,0 +1,12 @@
+/var/lib/kura-management-nm-writer/nm-ownership/dd550f7f-6ca7-4fbd-97a3-ee8b456aaeb0.lease.json: OK
+/var/lib/kura-management-nm-writer/nm/nat-confirmed.json: OK
+/var/lib/kura-management-nm-writer/nm/history/ccac49d2-b2b7-4b33-a27a-1157ef590ebe.receipt.json: OK
+Running reference: 1856 1442 1190 43233ef2fbbf5a331d27384bc56e1a2ca110fa277341dfaa6412832294dea2b9
+Tracked original receipts and fences: {"/etc/kura/firewall-owner-agent": [2050, 3147610, "c348218f857d6920d3a9e0589b5c0031f9cfba9e0c93e16f5542d5e8c91f7aa8"], "/etc/kura/network-owner-agent": [2050, 3147615, "442057f8418abc78ec7d1e7bd08060ba744d84d3976ba79d19167fc4d8b56d9e"], "/var/lib/kura-management-nm-writer/firewall/imported-confirmed.json": [2050, 2884975, "0828ef09ac8db5b91ca980e28148a4d9a0fbd91df011b8d81a2ee27e0935c2ae"], "/var/lib/kura-management-nm-writer/nm-ownership/confirmed.json": [2050, 2884991, "b81fafaa001b6fcf84e7e54a429b0311e021fc13ef4d4d1597f3120c5c73bb88"], "/var/lib/kura-management-nm-writer/nm-ownership/dd550f7f-6ca7-4fbd-97a3-ee8b456aaeb0.lease.json": [2050, 2884976, "23469382b0d27a9b7f08d33ea7b4eb41bc72d6fbcb318a3844f1e145c8e743c0"], "/var/lib/kura-management-nm-writer/nm-ownership/transaction.json": [2050, 2884996, "78b15309f2a7e73682f6dd34862c0bb34245e9fe857cdab6cbd210bcd34dcedc"], "/var/lib/kura-management-nm-writer/nm/history/ccac49d2-b2b7-4b33-a27a-1157ef590ebe.receipt.json": [2050, 2884989, "2e1261b2f756a6dafd6af42b0143548283152247478bb0ea4fe10aa8134b92ae"], "/var/lib/kura-management-nm-writer/nm/nat-confirmed.json": [2050, 2884997, "90c73aab309c15b8bbfa31d962784609f357e7a32b72be0a3ba4858be8a3acaa"]}
+Stopped call network.nm.writer.review UNSUPPORTED
+Stopped call network.nm.writer.execute UNSUPPORTED
+Stopped call firewall.kura.imported.source.review FORBIDDEN
+wrong-operation exit 1 FORBIDDEN
+wrong-token exit 1 FORBIDDEN
+Stopped original CLI COMMITTED / STARTUP_VERIFIED; original receipts, fences, installed NAT, and NM unchanged
+Original runtime restored 1856 -> 3621 and valid current owner observed
