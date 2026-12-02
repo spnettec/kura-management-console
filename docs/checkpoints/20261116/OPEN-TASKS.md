@@ -1,3 +1,7 @@
+## 2026-12-03 R138 Core 升级保留原 framework 围栏
+
+R138 已修复 Core 换版丢失原 framework 围栏。Debian 13 ARM64 隔离 systemd 容器以正式 dpkg 验证三次 iF 中断及原号续配，原目录和两个围栏身份、ctime、内容连续。独立 VM 的真实 NM 交还、冷启与再次接管待验；完整 3/12。[实装](../20261201/nm-framework-r138/README.md)
+
 ## 2026-12-02 R137 Core 升级后原启动围栏失配
 
 R137 正式 ARM64 Agent 和 Core 完成实装。Core 换版后，原 framework 目录 inode 改变且两份围栏缺席，Agent 原号核验拒绝，交还未发布。升级前关机快照和升级后现场均保留，父项仍为 3/12。[实机证据](../20261201/nm-native-handback-r137/README.md)

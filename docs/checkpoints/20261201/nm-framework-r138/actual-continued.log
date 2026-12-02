@@ -1,0 +1,44 @@
+Setting up kura-core (6.0.0+api2~git20261202161350.ee09d81-1) ...
+
+Finished. KURA has been UPGRADED in place at /opt/eclipse/kura; existing service enablement is preserved.
+Snapshots, deployment packages and security keys were preserved.
+Other Kura package versions and dpkg states during Core configuration
+    kura-artemis not-installed
+    kura-camel not-installed
+    kura-cloud not-installed
+    kura-core-firewall-boot-forwarding-v1 not-installed
+    kura-core-firewall-boot-model-v1 not-installed
+    kura-core-firewall-boot-step-v1 not-installed
+    kura-core-firewall-forwarding-v1 not-installed
+    kura-core-firewall-initialize-v1 not-installed
+    kura-core-firewall-readback-v1 not-installed
+    kura-core-networking-unit-v2 not-installed
+    kura-core-osgi-api2 not-installed
+    kura-deployment not-installed
+    kura-firewall-only not-installed
+    kura-management-agent 0.1.0~r137.1.b58b456-1 installed
+    kura-management-nm-observer 0.1.0~r137.1.b58b456-1 installed
+    kura-management-ui not-installed
+    kura-networking not-installed
+    kura-opcua not-installed
+    kura-position not-installed
+    kura-triton not-installed
+    kura-wires not-installed
+
+Kura encryption key is provisioned privately; existing encrypted data was not reencrypted.
+CONFIGURED upgrade /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+kura-core ii  6.0.0+api2~git20261202161350.ee09d81-1
+kura-management-agent ii  0.1.0~r137.1.b58b456-1
+kura-management-nm-observer ii  0.1.0~r137.1.b58b456-1
+final {"fixture": "8c68738b-8f0e-4033-b20e-8ea086aa2c33", "framework": {"dev": 191, "inode": 11706514, "markers": {"firewall-owner-agent": {"ctime": 1796228231630841584, "dev": 191, "gid": 0, "inode": 11707374, "mode": 384, "sha256": "db7c1e7e572a48f596afa92f6ffa17e6490669e1706c0eeeb459e8b38a4dfbfe", "uid": 0}, "network-owner-agent": {"ctime": 1796228231630875750, "dev": 191, "gid": 0, "inode": 11707375, "mode": 384, "sha256": "e522671f794b28da27dc87035f65f396d94c475e6175b9f1c49bda45f7cf62b4", "uid": 0}}}}
+86bb0829273fce26e89287c5e3ed556f502b64d300ea1be7863c0b46b6804aa3  /opt/eclipse/kura/bin/kura_key_service_lifecycle.py
+547a54ef690cb38f4895bfd659883c32a0003addb53bd633a236daffc706b033  /opt/eclipse/kura/bin/gen_config_ini.sh
+6be35be5b10c75a3a2911436e3407f36e657a2da414baf4c36bbea1ec14a1571  /opt/eclipse/kura/plugins/3s/org.eclipse.kura.api-3.0.0-SNAPSHOT.jar
+2a88a947b7af02c86d52a4b9354ed56b9a349bee61df2a3468d2a084c3b1d88c  /usr/bin/yofc-management-agent
+9079ab0898329251890632a5a7c8b232c2479bf5b15410b92af5aa0529164329  /var/lib/dpkg/info/kura-core.preinst
+ffb1e1618ed2ba3ee6c1d15faa09c36011f39aed35e82461c1134d687c5301f2  /var/lib/dpkg/info/kura-core.postinst
+0a772a86-c508-404d-8e6a-5f2abbf021ce
+MainPID=0
+Core configure refused: [Errno 16] Device or resource busy: '/opt/eclipse/.kura-preserve/.framework-prior/r138-predecessor-only'
+Core configure refused: [Errno 16] Device or resource busy: '/opt/eclipse/.kura-preserve/.old-home/framework/config.ini'
+Core configure refused: [Errno 17] File exists: '/opt/eclipse/.kura-preserve.retired.f8a96577-a5e9-482c-8f2e-7c32dde237d2'

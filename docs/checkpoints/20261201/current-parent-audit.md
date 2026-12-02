@@ -134,3 +134,5 @@ R135 原 Core 快照与已确认 LAN 地址存在差异。已在 R133 实机绑�
 R136 已安装 Core 接收 LAN 候选并生成正式恢复计划。非 root 配置的 ARM64 Agent 补上原锁内的退役来源核验与历史编辑字段回读。普通快照发布仍要求另一来源的停机回执，交还专用发布与冷启动保留待验。完整 3/12。[R136](nm-native-handback-r136/README.md)
 
 R137 正式 ARM64 Agent 和 Core 完成实装。Core 换版后，原 framework 目录 inode 改变且两份围栏缺席，Agent 原号核验拒绝，交还未发布。升级前关机快照和升级后现场均保留，父项仍为 3/12。[R137](nm-native-handback-r137/README.md)
+
+R138 已修复 Core 换版丢失原 framework 围栏。Debian 13 ARM64 隔离 systemd 容器以正式 dpkg 验证三次 iF 中断及原号续配，原目录和两个围栏身份、ctime、内容连续。独立 VM 的真实 NM 交还、冷启与再次接管待验；完整 3/12。[R138](nm-framework-r138/README.md)
