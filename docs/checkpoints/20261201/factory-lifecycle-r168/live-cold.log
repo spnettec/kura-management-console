@@ -1,0 +1,16 @@
+MainPID=5348
+gwt=initial@reference:file:../kura/siblings/management-ui/6s/org.eclipse.kura.web2_3.0.0-SNAPSHOT.jar
+phase=cold request=op-e2da453a-5f9e-4b6d-9349-67fb143da906 pid=r168-321f83b18182
+receipt=CORE_COMMITTED cmPid=org.eclipse.kura.core.data.transport.mqtt.MqttDataTransport-1796247018200-9 count=1
+before=ACTIVE componentId=39 serviceId=112 consumers=[org.eclipse.kura.core]
+provider=org.eclipse.kura.cloud.base.provider location=initial@reference:file:../kura/siblings/cloud/1/org.eclipse.kura.cloud.base.provider-3.0.0-SNAPSHOT.jar
+after=ACTIVE componentId=39 serviceId=112
+org.eclipse.kura.KuraConnectException: "Connection failed. Unexpected exception setting up MQTT session"
+	at org.eclipse.kura.core.data.transport.mqtt.MqttDataTransport.connect(MqttDataTransport.java:320)
+	at test.r168.MqttFactoryProbe.exercise(MqttFactoryProbe.java:118)
+	at test.r168.MqttFactoryProbe.lambda$start$0(MqttFactoryProbe.java:44)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: java.lang.IllegalStateException: Invalid client configuration
+	at org.eclipse.kura.core.data.transport.mqtt.MqttDataTransport.setupMqttSession(MqttDataTransport.java:911)
+	at org.eclipse.kura.core.data.transport.mqtt.MqttDataTransport.connect(MqttDataTransport.java:318)
+	... 3 more

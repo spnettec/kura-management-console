@@ -1,0 +1,9 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-SymbolicName: test.r168.mqtt-factory
+Bundle-Version: 1.0.0
+Bundle-Activator: test.r168.MqttFactoryProbe
+Import-Package: org.eclipse.kura.configuration;version="[1.9,2)",
+ org.eclipse.kura.data,org.osgi.framework,org.osgi.framework.dto,
+ org.osgi.service.cm,org.osgi.service.component.runtime,
+ org.osgi.service.component.runtime.dto

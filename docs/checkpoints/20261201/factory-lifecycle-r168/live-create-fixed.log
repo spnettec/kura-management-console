@@ -1,0 +1,10 @@
+MainPID=3686
+gwt=initial@reference:file:../kura/siblings/management-ui/6s/org.eclipse.kura.web2_3.0.0-SNAPSHOT.jar
+phase=create request=d8ee75e7-07b0-4dab-82d3-18421b0b9622 pid=r168-6d4785322c64
+org.eclipse.kura.configuration.ConfigurationRevisionService$Rejected: Error updating Configuration of ConfigurableComponent INVALID_ARGUMENT
+	at org.eclipse.kura.core.configuration.ConfigurationOperationStore.uuid(ConfigurationOperationStore.java:34)
+	at org.eclipse.kura.core.configuration.ConfigurationOperationStore.read(ConfigurationOperationStore.java:113)
+	at org.eclipse.kura.core.configuration.ConfigurationOperationReceiptServiceImpl.getOperationReceipt(ConfigurationOperationReceiptServiceImpl.java:34)
+	at test.r168.MqttFactoryProbe.exercise(MqttFactoryProbe.java:79)
+	at test.r168.MqttFactoryProbe.lambda$start$0(MqttFactoryProbe.java:44)
+	at java.base/java.lang.Thread.run(Thread.java:1583)

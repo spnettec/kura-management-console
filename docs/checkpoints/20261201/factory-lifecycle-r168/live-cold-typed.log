@@ -1,0 +1,9 @@
+MainPID=7040
+gwt=initial@reference:file:../kura/siblings/management-ui/6s/org.eclipse.kura.web2_3.0.0-SNAPSHOT.jar
+phase=cold request=op-dd0836b8-e305-488f-af53-518d93f57e35 pid=r168-bfa03271600b
+receipt=CORE_COMMITTED cmPid=org.eclipse.kura.core.data.transport.mqtt.MqttDataTransport-1796247100213-10 count=1
+before=ACTIVE componentId=53 serviceId=133 consumers=[org.eclipse.kura.core]
+provider=org.eclipse.kura.cloud.base.provider location=initial@reference:file:../kura/siblings/cloud/1/org.eclipse.kura.cloud.base.provider-3.0.0-SNAPSHOT.jar
+after=ACTIVE componentId=53 serviceId=133
+published=qos1 topic=r168/factory/cold countUnchanged=1
+r168/factory/cold op-dd0836b8-e305-488f-af53-518d93f57e35:cold
