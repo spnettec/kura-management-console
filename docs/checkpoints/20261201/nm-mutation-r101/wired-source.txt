@@ -1,0 +1,10 @@
+Connection 'r101-wired' (10396372-ad63-4d3c-9346-bd5ced35b2b8) successfully added.
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/3)
+NAME        UUID                                  FILENAME                                                                                             TYPE      DEVICE
+r101-wired  10396372-ad63-4d3c-9346-bd5ced35b2b8  /run/NetworkManager/system-connections/netplan-NM-10396372-ad63-4d3c-9346-bd5ced35b2b8.nmconnection  ethernet  enp0s6
+lo          42ddeda0-de3b-47fe-a5af-630d8199c273  /run/NetworkManager/system-connections/lo.nmconnection                                               loopback  lo
+192.0.2.10/24
+yes
+activated
+[{"ifindex":3,"ifname":"enp0s6","flags":["BROADCAST","MULTICAST","UP","LOWER_UP"],"mtu":1500,"qdisc":"pfifo_fast","operstate":"UP","group":"default","txqlen":1000,"altnames":["enx001c42256a84"],"addr_info":[{"family":"inet","local":"192.0.2.10","prefixlen":24,"broadcast":"192.0.2.255","scope":"global","noprefixroute":true,"label":"enp0s6","valid_life_time":4294967295,"preferred_life_time":4294967295}]}]
+[{"dst":"192.0.2.0/24","protocol":"kernel","scope":"link","prefsrc":"192.0.2.10","metric":100,"flags":[]}]

@@ -1,0 +1,32 @@
+nm-linux-test: OK
+nmcli tool, version 1.54.3
+Root 2050:2, boot d052d1da-e119-4711-aff6-7d50a29731cb, interface enp0s6
+
+running 1 test
+Error: CONFLICT: NM device or profile changed during observation
+
+Stack backtrace:
+   0: <std::backtrace::Backtrace>::create
+   1: anyhow::error::<impl anyhow::Error>::msg
+   2: yofc_management_agent::nm::Nm::capture
+   3: yofc_management_agent::nm::coordinator::settlement::<impl yofc_management_agent::nm::coordinator::Coordinator>::profile_state
+   4: yofc_management_agent::nm::coordinator::settlement::<impl yofc_management_agent::nm::coordinator::Coordinator>::rollback_settle
+   5: yofc_management_agent::nm::coordinator::Coordinator::rollback_with
+   6: yofc_management_agent::nm::coordinator::Coordinator::rollback
+   7: yofc_management_agent::nm::mutation::live_tests::typed_mutations_use_the_real_wired_profile_and_checkpoint
+   8: core::ops::function::FnOnce::call_once
+   9: test::__rust_begin_short_backtrace::<core::result::Result<(), alloc::string::String>, fn() -> core::result::Result<(), alloc::string::String>>
+  10: test::run_test::{closure#0}
+  11: std::sys::backtrace::__rust_begin_short_backtrace::<test::run_test::{closure#1}, ()>
+  12: <std::thread::lifecycle::spawn_unchecked<test::run_test::{closure#1}, ()>::{closure#1} as core::ops::function::FnOnce<()>>::call_once::{shim:vtable#0}
+  13: <std::sys::thread::unix::Thread>::new::thread_start
+  14: <unknown>
+  15: <unknown>
+test nm::mutation::live_tests::typed_mutations_use_the_real_wired_profile_and_checkpoint ... FAILED
+
+failures:
+
+failures:
+    nm::mutation::live_tests::typed_mutations_use_the_real_wired_profile_and_checkpoint
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 862 filtered out; finished in 3.46s

@@ -1,0 +1,9 @@
+    raise RuntimeError('Retained native profile requires original upgrade/removal maintenance; preserve all data')
+RuntimeError: Retained native profile requires original upgrade/removal maintenance; preserve all data
+dpkg: warning: old kura-management-agent package prerm maintainer script subprocess failed with exit status 1
+dpkg: trying prerm maintainer script from the new kura-management-agent package instead…
+dpkg: …it looks like that went OK
+    raise RuntimeError('Retained native profile requires original upgrade/removal maintenance; preserve all data')
+RuntimeError: Retained native profile requires original upgrade/removal maintenance; preserve all data
+dpkg: error processing archive /srv/yofc-r101/candidate/agent.deb (--unpack):
+E: Sub-process /usr/bin/dpkg returned an error code (1)
