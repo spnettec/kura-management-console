@@ -1,3 +1,7 @@
+## 2026-12-02 R93 NetworkManager 事务停机门禁
+
+将 NetworkManager 协调及接管原件纳入 R017。在新 Debian ARM64 实装，协调器生成的 PREPARED 测试日志使 Cockpit 和后台拒绝停机，原单元、路由与数据库连续。补父项 #9 与 #12，完整累计 **3/12**。[实装、制品和原件](../20261201/nm-maintenance-r93/README.md)
+
 ## 2026-12-02 R92 R017 持久原意图与同号维护
 
 新 Debian ARM64 在正式 Cockpit 实装验证确认停机、刷新后按原号核定、隔离授权与单独激活。真实停机回执缺失时原号保持 UNKNOWN，原数据和开机策略连续。父项 #9 和 #12 补证。完整累计 **3/12**。[实装及原件](../20261201/maintenance-stop-r92/README.md)

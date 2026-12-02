@@ -1,0 +1,39 @@
+/opt/eclipse/kura/siblings/deployment/4s/org.eclipse.kura.core.deployment-2.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/siblings/deployment/5s/org.eclipse.kura.hook.file.move.provider-2.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/siblings/cloud/4s/org.eclipse.kura.cloudconnection.kapua.mqtt.provider-3.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/siblings/management-ui/6s/org.eclipse.kura.web2_3.0.0-SNAPSHOT.jar: OK
+kura-cloud	3.0.0+api2~git20261202003829.3fe51ee-1	installed
+kura-core	6.0.0+api2~git20261202004408.4322e80-1	installed
+kura-deployment	2.0.0+api2~git20261202003738.411256d-1	installed
+kura-management-agent	0.1.0~r93.1.d85dfa9-1	installed
+kura-management-ui	3.0.0+api2~git20261202003928.789e6f9-1	installed
+kura-networking	3.0.0~git20261202003747.3f065f7-1	installed
+kura-wires	3.0.0+api2~git20261202003807.78a8ddd-1	installed
+/opt/eclipse/kura/bin/gen_config_ini.sh: OK
+/usr/share/kura-management-agent/java/org.eclipse.kura.management.bridge.jar: OK
+/opt/eclipse/kura/plugins/3s/org.eclipse.kura.api-3.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/libexec/key-recovery/lib/org.eclipse.kura.api-3.0.0-SNAPSHOT.jar: OK
+/usr/bin/yofc-management-agent: OK
+/opt/eclipse/kura/libexec/key-backup/manifest.json: OK
+recovery HTTPS 200
+active
+MainPID=3598
+active
+MainPID=14151
+active
+MainPID=14502
+Uid:	999	999	999	999
+CapEff:	0000000000000400
+NoNewPrivs:	1
+Uid:	499	499	499	499
+CapEff:	0000000000000000
+NoNewPrivs:	1
+openjdk version "21.0.13.1" 2026-11-17
+kura-management-agent	0.1.0~r93.1.d85dfa9-1	installed
+kura-management-console-installer	0.1.0~r93.1.0d69a42-1	installed
+uid=1001(r93admin) gid=1001(r93admin) groups=1001(r93admin),27(sudo)
+uid=1002(r93viewer) gid=1002(r93viewer) groups=1002(r93viewer)
+9c1298cc991ce0fc041929ffb3c58a6d40fa4bff40143fd9034c5767f32b00b0  /usr/lib/kura-management-agent/runtime_setup.py
+98c889c7dc201b4cfd025401da3914aaaa2cd0b821e4fce8f971f5afcf81ea6e  /usr/lib/kura-management-console/agent_control.py
+799b4a83b2b3b7adac28db922ef26e8c57702b7a22fbe9697da67cb23b28fe80  /usr/share/cockpit/yofc-console-setup/agent-control.js
+224e55b8a6aabc72e1b6b46a90cf8c79d91b622bab5ad891706d8d4626cf5123  /usr/share/cockpit/yofc-console-setup/index.html

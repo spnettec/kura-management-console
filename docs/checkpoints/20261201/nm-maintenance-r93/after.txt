@@ -1,0 +1,19 @@
+active
+MainPID=3598
+Id=NetworkManager.service
+UnitFileState=enabled
+active
+MainPID=14502
+Id=kura.service
+UnitFileState=enabled
+active
+MainPID=14151
+Id=kura-management-agent-v2.service
+UnitFileState=disabled
+eth0:ethernet:connected (externally):eth0
+lo:loopback:connected (externally):lo
+650080a9-252f-41ca-9f03-d9f36974267c:802-3-ethernet:eth0
+f2438beb-224e-405d-b1e2-9deda70e52be:loopback:lo
+[{"dst":"default","gateway":"192.168.139.1","dev":"eth0","protocol":"dhcp","prefsrc":"192.168.139.133","metric":1024,"flags":[]}]
+8e1a1e3ad63249ed51ff2d8b65a07223f29a9fd46f4d005cc478acf4fff50506  /var/lib/kura-management-agent-runtime/results.sqlite
+6ab1130d46a33349caf0a6b44dd1d7cdb334f943a4791d442f78c0da01c89846  /var/lib/kura-management-agent-runtime/remote-management.json

@@ -1,0 +1,24 @@
+   Compiling yofc-management-agent v0.1.0 (/work/agent-source)
+    Finished `release` profile [optimized] target(s) in 1m 42s
+     Running unittests src/main.rs (/work/agent-target/release/deps/yofc_management_agent-b8ad0d80d312b1ac)
+
+running 1 test
+test nm::coordinator::tests::maintenance_uses_the_original_nm_journal_and_terminal_receipt ... FAILED
+
+failures:
+
+---- nm::coordinator::tests::maintenance_uses_the_original_nm_journal_and_terminal_receipt stdout ----
+
+thread 'nm::coordinator::tests::maintenance_uses_the_original_nm_journal_and_terminal_receipt' (51) panicked at src/nm/coordinator.rs:3439:9:
+assertion `left == right` failed
+  left: String("UNVERIFIED")
+ right: "ABSENT"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    nm::coordinator::tests::maintenance_uses_the_original_nm_journal_and_terminal_receipt
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 858 filtered out; finished in 0.03s
+
+error: test failed, to rerun pass `--bin yofc-management-agent`
