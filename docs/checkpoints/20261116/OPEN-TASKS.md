@@ -5051,3 +5051,5 @@ R152 为父项 #4/#12 补充具名计划审计、会话事件及 Core/GWT 正式
 R153 为 #12 补充逐机配对摘要、安装状态和四个独立网关身份核对。脚本 eb2f01d 的安装段经 Debian ARM64 实测，R152 Core 保持、Agent R143 → R144b 及错包拒绝通过。六组件正式 Main 和四网关上线继续。完整 3/12。[R153](../20261201/release-pair-r153/README.md)
 
 R154 为 #4/#12 核对 Wires 脚本来源。Core 5/5、Wires 394/394，两个 Wires 包均无 Core provider。保留 R151 已装机字节码对照和 R21 原 boot，正式网关门禁仍待验。完整 3/12。[R154](../20261201/wires-script-cleanup-r154/README.md)
+
+R155 为 #3/#4/#12 增补六组件安装、Wires 后继解包后的冷续配、Core 包级 READY 与实际脚本 provider 验证。正式 Main 的凭据预检失败及标准 systemd 样本复验已留证。当前候选四网关未终验，完整 3/12。[R155](../20261201/six-component-release-r155/README.md)

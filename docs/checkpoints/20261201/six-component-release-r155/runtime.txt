@@ -1,0 +1,37 @@
+install.log
+Deployment Main maintenance: untrusted local machine identity
+dpkg: error processing archive deployment.deb (--install):
+resume.log
+/etc/machine-id: OK
+/etc/machine-id: OK
+Unpacking kura-deployment (2.0.0+api2~git20261201150354.411256d-1) ...
+Setting up kura-deployment (2.0.0+api2~git20261201150354.411256d-1) ...
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-filemove.socket' -> '/usr/lib/systemd/system/kura-filemove.socket'.
+Processing triggers for kura-core (6.0.0+api2~git20261202185258.7cbf79b-1) ...
+Selecting previously unselected package kura-wires.
+Unpacking kura-wires (3.0.0+api2~git20261202183932.6e40ef4-1) ...
+Setting up kura-wires (3.0.0+api2~git20261202183932.6e40ef4-1) ...
+Processing triggers for kura-core (6.0.0+api2~git20261202185258.7cbf79b-1) ...
+kura-core	6.0.0+api2~git20261202185258.7cbf79b-1	installed
+kura-deployment	2.0.0+api2~git20261201150354.411256d-1	installed
+kura-management-agent	0.1.0~r144.2.3846d5d-1	installed
+kura-management-ui	3.0.0+api2~git20261202185351.7880866-1	installed
+kura-networking	3.0.0~git20261202094245.017fe03-121	installed
+kura-wires	3.0.0+api2~git20261202183932.6e40ef4-1	installed
+start.log
+initialize completed: 9e38af19-15bc-4f97-af6d-0d43247f5dc2
+authorize-kura-peer completed: c434b733-3371-4c64-bbcd-bc1bb95e843b
+authorize-enrollment-reader completed: 673305df-fadf-438e-af0d-3efa17b3ee8d
+Job for kura.service failed because the control process exited with error code.
+provider.log
+kura-core: /opt/eclipse/kura_6.0.0-SNAPSHOT_linux/plugins/4s/org.eclipse.kura.script.provider-1.0.0-SNAPSHOT.jar
+CORE VALIDATION OK reference:file:///opt/eclipse/kura_6.0.0-SNAPSHOT_linux/plugins/4s/org.eclipse.kura.script.provider-1.0.0-SNAPSHOT.jar
+WIRES EVALUATION OK filter.component.FilterComponent -> org.eclipse.kura.script.wire.WireScriptEngine
+WIRES EVALUATION OK conditional.component.ConditionalComponent -> org.eclipse.kura.script.wire.WireScriptEngine
+last-state.log
+MainPID=0
+Result=exit-code
+ActiveState=inactive
+21d94430c39df0ef74f47b91fbe70c2e8ab2a07b07f820d6c5c5c223e668c176  /etc/machine-id
+active
+active

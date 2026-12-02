@@ -164,3 +164,5 @@ R152 修复具名配置计划成功重复通知、部分写入 UNKNOWN 提前通
 R153 修复 Core 不变时暂存旧 Agent、重复网关状态被报告为 4/4 两个问题。正式包同 Root 单独升级 Agent、四项载荷及错误下载拒绝通过。旧四网关原记录冷读通过，新候选四机尚待终验。完整 3/12。[R153](release-pair-r153/README.md)
 
 R154 将引擎本身的 5 项回归归入 Core，Wires 394 项组件及其他回归全部通过。新 Wires deb 和 DP 均只消费 Core 引擎，工作树旧暂存件已清除。完整 3/12。[R154 源码、制品与磁盘回执](wires-script-cleanup-r154/README.md)
+
+R155 六组件在新 ARM64 系统容器正式安装，Wires 解包后经历同 Root 的 PID 1 冷续配，265 份载荷及五份原数据核对通过。Main 在 systemd 凭据交付环节未启动。归档修复了旧步骤误证当前发行清单的情况。完整 3/12。[R155](six-component-release-r155/README.md)
