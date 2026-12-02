@@ -1,0 +1,27 @@
+successor-agent.deb: OK
+successor-console.deb: OK
+/var/lib/kura-management-agent-runtime/results.sqlite: OK
+/var/lib/kura-management-agent-runtime/remote-management.json: OK
+initialization=c417b272-b201-425e-a4a0-44f5ab0991cf transition=96263353-7226-4279-8870-fd1d854295c1
+{"schemaVersion": 1, "requestId": "96263353-7226-4279-8870-fd1d854295c1", "state": "UNKNOWN", "replayed": false}
+(Reading database ... 24686 files and directories currently installed.)
+Preparing to unpack .../successor-agent.deb ...
+Unpacking kura-management-agent (0.1.0~r91.3.b5e0b86-1) over (0.1.0~r91.1.da15b92-1) ...
+Preparing to unpack .../successor-console.deb ...
+Unpacking kura-management-console-installer (0.1.0~r91.3.61ec3e3-1) over (0.1.0~r91.2.c895b7b-1) ...
+kura-management-agent	0.1.0~r91.3.b5e0b86-1	unpacked
+kura-management-console-installer	0.1.0~r91.3.61ec3e3-1	unpacked
+Setting up kura-management-agent (0.1.0~r91.3.b5e0b86-1) ...
+Original native source pair published; state and initialization retained, units remain stopped.
+Setting up kura-management-console-installer (0.1.0~r91.3.61ec3e3-1) ...
+{"schemaVersion": 1, "requestId": "96263353-7226-4279-8870-fd1d854295c1", "state": "APPLIED", "unitStarted": false, "replayed": false}
+{"schemaVersion": 1, "requestId": "96263353-7226-4279-8870-fd1d854295c1", "state": "APPLIED", "unitStarted": false, "replayed": false}
+/var/lib/kura-management-agent-runtime/results.sqlite: OK
+/var/lib/kura-management-agent-runtime/remote-management.json: OK
+active
+active
+active
+Main PID 2784 with writer lease
+ffb7aff2618b68df22c3dccd96ba5ba6f71128616d34db01a09a40525b5a6830  /usr/lib/kura-management-agent/runtime_setup.py
+98c889c7dc201b4cfd025401da3914aaaa2cd0b821e4fce8f971f5afcf81ea6e  /usr/lib/kura-management-console/agent_control.py
+b6e8a8aa1fdf9c202a99f52f1d41e1e142f56675501b27c7572b0b0fa3da4c70  /usr/share/cockpit/yofc-console-setup/agent-control.js

@@ -1,0 +1,47 @@
+Package: kura-management-agent
+Version: 0.1.0~r91.1.da15b92-1
+Architecture: arm64
+aadc1d909c970e61f6e0f1682ce0973aea723e9cabf1667f18c4165b515cd297  agent-deb/kura-management-agent_0.1.0~r91.1.da15b92-1_arm64.deb
+Package: kura-management-console-installer
+Version: 0.1.0~r91.2.c895b7b-1
+Architecture: all
+a8ad0f3b0e6b461a14a2a06f72c54a850d463424fbfad7521c3a6902f9592981  console-deb/kura-management-console-installer_0.1.0~r91.2.c895b7b-1_all.deb
+/opt/eclipse/kura/siblings/deployment/4s/org.eclipse.kura.core.deployment-2.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/siblings/deployment/5s/org.eclipse.kura.hook.file.move.provider-2.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/siblings/cloud/4s/org.eclipse.kura.cloudconnection.kapua.mqtt.provider-3.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/siblings/management-ui/6s/org.eclipse.kura.web2_3.0.0-SNAPSHOT.jar: OK
+kura-cloud	3.0.0+api2~git20261202003829.3fe51ee-1	installed
+kura-core	6.0.0+api2~git20261202004408.4322e80-1	installed
+kura-deployment	2.0.0+api2~git20261202003738.411256d-1	installed
+kura-management-agent	0.1.0~r91.1.da15b92-1	installed
+kura-management-ui	3.0.0+api2~git20261202003928.789e6f9-1	installed
+kura-networking	3.0.0~git20261202003747.3f065f7-1	installed
+kura-wires	3.0.0+api2~git20261202003807.78a8ddd-1	installed
+/opt/eclipse/kura/bin/gen_config_ini.sh: OK
+/usr/share/kura-management-agent/java/org.eclipse.kura.management.bridge.jar: OK
+/opt/eclipse/kura/plugins/3s/org.eclipse.kura.api-3.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/libexec/key-recovery/lib/org.eclipse.kura.api-3.0.0-SNAPSHOT.jar: OK
+/usr/bin/yofc-management-agent: OK
+/opt/eclipse/kura/libexec/key-backup/manifest.json: OK
+recovery HTTPS 200
+active
+MainPID=2822
+active
+MainPID=13978
+active
+MainPID=14008
+Uid:	995	995	995	995
+CapEff:	0000000000000400
+NoNewPrivs:	1
+Uid:	500	500	500	500
+CapEff:	0000000000000000
+NoNewPrivs:	1
+openjdk version "21.0.13.1" 2026-11-17
+kura-management-agent	0.1.0~r91.1.da15b92-1	installed
+kura-management-console-installer	0.1.0~r91.2.c895b7b-1	installed
+uid=1001(r91admin) gid=1001(r91admin) groups=1001(r91admin),27(sudo)
+uid=1002(r91viewer) gid=1002(r91viewer) groups=1002(r91viewer)
+cad34310539e13c02cd55df2b09927a8090837cbb7aefa1cf781312fc65349dc  /usr/lib/kura-management-agent/runtime_setup.py
+e5ca23891b4042f92d38b4361b26fe6162915039afc9a1883a6e7351637f9e2a  /usr/lib/kura-management-console/agent_control.py
+b6e8a8aa1fdf9c202a99f52f1d41e1e142f56675501b27c7572b0b0fa3da4c70  /usr/share/cockpit/yofc-console-setup/agent-control.js
+45a593c49e28d238734fb24df0a4eb3f1479edd365c77bfae2aec923398c017f  /usr/share/cockpit/yofc-console-setup/index.html

@@ -1,0 +1,16 @@
+Dec 02 09:58:33 yofc-maintenance-review-r91-20261202 mount[117]: mount: /sys/kernel/debug: permission denied.
+Dec 02 09:58:33 yofc-maintenance-review-r91-20261202 mount[117]:        dmesg(1) may have more information after failed mount system call.
+Dec 02 10:06:43 yofc-maintenance-review-r91-20261202 systemd[1]: Starting chrony.service - chrony, an NTP client/server...
+Dec 02 10:06:43 yofc-maintenance-review-r91-20261202 chronyd[5133]: chronyd version 4.6.1 starting (+CMDMON +NTP +REFCLOCK +RTC +PRIVDROP +SCFILTER +SIGND +ASYNCDNS +NTS +SECHASH +IPV6 -DEBUG)
+Dec 02 10:06:43 yofc-maintenance-review-r91-20261202 chronyd[5133]: Fatal error : adjtimex(0x8001) failed : Operation not permitted
+Dec 02 10:06:43 yofc-maintenance-review-r91-20261202 chronyd[5128]: adjtimex(0x8001) failed : Operation not permitted
+Dec 02 10:06:43 yofc-maintenance-review-r91-20261202 systemd[1]: chrony.service: Control process exited, code=exited, status=1/FAILURE
+Dec 02 10:06:43 yofc-maintenance-review-r91-20261202 systemd[1]: chrony.service: Failed with result 'exit-code'.
+Dec 02 10:06:43 yofc-maintenance-review-r91-20261202 systemd[1]: Failed to start chrony.service - chrony, an NTP client/server.
+Dec 02 10:06:51 yofc-maintenance-review-r91-20261202 systemd[1]: Starting dnsmasq.service - dnsmasq - A lightweight DHCP and caching DNS server...
+Dec 02 10:06:51 yofc-maintenance-review-r91-20261202 systemd-helper[8613]: dnsmasq: failed to create listening socket for port 53: Address already in use
+Dec 02 10:06:51 yofc-maintenance-review-r91-20261202 dnsmasq[8613]: failed to create listening socket for port 53: Address already in use
+Dec 02 10:06:51 yofc-maintenance-review-r91-20261202 dnsmasq[8613]: FAILED to start up
+Dec 02 10:06:51 yofc-maintenance-review-r91-20261202 systemd[1]: dnsmasq.service: Control process exited, code=exited, status=2/INVALIDARGUMENT
+Dec 02 10:06:51 yofc-maintenance-review-r91-20261202 systemd[1]: dnsmasq.service: Failed with result 'exit-code'.
+Dec 02 10:06:51 yofc-maintenance-review-r91-20261202 systemd[1]: Failed to start dnsmasq.service - dnsmasq - A lightweight DHCP and caching DNS server.

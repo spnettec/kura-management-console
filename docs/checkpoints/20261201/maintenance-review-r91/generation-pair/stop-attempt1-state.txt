@@ -1,0 +1,28 @@
+MainPID=0
+Result=signal
+Id=kura.service
+ActiveState=failed
+Job=
+
+MainPID=0
+Result=success
+Id=kura-management-agent-v2.service
+ActiveState=inactive
+Job=
+
+Result=success
+Id=kura-management-agent-enrollment.socket
+ActiveState=inactive
+Job=
+
+Result=success
+Id=kura-management-enrollment-reader.socket
+ActiveState=inactive
+Job=
+kura-management-agent	0.1.0~r91.1.da15b92-1	installed
+kura-management-console-installer	0.1.0~r91.2.c895b7b-1	installed
+Dec 02 10:13:51 yofc-maintenance-review-r91-20261202 systemd[1]: Starting kura.service - Kura...
+Dec 02 10:13:51 yofc-maintenance-review-r91-20261202 systemd[1]: kura.service: Control process exited, code=killed, status=15/TERM
+Dec 02 10:13:51 yofc-maintenance-review-r91-20261202 systemd[1]: kura.service: Failed with result 'signal'.
+Dec 02 10:13:51 yofc-maintenance-review-r91-20261202 systemd[1]: Stopped kura.service - Kura.
+Dec 02 10:13:51 yofc-maintenance-review-r91-20261202 systemd[1]: kura.service: Triggering OnFailure= dependencies.
