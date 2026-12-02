@@ -1,0 +1,49 @@
+Id=kura.service
+ActiveState=active
+SubState=running
+MainPID=36147
+Result=success
+ExecMainStatus=0
+
+Id=kura-management-agent-v2.service
+ActiveState=active
+SubState=running
+MainPID=24865
+Result=success
+ExecMainStatus=0
+
+Id=NetworkManager.service
+ActiveState=active
+SubState=running
+MainPID=2043
+Result=success
+ExecMainStatus=0
+@/etc/kura-startup/nm-owner.jvm.args
+Current Core Main 36147 holds the installed writer lease
+Uid:	995	995	995	995
+CapEff:	0000000000000000
+NoNewPrivs:	1
+bc3f7f60379c5b038eb8eec09633029e6b479011d1ae62bfebf595097d39ee36  /proc/24865/exe
+ao 0
+Original primary route exact
+cb233e99-f9f7-4a11-b9aa-5a0e8b9dac4c
+192.0.2.13/24
+192.0.2.13/24
+Installed boot and evidence identities
+System Root 2050:2
+Writer Root 2050:2884735 0:0:700
+Original handover id 6dbbe339-b320-46b9-9d92-8b30a1d98325
+Original readback exit 0
+Original handover COMMITTED startup child STARTUP_VERIFIED transfer APPLIED initialization COMMITTED
+kura-core	6.0.0+api2~git20261202081151.27cdab1-1	installed
+kura-management-agent	0.1.0~r116.1.80c9148-1	installed
+kura-management-nm-observer	0.1.0~r116.1.80c9148-1	installed
+kura-networking	3.0.0~git20261202081128.3f065f7-116	installed
+network-manager	1.54.3-2ubuntu3.2	installed
+openjdk-21-jre-headless	21.0.13.1+2-1~26.04.1	installed
+bc3f7f60379c5b038eb8eec09633029e6b479011d1ae62bfebf595097d39ee36  /usr/bin/yofc-management-agent
+547a54ef690cb38f4895bfd659883c32a0003addb53bd633a236daffc706b033  /opt/eclipse/kura/bin/gen_config_ini.sh
+ec654c172fd4e63ce0506e84bf36cc5d733fc3e54e9e8e337d9d55abda9c16da  /usr/share/kura-management-agent/java/org.eclipse.kura.management.bridge.jar
+ec5afa3b29ee8d88c01a484f78c1679a8ee0943f4c156d8aeee07fa91d7cee21  /opt/eclipse/kura/plugins/3s/org.eclipse.kura.api-3.0.0-SNAPSHOT.jar
+48183b5d07cb5f507764465fdbca8e6abc39c00cf4a7b3b61731380e18533f69  /usr/lib/systemd/system/kura.service
+02a7f7976c5d538d8a6fc301a72eb417baf349a97feea061f7783f46b607f6a3  /opt/eclipse/kura/bin/start_kura_background.sh

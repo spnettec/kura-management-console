@@ -1,0 +1,403 @@
+
+running 140 tests
+test nm::coordinator::tests::actual_owner_controller_refuses_every_new_activation_without_a_terminal_startup_child ... ok
+test nm::coordinator::tests::actual_owner_original_query_settles_only_existing_original_lease_and_receipt_without_republishing ... ok
+test nm::coordinator::tests::actual_owner_original_query_uncertain_backend_keeps_unknown_wire_code_and_original_receipts ... ok
+test nm::coordinator::tests::actual_startup_preparation_joins_the_original_fenced_operation_without_dispatch_or_activation ... ok
+test nm::coordinator::tests::an_unowned_firewall_without_a_registered_model_refuses_preparation ... ok
+test nm::coordinator::tests::apply_uses_checkpoint_version_id_cas_reapply_and_composes_nat ... ok
+test nm::coordinator::tests::archive_requires_a_settled_receipt_and_retains_history ... ok
+test nm::coordinator::tests::checkpoint_recovery_contract_ambiguous_rollback_is_not_reissued ... ok
+test nm::coordinator::tests::checkpoint_recovery_contract_changed_profile_object_cannot_be_committed ... ok
+test nm::coordinator::tests::checkpoint_recovery_contract_confirm_checks_applied_before_destroy ... ok
+test nm::coordinator::tests::checkpoint_recovery_contract_does_not_delete_nat_it_never_changed ... ok
+test nm::coordinator::tests::checkpoint_recovery_contract_expired_after_confirm_decision_is_not_committed ... ok
+test nm::coordinator::tests::checkpoint_recovery_contract_expiry_restores_prior_nat_not_just_absence ... ok
+test nm::coordinator::tests::actual_owner_controller_refuses_wrong_plan_replaced_registration_or_backend_drift_before_lease ... ok
+test nm::coordinator::tests::checkpoint_recovery_contract_legacy_identity_absence_cannot_compensate ... ok
+test nm::coordinator::tests::checkpoint_recovery_contract_lost_destroy_ack_can_commit_matching_live_candidate ... ok
+test nm::coordinator::tests::checkpoint_recovery_contract_nat_rejects_disabled_or_foreign_lifetime_table ... ok
+test nm::coordinator::tests::checkpoint_recovery_contract_nat_rejects_semantically_different_rules ... ok
+test nm::coordinator::tests::checkpoint_recovery_contract_lost_nat_restore_reply_is_read_back_without_resend ... ok
+test nm::coordinator::tests::checkpoint_recovery_contract_nat_semantic_readback_is_required ... ok
+test nm::coordinator::tests::checkpoint_recovery_contract_newer_overlapping_foreign_checkpoint_is_not_destroyed ... ok
+test nm::coordinator::tests::checkpoint_recovery_contract_owned_rollback_preserves_unrelated_foreign_checkpoint ... ok
+test nm::coordinator::tests::checkpoint_recovery_contract_service_restart_cannot_reuse_an_owned_path ... ok
+test nm::coordinator::tests::checkpoint_recovery_contract_reapply_carries_candidate_not_source ... ok
+test nm::coordinator::tests::checkpoint_recovery_contract_unknown_create_does_not_claim_foreign_checkpoint ... ok
+test nm::coordinator::tests::checkpoint_recovery_contract_stored_only_match_cannot_commit_wrong_applied_state ... ok
+test nm::coordinator::tests::checkpoint_scope_empty_legacy_intent_is_refused_before_create ... ok
+test nm::coordinator::tests::checkpoint_scope_source_drift_is_refused_before_create ... ok
+test nm::coordinator::tests::checkpoint_scope_includes_only_changed_interfaces ... ok
+test nm::coordinator::tests::complete_legacy_kernel_review_needs_no_confirmed_nft_policy_and_never_exports_fences_or_prepares ... ok
+test nm::coordinator::tests::delegated_source_contract_broken_receipt_never_falls_back_to_live_cm_or_invents_a_lease ... ok
+test nm::coordinator::tests::confirm_destroys_checkpoint_writes_receipt_and_admission_settles ... ok
+test nm::coordinator::tests::delegated_source_contract_coordinator_reads_confirmed_roles_with_kura_unavailable ... ok
+test nm::coordinator::tests::delegated_source_contract_new_intent_binds_lease_and_stripping_it_cannot_masquerade_as_legacy ... ok
+test nm::coordinator::tests::delegated_source_contract_production_admission_needs_lease_before_any_new_backend_action ... ok
+test nm::coordinator::tests::delegated_source_contract_legacy_no_role_wire_and_original_confirmation_or_compensation_survive ... ok
+test nm::coordinator::tests::delegated_source_contract_profile_and_allowlist_drift_revoke_confirmed_scope ... ok
+test nm::coordinator::tests::delegation_endpoints_refuse_cm_type_alias_before_any_export_or_fence ... ok
+test nm::coordinator::tests::dispatch_contract_acknowledged_noop_does_not_need_version_increment ... ok
+test nm::coordinator::tests::delegation_endpoints_refuse_missing_managed_scope_before_any_export_or_fence ... ok
+test nm::coordinator::tests::dispatch_contract_lost_reapply_reply_never_reissues_noop_update ... ok
+test nm::coordinator::tests::dispatch_contract_opaque_update_failure_is_not_reissued ... ok
+test nm::coordinator::tests::dispatch_contract_lost_update_reply_is_not_definitive_failure ... ok
+test nm::coordinator::tests::dispatch_contract_retained_profile_intent_cannot_restart_forward_writes ... ok
+test nm::coordinator::tests::dispatch_noop_confirm_contract_does_not_need_version_increment ... ok
+test nm::coordinator::tests::dispatch_requires_the_original_operation_phase_and_action_bytes ... ok
+test nm::coordinator::tests::dispatch_noop_confirm_contract_rejects_regression_and_changed_content ... ok
+test nm::coordinator::tests::expiry_marks_rolled_back_when_nm_matches_source_or_recovery_when_not ... ok
+test nm::coordinator::tests::file_recovery_controller_restores_original_arguments_with_kura_off_and_keeps_all_other_writers_fenced ... ok
+test nm::coordinator::tests::foreign_firewall_progress_fails_the_decision_closed ... ok
+test nm::coordinator::tests::forwarding_contract_change_invalidates_source_and_blocks_prepared_apply ... ok
+test nm::coordinator::tests::forwarding_contract_disabled_nat_rejected_before_intent_or_checkpoint ... ok
+test nm::coordinator::tests::forwarding_contract_disabled_no_nat_remains_supported ... ok
+test nm::coordinator::tests::forwarding_contract_drop_before_confirm_keeps_original_checkpoint ... ok
+test nm::coordinator::tests::forwarding_contract_is_part_of_the_joint_source_lease ... ok
+test nm::coordinator::tests::forwarding_contract_native_read_matches_kernel_without_mutation ... ok
+test nm::coordinator::tests::historical_single_fence_cannot_gain_a_fresh_owner_or_new_startup_challenge ... ok
+test nm::coordinator::tests::interrupted_profile_write_recovers_through_the_alive_checkpoint ... ok
+test nm::coordinator::tests::interrupted_remote_prepare_leaves_unknown_and_blocks_everything ... ok
+test nm::coordinator::tests::kernel_policy_drift_after_startup_completion_never_publishes_a_new_owner_lease ... ok
+test nm::coordinator::tests::kernel_policy_drift_blocks_new_fence_but_preserves_original_plan_queries_and_ciphertext ... ok
+test nm::coordinator::tests::kernel_policy_nat_observation_requires_the_actual_committed_original_receipt ... ok
+test nm::coordinator::tests::kernel_policy_source_refuses_missing_drifted_or_foreign_rules_before_template_export ... ok
+test nm::coordinator::tests::legacy_origin_controller_review_is_read_only_and_rechecks_the_original_model ... ok
+test nm::coordinator::tests::legacy_review_cannot_reopen_an_original_preparation_or_change_its_ciphertext ... ok
+test nm::coordinator::tests::linux_bootstrap_prefix_fixture ... ignored, fresh owned isolated Linux namespace; synthetic backend, real agent bootstrap tested separately
+test nm::coordinator::tests::linux_file_recovery_bootstrap_fixture ... ignored, fresh owned recovery namespace; actual non-test agent runs separately
+test nm::coordinator::tests::linux_paired_firewall_boot_fixture ... ignored, requires an empty, disposable systemd container with its own nftables namespace
+test nm::coordinator::tests::maintenance_uses_the_original_nm_journal_and_terminal_receipt ... ok
+test nm::coordinator::tests::nat_ownership_contract_changed_proof_or_rule_never_bypasses_foreign_writer_gate ... ok
+test nm::coordinator::tests::nat_ownership_contract_conflicting_terminal_receipt_is_retained_without_resend ... ok
+test nm::coordinator::tests::nat_ownership_contract_disabling_confirmed_nat_is_an_explicit_joint_change ... ok
+test nm::coordinator::tests::nat_ownership_contract_expired_profile_ack_cannot_start_a_late_nat_write ... ok
+test nm::coordinator::tests::nat_ownership_contract_joint_capture_is_bounded_and_rejects_nat_read_drift ... ok
+test nm::coordinator::tests::nat_ownership_contract_kernel_drift_is_refused_before_checkpoint ... ok
+test nm::coordinator::tests::nat_ownership_contract_manual_firewall_accepts_proven_automatic_nat_only ... ok
+test nm::coordinator::tests::nat_ownership_contract_omitted_nat_preserves_the_confirmed_policy ... ok
+test nm::coordinator::tests::nat_ownership_contract_owner_proof_drift_blocks_confirm_and_compensation ... ok
+test nm::coordinator::tests::nat_ownership_contract_pending_nm_reserves_the_manual_firewall_writer ... ok
+test nm::coordinator::tests::nat_ownership_contract_receipt_before_pointer_can_be_adjudicated_without_dispatch ... ok
+test nm::coordinator::tests::nat_ownership_contract_receipt_publication_before_journal_can_be_adjudicated ... ok
+test nm::coordinator::tests::nat_ownership_contract_source_lease_includes_automatic_nat_policy ... ok
+test nm::coordinator::tests::nat_ownership_contract_source_lease_includes_the_manual_firewall_revision ... ok
+test nm::coordinator::tests::nat_ownership_contract_target_drift_is_blocked_by_shared_admission ... ok
+test nm::coordinator::tests::nat_ownership_contract_unknown_existing_table_cannot_be_adopted_by_proposal ... ok
+test nm::coordinator::tests::nat_ownership_contract_writer_inspection_exposes_the_same_joint_source_lease ... ok
+test nm::coordinator::tests::native_factory::imported_backend_consumes_the_original_committed_transition_without_changing_baseline_zero ... ok
+test nm::coordinator::tests::native_factory::linux_imported_rebound_update_fixture ... ignored, fresh owned Linux fixture with actual imported restore and explicit synthetic current Core authority
+test nm::coordinator::tests::native_factory::linux_signed_imported_early_boot_fixture ... ignored, requires a fresh disposable systemd container with empty canonical Root and markers
+test nm::coordinator::tests::native_factory::original_native_incomplete_two_wan_model_is_refused_before_any_export_or_fence ... ok
+test nm::coordinator::tests::native_factory::original_native_model_read_failure_and_raw_drift_never_fall_back_or_export ... ok
+test nm::coordinator::tests::native_factory::original_native_prepare_and_lost_export_reply_use_one_source_and_operation_without_private_initialization ... ok
+test nm::coordinator::tests::native_factory::original_native_writer_instance_drift_after_export_preserves_the_original_without_reexport ... ok
+test nm::coordinator::tests::native_factory::private_confirmed_source_keeps_its_contract_even_when_the_bridge_advertises_legacy_models ... ok
+test nm::coordinator::tests::original_firewall_fence_drift_during_once_only_export_never_admits_a_plan_or_exports_again ... ok
+test nm::coordinator::tests::original_firewall_source_drift_after_the_once_only_export_never_fences_or_exports_again ... ok
+test nm::coordinator::tests::original_handshake_guid_is_required_even_with_the_same_reported_bus_id_and_owner ... ok
+test nm::coordinator::tests::original_prepared_pair_query_retains_its_source_and_ciphertext_after_the_reviewed_firewall_barrier_disappears ... ok
+test nm::coordinator::tests::file_recovery_controller_refuses_caller_paths_tokens_actor_and_changed_backend_before_its_own_intent ... ok
+test nm::coordinator::tests::ownership_source_preview_is_explicit_readonly_and_old_network_digest_cannot_admit_a_new_plan ... ok
+test nm::coordinator::tests::preparation_rejects_zero_applied_version_before_a_checkpoint_can_be_created ... ok
+test nm::coordinator::tests::prepare_persists_identity_and_refuses_any_existing_transaction ... ok
+test nm::coordinator::tests::prove_remote_adjudicates_by_original_command_identity ... ok
+test nm::coordinator::tests::read_only_ownership_observer_does_not_admit_writes_or_create_writer_records ... ok
+test nm::coordinator::tests::readonly_remote_contract_disabled_writer_preserves_original_pending_status ... ok
+test nm::coordinator::tests::remote_prepare_rejects_duplicate_original_commands_and_foreign_authority ... ok
+test nm::coordinator::tests::remote_rollback_never_requires_a_new_connection_and_deduplicates_actions ... ok
+test nm::coordinator::tests::remote_view_prepares_and_confirms_only_on_a_new_management_connection ... ok
+test nm::coordinator::tests::replacing_the_held_system_change_lock_cannot_dispatch_a_checkpoint ... ok
+test nm::coordinator::tests::role_authority_contract_caller_cannot_drop_a_wan_or_reverse_a_cm_lan ... ok
+test nm::coordinator::tests::role_authority_contract_cm_unavailability_does_not_block_original_compensation ... ok
+test nm::coordinator::tests::role_authority_contract_multi_wan_is_applied_and_read_back_as_one_owned_policy ... ok
+test nm::coordinator::tests::role_authority_contract_new_registration_or_cm_revision_invalidates_the_prepared_lease ... ok
+test nm::coordinator::tests::rollback_restores_the_recorded_source_and_clears_nat ... ok
+test nm::coordinator::tests::selected_profile_consumers_read_one_receipt_bound_generation_without_rewriting_grants_boot_identity_or_granting_pending_writes ... ok
+test nm::coordinator::tests::original_published_lease_receipts_remain_queryable_without_a_new_core_protocol_or_service_dispatch ... ok
+test nm::coordinator::tests::selected_profile_runtime_reopens_pending_material_but_refuses_inputs_and_does_not_fall_back_to_matching_legacy_files ... ok
+test nm::coordinator::tests::startup_association_controller_binds_current_registered_jvm_and_retains_one_read_only_original_receipt ... ok
+test nm::coordinator::tests::startup_association_controller_refuses_wrong_jvm_profile_context_role_or_registration_before_receipt ... ok
+test nm::coordinator::tests::startup_association_original_prefix_uses_existing_receipt_and_never_recreates_missing_evidence ... ok
+test nm::coordinator::tests::startup_association_refuses_caller_authority_and_mismatched_original_tokens_without_a_jvm_read ... ok
+test nm::coordinator::tests::selected_profile_rejects_changed_origin_receipts_current_file_identity_and_unpaired_system_grant_pins ... ok
+test nm::coordinator::tests::startup_files_controller_publishes_the_original_stopped_generation_with_kura_off_and_retains_original_queries ... ok
+test nm::coordinator::tests::startup_files_controller_refuses_another_actor_token_or_caller_path_and_readiness_before_any_file_intent ... ok
+test nm::coordinator::tests::startup_start_controller_uses_the_original_published_generation_with_kura_off_and_keeps_all_other_writers_fenced ... ok
+test nm::coordinator::tests::startup_stop_controller_refreshes_current_jvm_association_then_stops_once_without_startup_file_or_backend_writes ... ok
+test nm::coordinator::tests::startup_start_controller_refuses_wrong_actor_tokens_extra_fields_and_changed_backend_before_any_start_intent ... ok
+test nm::coordinator::tests::startup_stop_controller_refuses_unreviewed_or_changed_original_authority_before_dispatch ... ok
+test nm::coordinator::tests::startup_terminal_controller_uses_fresh_jvm_core_and_drain_then_rechecks_them_before_a_new_versioned_lease ... ok
+test nm::coordinator::tests::startup_terminal_current_witnesses_are_required_again_after_historical_completion_before_each_new_activation ... ok
+test nm::coordinator::tests::startup_terminal_missing_original_lease_remains_unknown_for_legacy_and_new_receipts_without_recreating_or_redispatching ... ok
+test nm::coordinator::tests::startup_terminal_controller_refuses_old_or_wrong_jvm_context_registration_core_drain_and_changes_during_observation ... ok
+test nm::coordinator::tests::startup_terminal_original_queries_acknowledge_only_existing_proof_and_never_recreate_acknowledged_missing_receipts ... ok
+test nm::coordinator::tests::startup_terminal_original_new_lease_recovery_retains_its_startup_binding_and_never_republishes_missing_evidence ... ok
+test nm::coordinator::tests::template_controller_incomplete_original_query_never_calls_java_export_a_second_time ... ok
+test nm::coordinator::tests::template_controller_original_prepare_and_lost_final_reply_share_one_export_and_plan ... ok
+test nm::coordinator::tests::template_controller_source_change_after_export_refuses_the_plan_without_any_fence ... ok
+test nm::coordinator::tests::update2_version_id_argument_binds_the_observed_profile_version ... ok
+test nm::coordinator::tests::writer_refuses_nm_versions_below_the_1_44_write_contract ... ok
+test nm::coordinator::tests::startup_terminal_refuses_caller_readiness_wrong_tokens_and_unproven_start_without_new_service_actions ... ok
+
+test result: ok. 135 passed; 0 failed; 5 ignored; 0 measured; 737 filtered out; finished in 78.39s
+
+
+running 5 tests
+test nm::transaction::tests::corrupt_public_or_symlinked_evidence_is_not_ignored ... ok
+test nm::transaction::tests::missing_current_journal_with_retained_intents_is_not_absence ... ok
+test nm::transaction::tests::changed_intent_receipt_and_generation_mismatch_never_unlock ... ok
+test nm::transaction::tests::terminal_string_alone_does_not_admit_but_matching_immutable_receipt_does ... ok
+test nm::transaction::tests::unresolved_nm_blocks_every_other_system_writer_including_configuration ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 872 filtered out; finished in 0.24s
+
+
+running 6 tests
+test nm::writer_broker::commissioning::tests::commissioning_inputs_cannot_supply_a_role_source_or_export_again ... ok
+test nm::writer_broker::commissioning::tests::native_arm_requires_one_operation_token_and_main_without_a_caller_source ... ok
+test nm::writer_broker::commissioning::tests::native_effects_require_an_internal_drain_and_original_reads_cannot_reapply ... ok
+test nm::writer_broker::tests::delegated_commands_bind_transaction_ids_and_reject_backend_fields ... ok
+test nm::writer_broker::tests::native_confirmed_view_accepts_only_the_three_read_shapes ... ok
+test nm::writer_broker::tests::review_accepts_one_typed_request_and_one_descriptor ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 871 filtered out; finished in 0.00s
+
+
+running 11 tests
+test nm::roles::tests::adopted_endpoints_bind_multi_wan_wifi_vlan_and_real_modem_device_names ... ok
+test nm::roles::tests::absent_false_disabled_and_unsupported_lan_do_not_acquire_automatic_nat ... ok
+test nm::roles::tests::cm_roles_preserve_multi_wan_cross_product_and_never_infer_roles_from_nat_flags ... ok
+test nm::roles::tests::historical_persisted_owner_bytes_roundtrip_without_acquiring_complete_authority ... ok
+test nm::roles::tests::current_owner_review_binds_original_mirror_roles_and_live_firewall ... ok
+test nm::roles::tests::network_only_and_changed_current_firewall_are_not_new_owner_authority ... ok
+test nm::roles::tests::malformed_cross_pid_role_claims_and_unresolved_or_aliased_endpoints_fail_closed ... ok
+test nm::roles::tests::original_delegation_requires_the_complete_observed_nat_and_never_installs_missing_pairs ... ok
+test nm::roles::tests::owner_requires_both_actual_firewall_pids_and_an_exact_positive_u64_revision ... ok
+test nm::roles::tests::source_revision_and_authenticated_registration_are_both_bound ... ok
+test nm::roles::tests::startup_association_binds_real_observed_pid_profile_context_and_registration_without_caller_readiness ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 866 filtered out; finished in 0.00s
+
+
+running 10 tests
+test nm::handover::template::tests::absent_original_chunk_stays_unknown_and_is_never_fabricated_or_reaccepted ... ok
+test nm::handover::template::tests::changed_or_linked_ciphertext_and_wrong_complete_hash_never_create_a_ready_lease ... ok
+test nm::handover::template::tests::generation_header_or_dot_cannot_be_injected_into_a_later_chunk ... ok
+test nm::handover::template::tests::malformed_generation_headers_never_publish_a_chunk_intent_or_manifest ... ok
+test nm::handover::template::tests::original_cancel_preserves_ready_proof_and_rejects_late_registered_chunks ... ok
+test nm::handover::template::tests::original_nonce_instance_epoch_and_strict_fields_are_required_before_any_deposit ... ok
+test nm::handover::template::tests::orphan_original_intent_can_only_be_cancelled_by_its_actor_without_exporting_again ... ok
+test nm::handover::template::tests::legacy_and_generation_templates_keep_exact_chunks_after_reopen_without_a_second_deposit ... ok
+test nm::handover::template::tests::pending_and_complete_template_both_reserve_other_writers_until_actual_handover ... ok
+test nm::handover::template::tests::received_original_chunk_can_finish_local_receipts_without_recreating_its_bytes ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 867 filtered out; finished in 0.14s
+
+
+running 5 tests
+test nm::handover::native::epoch::tests::actual_linux_epoch_capture_only_observes_the_current_kernel_namespace ... ok
+test nm::handover::native::epoch::tests::epoch_sampling_rejects_noncanonical_nil_missing_or_racing_kernel_inputs ... ok
+test nm::handover::native::epoch::tests::physical_epoch_is_stable_and_rejects_reused_namespace_identity_on_a_new_boot ... ok
+test nm::handover::native::epoch::tests::serialized_epoch_remains_strict_evidence_and_cannot_supply_a_live_sample ... ok
+test nm::handover::native::epoch::tests::scoped_storage_epoch_is_explicit_nested_and_restored_even_after_panic ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 872 filtered out; finished in 0.00s
+
+
+running 13 tests
+test nm::handover::native::tests::complete_kernel_rejection_is_durable_original_evidence_and_never_authorizes_another_dispatch ... ok
+test nm::handover::native::tests::every_foreign_body_policy_order_and_handle_is_in_the_original_native_source ... ok
+test nm::handover::native::tests::continuity_reads_original_phases_only_and_requires_root_publication_and_encrypted_source ... ok
+test nm::handover::native::tests::native_delta_is_handle_bound_and_never_flushes_or_reemits_opaque_foreign_clauses ... ok
+test nm::handover::native::tests::installed_root_fence_needs_the_current_original_arm_and_dispatches_only_once ... ok
+test nm::handover::native::tests::native_generation_kernel_fixture ... ignored, fresh V31 Linux generation-CAS and opaque inverse with lost replies;synthetic CM/drain;never replay a retained phase
+test nm::handover::native::tests::native_kernel_store_fixture ... ignored, fresh owned Linux native delta/Store fixture;synthetic CM/drain,not full ownership acceptance;never replay a retained phase
+test nm::handover::native::tests::native_selection_cannot_use_a_chain_name_duplicate_handle_or_an_unserializable_inverse_as_authority ... ok
+test nm::handover::native::tests::native_store_journals_before_dispatch_and_a_lost_reply_never_authorizes_a_second_batch ... ok
+test nm::handover::native::tests::native_store_source_drain_actor_and_token_fail_before_any_once_only_intent ... ok
+test nm::handover::native::tests::native_effect_cannot_cross_an_original_startup_child_or_orphan_execution_binding ... ok
+test nm::handover::native::tests::original_root_dispatch_record_without_markers_is_never_replayed ... ok
+test nm::handover::native::tests::root_fence_continuation_cannot_claim_the_original_epoch_or_publish_without_its_root_upgrade ... ok
+
+test result: ok. 11 passed; 0 failed; 2 ignored; 0 measured; 864 filtered out; finished in 0.34s
+
+
+running 15 tests
+test nm::handover::dual_fence::tests::before_fence_cancellation_preserves_a_retained_firewall_barrier_but_refuses_a_new_unreviewed_one ... ok
+test nm::handover::dual_fence::tests::changed_or_missing_fenced_barrier_is_never_recreated_or_hidden_as_unmanaged ... ok
+test nm::handover::dual_fence::tests::complete_barriers_do_not_substitute_for_actual_owner_and_startup_lease_proof ... ok
+test nm::handover::dual_fence::tests::complete_original_pair_can_acknowledge_a_lost_fenced_journal_without_republishing_either_marker ... ok
+test nm::handover::dual_fence::tests::changed_source_wrong_actor_or_token_refuses_before_any_fence_intent ... ok
+test nm::handover::dual_fence::tests::fresh_plan_binds_the_original_firewall_fence_before_export_and_uses_version_four ... ok
+test nm::handover::dual_fence::tests::historical_single_firewall_source_plan_keeps_original_queries_bytes_and_safe_cancel_but_cannot_gain_a_new_single_fence ... ok
+test nm::handover::dual_fence::tests::installed_readonly_fence_destination_preserves_the_original_prepared_pair ... ignored, requires an isolated empty Root-owned read-only mount
+test nm::handover::dual_fence::tests::paired_fence_java_gate_fixture ... ignored, fresh owned Rust pair/actual Java writer-lease fixture only;never replay a retained phase
+test nm::handover::dual_fence::tests::identical_firewall_marker_bytes_at_a_new_inode_revoke_the_original_pair ... ok
+test nm::handover::dual_fence::tests::paired_fence_publishes_both_original_barriers_without_claiming_an_owner_or_changing_parent_permissions ... ok
+test nm::handover::dual_fence::tests::partial_pair_with_only_network_marker_never_reconstructs_the_missing_firewall_dispatch ... ok
+test nm::handover::dual_fence::tests::partial_pair_with_only_original_firewall_marker_stays_unknown_and_never_publishes_network_marker_on_query ... ok
+test nm::handover::dual_fence::tests::retained_firewall_barrier_is_pinned_without_overwrite_or_owner_adoption ... ok
+test nm::handover::dual_fence::tests::unsafe_symlink_hardlink_or_public_firewall_fence_never_enters_dispatch ... ok
+
+test result: ok. 13 passed; 0 failed; 2 ignored; 0 measured; 862 filtered out; finished in 0.51s
+
+
+running 54 tests
+test nm::handover::initialization::tests::epoch_cases::epoch_change_after_a_send_keeps_the_original_intent_unknown_despite_matching_forward_bytes ... ok
+test nm::handover::initialization::tests::epoch_cases::a_different_epoch_cannot_start_an_inverse_or_adjudicate_a_retained_original_even_with_identical_kernel_bytes ... ok
+test nm::handover::initialization::tests::epoch_cases::epoch_drift_during_initialization_inspection_refuses_the_first_publication ... ok
+test nm::handover::initialization::tests::epoch_cases::legacy_evidence_remains_queryable_but_cannot_be_backfilled_into_a_new_initialization_or_inverse_grant ... ok
+test nm::handover::initialization::tests::epoch_cases::initialization_inherits_the_first_native_intent_epoch_without_replacing_the_original_baseline ... ok
+test nm::handover::initialization::tests::epoch_cases::original_query_never_stamps_an_old_intent_with_a_new_physical_epoch ... ok
+test nm::handover::initialization::tests::epoch_cases::physical_epoch_is_checked_before_intent_and_again_before_the_first_native_send ... ok
+test nm::handover::initialization::tests::epoch_cases::legacy_unresolved_intents_without_an_epoch_never_adopt_matching_current_kernel_bytes ... ok
+test nm::handover::initialization::tests::imported_core_keeps_old_runtime_type_gap_visible_without_rebinding_the_original_evidence ... ok
+test nm::handover::initialization::tests::imported_core_policies_are_the_acknowledged_kernel_values_even_when_model_defaults_differ ... ok
+test nm::handover::initialization::tests::imported_core_view_reads_the_original_projection_and_never_runs_the_private_backend ... ok
+test nm::handover::initialization::tests::imported_initialization_commits_in_the_original_journal_and_keeps_digest_zero_immutable ... ok
+test nm::handover::initialization::tests::imported_core_view_refuses_uncommitted_replaced_and_overlapping_authority_without_repair ... ok
+test nm::handover::initialization::tests::imported_initialization_lost_reply_is_resolved_only_from_the_original_existing_file ... ok
+test nm::handover::initialization::tests::imported_initialization_wrong_actor_model_or_generation_fails_before_any_new_intent ... ok
+test nm::handover::initialization::tests::imported_initialization_missing_or_replaced_publication_never_republishes_or_grants_startup ... ok
+test nm::handover::initialization::tests::journal_cases::active_record_anchor_and_unknown_history_backend_cannot_be_relabelled_as_current_authority ... ok
+test nm::handover::initialization::tests::journal_cases::caller_revision_and_rehashed_plan_metadata_cannot_manufacture_a_new_history_revision ... ok
+test nm::handover::initialization::tests::journal_cases::an_older_valid_pointer_cannot_hide_a_later_orphan_plan_or_unreachable_physical_outcome ... ok
+test nm::handover::initialization::tests::journal_cases::cancellation_before_dispatch_preserves_the_original_source_without_creating_a_current_pointer ... ok
+test nm::handover::initialization::tests::journal_cases::current_pointer_fields_cannot_override_the_revision_and_source_derived_from_valid_history ... ok
+test nm::handover::initialization::tests::journal_cases::committed_pointer_final_marker_is_completed_without_reapplying_or_republishing ... ok
+test nm::handover::initialization::tests::journal_cases::identical_plan_bytes_at_a_new_inode_never_replace_a_bound_history_artifact ... ok
+test nm::handover::initialization::tests::journal_cases::current_view_derives_revision_policy_prefixes_and_native_source_from_same_domain_history ... ok
+test nm::handover::initialization::tests::journal_cases::inverse_final_marker_is_completed_only_from_its_existing_acknowledged_pointer ... ok
+test nm::handover::initialization::tests::journal_cases::losing_both_mutable_markers_never_hides_acknowledged_current_history ... ok
+test nm::handover::initialization::tests::journal_cases::inverse_history_keeps_logical_revision_and_policy_but_publishes_a_new_physical_receipt ... ok
+test nm::handover::initialization::tests::journal_cases::metadata_completion_never_recreates_a_missing_current_pointer_or_history_file ... ok
+test nm::handover::initialization::tests::journal_cases::missing_or_foreign_ack_never_falls_back_to_revision_one ... ok
+test nm::handover::initialization::tests::journal_cases::orphan_plan_artifacts_block_new_ids_other_writers_and_boot_without_recreating_a_journal ... ok
+test nm::handover::initialization::tests::journal_cases::retained_apply_intent_blocks_new_ids_and_boot_recovery_never_calls_a_private_backend ... ok
+test nm::handover::initialization::tests::journal_cases::retained_settled_history_from_another_initialization_is_audit_only_and_never_adopted ... ok
+test nm::handover::initialization::tests::journal_cases::symlinked_artifact_directories_and_private_confirmed_formats_are_not_imported_history ... ok
+test nm::handover::initialization::tests::observation_cases::attempted_missing_observation_history_is_unknown_and_cannot_be_recreated_or_replaced_by_new_ids ... ok
+test nm::handover::initialization::tests::observation_cases::first_unattempted_original_observation_may_publish_once_and_pending_work_blocks_every_new_id ... ok
+test nm::handover::initialization::tests::observation_cases::interrupted_observation_repairs_only_existing_original_history_and_never_republishes_it ... ok
+test nm::handover::initialization::tests::observation_cases::lost_final_pointer_repairs_from_exact_existing_history_without_recreating_the_history ... ok
+test nm::handover::initialization::tests::observation_cases::remote_service_source_observation_keeps_schema5_audit_and_has_no_dispatch_or_confirmation_bits ... ok
+test nm::handover::initialization::tests::observation_cases::observed_parent_supports_strict_updates_but_cancellation_never_advances_its_physical_head ... ok
+test nm::handover::initialization::tests::observation_cases::source_observation_controller_refuses_disabled_grant_and_foreign_installation_before_any_effect ... ok
+test nm::handover::initialization::tests::observation_cases::source_observation_rejects_wrong_owner_context_and_schema_dispatch_bits_without_publishing ... ok
+test nm::handover::initialization::tests::observation_cases::source_observation_uses_same_history_advances_physical_head_without_revision_or_native_effect ... ok
+test nm::handover::initialization::tests::old_forwarding_models_without_runtime_prefixes_remain_unprojectable_and_immutable ... ok
+test nm::handover::initialization::tests::observation_cases::unreachable_observation_is_not_a_no_effect_cancellation_or_a_fresh_owner_grant ... ok
+test nm::handover::initialization::tests::original_layout_preview_uses_original_receipt_and_explicit_intent_without_writing_a_transaction ... ok
+test nm::handover::initialization::tests::original_preview_binds_explicit_native_update_identity_without_creating_or_dispatching_a_transaction ... ok
+test nm::handover::initialization::tests::producer_cases::an_expired_synthetic_proof_cannot_publish_a_proposal ... ok
+test nm::handover::initialization::tests::producer_cases::a_replaced_plan_or_downgraded_metadata_cannot_become_a_proposal_grant_or_cancel_source ... ok
+test nm::handover::initialization::tests::producer_cases::current_history_and_a_new_registration_do_not_rewrite_the_original_owner_or_accept_a_stale_firewall_proof ... ok
+test nm::handover::initialization::tests::producer_cases::pending_or_lost_proposals_block_every_new_id_and_never_recreate_a_missing_active_record ... ok
+test nm::handover::initialization::tests::producer_cases::no_effect_cancellation_recovery_only_finishes_an_existing_archive_and_never_republishes_a_missing_one ... ok
+test nm::handover::initialization::tests::producer_cases::proposal_files_queries_and_revoked_grant_cancellation_preserve_the_original_anchor_without_a_backend_call ... ok
+test nm::handover::initialization::tests::producer_cases::remote_decision_evidence_reads_exact_original_record_and_cannot_invent_an_ack ... ok
+test nm::handover::initialization::tests::producer_cases::stale_cohort_version_source_owner_or_invalid_plan_refuses_before_any_publication ... ok
+
+test result: ok. 54 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 45.74s
+
+
+running 2 tests
+test nm::handover::tests::confirmed_mirror_refuses_caller_pid_foreign_binding_out_of_range_and_missing_original_bytes ... ok
+test nm::handover::tests::confirmed_mirror_requires_original_ready_template_and_actual_fence_before_serving_any_bytes ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 875 filtered out; finished in 0.06s
+
+
+running 4 tests
+test local::template_bridge_tests::original_firewall_reads_preserve_a_paired_provider_conflict ... ok
+test local::template_bridge_tests::deposit_requires_the_actual_registered_connection_epoch_even_for_admin_uid ... ok
+test local::template_bridge_tests::read_path_and_wrong_original_registration_never_queue_a_template_export ... ok
+test local::template_bridge_tests::registered_export_disconnect_is_unknown_and_has_exactly_one_queued_request ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 873 filtered out; finished in 0.00s
+
+
+running 55 tests
+test nm::handover::startup::tests::ambiguous_provider_pid_and_home_inputs_refuse_before_any_startup_evidence ... ok
+test nm::handover::startup::tests::changed_effective_definition_and_orphaned_startup_evidence_never_publish_or_recreate_a_proposal ... ok
+test nm::handover::startup::tests::file_recovery::file_recovery_admitted_but_unentered_intent_is_unknown_and_never_cancelled_or_reissued ... ok
+test nm::handover::startup::tests::file_recovery::file_recovery_existing_receipt_only_acknowledges_its_pointer_and_never_recreates_missing_acknowledged_evidence ... ok
+test nm::handover::startup::tests::file_recovery::file_recovery_expiry_and_unlinked_partial_evidence_refuse_admission_without_discarding_history ... ok
+test nm::handover::startup::tests::file_recovery::file_recovery_partial_effects_and_receipt_prefixes_are_retained_without_replay_or_legacy_profile_fallback ... ok
+test nm::handover::startup::tests::file_recovery::file_recovery_rechecks_changed_inputs_and_authority_before_its_own_once_only_intent ... ok
+test nm::handover::startup::tests::file_recovery::file_recovery_restores_absent_and_planned_arguments_keeps_both_preimages_and_never_resolves_original_unknown ... ok
+test nm::handover::startup::tests::file_recovery::file_recovery_refuses_foreign_backups_links_jobs_start_intents_and_unacknowledged_stops_before_review ... ok
+test nm::handover::startup::tests::generated_startup_proposal_preserves_all_other_reservations_and_secrets_without_installed_mutation ... ok
+test nm::handover::startup::tests::historical_inline_startup_queries_keep_the_original_schema_bytes_and_never_upgrade_or_redispatch ... ok
+test nm::handover::startup::tests::historical_schema2_startup_remains_query_only_without_synthesizing_role_authority_or_a_new_probe ... ok
+test nm::handover::startup::tests::file_recovery::file_recovery_review_cancel_history_and_missing_link_never_silently_unblock_forward_actions ... ok
+test nm::handover::startup::tests::inline_jvm_override_cannot_make_generated_reservations_differ_from_the_effective_startup ... ok
+test nm::handover::startup::tests::historical_schema4_argument_contract_is_not_regenerated_with_new_firewall_reservations ... ok
+test nm::handover::startup::tests::legacy_review_refuses_changed_process_and_does_not_rebuild_an_unknown_stop ... ok
+test nm::handover::startup::tests::new_startup_journal_does_not_duplicate_a_kura_encryption_key_from_the_original_argument_file ... ok
+test nm::handover::startup::tests::legacy_bound_source_drives_original_stop_and_stopped_file_publication_without_java_report ... ok
+test nm::handover::startup::tests::original_owner_marker_body_and_descriptor_identity_cannot_be_replaced_by_equal_looking_fences ... ok
+test nm::handover::startup::tests::original_startup_query_is_actor_bound_redacted_and_never_reprepares_or_runs_a_unit_query ... ok
+test nm::handover::startup::tests::packaged_startup_keeps_its_actual_home_and_refuses_later_controlled_property_overrides ... ok
+test nm::handover::startup::tests::new_startup_publication_reserves_both_firewall_families_before_core_bootstrap ... ok
+test nm::handover::startup::tests::runtime_cases::current_os_context_is_read_only_and_process_boot_or_credential_changes_invalidate_a_sampled_challenge ... ok
+test nm::handover::startup::tests::runtime_cases::new_unit_invocation_uses_a_new_live_witness_without_relaxing_historical_activation_or_rewriting_receipts ... ok
+test nm::handover::startup::tests::runtime_cases::proc_identity_malformed_or_self_cgroup_cannot_substitute_for_a_current_process ... ok
+test nm::handover::startup::tests::runtime_cases::current_context_requires_original_terminal_selected_files_and_pinned_service_definition ... ok
+test nm::handover::startup::tests::runtime_cases::stopped_current_context_is_a_read_only_distinct_observation_without_a_jvm_witness_or_owner_grant ... ok
+test nm::handover::startup::tests::startup_argument_contract_cannot_be_stripped_or_replaced_without_original_review_binding ... ok
+test nm::handover::startup::tests::startup_execution_lease_also_serializes_lost_receipt_pointer_acknowledgement ... ok
+test nm::handover::startup::tests::startup_execution_lease_blocks_competing_admission_during_the_actual_external_stop ... ok
+test nm::handover::startup::tests::startup_execution_lease_missing_unsafe_or_foreign_binding_denies_new_publication_before_intent ... ok
+test nm::handover::startup::tests::runtime_cases::stopped_current_context_rechecks_original_anchor_selected_identity_policy_and_actual_service_state ... ok
+test nm::handover::startup::tests::startup_execution_lease_replacement_aborts_all_three_effects_without_reissuing_unknown ... ok
+test nm::handover::startup::tests::startup_files_acknowledge_an_existing_original_stop_receipt_before_file_publication_without_another_stop ... ok
+test nm::handover::startup::tests::startup_files_alias_between_arguments_and_a_retained_fence_is_refused_before_admission ... ok
+test nm::handover::startup::tests::startup_execution_lease_survives_admission_and_keeps_original_unknown_queries_available ... ok
+test nm::handover::startup::tests::startup_files_alias_of_arguments_through_a_pinned_ancestor_path_is_refused_before_admission ... ok
+test nm::handover::startup::tests::startup_files_descriptor_or_authority_changes_after_admission_do_not_publish_into_a_replaced_directory_or_retry ... ok
+test nm::handover::startup::tests::startup_files_original_prefixes_settle_only_complete_original_receipts_and_never_redispatch_uncertain_file_actions ... ok
+test nm::handover::startup::tests::startup_files_refuse_unstopped_drifted_symlinked_or_preexisting_destinations_before_publication_admission ... ok
+test nm::handover::startup::tests::startup_files_retain_kura_inode_and_metadata_publish_the_planned_generation_and_never_copy_key_bodies_to_agent_records ... ok
+test nm::handover::startup::tests::startup_start_complete_original_receipt_can_acknowledge_a_lost_pointer_but_acknowledged_missing_evidence_is_never_recreated ... ok
+test nm::handover::startup::tests::startup_start_original_receipt_is_historical_and_repeated_queries_never_start_again_or_approve_adoption ... ok
+test nm::handover::startup::tests::startup_start_rechecks_original_stopped_authority_after_durable_admission_without_reconstructing_dispatch ... ok
+test nm::handover::startup::tests::startup_start_never_replays_unentered_or_lost_ack_intents_and_never_uses_a_later_active_unit_as_a_receipt ... ok
+test nm::handover::startup::tests::startup_stop_budget_already_expired_never_creates_intent_or_dispatches ... ok
+test nm::handover::startup::tests::startup_stop_budget_expiring_during_full_recheck_never_creates_intent_or_dispatches ... ok
+test nm::handover::startup::tests::startup_stop_checks_the_shared_full_cgroup_policy_before_any_intent_or_service_action ... ok
+test nm::handover::startup::tests::startup_stop_fresh_admission_rejects_expiry_and_drift_after_arming_without_issuing_the_command ... ok
+test nm::handover::startup::tests::startup_start_refuses_changed_files_policy_enablement_existing_invocations_and_unknown_publication_before_any_start_intent ... ok
+test nm::handover::startup::tests::startup_stop_preserves_schema3_original_bytes_and_association_without_granting_new_stop_authority ... ok
+test nm::handover::startup::tests::startup_stop_review_cannot_accept_a_different_but_still_bounded_effective_policy_after_preparation ... ok
+test nm::handover::startup::tests::startup_stop_uses_the_fixed_original_unit_once_and_retains_a_historical_receipt_without_publishing_startup_files ... ok
+test nm::handover::startup::tests::writer_profile_published_properties_fixture ... ignored, explicit new owned publication-to-SCR fixture;no production switch
+test nm::handover::startup::tests::startup_stop_unknown_prefixes_or_missing_receipts_never_dispatch_or_manufacture_proof_from_an_inactive_unit ... ok
+
+test result: ok. 54 passed; 0 failed; 1 ignored; 0 measured; 822 filtered out; finished in 73.44s
+
+
+running 19 tests
+test recovery::ordinary_tests::installation_seal_derives_effective_definition_is_create_only_and_never_mutates_units_or_state ... ok
+test recovery::ordinary_tests::missing_handoff_journal_never_adopts_retained_command_evidence ... ok
+test recovery::ordinary_tests::lost_handoff_receipts_resolve_only_from_bound_committed_evidence_without_live_operations ... ok
+test recovery::ordinary_tests::ordinary_cancel_expired_unissued_retains_parent_and_allows_new_review_without_unit_actions ... ok
+test recovery::ordinary_tests::ordinary_cancel_crash_requires_original_receipt_and_never_mutates_units ... ok
+test recovery::ordinary_tests::ordinary_cancel_original_command_resolves_once_and_survives_later_prepare_history ... ok
+test recovery::ordinary_tests::ordinary_cancel_never_clears_issued_or_unrelated_recovery_required ... ok
+test recovery::ordinary_tests::ordinary_handoff_starts_fixed_unit_once_and_recovers_receipt_without_restarting_or_rechecking_mutable_state ... ok
+test recovery::ordinary_tests::ordinary_interrupted_intent_never_starts_and_changed_approval_fails_before_unit_mutation ... ok
+test recovery::ordinary_tests::ordinary_profile_rejects_argument_indirection_overrides_environment_injection_and_effective_unit_drift ... ok
+test recovery::ordinary_tests::ordinary_requires_independent_default_off_grant_and_completion_authority ... ok
+test recovery::ordinary_tests::ordinary_schema1_historical_receipt_remains_terminal_without_new_start_or_observation ... ok
+test recovery::ordinary_tests::ordinary_waits_for_declared_provider_availability_without_polling_a_failed_business_check ... ok
+test recovery::ordinary_tests::packaged_key_launcher_requires_pinned_credential_inputs_and_only_jvm_options ... ok
+test recovery::ordinary_tests::packaged_profile_requires_pinned_supported_launcher_generator_and_exact_environment_binding ... ok
+test recovery::ordinary_tests::remote_ordinary_cannot_exclude_another_admission_or_a_different_wire_command ... ok
+test recovery::ordinary_tests::remote_ordinary_uses_current_completion_and_exact_admission_then_replays_only_the_receipt ... ok
+test recovery::ordinary_tests::selected_profile_runtime_reopens_recovery_and_keeps_original_status_when_the_ordinary_source_is_temporarily_absent ... ok
+test recovery::ordinary_tests::ordinary_failed_business_or_identity_stops_all_four_units_and_never_retries ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 858 filtered out; finished in 48.13s

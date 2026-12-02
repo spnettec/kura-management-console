@@ -1,0 +1,8 @@
+  File "/source/kura/distrib/src/test/test_ordinary_launcher.py", line 21, in <module>
+    class OrdinaryLauncherTests(unittest.TestCase):
+    ...<467 lines>...
+                    self.assertFalse((self.root / 'kura.pid').exists())
+  File "/source/kura/distrib/src/test/test_ordinary_launcher.py", line 125, in OrdinaryLauncherTests
+    @unittest.skipUnless(sys.platform == 'linux' and os.geteuid() == 0, 'Root-owned Linux launcher inputs required')
+                         ^^^
+NameError: name 'sys' is not defined. Did you forget to import 'sys'?

@@ -1,3 +1,7 @@
+## 2026-12-02 R116 正式非 root Agent 的实际 NM 写入
+
+Core vendor 启动配对通过。真实、同原号的双围栏、Java 排空、内核与策略初始化、启停、新 JVM 归属和租约提交均通过。正式 Agent 经 broker 对同一隔离网卡完成实际写入、显式回滚、确认、到期恢复和三笔原号归档。退役后的原 native inverse、跨 boot 恢复、停机态观察、真实 NAT 和 R017 待核。补 #3、#5、#6、#12，完整 3/12。[R116 源码、制品和原号证据](../20261201/nm-native-startup-r116/README.md)
+
 ## 2026-12-02 R115 已安装 Agent 启动准入与 Core 助手
 
 R114 ARM64 正式包在独立实机的 Agent 预启动检查返回 0，Core 合法 Main 与非 root Agent 注册通过。Core 的独立防火墙助手拒绝该 Main drop-in，双族规则未生成，到此尚未创建接管 Root 或原号。R115 来宾正常关机。补 #3、#5、#6、#12，完整 3/12。[R115 实机证据](../20261201/nm-native-startup-r115/README.md)

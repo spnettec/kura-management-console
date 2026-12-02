@@ -1,0 +1,15 @@
+Physical 192.0.2.10 profile cb233e99-f9f7-4a11-b9aa-5a0e8b9dac4c checkpoints 0
+restore-source {"sourceDigest": "69d373bd26b495e51c826627376ac0bdeb27c1e7814a2f62f891eef1e9d91570", "writeEnabled": false}
+restore-prepare {"candidateDigest": "9e62e2402342ec97276ef6da32c1edd9ad37789f8d75bd52ccf3284054929e70", "operationId": "72708725-6e73-40f9-9fbc-dfbc817ebebb", "state": "PREPARED", "writeEnabled": true}
+restore-apply {"operationId": "72708725-6e73-40f9-9fbc-dfbc817ebebb", "state": "WAIT_CONFIRM"}
+Physical 192.0.2.12 profile cb233e99-f9f7-4a11-b9aa-5a0e8b9dac4c checkpoints 1
+restore-rollback {"operationId": "72708725-6e73-40f9-9fbc-dfbc817ebebb", "state": "ROLLED_BACK"}
+Physical 192.0.2.10 profile cb233e99-f9f7-4a11-b9aa-5a0e8b9dac4c checkpoints 0
+restore-archive {}
+retain-source {"sourceDigest": "1084c90ee65d6f1908e396ebaca37e1401f57a2ed72813a717ed5e7c4da73f39", "writeEnabled": false}
+retain-prepare {"candidateDigest": "3279a58a8d615d333c7db96f0be34b7cff917ecda44cbaa3dee44718dccab29c", "operationId": "2a89ba74-6206-45cc-88dc-9492f84718b0", "state": "PREPARED", "writeEnabled": true}
+retain-apply {"operationId": "2a89ba74-6206-45cc-88dc-9492f84718b0", "state": "WAIT_CONFIRM"}
+Physical 192.0.2.13 profile cb233e99-f9f7-4a11-b9aa-5a0e8b9dac4c checkpoints 1
+retain-confirm {"operationId": "2a89ba74-6206-45cc-88dc-9492f84718b0", "state": "COMMITTED"}
+Physical 192.0.2.13 profile cb233e99-f9f7-4a11-b9aa-5a0e8b9dac4c checkpoints 0
+retain-archive {}

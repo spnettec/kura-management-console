@@ -1,0 +1,18 @@
+Package: kura-core
+Version: 6.0.0+api2~git20261202081151.27cdab1-1
+Architecture: arm64
+Depends: systemd, kmod, python3-dbus, openjdk-21-jre-headless | temurin-21-jdk | openjdk-25-jre-headless | temurin-25-jdk, setserial, zip, gzip, unzip, procps, usbutils, socat, gawk, sed, inetutils-telnet, iputils-ping, ssh | openssh, openssl, busybox, openvpn, chrony, chronyc | chrony, cron | cronie, network-manager | networkmanager, bind9 | bind, dnsmasq | isc-dhcp-server, isc-dhcp-client | dhcpcd, iw, iptables, modemmanager, logrotate, gpsd
+Package: kura-networking
+Version: 3.0.0~git20261202081128.3f065f7-116
+Architecture: all
+Depends: kura-core (>= 6.0.0~), kura-core (<< 7.0.0~), kura-core-firewall-forwarding-v1, kura-core-firewall-boot-step-v1, kura-core-firewall-boot-forwarding-v1, kura-core-networking-unit-v2, util-linux, python3, network-manager | networkmanager, bind9 | bind, dnsmasq, isc-dhcp-client | dhcpcd, iw, iptables, modemmanager
+artifacts/kura-core.deb: OK
+artifacts/kura-networking.deb: OK
+Environment=KURA_NM_STARTUP_ARGS=/etc/kura-startup/nm-owner.jvm.args
+# YOFC-KURA-PACKAGED-NM-ARGS-V1
+Core, recovery and staged Maven API2 are byte-equivalent. Firewall cohort pins the vendor unit.
+ec654c172fd4e63ce0506e84bf36cc5d733fc3e54e9e8e337d9d55abda9c16da  verification/bridge.jar
+547a54ef690cb38f4895bfd659883c32a0003addb53bd633a236daffc706b033  verification/gen_config_ini.sh
+48183b5d07cb5f507764465fdbca8e6abc39c00cf4a7b3b61731380e18533f69  verification/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/install/kura.service
+5485ba59e39d33205c653d76d438d9000a261b7c27255c01973320ee47ab3d33  verification/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/start_kura_background.sh
+ec5afa3b29ee8d88c01a484f78c1679a8ee0943f4c156d8aeee07fa91d7cee21  verification/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/plugins/3s/org.eclipse.kura.api-3.0.0-SNAPSHOT.jar

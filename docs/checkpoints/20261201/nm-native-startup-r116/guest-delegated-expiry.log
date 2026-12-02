@@ -1,0 +1,13 @@
+Physical 192.0.2.13 profile cb233e99-f9f7-4a11-b9aa-5a0e8b9dac4c checkpoints 0
+expiry-source {"sourceDigest": "299c27624a7e4309c0503a81e07330ac8fb0d069aa98574b22034dd1f7cff5e8", "writeEnabled": false}
+expiry-prepare {"candidateDigest": "ddd8ffa40080221038f84d2e64080b120648193669e1d4f85c87283e936284e9", "operationId": "c56ce98c-651c-4c3d-8025-6ec2d9f8067d", "state": "PREPARED", "writeEnabled": true}
+expiry-apply {"operationId": "c56ce98c-651c-4c3d-8025-6ec2d9f8067d", "state": "WAIT_CONFIRM"}
+Physical 192.0.2.14 profile cb233e99-f9f7-4a11-b9aa-5a0e8b9dac4c checkpoints 1
+Different transaction recovery refused before expiry
+Physical 192.0.2.13 profile cb233e99-f9f7-4a11-b9aa-5a0e8b9dac4c checkpoints 0
+expiry-recover {"state": "ROLLED_BACK"}
+Traceback (most recent call last):
+  File "/srv/yofc-r116/delegated-expiry.py", line 41, in <module>
+    assert settled["state"] == "ROLLED_BACK" and settled["operationId"] == operation
+                                                 ~~~~~~~^^^^^^^^^^^^^^^
+KeyError: 'operationId'

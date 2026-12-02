@@ -1,0 +1,14 @@
+# R116 正式 Core 启动交接与 NetworkManager broker
+
+2026-12-02。补父项 #3、#5、#6、#12。完整验收 **3/12**。
+
+Core `27cdab14823ccea2ac56ad9b79859271332c84ec` 将固定 JVM 参数入口移入正式 vendor 单元。已封存的参数文件缺失时拒绝启动。Agent `80c91485fa111ae9ce5b7b202d678de96ef7d9af` 验证该 vendor 声明和受控 launcher。保留 Core 各助手独立的有效单元校验。用 JDK 21、Maven 3.10.2 和隔离缓存从登记提交构建公共支持、Core、Networking、ARM64 Core Debian。先核对全工作空间 18 仓分支及提交，本轮按变更范围构建配对组件。Rust 1.95 用已发布协议 crate 离线编译并正式打包 `native-nonroot-v1` Agent 与严格同版 observer。两份包的版本分别高于上一正式证据版。Core 实装 API、Key Recovery API 和本轮 Maven API2 字节一致，Networking 包内 NM JAR 匹配 reactor。Core 助手 cohort 和实装 vendor 单元一致，实装 launcher 与包内文件的差异可按正式安装器的 `-Xms256m -Xmx844m` 单项替换完整重现。[提交清单](source-lineage.tsv) · [产物](artifacts.tsv) · [配对](pair-inputs.log) · [launcher 载荷](installed-launcher-pairing.log)
+
+- Core launcher、日志、时钟和防火墙助手回归 59 通过。ARM64 Agent 329 通过、0 失败、10 忽略。首轮测试发现定向用例漏了 `sys` 导入，修正后复跑； Maven 首次离线构建缺若干公共依赖，保留失败原件，在同一隔离缓存通过 Maven Central 补装后正式入口通过。[回归](core-launcher-tests.log) · [ARM64 回归](linux-tests.log) · [首次构建摘录](build-support-offline-first-error.log)
+- 独立 Ubuntu 26.04.1 ARM64 Parallels VM `d0b1ef1e-9086-4758-81c7-b5b136231c83`，boot `9f32ad61-6a47-4bdc-bc25-b0800b2fb5c4`，系统 Root `2050:2`，writer Root `2050:2884735`。核对原关机快照并只还原本轮克隆的独立快照，随后生成独立机器和 SSH 身份。先装 Agent，后装 Core 和 Networking。Core helper 的正式配对通过、两族规则生成、非 root Agent 的真实 `ExecStartPre` 返回 0、Kura 成功注册、远程 OFF。[身份](new-identity.txt) · [关机快照](parallels-clone-after-restore.json) · [正式服务](guest-core.log)
+- 接管原号 `6dbbe339-b320-46b9-9d92-8b30a1d98325` 在实际已注册 JVM 完成加密源、双围栏、排空、真实 nft 批次及策略修订 1。原规则总数 157，114 条带原号已接管。仍用同一个原号拒绝错误 JVM PID，验证旧 JVM、完成一次停止、发布六步正式文件、启动新 Main，核证 PID `25172 → 36147`，最后真实 owner 和租约提交为 `COMMITTED`。broker 审查为 `CURRENT_CORE_VERIFIED`。Agent PID 24865 全程保留，UID 995、CapEff 0、NNP 1。真实主网路由相同。[转交](guest-transfer.log) · [启停及租约](guest-startup.log) · [末次实装](guest-final-observation.log)
+- 三笔业务事务经已安装 Agent 的 `network.nm.writer.execute` 派发，实际 NetworkManager profile UUID `cb233e99-f9f7-4a11-b9aa-5a0e8b9dac4c` 保持。原号 `72708725-6e73-40f9-9fbc-dfbc817ebebb` 应用 .12 后回滚 .10，`2a89ba74-6206-45cc-88dc-9492f84718b0` 应用并确认保留 .13。原号 `c56ce98c-651c-4c3d-8025-6ec2d9f8067d` 应用 .14，错号恢复拒绝，30 秒实际检查点到期自动恢复 .13，随后正式 `recover` 结算 `expired-rollback`。初次到期探针误以为恢复回执也返回 `operationId`，在操作已成功后退出 1。只读核对相同原号、日志和终态回执，随后只做一次归档。三笔终态的意图、journal、回执和同一个接管租约 SHA-256 全部相符。最终持久和运行时地址均为 .13，检查点 0，主网路由不变。[正式实写](guest-delegated.log) · [到期](guest-delegated-expiry.log) · [原号只读](guest-expiry-readonly.log) · [三笔历史](guest-delegated-history.log)
+
+本轮只运行 R116 测试 VM，已由来宾正常关机。原 R115 和此前现场、R37 关机快照、OrbStack 运行集及 R35 容器比对并保留。保留正式包、源归档及各测试原件。清理限本轮无消费者的可重建目录，目录计量与宿主可用空间列在不同字段。[关机](guest-hypervisor-stop.log) · [停放](parked.txt) · [退出码](exit-codes.tsv) · [清理](cleanup.tsv)
+
+本轮通过正式非 root Agent 接管、单接口实际写入、确认、业务回滚、到期恢复及历史归档。接管退役后的原 native inverse、同 Root 跨 boot 恢复和停机态读取、真实 NAT 与其余网络矩阵，以及实际未决事务的 R017 门禁继续待证。

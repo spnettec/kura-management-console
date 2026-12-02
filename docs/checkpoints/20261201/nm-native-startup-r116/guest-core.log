@@ -1,0 +1,7 @@
+5:Reading state information...
+414:ExecStartPre={ path=/usr/bin/nsenter ; argv[]=/usr/bin/nsenter --mount=/proc/1/ns/mnt --root=/proc/1/root --wd=/ -- /usr/bin/python3 -I /usr/lib/kura-management-agent/runtime_setup.py check --publish-snapshot-validation-peer ; ignore_errors=no ; start_time=[Wed 2026-12-02 08:13:44 UTC] ; stop_time=[Wed 2026-12-02 08:13:44 UTC] ; pid=24836 ; code=exited ; status=0 }
+415:{"agentAvailable": true, "callerOwnerRejected": {"error": "INVALID_ARGUMENT"}, "kuraAvailable": true, "remoteEnabled": false, "review": {"result": {"lockVerified": true, "ownership": "ABSENT", "schemaVersion": 1, "writeEnabled": false}}}
+416:Installed Core firewall cohort accepts the actual vendor unit
+418:Kura Main 25172; Agent 24865
+435:Original ordinary source profile profile-9d36ab9f-fd76-42b3-9c92-8b080e985a73
+436:Core Main consumes installed ordinary JVM argument file
