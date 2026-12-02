@@ -1,0 +1,30 @@
+[INFO]      [exec]   File "/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-native-cold-r120/source/kura/kura/distrib/kura-core/prepare-key-service.py", line 224, in prepare
+[INFO]      [exec]     require(standalone.is_file() and not standalone.is_symlink())
+[INFO]      [exec]     ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[INFO]      [exec]   File "/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-native-cold-r120/source/kura/kura/distrib/kura-core/prepare-key-service.py", line 36, in require
+[INFO]      [exec]     raise RuntimeError("Incomplete or unexpected gateway key-service build inputs")
+[INFO]      [exec] RuntimeError: Incomplete or unexpected gateway key-service build inputs
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for distrib 6.0.0-SNAPSHOT:
+[INFO]
+[INFO] Kura gateway key backup cipher ..................... SUCCESS [  1.007 s]
+[INFO] distrib ............................................ SUCCESS [  4.405 s]
+[ERROR] gateway ............................................ FAILURE [  1.516 s]
+[INFO] ------------------------------------------------------------------------
+[ERROR] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  7.243 s
+[INFO] Finished at: 2026-12-02T17:20:10+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-antrun-plugin:3.1.0:run (embed-preinstall-encryption-key-policy) on project gateway: An Ant BuildException has occured: exec returned: 1
+[ERROR] around Ant part ...<exec failonerror="true" executable="python3">... @ 15:51 in /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-native-cold-r120/source/kura/kura/distrib/kura-core/target/antrun/build-main.xml
+[ERROR] -> [Help 1]
+[ERROR]
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR]
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
+[ERROR]
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :gateway

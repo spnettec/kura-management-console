@@ -1,0 +1,5 @@
+ActiveState=active
+MainPID=36817
+Result=success
+ExecCondition={ path=/usr/bin/setpriv ; argv[]=/usr/bin/setpriv --bounding-set=-all,+setgid,+setpcap --inh-caps=-all --ambient-caps=-all --no-new-privs /usr/bin/python3 -I -B /opt/eclipse/kura/bin/kura_nm_boot_condition.py ; ignore_errors=no ; start_time=[Wed 2026-12-02 09:26:18 UTC] ; stop_time=[Wed 2026-12-02 09:26:18 UTC] ; pid=36509 ; code=exited ; status=0 }
+ExecCondition={ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 -I -B /opt/eclipse/kura/bin/kura_recovery_launch.py condition ; ignore_errors=no ; start_time=[Wed 2026-12-02 09:26:18 UTC] ; stop_time=[Wed 2026-12-02 09:26:18 UTC] ; pid=36514 ; code=exited ; status=0 }

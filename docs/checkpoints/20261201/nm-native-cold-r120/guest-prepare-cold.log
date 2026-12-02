@@ -1,0 +1,30 @@
+Physical 192.0.2.10 profile 86e47940-37d2-496e-9151-073c137b82a8 checkpoints 0
+cold-persist-source {"sourceDigest": "035ce72fe6546534ecdda521ff388e4d1e0fc813b2662e96a4774f42573c1190", "writeEnabled": false}
+cold-persist-prepare {"candidateDigest": "f51f56623c4d7cc905a89bdb1199bdc2d432447ce43f60581a67fea6439f0e1a", "operationId": "0a2c1083-ff44-464a-8c37-ea98cd3e8fb1", "state": "PREPARED", "writeEnabled": true}
+cold-persist-apply {"operationId": "0a2c1083-ff44-464a-8c37-ea98cd3e8fb1", "state": "WAIT_CONFIRM"}
+Physical 192.0.2.13 profile 86e47940-37d2-496e-9151-073c137b82a8 checkpoints 1
+cold-persist-confirm {"operationId": "0a2c1083-ff44-464a-8c37-ea98cd3e8fb1", "state": "COMMITTED"}
+Physical 192.0.2.13 profile 86e47940-37d2-496e-9151-073c137b82a8 checkpoints 0
+cold-persist-archive {}
+{"chains":58,"dispatched":false,"foreignRules":43,"initializationReceiptSha256":"a7f7123fb203a394529d60ceeab083b5cd3b20a2e1479e0a0839c4f388d4cc18","logicalRestoreImageSha256":"18ab671347bb329c840d7119ad601afcb0d168b07ff5602bb6a79cdf4fb9a302","ownerLeaseSha256":"53b5800be5feb1385ebead43319c49d2b82544b60931dacb77a6b4e40dac48af","requiresExternalBaseline":true,"revision":1,"rules":114,"schemaVersion":1,"sourceKind":"nft.imported.boot.review.v1","sourceReceiptSha256":"f568bcbbd365bb40c503ba9d1f30fa7635eae2136d91ebf1e63be9cc6291fed0","tables":6,"wirePreflightBytes":28916}
+{"schemaVersion":1,"state":"NO_RECORD"}
+Original same-epoch restore exit 1
+Error: FORBIDDEN: imported restore requires a new physical epoch
+Error: FORBIDDEN: imported restore requires a new physical epoch
+Created symlink '/etc/systemd/system/NetworkManager.service.wants/kura-management-nm-firewall-boot.service' → '/usr/lib/systemd/system/kura-management-nm-firewall-boot.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/kura-management-agent-v2.service' → '/usr/lib/systemd/system/kura-management-agent-v2.service'.
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-management-nm-writer.socket' → '/usr/lib/systemd/system/kura-management-nm-writer.socket'.
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-management-nm-observer.socket' → '/usr/lib/systemd/system/kura-management-nm-observer.socket'.
+enabled
+enabled
+enabled
+enabled
+Staged next boot with committed operation 84099915-6810-41c6-8bc3-3882c2fdb116
+02acd89e-ea97-48b9-918c-19cc67b1f5be
+System Root 2050:2
+Writer Root 2050:2884964
+53b5800be5feb1385ebead43319c49d2b82544b60931dacb77a6b4e40dac48af  /var/lib/kura-management-nm-writer/nm-ownership/84099915-6810-41c6-8bc3-3882c2fdb116.lease.json
+eaa6277aca47a5a59a23918871b850b80e806b84d804425ef11fcb582b7b47b9  /var/lib/kura-management-nm-writer/nm/history/0a2c1083-ff44-464a-8c37-ea98cd3e8fb1.receipt.json
+86e47940-37d2-496e-9151-073c137b82a8
+192.0.2.13/24
+yes

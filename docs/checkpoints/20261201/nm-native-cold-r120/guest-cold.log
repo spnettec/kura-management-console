@@ -1,0 +1,51 @@
+cold-boot 3577b611-3000-4484-b050-12347b98293f original-operation 84099915-6810-41c6-8bc3-3882c2fdb116 writer-root 2050:2884964
+Original lease, receipt, machine and both Roots match
+Id=kura-management-nm-firewall-boot.service
+ActiveState=failed
+SubState=failed
+MainPID=0
+Result=exit-code
+ExecMainStartTimestampMonotonic=4649454
+ExecMainStatus=1
+Id=NetworkManager.service
+ActiveState=active
+SubState=running
+MainPID=1141
+Result=success
+ExecMainStartTimestampMonotonic=5247047
+ExecMainStatus=0
+Id=kura-management-agent-v2.service
+ActiveState=active
+SubState=running
+MainPID=1358
+Result=success
+ExecMainStartTimestampMonotonic=5875244
+ExecMainStatus=0
+Id=kura.service
+ActiveState=inactive
+SubState=dead
+MainPID=0
+Result=exec-condition
+ExecMainStartTimestampMonotonic=0
+ExecMainStatus=0
+ExecCondition={ path=/usr/bin/setpriv ; argv[]=/usr/bin/setpriv --bounding-set=-all,+setgid,+setpcap --inh-caps=-all --ambient-caps=-all --no-new-privs /usr/bin/python3 -I -B /opt/eclipse/kura/bin/kura_nm_boot_condition.py ; ignore_errors=no ; start_time=[Wed 2026-12-02 09:27:17 UTC] ; stop_time=[Wed 2026-12-02 09:27:18 UTC] ; pid=1164 ; code=exited ; status=1 }
+ExecCondition={ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 -I -B /opt/eclipse/kura/bin/kura_recovery_launch.py condition ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+Dec 02 09:27:17 yofc-nm-native-cold-r120-20261202 systemd[1]: Starting kura-management-nm-firewall-boot.service - Restore the original commissioned Kura NetworkManager firewall...
+Dec 02 09:27:17 yofc-nm-native-cold-r120-20261202 yofc-management-agent[737]: Error: CONFLICT: independently restored shared firewall declarations differ from the original baseline
+Dec 02 09:27:17 yofc-nm-native-cold-r120-20261202 systemd[1]: kura-management-nm-firewall-boot.service: Main process exited, code=exited, status=1/FAILURE
+Dec 02 09:27:17 yofc-nm-native-cold-r120-20261202 systemd[1]: kura-management-nm-firewall-boot.service: Failed with result 'exit-code'.
+Dec 02 09:27:17 yofc-nm-native-cold-r120-20261202 systemd[1]: Failed to start kura-management-nm-firewall-boot.service - Restore the original commissioned Kura NetworkManager firewall.
+Dec 02 09:27:17 yofc-nm-native-cold-r120-20261202 systemd[1]: Starting kura.service - Kura...
+Dec 02 09:27:18 yofc-nm-native-cold-r120-20261202 setpriv[1200]: Error: CONFLICT: Core cold boot requires original firewall restore and rebind
+Dec 02 09:27:18 yofc-nm-native-cold-r120-20261202 setpriv[1164]: Core native NM startup refused: Command '['/usr/bin/setpriv', '--regid=kura-management', '--clear-groups', '--bounding-set=-all', '--inh-caps=-all', '--ambient-caps=-all', '--no-new-privs', PosixPath('/usr/bin/yofc-management-agent'), 'native-nm-firewall-boot', 'check-core']' returned non-zero exit status 1.
+Dec 02 09:27:18 yofc-nm-native-cold-r120-20261202 systemd[1]: kura.service: Skipped due to 'exec-condition'.
+Dec 02 09:27:18 yofc-nm-native-cold-r120-20261202 systemd[1]: Condition check resulted in kura.service - Kura being skipped.
+{ path=/usr/bin/setpriv ; argv[]=/usr/bin/setpriv --bounding-set=-all,+setgid,+setpcap --inh-caps=-all --ambient-caps=-all --no-new-privs /usr/bin/python3 -I -B /opt/eclipse/kura/bin/kura_nm_boot_condition.py ; ignore_errors=no ; start_time=[Wed 2026-12-02 09:27:17 UTC] ; stop_time=[Wed 2026-12-02 09:27:18 UTC] ; pid=1164 ; code=exited ; status=1 }
+{"schemaVersion":1,"state":"NO_RECORD"}
+Error: CONFLICT: Core cold boot requires original firewall restore and rebind
+Independent check-core exit 1
+Kernel rules 0
+Cold broker review UNSUPPORTED
+Cold broker source UNSUPPORTED
+Agent available, Kura unavailable, remote OFF
+Core JVM startup not dispatched after independent baseline refusal
