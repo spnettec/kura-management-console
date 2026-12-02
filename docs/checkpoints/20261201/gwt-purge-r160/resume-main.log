@@ -1,0 +1,14 @@
+active
+active
+active
+active
+/usr/lib/jvm/java-21-openjdk-arm64/bin/java
+MainPID=4630 lease=/run/kura-key-service/writers/lease.lock
+LISTEN 0      50     *:443 *:* users:(("java",pid=4630,fd=145))
+/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/plugins/4s/org.eclipse.kura.script.provider-1.0.0-SNAPSHOT.jar
+Recovery HTTPS 200
+Uid:	996	996	996	996
+CapEff:	0000000000000000
+NoNewPrivs:	1
+GET /admin/auth curl_rc=0 http=404
+9f09bfb56f369b06cc49f548b89784f24f4a7e41be0ed4becc10cf09e6448cde  /run/r160-absent-body
