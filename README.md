@@ -52,10 +52,10 @@ cd docker && docker compose build --no-cache && docker compose up -d
 
 - 服务端单元测试：`cargo test --workspace`。
 - 前端：`npm run build` 内含 TypeScript 类型检查。
-- 全链部署（3 台 OrbStack + 1 台 Parallels 网关 + Docker 中心）：
-  [docs/e2e-scripts-20261126/](docs/e2e-scripts-20261126/)（`00-run-all.sh` 一键执行），
-  操作手册与 PPT 见
-  [docs/manual/e2e-deployment-manual-20261127.html](docs/manual/e2e-deployment-manual-20261127.html)。
+- 单网关采用方案 A。在原 GWT 的远程管理页生成并下载 CSR，外部 CA 签回后，将公开叶证书登记到中心，回到网关暂存并核对材料，再绑定并单独开启中心通道。续期时按原网关及绑定代际核对回执。[单网关操作和实装回执](docs/checkpoints/20261201/client-ca-release-acceptance.md)
+- 维护既有身份包或已留存的 CSR 时，管理员在 Cockpit 审查本机状态，确认进入维护，读取原停机回执后再导入。导入完成后单独激活。页面显示 UNKNOWN 或有未决事务时，保留原维护号和现场供核对。[身份包](docs/checkpoints/20261201/legacy-bundle-maintenance-r95/README.md) · [CSR 签回](docs/checkpoints/20261201/legacy-csr-live-r97/README.md)
+- 四网关验收采用三台 Debian OrbStack、一台 Ubuntu Parallels、Docker 中心和独立 PostgreSQL。R86 保留了该版的 4/4 原始结果。[R86 图文手册](docs/manual/e2e-deployment-manual-r86.html) · [R86 演示文稿](docs/manual/e2e-deployment-manual-r86.pptx) · [当前部署入口](docs/e2e-scripts-20261126/README.md)
+
 
 ## 历史说明
 
