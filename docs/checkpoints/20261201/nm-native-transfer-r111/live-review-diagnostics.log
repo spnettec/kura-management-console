@@ -1,0 +1,19 @@
+ 0:0 700
+Id=kura-management-nm-writer.socket
+ActiveState=active
+SubState=listening
+Result=success
+NConnections=0
+NAccepted=1
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+To show all installed unit files use 'systemctl list-unit-files'.
+ExecStart=/usr/bin/yofc-management-agent serve-native-nm-writer
+BindReadOnlyPaths=-/var/lib/kura-management-agent
+BindReadOnlyPaths=/proc/sys/net/ipv4/ip_forward:/run/kura-management-nm-writer-ipv4-forwarding
+BindReadOnlyPaths=/proc/sys/kernel/random/boot_id:/run/kura-management-nm-writer-boot-id
+ProcSubset=pid
+2026-12-02T07:11:44,625 [management-bridge-reader] INFO  o.e.k.m.b.ManagementBridge - Local management bridge connected; configured methods registered
+2026-12-02T07:11:45,307 [Start Level: Equinox Container: df740f09-ffe5-481e-94d7-42eefa107af1] INFO  o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Activating FirewallConfigurationService... Done.
+2026-12-02T07:11:46,200 [Start Level: Equinox Container: df740f09-ffe5-481e-94d7-42eefa107af1] INFO  o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Activating FirewallConfigurationService... Done.

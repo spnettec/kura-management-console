@@ -1,0 +1,28 @@
+kura-core.deb: OK
+kura-networking.deb: OK
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+{"schemaVersion": 1, "requestId": "bf5143e2-dedd-4495-ab3c-2d480dabcae1", "state": "APPLIED", "unitStarted": false, "kuraUid": 994, "currentReadiness": "READY", "remoteEnabled": false, "replayed": false}
+ActiveState=inactive
+Result=success
+ExecMainStatus=0
+690deec3-c41a-401d-9a05-308045ac711f.json
+{"agentAvailable": true, "callerOwnerRejected": {"error": "INVALID_ARGUMENT"}, "kuraAvailable": true, "remoteEnabled": false, "review": {"result": {"lockVerified": true, "ownership": "ABSENT", "schemaVersion": 1, "writeEnabled": false}}}
+Removed this test SSH rule after the installed SSH safety rule took effect
+Kura Main 25385; Agent 25083
+Uid:	995	995	995	995
+CapEff:	0000000000000000
+NoNewPrivs:	1
+kura-core	6.0.0+api2~git20261201150930.6abcb4f-1	installed
+kura-management-agent	0.1.0~r111.1.e1bf0ae-1	installed
+kura-management-nm-observer	0.1.0~r111.1.e1bf0ae-1	installed
+kura-networking	3.0.0~git20261201150401.3f065f7-1	installed
+network-manager	1.54.3-2ubuntu3.2	installed
+openjdk-21-jre-headless	21.0.13.1+2-1~26.04.1	installed
+2e2dd9e301dfe8d6f534338e7de23b0f9d5a9a19db33c870acc682a4137c0917  /usr/bin/yofc-management-agent
+2e2dd9e301dfe8d6f534338e7de23b0f9d5a9a19db33c870acc682a4137c0917  /proc/25083/exe
+547a54ef690cb38f4895bfd659883c32a0003addb53bd633a236daffc706b033  /opt/eclipse/kura/bin/gen_config_ini.sh
+2edb29efc17e660f58e5c8a989019de631fdd96c012b1107e63478a84a8a01f3  /usr/share/kura-management-agent/java/org.eclipse.kura.management.bridge.jar
+5e95306f762aff2d260069608a671b6a3ba3edc7759b4844d5c6d0a1fe9682c6  /opt/eclipse/kura/plugins/3s/org.eclipse.kura.api-3.0.0-SNAPSHOT.jar
+283b337e072f4dcdb972b95143bae8d58934b0b0db7dae3cc478c771f2e68138  /var/lib/kura-legacy-firewall/rules/iptables
+0259d3a4d726a299af7627bb972533cbb190cecc0c4fb2dac8e255dd37cb4b05  /var/lib/kura-legacy-firewall/rules/ip6tables

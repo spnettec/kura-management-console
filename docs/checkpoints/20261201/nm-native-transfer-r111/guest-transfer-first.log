@@ -1,0 +1,21 @@
+Connection 'r111-paired-source' (9fbdf695-3d12-4317-90a0-bb6e1415bfb9) successfully added.
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/2)
+wrong-initialization-exit 1
+{"schemaVersion": 1, "initializationId": "d01e6f12-c2a2-4152-9907-883a33705cee", "rootProvisioned": true}
+Id=kura.service
+ActiveState=active
+MainPID=25385
+
+Id=kura-management-agent-v2.service
+ActiveState=active
+MainPID=25083
+
+Id=NetworkManager.service
+ActiveState=active
+MainPID=2047
+/run/kura-key-service/writers/lease.lock
+Traceback (most recent call last):
+  File "/srv/yofc-r111/native-fence-probe.py", line 19, in <module>
+    assert review.get("result", {}).get("state") == "UNMANAGED", review.get("error")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: INTERNAL

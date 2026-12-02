@@ -1,0 +1,16 @@
+{'reviewError': None, 'reviewState': 'UNMANAGED'}
+request network.nm.writer.handover
+request kura.network.roles
+response kura.network.roles result
+request kura.firewall.source
+response kura.firewall.source result
+request kura.firewall.origin
+response kura.firewall.origin result
+request kura.network.roles
+response kura.network.roles result
+request kura.firewall.source
+response kura.firewall.source result
+request kura.firewall.origin
+response kura.firewall.origin result
+Root writer socket connection
+response network.nm.writer.handover result
