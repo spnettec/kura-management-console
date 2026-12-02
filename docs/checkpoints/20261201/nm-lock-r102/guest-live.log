@@ -1,0 +1,49 @@
+nm-linux-test: OK
+agent.deb: OK
+observer.deb: OK
+kura-management-agent	0.1.0~r102.1.69765de-1	installed
+kura-management-nm-observer	0.1.0~r102.1.69765de-1	installed
+network-manager	1.54.3-2ubuntu3.2	installed
+System Root 2050:2
+88d82574-8107-4a09-bb9c-15080bd81487
+
+running 7 tests
+test system_change::tests::early_firewall_attaches_to_the_existing_lock_without_reinitializing_it ... ok
+test system_change::tests::incomplete_ownership_never_unlocks_other_writers_but_original_controller_can_observe_it ... ok
+test system_change::tests::inherited_lock_remains_exclusive_until_the_last_open_description_closes ... ok
+test system_change::tests::original_lock_proof_rejects_shared_and_replaced_files ... ok
+test system_change::tests::original_outcome_waits_for_the_writer_and_keeps_an_exclusive_guard ... ok
+test system_change::tests::shared_observation_waits_for_writer_and_times_out_without_admission ... ok
+test system_change::tests::writers_share_one_lock_and_recovery_required_blocks_admission ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 861 filtered out; finished in 0.06s
+
+Connection 'r102-positive' (6c2242c2-6a14-4d77-81ae-966ea7df5e1d) successfully added.
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/2)
+6c2242c2-6a14-4d77-81ae-966ea7df5e1d
+192.0.2.10/24
+
+running 1 test
+NetworkManager operation "4a68fbc8-caaf-40a0-86ff-1ba76c3e051e" -> ROLLED_BACK, stored and applied 192.0.2.10/24
+NetworkManager operation "041fc861-a6df-48fd-82b5-f45138c73833" -> COMMITTED, stored and applied 192.0.2.30/24
+test nm::mutation::live_tests::typed_mutations_use_the_real_wired_profile_and_checkpoint ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 867 filtered out; finished in 8.22s
+
+Connection 'r102-replaced-lock' (af8222e6-327a-4bf4-a815-1ff546430a78) successfully added.
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/4)
+af8222e6-327a-4bf4-a815-1ff546430a78
+192.0.2.10/24
+
+running 1 test
+Original operation "37a1f89a-c65d-4736-92de-5a4857625848" remained unresolved; real NetworkManager source and checkpoints unchanged
+test nm::coordinator::live_lock_tests::replaced_lock_preserves_the_original_intent_and_real_network ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 867 filtered out; finished in 2.63s
+
+2050:1703982 600 root:root replaced-lock/original.lock
+2050:1703985 600 root:root replaced-lock/system-change.lock
+[{"ifindex":3,"ifname":"enp0s6","flags":["BROADCAST","MULTICAST","UP","LOWER_UP"],"mtu":1500,"qdisc":"pfifo_fast","operstate":"UP","group":"default","txqlen":1000,"altnames":["enx001c426555a1"],"addr_info":[{"family":"inet","local":"192.0.2.10","prefixlen":24,"broadcast":"192.0.2.255","scope":"global","noprefixroute":true,"label":"enp0s6","valid_life_time":4294967295,"preferred_life_time":4294967295}]}]
+NAME                UUID                                  FILENAME                                                                                             TYPE      DEVICE
+r102-replaced-lock  af8222e6-327a-4bf4-a815-1ff546430a78  /run/NetworkManager/system-connections/netplan-NM-af8222e6-327a-4bf4-a815-1ff546430a78.nmconnection  ethernet  enp0s6
+lo                  5551223a-534f-4d6a-a698-8feec9913193  /run/NetworkManager/system-connections/lo.nmconnection                                               loopback  lo

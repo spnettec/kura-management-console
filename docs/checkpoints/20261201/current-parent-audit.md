@@ -74,3 +74,5 @@ R99 补父项 #3、#6、#12。将非 root Agent 的本机 NM 查读和预览接�
 R100 在独立 Ubuntu ARM64 Parallels 实装同版本 Agent 和 broker，验证 NetworkManager 持久有线连接的只读预览、实际已存配置变化及冷启后旧来源摘要拒绝。预览前后配置文件、设备、路由及应用版本保持。受托写入、确认、回滚和实际未决事务的 R017 门禁继续待验。完整通过仍为 3/12。[R100](nm-wired-preview-r100/README.md)
 
 R101 在独立 Ubuntu ARM64 Parallels 核证原协调器的真实 D-Bus 持久写入、设备应用、原号回滚核定及新操作确认和回滚。已修复回滚应答早于设备恢复的读回竞态，正式两代包同 Root 续配通过。正式非 root 窄委托、Kura 所有权和真实 NAT、R017 停机门禁继续待验。父项 #3、#6、#12 补证，完整通过仍为 3/12。[R101](nm-mutation-r101/README.md)
+
+R102 完成原系统变更锁的协调器回归、正式 ARM64 包和隔离实机复验。正向确认与回滚通过，换锁拒绝在实际 NetworkManager 中未产生检查点，保留原号未决日志。正式非 root 写入 broker、Kura 委托及 R017 继续待验，完整通过仍为 3/12。[R102](nm-lock-r102/README.md)
