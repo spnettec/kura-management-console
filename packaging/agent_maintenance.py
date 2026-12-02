@@ -1,9 +1,12 @@
 """Durable stop, local authorization and explicit activation of the native gateway."""
+from contextlib import contextmanager
+import fcntl
 import hashlib
 import json
 import os
 from pathlib import Path
 import re
+import stat
 import subprocess
 import time
 
@@ -11,6 +14,8 @@ from agent_control import ENV
 from host_control import HostControl
 
 DIRECTORY = '/var/lib/yofc-gateway-maintenance'
+NATIVE_STATE = '/var/lib/kura-management-agent-runtime'
+SYSTEM_CHANGE_LOCK = 'system-change.lock'
 MANAGED = ('kura-management-agent-enrollment.socket', 'kura-management-enrollment-reader.socket',
            'kura.service', 'kura-management-agent-v2.service')
 SETTLED = {
@@ -128,9 +133,15 @@ class AgentMaintenance:
         current = self.agent.overview()
         review, fingerprint, scope = self.observe(current)
         active = self.view(self.active(), scope, current['services'])
-        return {'review': review, 'reviewSha256': fingerprint, 'active': active,
-                'canStop': active is None and current['readiness'] == 'READY' and self.settled(review)
-                and bool(self.running_cohort(current['services'])) and self.legal_main(current['services'])}
+        can_stop = (active is None and current['readiness'] == 'READY' and self.settled(review)
+                    and bool(self.running_cohort(current['services'])) and self.legal_main(current['services']))
+        if can_stop:
+            try:
+                with self.system_change_lock(current):
+                    pass
+            except (OSError, RuntimeError):
+                can_stop = False
+        return {'review': review, 'reviewSha256': fingerprint, 'active': active, 'canStop': can_stop}
 
     def status(self, operation=None, initialization=None):
         current = self.agent.overview()
@@ -138,6 +149,43 @@ class AgentMaintenance:
             raise RuntimeError('Different gateway installation')
         record = self.store.journal(operation) if operation is not None else self.active()
         return self.view(record, self.scope(current), current['services'])
+
+    @contextmanager
+    def system_change_lock(self, current):
+        """Exclude native writers while allowing the paired read-only inspector."""
+        owner = current['nativeUid'], current['controlGid']
+        path = self.agent.setup.path(NATIVE_STATE)
+        directory = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
+        try:
+            state = os.fstat(directory)
+            if (state.st_uid, state.st_gid) != owner or stat.S_IMODE(state.st_mode) != 0o700:
+                raise RuntimeError('Original native state directory is unavailable')
+            fd = os.open(SYSTEM_CHANGE_LOCK, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC
+                         | os.O_NONBLOCK, dir_fd=directory)
+            try:
+                original = os.fstat(fd)
+                if (not stat.S_ISREG(original.st_mode) or (original.st_uid, original.st_gid) != owner
+                        or stat.S_IMODE(original.st_mode) != 0o600 or original.st_nlink != 1 or original.st_size != 0):
+                    raise RuntimeError('Original native system change lock is unavailable')
+                try:
+                    fcntl.flock(fd, fcntl.LOCK_SH | fcntl.LOCK_NB)
+                except BlockingIOError:
+                    raise RuntimeError('A native system change is executing; review before stopping') from None
+
+                def verify():
+                    live = os.stat(SYSTEM_CHANGE_LOCK, dir_fd=directory, follow_symlinks=False)
+                    if (not os.path.samestat(state, path.lstat()) or not os.path.samestat(original, live)
+                            or (live.st_uid, live.st_gid, live.st_mode, live.st_nlink, live.st_size)
+                            != (original.st_uid, original.st_gid, original.st_mode, original.st_nlink, original.st_size)):
+                        raise RuntimeError('Original native system change lock changed')
+                    return {'device': original.st_dev, 'inode': original.st_ino}
+
+                verify()
+                yield verify
+            finally:
+                os.close(fd)
+        finally:
+            os.close(directory)
 
     def command(self, action, units):
         result = self.agent.setup.run(['/usr/bin/systemctl', '--no-ask-password', '--job-mode=fail', action, *units],
@@ -160,26 +208,30 @@ class AgentMaintenance:
                 return self.status(operation, initialization)
             if self.active() is not None:
                 raise RuntimeError('Resolve the original gateway maintenance by its own ID')
-            review, fingerprint, scope = self.observe(current)
-            units = self.running_cohort(current['services'])
-            if (current['readiness'] != 'READY' or not units or not self.settled(review)
-                    or reviewed != fingerprint or not self.legal_main(current['services'])):
-                raise RuntimeError('Gateway state changed or is unsettled; review before stopping')
-            intent = {'scope': scope, 'reviewSha256': fingerprint, 'units': units}
-            record = {'schemaVersion': 1, 'operationId': operation, 'stopIntent': intent}
-            # A first stop also needs the newly created store anchored in /var/lib.
-            parent = os.open(self.store.directory.parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
-            try:
-                os.fsync(parent)
-            finally:
-                os.close(parent)
-            self.store.save(record, new=True)
-            if self.command('stop', units):
-                after = self.agent.overview()
-                checked, _, after_scope = self.observe(after)
-                if self.stopped(after['services']) and checked == review and scope == after_scope:
-                    record['stopReceipt'] = {'intentSha256': digest(intent), 'returnCode': 0}
-                    self.store.save(record)
+            with self.system_change_lock(current) as verify_lock:
+                review, fingerprint, scope = self.observe(current)
+                units = self.running_cohort(current['services'])
+                if (current['readiness'] != 'READY' or not units or not self.settled(review)
+                        or reviewed != fingerprint or not self.legal_main(current['services'])):
+                    raise RuntimeError('Gateway state changed or is unsettled; review before stopping')
+                intent = {'scope': scope, 'reviewSha256': fingerprint, 'units': units,
+                          'systemChangeLock': verify_lock()}
+                record = {'schemaVersion': 1, 'operationId': operation, 'stopIntent': intent}
+                # Anchor the maintenance store before publishing the first intent.
+                parent = os.open(self.store.directory.parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+                try:
+                    os.fsync(parent)
+                finally:
+                    os.close(parent)
+                self.store.save(record, new=True)
+                verify_lock()
+                if self.command('stop', units):
+                    after = self.agent.overview()
+                    checked, _, after_scope = self.observe(after)
+                    verify_lock()
+                    if self.stopped(after['services']) and checked == review and scope == after_scope:
+                        record['stopReceipt'] = {'intentSha256': digest(intent), 'returnCode': 0}
+                        self.store.save(record)
             return self.status(operation, initialization)
 
     def require_stopped(self, operation, initialization, current):

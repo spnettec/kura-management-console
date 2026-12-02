@@ -1,4 +1,5 @@
 """Gateway stop admission, original-ID continuity and receipt-loss regressions."""
+import fcntl
 import os
 from pathlib import Path
 import tempfile
@@ -7,7 +8,7 @@ from unittest.mock import Mock, patch
 import uuid
 
 from agent_control import AgentControl, UNITS
-from agent_maintenance import AgentMaintenance, DOMAINS, MANAGED
+from agent_maintenance import AgentMaintenance, DOMAINS, MANAGED, NATIVE_STATE, SYSTEM_CHANGE_LOCK
 from setup import Setup
 
 
@@ -18,6 +19,10 @@ class AgentMaintenanceTests(unittest.TestCase):
         self.addCleanup(root.cleanup)
         self.agent = AgentControl(Setup(Path(root.name)))
         (self.agent.setup.root / 'var/lib').mkdir(parents=True)
+        state = self.agent.setup.path(NATIVE_STATE)
+        state.mkdir(mode=0o700)
+        self.lock = state / SYSTEM_CHANGE_LOCK
+        self.lock.touch(mode=0o600)
         self.maintenance = AgentMaintenance(self.agent)
         self.initialization = str(uuid.uuid4())
         self.operation = str(uuid.uuid4())
@@ -41,6 +46,7 @@ class AgentMaintenanceTests(unittest.TestCase):
 
     def overview(self):
         return {'initializationId': self.initialization, 'sourceManifestSha256': 'b' * 64,
+                'nativeUid': os.getuid(), 'controlGid': os.getgid(),
                 'readiness': 'READY', 'permission': self.permissions, 'services': [{
                     'unit': unit, 'state': 'active' if unit in self.active else 'inactive',
                     'pid': None if unit.endswith('.socket') else 12 if unit in self.active else 0,
@@ -53,6 +59,12 @@ class AgentMaintenanceTests(unittest.TestCase):
         if action == 'stop':
             self.assertNotIn('stopReceipt', record)
             self.assertEqual(record['stopIntent']['scope'], self.scope)
+            info = self.lock.stat()
+            self.assertEqual(record['stopIntent']['systemChangeLock'], {'device': info.st_dev, 'inode': info.st_ino})
+            with self.lock.open('rb') as writer:
+                with self.assertRaises(BlockingIOError):
+                    fcntl.flock(writer, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                fcntl.flock(writer, fcntl.LOCK_SH | fcntl.LOCK_NB)
             self.active.clear()
         else:
             self.assertNotIn('activationReceipt', record)
@@ -77,6 +89,8 @@ class AgentMaintenanceTests(unittest.TestCase):
         self.assertEqual(self.maintenance.status(self.operation, self.initialization), result)
         self.assertEqual(self.maintenance.activate(self.operation, self.initialization), result)
         self.assertEqual(self.command.call_count, 2)
+        with self.lock.open('rb') as writer:
+            fcntl.flock(writer, fcntl.LOCK_EX | fcntl.LOCK_NB)
 
     def test_lost_stop_receipt_cannot_be_inferred_from_stopped_units_or_resubmitted(self):
         fingerprint = self.maintenance.review()['reviewSha256']
@@ -107,6 +121,31 @@ class AgentMaintenanceTests(unittest.TestCase):
                 self.assertFalse(self.maintenance.review()['canStop'])
                 with self.assertRaisesRegex(RuntimeError, 'changed or is unsettled'):
                     self.maintenance.stop(self.operation, self.initialization, fingerprint)
+        self.assertIsNone(self.maintenance.status())
+        self.command.assert_not_called()
+
+    def test_existing_native_writer_blocks_stop_before_original_intent(self):
+        fingerprint = self.maintenance.review()['reviewSha256']
+        with self.lock.open('rb') as writer:
+            fcntl.flock(writer, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            self.assertFalse(self.maintenance.review()['canStop'])
+            with self.assertRaisesRegex(RuntimeError, 'native system change is executing'):
+                self.maintenance.stop(self.operation, self.initialization, fingerprint)
+        self.assertIsNone(self.maintenance.status())
+        self.command.assert_not_called()
+
+    def test_replaced_native_lock_refuses_before_original_intent(self):
+        fingerprint = self.maintenance.review()['reviewSha256']
+        observe = self.maintenance.observe
+
+        def replace_lock(current):
+            self.lock.rename(self.lock.with_name('held'))
+            self.lock.touch(mode=0o600)
+            return observe(current)
+
+        with patch.object(self.maintenance, 'observe', side_effect=replace_lock):
+            with self.assertRaisesRegex(RuntimeError, 'system change lock changed'):
+                self.maintenance.stop(self.operation, self.initialization, fingerprint)
         self.assertIsNone(self.maintenance.status())
         self.command.assert_not_called()
 
