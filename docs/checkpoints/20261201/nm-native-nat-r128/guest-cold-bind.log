@@ -1,0 +1,68 @@
+/usr/sbin/tc
+filter protocol all pref 10 matchall chain 0
+filter protocol all pref 10 matchall chain 0 handle 0x1
+  skip_hw
+  not_in_hw (rule hit 0)
+	action order 1: mirred (Ingress Redirect to device enp0s6) stolen
+	index 1 ref 1 bind 1
+	Action statistics:
+	Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0)
+	backlog 0b 0p requeues 0
+
+filter protocol all pref 10 matchall chain 0
+filter protocol all pref 10 matchall chain 0 handle 0x1
+  skip_hw
+  not_in_hw (rule hit 0)
+	action order 1: mirred (Egress Redirect to device wire-lan) stolen
+	index 2 ref 1 bind 1
+	Action statistics:
+	Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0)
+	backlog 0b 0p requeues 0
+
+filter protocol all pref 10 matchall chain 0
+filter protocol all pref 10 matchall chain 0 handle 0x1
+  skip_hw
+  not_in_hw (rule hit 0)
+	action order 1: mirred (Ingress Redirect to device enp0s7) stolen
+	index 3 ref 1 bind 1
+	Action statistics:
+	Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0)
+	backlog 0b 0p requeues 0
+
+filter protocol all pref 10 matchall chain 0
+filter protocol all pref 10 matchall chain 0 handle 0x1
+  skip_hw
+  not_in_hw (rule hit 0)
+	action order 1: mirred (Egress Redirect to device wire-wan-a) stolen
+	index 4 ref 1 bind 1
+	Action statistics:
+	Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0)
+	backlog 0b 0p requeues 0
+
+filter protocol all pref 10 matchall chain 0
+filter protocol all pref 10 matchall chain 0 handle 0x1
+  skip_hw
+  not_in_hw (rule hit 0)
+	action order 1: mirred (Ingress Redirect to device enp0s8) stolen
+	index 5 ref 1 bind 1
+	Action statistics:
+	Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0)
+	backlog 0b 0p requeues 0
+
+filter protocol all pref 10 matchall chain 0
+filter protocol all pref 10 matchall chain 0 handle 0x1
+  skip_hw
+  not_in_hw (rule hit 0)
+	action order 1: mirred (Egress Redirect to device wire-wan-b) stolen
+	index 6 ref 1 bind 1
+	Action statistics:
+	Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0)
+	backlog 0b 0p requeues 0
+
+r128-wan-b (id: 2)
+r128-wan-a (id: 1)
+r128-lan (id: 0)
+wire-lan@if2     UP             00:1c:42:11:24:7e <BROADCAST,MULTICAST,UP,LOWER_UP>
+wire-wan-a@if2   UP             00:1c:42:60:f8:d1 <BROADCAST,MULTICAST,UP,LOWER_UP>
+wire-wan-b@if2   UP             00:1c:42:59:18:d5 <BROADCAST,MULTICAST,UP,LOWER_UP>
+[{"dst":"198.18.128.8","gateway":"198.51.100.20","dev":"enp0s7","protocol":"static","metric":110,"flags":[]},{"dst":"198.18.128.8","gateway":"203.0.113.20","dev":"enp0s8","protocol":"static","metric":220,"flags":[]}]

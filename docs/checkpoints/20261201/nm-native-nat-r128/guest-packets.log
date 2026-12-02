@@ -1,0 +1,20 @@
+/dev/stdin:2:34-37: Error: syntax error, unexpected mark, expecting string or last
+add chain inet r128_packet_trace mark { type filter hook prerouting priority -301; policy accept; }
+                                 ^^^^
+/dev/stdin:2:84-89: Error: syntax error, unexpected policy
+add chain inet r128_packet_trace mark { type filter hook prerouting priority -301; policy accept; }
+                                                                                   ^^^^^^
+/dev/stdin:2:99-99: Error: syntax error, unexpected '}'
+add chain inet r128_packet_trace mark { type filter hook prerouting priority -301; policy accept; }
+                                                                                                  ^
+/dev/stdin:3:33-36: Error: syntax error, unexpected mark, expecting string or last
+add rule inet r128_packet_trace mark iifname "enp0s6" ip saddr 192.0.2.20 ip daddr 198.18.128.8 udp dport 48728 meta nftrace set 1
+                                ^^^^
+Traceback (most recent call last):
+  File "/srv/yofc-r128/multiwan-packets.py", line 78, in <module>
+    subprocess.run(['nft','-f','-'],input=nft,text=True,check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['nft', '-f', '-']' returned non-zero exit status 1.

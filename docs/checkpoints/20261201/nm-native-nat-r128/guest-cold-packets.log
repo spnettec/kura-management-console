@@ -1,0 +1,63 @@
+PATH primary-wan {"cache": [], "dev": "enp0s7", "dst": "198.18.128.8", "flags": [], "from": "192.0.2.20", "gateway": "198.51.100.20", "iif": "enp0s6"}
+PACKET {"agentRuleMatched": true, "client": {"localIp": "192.0.2.20", "localPort": 34401, "remoteIp": "198.18.128.8", "remotePort": 48728, "token": "yofc-r128-udp-primary-wan"}, "legacyRuleMatched": false, "natRuleMatches": ["trace id 252f905c inet yofc_nm postrouting rule iifname \"enp0s6\" oifname \"enp0s7\" masquerade comment \"yofc nm auto\" (verdict accept)"], "peer": {"peerIp": "198.51.100.10", "peerPort": 34401, "token": "yofc-r128-udp-primary-wan"}, "phase": "primary-wan", "route": {"cache": [], "dev": "enp0s7", "dst": "198.18.128.8", "flags": [], "from": "192.0.2.20", "gateway": "198.51.100.20", "iif": "enp0s6"}}
+NM disconnect Device 'enp0s7' successfully disconnected.
+PATH fallback-wan {"cache": [], "dev": "enp0s8", "dst": "198.18.128.8", "flags": [], "from": "192.0.2.20", "gateway": "203.0.113.20", "iif": "enp0s6"}
+PACKET {"agentRuleMatched": true, "client": {"localIp": "192.0.2.20", "localPort": 42731, "remoteIp": "198.18.128.8", "remotePort": 48728, "token": "yofc-r128-udp-fallback-wan"}, "legacyRuleMatched": false, "natRuleMatches": ["trace id fe46d42b inet yofc_nm postrouting rule iifname \"enp0s6\" oifname \"enp0s8\" masquerade comment \"yofc nm auto\" (verdict accept)"], "peer": {"peerIp": "203.0.113.10", "peerPort": 42731, "token": "yofc-r128-udp-fallback-wan"}, "phase": "fallback-wan", "route": {"cache": [], "dev": "enp0s8", "dst": "198.18.128.8", "flags": [], "from": "192.0.2.20", "gateway": "203.0.113.20", "iif": "enp0s6"}}
+NM reconnect Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/5)
+PATH recovered-wan {"cache": [], "dev": "enp0s7", "dst": "198.18.128.8", "flags": [], "from": "192.0.2.20", "gateway": "198.51.100.20", "iif": "enp0s6"}
+PACKET {"agentRuleMatched": true, "client": {"localIp": "192.0.2.20", "localPort": 52650, "remoteIp": "198.18.128.8", "remotePort": 48728, "token": "yofc-r128-udp-recovered-wan"}, "legacyRuleMatched": false, "natRuleMatches": ["trace id 3a551b8d inet yofc_nm postrouting rule iifname \"enp0s6\" oifname \"enp0s7\" masquerade comment \"yofc nm auto\" (verdict accept)"], "peer": {"peerIp": "198.51.100.10", "peerPort": 52650, "token": "yofc-r128-udp-recovered-wan"}, "phase": "recovered-wan", "route": {"cache": [], "dev": "enp0s7", "dst": "198.18.128.8", "flags": [], "from": "192.0.2.20", "gateway": "198.51.100.20", "iif": "enp0s6"}}
+PACKET PEER PATH enp0s6 egress filter protocol all pref 10 matchall chain 0
+filter protocol all pref 10 matchall chain 0 handle 0x1
+  skip_hw
+  not_in_hw (rule hit 4)
+	action order 1: mirred (Egress Redirect to device wire-lan) stolen
+	index 2 ref 1 bind 1 installed 2 sec used 0 sec firstused 2 sec
+	Action statistics:
+	Sent 261 bytes 4 pkt (dropped 0, overlimits 0 requeues 0)
+	backlog 0b 0p requeues 0
+PACKET PEER PATH wire-lan ingress filter protocol all pref 10 matchall chain 0
+filter protocol all pref 10 matchall chain 0 handle 0x1
+  skip_hw
+  not_in_hw (rule hit 9)
+	action order 1: mirred (Ingress Redirect to device enp0s6) stolen
+	index 1 ref 1 bind 1 installed 2 sec used 0 sec firstused 2 sec
+	Action statistics:
+	Sent 546 bytes 9 pkt (dropped 0, overlimits 5 requeues 0)
+	backlog 0b 0p requeues 0
+PACKET PEER PATH enp0s7 egress filter protocol all pref 10 matchall chain 0
+filter protocol all pref 10 matchall chain 0 handle 0x1
+  skip_hw
+  not_in_hw (rule hit 8)
+	action order 1: mirred (Egress Redirect to device wire-wan-a) stolen
+	index 4 ref 1 bind 1 installed 2 sec used 0 sec firstused 2 sec
+	Action statistics:
+	Sent 388 bytes 8 pkt (dropped 0, overlimits 0 requeues 0)
+	backlog 0b 0p requeues 0
+PACKET PEER PATH wire-wan-a ingress filter protocol all pref 10 matchall chain 0
+filter protocol all pref 10 matchall chain 0 handle 0x1
+  skip_hw
+  not_in_hw (rule hit 8)
+	action order 1: mirred (Ingress Redirect to device enp0s7) stolen
+	index 3 ref 1 bind 1 installed 2 sec used 0 sec firstused 2 sec
+	Action statistics:
+	Sent 454 bytes 8 pkt (dropped 0, overlimits 4 requeues 0)
+	backlog 0b 0p requeues 0
+PACKET PEER PATH enp0s8 egress filter protocol all pref 10 matchall chain 0
+filter protocol all pref 10 matchall chain 0 handle 0x1
+  skip_hw
+  not_in_hw (rule hit 2)
+	action order 1: mirred (Egress Redirect to device wire-wan-b) stolen
+	index 6 ref 1 bind 1 installed 2 sec used 1 sec firstused 1 sec
+	Action statistics:
+	Sent 110 bytes 2 pkt (dropped 0, overlimits 0 requeues 0)
+	backlog 0b 0p requeues 0
+PACKET PEER PATH wire-wan-b ingress filter protocol all pref 10 matchall chain 0
+filter protocol all pref 10 matchall chain 0 handle 0x1
+  skip_hw
+  not_in_hw (rule hit 7)
+	action order 1: mirred (Ingress Redirect to device enp0s8) stolen
+	index 5 ref 1 bind 1 installed 2 sec used 0 sec firstused 2 sec
+	Action statistics:
+	Sent 443 bytes 7 pkt (dropped 0, overlimits 5 requeues 0)
+	backlog 0b 0p requeues 0
+Agent-owned NAT packet hits on every phase: True

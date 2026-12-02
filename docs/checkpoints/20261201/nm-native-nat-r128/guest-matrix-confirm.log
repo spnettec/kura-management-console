@@ -1,0 +1,15 @@
+Physical 192.0.2.10 profile 01229d3b-783f-49c8-a83f-7610956fe674 checkpoints 0
+matrix-source {"sourceDigest": "9269315ac7474c85c1e88fffe7f19af0f7aa9c37b225a72df5650fd2f2100857", "writeEnabled": false}
+Physical 192.0.2.10 profile 01229d3b-783f-49c8-a83f-7610956fe674 checkpoints 0
+Single-WAN proposal omitted an observed WAN and was rejected before checkpoint creation
+matrix-prepare {"candidateDigest": "a3cc630b54f0c8b083845e7e903e419fabc15a7ebf583736226a11bf97a5e75f", "operationId": "ccac49d2-b2b7-4b33-a27a-1157ef590ebe", "state": "PREPARED", "writeEnabled": true}
+matrix-apply {"operationId": "ccac49d2-b2b7-4b33-a27a-1157ef590ebe", "state": "WAIT_CONFIRM"}
+Physical 192.0.2.12 profile 01229d3b-783f-49c8-a83f-7610956fe674 checkpoints 1
+matrix-confirm {"operationId": "ccac49d2-b2b7-4b33-a27a-1157ef590ebe", "state": "COMMITTED"}
+Physical 192.0.2.12 profile 01229d3b-783f-49c8-a83f-7610956fe674 checkpoints 0
+matrix-archive {}
+Traceback (most recent call last):
+  File "/srv/yofc-r128/matrix-confirm.py", line 59, in <module>
+    assert marker['nat'] == matrix and marker['operation_id'] == op
+                                       ~~~~~~^^^^^^^^^^^^^^^^
+KeyError: 'operation_id'

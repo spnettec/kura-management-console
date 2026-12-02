@@ -1,0 +1,7 @@
+boot_scope	phase	iif	oif	lan_source	translated_source	udp_echo	agent_nat	legacy_nat
+initial	primary-wan	enp0s6	enp0s7	192.0.2.20	198.51.100.10	pass	hit	no-hit
+initial	fallback-wan	enp0s6	enp0s8	192.0.2.20	203.0.113.10	pass	hit	no-hit
+initial	recovered-wan	enp0s6	enp0s7	192.0.2.20	198.51.100.10	pass	hit	no-hit
+cold	primary-wan	enp0s6	enp0s7	192.0.2.20	198.51.100.10	pass	hit	no-hit
+cold	fallback-wan	enp0s6	enp0s8	192.0.2.20	203.0.113.10	pass	hit	no-hit
+cold	recovered-wan	enp0s6	enp0s7	192.0.2.20	198.51.100.10	pass	hit	no-hit

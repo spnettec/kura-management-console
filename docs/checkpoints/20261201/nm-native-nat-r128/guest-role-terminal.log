@@ -1,0 +1,12 @@
+nat-fixture.jar: OK
+net.interface.enp0s6.config.ip4.status netIPv4StatusEnabledLAN
+net.interface.enp0s7.config.ip4.status netIPv4StatusEnabledWAN
+net.interface.enp0s8.config.ip4.status netIPv4StatusEnabledWAN
+snapshot_1796213726618.xml net.interface.enp0s6.config.nat.enabled true
+Temporary fixture bundle uninstalled 227
+-N postrouting-kura
+-A postrouting-kura -j postrouting-kura-ipf
+-A postrouting-kura -j postrouting-kura-pf
+-A postrouting-kura -o enp0s7 -j MASQUERADE
+-A postrouting-kura -o enp0s8 -j MASQUERADE
+-A postrouting-kura -j RETURN

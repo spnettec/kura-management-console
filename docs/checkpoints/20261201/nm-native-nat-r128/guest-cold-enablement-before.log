@@ -1,0 +1,22 @@
+/var/lib/kura-management-nm-writer/nm-ownership/dd550f7f-6ca7-4fbd-97a3-ee8b456aaeb0.lease.json: OK
+/var/lib/kura-management-nm-writer/nm/nat-confirmed.json: OK
+/var/lib/kura-management-nm-writer/nm/history/ccac49d2-b2b7-4b33-a27a-1157ef590ebe.receipt.json: OK
+kura-networking-shared-firewall-boot.service static
+kura-management-nm-firewall-boot.service disabled
+kura.service enabled
+kura-management-agent-v2.service disabled
+kura-management-nm-writer.socket disabled
+kura-management-nm-observer.socket disabled
+Dec 02 12:21:09 yofc-nm-native-nat-r128-20261202 systemd[1]: Starting kura.service - Kura...
+Dec 02 12:21:09 yofc-nm-native-nat-r128-20261202 setpriv[1215]: Error: CONFLICT: Core cold boot requires original firewall restore and rebind
+Dec 02 12:21:09 yofc-nm-native-nat-r128-20261202 setpriv[1153]: Core native NM startup refused: Command '['/usr/bin/setpriv', '--regid=kura-management', '--clear-groups', '--bounding-set=-all', '--inh-caps=-all', '--ambient-caps=-all', '--no-new-privs', PosixPath('/usr/bin/yofc-management-agent'), 'native-nm-firewall-boot', 'check-core']' returned non-zero exit status 1.
+Dec 02 12:21:09 yofc-nm-native-nat-r128-20261202 systemd[1]: kura.service: Skipped due to 'exec-condition'.
+Dec 02 12:21:09 yofc-nm-native-nat-r128-20261202 systemd[1]: Condition check resulted in kura.service - Kura being skipped.
+[('lo', [('127.0.0.1', False)]), ('enp0s5', [('<management-ip-redacted>', True)]), ('enp0s6', [('10.37.129.32', True)]), ('enp0s7', [('10.37.129.31', True)]), ('enp0s8', [('10.37.129.30', True)])]
+[]
+DEVICE  STATE                   CONNECTION
+enp0s6  connected (externally)  enp0s6
+enp0s7  connected (externally)  enp0s7
+enp0s8  connected (externally)  enp0s8
+lo      connected (externally)  lo
+enp0s5  unmanaged               --

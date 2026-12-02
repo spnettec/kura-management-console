@@ -1,0 +1,53 @@
+Cold boot 0576df1b-615b-460e-bbb8-41de0d016d2b
+/ dev=2050 ino=2
+/var/lib/kura-management-nm-writer dev=2050 ino=2884301
+/var/lib/kura-management-nm-writer/nm-ownership/dd550f7f-6ca7-4fbd-97a3-ee8b456aaeb0.lease.json: OK
+/var/lib/kura-management-nm-writer/nm/nat-confirmed.json: OK
+/var/lib/kura-management-nm-writer/nm/history/ccac49d2-b2b7-4b33-a27a-1157ef590ebe.receipt.json: OK
+Id=kura-networking-shared-firewall-boot.service
+ActiveState=active
+MainPID=0
+Result=success
+ExecMainStartTimestampMonotonic=5195964
+
+Id=kura-management-nm-firewall-boot.service
+ActiveState=active
+MainPID=0
+Result=success
+ExecMainStartTimestampMonotonic=6145226
+
+Id=NetworkManager.service
+ActiveState=active
+MainPID=1193
+Result=success
+ExecMainStartTimestampMonotonic=7126647
+
+Id=kura-management-agent-v2.service
+ActiveState=active
+MainPID=1333
+Result=success
+ExecMainStartTimestampMonotonic=7818293
+
+Id=kura.service
+ActiveState=active
+MainPID=1860
+Result=success
+ExecMainStartTimestampMonotonic=9060000
+Dec 02 12:22:48 yofc-nm-native-nat-r128-20261202 systemd[1]: Starting kura-networking-shared-firewall-boot.service - Publish the original Networking firewall baseline for native boot...
+Dec 02 12:22:49 yofc-nm-native-nat-r128-20261202 yofc-management-agent[896]: {"baselineSha256":"f058923b3b1156ebc2d497dfa0da856772c118c5d0c7e142a8ef54b575f4b8f3","bootId":"0576df1b-615b-460e-bbb8-41de0d016d2b","state":"PUBLISHED"}
+Dec 02 12:22:49 yofc-nm-native-nat-r128-20261202 systemd[1]: Finished kura-networking-shared-firewall-boot.service - Publish the original Networking firewall baseline for native boot.
+Dec 02 12:22:49 yofc-nm-native-nat-r128-20261202 systemd[1]: Starting kura-management-nm-firewall-boot.service - Restore the original commissioned Kura NetworkManager firewall...
+Dec 02 12:22:50 yofc-nm-native-nat-r128-20261202 yofc-management-agent[1167]: {"bootId":"0576df1b-615b-460e-bbb8-41de0d016d2b","bootReceiptSha256":"da9c5248ba9549df975efd360062f7d7c39be511286a42584cff13540596411f","revision":1,"sourceDigest":"49f155bdeb2df7b21fe179c799fd719df1da3ed7dbdce01e8c708b1465e28ba5","state":"REBOUND"}
+Dec 02 12:22:50 yofc-nm-native-nat-r128-20261202 systemd[1]: Finished kura-management-nm-firewall-boot.service - Restore the original commissioned Kura NetworkManager firewall.
+Uid:	995	995	995	995
+CapEff:	0000000000000000
+NoNewPrivs:	1
+lan enp0s6 192.0.2.12/24
+wan enp0s7 198.51.100.10/24
+wan-b enp0s8 203.0.113.10/24
+[{"dst":"198.18.128.8","gateway":"198.51.100.20","dev":"enp0s7","protocol":"static","metric":110,"flags":[]},{"dst":"198.18.128.8","gateway":"203.0.113.20","dev":"enp0s8","protocol":"static","metric":220,"flags":[]}]
+original-networking-baseline PUBLISHED
+original RESTORED
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+AssertionError: RESTORED

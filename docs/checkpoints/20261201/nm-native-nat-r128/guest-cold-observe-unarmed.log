@@ -1,0 +1,35 @@
+Cold boot 6f10f30a-a649-4f0c-952b-38b7c676ede0
+/ dev=2050 ino=2
+/var/lib/kura-management-nm-writer dev=2050 ino=2884301
+/var/lib/kura-management-nm-writer/nm-ownership/dd550f7f-6ca7-4fbd-97a3-ee8b456aaeb0.lease.json: OK
+/var/lib/kura-management-nm-writer/nm/nat-confirmed.json: OK
+/var/lib/kura-management-nm-writer/nm/history/ccac49d2-b2b7-4b33-a27a-1157ef590ebe.receipt.json: OK
+Id=kura-networking-shared-firewall-boot.service
+ActiveState=inactive
+MainPID=0
+Result=success
+ExecMainStartTimestampMonotonic=0
+
+Id=kura-management-nm-firewall-boot.service
+ActiveState=inactive
+MainPID=0
+Result=success
+ExecMainStartTimestampMonotonic=0
+
+Id=NetworkManager.service
+ActiveState=active
+MainPID=1023
+Result=success
+ExecMainStartTimestampMonotonic=5348141
+
+Id=kura-management-agent-v2.service
+ActiveState=inactive
+MainPID=0
+Result=success
+ExecMainStartTimestampMonotonic=0
+
+Id=kura.service
+ActiveState=inactive
+MainPID=0
+Result=exec-condition
+ExecMainStartTimestampMonotonic=0

@@ -1,0 +1,25 @@
+/var/lib/kura-management-nm-writer/nm-ownership/dd550f7f-6ca7-4fbd-97a3-ee8b456aaeb0.lease.json: OK
+/var/lib/kura-management-nm-writer/nm/nat-confirmed.json: OK
+/var/lib/kura-management-nm-writer/nm/history/ccac49d2-b2b7-4b33-a27a-1157ef590ebe.receipt.json: OK
+MACAddress=00:1c:42:11:24:7e
+Unmanaged=yes
+MACAddress=00:1c:42:60:f8:d1
+Unmanaged=yes
+MACAddress=00:1c:42:59:18:d5
+Unmanaged=yes
+7c047632e587ec645617ab89875bcb2f765edff3785463bea66576f27c640962  /boot/initrd.img-7.0.0-44-generic
+7c047632e587ec645617ab89875bcb2f765edff3785463bea66576f27c640962  evidence/r128-cold/initrd-before-7.0.0-44-generic.img
+5f600997fff407205e5a823e1fe418f9b9ccc62c7baaa129dcd1c060d03ff6f2  /boot/initrd.img-7.0.0-44-generic
+c0561945332b4c7b1f63f4c34a66ecc893adae8e7f35c1d1bcfaccb4027dabb3  /etc/systemd/network/04-r128-lan.network
+fa000eb7756a96431253bf88810d376e841ce385a874de163793ee02bdf66d0b  /etc/systemd/network/04-r128-wan-a.network
+512aa5fcc384480a33a9ef6ed5e0230c62f4fa1e087b3c343f3a5237c16a3571  /etc/systemd/network/04-r128-wan-b.network
+3fb79f1edc793618bbede8c0b1478ad89d6a101da4df2a93d5ec0891442ef8bc  /etc/dracut.conf.d/96-yofc-r128-network-scope.conf
+Created symlink '/etc/systemd/system/NetworkManager.service.wants/kura-management-nm-firewall-boot.service' → '/usr/lib/systemd/system/kura-management-nm-firewall-boot.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/kura-management-agent-v2.service' → '/usr/lib/systemd/system/kura-management-agent-v2.service'.
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-management-nm-writer.socket' → '/usr/lib/systemd/system/kura-management-nm-writer.socket'.
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-management-nm-observer.socket' → '/usr/lib/systemd/system/kura-management-nm-observer.socket'.
+static
+enabled
+enabled
+enabled
+All three origin profiles isolated from early DHCP and vendor boot units enabled; no transaction replay

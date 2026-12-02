@@ -1,0 +1,36 @@
+trace id 252f905c inet r128_packet_trace trace_ingress packet: iif "enp0s6" ether saddr 7a:60:da:10:46:c9 ether daddr 00:1c:42:11:24:7e ip saddr 192.0.2.20 ip daddr 198.18.128.8 ip dscp cs0 ip ecn not-ect ip ttl 64 ip id 38422 ip protocol udp ip length 53 udp sport 34401 udp dport 48728 udp length 33 udp checksum 2146
+trace id 252f905c inet r128_packet_trace trace_ingress rule iifname "enp0s6" ip saddr 192.0.2.20 ip daddr 198.18.128.8 udp dport 48728 meta nftrace set 1 (verdict continue)
+trace id 252f905c inet r128_packet_trace trace_ingress policy accept
+trace id 252f905c ip mangle PREROUTING conntrack: ct direction original ct state new ct id 1929425880
+trace id 252f905c ip mangle PREROUTING packet: iif "enp0s6" ether saddr 7a:60:da:10:46:c9 ether daddr 00:1c:42:11:24:7e ip saddr 192.0.2.20 ip daddr 198.18.128.8 ip dscp cs0 ip ecn not-ect ip ttl 64 ip id 38422 ip length 53 udp sport 34401 udp dport 48728 udp length 33 udp checksum 2146
+trace id 252f905c ip mangle PREROUTING rule counter packets 661 bytes 131290 jump prerouting-kura (verdict jump prerouting-kura)
+trace id 252f905c ip mangle prerouting-kura rule return (verdict return)
+trace id 252f905c ip mangle PREROUTING policy accept
+trace id 252f905c ip nat PREROUTING conntrack: ct direction original ct state new ct id 1929425880
+trace id 252f905c ip nat PREROUTING packet: iif "enp0s6" ether saddr 7a:60:da:10:46:c9 ether daddr 00:1c:42:11:24:7e ip saddr 192.0.2.20 ip daddr 198.18.128.8 ip dscp cs0 ip ecn not-ect ip ttl 64 ip id 38422 ip length 53 udp sport 34401 udp dport 48728 udp length 33 udp checksum 2146
+trace id 252f905c ip nat PREROUTING rule counter packets 16 bytes 1608 jump prerouting-kura (verdict jump prerouting-kura)
+trace id 252f905c ip nat prerouting-kura rule counter packets 16 bytes 1608 jump prerouting-kura-pf (verdict jump prerouting-kura-pf)
+trace id 252f905c ip nat prerouting-kura-pf rule return (verdict return)
+trace id 252f905c ip nat prerouting-kura rule return (verdict return)
+trace id 252f905c ip nat PREROUTING policy accept
+trace id 252f905c ip mangle FORWARD conntrack: ct direction original ct state new ct status dnat-done ct id 1929425880
+trace id 252f905c ip mangle FORWARD packet: iif "enp0s6" oif "enp0s7" ether saddr 7a:60:da:10:46:c9 ether daddr 00:1c:42:11:24:7e ip saddr 192.0.2.20 ip daddr 198.18.128.8 ip dscp cs0 ip ecn not-ect ip ttl 63 ip id 38422 ip length 53 udp sport 34401 udp dport 48728 udp length 33 udp checksum 2146
+trace id 252f905c ip mangle FORWARD rule counter packets 0 bytes 0 jump forward-kura (verdict jump forward-kura)
+trace id 252f905c ip mangle forward-kura rule return (verdict return)
+trace id 252f905c ip mangle FORWARD policy accept
+trace id 252f905c ip filter FORWARD conntrack: ct direction original ct state new ct status dnat-done ct id 1929425880
+trace id 252f905c ip filter FORWARD packet: iif "enp0s6" oif "enp0s7" ether saddr 7a:60:da:10:46:c9 ether daddr 00:1c:42:11:24:7e ip saddr 192.0.2.20 ip daddr 198.18.128.8 ip dscp cs0 ip ecn not-ect ip ttl 63 ip id 38422 ip length 53 udp sport 34401 udp dport 48728 udp length 33 udp checksum 2146
+trace id 252f905c ip filter FORWARD rule counter packets 0 bytes 0 jump forward-kura (verdict jump forward-kura)
+trace id 252f905c ip filter forward-kura rule counter packets 0 bytes 0 jump forward-kura-ipf (verdict jump forward-kura-ipf)
+trace id 252f905c ip filter forward-kura-ipf rule return (verdict return)
+trace id 252f905c ip filter forward-kura rule counter packets 0 bytes 0 jump forward-kura-pf (verdict jump forward-kura-pf)
+trace id 252f905c ip filter forward-kura-pf rule return (verdict return)
+trace id 252f905c ip filter forward-kura rule iifname "enp0s6" oifname "enp0s7" accept (verdict accept)
+trace id 252f905c ip mangle POSTROUTING conntrack: ct direction original ct state new ct status dnat-done ct id 1929425880
+trace id 252f905c ip mangle POSTROUTING packet: iif "enp0s6" oif "enp0s7" ether saddr 7a:60:da:10:46:c9 ether daddr 00:1c:42:11:24:7e ip saddr 192.0.2.20 ip daddr 198.18.128.8 ip dscp cs0 ip ecn not-ect ip ttl 63 ip id 38422 ip length 53 udp sport 34401 udp dport 48728 udp length 33 udp checksum 2146
+trace id 252f905c ip mangle POSTROUTING rule counter packets 522 bytes 108906 jump postrouting-kura (verdict jump postrouting-kura)
+trace id 252f905c ip mangle postrouting-kura rule return (verdict return)
+trace id 252f905c ip mangle POSTROUTING policy accept
+trace id 252f905c inet yofc_nm postrouting conntrack: ct direction original ct state new ct status snat,snat-done,dnat-done ct id 1929425880
+trace id 252f905c inet yofc_nm postrouting packet: iif "enp0s6" oif "enp0s7" ether saddr 7a:60:da:10:46:c9 ether daddr 00:1c:42:11:24:7e ip saddr 192.0.2.20 ip daddr 198.18.128.8 ip dscp cs0 ip ecn not-ect ip ttl 63 ip id 38422 ip protocol udp ip length 53 udp sport 34401 udp dport 48728 udp length 33 udp checksum 2146
+trace id 252f905c inet yofc_nm postrouting rule iifname "enp0s6" oifname "enp0s7" masquerade comment "yofc nm auto" (verdict accept)

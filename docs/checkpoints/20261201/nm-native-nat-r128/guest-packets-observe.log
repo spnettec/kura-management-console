@@ -1,0 +1,23 @@
+PATH primary-wan {"cache": [], "dev": "enp0s7", "dst": "198.18.128.8", "flags": [], "from": "192.0.2.20", "gateway": "198.51.100.20", "iif": "enp0s6"}
+Traceback (most recent call last):
+  File "/srv/yofc-r128/packet-peer.py", line 25, in <module>
+    data, address = channel.recvfrom(128)
+                    ~~~~~~~~~~~~~~~~^^^^^
+TimeoutError: timed out
+Traceback (most recent call last):
+  File "/srv/yofc-r128/multiwan-packets.py", line 80, in <module>
+    first = one('primary-wan', 'r128-wan-a', wan_a, '198.51.100.10')
+  File "/srv/yofc-r128/multiwan-packets.py", line 46, in one
+    observed_client = cmd('ip','netns','exec','r128-lan','python3','-B',str(root/'packet-peer.py'),'client',label)
+  File "/srv/yofc-r128/multiwan-packets.py", line 20, in cmd
+    return subprocess.check_output(args, text=True).strip()
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 473, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '('ip', 'netns', 'exec', 'r128-lan', 'python3', '-B', '/srv/yofc-r128/packet-peer.py', 'client', 'primary-wan')' returned non-zero exit status 1.

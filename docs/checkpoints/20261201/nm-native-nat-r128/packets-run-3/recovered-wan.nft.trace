@@ -1,0 +1,36 @@
+trace id 4fc38cb5 inet r128_packet_trace trace_ingress packet: iif "enp0s6" ether saddr 7a:02:be:af:fc:6f ether daddr 00:1c:42:11:24:7e ip saddr 192.0.2.20 ip daddr 198.18.128.8 ip dscp cs0 ip ecn not-ect ip ttl 64 ip id 58865 ip protocol udp ip length 55 udp sport 60897 udp dport 48728 udp length 35 udp checksum 2148
+trace id 4fc38cb5 inet r128_packet_trace trace_ingress rule iifname "enp0s6" ip saddr 192.0.2.20 ip daddr 198.18.128.8 udp dport 48728 meta nftrace set 1 (verdict continue)
+trace id 4fc38cb5 inet r128_packet_trace trace_ingress policy accept
+trace id 4fc38cb5 ip mangle PREROUTING conntrack: ct direction original ct state new ct id 3791325868
+trace id 4fc38cb5 ip mangle PREROUTING packet: iif "enp0s6" ether saddr 7a:02:be:af:fc:6f ether daddr 00:1c:42:11:24:7e ip saddr 192.0.2.20 ip daddr 198.18.128.8 ip dscp cs0 ip ecn not-ect ip ttl 64 ip id 58865 ip length 55 udp sport 60897 udp dport 48728 udp length 35 udp checksum 2148
+trace id 4fc38cb5 ip mangle PREROUTING rule counter packets 710 bytes 147452 jump prerouting-kura comment "yofc-t-5439bff3b7e46ba2be9b9cfb613e056575782ba1683ab03435b5b4bc3ef5853f-22-0" (verdict jump prerouting-kura)
+trace id 4fc38cb5 ip mangle prerouting-kura rule return comment "yofc-t-5439bff3b7e46ba2be9b9cfb613e056575782ba1683ab03435b5b4bc3ef5853f-24-0" (verdict return)
+trace id 4fc38cb5 ip mangle PREROUTING policy accept
+trace id 4fc38cb5 ip nat PREROUTING conntrack: ct direction original ct state new ct id 3791325868
+trace id 4fc38cb5 ip nat PREROUTING packet: iif "enp0s6" ether saddr 7a:02:be:af:fc:6f ether daddr 00:1c:42:11:24:7e ip saddr 192.0.2.20 ip daddr 198.18.128.8 ip dscp cs0 ip ecn not-ect ip ttl 64 ip id 58865 ip length 55 udp sport 60897 udp dport 48728 udp length 35 udp checksum 2148
+trace id 4fc38cb5 ip nat PREROUTING rule counter packets 18 bytes 1131 jump prerouting-kura comment "yofc-t-5439bff3b7e46ba2be9b9cfb613e056575782ba1683ab03435b5b4bc3ef5853f-10-0" (verdict jump prerouting-kura)
+trace id 4fc38cb5 ip nat prerouting-kura rule counter packets 18 bytes 1131 jump prerouting-kura-pf comment "yofc-t-5439bff3b7e46ba2be9b9cfb613e056575782ba1683ab03435b5b4bc3ef5853f-12-0" (verdict jump prerouting-kura-pf)
+trace id 4fc38cb5 ip nat prerouting-kura-pf rule return comment "yofc-t-5439bff3b7e46ba2be9b9cfb613e056575782ba1683ab03435b5b4bc3ef5853f-13-0" (verdict return)
+trace id 4fc38cb5 ip nat prerouting-kura rule return comment "yofc-t-5439bff3b7e46ba2be9b9cfb613e056575782ba1683ab03435b5b4bc3ef5853f-12-1" (verdict return)
+trace id 4fc38cb5 ip nat PREROUTING policy accept
+trace id 4fc38cb5 ip mangle FORWARD conntrack: ct direction original ct state new ct status dnat-done ct id 3791325868
+trace id 4fc38cb5 ip mangle FORWARD packet: iif "enp0s6" oif "enp0s7" ether saddr 7a:02:be:af:fc:6f ether daddr 00:1c:42:11:24:7e ip saddr 192.0.2.20 ip daddr 198.18.128.8 ip dscp cs0 ip ecn not-ect ip ttl 63 ip id 58865 ip length 55 udp sport 60897 udp dport 48728 udp length 35 udp checksum 2148
+trace id 4fc38cb5 ip mangle FORWARD rule counter packets 4 bytes 224 jump forward-kura comment "yofc-t-5439bff3b7e46ba2be9b9cfb613e056575782ba1683ab03435b5b4bc3ef5853f-21-0" (verdict jump forward-kura)
+trace id 4fc38cb5 ip mangle forward-kura rule return comment "yofc-t-5439bff3b7e46ba2be9b9cfb613e056575782ba1683ab03435b5b4bc3ef5853f-28-0" (verdict return)
+trace id 4fc38cb5 ip mangle FORWARD policy accept
+trace id 4fc38cb5 ip filter FORWARD conntrack: ct direction original ct state new ct status dnat-done ct id 3791325868
+trace id 4fc38cb5 ip filter FORWARD packet: iif "enp0s6" oif "enp0s7" ether saddr 7a:02:be:af:fc:6f ether daddr 00:1c:42:11:24:7e ip saddr 192.0.2.20 ip daddr 198.18.128.8 ip dscp cs0 ip ecn not-ect ip ttl 63 ip id 58865 ip length 55 udp sport 60897 udp dport 48728 udp length 35 udp checksum 2148
+trace id 4fc38cb5 ip filter FORWARD rule counter packets 4 bytes 224 jump forward-kura comment "yofc-t-5439bff3b7e46ba2be9b9cfb613e056575782ba1683ab03435b5b4bc3ef5853f-1-0" (verdict jump forward-kura)
+trace id 4fc38cb5 ip filter forward-kura rule counter packets 4 bytes 224 jump forward-kura-ipf comment "yofc-t-5439bff3b7e46ba2be9b9cfb613e056575782ba1683ab03435b5b4bc3ef5853f-5-0" (verdict jump forward-kura-ipf)
+trace id 4fc38cb5 ip filter forward-kura-ipf rule return comment "yofc-t-5439bff3b7e46ba2be9b9cfb613e056575782ba1683ab03435b5b4bc3ef5853f-7-0" (verdict return)
+trace id 4fc38cb5 ip filter forward-kura rule counter packets 4 bytes 224 jump forward-kura-pf comment "yofc-t-5439bff3b7e46ba2be9b9cfb613e056575782ba1683ab03435b5b4bc3ef5853f-5-1" (verdict jump forward-kura-pf)
+trace id 4fc38cb5 ip filter forward-kura-pf rule return comment "yofc-t-5439bff3b7e46ba2be9b9cfb613e056575782ba1683ab03435b5b4bc3ef5853f-6-0" (verdict return)
+trace id 4fc38cb5 ip filter forward-kura rule iifname "enp0s6" oifname "enp0s7" accept comment "yofc-t-5439bff3b7e46ba2be9b9cfb613e056575782ba1683ab03435b5b4bc3ef5853f-5-2" (verdict accept)
+trace id 4fc38cb5 ip mangle POSTROUTING conntrack: ct direction original ct state new ct status dnat-done ct id 3791325868
+trace id 4fc38cb5 ip mangle POSTROUTING packet: iif "enp0s6" oif "enp0s7" ether saddr 7a:02:be:af:fc:6f ether daddr 00:1c:42:11:24:7e ip saddr 192.0.2.20 ip daddr 198.18.128.8 ip dscp cs0 ip ecn not-ect ip ttl 63 ip id 58865 ip length 55 udp sport 60897 udp dport 48728 udp length 35 udp checksum 2148
+trace id 4fc38cb5 ip mangle POSTROUTING rule counter packets 571 bytes 152344 jump postrouting-kura comment "yofc-t-5439bff3b7e46ba2be9b9cfb613e056575782ba1683ab03435b5b4bc3ef5853f-23-0" (verdict jump postrouting-kura)
+trace id 4fc38cb5 ip mangle postrouting-kura rule return comment "yofc-t-5439bff3b7e46ba2be9b9cfb613e056575782ba1683ab03435b5b4bc3ef5853f-25-0" (verdict return)
+trace id 4fc38cb5 ip mangle POSTROUTING policy accept
+trace id 4fc38cb5 inet yofc_nm postrouting conntrack: ct direction original ct state new ct status snat,snat-done,dnat-done ct id 3791325868
+trace id 4fc38cb5 inet yofc_nm postrouting packet: iif "enp0s6" oif "enp0s7" ether saddr 7a:02:be:af:fc:6f ether daddr 00:1c:42:11:24:7e ip saddr 192.0.2.20 ip daddr 198.18.128.8 ip dscp cs0 ip ecn not-ect ip ttl 63 ip id 58865 ip protocol udp ip length 55 udp sport 60897 udp dport 48728 udp length 35 udp checksum 2148
+trace id 4fc38cb5 inet yofc_nm postrouting rule iifname "enp0s6" oifname "enp0s7" masquerade comment "yofc nm auto" (verdict accept)

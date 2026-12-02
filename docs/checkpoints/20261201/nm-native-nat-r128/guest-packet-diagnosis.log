@@ -1,0 +1,80 @@
+lan	enp0s6	00:1c:42:11:24:7e
+wan-a	enp0s7	00:1c:42:60:f8:d1
+wan-b	enp0s8	00:1c:42:59:18:d5
+[{"dst":"<management-ip-redacted>","dev":"enp0s5","lladdr":"82:a9:97:d3:26:65","state":["REACHABLE"]},{"dst":"192.0.2.20","dev":"enp0s6","lladdr":"7a:02:be:af:fc:6f","state":["STALE"]},{"dst":"<management-ip-redacted>","dev":"enp0s5","lladdr":"00:1c:42:00:00:18","state":["REACHABLE"]}]
+enp0s6           UP             00:1c:42:11:24:7e <BROADCAST,MULTICAST,UP,LOWER_UP>
+wire-lan@if2     UP             c6:fe:47:7b:be:4c <BROADCAST,MULTICAST,UP,LOWER_UP>
+[{"dst":"192.0.2.12","dev":"peer","lladdr":"00:1c:42:11:24:7e","state":["REACHABLE"]}]
+filter protocol all pref 10 matchall chain 0
+filter protocol all pref 10 matchall chain 0 handle 0x1
+  skip_hw
+  not_in_hw (rule hit 14)
+	action order 1: mirred (Egress Redirect to device wire-lan) stolen
+	index 2 ref 1 bind 1 installed 412 sec used 26 sec firstused 234 sec
+	Action statistics:
+	Sent 588 bytes 14 pkt (dropped 0, overlimits 0 requeues 0)
+	backlog 0b 0p requeues 0
+
+filter protocol all pref 10 matchall chain 0
+filter protocol all pref 10 matchall chain 0 handle 0x1
+  skip_hw
+  not_in_hw (rule hit 13)
+	action order 1: mirred (Ingress Redirect to device enp0s6) stolen
+	index 1 ref 1 bind 1 installed 412 sec used 26 sec firstused 411 sec
+	Action statistics:
+	Sent 773 bytes 13 pkt (dropped 0, overlimits 9 requeues 0)
+	backlog 0b 0p requeues 0
+
+enp0s7           UP             00:1c:42:60:f8:d1 <BROADCAST,MULTICAST,UP,LOWER_UP>
+wire-wan-a@if2   UP             a2:7c:6a:16:6c:29 <BROADCAST,MULTICAST,UP,LOWER_UP>
+[]
+filter protocol all pref 10 matchall chain 0
+filter protocol all pref 10 matchall chain 0 handle 0x1
+  skip_hw
+  not_in_hw (rule hit 9)
+	action order 1: mirred (Egress Redirect to device wire-wan-a) stolen
+	index 4 ref 1 bind 1 installed 412 sec used 42 sec firstused 233 sec
+	Action statistics:
+	Sent 378 bytes 9 pkt (dropped 0, overlimits 0 requeues 0)
+	backlog 0b 0p requeues 0
+
+filter protocol all pref 10 matchall chain 0
+filter protocol all pref 10 matchall chain 0 handle 0x1
+  skip_hw
+  not_in_hw (rule hit 11)
+	action order 1: mirred (Ingress Redirect to device enp0s7) stolen
+	index 3 ref 1 bind 1 installed 412 sec used 146 sec firstused 411 sec
+	Action statistics:
+	Sent 692 bytes 11 pkt (dropped 0, overlimits 8 requeues 0)
+	backlog 0b 0p requeues 0
+
+enp0s8           UP             00:1c:42:59:18:d5 <BROADCAST,MULTICAST,UP,LOWER_UP>
+wire-wan-b@if2   UP             6a:04:8c:d4:cc:e4 <BROADCAST,MULTICAST,UP,LOWER_UP>
+[]
+filter protocol all pref 10 matchall chain 0
+filter protocol all pref 10 matchall chain 0 handle 0x1
+  skip_hw
+  not_in_hw (rule hit 10)
+	action order 1: mirred (Egress Redirect to device wire-wan-b) stolen
+	index 6 ref 1 bind 1 installed 412 sec used 42 sec firstused 233 sec
+	Action statistics:
+	Sent 420 bytes 10 pkt (dropped 0, overlimits 0 requeues 0)
+	backlog 0b 0p requeues 0
+
+filter protocol all pref 10 matchall chain 0
+filter protocol all pref 10 matchall chain 0 handle 0x1
+  skip_hw
+  not_in_hw (rule hit 12)
+	action order 1: mirred (Ingress Redirect to device enp0s8) stolen
+	index 5 ref 1 bind 1 installed 412 sec used 126 sec firstused 412 sec
+	Action statistics:
+	Sent 768 bytes 12 pkt (dropped 0, overlimits 9 requeues 0)
+	backlog 0b 0p requeues 0
+
+/usr/bin/tcpdump
+PING 192.0.2.12 (192.0.2.12) from 192.0.2.20 peer: 56(84) bytes of data.
+
+--- 192.0.2.12 ping statistics ---
+2 packets transmitted, 0 received, 100% packet loss, time 1014ms
+
+192.0.2.12 dev peer lladdr 00:1c:42:11:24:7e STALE

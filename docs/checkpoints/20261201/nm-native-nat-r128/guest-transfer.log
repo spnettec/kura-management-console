@@ -1,0 +1,43 @@
+wrong-initialization-exit 1
+{"schemaVersion": 1, "initializationId": "aad34075-cb50-46de-9c6d-a00c9b57c1bc", "rootProvisioned": true}
+Id=kura.service
+ActiveState=active
+MainPID=25699
+
+Id=kura-management-agent-v2.service
+ActiveState=active
+MainPID=25393
+
+Id=NetworkManager.service
+ActiveState=active
+MainPID=2577
+/run/kura-key-service/writers/lease.lock
+{"sourceDigest": "f0e9a12e2979d8df75df64e25e95050507f3c304b65cb4853bc466ed510f3f81", "selectedRuleCount": 120, "originalChains": 58, "writerModelSha256": "bc72599d52316513562e7b398b46aaabf848a08677ed44d601ff627cce8be6d7"}
+Operation dd550f7f-6ca7-4fbd-97a3-ee8b456aaeb0
+Once-only export prepared and original readback matched
+Before markers {'markerPairVerified': False, 'operationId': 'dd550f7f-6ca7-4fbd-97a3-ee8b456aaeb0', 'planSha256': 'd12ed823d33782dcbf17698246f309131c3ccd9087f1da89943da239503263f3', 'schemaVersion': 1, 'state': 'PREPARED'}
+Actual Java drain refused before both fences; no native intent
+Publisher refusal: FORBIDDEN: installed Root publisher required exit 1
+Publisher refusal: FORBIDDEN: original local Root operation required exit 1
+Current registration and token refusals left original PREPARED and no markers or arm
+Single publisher dispatch exit 0
+Published and read back {'markerPairVerified': True, 'operationId': 'dd550f7f-6ca7-4fbd-97a3-ee8b456aaeb0', 'planSha256': 'd12ed823d33782dcbf17698246f309131c3ccd9087f1da89943da239503263f3', 'schemaVersion': 1, 'state': 'FENCED'}
+/etc/kura/firewall-owner-agent inode 3147610 sha256 c348218f857d6920d3a9e0589b5c0031f9cfba9e0c93e16f5542d5e8c91f7aa8
+/etc/kura/network-owner-agent inode 3147615 sha256 442057f8418abc78ec7d1e7bd08060ba744d84d3976ba79d19167fc4d8b56d9e
+/var/lib/kura-management-nm-writer/nm-ownership/dd550f7f-6ca7-4fbd-97a3-ee8b456aaeb0.root-fence-arm.json inode 2884972 sha256 153512583d4851d3d05cd8ed948b033d2cc136d460cd349eb5a8b6075492ec2c
+/var/lib/kura-management-nm-writer/nm-ownership/dd550f7f-6ca7-4fbd-97a3-ee8b456aaeb0.root-fence-dispatch.json inode 2884298 sha256 153512583d4851d3d05cd8ed948b033d2cc136d460cd349eb5a8b6075492ec2c
+/var/lib/kura-management-nm-writer/nm-ownership/transaction.json inode 2884300 sha256 0658eb544945caaf5f03962e47e2e51eec0f11dcbe47ed26b36e1d0d66c2d51f
+Publisher refusal: OUTCOME_UNKNOWN: query the original fence exit 1
+Template unchanged; repeat rejected at admission; original marker and journal bytes unchanged
+Initialize without native outcome OUTCOME_UNKNOWN
+nativeApply {'state': 'FENCED', 'nativeTransfer': {'batchSha256': 'b96ad42a422f5bd9ca0644eb00a1ca7fca285cdad158239f7228dede13412989', 'epoch': {'bootId': 'c01bdf8a-78d8-4077-9ae0-e0ed3b173841', 'namespaceDevice': 5, 'namespaceInode': 4026531833}, 'kernelDigest': '1ce0236d39373e6d9d734714c1c76d98a4694d00163b9290e6424405bd00a8d5', 'schemaVersion': 3, 'state': 'APPLIED'}} error None
+Live nft rules before/after and original replacement comments: (163, 0) (163, 120)
+nativeOriginal {'state': 'FENCED', 'nativeTransfer': {'batchSha256': 'b96ad42a422f5bd9ca0644eb00a1ca7fca285cdad158239f7228dede13412989', 'epoch': {'bootId': 'c01bdf8a-78d8-4077-9ae0-e0ed3b173841', 'namespaceDevice': 5, 'namespaceInode': 4026531833}, 'kernelDigest': '1ce0236d39373e6d9d734714c1c76d98a4694d00163b9290e6424405bd00a8d5', 'schemaVersion': 3, 'state': 'APPLIED'}} error None
+initialize {'state': 'FENCED', 'nativeTransfer': {'batchSha256': 'b96ad42a422f5bd9ca0644eb00a1ca7fca285cdad158239f7228dede13412989', 'epoch': {'bootId': 'c01bdf8a-78d8-4077-9ae0-e0ed3b173841', 'namespaceDevice': 5, 'namespaceInode': 4026531833}, 'kernelDigest': '1ce0236d39373e6d9d734714c1c76d98a4694d00163b9290e6424405bd00a8d5', 'schemaVersion': 3, 'state': 'APPLIED'}, 'initialization': {'initializedLayoutSha256': '1ce0236d39373e6d9d734714c1c76d98a4694d00163b9290e6424405bd00a8d5', 'initializedPolicySha256': '0828ef09ac8db5b91ca980e28148a4d9a0fbd91df011b8d81a2ee27e0935c2ae', 'initializedRevision': 1, 'operationId': 'dd550f7f-6ca7-4fbd-97a3-ee8b456aaeb0', 'originalFirewallDigest': '03e7635131604c5bea6a383c3d70582fe204e10c7d9b720d8029f315b808c4ea', 'originalSourceDigest': 'f0e9a12e2979d8df75df64e25e95050507f3c304b65cb4853bc466ed510f3f81', 'receiptSha256': 'aecbb149f05353daa722035758403a0734cf3a1cd5f6a9df813af1af8a3991a5', 'schemaVersion': 1, 'state': 'COMMITTED'}} error None
+initializationOriginal {'state': 'FENCED', 'nativeTransfer': {'batchSha256': 'b96ad42a422f5bd9ca0644eb00a1ca7fca285cdad158239f7228dede13412989', 'epoch': {'bootId': 'c01bdf8a-78d8-4077-9ae0-e0ed3b173841', 'namespaceDevice': 5, 'namespaceInode': 4026531833}, 'kernelDigest': '1ce0236d39373e6d9d734714c1c76d98a4694d00163b9290e6424405bd00a8d5', 'schemaVersion': 3, 'state': 'APPLIED'}, 'initialization': {'initializedLayoutSha256': '1ce0236d39373e6d9d734714c1c76d98a4694d00163b9290e6424405bd00a8d5', 'initializedPolicySha256': '0828ef09ac8db5b91ca980e28148a4d9a0fbd91df011b8d81a2ee27e0935c2ae', 'initializedRevision': 1, 'operationId': 'dd550f7f-6ca7-4fbd-97a3-ee8b456aaeb0', 'originalFirewallDigest': '03e7635131604c5bea6a383c3d70582fe204e10c7d9b720d8029f315b808c4ea', 'originalSourceDigest': 'f0e9a12e2979d8df75df64e25e95050507f3c304b65cb4853bc466ed510f3f81', 'receiptSha256': 'aecbb149f05353daa722035758403a0734cf3a1cd5f6a9df813af1af8a3991a5', 'schemaVersion': 1, 'state': 'COMMITTED'}} error None
+Confirmed policy, inode, SHA (2884975, '0828ef09ac8db5b91ca980e28148a4d9a0fbd91df011b8d81a2ee27e0935c2ae')
+Original primary route still matches and NetworkManager checkpoints zero
+01229d3b-783f-49c8-a83f-7610956fe674
+kura-management-agent	0.1.0~r127.1.72692b2-1
+kura-management-nm-observer	0.1.0~r127.1.72692b2-1
+{"networkManager":"ABSENT","nmOwnership":"UNVERIFIED"}
