@@ -133,6 +133,23 @@ class LegacyBundleTests(unittest.TestCase):
 
 
 class NativeTransportBridgeTests(unittest.TestCase):
+    def test_replacement_preserves_reviewed_predecessor_and_allows_registered_port(self):
+        control=AgentControl()
+        initialization,previous,operation=(str(uuid.uuid4()) for _ in range(3))
+        current=dict(initializationId=initialization,requestId=previous,state='CONFIGURED',allStopped=True,
+                     originalEndpoint='https://center.invalid:18444',endpoint='https://center.invalid:28444')
+        updated=dict(current,requestId=operation,endpoint=current['originalEndpoint'])
+        with patch.object(control,'inspect_transport',return_value=current),patch.object(control,'invoke') as invoke:
+            for stale in (None,str(uuid.uuid4())):
+                with self.assertRaisesRegex(RuntimeError,'Reviewed current transport'):
+                    control.transport_request('configure',operation,initialization,18444,stale)
+            invoke.assert_not_called()
+        with patch.object(control,'inspect_transport',side_effect=[current,updated]), \
+                patch.object(control,'invoke',return_value={'state':'APPLIED','requestId':operation}) as invoke:
+            self.assertEqual(control.transport_request('configure',operation,initialization,18444,previous),updated)
+            invoke.assert_called_once_with('configure-native-transport-endpoint','--request-id',operation,
+                '--initialization-id',initialization,'--endpoint','https://center.invalid:18444','--previous-request-id',previous)
+
     def test_paired_host_daemon_only_receives_the_new_port_for_original_ipv6_host(self):
         control = AgentControl()
         initialization, operation = (str(uuid.uuid4()) for _ in range(2))

@@ -333,23 +333,28 @@ class AgentControl:
             self.identity(value['requestId'])
         return {**value,'allStopped':self.stopped(self.services())}
 
-    def transport_request(self,action,operation,initialization,port=None):
+    def transport_request(self,action,operation,initialization,port=None,previous=None):
         self.identity(initialization)
         self.identity(operation)
+        if previous is not None:
+            self.identity(previous)
         value=self.inspect_transport()
         if value['initializationId']!=initialization:
             raise RuntimeError('Different native transport installation')
         if action=='configure':
-            if value['state']!='UNCONFIGURED' or type(port) is not int or not 1<=port<=65535:
-                raise RuntimeError('Unconfigured transport and an explicit port required')
+            if (value['state'] not in ('UNCONFIGURED','CONFIGURED') or value['requestId']!=previous
+                    or type(port) is not int or not 1<=port<=65535):
+                raise RuntimeError('Reviewed current transport operation and explicit port required')
             registered=urlsplit(value['originalEndpoint'])
             host=registered.hostname
-            if not host or port==(registered.port or 443):
+            if not host or port==(urlsplit(value['endpoint']).port or 443):
                 raise RuntimeError('Select a different port for the registered HTTPS host')
             authority='['+host+']' if ':' in host else host
             command='configure-native-transport-endpoint'
             extra=('--endpoint',f'https://{authority}:{port}')
-        elif action=='complete' and value['state']=='PENDING' and value['requestId']==operation:
+            if previous is not None:
+                extra+=('--previous-request-id',previous)
+        elif action=='complete' and previous is None and value['state']=='PENDING' and value['requestId']==operation:
             command='complete-native-transport-endpoint'
             extra=()
         else:

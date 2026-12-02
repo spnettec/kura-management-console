@@ -121,7 +121,7 @@
         observe:'Read original maintenance',apply:'Import signed certificate',finish:'Finish original import',start:'Start agent',none:'There is no original CSR maintenance record.'}
     };
     function buttons() {
-      const configurable=transport?.state==='UNCONFIGURED' && transport.allStopped && !transportUnverified;
+      const configurable=['UNCONFIGURED','CONFIGURED'].includes(transport?.state) && transport.allStopped && !transportUnverified;
       const pending=transport?.state==='PENDING' && transport.allStopped && !transportUnverified;
       $('transportPort').disabled=getBusy() || !configurable;
       $('transportConfirm').disabled=getBusy() || !(configurable || pending);
@@ -263,17 +263,25 @@
     function showTransport(record) {
       transport=record;
       savedTransport=JSON.parse(localStorage.getItem(transportKey) || 'null');
+      const currentPort=Number(new URL(record.endpoint).port || '443');
+      const originalRequestMatches=savedTransport?.requestId===record.requestId;
+      const previousRemains=savedTransport && record.state!=='PENDING' &&
+        record.requestId===(savedTransport.previousRequestId ?? null);
       transportUnverified=Boolean(savedTransport && (savedTransport.initializationId!==record.initializationId ||
         savedTransport.originalEndpoint!==record.originalEndpoint ||
-        record.requestId && savedTransport.requestId!==record.requestId));
-      if(savedTransport && record.state==='UNCONFIGURED' && !transportUnverified)
+        (!originalRequestMatches && !previousRemains) || (originalRequestMatches && currentPort!==savedTransport.port)));
+      if(originalRequestMatches && record.state==='CONFIGURED' && !transportUnverified){
+        localStorage.removeItem(transportKey);
+        savedTransport=null;
+      }
+      if(savedTransport && previousRemains && !transportUnverified)
         $('transportPort').value=String(savedTransport.port);
-      const state=(transportUnverified || savedTransport && record.state==='UNCONFIGURED')?'transportUnknown':{
+      const state=(transportUnverified || savedTransport && previousRemains)?'transportUnknown':{
         PENDING:'transportPending', CONFIGURED:'transportConfigured', UNCONFIGURED:'transportUnconfigured'
       }[record.state];
       $('transportResult').textContent=text('transportRegistered')+' '+record.originalEndpoint+' · '+
         text('transportSelected')+' '+record.endpoint+' · '+text(state)+
-        (record.requestId?' · '+record.requestId:'')+(savedTransport && !record.requestId?' · '+savedTransport.requestId:'');
+        (record.requestId?' · '+record.requestId:'')+(savedTransport && !originalRequestMatches?' · '+savedTransport.requestId:'');
       $('transportConfirm').checked=false;
       buttons();
     }
@@ -292,24 +300,25 @@
         const fresh=await invoke('agent-transport-inspect',[]);
         showTransport(fresh);
         if(!fresh.allStopped || fresh.initializationId!==reviewed.initializationId || fresh.state!==reviewed.state ||
-            fresh.requestId!==reviewed.requestId || fresh.originalEndpoint!==reviewed.originalEndpoint)
+            fresh.requestId!==reviewed.requestId || fresh.originalEndpoint!==reviewed.originalEndpoint ||
+            fresh.endpoint!==reviewed.endpoint)
           throw new Error('changed');
-        const operation=fresh.requestId || savedTransport?.requestId || crypto.randomUUID();
+        const operation=finish?fresh.requestId:savedTransport?.requestId || crypto.randomUUID();
         const args=['--initialization',fresh.initializationId,'--operation',operation];
         if(!finish){
-          if(transportUnverified || fresh.state!=='UNCONFIGURED' || !Number.isInteger(port) || port<1 || port>65535)
+          if(transportUnverified || !['UNCONFIGURED','CONFIGURED'].includes(fresh.state) || !Number.isInteger(port) || port<1 || port>65535)
             throw new Error('unavailable');
-          if(port===Number(new URL(fresh.originalEndpoint).port || '443') || savedTransport && port!==savedTransport.port)
+          if(port===Number(new URL(fresh.endpoint).port || '443') || savedTransport && port!==savedTransport.port)
             throw new Error('unavailable');
           localStorage.setItem(transportKey,JSON.stringify({initializationId:fresh.initializationId,requestId:operation,
-            originalEndpoint:fresh.originalEndpoint,port}));
+            originalEndpoint:fresh.originalEndpoint,previousRequestId:fresh.requestId,port}));
           args.push('--port',String(port));
+          if(fresh.requestId) args.push('--previous-transport',fresh.requestId);
         }else if(fresh.state!=='PENDING' || transportUnverified)throw new Error('unavailable');
         transport=null;
         const record=await invoke(finish?'agent-transport-complete':'agent-transport-configure',args);
         if(record.requestId!==operation || record.initializationId!==fresh.initializationId)
           throw new Error('changed');
-        if(record.state==='CONFIGURED')localStorage.removeItem(transportKey);
         showTransport(record);
       });
     }
