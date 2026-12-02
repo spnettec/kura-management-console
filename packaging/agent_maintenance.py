@@ -15,6 +15,8 @@ MANAGED = ('kura-management-agent-enrollment.socket', 'kura-management-enrollmen
            'kura.service', 'kura-management-agent-v2.service')
 SETTLED = {
     'network': {'COMMITTED', 'ROLLED_BACK'},
+    'networkManager': {'SETTLED'},
+    'nmOwnership': {'SETTLED'},
     'firewall': {'COMMITTED', 'ROLLED_BACK'},
     'ordinary-boot': {'BOOT_POLICY_COMMITTED', 'CANCELLED'},
     'system-control': {'COMPLETED', 'CANCELLED'},

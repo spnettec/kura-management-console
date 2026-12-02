@@ -43,6 +43,7 @@
         switchAuthorization:'开关授权', transport:'连接端口', retainedRemoval:'保留移除',
         enrollment:'首次绑定', renewal:'证书续期', remoteSwitch:'远程开关', remoteRecovery:'远程开关恢复',
         firewallBootRestore:'防火墙开机恢复', network:'网络', firewall:'防火墙', recovery:'恢复',
+        networkManager:'NetworkManager 协调事务', nmOwnership:'NetworkManager 接管与模板',
         'ordinary-boot':'普通启动', 'system-control':'系统控制'
       },
       en: {
@@ -62,6 +63,7 @@
         switchAuthorization:'Remote switch authorization', transport:'Connection port', retainedRemoval:'Retained removal',
         enrollment:'First binding', renewal:'Certificate renewal', remoteSwitch:'Remote switch', remoteRecovery:'Remote switch recovery',
         firewallBootRestore:'Firewall boot restore', network:'Networking', firewall:'Firewall', recovery:'Recovery',
+        networkManager:'NetworkManager coordination', nmOwnership:'NetworkManager handover and template',
         'ordinary-boot':'Ordinary boot', 'system-control':'System control'
       }
     };

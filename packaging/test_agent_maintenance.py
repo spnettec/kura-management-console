@@ -100,7 +100,9 @@ class AgentMaintenanceTests(unittest.TestCase):
     def test_changed_review_running_execution_and_remote_channel_refuse_before_intent(self):
         fingerprint = self.maintenance.review()['reviewSha256']
         for key, new in [('remoteEnabled', True), ('executions', {'RUNNING': 1}), ('executions', {'UNKNOWN': 1}),
-                         ('transactions', dict(self.review['transactions'], network='WAIT_CONFIRM'))]:
+                         ('transactions', dict(self.review['transactions'], network='WAIT_CONFIRM')),
+                         ('transactions', dict(self.review['transactions'], networkManager='PENDING')),
+                         ('transactions', dict(self.review['transactions'], nmOwnership='UNVERIFIED'))]:
             with self.subTest(key=key, value=new), patch.dict(self.review, {key: new}):
                 self.assertFalse(self.maintenance.review()['canStop'])
                 with self.assertRaisesRegex(RuntimeError, 'changed or is unsettled'):
