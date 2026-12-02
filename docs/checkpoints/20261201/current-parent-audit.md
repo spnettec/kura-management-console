@@ -100,3 +100,5 @@ R112 正式 ARM64 实机验证同一个注册 Kura Main 在未初始化时拒绝
 R113 ARM64 正式 Agent 接入按原号的启动控制器并正式实装。Core 使用实际 JVM 参数文件启动且持有原锁，Agent 准入拒绝未审查 drop-in，未创建接管事务。正式启动配置准入、新 JVM 的原号提交和业务 broker 实写继续待验。补 #3、#5、#6、#12，完整 3/12。[R113](nm-native-startup-r113/README.md)
 
 R114 为正式 ARM64 包加入精确配对的 Core 启动模板。包内、实装模板和 systemd 有效字段匹配，自动回归通过。隔离脚本错误导致 SSH 中断，Parallels ACPI 超时后强停，R114 原件保留。正式 Agent 启动准入、新 JVM 原号提交以及业务写入待验证。补 #3、#5、#6、#12，完整 3/12。[R114](nm-native-startup-r114/README.md)
+
+R115 用同组 ARM64 正式包实机核证 Agent 准入及实际 JVM 注册。Core 防火墙发布助手的独立单位配对返回 UNPAIRED_EXPORT，双族规则文件未生成，停在接管前。正常停放，保留现场。补 #3、#5、#6、#12，完整 3/12。[R115](nm-native-startup-r115/README.md)

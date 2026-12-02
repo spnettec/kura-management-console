@@ -1,0 +1,25 @@
+/var/log/kura.log
+2026-12-02T07:58:20,504 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_124 to application .default class org.eclipse.kura.internal.rest.provider.RestExceptionMapper
+2026-12-02T07:58:20,510 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_136 to application .default class org.eclipse.kura.internal.rest.network.configuration.NetworkConfigurationRestService
+2026-12-02T07:58:20,583 [Start Level: Equinox Container: 848c194c-0953-4be5-b04c-f0ad54321320] INFO  o.e.k.n.c.NMConfigurationServiceImpl - Activate NetworkConfigurationService...
+2026-12-02T07:58:20,623 [Start Level: Equinox Container: 848c194c-0953-4be5-b04c-f0ad54321320] INFO  o.e.k.n.c.NMConfigurationServiceImpl - Update NetworkConfigurationService...
+2026-12-02T07:58:20,641 [Start Level: Equinox Container: 848c194c-0953-4be5-b04c-f0ad54321320] ERROR o.e.k.n.c.NMConfigurationServiceImpl - Failed to apply network configuration
+org.eclipse.kura.KuraException: Configuration Error: Failed to replace all NAT rules with new ones for interfaces: []
+	at org.eclipse.kura.nm.configuration.writer.FirewallNatConfigWriter.writeConfiguration(FirewallNatConfigWriter.java:85)
+	at org.eclipse.kura.nm.configuration.NMConfigurationServiceImpl.writeFirewallNatRules(NMConfigurationServiceImpl.java:561)
+2026-12-02T07:58:20,644 [Start Level: Equinox Container: 848c194c-0953-4be5-b04c-f0ad54321320] INFO  o.e.k.n.c.NMConfigurationServiceImpl - Update NetworkConfigurationService... Done.
+2026-12-02T07:58:20,644 [Start Level: Equinox Container: 848c194c-0953-4be5-b04c-f0ad54321320] INFO  o.e.k.n.c.NMConfigurationServiceImpl - Activate NetworkConfigurationService... Done.
+2026-12-02T07:58:20,659 [] ERROR o.e.k.n.NMDbusConnector - Unable to apply configuration to the device lo
+java.util.NoSuchElementException: The "net.interfaces" key contains an empty string value.
+2026-12-02T07:58:20,659 [] ERROR o.e.k.n.NMDbusConnector - Unable to apply configuration to the device enp0s5
+java.util.NoSuchElementException: The "net.interfaces" key contains an empty string value.
+2026-12-02T07:58:20,659 [] ERROR o.e.k.n.NMDbusConnector - Unable to apply configuration to the device enp0s6
+java.util.NoSuchElementException: The "net.interfaces" key contains an empty string value.
+2026-12-02T07:58:21,081 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_124 to application .default class org.eclipse.kura.internal.rest.provider.RestExceptionMapper
+2026-12-02T07:58:21,082 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_136 to application .default class org.eclipse.kura.internal.rest.network.configuration.NetworkConfigurationRestService
+127.0.1.1       STREAM yofc-nm-native-startup-r115-20261202
+127.0.1.1       yofc-nm-native-startup-r115-20261202
+ActiveState=inactive
+Result=success
+ExecMainStatus=0
+/var/lib/kura-legacy-firewall/boot-restore/054f166b-b135-4c8a-8696-e8b2192b4817.json 1993 600

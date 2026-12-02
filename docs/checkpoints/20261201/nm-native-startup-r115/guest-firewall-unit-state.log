@@ -1,0 +1,23 @@
+Caused by: java.net.SocketException: Connection reset
+Caused by: java.io.IOException: The managed firewall model has not been initialized
+Caused by: java.io.IOException: The managed firewall model has not been initialized
+Caused by: java.net.SocketException: Connection reset
+Caused by: java.io.IOException: The managed firewall model has not been initialized
+Caused by: java.io.IOException: The managed firewall model has not been initialized
+Caused by: java.io.IOException: The managed firewall model has not been initialized
+  UNIT                                     LOAD   ACTIVE   SUB       DESCRIPTION
+  kura-firewall-tables.service             loaded inactive dead      Check kernel firewall tables for Kura
+  system-kura\x2dfirewall\x2dpublish.slice loaded active   active    Slice /system/kura-firewall-publish
+  kura-firewall-publish.socket             loaded active   listening Kura firewall publication socket
+  kura-firewall-tables.socket              loaded active   listening Kura kernel firewall table status socket
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+4 loaded units listed.
+To show all installed unit files use 'systemctl list-unit-files'.
+JOB  UNIT                      TYPE  STATE
+4476 apt-daily-upgrade.service start running
+
+1 jobs listed.

@@ -1,0 +1,24 @@
+
+Running kernel seems to be up-to-date (ABI upgrades are not detected).
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+{"schemaVersion": 1, "requestId": "7830317f-901a-4910-9be9-f2293b1f0e9c", "state": "APPLIED", "unitStarted": false, "kuraUid": 994, "currentReadiness": "READY", "remoteEnabled": false, "replayed": false}
+Installed and verified test-only pinned SSH ingress before firewall startup
+ActiveState=inactive
+Result=success
+ExecMainStatus=0
+054f166b-b135-4c8a-8696-e8b2192b4817.json
+c60c93b40ef3df85c0e4a6977892b6740f706d8f152d4269f3c9c0c55212edd3  /usr/share/kura-management-agent/kura-nm-startup.conf
+c60c93b40ef3df85c0e4a6977892b6740f706d8f152d4269f3c9c0c55212edd3  /etc/systemd/system/kura.service.d/60-kura-nm-startup.conf
+FragmentPath=/usr/lib/systemd/system/kura.service
+DropInPaths=/etc/systemd/system/kura.service.d/60-kura-nm-startup.conf /usr/lib/systemd/system/kura.service.d/kura-networking.conf
+Environment=KURA_MANAGED_ICMP_PROBE=1 KURA_MANAGED_FIREWALL_TABLES=1 KURA_MANAGED_FIREWALL_PUBLICATION=1 KURA_JVM_ARGS_FILE=/etc/kura-startup/nm-owner.jvm.args
+UnsetEnvironment=JAVA_TOOL_OPTIONS JDK_JAVA_OPTIONS _JAVA_OPTIONS
+ExecStartPre={ path=/usr/bin/nsenter ; argv[]=/usr/bin/nsenter --mount=/proc/1/ns/mnt --root=/proc/1/root --wd=/ -- /usr/bin/python3 -I /usr/lib/kura-management-agent/runtime_setup.py check --publish-snapshot-validation-peer ; ignore_errors=no ; start_time=[Wed 2026-12-02 07:58:14 UTC] ; stop_time=[Wed 2026-12-02 07:58:14 UTC] ; pid=25169 ; code=exited ; status=0 }
+{"agentAvailable": true, "callerOwnerRejected": {"error": "INVALID_ARGUMENT"}, "kuraAvailable": true, "remoteEnabled": false, "review": {"result": {"lockVerified": true, "ownership": "ABSENT", "schemaVersion": 1, "writeEnabled": false}}}

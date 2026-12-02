@@ -1,3 +1,7 @@
+## 2026-12-02 R115 已安装 Agent 启动准入与 Core 助手
+
+R114 ARM64 正式包在独立实机的 Agent 预启动检查返回 0，Core 合法 Main 与非 root Agent 注册通过。Core 的独立防火墙助手拒绝该 Main drop-in，双族规则未生成，到此尚未创建接管 Root 或原号。R115 来宾正常关机。补 #3、#5、#6、#12，完整 3/12。[R115 实机证据](../20261201/nm-native-startup-r115/README.md)
+
 ## 2026-12-02 R114 正式配对的启动配置
 
 正式 ARM64 包加上可审查的 opt-in Core 启动配置，Rust 310 项和 Root Python 41 项通过。实机核对包内容及有效配置。首装遇到克隆回环解析，续跑的路径错误导致 SSH 中断，ACPI 超时后 R114 被强停停放。尚无实际 startup peer 准入和 broker 写入证据。补 #3、#5、#6、#12，完整 3/12。[R114 证据](../20261201/nm-native-startup-r114/README.md)
