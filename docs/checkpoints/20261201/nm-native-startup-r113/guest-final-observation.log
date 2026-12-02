@@ -1,0 +1,36 @@
+Writer Root, custody markers and turnover operation absent
+Id=kura.service
+ActiveState=active
+SubState=running
+MainPID=25317
+Result=success
+ExecMainStatus=0
+
+Id=kura-management-agent-v2.service
+ActiveState=activating
+SubState=auto-restart
+MainPID=0
+Result=exit-code
+ExecMainStatus=0
+
+Id=NetworkManager.service
+ActiveState=active
+SubState=running
+MainPID=2033
+Result=success
+ExecMainStatus=0
+Core Main holds the installed writer lease
+@/etc/kura-startup/nm-owner.jvm.args
+NetworkManager checkpoints zero and original primary route exact
+System Root 2050:2
+kura-core	6.0.0+api2~git20261201150930.6abcb4f-1	installed
+kura-management-agent	0.1.0~r113.1.c1dda6f-1	installed
+kura-management-nm-observer	0.1.0~r113.1.c1dda6f-1	installed
+kura-networking	3.0.0~git20261201150401.3f065f7-1	installed
+network-manager	1.54.3-2ubuntu3.2	installed
+openjdk-21-jre-headless	21.0.13.1+2-1~26.04.1	installed
+4fae4cb265b4fbeefcd62707b1e76a5084e41ea8466ab5cdd2c6959417e89c87  /usr/bin/yofc-management-agent
+547a54ef690cb38f4895bfd659883c32a0003addb53bd633a236daffc706b033  /opt/eclipse/kura/bin/gen_config_ini.sh
+2edb29efc17e660f58e5c8a989019de631fdd96c012b1107e63478a84a8a01f3  /usr/share/kura-management-agent/java/org.eclipse.kura.management.bridge.jar
+5e95306f762aff2d260069608a671b6a3ba3edc7759b4844d5c6d0a1fe9682c6  /opt/eclipse/kura/plugins/3s/org.eclipse.kura.api-3.0.0-SNAPSHOT.jar
+c60c93b40ef3df85c0e4a6977892b6740f706d8f152d4269f3c9c0c55212edd3  /etc/systemd/system/kura.service.d/60-yofc-native-nm-source.conf

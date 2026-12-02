@@ -1,0 +1,29 @@
+Native agent setup refused: Unreviewed effective Core unit; preserve its configuration
+setup-exit=1
+4570:            result.update({name: plan[name] for name in ('peerTransition', 'materialTransition')})
+4574:        peer_update, material_update = plan['peerTransition'], plan['materialTransition']
+4576:        material.maintenance_stopped(peer_update['incoming'], retained=True)
+4577:        public, _ = material.context(material_update['authorizationId'], peer_update['incoming'])
+4586:            KuraPeer.PUBLIC: (0o644, encode(peer_update['previous']), encode(peer_update['incoming'])),
+4620:        peer = peer_update['incoming'] if KuraPeer.PUBLIC in updated else peer_update['previous']
+4621:        state = self.enrolled_inventory(chain, ticket['bridge'], {**ticket['binding'], 'peer': peer},
+4630:        KuraPeer(self.profile).check()
+4726:    check.add_argument('--publish-snapshot-validation-peer', action='store_true')
+4760:    for name in ('prepare-retained-removal', 'prepare-retained-enrolled-removal', 'prepare-retained-local-peer-removal',
+4817:    for name in ['authorize-kura-peer','complete-kura-peer','kura-peer-status']:
+4818:        peer=actions.add_parser(name);peer.add_argument('--request-id',required=True)
+4886:                             'prepare-retained-local-peer-removal'):
+4890:                local_peer=args.action == 'prepare-retained-local-peer-removal')))
+4914:            source.local_kura_peer=args.action=='prepare-local-kura-source-update'
+4915:            source.material_kura_peer=args.action in ['prepare-material-kura-source-update',
+4917:            source.enrolled_material_kura_peer=args.action in ['prepare-enrolled-material-kura-source-update',
+4927:        elif args.action == 'authorize-kura-peer':
+4928:            print(json.dumps(KuraPeer(setup).authorize(args.request_id)))
+4929:        elif args.action == 'complete-kura-peer':
+4930:            print(json.dumps(KuraPeer(setup).complete(args.request_id)))
+4931:        elif args.action == 'kura-peer-status':
+4932:            print(json.dumps(KuraPeer(setup).status(args.request_id)))
+4950:            if args.publish_snapshot_validation_peer:
+4951:                setup.attest_snapshot_validation_peer(descriptor)
+ActiveState=active
+SubState=running

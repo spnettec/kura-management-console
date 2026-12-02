@@ -96,3 +96,5 @@ R110 正式 ARM64 非 root Agent 与独立 Root 发布器在新 VM 核证实际�
 R111 正式 ARM64 实机核证实际 JVM 双 writer 排空及原 nft 批次 APPLIED，114 条原规则接管，导入策略修订 1 的初始化回执 COMMITTED。主接管仍 FENCED，无提交租约时业务 broker 禁写。启动确认视图、原归属、提交租约以及经 broker 的真实 NM 写入与恢复待验。补 #3、#5、#6、#12，完整 3/12。[R111](nm-native-transfer-r111/README.md)
 
 R112 正式 ARM64 实机验证同一个注册 Kura Main 在未初始化时拒绝读取，初始化后读取并校验原密文、策略修订 1 和原内核布局，错误分片绑定拒绝。正式外部 PID 启动归属、提交租约和真实业务 broker 写入仍待核。补 #3、#5、#6、#12，完整 3/12。[R112](nm-native-core-views-r112/README.md)
+
+R113 ARM64 正式 Agent 接入按原号的启动控制器并正式实装。Core 使用实际 JVM 参数文件启动且持有原锁，Agent 准入拒绝未审查 drop-in，未创建接管事务。正式启动配置准入、新 JVM 的原号提交和业务 broker 实写继续待验。补 #3、#5、#6、#12，完整 3/12。[R113](nm-native-startup-r113/README.md)

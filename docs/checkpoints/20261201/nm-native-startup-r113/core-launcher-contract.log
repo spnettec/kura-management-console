@@ -1,0 +1,8 @@
+12:# YOFC-KURA-ORDINARY-JVM-ARGS-V1
+16:if [ -n "${KURA_JVM_ARGS_FILE:-}" ]; then
+17:  case "$KURA_JVM_ARGS_FILE" in
+19:    *) echo "KURA_JVM_ARGS_FILE must be absolute" >&2; exit 1 ;;
+21:  if [ ! -f "$KURA_JVM_ARGS_FILE" ] || [ -L "$KURA_JVM_ARGS_FILE" ] || [ ! -r "$KURA_JVM_ARGS_FILE" ]; then
+22:    echo "KURA_JVM_ARGS_FILE must be a readable regular file" >&2
+25:  set -- "@$KURA_JVM_ARGS_FILE"
+44:nohup python3 -I "${DIR}/bin/kura_key_store.py" exec-java "$@" \

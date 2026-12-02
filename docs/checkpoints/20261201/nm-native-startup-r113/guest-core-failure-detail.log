@@ -1,0 +1,30 @@
+Id=kura.service
+ActiveState=active
+SubState=running
+MainPID=25317
+Result=success
+NRestarts=0
+ExecMainStatus=0
+ExecStartPre={ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 -I /opt/eclipse/kura/bin/kura_key_store.py check-loaded-managed ; ignore_errors=no ; start_time=[Wed 2026-12-02 07:35:57 UTC] ; stop_time=[Wed 2026-12-02 07:35:57 UTC] ; pid=25009 ; code=exited ; status=0 }
+ExecStartPre={ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 -I /opt/eclipse/kura/bin/kura_su_pam.py check-installed ; ignore_errors=no ; start_time=[Wed 2026-12-02 07:35:57 UTC] ; stop_time=[Wed 2026-12-02 07:35:58 UTC] ; pid=25020 ; code=exited ; status=0 }
+ExecStartPre={ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 -I -B /opt/eclipse/kura/bin/kura_modem_cohort.py ; ignore_errors=no ; start_time=[Wed 2026-12-02 07:35:58 UTC] ; stop_time=[Wed 2026-12-02 07:35:58 UTC] ; pid=25021 ; code=exited ; status=0 }
+ExecStartPre={ path=/usr/bin/setpriv ; argv[]=/usr/bin/setpriv --bounding-set=-all,+chown --inh-caps=-all --ambient-caps=-all --no-new-privs /usr/bin/python3 -I -B /opt/eclipse/kura/bin/kura_framework_pid.py ; ignore_errors=no ; start_time=[Wed 2026-12-02 07:35:58 UTC] ; stop_time=[Wed 2026-12-02 07:35:58 UTC] ; pid=25045 ; code=exited ; status=0 }
+
+Id=kura-management-agent-v2.service
+ActiveState=activating
+SubState=auto-restart
+MainPID=0
+Result=exit-code
+NRestarts=24
+ExecMainStatus=0
+ExecStartPre={ path=/usr/bin/nsenter ; argv[]=/usr/bin/nsenter --mount=/proc/1/ns/mnt --root=/proc/1/root --wd=/ -- /usr/bin/python3 -I /usr/lib/kura-management-agent/runtime_setup.py check --publish-snapshot-validation-peer ; ignore_errors=no ; start_time=[Wed 2026-12-02 07:37:16 UTC] ; stop_time=[Wed 2026-12-02 07:37:16 UTC] ; pid=26106 ; code=exited ; status=1 }
+● kura-management-agent-v2.service - Independent Kura management agent with a dedicated non-Root identity
+     Loaded: loaded (/usr/lib/systemd/system/kura-management-agent-v2.service; disabled; preset: enabled)
+     Active: activating (auto-restart) (Result: exit-code) since Wed 2026-12-02 07:37:16 UTC; 592ms ago
+ Invocation: d880880daeb04bfd8d8f32b63c442d47
+    Process: 26106 ExecStartPre=/usr/bin/nsenter --mount=/proc/1/ns/mnt --root=/proc/1/root --wd=/ -- /usr/bin/python3 -I /usr/lib/kura-management-agent/runtime_setup.py check --publish-snapshot-validation-peer (code=exited, status=1/FAILURE)
+   Mem peak: 45.4M
+        CPU: 126ms
+No journal files were found.
+-- No entries --
+bash: line 5: rg: command not found
