@@ -1,0 +1,17 @@
+startup retain-arguments /etc/kura-startup/.nm-owner.jvm.args.nm-before-bb32c2de-d4fb-4cf6-8bc0-1d5b34fce233 True 3276894
+startup publish-arguments /etc/kura-startup/nm-owner.jvm.args True 3276898
+startup preserve-fence /etc/kura/firewall-owner-agent True 3147610
+startup publish-fence /opt/eclipse/kura/framework/network-owner-agent True 1310892
+startup publish-fence /opt/eclipse/kura/framework/firewall-owner-agent True 1310893
+startup publish-profile /var/lib/kura-management-nm-writer/nm-ownership/bb32c2de-d4fb-4cf6-8bc0-1d5b34fce233.startup-profile.json True 2884967
+unit kura.service inactive 0 /usr/lib/systemd/system/kura.service.d/kura-networking.conf
+unit kura-networking-shared-firewall-boot.service active 0
+unit kura-management-nm-firewall-boot.service active 0
+unit firewall.service inactive 0
+selected snapshot_1796221422839.xml 1c1272ca5a5e6c19fcd37cd917092bf3e077ca8e421b1dc63901540b054295c6 {http://eurotech.com/esf/2.0}configuration
+interface lan enp0s6 4e06577f-2357-496d-98ab-6c75dcfa9dfa 192.0.2.12/24 kura 192.0.2.10 24
+interface wan enp0s7 9b9cb89a-0ee6-4cbd-a359-ac7955cb83c7 198.51.100.10/24 kura 198.51.100.10 24
+interface wan-b enp0s8 ff24fa1d-5f20-4d50-8d3c-93be3dfe2013 203.0.113.10/24 kura 203.0.113.10 24
+fence /etc/kura/network-owner-agent 53a479642485d0cf13adb20468756dcb61355eac34ed68a393432cf4312e08c3 3147615
+fence /etc/kura/firewall-owner-agent f6956a3bf7cc15106d4a91ff2021e4cd9102df2b56b25b563d5304178baf40cc 3147610
+source bb32c2de-d4fb-4cf6-8bc0-1d5b34fce233 c1e17aa0-f61e-4c28-ad0c-e1824da7a6e5 current-inverse RETIRED_INVERSE_APPLIED
