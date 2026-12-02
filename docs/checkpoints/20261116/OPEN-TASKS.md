@@ -5033,3 +5033,5 @@ R142 从无已接管所有权的独立 Debian ARM64 现场验证 NM 配套包的
 R143 修复首次 NM 写事务持原独占锁、尚未建日志时维护检查误报 ABSENT。ARM64 正式包安装后对照复验，旧包退出 1，新包退出 0；协调器 137 项通过、5 项跳过，系统变更锁 8 项通过。在途事务下的包移除和 R139 跨 boot 交还待验，完整 3/12。[R143](../20261201/nm-maintenance-first-lock-r143/README.md)
 
 R144 修复 NM 配套包移除直接停服务的问题。正式 ARM64 安装后核验两种在途原锁、四个围栏和新 PREPARED 事务；无事务时 purge/重装通过。实测 systemd 停 socket 时三把锁仍在，独立容器冷启后原 PENDING、原号和原数据连续。真实已接管及交还后的移除和中断矩阵仍待，完整 3/12。[R144](../20261201/nm-companion-removal-r144/README.md)
+
+R145 正式卸载在 systemctl stop 成功、disable 尚未执行时中断，dpkg 恢复 installed 并保留 deinstall 选择，冷启后 socket 按原 enabled 设置重新监听。原写锁忙时正式续接拒绝，释放后 remove、独立 purge、保留重装及第二次冷启动通过，五份文件连续。父项 #3、#12 增量，完整 3/12。[R145](../20261201/nm-companion-interruption-r145/README.md)

@@ -1,0 +1,14 @@
+stage	exit
+install	0
+interrupt	0
+resume	0
+audit	0
+actual-systemctl-stop	0
+dpkg-remove-interrupted	1
+dpkg-remove-busy	1
+dpkg-remove-quiescent	0
+dpkg-purge	0
+query-absent-after-purge	1
+dpkg-install-retained	0
+final-container-poweroff	0
+cold-reinstalled	0

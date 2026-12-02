@@ -1,0 +1,12 @@
+before package install ok installed 0.1.0~r144.2.3846d5d-1
+stopped-before-disable package deinstall ok half-configured 0.1.0~r144.2.3846d5d-1
+dpkg 446 maintainer 447 systemctl 454 child exit=0; original helper held before disable
+(Reading database ... 10757 files and directories currently installed.)
+Removing kura-management-nm-observer (0.1.0~r144.2.3846d5d-1) ...
+dpkg: error processing package kura-management-nm-observer (--remove):
+ installed kura-management-nm-observer package pre-removal script subprocess was killed by signal (Killed)
+Errors were encountered while processing:
+ kura-management-nm-observer
+
+after-abort package deinstall ok installed 0.1.0~r144.2.3846d5d-1
+dpkg exit=1, installed package, locks released, both sockets inactive and enabled, business services continuous

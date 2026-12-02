@@ -1,0 +1,25 @@
+cold package deinstall ok installed 0.1.0~r144.2.3846d5d-1
+original initialization 84c36608-301a-4ca7-a84f-0f3400d8859c Agent ready, remote disabled; cold sockets active, still enabled
+busy continuation exit 1 Cannot deactivate NetworkManager companion: Original writer NM writer is busy
+dpkg: error processing package kura-management-nm-observer (--remove):
+ installed kura-management-nm-observer package pre-removal script subprocess returned error exit status 1
+Errors were encountered while processing:
+ kura-management-nm-observer
+busy-continuation package deinstall ok installed 0.1.0~r144.2.3846d5d-1
+(Reading database ... 10757 files and directories currently installed.)
+Removing kura-management-nm-observer (0.1.0~r144.2.3846d5d-1) ...
+Removed '/etc/systemd/system/sockets.target.wants/kura-management-nm-observer.socket'.
+Removed '/etc/systemd/system/sockets.target.wants/kura-management-nm-writer.socket'.
+Removed '/etc/systemd/system/NetworkManager.service.wants/kura-management-nm-firewall-boot.service'.
+removed package deinstall ok config-files 0.1.0~r144.2.3846d5d-1
+(Reading database ... 10748 files and directories currently installed.)
+Purging configuration files for kura-management-nm-observer (0.1.0~r144.2.3846d5d-1) ...
+after purge dpkg-query 1  dpkg-query: no packages found matching kura-management-nm-observer
+
+Selecting previously unselected package kura-management-nm-observer.
+(Reading database ... 10750 files and directories currently installed.)
+Preparing to unpack /srv/observer.deb ...
+Unpacking kura-management-nm-observer (0.1.0~r144.2.3846d5d-1) ...
+Setting up kura-management-nm-observer (0.1.0~r144.2.3846d5d-1) ...
+reinstalled package install ok installed 0.1.0~r144.2.3846d5d-1
+same-Root remove, independent purge, retained reinstall, package audit and live Agent local reads passed
