@@ -1,0 +1,15 @@
+before package install ok installed 0.1.0~r144.2.3846d5d-1
+disabled-before-unlink package deinstall ok half-configured 0.1.0~r144.2.3846d5d-1
+original dpkg 446 prerm 447 exit=0; disable complete; package files present
+(Reading database ... 10757 files and directories currently installed.)
+Removing kura-management-nm-observer (0.1.0~r144.2.3846d5d-1) ...
+Removed '/etc/systemd/system/sockets.target.wants/kura-management-nm-observer.socket'.
+Removed '/etc/systemd/system/sockets.target.wants/kura-management-nm-writer.socket'.
+Removed '/etc/systemd/system/NetworkManager.service.wants/kura-management-nm-firewall-boot.service'.
+
+after-interrupt package deinstall ok half-configured 0.1.0~r144.2.3846d5d-1
+original dpkg wait status -9; dpkg audit:
+The following packages are only half configured, probably due to problems
+configuring them the first time.  The configuration should be retried using
+dpkg --configure <package> or the configure menu option in dselect:
+ kura-management-nm-observer NetworkManager brokers for the native Kura Agent

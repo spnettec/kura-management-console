@@ -1,0 +1,7 @@
+phase	dpkg	observer	writer	firewallBoot	rootDevice:inode
+before	install ok installed 0.1.0~r144.2.3846d5d-1	active/enabled	active/enabled	inactive/enabled	191:11756401
+disabled-before-unlink	deinstall ok half-configured 0.1.0~r144.2.3846d5d-1	inactive/disabled	inactive/disabled	inactive/disabled	191:11756401
+after-interrupt	deinstall ok half-configured 0.1.0~r144.2.3846d5d-1	inactive/disabled	inactive/disabled	inactive/disabled	191:11756401
+cold	deinstall ok half-configured 0.1.0~r144.2.3846d5d-1	inactive/disabled	inactive/disabled	inactive/disabled	191:11756401
+reinstalled	install ok installed 0.1.0~r144.2.3846d5d-1	inactive/disabled	inactive/disabled	inactive/disabled	191:11756401
+cold-reinstalled	install ok installed 0.1.0~r144.2.3846d5d-1	inactive/disabled	inactive/disabled	inactive/disabled	191:11756401

@@ -1,0 +1,500 @@
+{
+  "before": {
+    "rootInode": 11756401,
+    "rootDevice": 191,
+    "files": {
+      "/etc/machine-id": [
+        11756434,
+        33152,
+        501,
+        20,
+        "3a40250e7739892d310e5d53c6d807abfc24d0daf77f880133312dad4b9abba2"
+      ],
+      "/var/lib/kura-management-agent-admin/initialization.json": [
+        11756654,
+        33152,
+        0,
+        0,
+        "5ad5e354051b74c008dcd64c65e9e807b22f476a2b3ffe38aa5acc16a68c4ffc"
+      ],
+      "/etc/kura-management-agent-runtime/agent.env": [
+        11756645,
+        33152,
+        0,
+        0,
+        "ecd4ffda8e13e5f4dec6fadb16b4b22d32985151564ab9639dde6d622814e313"
+      ],
+      "/var/lib/kura-management-agent-runtime/results.sqlite.plan-key": [
+        11756652,
+        33152,
+        996,
+        995,
+        "2aa8dfd39ff66b540419194eeddc9c77185377d4b64bfe4c15ae50bc9fb6bb7b"
+      ],
+      "/var/lib/kura-management-agent-runtime/remote-management.json": [
+        11756687,
+        33152,
+        996,
+        995,
+        "fe006146ca8879f4669d89d090f1907a38e5cb14d7d26a76efc8d349e5b66a7c"
+      ]
+    },
+    "services": {
+      "kura-management-nm-observer.socket": {
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "listening",
+        "UnitFileState": "enabled",
+        "InvocationID": "2917cf6a421143ff9eda3940d3ffba07"
+      },
+      "kura-management-nm-writer.socket": {
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "listening",
+        "UnitFileState": "enabled",
+        "InvocationID": "25666dfa8c2a4f47b79d0ed6cd2e218e"
+      },
+      "kura-management-nm-firewall-boot.service": {
+        "MainPID": "0",
+        "LoadState": "loaded",
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "UnitFileState": "enabled",
+        "InvocationID": ""
+      },
+      "kura-management-agent-v2.service": {
+        "MainPID": "329",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running",
+        "UnitFileState": "enabled",
+        "InvocationID": "00fcbd3399564d7882d810df3842bcdf"
+      },
+      "NetworkManager.service": {
+        "MainPID": "69",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running",
+        "UnitFileState": "enabled",
+        "InvocationID": "c7d7bd12bf324ee8b1ed0dc4af1c56f8"
+      }
+    },
+    "pkg": "install ok installed 0.1.0~r144.2.3846d5d-1",
+    "agentPkg": "install ok installed 0.1.0~r144.2.3846d5d-1"
+  },
+  "disabled-before-unlink": {
+    "rootInode": 11756401,
+    "rootDevice": 191,
+    "files": {
+      "/etc/machine-id": [
+        11756434,
+        33152,
+        501,
+        20,
+        "3a40250e7739892d310e5d53c6d807abfc24d0daf77f880133312dad4b9abba2"
+      ],
+      "/var/lib/kura-management-agent-admin/initialization.json": [
+        11756654,
+        33152,
+        0,
+        0,
+        "5ad5e354051b74c008dcd64c65e9e807b22f476a2b3ffe38aa5acc16a68c4ffc"
+      ],
+      "/etc/kura-management-agent-runtime/agent.env": [
+        11756645,
+        33152,
+        0,
+        0,
+        "ecd4ffda8e13e5f4dec6fadb16b4b22d32985151564ab9639dde6d622814e313"
+      ],
+      "/var/lib/kura-management-agent-runtime/results.sqlite.plan-key": [
+        11756652,
+        33152,
+        996,
+        995,
+        "2aa8dfd39ff66b540419194eeddc9c77185377d4b64bfe4c15ae50bc9fb6bb7b"
+      ],
+      "/var/lib/kura-management-agent-runtime/remote-management.json": [
+        11756687,
+        33152,
+        996,
+        995,
+        "fe006146ca8879f4669d89d090f1907a38e5cb14d7d26a76efc8d349e5b66a7c"
+      ]
+    },
+    "services": {
+      "kura-management-nm-observer.socket": {
+        "LoadState": "loaded",
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "UnitFileState": "disabled",
+        "InvocationID": ""
+      },
+      "kura-management-nm-writer.socket": {
+        "LoadState": "loaded",
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "UnitFileState": "disabled",
+        "InvocationID": ""
+      },
+      "kura-management-nm-firewall-boot.service": {
+        "MainPID": "0",
+        "LoadState": "loaded",
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "UnitFileState": "disabled",
+        "InvocationID": ""
+      },
+      "kura-management-agent-v2.service": {
+        "MainPID": "329",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running",
+        "UnitFileState": "enabled",
+        "InvocationID": "00fcbd3399564d7882d810df3842bcdf"
+      },
+      "NetworkManager.service": {
+        "MainPID": "69",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running",
+        "UnitFileState": "enabled",
+        "InvocationID": "c7d7bd12bf324ee8b1ed0dc4af1c56f8"
+      }
+    },
+    "pkg": "deinstall ok half-configured 0.1.0~r144.2.3846d5d-1",
+    "agentPkg": "install ok installed 0.1.0~r144.2.3846d5d-1"
+  },
+  "after-interrupt": {
+    "rootInode": 11756401,
+    "rootDevice": 191,
+    "files": {
+      "/etc/machine-id": [
+        11756434,
+        33152,
+        501,
+        20,
+        "3a40250e7739892d310e5d53c6d807abfc24d0daf77f880133312dad4b9abba2"
+      ],
+      "/var/lib/kura-management-agent-admin/initialization.json": [
+        11756654,
+        33152,
+        0,
+        0,
+        "5ad5e354051b74c008dcd64c65e9e807b22f476a2b3ffe38aa5acc16a68c4ffc"
+      ],
+      "/etc/kura-management-agent-runtime/agent.env": [
+        11756645,
+        33152,
+        0,
+        0,
+        "ecd4ffda8e13e5f4dec6fadb16b4b22d32985151564ab9639dde6d622814e313"
+      ],
+      "/var/lib/kura-management-agent-runtime/results.sqlite.plan-key": [
+        11756652,
+        33152,
+        996,
+        995,
+        "2aa8dfd39ff66b540419194eeddc9c77185377d4b64bfe4c15ae50bc9fb6bb7b"
+      ],
+      "/var/lib/kura-management-agent-runtime/remote-management.json": [
+        11756687,
+        33152,
+        996,
+        995,
+        "fe006146ca8879f4669d89d090f1907a38e5cb14d7d26a76efc8d349e5b66a7c"
+      ]
+    },
+    "services": {
+      "kura-management-nm-observer.socket": {
+        "LoadState": "loaded",
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "UnitFileState": "disabled",
+        "InvocationID": ""
+      },
+      "kura-management-nm-writer.socket": {
+        "LoadState": "loaded",
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "UnitFileState": "disabled",
+        "InvocationID": ""
+      },
+      "kura-management-nm-firewall-boot.service": {
+        "MainPID": "0",
+        "LoadState": "loaded",
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "UnitFileState": "disabled",
+        "InvocationID": ""
+      },
+      "kura-management-agent-v2.service": {
+        "MainPID": "329",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running",
+        "UnitFileState": "enabled",
+        "InvocationID": "00fcbd3399564d7882d810df3842bcdf"
+      },
+      "NetworkManager.service": {
+        "MainPID": "69",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running",
+        "UnitFileState": "enabled",
+        "InvocationID": "c7d7bd12bf324ee8b1ed0dc4af1c56f8"
+      }
+    },
+    "pkg": "deinstall ok half-configured 0.1.0~r144.2.3846d5d-1",
+    "agentPkg": "install ok installed 0.1.0~r144.2.3846d5d-1"
+  },
+  "cold": {
+    "rootInode": 11756401,
+    "rootDevice": 191,
+    "files": {
+      "/etc/machine-id": [
+        11756434,
+        33152,
+        501,
+        20,
+        "3a40250e7739892d310e5d53c6d807abfc24d0daf77f880133312dad4b9abba2"
+      ],
+      "/var/lib/kura-management-agent-admin/initialization.json": [
+        11756654,
+        33152,
+        0,
+        0,
+        "5ad5e354051b74c008dcd64c65e9e807b22f476a2b3ffe38aa5acc16a68c4ffc"
+      ],
+      "/etc/kura-management-agent-runtime/agent.env": [
+        11756645,
+        33152,
+        0,
+        0,
+        "ecd4ffda8e13e5f4dec6fadb16b4b22d32985151564ab9639dde6d622814e313"
+      ],
+      "/var/lib/kura-management-agent-runtime/results.sqlite.plan-key": [
+        11756652,
+        33152,
+        996,
+        995,
+        "2aa8dfd39ff66b540419194eeddc9c77185377d4b64bfe4c15ae50bc9fb6bb7b"
+      ],
+      "/var/lib/kura-management-agent-runtime/remote-management.json": [
+        11756687,
+        33152,
+        996,
+        995,
+        "fe006146ca8879f4669d89d090f1907a38e5cb14d7d26a76efc8d349e5b66a7c"
+      ]
+    },
+    "services": {
+      "kura-management-nm-observer.socket": {
+        "LoadState": "loaded",
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "UnitFileState": "disabled",
+        "InvocationID": ""
+      },
+      "kura-management-nm-writer.socket": {
+        "LoadState": "loaded",
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "UnitFileState": "disabled",
+        "InvocationID": ""
+      },
+      "kura-management-nm-firewall-boot.service": {
+        "MainPID": "0",
+        "LoadState": "loaded",
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "UnitFileState": "disabled",
+        "InvocationID": ""
+      },
+      "kura-management-agent-v2.service": {
+        "MainPID": "172",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running",
+        "UnitFileState": "enabled",
+        "InvocationID": "4a367e90bac94540ae5a181106c939ad"
+      },
+      "NetworkManager.service": {
+        "MainPID": "62",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running",
+        "UnitFileState": "enabled",
+        "InvocationID": "8771a5575fdb49d98ea767fadb382d26"
+      }
+    },
+    "pkg": "deinstall ok half-configured 0.1.0~r144.2.3846d5d-1",
+    "agentPkg": "install ok installed 0.1.0~r144.2.3846d5d-1"
+  },
+  "reinstalled": {
+    "rootInode": 11756401,
+    "rootDevice": 191,
+    "files": {
+      "/etc/machine-id": [
+        11756434,
+        33152,
+        501,
+        20,
+        "3a40250e7739892d310e5d53c6d807abfc24d0daf77f880133312dad4b9abba2"
+      ],
+      "/var/lib/kura-management-agent-admin/initialization.json": [
+        11756654,
+        33152,
+        0,
+        0,
+        "5ad5e354051b74c008dcd64c65e9e807b22f476a2b3ffe38aa5acc16a68c4ffc"
+      ],
+      "/etc/kura-management-agent-runtime/agent.env": [
+        11756645,
+        33152,
+        0,
+        0,
+        "ecd4ffda8e13e5f4dec6fadb16b4b22d32985151564ab9639dde6d622814e313"
+      ],
+      "/var/lib/kura-management-agent-runtime/results.sqlite.plan-key": [
+        11756652,
+        33152,
+        996,
+        995,
+        "2aa8dfd39ff66b540419194eeddc9c77185377d4b64bfe4c15ae50bc9fb6bb7b"
+      ],
+      "/var/lib/kura-management-agent-runtime/remote-management.json": [
+        11756687,
+        33152,
+        996,
+        995,
+        "fe006146ca8879f4669d89d090f1907a38e5cb14d7d26a76efc8d349e5b66a7c"
+      ]
+    },
+    "services": {
+      "kura-management-nm-observer.socket": {
+        "LoadState": "loaded",
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "UnitFileState": "disabled",
+        "InvocationID": ""
+      },
+      "kura-management-nm-writer.socket": {
+        "LoadState": "loaded",
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "UnitFileState": "disabled",
+        "InvocationID": ""
+      },
+      "kura-management-nm-firewall-boot.service": {
+        "MainPID": "0",
+        "LoadState": "loaded",
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "UnitFileState": "disabled",
+        "InvocationID": ""
+      },
+      "kura-management-agent-v2.service": {
+        "MainPID": "172",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running",
+        "UnitFileState": "enabled",
+        "InvocationID": "4a367e90bac94540ae5a181106c939ad"
+      },
+      "NetworkManager.service": {
+        "MainPID": "62",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running",
+        "UnitFileState": "enabled",
+        "InvocationID": "8771a5575fdb49d98ea767fadb382d26"
+      }
+    },
+    "pkg": "install ok installed 0.1.0~r144.2.3846d5d-1",
+    "agentPkg": "install ok installed 0.1.0~r144.2.3846d5d-1"
+  },
+  "cold-reinstalled": {
+    "rootInode": 11756401,
+    "rootDevice": 191,
+    "files": {
+      "/etc/machine-id": [
+        11756434,
+        33152,
+        501,
+        20,
+        "3a40250e7739892d310e5d53c6d807abfc24d0daf77f880133312dad4b9abba2"
+      ],
+      "/var/lib/kura-management-agent-admin/initialization.json": [
+        11756654,
+        33152,
+        0,
+        0,
+        "5ad5e354051b74c008dcd64c65e9e807b22f476a2b3ffe38aa5acc16a68c4ffc"
+      ],
+      "/etc/kura-management-agent-runtime/agent.env": [
+        11756645,
+        33152,
+        0,
+        0,
+        "ecd4ffda8e13e5f4dec6fadb16b4b22d32985151564ab9639dde6d622814e313"
+      ],
+      "/var/lib/kura-management-agent-runtime/results.sqlite.plan-key": [
+        11756652,
+        33152,
+        996,
+        995,
+        "2aa8dfd39ff66b540419194eeddc9c77185377d4b64bfe4c15ae50bc9fb6bb7b"
+      ],
+      "/var/lib/kura-management-agent-runtime/remote-management.json": [
+        11756687,
+        33152,
+        996,
+        995,
+        "fe006146ca8879f4669d89d090f1907a38e5cb14d7d26a76efc8d349e5b66a7c"
+      ]
+    },
+    "services": {
+      "kura-management-nm-observer.socket": {
+        "LoadState": "loaded",
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "UnitFileState": "disabled",
+        "InvocationID": ""
+      },
+      "kura-management-nm-writer.socket": {
+        "LoadState": "loaded",
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "UnitFileState": "disabled",
+        "InvocationID": ""
+      },
+      "kura-management-nm-firewall-boot.service": {
+        "MainPID": "0",
+        "LoadState": "loaded",
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "UnitFileState": "disabled",
+        "InvocationID": ""
+      },
+      "kura-management-agent-v2.service": {
+        "MainPID": "172",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running",
+        "UnitFileState": "enabled",
+        "InvocationID": "eca1c5b253e54bf3828f703dbfeed541"
+      },
+      "NetworkManager.service": {
+        "MainPID": "64",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running",
+        "UnitFileState": "enabled",
+        "InvocationID": "63f9787480a348d3aa0f6b892a764ec9"
+      }
+    },
+    "pkg": "install ok installed 0.1.0~r144.2.3846d5d-1",
+    "agentPkg": "install ok installed 0.1.0~r144.2.3846d5d-1"
+  }
+}
