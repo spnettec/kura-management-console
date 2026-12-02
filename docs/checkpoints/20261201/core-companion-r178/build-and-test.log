@@ -1,0 +1,20 @@
+support 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  7.277 s
+api 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  2.781 s
+networking-build 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  6.083 s
+agent-companion-regression-first 1
+    raise RuntimeError('Original Root-paired retained inspector program differs')
+RuntimeError: Original Root-paired retained inspector program differs
+Ran 11 tests in 4.172s
+FAILED (errors=1)
+agent-companion-regression 0
+Ran 11 tests in 4.466s
+OK
+agent-transport-regression 0
+Ran 25 tests in 29.575s
+OK

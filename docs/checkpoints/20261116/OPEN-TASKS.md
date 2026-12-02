@@ -1,3 +1,7 @@
+## 2026-12-03 R178 Core 与 Networking 正式配套和原 R017 激活
+
+父项 #3、#9、#12，关联 #4、#5。当前 Core 与新 Networking 正式档案在新独立 Root 配套登记。仅 Core 已配置时原号完成拒绝，两包妥后按原号发布，peer、材料读取和远程开关三份原授权 READY。原 R017 号经实际 Cockpit 显式激活，合法 Main、非 root Agent、原 H2 业务和 273 件载荷通过。待验边界与故障原件见证据，完整仍为 3/12。[R178](../20261201/core-companion-r178/README.md)
+
 ## 2026-12-03 R177 SQLCipher 原生发行与 R017 加密业务保全
 
 父项 #9，关联 #3、#4、#12。恢复 125 项 H2 与 SQLite provider 回归所需的共同测试合同。修复 SQLCipher DP 原生声明及正式 Core 的私有框架缓存。实际 JVM 保持 /tmp noexec，按制品摘要加载 JNI。用当前 Core 与 Agent 的新授权现场通过 GWT DP 安装、R017 原号停启、Deployment 和原生库独立 purge、重装及原加密业务读回。原现场的直接换版为旧 peer scope 拒绝，无 R017 派发。历史 v1、其余组合和最新候选四机继续待验，完整 3/12。[R177](../20261201/r017-sqlcipher-r177/README.md)
