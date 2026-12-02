@@ -28,3 +28,5 @@ Core 由 9f73769 解包升级到 ee09d81，dpkg 进入 iU。原 framework 在暂
 第一次 Docker stop 结束码 137，OOM 为 false。用同一容器重新启动 systemd 后，实测 Root、machine-id 摘要、目录 inode、两份围栏的 inode、ctime、内容、安装状态均连续。容器共享内核的 boot ID 保持原值。最后通过 systemd poweroff 停机，退出码 0。原 R21 与 R35 运行集保持，Parallels 全程未开机。清除本轮已核实无消费者的包构建 target，保留正式 DEB、失败现场、私有缓存及原 R133 的前后两套证据。[第一次停止](first-stop.log) · [重启实测](restart.log) · [最后停机](systemd-off.log) · [目录及宿主空间实测](cleanup.tsv)
 
 下一轮在独立测试 VM 上生成自己的接管号、NM 事务、验证快照和暂存号，用真实写者复核升级、退役、交还发布、中断续接及合法 Main 冷启。R37 关机源快照已只读核对。[后续基线身份](next-base-readonly.json)
+
+R139 已从该源快照建立独立链接克隆 4497cfca-66e2-4da5-a41f-906f6d3d770d，在完全关机状态还原新克隆自己的快照 c70fbf12-5899-4fb6-ac2e-e1e895810693。已核对前代四份包和后继 Core 的 SHA，准备了新的接入密钥。克隆保持关机，尚未签发网关身份或执行实机操作。[克隆与快照](next-clone-verified.json) · [运行集复核](next-clone-parked.log)
