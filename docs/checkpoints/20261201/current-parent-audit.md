@@ -78,3 +78,5 @@ R101 在独立 Ubuntu ARM64 Parallels 核证原协调器的真实 D-Bus 持久�
 R102 完成原系统变更锁的协调器回归、正式 ARM64 包和隔离实机复验。正向确认与回滚通过，换锁拒绝在实际 NetworkManager 中未产生检查点，保留原号未决日志。正式非 root 写入 broker、Kura 委托及 R017 继续待验，完整通过仍为 3/12。[R102](nm-lock-r102/README.md)
 
 R103 验证 Linux 内核锁证据和 Unix socket 跨进程交接。接收方凭原描述符复核独占锁，单独打开同一 inode 被拒绝。跨 UID 试验确认检查所需信息可从收到的描述符读取。正式 broker 派发及授权仍待接通，完整通过仍为 3/12。[R103](nm-lock-handoff-r103/README.md)
+
+R104 实装独立 writer socket 和非 root Agent 的原锁交接及原接管审查。竞争拒绝、直接访问拒绝、配套包移除重装、实机未授权保持通过。实际 Kura 接管正向、类型化后端派发、真实 NAT 及 R017 仍待验，完整通过 3/12。[R104](nm-writer-review-r104/README.md)

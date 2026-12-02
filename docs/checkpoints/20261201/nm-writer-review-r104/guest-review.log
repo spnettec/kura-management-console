@@ -1,0 +1,82 @@
+{"error": "UNSUPPORTED"}
+writer socket root:kura-management-agent 660 socket
+FragmentPath=/usr/lib/systemd/system/kura-management-nm-writer.socket
+DropInPaths=
+{"result": {"lockVerified": true, "ownership": "ABSENT", "schemaVersion": 1, "writeEnabled": false}}
+{"sameLockBusy": {"error": "CONFLICT"}, "afterRelease": {"result": {"lockVerified": true, "ownership": "ABSENT", "schemaVersion": 1, "writeEnabled": false}}}
+{"directCaller": "refused"}
+{"directCaller": "refused"}
+agent lock kura-management-agent:kura-management 600 regular empty file 2884749
+(Reading database… 151883 files and directories currently installed.)
+Removing kura-management-nm-observer (0.1.0~r104.1.644d860-1)…
+{"error": "UNSUPPORTED"}
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Solving dependencies...
+The following packages were automatically installed and are no longer required:
+  linux-headers-7.0.0-30 linux-headers-7.0.0-30-generic
+  linux-image-unsigned-7.0.0-30-generic
+  linux-main-modules-zfs-7.0.0-30-generic linux-modules-7.0.0-30-generic
+  linux-tools-7.0.0-30 linux-tools-7.0.0-30-generic
+Use 'sudo apt autoremove' to remove them.
+The following NEW packages will be installed:
+  kura-management-nm-observer
+0 upgraded, 1 newly installed, 0 to remove and 51 not upgraded.
+Need to get 0 B/1,728 B of archives.
+After this operation, 0 B of additional disk space will be used.
+Get:1 /srv/yofc-r104/observer.deb kura-management-nm-observer all 0.1.0~r104.1.644d860-1 [1,728 B]
+debconf: unable to initialize frontend: Dialog
+debconf: (Dialog frontend will not work on a dumb terminal, an emacs shell buffer, or without a controlling terminal.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+debconf: unable to initialize frontend: Teletype
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Noninteractive
+Selecting previously unselected package kura-management-nm-observer.
+(Reading database…
+(Reading database… 5%
+(Reading database… 10%
+(Reading database… 15%
+(Reading database… 20%
+(Reading database… 25%
+(Reading database… 30%
+(Reading database… 35%
+(Reading database… 40%
+(Reading database… 45%
+(Reading database… 50%
+(Reading database… 55%
+(Reading database… 60%
+(Reading database… 65%
+(Reading database… 70%
+(Reading database… 75%
+(Reading database… 80%
+(Reading database… 85%
+(Reading database… 90%
+(Reading database… 95%
+(Reading database… 100%
+(Reading database… 151879 files and directories currently installed.)
+Preparing to unpack /srv/yofc-r104/observer.deb…
+Unpacking kura-management-nm-observer (0.1.0~r104.1.644d860-1)…
+Setting up kura-management-nm-observer (0.1.0~r104.1.644d860-1)…
+debconf: unable to initialize frontend: Dialog
+debconf: (Dialog frontend will not work on a dumb terminal, an emacs shell buffer, or without a controlling terminal.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+debconf: unable to initialize frontend: Teletype
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Noninteractive
+
+Running kernel seems to be up-to-date (ABI upgrades are not detected).
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
