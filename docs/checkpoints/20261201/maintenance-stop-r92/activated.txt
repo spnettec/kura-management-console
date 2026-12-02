@@ -1,0 +1,21 @@
+{"activationIntent": {"bootId": "11c5bc39-efe7-4915-bbaa-0b7c4033238a", "stopReceiptSha256": "2662653121ba29447299eb3611b3effcccd029316439fc0093e9233ce54b8af0", "units": ["kura-management-agent-enrollment.socket", "kura-management-enrollment-reader.socket", "kura.service", "kura-management-agent-v2.service"]}, "activationReceipt": {"intentSha256": "1e1682dc0e3f484e98b853fac9bb73cb3b9bab63ecf29bccf0409942c9297b3f", "returnCode": 0}, "authorizationId": "56ecc7cc-d670-429b-87df-770581f9282e", "operationId": "a79ff945-6b73-4be0-957e-04df5463e86d", "schemaVersion": 1, "stopIntent": {"reviewSha256": "39748d4fb85fdf94116228e5e202991aff9d8cadfd770d9e97a2f290b0026349", "scope": {"bootId": "11c5bc39-efe7-4915-bbaa-0b7c4033238a", "initializationId": "d2a3820e-1a51-47d4-a592-64dade6ecec5", "machineSha256": "db461a33ded8ffc2d813057c83b85c3f462e4c776ee5c73774b1a15acfe0ede1", "root": [170, 257], "sourceSha256": "278869f96a12ac9aa3de677cfa16da51efd7ef0e351fc69dc26b9421c531607f"}, "units": ["kura-management-agent-enrollment.socket", "kura-management-enrollment-reader.socket", "kura.service", "kura-management-agent-v2.service"]}, "stopReceipt": {"intentSha256": "d7d0ad0ad52b67f21bbaca9382eb83753a875fd07b9b760e0b03716e3ae3f0fc", "returnCode": 0}}
+{"schemaVersion": 1, "profile": "native-nonroot-v1", "initializationId": "d2a3820e-1a51-47d4-a592-64dade6ecec5", "sourceManifestSha256": "278869f96a12ac9aa3de677cfa16da51efd7ef0e351fc69dc26b9421c531607f", "nativeUid": 499, "controlGid": 989, "permission": "GRANTED", "requestId": "56ecc7cc-d670-429b-87df-770581f9282e", "readiness": "READY", "services": [{"unit": "kura.service", "state": "active", "pid": 19109, "connections": null, "jobPending": false}, {"unit": "kura-management-agent-v2.service", "state": "active", "pid": 19102, "connections": null, "jobPending": false}, {"unit": "kura-management-agent-enrollment.socket", "state": "active", "pid": null, "connections": 0, "jobPending": false}, {"unit": "kura-management-enrollment-reader.socket", "state": "active", "pid": null, "connections": 0, "jobPending": false}, {"unit": "kura-management-agent.service", "state": "inactive", "pid": 0, "connections": null, "jobPending": false}], "allStopped": false}
+null
+MainPID=19109
+Id=kura.service
+ActiveState=active
+UnitFileState=enabled
+MainPID=19102
+Id=kura-management-agent-v2.service
+ActiveState=active
+UnitFileState=disabled
+Id=kura-management-agent-enrollment.socket
+ActiveState=active
+UnitFileState=enabled
+Id=kura-management-enrollment-reader.socket
+ActiveState=active
+UnitFileState=enabled
+/usr/lib/jvm/java-21-openjdk-arm64/bin/java
+/run/kura-key-service/writers/lease.lock
+ac5ec79f992d28f4121455f2f685d71fe2535cf3efe9a1a26204a6e0dd11a6d9 results.sqlite
+af47e9a69c0135c79d66a91202cc5b005797e5a66e1671e0145be78c54a7a8ef remote-management.json
