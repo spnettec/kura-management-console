@@ -1,0 +1,22 @@
+OLD [('committed', '2'), ('rejected', '0'), ('duplicate', '0'), ('partial', '1')]
+PLAN 1 committed op-c911e2ce-6467-49a3-a07c-c893ec175766 Success INFO 1
+PLAN 1 same-value-commit op-deea8ecc-8503-440e-9ff3-f938960deb02 Success INFO 1
+PLAN 1 empty op-2730a95b-e791-4c78-b2ba-879cef8b9470 Failure WARN 0
+PLAN 1 rejected op-8ac53634-aa1f-420c-af55-76f262b3cfe5 Failure WARN 0
+PLAN 1 duplicate op-c911e2ce-6467-49a3-a07c-c893ec175766 Failure WARN 0
+PLAN 1 partial op-e52573dc-c712-4c89-99ff-68b38baff44a Failure WARN 0
+PLAN 2 committed op-04a38fa8-ba5b-4199-9add-72d35874ca05 Success INFO 1
+PLAN 2 same-value-commit op-b7602444-7cf0-46ff-90f9-fc4ac396b366 Success INFO 1
+PLAN 2 empty op-91cade8a-4eaf-4c64-a5f4-242a8322fdb8 Failure WARN 0
+PLAN 2 rejected op-53062fdd-2733-4b21-a2bc-d38de55ea9f3 Failure WARN 0
+PLAN 2 duplicate op-04a38fa8-ba5b-4199-9add-72d35874ca05 Failure WARN 0
+PLAN 2 partial op-bda22136-db01-4ad9-8ed1-902759afbd18 Failure WARN 0
+ARCHIVED 1 14 files from original journal
+ARCHIVED 2 14 files from original journal
+DEB kura-management-ui_3.0.0+api2~git20261202185351.7880866-1_all.deb b8d596eb0ab4ecca17af549aa2b657b37ef7fc380df8c76ca810f4b9e133d63d
+MEMBER opt/eclipse/kura/siblings/management-ui/6s/org.eclipse.kura.web2_3.0.0-SNAPSHOT.jar b82e9e3fc1ef3fb18100db07f6ccca266a02a54cfc095d87e060298a8bf6c125
+DEB kura_6.0.0+api2~git20261202185258.7cbf79b-1_arm64.deb d9b72cf3ef94628c61fa792d120d7dbee3e60ae2a74bc109ed00d8d19020bea9
+MEMBER opt/eclipse/kura_6.0.0-SNAPSHOT_linux/libexec/key-recovery/lib/org.eclipse.kura.api-3.0.0-SNAPSHOT.jar 3f80ba26c26a3761cdf660f35dec9815fa79a76649dc0593d5ec04834b076072
+MEMBER opt/eclipse/kura_6.0.0-SNAPSHOT_linux/libexec/key-recovery/lib/org.eclipse.kura.core.configuration-3.0.0-SNAPSHOT.jar 1adf32f6d02f832944db4de3b3c8bc2efac533c7a1bbc9e83ddac5733e6fd29f
+MEMBER opt/eclipse/kura_6.0.0-SNAPSHOT_linux/plugins/3s/org.eclipse.kura.api-3.0.0-SNAPSHOT.jar 3f80ba26c26a3761cdf660f35dec9815fa79a76649dc0593d5ec04834b076072
+MEMBER opt/eclipse/kura_6.0.0-SNAPSHOT_linux/plugins/4s/org.eclipse.kura.core.configuration-3.0.0-SNAPSHOT.jar 1adf32f6d02f832944db4de3b3c8bc2efac533c7a1bbc9e83ddac5733e6fd29f

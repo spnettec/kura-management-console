@@ -1,0 +1,4 @@
+<Configuration>
+  <Appenders><Console name="audit"><PatternLayout pattern="AUDIT %level %m%n"/></Console></Appenders>
+  <Loggers><Logger name="AuditLogger" level="info" additivity="false"><AppenderRef ref="audit"/></Logger><Root level="off"/></Loggers>
+</Configuration>

@@ -158,3 +158,5 @@ R148 为父项 #4 补齐真实 WireAsset 读写和 PreparedRead 释放证据。R
 R151 完成 Wires 脚本源码归属修正。Core 提供 WireScriptEngine，Wires 删除原实现。399 项 Wires 测试通过，Debian ARM64 验证旧 Core 准入、配对升级、移除、独立 purge、重装，以及两个 Wires 组件实际使用 Core 执行脚本。父项 #4/#12 增量，完整 3/12。[R151](wires-script-source-r151/README.md)
 
 R149 以 R151 正式 Core 和 R144b Agent 桥接验证了配置 API 1.2、1.8、1.9 的最低导入、热刷新、回退和同存储冷启动。两名未注册 writer 的事件来源均为 CM，写入值与计数跨换代保存。业务归属和具名计划审计待验。完整 3/12。[R149](config-api-floor-r149/README.md)
+
+R152 修复具名配置计划成功重复通知、部分写入 UNKNOWN 提前通知，以及 GWT 轮询漏掉其他会话变更。六种调用均已核对原号审计及回执，正式 Core/GWT 同 Root 后继升级通过，五处已装载荷摘要一致。完整 3/12。[R152](recorded-plan-audit-r152/README.md)

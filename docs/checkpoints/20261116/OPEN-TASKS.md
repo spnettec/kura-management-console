@@ -5045,3 +5045,5 @@ R148 以正式 Core、当前 Wires 和 OPC UA 包走通两条真实 WireAdmin �
 R151 取代 R148 中 Wires 重复发布 script-provider 的安排。脚本引擎源码和发行载荷归 Core 独有，Wires Filter/Conditional 直接复用。ARM64 包升级、旧包清理及单独移除后的 Core 脚本校验均有实测。完整 3/12，R149 与网关门禁继续。[R151](../20261201/wires-script-source-r151/README.md)
 
 R149 补齐三版配置 API 的反向准入、热刷新及冷启动证据，装机 API、配置和桥接字节与正式输入一致。父项 #4 原组 7 的具名计划审计、未注册所有者授权移交和整机混版门禁继续。完整 3/12。[R149](../20261201/config-api-floor-r149/README.md)
+
+R152 为父项 #4/#12 补充具名计划审计、会话事件及 Core/GWT 正式升级证据。提交 7cbf79b3dc 与 7880866，原号 UNKNOWN 保留，已关机。未注册所有者授权、正式 Main 双浏览器以及其他父项继续。完整 3/12。[R152](../20261201/recorded-plan-audit-r152/README.md)

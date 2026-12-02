@@ -1,0 +1,10 @@
+plan committed session events=2
+plan rejected session events=0
+plan duplicate session events=0
+plan partial session events=1
+plan committed session events=2
+plan rejected session events=0
+plan duplicate session events=0
+plan partial session events=1
+org.opentest4j.AssertionFailedError: committed ==> expected: <1> but was: <2>
+org.opentest4j.AssertionFailedError: expected: <[first, third]> but was: <[third]>
