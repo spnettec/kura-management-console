@@ -107,10 +107,10 @@
     let pendingImport=null;
     const bundleLabels={
       zh:{help:'核对网关、登记指纹和本机运行状态，再确认停机。导入完成后可单独启动 Agent。',confirm:'我已核对登记信息，同意停止当前 Agent（必选）。',stop:'确认并停止 Agent',start:'启动 Agent',
-        cannotStop:'当前状态不允许停机', remote:'远程通道',off:'关闭',on:'开启',runs:'执行记录',transactions:'事务已核定',noRuns:'无',missing:'未核定',
+        cannotStop:'当前状态不允许停机', remote:'远程通道',off:'关闭',on:'开启',runs:'执行记录',transactions:'事务已核定',noRuns:'无',missing:'未核定',stopChanged:'当前停机状态未核实',
         STOPPED:'原停机回执已核实',IMPORTED:'身份导入完成',IMPORT_PENDING:'导入待同号续接',ACTIVATED:'Agent 已启动',UNKNOWN:'结果未核实，请按原号核对'},
       en:{help:'Review the gateway, registered fingerprint and local state before confirming the stop. Start the agent separately after import.',confirm:'I verified the registration and approve stopping this agent (required).',stop:'Confirm and stop agent',start:'Start agent',
-        cannotStop:'The current state does not permit a stop',remote:'Remote channel',off:'off',on:'on',runs:'Execution journal',transactions:'Transactions verified',noRuns:'empty',missing:'unverified',
+        cannotStop:'The current state does not permit a stop',remote:'Remote channel',off:'off',on:'on',runs:'Execution journal',transactions:'Transactions verified',noRuns:'empty',missing:'unverified',stopChanged:'The current stopped state could not be verified',
         STOPPED:'Original stop verified',IMPORTED:'Identity imported',IMPORT_PENDING:'Resume the original import',ACTIVATED:'Agent started',UNKNOWN:'Outcome unverified. Inspect the original operation.'}
     };
     function buttons() {
@@ -334,8 +334,10 @@
       managedBundle=record;
       const label=bundleLabels[getLanguage()];
       if (record.state==='IMPORT_PENDING' && record.currentStopped) pendingImport=record.operationId;
+      const stopChanged=['STOPPED','IMPORT_PENDING','IMPORTED'].includes(record.state) && !record.currentStopped;
       $('bundleResult').textContent=[label[record.state],record.bundle.gatewayId,record.bundle.endpoint,
-        record.operationId,record.importOperationId,'SHA-256 '+record.bundle.fingerprint].filter(Boolean).join(' · ');
+        record.operationId,record.importOperationId,'SHA-256 '+record.bundle.fingerprint,
+        stopChanged?label.stopChanged:null].filter(Boolean).join(' · ');
       buttons();
     }
     $('bundleInspect').addEventListener('click',()=>action(async()=>{
@@ -362,10 +364,11 @@
       reviewedBundle=value.review;
       const {bundle,remoteEnabled,executions,transactionsSettled,canStop}=value.review;
       const label=bundleLabels[getLanguage()];
-      const counts=Object.entries(executions).map(([state,count])=>`${state} ${count}`).join(', ');
+      const counts=executions===null?label.missing:
+        Object.entries(executions).map(([state,count])=>`${state} ${count}`).join(', ')||label.noRuns;
       $('bundleResult').textContent=[bundle.gatewayId,bundle.endpoint,'SHA-256 '+bundle.fingerprint,
-        'CA SHA-256 '+bundle.caFingerprint,label.remote+' '+(remoteEnabled?label.on:label.off),
-        label.runs+' '+(counts||label.noRuns),transactionsSettled?label.transactions:label.missing,
+        'CA SHA-256 '+bundle.caFingerprint,label.remote+' '+(remoteEnabled===null?label.missing:remoteEnabled?label.on:label.off),
+        label.runs+' '+counts,transactionsSettled?label.transactions:label.missing,
         canStop?null:label.cannotStop].filter(Boolean).join(' · ');
     }));
     $('bundleStopForm').addEventListener('submit',event=>{
