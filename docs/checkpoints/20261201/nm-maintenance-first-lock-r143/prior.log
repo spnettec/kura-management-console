@@ -1,0 +1,17 @@
+Selecting previously unselected package kura-management-agent.
+(Reading database ... 10685 files and directories currently installed.)
+Preparing to unpack /tmp/agent.deb ...
+Unpacking kura-management-agent (0.1.0~r137.1.b58b456-1) ...
+Setting up kura-management-agent (0.1.0~r137.1.b58b456-1) ...
+Native payload configured. Initialize with the original request ID; remote management remains disabled.
+install ok installed 0.1.0~r137.1.b58b456-1
+2a88a947b7af02c86d52a4b9354ed56b9a349bee61df2a3468d2a084c3b1d88c  /usr/bin/yofc-management-agent
+1c3a6f466ef3575319d4346b5c3eac479a736aa9eddf1291b8dba12775150431  /tmp/agent.deb
+exclusive held, no journal {"networkManager": "ABSENT", "nmOwnership": "ABSENT"}
+writer released {"networkManager": "ABSENT", "nmOwnership": "ABSENT"}
+root 191 11724258 lock 11724259
+Traceback (most recent call last):
+  File "/tmp/read.py", line 37, in <module>
+    assert held==same('UNVERIFIED'), 'maintenance inspection reported an empty state while the first writer held its lock'
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: maintenance inspection reported an empty state while the first writer held its lock
