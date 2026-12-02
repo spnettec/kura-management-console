@@ -1,0 +1,23 @@
+nat-fixture.jar: OK
+Connection 'r134-paired-source' (9790ff01-4380-43a3-8ef4-b72a96d3d932) successfully added.
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/3)
+Connection 'r134-isolated-wan' (a25354c2-1ebb-41df-8dd8-6c7d7c1dc1ea) successfully added.
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/5)
+Connection 'r134-isolated-wan-b' (e9af997b-ba88-4828-ad2c-e9565188a9f9) successfully added.
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/7)
+Temporary fixture bundle started 227
+ConfigurationService updated org.eclipse.kura.net.admin.NetworkConfigurationService
+Original revision d3161f59ba1782625a18a5c679f802cc50d44cb2f850677682d8f3767dc58aa3
+Current revision 763a357d9d1bce0ed297b16c8bce07a12bd5e802dd8ea2ec8855099f2d6662cf
+LAN enp0s6 automatic NAT true
+WAN enp0s7 enp0s8
+Temporary fixture bundle uninstalled 227
+fe68ecfd778b672cd8fccc6cc6479c6b4dbcd48f906860eab52d972afcd17386  evidence/legacy-before-roles.nft
+22468058b4f59a00c91814ea85f797a94d10c71ba87a2296f91b4cf03feab335  evidence/legacy-after-roles.nft
+Forwarding IPv4 1
+Actual configured legacy NAT before adoption
+-A postrouting-kura -o enp0s7 -j MASQUERADE
+-A postrouting-kura -o enp0s8 -j MASQUERADE
+lan enp0s6 edbbdec6-4018-41f5-98ef-02500040f993 192.0.2.10/24
+wan enp0s7 2af39c8f-44e1-4ef2-af0d-f83fd68c960b 198.51.100.10/24
+wan-b enp0s8 f4d432ef-a483-465e-b772-887ae86ddd23 203.0.113.10/24

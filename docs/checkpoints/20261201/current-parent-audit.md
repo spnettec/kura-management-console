@@ -126,3 +126,5 @@ R131 正式安装的 ARM64 Agent 沿 R130 原接管号核验退役后逆向批�
 R132 在原网关完成退役逆向正式派发、同号回执和同 Root 冷启。已确认的独立自动 NAT、43 条共享规则、原租约和退役围栏保持。补 #3、#5、#6、#12，完整 3/12。[正式实机回执](nm-native-inverse-r132/README.md)
 
 R133 已通过两处实际进程中断和沿原号、原 Root 冷核定。真实 Kura 活动 NM profile 上完成双 WAN 修改和归档。完整 3/12。[R133 证据](nm-native-interruption-r133/README.md)
+
+R134 增补退役逆向已记录派发、内核尚未接受时的实机中断。沿原号拒绝重发，冷启恢复已确认保护。R134 原 UNKNOWN 保留，后续交还和重新接管沿已完成逆向的独立现场继续。完整 3/12。[R134](nm-native-interruption-r134/README.md)

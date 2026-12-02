@@ -1,0 +1,11 @@
+Physical 192.0.2.10 profile edbbdec6-4018-41f5-98ef-02500040f993 checkpoints 0
+matrix-source {"sourceDigest": "77e26bf1f850da1ed77b256e507dfec1a915fcb050617f8b9f9151e5a2beb198", "writeEnabled": false}
+Physical 192.0.2.10 profile edbbdec6-4018-41f5-98ef-02500040f993 checkpoints 0
+Single-WAN proposal omitted an observed WAN and was rejected before checkpoint creation
+matrix-prepare {"candidateDigest": "d864c16935f7f28f3386856145aed7c0c3a4654fb87a5957bcc21fb74b68313b", "operationId": "f5a7b0ad-ed4c-451d-be5f-f51fb3266a7d", "state": "PREPARED", "writeEnabled": true}
+matrix-apply {"operationId": "f5a7b0ad-ed4c-451d-be5f-f51fb3266a7d", "state": "WAIT_CONFIRM"}
+Physical 192.0.2.12 profile edbbdec6-4018-41f5-98ef-02500040f993 checkpoints 1
+matrix-confirm {"operationId": "f5a7b0ad-ed4c-451d-be5f-f51fb3266a7d", "state": "COMMITTED"}
+Physical 192.0.2.12 profile edbbdec6-4018-41f5-98ef-02500040f993 checkpoints 0
+matrix-archive {}
+Archived matrix {"schemaVersion": 2, "pairs": [{"lan": "enp0s6", "wan": "enp0s7"}, {"lan": "enp0s6", "wan": "enp0s8"}]} receipt SHA-256 c7c8e410eabdb98117003caeaadd70a4fc8bd9bf3a74690fb2ad7ed3b149e158
