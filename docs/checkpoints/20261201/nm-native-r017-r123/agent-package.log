@@ -1,0 +1,11 @@
+Package: kura-management-agent
+Version: 0.1.0~r123.1.94aeae8-1
+Architecture: arm64
+54e02f8cf950f60c55f5173e3fb5d5dba9d085d4f95970bf8e295af155b28d8a  agent-deb/kura-management-agent_0.1.0~r123.1.94aeae8-1_arm64.deb
+126a6e84361e3553aeb9dbb02185f0657aba0470dccff83ad7d591d955448da8  agent-target/release/yofc-management-agent
+Package: kura-management-nm-observer
+Version: 0.1.0~r123.1.94aeae8-1
+Architecture: all
+Depends: kura-management-agent (= 0.1.0~r123.1.94aeae8-1), systemd, nftables
+  systemctl disable kura-management-nm-firewall-boot.service
+e57517d60b005e6216da5f028917fc83f8aa062d9ee75693396a643a534e019c  observer-deb/kura-management-nm-observer_0.1.0~r123.1.94aeae8-1_all.deb

@@ -1,0 +1,8 @@
+Physical 192.0.2.10 profile 7866e1be-312d-4368-86cc-1febc226bde5 checkpoints 0
+cold-persist-source {"sourceDigest": "8da96028cfac76de3671c94736678f8525492f4ec752007bdf555168f1be2365", "writeEnabled": false}
+cold-persist-prepare {"candidateDigest": "3d303a86f3ecf708681758607c1328f954b55a5f900b95d15063e33c2119b448", "operationId": "58b0220c-f37f-48fa-914b-a425bbe4cc86", "state": "PREPARED", "writeEnabled": true}
+cold-persist-apply {"operationId": "58b0220c-f37f-48fa-914b-a425bbe4cc86", "state": "WAIT_CONFIRM"}
+Physical 192.0.2.13 profile 7866e1be-312d-4368-86cc-1febc226bde5 checkpoints 1
+cold-persist-confirm {"operationId": "58b0220c-f37f-48fa-914b-a425bbe4cc86", "state": "COMMITTED"}
+Physical 192.0.2.13 profile 7866e1be-312d-4368-86cc-1febc226bde5 checkpoints 0
+cold-persist-archive {}

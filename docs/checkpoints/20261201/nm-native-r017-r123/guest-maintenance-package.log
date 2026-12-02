@@ -1,0 +1,7 @@
+maintenance-installer.deb: OK
+Package: kura-management-console-installer
+Version: 0.1.0~r94.1.eee5c87-1
+Architecture: all
+Depends: python3, systemd, postgresql-client, passwd, adduser, openssl, ca-certificates, util-linux, coreutils, cockpit-ws, cockpit-bridge, cockpit-system, sudo, xdg-utils, pkexec, python3-gi, gir1.2-gtk-3.0, dbus-user-session
+Reading package lists...
+05219f35224ba48b882f2ec3255c46f5a128ed0b399d967fdfda1707471a4262  /usr/lib/kura-management-console/installer.py

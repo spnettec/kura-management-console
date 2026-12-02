@@ -1,0 +1,18 @@
+/var/lib/kura-management-nm-writer 2050:2884963 0:0:700
+/var/lib/kura-management-nm-writer/system-change.lock 2050:2884967 0:984:600
+Physical 192.0.2.13 profile 7866e1be-312d-4368-86cc-1febc226bde5 checkpoints 0
+settled {"canStop": true, "active": null, "networkManager": "ABSENT", "nmOwnership": "SETTLED", "remoteEnabled": false, "reviewSha256": "49bd99efc4bc998cda76d5aae5d64bd8acee796b7599ea7227bb4443d9719fd9"}
+r017-source {"sourceDigest": "fd914828e6a1fc99f2ab93ca6221bb2110084a8e27c88e7dd0044388b7d176a8", "writeEnabled": false}
+r017-prepare {"candidateDigest": "a183fcdd074facc547cd3598e14ceb46dba9236f7dadd5b6a0d90cdec5a07299", "operationId": "97d2f88a-1bc0-4b63-a86b-73be48aa5777", "state": "PREPARED", "writeEnabled": true}
+r017-apply {"operationId": "97d2f88a-1bc0-4b63-a86b-73be48aa5777", "state": "WAIT_CONFIRM"}
+Physical 192.0.2.14 profile 7866e1be-312d-4368-86cc-1febc226bde5 checkpoints 1
+pending {"canStop": false, "active": null, "networkManager": "PENDING", "nmOwnership": "SETTLED", "remoteEnabled": false, "reviewSha256": "9cca7b1d1287b502534397602d3768824de8364303d237a9c2b3c4d471361846"}
+R017 stop settled 1 e93aa5fa-1ae7-4608-9210-c6013cbfd9ed Host installer action failed; inspect host service state and retain the original records.
+Physical 192.0.2.14 profile 7866e1be-312d-4368-86cc-1febc226bde5 checkpoints 1
+R017 stop pending 1 460c0bb9-b5fe-4ef6-bd2a-c4de5e7dce82 Host installer action failed; inspect host service state and retain the original records.
+Physical 192.0.2.14 profile 7866e1be-312d-4368-86cc-1febc226bde5 checkpoints 1
+r017-rollback {"operationId": "97d2f88a-1bc0-4b63-a86b-73be48aa5777", "state": "ROLLED_BACK"}
+Physical 192.0.2.13 profile 7866e1be-312d-4368-86cc-1febc226bde5 checkpoints 0
+r017-archive {}
+archived {"canStop": true, "active": null, "networkManager": "ABSENT", "nmOwnership": "SETTLED", "remoteEnabled": false, "reviewSha256": "49bd99efc4bc998cda76d5aae5d64bd8acee796b7599ea7227bb4443d9719fd9"}
+Stable service PIDs, execution store, remote decision and original intent across both R017 refusals
