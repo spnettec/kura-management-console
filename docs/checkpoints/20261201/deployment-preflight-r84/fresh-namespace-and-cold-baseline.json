@@ -1,0 +1,37 @@
+{
+  "parallels": {
+    "id": "{b4ab518d-9b17-4e1b-84ee-8a0683ccfe0b}",
+    "name": "YOFC E2E ARM64 R37 20261201",
+    "home": "/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/release-r37/parallels/YOFC E2E ARM64 R37 20261201.pvm",
+    "state": "stopped",
+    "snapshot": "{e9802f1a-7226-45f6-8b26-292640a5a1c4}",
+    "snapshotName": "yofc-e2e-r37-ubuntu-before-kura",
+    "snapshotState": "poweroff",
+    "snapshotCurrent": true
+  },
+  "inventory": {
+    "dockerContext": "orbstack",
+    "requested": {
+      "orb": [
+        "yofc-deploy-r84-gw-1",
+        "yofc-deploy-r84-gw-2",
+        "yofc-deploy-r84-gw-3"
+      ],
+      "containers": [
+        "yofc-deploy-r84-center",
+        "yofc-deploy-r84-pg"
+      ],
+      "volumes": [
+        "yofc-deploy-r84-center-state",
+        "yofc-deploy-r84-pg-state"
+      ],
+      "networks": [
+        "yofc-deploy-r84-net"
+      ]
+    },
+    "orb": [],
+    "containers": [],
+    "volumes": [],
+    "networks": []
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "inventory": {
+    "dockerContext": "orbstack",
+    "requested": {
+      "orb": [
+        "yofc-r37-gw-1"
+      ],
+      "containers": [
+        "yofc-system-update-mqtt-r35-20261201"
+      ],
+      "volumes": [
+        "docker_console-data"
+      ],
+      "networks": []
+    },
+    "orb": [
+      {
+        "id": "01M8S1KEPVSTF1A4W1ZGK0VJBM",
+        "name": "yofc-r37-gw-1",
+        "state": "stopped"
+      }
+    ],
+    "containers": [
+      {
+        "id": "e8af425a0962f88a2024515e1eb2e5b1b2f61a4443525418e761c7e9a9f11074",
+        "name": "yofc-system-update-mqtt-r35-20261201"
+      }
+    ],
+    "volumes": [
+      {
+        "name": "docker_console-data",
+        "driver": "local",
+        "consumers": [],
+        "composeProject": "docker",
+        "acceptanceRun": null
+      }
+    ],
+    "networks": []
+  },
+  "error": "Existing resources occupy requested names. Use fresh names and preserve these resources"
+}

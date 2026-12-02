@@ -1,0 +1,38 @@
+{
+  "inventory": {
+    "dockerContext": "orbstack",
+    "requested": {
+      "orb": [],
+      "containers": [],
+      "volumes": [
+        "yofc-e2e-r37-center-state-20261201",
+        "yofc-e2e-r37-pg-data-20261201"
+      ],
+      "networks": []
+    },
+    "orb": [],
+    "containers": [],
+    "volumes": [
+      {
+        "name": "yofc-e2e-r37-center-state-20261201",
+        "driver": "local",
+        "consumers": [
+          "99eb844257acaadc9598f29cb6dbca56a182d3d879c749af6259081aee9b3811\tyofc-e2e-r37-center-20261201"
+        ],
+        "composeProject": null,
+        "acceptanceRun": "r37-20261201"
+      },
+      {
+        "name": "yofc-e2e-r37-pg-data-20261201",
+        "driver": "local",
+        "consumers": [
+          "fe73d7a4d5b395dd993457089dfd00536feeddf3419719bf9669499c05beb3de\tyofc-e2e-r37-pg-20261201"
+        ],
+        "composeProject": null,
+        "acceptanceRun": "r37-20261201"
+      }
+    ],
+    "networks": []
+  },
+  "error": "Existing resources occupy requested names. Use fresh names and preserve these resources"
+}
