@@ -228,6 +228,7 @@ def main():
     parser.add_argument('--instance')
     parser.add_argument('--container')
     parser.add_argument('--port', type=int)
+    parser.add_argument('--transport-endpoint')
     parser.add_argument('--operation')
     parser.add_argument('--initialization')
     parser.add_argument('--previous-transport')
@@ -242,11 +243,13 @@ def main():
     args=parser.parse_args()
     if args.previous_transport is not None and args.action!='agent-transport-configure':
         parser.error('--previous-transport is only used for transport configuration')
+    if args.transport_endpoint is not None and args.action!='agent-transport-configure':
+        parser.error('--transport-endpoint is only used for transport configuration')
     if os.geteuid()!=0:
         raise RuntimeError('Host administrator authorization is required')
     verify_installer_payload()
     if args.action.startswith('agent-'):
-        supplied={key for key in ['operation','initialization','maintenance','review','package','instance','container','port','image','name','http_port','grpc_port','deployment','previous_transport'] if getattr(args,key) is not None}
+        supplied={key for key in ['operation','initialization','maintenance','review','package','instance','container','port','image','name','http_port','grpc_port','deployment','previous_transport','transport_endpoint'] if getattr(args,key) is not None}
         allowed=set() if args.action in ('agent-overview','agent-maintenance-review','agent-maintenance-state','agent-maintenance-active','agent-transport-inspect','agent-bundle-inspect','agent-bundle-review','agent-legacy-csr','agent-legacy-installed','agent-legacy-review','agent-legacy-observe') else {'operation','initialization'}
         if args.action=='agent-bundle-finish':allowed={'operation'}
         if args.action=='agent-bundle-maintenance':allowed=set()
@@ -254,7 +257,7 @@ def main():
         if args.action in ('agent-bundle-import','agent-bundle-maintenance-finish','agent-bundle-maintenance-activate',
                            'agent-legacy-activate','agent-legacy-finish','agent-legacy-start'):allowed={'operation'}
         if args.action=='agent-transport-configure':
-            allowed={'operation','initialization','port'}
+            allowed={'operation','initialization','transport_endpoint' if args.transport_endpoint is not None else 'port'}
             if args.previous_transport is not None:allowed.add('previous_transport')
         if args.action=='agent-maintenance-stop':allowed={'operation','initialization','review'}
         if args.action in ('agent-authorize','agent-complete'):allowed={'operation','initialization','maintenance'}
@@ -282,7 +285,7 @@ def main():
             print(json.dumps(control.inspect_transport()));return
         if args.action in ('agent-transport-configure','agent-transport-complete'):
             print(json.dumps(control.transport_request(args.action.removeprefix('agent-transport-'),
-                args.operation,args.initialization,args.port,args.previous_transport)));return
+                args.operation,args.initialization,args.port,args.previous_transport,args.transport_endpoint)));return
         if args.action in ('agent-bundle-inspect','agent-bundle-finish'):
             if args.action=='agent-bundle-finish' and LegacyBundleMaintenance(control).store.read(
                     LEGACY_BUNDLE_MAINTENANCE_RECORD, optional=True) is not None:

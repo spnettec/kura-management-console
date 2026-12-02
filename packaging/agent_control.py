@@ -333,7 +333,21 @@ class AgentControl:
             self.identity(value['requestId'])
         return {**value,'allStopped':self.stopped(self.services())}
 
-    def transport_request(self,action,operation,initialization,port=None,previous=None):
+    @staticmethod
+    def transport_authority(endpoint):
+        try:
+            if (not isinstance(endpoint,str) or not 1<=len(endpoint)<=512
+                    or any(not 33<=ord(char)<=126 for char in endpoint) or any(c in endpoint for c in '?#\\')):
+                raise ValueError()
+            parsed=urlsplit(endpoint)
+            if (parsed.scheme!='https' or not parsed.hostname or '@' in parsed.netloc or parsed.netloc.endswith(':')
+                    or parsed.path not in ('','/') or parsed.port==0):
+                raise ValueError()
+            return parsed.hostname,parsed.port or 443
+        except ValueError:
+            raise RuntimeError('An HTTPS hostname and port are required') from None
+
+    def transport_request(self,action,operation,initialization,port=None,previous=None,endpoint=None):
         self.identity(initialization)
         self.identity(operation)
         if previous is not None:
@@ -343,18 +357,22 @@ class AgentControl:
             raise RuntimeError('Different native transport installation')
         if action=='configure':
             if (value['state'] not in ('UNCONFIGURED','CONFIGURED') or value['requestId']!=previous
-                    or type(port) is not int or not 1<=port<=65535):
-                raise RuntimeError('Reviewed current transport operation and explicit port required')
-            registered=urlsplit(value['originalEndpoint'])
-            host=registered.hostname
-            if not host or port==(urlsplit(value['endpoint']).port or 443):
-                raise RuntimeError('Select a different port for the registered HTTPS host')
-            authority='['+host+']' if ':' in host else host
+                    or (endpoint is None)==(port is None)):
+                raise RuntimeError('Reviewed current transport operation and explicit address or port required')
+            host,current_port=self.transport_authority(value['endpoint'])
+            if endpoint is None:
+                if type(port) is not int or not 1<=port<=65535:
+                    raise RuntimeError('An explicit port from 1 to 65535 is required')
+                authority='['+host+']' if ':' in host else host
+                endpoint=f'https://{authority}:{port}'
+            if self.transport_authority(endpoint)==(host,current_port):
+                raise RuntimeError('Select a different HTTPS connection address')
             command='configure-native-transport-endpoint'
-            extra=('--endpoint',f'https://{authority}:{port}')
+            extra=('--endpoint',endpoint)
             if previous is not None:
                 extra+=('--previous-request-id',previous)
-        elif action=='complete' and previous is None and value['state']=='PENDING' and value['requestId']==operation:
+        elif (action=='complete' and previous is None and port is None and endpoint is None
+              and value['state']=='PENDING' and value['requestId']==operation):
             command='complete-native-transport-endpoint'
             extra=()
         else:
@@ -362,6 +380,11 @@ class AgentControl:
         if not value['allStopped']:
             raise RuntimeError('Explicit stopped original services required')
         outcome=self.invoke(command,'--request-id',operation,'--initialization-id',initialization,*extra)
+        if action=='configure' and outcome=={'schemaVersion':1,'requestId':operation,'state':'REJECTED',
+                'reason':'TLS_AUTHORITY_UNVERIFIED','replayed':False}:
+            if self.inspect_transport()!=value:
+                raise RuntimeError('Current transport changed during TLS verification')
+            return {**value,'rejectedRequestId':operation,'rejection':'TLS_AUTHORITY_UNVERIFIED'}
         if outcome.get('requestId')!=operation or outcome.get('state') not in ('APPLIED','UNKNOWN'):
             raise RuntimeError('Original transport outcome is unverified')
         observed=self.inspect_transport()

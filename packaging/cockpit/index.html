@@ -57,6 +57,9 @@
     <button id="transportRead" type="button"></button>
     <p id="transportResult" role="status"></p>
     <form id="transportForm" aria-labelledby="transportTitle">
+      <label for="transportEndpoint" id="transportEndpointLabel"></label>
+      <input id="transportEndpoint" name="endpoint" type="url" maxlength="512" aria-describedby="transportHelp"
+             autocorrect="off" autocapitalize="none" spellcheck="false">
       <label><span id="transportPortLabel"></span>
         <input id="transportPort" name="port" type="number" min="1" max="65535" step="1" required aria-describedby="transportHelp">
       </label>

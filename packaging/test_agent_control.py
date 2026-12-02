@@ -133,6 +133,20 @@ class LegacyBundleTests(unittest.TestCase):
 
 
 class NativeTransportBridgeTests(unittest.TestCase):
+    def test_explicit_new_hostname_keeps_the_same_review_on_tls_rejection(self):
+        control=AgentControl()
+        initialization,previous,operation=(str(uuid.uuid4()) for _ in range(3))
+        target='https://new.example.invalid:18444'
+        current=dict(initializationId=initialization,requestId=previous,state='CONFIGURED',allStopped=True,
+                     originalEndpoint='https://center.example.invalid:18444',endpoint='https://center.example.invalid:18444')
+        with patch.object(control,'inspect_transport',return_value=current), \
+                patch.object(control,'invoke',return_value={'schemaVersion':1,'requestId':operation,'state':'REJECTED',
+                    'reason':'TLS_AUTHORITY_UNVERIFIED','replayed':False}) as invoke:
+            result=control.transport_request('configure',operation,initialization,previous=previous,endpoint=target)
+            invoke.assert_called_once_with('configure-native-transport-endpoint','--request-id',operation,
+                '--initialization-id',initialization,'--endpoint',target,'--previous-request-id',previous)
+            self.assertEqual(result,dict(current,rejectedRequestId=operation,rejection='TLS_AUTHORITY_UNVERIFIED'))
+
     def test_replacement_preserves_reviewed_predecessor_and_allows_registered_port(self):
         control=AgentControl()
         initialization,previous,operation=(str(uuid.uuid4()) for _ in range(3))
