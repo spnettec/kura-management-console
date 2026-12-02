@@ -1,7 +1,7 @@
 #!/bin/bash
-# 在网关内以 root 执行：安装依赖与两个 deb，初始化 agent，完成两项本地授权，启动两个服务。
+# 在网关内以 root 执行：安装依赖与已选网关发行包，初始化 agent，完成两项本地授权，启动两个服务。
 # 由宿主的 04-gateway-install.sh 经 gw_run 送入；变量由包装脚本提供：
-#   FILES      宿主 httpd 地址      CORE_SHA / AGENT_SHA  两个 deb 的 SHA-256
+#   FILES      宿主 httpd 地址      CORE_SHA / AGENT_SHA  Core 与 Agent 的 SHA-256；ADDON_SHAS 为可选的四组件摘要（逗号分隔）
 #   TTY        可选，把步骤摘要同步显示到该终端（用于虚拟机控制台截图）
 set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
@@ -30,27 +30,69 @@ say "      java $(java -version 2>&1 | head -1 | cut -d'"' -f2)"
 
 say "[2/5] download debs, verify sha256"
 install -d -m 0700 /tmp/e2e/debs /tmp/enroll
-curl -fsS -m 900 -o /tmp/e2e/debs/kura-management-agent.deb "${AGENT_URL:-$FILES/kura-management-agent.deb}"
-curl -fsS -m 900 -o /tmp/e2e/debs/kura-core.deb "${CORE_URL:-$FILES/kura-core.deb}"
-echo "$AGENT_SHA  /tmp/e2e/debs/kura-management-agent.deb" | sha256sum -c
-echo "$CORE_SHA  /tmp/e2e/debs/kura-core.deb" | sha256sum -c
-
-say "[3/5] install kura-management-agent and kura-core"
-# 两个 deb 都交给 apt 安装：apt 先把 deb 声明的依赖配齐，再配置本包，日志里不会出现
-# “dpkg -i 先报依赖错误、再用 apt-get install -f 收敛”的那条报错。agent 先于 core。
-for package in kura-management-agent kura-core; do
-    deb="/tmp/e2e/debs/$package.deb"
-    [ "$(dpkg-deb -f "$deb" Package)" = "$package" ]
+packages=(kura-management-agent kura-core)
+hashes=("$AGENT_SHA" "$CORE_SHA")
+urls=("${AGENT_URL:-$FILES/kura-management-agent.deb}" "${CORE_URL:-$FILES/kura-core.deb}")
+if [ -n "${ADDON_SHAS:-}" ]; then
+    [[ "$ADDON_SHAS" =~ ^[a-f0-9]{64}(,[a-f0-9]{64}){3}$ ]]
+    IFS=, read -r -a addon_hashes <<< "$ADDON_SHAS"
+    packages+=(kura-networking kura-management-ui kura-deployment kura-wires)
+    hashes+=("${addon_hashes[@]}")
+    for sha in "${addon_hashes[@]}"; do urls+=("$FILES/packages/$sha.deb"); done
+fi
+for i in "${!packages[@]}"; do
+    deb="/tmp/e2e/debs/${packages[i]}.deb"
+    curl -fsS -m 900 -o "$deb" "${urls[i]}"
+    printf '%s  %s\n' "${hashes[i]}" "$deb" | sha256sum --strict -c -
+    actual=$(dpkg-deb -f "$deb" Package)
+    if [ "$actual" != "${packages[i]}" ]; then
+        echo "Expected ${packages[i]} at ${urls[i]}, received $actual" >&2
+        exit 1
+    fi
 done
-for package in kura-management-agent kura-core; do
+
+say "[3/5] install selected gateway packages"
+for package in "${packages[@]}"; do
     deb="/tmp/e2e/debs/$package.deb"
     apt-get install -y -qq "$deb"
     [ "$(dpkg-query -W -f='${db:Status-Status}' "$package")" = installed ]
     [ "$(dpkg-query -W -f='${Version}' "$package")" = "$(dpkg-deb -f "$deb" Version)" ]
 done
-dpkg-query -W -f='${Package} ${db:Status-Status} ${Version}\n' kura-core kura-management-agent
+dpkg-query -W -f='${Package} ${db:Status-Status} ${Version}\n' "${packages[@]}"
+if [ -n "${ADDON_SHAS:-}" ]; then
+    # apt may already have this Debian version. Compare the executable payload to these exact archives.
+    python3 - "${packages[@]}" <<'PAYLOAD'
+import hashlib
+from pathlib import Path
+import subprocess
+import sys
+import tarfile
+
+for package in sys.argv[1:]:
+    deb = Path("/tmp/e2e/debs") / (package + ".deb")
+    owned = set(subprocess.check_output(["dpkg-query", "-L", package], text=True).splitlines())
+    count = 0
+    with subprocess.Popen(["dpkg-deb", "--fsys-tarfile", deb], stdout=subprocess.PIPE) as proc:
+        with tarfile.open(fileobj=proc.stdout, mode="r|") as archive:
+            for entry in archive:
+                path = "/" + entry.name.removeprefix("./")
+                if not entry.isfile() or not (path.endswith(".jar") or path in (
+                        "/usr/bin/yofc-management-agent", "/usr/lib/kura-management-agent/runtime_setup.py")):
+                    continue
+                if path not in owned or Path(path).is_symlink():
+                    sys.exit(f"{package} installed payload ownership/type mismatch: {path}")
+                with open(path, "rb") as actual, archive.extractfile(entry) as expected:
+                    if hashlib.file_digest(actual, "sha256").digest() != hashlib.file_digest(expected, "sha256").digest():
+                        sys.exit(f"{package} installed payload differs: {path}")
+                count += 1
+        proc.stdout.read()
+        if proc.wait() or count == 0:
+            sys.exit(f"{package} payload verification failed")
+    print(f"PACKAGE-PAYLOAD {package} verified={count}")
+PAYLOAD
+    printf 'PACKAGE-SET %s %s %s\n' "$CORE_SHA" "$AGENT_SHA" "${addon_hashes[*]}"
+fi
 printf 'PACKAGE-PAIR core=%s agent=%s\n' "$CORE_SHA" "$AGENT_SHA"
-say "      $(dpkg-query -W -f='${Package}=${Version}' kura-core)  $(dpkg-query -W -f='${Package}=${Version}' kura-management-agent)"
 
 say "      verify native recovery TLS before starting Core"
 recovery_status=$(curl --fail --silent --show-error --retry 8 --retry-connrefused --max-time 3 \
@@ -59,7 +101,7 @@ recovery_status=$(curl --fail --silent --show-error --retry 8 --retry-connrefuse
 systemctl is-active --quiet kura-key-recovery.service
 
 say "[4/5] initialize, stop units, authorize-kura-peer, authorize-enrollment-reader"
-# 两个服务装完不会自启；初始化与授权期间必须处于停止状态。
+# 初始化与授权期间将两个服务置于停止状态。
 systemctl stop kura.service kura-management-agent-v2.service 2>/dev/null || true
 python3 "$SETUP" initialize --request-id "$(uuid)"
 systemctl stop kura.service kura-management-agent-v2.service 2>/dev/null || true

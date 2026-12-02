@@ -3,17 +3,27 @@
 # 用法：在其余脚本里  . "$(dirname "$0")/e2e-common.sh"
 #
 # 拓扑：管理中心跑在 Docker（compose，18443/18444）；3 台 OrbStack 虚拟机 + 1 台 Parallels
-# 虚拟机作为 IoT 网关，每台只装 kura-core 与 kura-management-agent 两个 deb。
+# 虚拟机作为 IoT 网关，网关按发行清单安装六组件。
 # 两类虚拟机都通过宿主上的 httpd 取 deb、脚本和证书，网关内的步骤脚本把输出写到
 # /tmp/e2e/<名称>.log，宿主读到结束哨兵后再判定成败。
 
 E2E_ROOT="${E2E_ROOT:-$HOME/yofc-e2e}"                       # CA、证书、日志落盘目录
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-# 必填：两个 arm64 deb（build-all.sh 与 build-agent.py 的产物）
-: "${CORE_DEB:?set CORE_DEB to the arm64 kura-core deb}"
-: "${AGENT_DEB:?set AGENT_DEB to the arm64 kura-management-agent deb}"
-export CORE_DEB AGENT_DEB
+# A manifest selects the six-component release. Explicit DEB paths retain the historical pair workflow.
+if [ -z "${GATEWAY_MANIFEST:-}" ]; then
+    : "${CORE_DEB:?set GATEWAY_MANIFEST or CORE_DEB}" "${AGENT_DEB:?set GATEWAY_MANIFEST or AGENT_DEB}"
+elif [ -n "${CORE_DEB:-}${AGENT_DEB:-}" ]; then
+    echo "请在六组件清单和两包路径之间选择一种输入" >&2
+    exit 1
+fi
+stage_gateway_packages() {
+    if [ -n "${GATEWAY_MANIFEST:-}" ]; then
+        python3 -B "$SCRIPT_DIR/stage_packages.py" "$SHARE_DIR" --manifest "$GATEWAY_MANIFEST" "$@"
+    else
+        python3 -B "$SCRIPT_DIR/stage_packages.py" "$SHARE_DIR" "$CORE_DEB" "$AGENT_DEB"
+    fi
+}
 
 CONSOLE_REPO="${CONSOLE_REPO:-$HOME/iot-kura-develop/git/kura-management-console}"
 CONSOLE_NAME="${CONSOLE_NAME:-localhost}"                    # 浏览器访问中心用的名字

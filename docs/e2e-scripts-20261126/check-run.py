@@ -13,6 +13,7 @@ import re
 import sys
 from pathlib import Path
 
+from stage_packages import PACKAGE_KEYS, manifest_hashes
 from gateway_status import GATEWAYS, online_gateways
 
 SUSPICIOUS = re.compile(
@@ -55,9 +56,45 @@ def check_package_receipts(run, steps, manifest):
                     if line.startswith('PACKAGE-PAIR ')} if log.is_file() else set()
         if receipts != {receipt}:
             errors.append(f'{gateway} 网关下载日志未确认安装配对')
-    if manifest is not None and expected != [manifest['core']['sha256'], manifest['agent']['sha256']]:
+    if manifest is not None and expected != [manifest.get(key, {}).get('sha256') for key in ('core', 'agent')]:
         errors.append('Core/Agent 配对与指定发行清单不同')
     return errors, '发行包配对核验失败' if errors else '四份网关下载回执与安装配对一致'
+
+
+def check_six_packages(run, steps, manifest):
+    pin = run / 'release-packages.txt'
+    has_steps = any('addonSha256=' in row[-1] for row in steps)
+    snapshot = run / 'gateway-manifest.json'
+    has_manifest = manifest is not None and (any(key in manifest for key in ('gwt', 'deployment', 'wires'))
+                                             or 'deb' in manifest.get('networking', {}))
+    logs = [run / 'logs' / f'install-{gateway}.log' for gateway in GATEWAYS]
+    receipts = [{line for line in log.read_text(errors='replace').splitlines() if line.startswith('PACKAGE-SET ')}
+                if log.is_file() else set() for log in logs]
+    if not (snapshot.exists() or pin.exists() or has_steps or has_manifest or any(receipts)):
+        return [], None
+    hashes = pin.read_text().split() if pin.is_file() else []
+    if len(hashes) != len(PACKAGE_KEYS) or not all(re.fullmatch('[a-f0-9]{64}', value) for value in hashes):
+        return ['缺少完整的六组件起始摘要'], None
+    errors = []
+    try:
+        if not snapshot.is_file():
+            errors.append('缺少运行开始时登记的六组件发行清单')
+        else:
+            recorded = json.loads(snapshot.read_text())
+            if manifest_hashes(recorded) != hashes:
+                errors.append('起始清单与六组件摘要不同')
+            if manifest is not None and (manifest_hashes(manifest) != hashes or
+                    any(recorded[key]['revision'] != manifest[key]['revision'] for key in PACKAGE_KEYS)):
+                errors.append('六组件摘要或构建提交与指定发行清单不同')
+    except (ValueError, TypeError) as exc:
+        errors.append(str(exc))
+    expected = 'PACKAGE-SET ' + ' '.join(hashes)
+    detail = [f'coreSha256={hashes[0]}', f'agentSha256={hashes[1]}', 'addonSha256=' + ','.join(hashes[2:])]
+    for gateway, actual in zip(GATEWAYS, receipts):
+        rows = [row for row in steps if len(row) == 4 and row[1:3] == ['OK', 'install-' + gateway]]
+        if len(rows) != 1 or rows[0][3].split()[:3] != detail or actual != {expected}:
+            errors.append(f'{gateway} 六组件安装步骤或已装载荷回执不符')
+    return errors, '六组件核验失败' if errors else '四台网关的六组件安装回执与本轮摘要一致'
 
 
 def main():
@@ -88,7 +125,13 @@ def main():
     if options.manifest and not options.manifest.is_file():
         parser.error(f'找不到指定发行清单 {options.manifest}')
     manifest = json.loads(options.manifest.read_text()) if options.manifest else None
+    if options.manifest and (not isinstance(manifest, dict) or any(
+            not isinstance(manifest.get(key, {}), dict) for key in PACKAGE_KEYS)):
+        parser.error('发行清单和组件条目必须为 JSON 对象')
     pair_errors, pair_status = check_package_receipts(run, steps, manifest)
+    six_errors, six_status = check_six_packages(run, steps, manifest)
+    if manifest is not None and manifest.get('failed', 0) != 0:
+        pair_errors.append('指定发行清单记录了构建失败')
     # 供手册引用：错误、警告逐条列出；警告再按文本汇总（只数 logs/ 里的，transcript 是它们的回显）
     warning_kinds = {}
     for entry in warns:
@@ -104,13 +147,20 @@ def main():
              f'- 日志扫描：{len(hits)} 行命中错误类模式，{len(warns)} 行命中警告类模式，逐条判断']
     lines.append(f'- 制品核对：{pair_status}')
     lines.extend(f'- {message}' for message in pair_errors)
+    if six_status:
+        lines.append(f'- 六组件核对：{six_status}')
+    lines.extend(f'- {message}' for message in six_errors)
     if missing:
         lines.append('- 缺少成功步骤：' + ', '.join(missing))
     if manifest:
-        lines += ['', '## 提供的发行清单', '',
-                  f"- kura-core：`{Path(manifest['core']['deb']).name}`  SHA-256 `{manifest['core']['sha256']}`  源码 {manifest['core']['revision'][:10]}",
-                  f"- kura-management-agent：`{Path(manifest['agent']['deb']).name}`  SHA-256 `{manifest['agent']['sha256']}`  源码 {manifest['agent']['revision'][:10]}",
-                  f"- 管理中心镜像：`{manifest['console']['image']}`  源码 {manifest['console']['revision'][:10]}"]
+        lines += ['', '## 提供的发行清单', '']
+        for key in PACKAGE_KEYS:
+            item = manifest.get(key)
+            if isinstance(item, dict) and all(isinstance(item.get(field), str) for field in ('deb','sha256','revision')):
+                lines.append(f"- {key}：`{Path(item['deb']).name}`  SHA-256 `{item['sha256']}`  源码 {item['revision'][:10]}")
+        console = manifest.get('console')
+        if isinstance(console, dict) and 'image' in console and 'revision' in console:
+            lines.append(f"- 管理中心镜像：`{console['image']}`  源码 {console['revision'][:10]}")
     lines += ['', '## 步骤（steps.tsv 原文）', '', '| 时间 | 结果 | 步骤 | 说明 |', '|---|---|---|---|']
     lines += ['| ' + ' | '.join(row) + ' |' for row in steps]
     lines += ['', '## 管理中心终验（verify.txt 原文）', '', '```', *verify, '```', '', '## 日志扫描命中（错误类，逐条判断）', '']
@@ -123,7 +173,7 @@ def main():
     for hit in warns:
         print('  W', hit)
     print(f'wrote {run / "RESULT.md"}')
-    return 0 if not failed and not missing and not pair_errors and len(online) == len(GATEWAYS) and passed_banner else 1
+    return 0 if not failed and not missing and not pair_errors and not six_errors and len(online) == len(GATEWAYS) and passed_banner else 1
 
 
 if __name__ == '__main__':

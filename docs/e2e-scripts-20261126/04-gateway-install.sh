@@ -1,5 +1,5 @@
 #!/bin/bash
-# 04 准备一台网关虚拟机并完成安装：依赖 → 两个 deb → initialize → 两项本地授权 → 启动两个服务。
+# 04 准备一台网关虚拟机并完成安装：依赖 → 网关发行包 → initialize → 两项本地授权 → 启动两个服务。
 #    用法：04-gateway-install.sh <网关ID>      yofc-gw-1..3 为 OrbStack，yofc-gw-4 为 Parallels
 set -uo pipefail
 . "$(dirname "$0")/e2e-common.sh"
@@ -10,15 +10,20 @@ tty=""
 [ "$(gw_kind "$gw")" = orb ] || tty=/dev/tty3       # Parallels：步骤摘要同步显示在 3 号文本终端
 
 step "04 网关 ${gw}：准备虚拟机"
-pair=$(python3 -B "$SCRIPT_DIR/stage_packages.py" "$SHARE_DIR" "$CORE_DEB" "$AGENT_DEB") || die "发行包校验失败"
-if [ -n "${E2E_RELEASE_PAIR:-}" ] && [ "$pair" != "$E2E_RELEASE_PAIR" ]; then
+hashes=$(stage_gateway_packages) || die "发行包校验失败"
+read -r core_sha agent_sha addons <<< "$hashes"
+pair="$core_sha $agent_sha"
+if [ -f "$E2E_ROOT/release-packages.txt" ] && [ "$hashes" != "$(cat "$E2E_ROOT/release-packages.txt")" ]; then
+    die "网关六组件与此现场的初始清单不同"
+fi
+if [ -n "${E2E_RELEASE_HASHES:-}" ] && [ "$hashes" != "$E2E_RELEASE_HASHES" ]; then
     die "网关候选包与本轮开始时的摘要不同"
 fi
-read -r core_sha agent_sha <<< "$pair"
+if [ -n "${E2E_RELEASE_PAIR:-}" ] && [ "$pair" != "$E2E_RELEASE_PAIR" ]; then
+    die "网关候选包与指定的 Core/Agent 配对不同"
+fi
 ensure_httpd
 cp "$SCRIPT_DIR"/vm/gw-*.py "$SHARE_DIR/" || die "网关脚本复制失败"
-note "kura-core                $(basename "$CORE_DEB")"
-note "kura-management-agent    $(basename "$AGENT_DEB")"
 
 if [ "$(gw_kind "$gw")" = orb ]; then
     names=$(orb_list_names) || die "无法读取 OrbStack 清单"
@@ -50,12 +55,19 @@ fi
 
 step "网关 ${gw}：安装并初始化"
 if gw_run "$gw" "install-$gw" "$SCRIPT_DIR/vm/vm-install.sh" \
-        FILES="$files" CORE_URL="$files/packages/$core_sha.deb" AGENT_URL="$files/packages/$agent_sha.deb" CORE_SHA="$core_sha" AGENT_SHA="$agent_sha" TTY="$tty"; then
-    if ! grep -Fx -e "PACKAGE-PAIR core=$core_sha agent=$agent_sha" -e "PACKAGE-PAIR core=$core_sha agent=$agent_sha"$'\r' "$LOG_DIR/install-$gw.log" >/dev/null; then
-        record FAIL "install-$gw" "缺少与本轮发行包一致的网关下载回执"
+        FILES="$files" CORE_URL="$files/packages/$core_sha.deb" AGENT_URL="$files/packages/$agent_sha.deb" CORE_SHA="$core_sha" AGENT_SHA="$agent_sha" ADDON_SHAS="${addons// /,}" TTY="$tty"; then
+    guest_receipts() {
+        awk -v prefix="$1 " '{sub(/\r$/, ""); if (index($0, prefix) == 1) print}' "$LOG_DIR/install-$gw.log" | sort -u
+    }
+    if [ "$(guest_receipts PACKAGE-PAIR)" != "PACKAGE-PAIR core=$core_sha agent=$agent_sha" ]; then
+        record FAIL "install-$gw" "网关配对回执与发行包不一致"
         exit 1
     fi
-    record OK "install-$gw" "coreSha256=$core_sha agentSha256=$agent_sha $(grep -E '^(active|inactive|failed)' "$LOG_DIR/install-$gw.log" | tr '\n' ' ')"
+    if [ -n "$addons" ] && [ "$(guest_receipts PACKAGE-SET)" != "PACKAGE-SET $hashes" ]; then
+        record FAIL "install-$gw" "六组件安装回执与发行包不一致"
+        exit 1
+    fi
+    record OK "install-$gw" "coreSha256=$core_sha agentSha256=$agent_sha ${addons:+addonSha256=${addons// /,} }$(grep -E '^(active|inactive|failed)' "$LOG_DIR/install-$gw.log" | tr '\n' ' ')"
     # 必须用 if：写成 [ … ] && { … } 时，OrbStack 网关（没有 tty）这一行以 1 结束，会变成脚本最终的退出码
     if [ "$tty" = /dev/tty3 ]; then vmshot "04-install-$gw-console" || true; fi
 else

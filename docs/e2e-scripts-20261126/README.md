@@ -8,7 +8,7 @@
 
 ```bash
 cd kura-management-console/docs/e2e-scripts-20261126
-export CORE_DEB=<arm64 kura-core deb> AGENT_DEB=<arm64 kura-management-agent deb> E2E_ROOT=<本轮的工作目录>
+export GATEWAY_MANIFEST=<六组件发行清单的绝对路径> E2E_ROOT=<本轮独立的空目录>
 export PARALLELS_VM_UUID='<测试 VM UUID>' PARALLELS_SNAPSHOT='<测试关机快照 UUID>'
 export PARALLELS_VM_HOME='<测试 VM .pvm 绝对路径>'
 bash 00-run-all.sh            # 01 只读核对 → 02 证书 → 03 管理中心 → 04 安装 + 05 登记 → 06 终验
@@ -16,7 +16,9 @@ bash 07-screenshots.sh        # 登录管理中心后截网关总览（需要 No
 python3 -B check-run.py "$E2E_ROOT" --manifest <release-manifest.json>   # 核对并留档：RESULT.md、scan.json
 ```
 
-每轮开始时按所选 Core 和 Agent 文件内容固定配对，摘要写入 `release-pair.txt`。网关下载后核对 SHA-256，按 Agent、Core 顺序分别安装，逐包确认 dpkg 状态与候选版本。新版回执对照四台网关的安装日志、步骤和指定的发行清单；旧现场仍可按留存的网关身份与在线状态复查。部署六组件时等 Core 配置完成，再安装 GWT 等附加组件。R152 的同 Root 升级和中间状态续装见[正式包回执](../checkpoints/20261201/recorded-plan-audit-r152/README.md)。
+六组件清单为 JSON，顶层字段为 `core`、`agent`、`networking`、`gwt`、`deployment`、`wires`。每项提供 `deb`、`sha256` 及构建提交的完整 `revision`。相对制品路径从清单所在目录解析。00 保存本轮清单和六份摘要，每台来宾先验证全部下载的摘要和 Debian 包名，再按 Agent、Core、Networking、GWT、Deployment、Wires 的顺序逐包安装。最终比对包内全部普通 JAR，以及 Agent 可执行文件和 runtime_setup.py 与实际安装字节。04 还要通过恢复服务 HTTPS 和后续启动门禁才能记录安装成功。
+
+归档程序对照起始清单、四台网关各自的安装步骤、六组件载荷回执和指定清单的构建提交。独立复查两包历史时，沿用原来的 `CORE_DEB`、`AGENT_DEB` 输入并取消 `GATEWAY_MANIFEST`。历史两包部署的成果可按原范围复核。
 
 `00-run-all.sh` 任一步失败即停止并以非 0 退出。每步结果追加到 `$E2E_ROOT/steps.tsv`。
 第 01 步按实际身份列出冲突的 VM、容器、卷和卷的消费者，并拒绝继续。

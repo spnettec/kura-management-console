@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 from gateway_status import GATEWAYS, online_gateways
-from stage_packages import digest, publish
+from stage_packages import PACKAGE_KEYS, digest, publish
 
 HERE = Path(__file__).resolve().parent
 
@@ -38,6 +38,23 @@ class ReleaseEvidenceTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             publish(source, packages)
         self.assertEqual(damaged.read_bytes(), b'bad')
+
+    def test_six_package_staging_uses_manifest_paths_and_pinned_hashes(self):
+        manifest = {}
+        for key in PACKAGE_KEYS:
+            deb = self.root / (key + '.deb')
+            deb.write_bytes(key.encode())
+            manifest[key] = dict(deb=deb.name, sha256=digest(deb), revision='a' * 40)
+        file = self.root / 'candidate.json'
+        file.write_text(json.dumps(manifest))
+        args = [sys.executable, '-B', HERE / 'stage_packages.py', self.root, '--manifest', file]
+        staged = subprocess.run(args, text=True, capture_output=True, check=True)
+        self.assertEqual(staged.stdout.split(), [manifest[key]['sha256'] for key in PACKAGE_KEYS])
+        (self.root / 'wires.deb').write_bytes(b'other-version')
+        self.assertNotEqual(subprocess.run(args, capture_output=True).returncode, 0)
+        del manifest['gwt']
+        file.write_text(json.dumps(manifest))
+        self.assertNotEqual(subprocess.run(args, capture_output=True).returncode, 0)
 
     def test_gateways_require_unique_identity_and_exact_status(self):
         rows = [f'{gw} online=True kuraAvailable=True agent=1' for gw in GATEWAYS]
@@ -92,6 +109,41 @@ class ReleaseEvidenceTest(unittest.TestCase):
         check(1)
         del cmd[-2:]  # The original deployment can still be reviewed on its own.
         check(0)
+
+        # Six-component releases cannot be certified using just the old pair evidence.
+        hashes = [core, agent, *[char * 64 for char in 'cdef']]
+        for key, value in zip(PACKAGE_KEYS, hashes):
+            manifest[key] = dict(deb=key, sha256=value, revision='1' * 40)
+        file = self.root / 'manifest.json'
+        file.write_text(json.dumps(manifest))
+        cmd += ['--manifest', file]
+        ledger.write_text(complete)
+        check(1)
+        (self.root / 'release-pair.txt').write_text(f'{core} {agent}\n')
+        pin = self.root / 'release-packages.txt'
+        pin.write_text(' '.join(hashes) + '\n')
+        (self.root / 'gateway-manifest.json').write_text(json.dumps(manifest))
+        addon_detail = ' addonSha256=' + ','.join(hashes[2:])
+        ledger.write_text(complete.replace('agentSha256=' + agent, 'agentSha256=' + agent + addon_detail))
+        receipt = 'PACKAGE-SET ' + ' '.join(hashes)
+        for gw in GATEWAYS:
+            (logs / f'install-{gw}.log').write_text(f'PACKAGE-PAIR core={core} agent={agent}\n{receipt}\n')
+        check(0)
+        pin.unlink()
+        check(1)
+        pin.write_text(' '.join(hashes) + '\n')
+        manifest['wires']['sha256'] = '0' * 64
+        file.write_text(json.dumps(manifest))
+        check(1)
+        manifest['wires']['sha256'] = hashes[-1]
+        manifest['gwt']['revision'] = '9' * 40
+        file.write_text(json.dumps(manifest))
+        check(1)
+        manifest['gwt']['revision'] = '1' * 40
+        file.write_text(json.dumps(manifest))
+        with log.open('a') as stream:
+            stream.write(receipt.replace(hashes[-1], hashes[2]) + '\n')
+        check(1)
 
 
 if __name__ == '__main__':

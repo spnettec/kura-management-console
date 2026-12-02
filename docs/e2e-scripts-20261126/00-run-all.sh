@@ -3,9 +3,12 @@
 #    任一步失败立即停止并以非 0 退出；每步结果追加到 $E2E_ROOT/steps.tsv。
 #
 #    用法：
-#      CORE_DEB=<arm64 kura-core deb>  AGENT_DEB=<arm64 agent deb>  E2E_ROOT=<工作目录> \
+#      GATEWAY_MANIFEST=<六组件发行清单绝对路径>  E2E_ROOT=<工作目录> \
 #      ./00-run-all.sh
 set -uo pipefail
+if [ -n "${GATEWAY_MANIFEST:-}" ]; then
+    case "$GATEWAY_MANIFEST" in /*) ;; *) export GATEWAY_MANIFEST="$PWD/$GATEWAY_MANIFEST";; esac
+fi
 cd "$(dirname "$0")"
 export CORE_DEB="${CORE_DEB:-}" AGENT_DEB="${AGENT_DEB:-}"
 : "${E2E_ROOT:?请设置独立验收目录的绝对路径}"
@@ -17,9 +20,16 @@ fi
 export E2E_ROOT
 . ./e2e-common.sh
 
-E2E_RELEASE_PAIR=$(python3 -B "$SCRIPT_DIR/stage_packages.py" "$SHARE_DIR" "$CORE_DEB" "$AGENT_DEB") || die "无法准备本轮发行包"
-printf '%s\n' "$E2E_RELEASE_PAIR" > "$E2E_ROOT/release-pair.txt" || die "无法记录本轮发行包摘要"
-export E2E_RELEASE_PAIR
+snapshot_args=()
+if [ -n "${GATEWAY_MANIFEST:-}" ]; then snapshot_args=(--snapshot "$E2E_ROOT/gateway-manifest.json"); fi
+E2E_RELEASE_HASHES=$(stage_gateway_packages "${snapshot_args[@]}") || die "无法准备本轮发行包"
+read -r core_sha agent_sha addons <<< "$E2E_RELEASE_HASHES"
+printf '%s %s\n' "$core_sha" "$agent_sha" > "$E2E_ROOT/release-pair.txt" || die "无法记录发行配对"
+if [ -n "$addons" ]; then
+    export GATEWAY_MANIFEST="$E2E_ROOT/gateway-manifest.json"
+    printf '%s\n' "$E2E_RELEASE_HASHES" > "$E2E_ROOT/release-packages.txt" || die "无法记录六组件摘要"
+fi
+export E2E_RELEASE_HASHES
 step "YOFC Kura E2E 部署开始   $(date '+%Y-%m-%d %H:%M:%S')"
 note "E2E_ROOT = $E2E_ROOT"
 failed=""
