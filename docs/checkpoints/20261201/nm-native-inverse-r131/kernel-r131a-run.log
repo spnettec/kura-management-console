@@ -1,0 +1,29 @@
+/etc/kura/firewall-owner-agent: OK
+/etc/kura/network-owner-agent: OK
+/var/lib/kura-management-nm-writer/nm-ownership/transaction.json: OK
+/var/lib/kura-management-nm-writer/nm-ownership/confirmed.json: OK
+/var/lib/kura-management-nm-writer/nm-ownership/5721ad94-fcaa-44b6-98f9-001e6f173b94.lease.json: OK
+/var/lib/kura-management-nm-writer/firewall/imported-confirmed.json: OK
+/var/lib/kura-management-nm-writer/nm/nat-confirmed.json: OK
+/var/lib/kura-management-nm-writer/nm/history/3deef433-a9a2-4987-91ad-98ff5f489fa4.receipt.json: OK
+/var/lib/kura-management-nm-writer/nm-ownership/retirement.json: OK
+nm-linux-test: OK
+source.json: OK
+batch.json: OK
+review.json: OK
+kernel-guest.sh: OK
+nm::handover::native::lineage::retired::kernel::retired_inverse_kernel_readback: test
+Original gateway namespace declarations, rules and handles unchanged
+
+running 1 test
+test nm::handover::native::lineage::retired::kernel::retired_inverse_kernel_readback ... Error: CONFLICT: original Netfilter batch rejected errno 22 seq 1498367588;never resend
+FAILED
+
+failures:
+
+failures:
+    nm::handover::native::lineage::retired::kernel::retired_inverse_kernel_readback
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 883 filtered out; finished in 0.06s
+
+{"ack":false,"error":"CONFLICT: original Netfilter batch rejected errno 22 seq 1498367588;never resend"}

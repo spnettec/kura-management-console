@@ -1,0 +1,7 @@
+error[E0609]: no field `native_nm_observer` on type `local::Local`
+   --> src/local.rs:911:53
+    |
+911 | ...                   || (local.native_nm_observer && f.method == "firewall.kura.view") {
+    |                                 ^^^^^^^^^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `instance_id`, `remote`, `management_connection`, `enrollment`, `kura_remote_management` ... and 27 others
