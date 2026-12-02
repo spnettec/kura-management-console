@@ -25,4 +25,4 @@
 
 ## 待核证
 
-本机开关首次授权的实装界面项通过。初始初始化与基础授权仍按已发布的网关安装入口执行。父项 #9 还需图形化补测原授权中断后的同号补全、历史 inactive 导入/CSR 升级入口、TLS reload 与公开证书材料界面的一致性。新版单网关 CSR、登记、绑定和续期沿用 [方案 A 的真实实装证据](client-ca-release-acceptance.md)，历史批量和多人现场保管交接范围以 [用户核定版本口径](client-ca-release-scope.md) 为准。
+本机开关首次授权和 [R70 同号补全](r017-resume-r70/README.md) 已通过。初始初始化与基础授权按已发布的网关安装入口执行。Cockpit 历史身份材料已核对 [R95 身份包](legacy-bundle-maintenance-r95/README.md)、[R96 CSR 冷续接](legacy-csr-maintenance-r96/README.md) 和 [R97 CSR 正向流程](legacy-csr-live-r97/README.md)。[R88](tls-live-r88/README.md) 实装核证中心叶证书热切换、同卷重启及原 Agent 会话重连。父项 #9 继续核证真实未决业务与 NetworkManager 委托事务的停机门禁。新版单网关 CSR、登记、绑定和续期沿用 [方案 A 的真实实装证据](client-ca-release-acceptance.md)，历史批量和多人现场保管交接范围以 [用户核定版本口径](client-ca-release-scope.md) 为准。

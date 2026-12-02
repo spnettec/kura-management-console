@@ -4863,3 +4863,5 @@ R90 在独立 Debian ARM64 实装当前 GWT，经正式历史中心生成原 v2 
 R95 在新 Debian 13 ARM64 实装 `legacy-root-v1`，核证 Cockpit 在途审查、显式停机、刷新按原号读回、导入后保持停机和单独激活。保留原维护号和 Agent 导入号，核对原 CSR 公钥与已装身份，以及远程 OFF 和启用状态。历史签回 CSR 的统一持久停机链仍待补证，完整父项 3/12。[R95](../20261201/legacy-bundle-maintenance-r95/README.md)
 
 R96 将历史 CSR 签回纳入持久停机。新 Debian ARM64 上实测 Cockpit 审查、确认后的停机、配置写入前中断、PID 1 冷启拒绝、Cockpit 同号续接和单独启动。原私钥与远程 OFF 保持。现行包无注入的浏览器签回正向链及其余未决业务继续核证，完整父项 3/12。[R96](../20261201/legacy-csr-maintenance-r96/README.md)
+
+R97 用现行正式包补齐无故障注入的完整 Cockpit 签回，实测普通账号拒绝、确认停机、刷新按原号继续、错误端点拒绝、浏览器实际导入和单独启动。原钥、中心登记和远程 OFF 保持。继续实装核对真实未决业务与 NetworkManager 委托事务，完整父项 3/12。[R97](../20261201/legacy-csr-live-r97/README.md)

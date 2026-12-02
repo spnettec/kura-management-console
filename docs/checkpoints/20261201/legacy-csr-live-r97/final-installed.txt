@@ -1,0 +1,25 @@
+kura-management-agent	0.1.0~r96.1.28351ad-1
+kura-management-console-installer	0.1.0~r96.1.02c96f8-1
+active
+active
+MainPID=6335
+ActiveState=active
+FragmentPath=/usr/lib/systemd/system/kura-management-agent.service
+DropInPaths=/run/systemd/system/service.d/zzz-lxc-service.conf
+UnitFileState=enabled
+2c69ddaef1d4e7aec4a7f05e8da6d1ac8588fa557c5977fa08bba3ec437f1906  /usr/bin/yofc-management-agent
+2c69ddaef1d4e7aec4a7f05e8da6d1ac8588fa557c5977fa08bba3ec437f1906  /proc/6335/exe
+f3c5078632f60c966a6f7ec47c40941adf25d11bc11343f09758bf90623ef7e8  /usr/lib/kura-management-agent/setup.py
+e1a61ff735ca916b1779807a2541e50a509b26eb0539db5f9ab7869436e4d71a  /usr/lib/kura-management-console/legacy_bundle_maintenance.py
+363efa88b3aaae6180427c6e93cd63e8aa4fc7f577e44cecfb9b32ba000f3480  /usr/share/cockpit/yofc-console-setup/agent-control.js
+239:257 0:0 755 /
+239:21043 0:0 700 /etc/kura-management-agent
+239:21044 0:989 700 /var/lib/kura-management-agent
+0:0 600 1 /etc/kura-management-agent/agent.key
+0:0 600 1 /var/lib/kura-management-agent/certificate-requests/agent.key
+csr e6fb0777a3f1537c80ae585a6911af408f664191971d78beef8ca0550c8318ff
+cert e6fb0777a3f1537c80ae585a6911af408f664191971d78beef8ca0550c8318ff
+key e6fb0777a3f1537c80ae585a6911af408f664191971d78beef8ca0550c8318ff
+/etc/kura-management-agent/agent.pem: OK
+u_str LISTEN 0      4096                                                               /run/kura-management-agent/control.sock 28032537            * 0    users:(("yofc-management",pid=6335,fd=9))
+e9ec0bbde4fcb3fa9b05c2964e8dc33571d302651d417e8889e776ba92b52861  /var/lib/kura-management-agent/remote-management.json
