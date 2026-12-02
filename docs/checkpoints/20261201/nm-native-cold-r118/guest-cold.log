@@ -1,0 +1,48 @@
+cold-boot 1af34e57-1a68-4382-b09e-3149e881584f
+Id=kura-management-nm-firewall-boot.service
+ActiveState=failed
+SubState=failed
+ActiveEnterTimestampMonotonic=0
+MainPID=0
+Result=exit-code
+ExecMainStartTimestampMonotonic=5013641
+ExecMainStatus=1
+
+Id=NetworkManager.service
+ActiveState=active
+SubState=running
+ActiveEnterTimestampMonotonic=5839262
+MainPID=1139
+Result=success
+ExecMainStartTimestampMonotonic=5744241
+ExecMainStatus=0
+
+Id=kura.service
+ActiveState=active
+SubState=running
+ActiveEnterTimestampMonotonic=7075682
+MainPID=1556
+Result=success
+ExecMainStartTimestampMonotonic=7070000
+ExecMainStatus=0
+
+Id=kura-management-agent-v2.service
+ActiveState=active
+SubState=running
+ActiveEnterTimestampMonotonic=6303809
+MainPID=1258
+Result=success
+ExecMainStartTimestampMonotonic=6302430
+ExecMainStatus=0
+Dec 02 08:57:20 yofc-nm-native-cold-r118-20261202 systemd[1]: Starting kura-management-nm-firewall-boot.service - Restore the original commissioned Kura NetworkManager firewall...
+Dec 02 08:57:21 yofc-nm-native-cold-r118-20261202 yofc-management-agent[739]: Error: CONFLICT: independently restored shared firewall declarations differ from the original baseline
+Dec 02 08:57:21 yofc-nm-native-cold-r118-20261202 systemd[1]: kura-management-nm-firewall-boot.service: Main process exited, code=exited, status=1/FAILURE
+Dec 02 08:57:21 yofc-nm-native-cold-r118-20261202 systemd[1]: kura-management-nm-firewall-boot.service: Failed with result 'exit-code'.
+Dec 02 08:57:21 yofc-nm-native-cold-r118-20261202 systemd[1]: Failed to start kura-management-nm-firewall-boot.service - Restore the original commissioned Kura NetworkManager firewall.
+{"schemaVersion":1,"state":"NO_RECORD"}
+Current nft counts {'table': 0, 'chain': 0, 'rule': 0}
+13dca836-a439-44b1-9f2a-6a98047aab30
+192.0.2.13/24
+yes
+0b6936e7-7482-46f8-adad-dde1132ecf97
+[fixture DHCP IPv4/24]

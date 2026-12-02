@@ -106,3 +106,5 @@ R115 用同组 ARM64 正式包实机核证 Agent 准入及实际 JVM 注册。Co
 R116 正式 ARM64 配对包通过 Core 启动配对、完整当前接管主路径、实际租约及非 root NetworkManager 写入。显式回滚、确认及到期恢复已按三笔原号归档。补 #3、#5、#6、#12，完整仍为 3/12。[R116](nm-native-startup-r116/README.md)
 
 R117 在同一 R116 Root 跨启动核定原租约及三笔真实历史，停机态读原号通过且当前 broker 拒绝。冷启 kernel 为空，实际来源 CONFLICT。native boot 固定 Root 候选已完成 ARM64 打包和定向回归，实际恢复与 rebind 待验。完整 3/12。[R117](nm-native-cold-r117/README.md)
+
+R118 正式配对包在隔离 ARM64 实机完成同原号跨冷启复验。恢复单元早于 NM 和 Core，因 43 条原共享规则的独立基线缺失，在写入前返回 CONFLICT。原租约及原 NM 事务回执保持，Core 仍启动。补 #3、#5、#6、#12，完整 3/12。下一轮核定独立发布方及 Core 冷启准入。[R118 实机及证据](nm-native-cold-r118/README.md)
