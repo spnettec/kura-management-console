@@ -30,7 +30,10 @@ def check_package_receipts(run, steps, manifest):
     pin = run / 'release-pair.txt'
     expected = pin.read_text().split() if pin.exists() else None
     if expected is None and not any('coreSha256=' in row[-1] or 'agentSha256=' in row[-1] for row in steps):
-        return [], '历史步骤未保存逐机发行包摘要'
+        reason = '历史步骤未保存逐机发行包摘要'
+        if manifest is not None:
+            return ['无法将四个网关的已装制品与指定发行清单配对'], reason
+        return [], reason
     errors = []
     for gateway in GATEWAYS:
         rows = [row for row in steps if len(row) == 4 and row[1:3] == ['OK', 'install-' + gateway]]
@@ -48,7 +51,9 @@ def check_package_receipts(run, steps, manifest):
             errors.append(f'{gateway} 安装配对与本轮摘要不同')
         log = run / 'logs' / f'install-{gateway}.log'
         receipt = f'PACKAGE-PAIR core={pair[0]} agent={pair[1]}'
-        if not log.is_file() or receipt not in log.read_text(errors='replace').splitlines():
+        receipts = {line for line in log.read_text(errors='replace').splitlines()
+                    if line.startswith('PACKAGE-PAIR ')} if log.is_file() else set()
+        if receipts != {receipt}:
             errors.append(f'{gateway} 网关下载日志未确认安装配对')
     if manifest is not None and expected != [manifest['core']['sha256'], manifest['agent']['sha256']]:
         errors.append('Core/Agent 配对与指定发行清单不同')

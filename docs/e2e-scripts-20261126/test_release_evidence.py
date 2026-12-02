@@ -80,9 +80,18 @@ class ReleaseEvidenceTest(unittest.TestCase):
         log = logs / 'install-yofc-gw-3.log'
         log.write_text(f'PACKAGE-PAIR core={core} agent={core}\n')
         check(1)
-        log.write_text(f'PACKAGE-PAIR core={core} agent={agent}\n')
-        ledger.write_text(ledger.read_text().replace('00:00:00\tOK\tconsole\tdone\n', ''))
+        with log.open('a') as stream:
+            stream.write(f'PACKAGE-PAIR core={core} agent={agent}\n')
         check(1)
+        log.write_text(f'PACKAGE-PAIR core={core} agent={agent}\n')
+        complete = ledger.read_text()
+        ledger.write_text(complete.replace('00:00:00\tOK\tconsole\tdone\n', ''))
+        check(1)
+        ledger.write_text(complete.replace(f'coreSha256={core} agentSha256={agent}', 'done'))
+        (self.root / 'release-pair.txt').unlink()
+        check(1)
+        del cmd[-2:]  # The original deployment can still be reviewed on its own.
+        check(0)
 
 
 if __name__ == '__main__':
