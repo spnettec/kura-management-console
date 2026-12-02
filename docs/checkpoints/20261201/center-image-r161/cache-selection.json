@@ -1,0 +1,32 @@
+[
+  {
+    "CreatedAt": "2026-12-02 20:17:38.485107373 +0000 UTC",
+    "Description": "mount / from exec /bin/sh -c cd frontend/react && npm ci --no-audit --no-fund && npm run build",
+    "ID": "pctxr4esx3h6liwf9rkoox1qn",
+    "LastUsedAt": "About a minute ago",
+    "Mutable": true,
+    "Parents": [
+      "sfq2khqey4jpzsj9qk5snx7oc"
+    ],
+    "Reclaimable": true,
+    "Shared": false,
+    "Size": "220.5MB",
+    "Type": "regular",
+    "UsageCount": 1
+  },
+  {
+    "CreatedAt": "2026-12-02 20:17:38.348822965 +0000 UTC",
+    "Description": "mount / from exec /bin/sh -c cargo build --release --workspace --locked --message-format=json",
+    "ID": "mu4ep0tzeg42h8yfm5e00ocil",
+    "LastUsedAt": "About a minute ago",
+    "Mutable": true,
+    "Parents": [
+      "8nktkxo2eiswxegrf6k4lc3ng"
+    ],
+    "Reclaimable": true,
+    "Shared": false,
+    "Size": "1.197GB",
+    "Type": "regular",
+    "UsageCount": 1
+  }
+]
