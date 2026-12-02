@@ -1,0 +1,9 @@
+730345b7-e366-47c9-933b-82df7aeddc67
+0
+lan enp0s6 expected 1f9d2cf1-afd9-4919-b39d-0d33721e2b76 actual 1f9d2cf1-afd9-4919-b39d-0d33721e2b76
+wan enp0s7 expected 38b8dc14-65d5-4dd0-b634-9db59ca98b3b actual 38b8dc14-65d5-4dd0-b634-9db59ca98b3b
+wan-b enp0s8 expected 7b480c8d-c5c9-48c2-86ef-5f980fb1843b actual 7b480c8d-c5c9-48c2-86ef-5f980fb1843b
+-N postrouting-kura
+-A postrouting-kura -j postrouting-kura-ipf
+-A postrouting-kura -j postrouting-kura-pf
+-A postrouting-kura -j RETURN

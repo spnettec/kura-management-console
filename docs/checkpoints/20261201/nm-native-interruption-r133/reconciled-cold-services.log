@@ -1,0 +1,48 @@
+/var/lib/kura-management-nm-writer/nm-ownership/bb32c2de-d4fb-4cf6-8bc0-1d5b34fce233.lease.json: OK
+/var/lib/kura-management-nm-writer/nm/nat-confirmed.json: OK
+/var/lib/kura-management-nm-writer/nm/history/cd2c5ad6-1295-48c8-81b6-9e6d982e567c.receipt.json: OK
+Id=kura-networking-shared-firewall-boot.service
+ActiveState=active
+MainPID=0
+Result=success
+ExecMainStartTimestampMonotonic=4839512
+
+Id=kura-management-nm-firewall-boot.service
+ActiveState=active
+MainPID=0
+Result=success
+ExecMainStartTimestampMonotonic=5846700
+
+Id=NetworkManager.service
+ActiveState=active
+MainPID=1202
+Result=success
+ExecMainStartTimestampMonotonic=7959286
+
+Id=kura-management-agent-v2.service
+ActiveState=active
+MainPID=1341
+Result=success
+ExecMainStartTimestampMonotonic=8467432
+
+Id=kura.service
+ActiveState=inactive
+MainPID=0
+Result=exec-condition
+ExecMainStartTimestampMonotonic=0
+lan enp0s6 192.0.2.12/24
+wan enp0s7 198.51.100.10/24
+wan-b enp0s8 203.0.113.10/24
+original-networking-baseline PUBLISHED
+original RESTORED
+Same confirmed two-rule NAT policy restored
+Error: FORBIDDEN: native ownership retired; query the original retirement
+/etc/kura/firewall-owner-agent: OK
+/etc/kura/network-owner-agent: OK
+/var/lib/kura-management-nm-writer/nm-ownership/transaction.json: OK
+/var/lib/kura-management-nm-writer/nm-ownership/confirmed.json: OK
+/var/lib/kura-management-nm-writer/nm-ownership/bb32c2de-d4fb-4cf6-8bc0-1d5b34fce233.lease.json: OK
+/var/lib/kura-management-nm-writer/firewall/imported-confirmed.json: OK
+/var/lib/kura-management-nm-writer/nm/nat-confirmed.json: OK
+/var/lib/kura-management-nm-writer/nm/history/cd2c5ad6-1295-48c8-81b6-9e6d982e567c.receipt.json: OK
+Cold retirement original identical bb32c2de-d4fb-4cf6-8bc0-1d5b34fce233 30aeff403fe0b6dca3a78ecec7b65921f6345455c8eeeb3fc454c0fe518f45f5

@@ -1,0 +1,42 @@
+First package manifest selected source commit field instead of artifact SHA-256; stopped before clone.
+guest-establish-roles exit 32
+Connection 'r133-paired-source' (1f9d2cf1-afd9-4919-b39d-0d33721e2b76) successfully added.
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/3)
+Connection 'r133-isolated-wan' (38b8dc14-65d5-4dd0-b634-9db59ca98b3b) successfully added.
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/5)
+Connection 'r133-isolated-wan-b' (7b480c8d-c5c9-48c2-86ef-5f980fb1843b) successfully added.
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/7)
+Temporary fixture bundle started 227
+java.lang.IllegalStateException: ConfigurationService readback differs at net.interfaces
+guest-role-terminal exit 1
+nat-fixture.jar: OK
+net.interface.enp0s6.config.ip4.status netIPv4StatusEnabledLAN
+net.interface.enp0s7.config.ip4.status netIPv4StatusEnabledWAN
+net.interface.enp0s8.config.ip4.status netIPv4StatusEnabledWAN
+snapshot_1796221223446.xml net.interface.enp0s6.config.nat.enabled true
+Temporary fixture bundle uninstalled 227
+roles-v2 exit 1
+1
+-N postrouting-kura
+-A postrouting-kura -j postrouting-kura-ipf
+-A postrouting-kura -j postrouting-kura-pf
+-A postrouting-kura -o enp0s7 -j MASQUERADE
+-A postrouting-kura -o enp0s8 -j MASQUERADE
+-A postrouting-kura -j RETURN
+enp0s6 45735864-e1f5-496e-bbe7-406c69eb23d2 192.0.2.10/24
+roles-selected exit 4
+Error: Connection activation failed: The base network connection was interrupted
+Hint: use 'journalctl -xe NM_CONNECTION=1f9d2cf1-afd9-4919-b39d-0d33721e2b76 + NM_DEVICE=enp0s6' to get more details.
+retire exit 1
+    live=wait_main()
+  File "/srv/yofc-r133/guest-retirement.py", line 52, in wait_main
+    assert review()=='CURRENT_CORE_VERIFIED'
+           ~~~~~~^^
+  File "/srv/yofc-r133/guest-retirement.py", line 41, in review
+    return local('network.nm.writer.review', {'handoverOperationId': HANDOVER})['result']['ownership']
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+KeyError: 'result'
+java.lang.IllegalArgumentException: ip4 and ip6 status should be both UNMANAGED
+java.lang.IllegalArgumentException: ip4 and ip6 status should be both UNMANAGED
+java.lang.IllegalArgumentException: ip4 and ip6 status should be both UNMANAGED
+org.eclipse.kura.KuraException: Configuration Error: Failed to replace all NAT rules with new ones for interfaces: [enp0s6]

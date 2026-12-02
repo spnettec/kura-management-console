@@ -1,0 +1,45 @@
+730345b7-e366-47c9-933b-82df7aeddc67
+ConfigurationService updated org.eclipse.kura.net.admin.NetworkConfigurationService
+Original revision 1b3904d5e9f7c9d1239906046cbb77138b02076a49f04992c7286573bdaa4748
+Current revision 21066b8e691d559457bd34fa8bb3ca452c192bcff3099aab48615acd96b6fe8b
+LAN enp0s6 automatic NAT true
+WAN enp0s7 enp0s8
+lan enp0s6 1f9d2cf1-afd9-4919-b39d-0d33721e2b76 45735864-e1f5-496e-bbe7-406c69eb23d2
+kura-enp0s6-connection
+45735864-e1f5-496e-bbe7-406c69eb23d2
+enp0s6
+yes
+0
+manual
+192.0.2.10/24
+disabled
+r133-paired-source
+1f9d2cf1-afd9-4919-b39d-0d33721e2b76
+enp0s6
+yes
+wan enp0s7 38b8dc14-65d5-4dd0-b634-9db59ca98b3b 9b9cb89a-0ee6-4cbd-a359-ac7955cb83c7
+kura-enp0s7-connection
+9b9cb89a-0ee6-4cbd-a359-ac7955cb83c7
+enp0s7
+yes
+0
+manual
+198.51.100.10/24
+disabled
+r133-isolated-wan
+38b8dc14-65d5-4dd0-b634-9db59ca98b3b
+enp0s7
+yes
+wan-b enp0s8 7b480c8d-c5c9-48c2-86ef-5f980fb1843b ff24fa1d-5f20-4d50-8d3c-93be3dfe2013
+kura-enp0s8-connection
+ff24fa1d-5f20-4d50-8d3c-93be3dfe2013
+enp0s8
+yes
+0
+manual
+203.0.113.10/24
+disabled
+r133-isolated-wan-b
+7b480c8d-c5c9-48c2-86ef-5f980fb1843b
+enp0s8
+yes
