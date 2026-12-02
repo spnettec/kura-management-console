@@ -1,3 +1,7 @@
+## 2026-12-03 R169 条件计划的工厂类型准入
+
+Core `74ac9271a9` 在派发前按已登记静态 metatype 核对工厂属性。两项旧代码回归均失败，修复后配置模块 311 项通过。正式 ARM64 七包实装核对 273 件载荷。已装 GWT 对错类型原号返回 `REJECTED / INVALID_ARGUMENT`，CM、服务和快照保持，未创建派发意图。合法 MQTT 前后真实投递，同 Root 新 Main 只读核对原拒绝号。完整 3/12。[R169](../20261201/factory-types-r169/README.md)
+
 ## 2026-12-03 R168 MQTT 延迟工厂和原回执跨 Main 重启
 
 父项 #4 原第 4、6、7 组。Debian ARM64 实装正式七包，核对 273 件载荷。已装 GWT 具名创建后由 Core 消费 MQTT transport，独立订阅者收到两次 QoS 1。正常重启 Main 后逻辑 PID、原操作和快照摘要保持，底层 CM 实例号如实记录变化。直接服务端入口的错误类型准入仍待修复。历史延迟工厂清单及其他 provider 继续待核。完整 3/12。[R168](../20261201/factory-lifecycle-r168/README.md)
