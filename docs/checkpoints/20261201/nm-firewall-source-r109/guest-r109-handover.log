@@ -1,0 +1,9 @@
+{"classificationDigest": "b3b22a178d0ef4ac350d8827b2e7247d051a58ae682ac93caba26f398e60add1", "originalChains": 58, "reviewState": "UNMANAGED", "selectedRuleCount": 114, "sourceDigest": "850c9488c6f6e5966c3d080ab8d4489a4a2309c6e254a3b488456e14597bdea0", "writerModelSha256": "d334720cf69e65474bf916a7f5af33f33671ec21b520ed311ccff57a067b1e88"}
+Operation 733f0dd0-8665-47e4-925b-7ba535f5175a
+Stale digest rejected before export intent
+{"operationId": "733f0dd0-8665-47e4-925b-7ba535f5175a", "originalError": null, "originalState": "PREPARED", "prepareError": null, "prepareState": "PREPARED"}
+Traceback (most recent call last):
+  File "/srv/yofc-r109/r109/upgrade-probe.py", line 58, in <module>
+    assert prepared["result"] == original["result"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,17 @@
+host forwarding = 0
+Running as unit: r109-ipv4-forwarding-stock.service; invocation ID: 30fb54d0000e4aa98cdec1d4af9fc658
+cat: /proc/sys/net/ipv4/ip_forward: No such file or directory
+          Finished with result: exit-code
+Main processes terminated with: code=exited, status=1/FAILURE
+               Service runtime: 9ms
+             CPU time consumed: 6ms
+                   Memory peak: 2.2M (swap: 0B)
+stock read exit 1
+Running as unit: r109-ipv4-forwarding-projected.service
+projected forwarding = 0
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 12ms
+             CPU time consumed: 8ms
+                   Memory peak: 1.9M (swap: 0B)
+individual projection exit 0

@@ -1,3 +1,7 @@
+## 2026-12-02 R109 真实 Kura 防火墙配对源与加密接管准备
+
+ARM64 正式 Agent 同 Root 续配后，实机两族 writer 源通过，正式预览覆盖 58 条链、114 条原规则。过期摘要被拒绝，真实 Kura 模板 READY，原号接管 PREPARED 并可原件冷存。未发布围栏，实际 broker 写入仍待验。补 #3、#5、#6、#12，完整 3/12。[R109 现场、制品和回执](../20261201/nm-firewall-source-r109/README.md)
+
 ## 2026-12-02 R108 新 writer Root 与注册 Kura 接管入口
 
 正式 ARM64 Agent 验证专用 Root 原号初始化和接管预览。实际 JVM 在 writer 模型查询返回 UNSUPPORTED，原角色和存储防火墙读取成功，未创建导出或接管意图。ARM64 定向 164 项通过。补 #3、#5、#6、#12，完整 3/12。[R108 源码、制品和实证](../20261201/nm-commissioning-r108/README.md)

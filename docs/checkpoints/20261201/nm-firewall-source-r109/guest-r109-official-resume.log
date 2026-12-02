@@ -1,0 +1,39 @@
+Before private package metadata 644 501:50 1
+After private package metadata 600 0:0 1
+next-agent.deb: OK
+next-observer.deb: OK
+Original maintenance operation e6b6cf22-346a-4dff-919c-027cde2f9a5f had no published intent before correcting the local staging file
+(Reading database… 107973 files and directories currently installed.)
+Preparing to unpack ./next-agent.deb…
+Unpacking kura-management-agent (0.1.0~r109.1.dde360a-1) over (0.1.0~r108.1.65585bf-1)…
+Setting up kura-management-agent (0.1.0~r109.1.dde360a-1)…
+Original native source pair published; state and initialization retained, units remain stopped.
+Setting up kura-management-nm-observer (0.1.0~r109.1.dde360a-1)…
+prepare {'state': 'UNKNOWN', 'requestId': 'e6b6cf22-346a-4dff-919c-027cde2f9a5f'}
+before {'state': 'UNKNOWN', 'requestId': 'e6b6cf22-346a-4dff-919c-027cde2f9a5f'}
+complete {'state': 'APPLIED', 'requestId': 'e6b6cf22-346a-4dff-919c-027cde2f9a5f'}
+after {'state': 'APPLIED', 'requestId': 'e6b6cf22-346a-4dff-919c-027cde2f9a5f'}
+{"agentAvailable": true, "callerOwnerRejected": {"error": "INVALID_ARGUMENT"}, "kuraAvailable": true, "remoteEnabled": false, "review": {"result": {"lockVerified": true, "ownership": "ABSENT", "schemaVersion": 1, "writeEnabled": false}}}
+active
+active
+active
+active
+After Root 2050:2884735 Main 40892 Agent 40594 NetworkManager 2011 profile 65020c43-8703-4b3d-a65e-12503d842af6
+NoNewPrivileges=yes
+CapabilityBoundingSet=CAP_NET_ADMIN
+BindReadOnlyPaths=/proc/sys/net/ipv4/ip_forward:/run/kura-management-nm-writer-ipv4-forwarding
+ProtectKernelTunables=yes
+ProcSubset=pid
+kura-core	6.0.0+api2~git20261201150930.6abcb4f-1
+kura-management-agent	0.1.0~r109.1.dde360a-1
+kura-management-nm-observer	0.1.0~r109.1.dde360a-1
+kura-networking	3.0.0~git20261201150401.3f065f7-1
+network-manager	1.54.3-2ubuntu3.2
+openjdk-21-jre-headless:arm64	21.0.13.1+2-1~26.04.1
+Uid:	995	995	995	995
+CapEff:	0000000000000000
+CapBnd:	0000000000000000
+NoNewPrivs:	1
+d1980a6979dd6abdf066596a76c900c5f88600e9d493c3a626d98e39254c860a  /usr/bin/yofc-management-agent
+d1980a6979dd6abdf066596a76c900c5f88600e9d493c3a626d98e39254c860a  /proc/40594/exe
+4adb0c0ea400f03ff45efd8fef9f70c455d82b1619dcdc6c31d1ae117d8a1789  /usr/lib/systemd/system/kura-management-nm-writer@.service

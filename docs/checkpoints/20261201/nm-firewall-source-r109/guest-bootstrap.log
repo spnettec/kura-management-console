@@ -1,0 +1,43 @@
+ActiveState=inactive
+Result=success
+ExecMainStatus=0
+6f58cb01-cd3d-481d-aa21-f1cf77ccdd7e.json
+active
+active
+active
+Main 24855 -> 34462; boot 3b860ffd-b7df-4f7a-9806-7181ea67d3cb
+Uid:	994	994	994	994
+CapEff:	0000000000000400
+NoNewPrivs:	1
+*mangle
+:INPUT ACCEPT [9:636]
+:FORWARD ACCEPT [0:0]
+:OUTPUT ACCEPT [9:1064]
+:forward-kura - [0:0]
+:input-kura - [0:0]
+*filter
+:INPUT DROP [4:376]
+:FORWARD DROP [0:0]
+:OUTPUT ACCEPT [9:1064]
+:forward-kura - [0:0]
+:input-kura - [0:0]
+*nat
+:INPUT ACCEPT [0:0]
+:OUTPUT ACCEPT [0:0]
+:input-kura - [0:0]
+*mangle
+:INPUT ACCEPT [0:0]
+:FORWARD ACCEPT [0:0]
+:OUTPUT ACCEPT [0:0]
+:forward-kura - [0:0]
+:input-kura - [0:0]
+*filter
+:INPUT DROP [0:0]
+:FORWARD DROP [0:0]
+:OUTPUT ACCEPT [0:0]
+:forward-kura - [0:0]
+:input-kura - [0:0]
+*nat
+:INPUT ACCEPT [0:0]
+:OUTPUT ACCEPT [0:0]
+:input-kura - [0:0]

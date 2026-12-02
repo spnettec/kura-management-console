@@ -1,0 +1,7 @@
+	at java.net.Inet6AddressImpl.getHostByAddr(java.base@21.0.13.1/Native Method)
+	at java.net.InetAddress$PlatformResolver.lookupByAddress(java.base@21.0.13.1/InetAddress.java:1225)
+	at java.net.InetAddress.getHostFromNameService(java.base@21.0.13.1/InetAddress.java:840)
+	at java.net.InetAddress.getHostName(java.base@21.0.13.1/InetAddress.java:782)
+	at java.net.InetAddress.getHostName(java.base@21.0.13.1/InetAddress.java:754)
+	at org.apache.logging.log4j.core.util.NetUtils$$Lambda/0x000000d801227790.apply(Unknown Source)
+	at org.apache.logging.log4j.core.util.NetUtils.getHostname(NetUtils.java:82)

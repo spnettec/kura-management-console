@@ -88,3 +88,5 @@ R106 将五种 NetworkManager 副作用绑定原事务的已验阶段、主意�
 R107 正式 ARM64 非 root Agent 增加独立 Root broker 的受托事务入口。实机通过缺原租约时禁写及参数拒绝。R017 直接读取专用写入 Root，在有 PREPARED 夹具事务时拒绝停机并保留原件。补 #3、#5、#6、#9、#12，完整仍为 3/12。正式接管租约的产生、真实委托五种写入及 NAT/期限恢复仍待实证。[R107](nm-delegated-writer-r107/README.md)
 
 R108 正式初始化专用 writer Root，并接入按原号预览、准备、一次性密文分片和核定。实机实际 Kura 的角色和存储源成功，writer 模型返回 UNSUPPORTED，未进入派发且未生成事务。补 #3、#5、#6、#12，完整仍为 3/12。先补正式 Kura 防火墙源，再验原号导出和实际接管。[R108](nm-commissioning-r108/README.md)
+
+R109 在同 Root 安装正式 ARM64 后继，修复 writer 沙箱的单一转发值读取，核对实际 Kura 的两族 writer 与 114 条规则。一次有效加密导出得到模板 READY 和接管 PREPARED，原号和原件哈希保持。留存原场，双围栏、drain、COMMITTED 租约及实际 broker 写入仍待验。补 #3、#5、#6、#12，完整 3/12。[R109](nm-firewall-source-r109/README.md)

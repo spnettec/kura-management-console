@@ -1,0 +1,46 @@
+next-agent.deb: OK
+next-observer.deb: OK
+Before package upgrade Root 2050:2884735 Main 35298 Agent 24553 profile 65020c43-8703-4b3d-a65e-12503d842af6
+(Reading database… 107973 files and directories currently installed.)
+Preparing to unpack ./next-agent.deb…
+Traceback (most recent call last):
+  File "/var/lib/dpkg/info/kura-management-agent.prerm", line 7838, in <module>
+    lifecycle(SCRIPT_NAME, sys.argv[1] if len(sys.argv) > 1 else '')
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/dpkg/info/kura-management-agent.prerm", line 7823, in lifecycle
+    admitted = native_admission(setup, PACKAGE_NATIVE_PAIR if action == 'upgrade' else None,target)
+  File "/var/lib/dpkg/info/kura-management-agent.prerm", line 7758, in native_admission
+    profile.stopped(V2_UNIT)
+    ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/var/lib/dpkg/info/kura-management-agent.prerm", line 2953, in stopped
+    raise RuntimeError('Explicitly stop the selected original agent before changing its runtime profile')
+RuntimeError: Explicitly stop the selected original agent before changing its runtime profile
+dpkg: warning: old kura-management-agent package prerm maintainer script subprocess failed with exit status 1
+dpkg: trying prerm maintainer script from the new kura-management-agent package instead…
+dpkg: …it looks like that went OK
+Traceback (most recent call last):
+  File "/var/lib/dpkg/tmp.ci/preinst", line 7838, in <module>
+    lifecycle(SCRIPT_NAME, sys.argv[1] if len(sys.argv) > 1 else '')
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/dpkg/tmp.ci/preinst", line 7806, in lifecycle
+    native_admission(setup, PACKAGE_NATIVE_PAIR)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/dpkg/tmp.ci/preinst", line 7758, in native_admission
+    profile.stopped(V2_UNIT)
+    ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/var/lib/dpkg/tmp.ci/preinst", line 2953, in stopped
+    raise RuntimeError('Explicitly stop the selected original agent before changing its runtime profile')
+RuntimeError: Explicitly stop the selected original agent before changing its runtime profile
+dpkg: error processing archive ./next-agent.deb (--install):
+ new kura-management-agent package preinst maintainer script subprocess failed with exit status 1
+Preparing to unpack ./next-observer.deb…
+Unpacking kura-management-nm-observer (0.1.0~r109.1.dde360a-1) over (0.1.0~r108.1.65585bf-1)…
+dpkg: dependency problems prevent configuration of kura-management-nm-observer:
+ kura-management-nm-observer depends on kura-management-agent (= 0.1.0~r109.1.dde360a-1); however:
+  Version of kura-management-agent on system is 0.1.0~r108.1.65585bf-1.
+
+dpkg: error processing package kura-management-nm-observer (--install):
+ dependency problems - leaving unconfigured
+Errors were encountered while processing:
+ ./next-agent.deb
+ kura-management-nm-observer

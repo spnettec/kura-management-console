@@ -1,0 +1,14 @@
+# R109 真实 Kura 双栈防火墙源与加密接管准备
+
+2026-12-02。父项 #3、#5、#6、#12 补证，完整验收 **3/12**。
+
+使用单台新 Ubuntu 26.04.1 ARM64 Parallels VM `11e444a7-925f-4266-b18e-d5193f4806c8`，4 GiB，boot `3b860ffd-b7df-4f7a-9806-7181ea67d3cb`，系统 Root `2050:2`，专用 writer Root `/var/lib/kura-management-nm-writer` `2050:2884735`。从 R37 的已核对关机快照创建独立克隆，核对本机专用快照还原后再改变来宾机器与 SSH 身份。副网卡使用隔离有线配置，主路由持续匹配原快照。[环境身份](new-identity.txt) · [克隆快照](parallels-clone-after-restore.json) · [R37 原快照](parallels-source-final.json)
+
+1. 先装 R108 Agent 和配套包，再装已登记的 R37 Core、Networking。JDK 21、API2、Java bridge、Core loader 及实际载荷已核对。首启 kernel 缺少两族基础链，正式发布器两次退出 1，拒绝初始化。检查无历史发布未决、无外部防火墙配置和所有权标记后，仅在新 VM 显式执行 Networking 的 `firewall.service`，单元退出 0 并留下原启动回执。首次固定时间探针退出 1，线程栈显示 JVM 正等新主机名的反向解析。写入这台 VM 对应的本地 hosts 映射，以正式单元复验。实际 IPv4、IPv6 均生成规则，逐次发布结果齐全。已删除本轮临时 SSH 放行并复核正式 IPv4 22 端口规则可用，启动单元仍保持 disabled。[Core 和原 peer](guest-core.log) · [首启发布失败](publisher-worker.log) · [启动回执](guest-bootstrap.log) · [JVM 栈](hostname-resolution-stack.log) · [双栈复验](guest-hostname-final.log) · [临时规则回收](remove-test-ssh.log)
+2. 预览仍返回 `UNSUPPORTED`。通信投影确认 JVM 两轮均返回 `kura.network.roles`、`kura.firewall.source` 与 `kura.firewall.origin` 结果，Agent 随后连接 PID 1 的正式 Root writer socket。相同沙箱属性的隔离单元确认 `ProcSubset=pid` 隐藏协调器读取的 IPv4 forwarding 状态，原读取退出 1。只读挂载该内核文件后读到与宿主内核相同的值，实测挂载为只读，原 `/proc/sys` 路径仍隐藏。[实际通信](guest-origin-wire.log) · [writer 和 Root](installed-r108-writer-state.log) · [最小权限实测](writer-forwarding-sandbox.log)
+3. 本地 Agent 提交 `dde360a6fcaf867965977e9d5f424a0db78decfe` 保留沙箱，仅为 native writer 提供一个固定的只读转发值。Rust 1.95、发布协议 crate、锁定离线构建及 `native-nonroot-v1` 产出 `0.1.0~r109.1.dde360a-1`，高于 R108。ARM64 六组定向回归 **169 通过，5 忽略**。首次直接换包被维护门禁拒绝，实际为旧 Agent 已配置、新配套包已解包。显式停机后，第一次准备因本地传输保留 501:50/0644 元数据被拒绝，核对原号下无意图后将两份暂存副本改为 Root 0600，再沿原维护 UUID `e6b6cf22-346a-4dff-919c-027cde2f9a5f` 走正式解包、配置和完成。维护态从 `UNKNOWN` 到 `APPLIED`。Main 和 Agent 显式启动，NetworkManager PID、writer Root inode、已应用配置 UUID 和主路由保持。实际 Agent UID 995，cap0，NNP1。[制品 SHA-256 和 Git](artifacts.tsv) · [回归](linux-tests.log) · [首次直接换包](guest-r109-package-upgrade.log) · [暂存拒绝](guest-r109-official-retry.log) · [原号续配](guest-r109-official-resume.log)
+4. 正式入口 `network.nm.writer.handover` 实机预览选中 **58 条链、114 条原规则**。故意提供过期来源摘要，在产生模板意图前得到 `CONFLICT`。原号 `733f0dd0-8665-47e4-925b-7ba535f5175a` 只发起一次有效准备，得到模板 `READY`、接管计划 `PREPARED`。首个断言误把准备和原号响应逐字段等同而退出 1。后续第一次只读投影对 token 字段的预期也有误。根据安装版实现更正比较，验证两次响应仅多出 `schemaVersion`，保护字段相同，新的原号查询也与原回执完全一致。原意图、密文分片、模板和接管日志的 inode 和 SHA-256 均保持。未发布接管围栏，NM 检查点为零。公开记录仅保留字段名、摘要、状态与编号，原确认字段和密文留在来宾。[实机准备](guest-r109-handover.log) · [首次原号投影](guest-r109-original-projection-first.log) · [原号读回和原件哈希](guest-r109-original-observation.log) · [末次状态](guest-final-observation.log) · [退出码](exit-codes.tsv)
+
+本轮只启动 R109，实测后正常关机。原 R37 快照、R21、R35、R102 及其余原现场保留。R109 保留当轮 Root、原号和模板。清理仅涉及已核验可重建且无消费者的编译和重复暂存目录，目录计量与宿主可用空间分别记录。[VM 停放](parked.txt) · [清理测量](cleanup.tsv)
+
+接管仍需双围栏、实际 Kura drain、原启动归属、COMMITTED 租约，以及正式 broker 的五种持久 NetworkManager 动作与恢复。保留 R109 原号，冷启动后按注册 JVM、boot 和来源变化判断可否正式续接。
