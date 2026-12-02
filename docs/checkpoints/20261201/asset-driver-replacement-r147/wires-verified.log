@@ -1,0 +1,48 @@
+No signing policy available, user certificate cannot get verified
+No encrypting policy available, password may get transferred in plaintext
+PEER A 127.0.0.1 51736 ns=2;s=sample 14701
+No signing policy available, user certificate cannot get verified
+No encrypting policy available, password may get transferred in plaintext
+PEER B 127.0.0.1 51737 ns=2;s=sample 14702
+START org.eclipse.equinox.cm 1.6.400.v20251209-1342
+START org.apache.felix.scr 2.2.14
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+START org.eclipse.kura.asset.provider 3.0.0.202612021815
+WIRE org.eclipse.kura.asset.provider org.eclipse.kura.asset 1.0.0 org.eclipse.kura.api
+WIRE org.eclipse.kura.asset.provider org.eclipse.kura.channel 2.0.0 org.eclipse.kura.api
+WIRE org.eclipse.kura.asset.provider org.eclipse.kura.driver 2.0.0 org.eclipse.kura.api
+WIRE org.eclipse.kura.driver.opcua.provider org.eclipse.kura.channel 2.0.0 org.eclipse.kura.api
+WIRE org.eclipse.kura.driver.opcua.provider org.eclipse.kura.driver 2.0.0 org.eclipse.kura.api
+ASSET org.eclipse.kura.asset.provider.BaseAsset org.eclipse.kura.asset~r147
+2026-12-02T18:21:00.242458Z main ERROR Log4j API could not find a logging provider.
+READ first 1471
+READ replacement 1472
+READ after-old-withdrawal 1472
+READ lower-ranking-arrival 1472
+READ promoted-backup 1473
+READ tie-older-id 1472
+READ active-pid-left 1473
+READ active-pid-returned 1472
+READ active-withdrawal-fallback 1473
+PASS final withdrawal
+DRIVER 49 rank=1 org.eclipse.kura.driver.opcua.provider
+BOUND 49
+READ opc-first-peer 14701
+DRIVER 50 rank=10 org.eclipse.kura.driver.opcua.provider
+DRIVER 49 rank=1 org.eclipse.kura.driver.opcua.provider
+BOUND 50
+READ opc-replacement-peer 14702
+DRIVER 50 rank=10 org.eclipse.kura.driver.opcua.provider
+BOUND 50
+READ opc-after-old-withdrawal 14702
+DRIVER 50 rank=10 org.eclipse.kura.driver.opcua.provider
+DRIVER 51 rank=1 org.eclipse.kura.driver.opcua.provider
+BOUND 50
+READ opc-lower-arrival 14702
+DRIVER 51 rank=1 org.eclipse.kura.driver.opcua.provider
+BOUND 51
+READ opc-active-withdrawal-fallback 14701
+BOUND none
+PASS OPC UA final withdrawal

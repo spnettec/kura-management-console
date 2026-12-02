@@ -5037,3 +5037,5 @@ R144 修复 NM 配套包移除直接停服务的问题。正式 ARM64 安装后�
 R145 正式卸载在 systemctl stop 成功、disable 尚未执行时中断，dpkg 恢复 installed 并保留 deinstall 选择，冷启后 socket 按原 enabled 设置重新监听。原写锁忙时正式续接拒绝，释放后 remove、独立 purge、保留重装及第二次冷启动通过，五份文件连续。父项 #3、#12 增量，完整 3/12。[R145](../20261201/nm-companion-interruption-r145/README.md)
 
 R146 在正式 prerm 退出 0、两个 socket 已 disabled、包文件尚在时中断原 dpkg。半配置状态及禁用设置跨 PID 1 冷启保留，同 Root 直接 purge 后保留重装和第二次冷启通过。真实已接管场景及 R139 仍待核验。父项 #3、#12 增量，完整 3/12。[R146](../20261201/nm-companion-disabled-r146/README.md)
+
+R147 修复父项 #4 的 Asset 服务更替缺陷。正式 Core ARM64 与 OPC UA 双端点复验通过，旧注册撤销保留当前读取，当前注册撤销回退至备用端点，最后撤销后按约报告未接入。保留旧包失败、184 项模块测试及正式载荷 SHA-256。其余消费组和网关门禁继续核验，完整 3/12。[R147](../20261201/asset-driver-replacement-r147/README.md)

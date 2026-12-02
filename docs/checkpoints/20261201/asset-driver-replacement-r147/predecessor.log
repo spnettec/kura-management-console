@@ -1,0 +1,22 @@
+START org.eclipse.equinox.cm 1.6.400.v20251209-1342
+START org.apache.felix.scr 2.2.14
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+START org.eclipse.kura.asset.provider 3.0.0.202612021640
+WIRE org.eclipse.kura.asset 1.0.0 org.eclipse.kura.api
+WIRE org.eclipse.kura.channel 2.0.0 org.eclipse.kura.api
+WIRE org.eclipse.kura.driver 2.0.0 org.eclipse.kura.api
+ASSET org.eclipse.kura.asset.provider.BaseAsset org.eclipse.kura.asset~r147
+2026-12-02T18:04:06.449971Z main ERROR Log4j API could not find a logging provider.
+READ first 1471
+READ replacement 1472
+Exception in thread "main" java.lang.AssertionError: org.eclipse.kura.KuraException: Configuration Error: Driver not attached
+	at Load.main(Load.java:43)
+Caused by: org.eclipse.kura.KuraException: Configuration Error: Driver not attached
+	at org.eclipse.kura.asset.provider.BaseAsset.read(BaseAsset.java:404)
+	at r147.Probe.expect(Probe.java:28)
+	at r147.Probe.run(Probe.java:63)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at Load.main(Load.java:42)

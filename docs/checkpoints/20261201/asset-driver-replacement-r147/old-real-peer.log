@@ -1,0 +1,32 @@
+No signing policy available, user certificate cannot get verified
+No encrypting policy available, password may get transferred in plaintext
+PEER A 127.0.0.1 51567 ns=2;s=sample 14701
+No signing policy available, user certificate cannot get verified
+No encrypting policy available, password may get transferred in plaintext
+PEER B 127.0.0.1 51568 ns=2;s=sample 14702
+START org.eclipse.equinox.cm 1.6.400.v20251209-1342
+START org.apache.felix.scr 2.2.14
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+START org.eclipse.kura.asset.provider 3.0.0.202612021640
+WIRE org.eclipse.kura.asset 1.0.0 org.eclipse.kura.api
+WIRE org.eclipse.kura.channel 2.0.0 org.eclipse.kura.api
+WIRE org.eclipse.kura.driver 2.0.0 org.eclipse.kura.api
+DRIVER 43 rank=1 org.eclipse.kura.driver.opcua.provider
+BOUND 43
+2026-12-02T18:18:16.214973Z pool-1-thread-1 ERROR Log4j API could not find a logging provider.
+READ opc-first-peer 14701
+DRIVER 44 rank=10 org.eclipse.kura.driver.opcua.provider
+DRIVER 43 rank=1 org.eclipse.kura.driver.opcua.provider
+BOUND 44
+READ opc-replacement-peer 14702
+Exception in thread "main" java.lang.AssertionError: org.eclipse.kura.KuraException: Configuration Error: Driver not attached
+	at Load.main(Load.java:46)
+Caused by: org.eclipse.kura.KuraException: Configuration Error: Driver not attached
+	at org.eclipse.kura.asset.provider.BaseAsset.read(BaseAsset.java:404)
+	at r147.Probe.expect(Probe.java:28)
+	at r147.OpcProbe.run(OpcProbe.java:119)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at Load.main(Load.java:45)

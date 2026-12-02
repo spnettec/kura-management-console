@@ -1,0 +1,36 @@
+No signing policy available, user certificate cannot get verified
+No encrypting policy available, password may get transferred in plaintext
+PEER A 127.0.0.1 51512 ns=2;s=sample 14701
+No signing policy available, user certificate cannot get verified
+No encrypting policy available, password may get transferred in plaintext
+PEER B 127.0.0.1 51513 ns=2;s=sample 14702
+START org.eclipse.equinox.cm 1.6.400.v20251209-1342
+START org.apache.felix.scr 2.2.14
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+START org.eclipse.kura.asset.provider 3.0.0.202612021813
+WIRE org.eclipse.kura.asset 1.0.0 org.eclipse.kura.api
+WIRE org.eclipse.kura.channel 2.0.0 org.eclipse.kura.api
+WIRE org.eclipse.kura.driver 2.0.0 org.eclipse.kura.api
+ASSET org.eclipse.kura.asset.provider.BaseAsset org.eclipse.kura.asset~r147
+2026-12-02T18:16:43.767198Z main ERROR Log4j API could not find a logging provider.
+READ first 1471
+READ replacement 1472
+READ after-old-withdrawal 1472
+READ lower-ranking-arrival 1472
+READ promoted-backup 1473
+READ tie-older-id 1472
+READ active-pid-left 1473
+READ active-pid-returned 1472
+READ active-withdrawal-fallback 1473
+PASS final withdrawal
+DRIVER 49 rank=1 org.eclipse.kura.driver.opcua.provider
+Exception in thread "main" java.lang.AssertionError: java.lang.AssertionError: opc-first-peer expected 14701 got null FAILURE Got bad status: 2150891520 config={+value.type=INTEGER, node.id=MyNode, opcua.type=DEFINED_BY_JAVA_TYPE, listen.queue.size=10, +opcua.type=DEFINED_BY_JAVA_TYPE, listen.discard.oldest=true, +node.id=sample, +name=sample, listen.subscribe.to.children=false, +attribute=Value, +node.namespace.index=2, +type=READ, node.namespace.index=2, +node.id.type=STRING, listen.sampling.interval=1000.0, +enabled=true, node.id.type=STRING, +scaleoffset.type=DEFINED_BY_VALUE_TYPE, attribute=Value, +scale=1, +offset=0, request.timeout=10}
+	at Load.main(Load.java:46)
+Caused by: java.lang.AssertionError: opc-first-peer expected 14701 got null FAILURE Got bad status: 2150891520 config={+value.type=INTEGER, node.id=MyNode, opcua.type=DEFINED_BY_JAVA_TYPE, listen.queue.size=10, +opcua.type=DEFINED_BY_JAVA_TYPE, listen.discard.oldest=true, +node.id=sample, +name=sample, listen.subscribe.to.children=false, +attribute=Value, +node.namespace.index=2, +type=READ, node.namespace.index=2, +node.id.type=STRING, listen.sampling.interval=1000.0, +enabled=true, node.id.type=STRING, +scaleoffset.type=DEFINED_BY_VALUE_TYPE, attribute=Value, +scale=1, +offset=0, request.timeout=10}
+	at r147.Probe.expect(Probe.java:34)
+	at r147.OpcProbe.run(OpcProbe.java:95)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at Load.main(Load.java:45)
