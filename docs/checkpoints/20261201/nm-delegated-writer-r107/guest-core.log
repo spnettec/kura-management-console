@@ -1,0 +1,29 @@
+kura-core.deb: OK
+kura-networking.deb: OK
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+{"schemaVersion": 1, "requestId": "ebef305d-889f-4088-b87c-9caa51b2fa4e", "state": "APPLIED", "unitStarted": false, "kuraUid": 994, "currentReadiness": "READY", "remoteEnabled": false, "replayed": false}
+{"agentAvailable": true, "callerOwnerRejected": {"error": "INVALID_ARGUMENT"}, "kuraAvailable": true, "remoteEnabled": false, "review": {"result": {"lockVerified": true, "ownership": "ABSENT", "schemaVersion": 1, "writeEnabled": false}}}
+active
+MainPID=2013
+ControlGroup=/system.slice/NetworkManager.service
+active
+MainPID=24601
+ControlGroup=/system.slice/kura-management-agent-v2.service
+active
+MainPID=24905
+ControlGroup=/system.slice/kura.service
+Uid:	995	995	995	995
+CapEff:	0000000000000000
+NoNewPrivs:	1
+kura-core	6.0.0+api2~git20261201150930.6abcb4f-1	installed
+kura-management-agent	0.1.0~r107.1.9662600-1	installed
+kura-management-nm-observer	0.1.0~r107.1.9662600-1	installed
+kura-networking	3.0.0~git20261201150401.3f065f7-1	installed
+network-manager	1.54.3-2ubuntu3.2	installed
+openjdk-21-jre-headless	21.0.13.1+2-1~26.04.1	installed
+cb497ec9b33ee7969d5f97c98fbc2ae181610cd2bcbbc3976a86f6f869a441dd  /usr/bin/yofc-management-agent
+cb497ec9b33ee7969d5f97c98fbc2ae181610cd2bcbbc3976a86f6f869a441dd  /proc/24601/exe
+547a54ef690cb38f4895bfd659883c32a0003addb53bd633a236daffc706b033  /opt/eclipse/kura/bin/gen_config_ini.sh
+2edb29efc17e660f58e5c8a989019de631fdd96c012b1107e63478a84a8a01f3  /usr/share/kura-management-agent/java/org.eclipse.kura.management.bridge.jar
+5e95306f762aff2d260069608a671b6a3ba3edc7759b4844d5c6d0a1fe9682c6  /opt/eclipse/kura/plugins/3s/org.eclipse.kura.api-3.0.0-SNAPSHOT.jar
