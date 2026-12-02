@@ -1,0 +1,10 @@
+nat-fixture.jar: OK
+Connection 'r124-paired-source' (c49d92c4-6345-46a1-aac7-5d0ac14d7df9) successfully added.
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/3)
+Connection 'r124-isolated-wan' (b9869517-7385-4ea1-bfd6-18d8824f9000) successfully added.
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/5)
+Traceback (most recent call last):
+  File "/srv/yofc-r124/gogo-role-install.py", line 32, in <module>
+    assert re.search(r'(osgi|g!)>', greeting), repr(greeting)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '��\x01��\x03��\x1f��\x18'

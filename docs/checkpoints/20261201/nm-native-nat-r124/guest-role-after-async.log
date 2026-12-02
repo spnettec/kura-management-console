@@ -1,0 +1,17 @@
+Retained fixture original result: java.lang.IllegalStateException: ConfigurationService readback differs at net.interfaces
+snapshot_1796210870927.xml
+net.interfaces lo,enp0s6,enp0s7
+net.interface.enp0s6.config.ip4.status netIPv4StatusEnabledLAN
+net.interface.enp0s6.config.nat.enabled true
+net.interface.enp0s7.config.ip4.status netIPv4StatusEnabledWAN
+Legacy rule and actual forwarding
+-A postrouting-kura -o enp0s7 -j MASQUERADE
+1
+Installed NM profiles post role-dispatch
+c49d92c4-6345-46a1-aac7-5d0ac14d7df9
+192.0.2.10/24
+Before id c49d92c4-6345-46a1-aac7-5d0ac14d7df9
+b9869517-7385-4ea1-bfd6-18d8824f9000
+198.51.100.10/24
+Before id b9869517-7385-4ea1-bfd6-18d8824f9000
+Temporary fixture bundle uninstalled 227

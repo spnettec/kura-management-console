@@ -1,0 +1,31 @@
+Physical 192.0.2.10 profile c49d92c4-6345-46a1-aac7-5d0ac14d7df9 checkpoints 0
+baseline owned inet NAT table absent
+nat-source {"sourceDigest": "a3f63c87b819d8f092ee1cae36387566bfea699f50a2bc13c4006b073aa99d77", "writeEnabled": false}
+Reversed role proposal FORBIDDEN
+Physical 192.0.2.10 profile c49d92c4-6345-46a1-aac7-5d0ac14d7df9 checkpoints 0
+reversed-refusal owned inet NAT table absent
+nat-rollback-source {"sourceDigest": "a3f63c87b819d8f092ee1cae36387566bfea699f50a2bc13c4006b073aa99d77", "writeEnabled": false}
+nat-rollback-prepare {"candidateDigest": "94048c7b86550720044e95e72f3c8b2c54ccb0023ca042fa0761726721bbb235", "operationId": "052f8f6d-946c-48a8-a3fa-f6a178eda1c9", "state": "PREPARED", "writeEnabled": true}
+nat-rollback-apply {"operationId": "052f8f6d-946c-48a8-a3fa-f6a178eda1c9", "state": "WAIT_CONFIRM"}
+Physical 192.0.2.11 profile c49d92c4-6345-46a1-aac7-5d0ac14d7df9 checkpoints 1
+rollback-pending live automatic NAT enp0s6 -> enp0s7 rule 2
+nat-rollback {"operationId": "052f8f6d-946c-48a8-a3fa-f6a178eda1c9", "state": "ROLLED_BACK"}
+Physical 192.0.2.10 profile c49d92c4-6345-46a1-aac7-5d0ac14d7df9 checkpoints 0
+rollback-settled owned inet NAT table absent
+nat-rollback-archive {}
+Original NAT operation 052f8f6d-946c-48a8-a3fa-f6a178eda1c9 ROLLED_BACK receipt SHA-256 abab179f0c4fcb48762bfc00d48a408c45262a0576b90ed5dfb67452a28cb9ae
+nat-confirm-source {"sourceDigest": "8e88f949472a0077f1b457deee5e42f32f1546b695df3f082e68ed1c6954f081", "writeEnabled": false}
+nat-confirm-prepare {"candidateDigest": "94ca87470a6e02381110aeaa85a03bc7214cf9257e95c51c2d8054d94b4ad9e9", "operationId": "a5fb502d-13d2-4c91-a2b0-0eb362bce589", "state": "PREPARED", "writeEnabled": true}
+nat-confirm-apply {"operationId": "a5fb502d-13d2-4c91-a2b0-0eb362bce589", "state": "WAIT_CONFIRM"}
+Physical 192.0.2.12 profile c49d92c4-6345-46a1-aac7-5d0ac14d7df9 checkpoints 1
+confirm-pending live automatic NAT enp0s6 -> enp0s7 rule 2
+nat-confirm {"operationId": "a5fb502d-13d2-4c91-a2b0-0eb362bce589", "state": "COMMITTED"}
+Physical 192.0.2.12 profile c49d92c4-6345-46a1-aac7-5d0ac14d7df9 checkpoints 0
+confirm-settled live automatic NAT enp0s6 -> enp0s7 rule 2
+nat-confirm-archive {}
+Original NAT operation a5fb502d-13d2-4c91-a2b0-0eb362bce589 COMMITTED receipt SHA-256 516d6f24acb8aedc9a3e72cb32435705801498805cdf3728d1a4501018025597
+Traceback (most recent call last):
+  File "/srv/yofc-r124/nat-live.py", line 130, in <module>
+    assert owner['operation_id'] == op and owner['receipt_sha256'] == sha(receipt) and owner['nat'] == nat
+           ~~~~~^^^^^^^^^^^^^^^^
+KeyError: 'operation_id'

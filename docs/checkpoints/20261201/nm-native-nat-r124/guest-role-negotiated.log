@@ -1,0 +1,6 @@
+nat-fixture.jar: OK
+Traceback (most recent call last):
+  File "/srv/yofc-r124/gogo-role-install.py", line 73, in <module>
+    assert re.search(r'(osgi|g!)>', greeting), repr(greeting)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '____________________________\r\nWelcome to Apache Felix Gogo\r\n\r\ng! '
