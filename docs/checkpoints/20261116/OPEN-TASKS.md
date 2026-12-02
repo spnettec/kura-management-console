@@ -5039,3 +5039,5 @@ R145 正式卸载在 systemctl stop 成功、disable 尚未执行时中断，dpk
 R146 在正式 prerm 退出 0、两个 socket 已 disabled、包文件尚在时中断原 dpkg。半配置状态及禁用设置跨 PID 1 冷启保留，同 Root 直接 purge 后保留重装和第二次冷启通过。真实已接管场景及 R139 仍待核验。父项 #3、#12 增量，完整 3/12。[R146](../20261201/nm-companion-disabled-r146/README.md)
 
 R147 修复父项 #4 的 Asset 服务更替缺陷。正式 Core ARM64 与 OPC UA 双端点复验通过，旧注册撤销保留当前读取，当前注册撤销回退至备用端点，最后撤销后按约报告未接入。保留旧包失败、184 项模块测试及正式载荷 SHA-256。其余消费组和网关门禁继续核验，完整 3/12。[R147](../20261201/asset-driver-replacement-r147/README.md)
+
+R148 以正式 Core、当前 Wires 和 OPC UA 包走通两条真实 WireAdmin 连接，核对 Driver 更替时的读写归属与 PreparedRead 释放。历史 Wires 与新 Core 同名 script-provider 摘要差异已留证；新 Wires 包与 Core 的两项共享载荷相同。完整 3/12，原配置 writer 和最低版本准入剩项继续按合同核验。[R148](../20261201/wire-asset-prepared-r148/README.md)

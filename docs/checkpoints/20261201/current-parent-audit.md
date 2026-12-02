@@ -152,3 +152,5 @@ R145 正式卸载在 systemctl stop 成功、disable 尚未执行时中断，dpk
 R146 在正式 prerm 退出 0、两个 socket 已 disabled、包文件尚在时中断原 dpkg。半配置状态及禁用设置跨 PID 1 冷启保留，同 Root 直接 purge 后保留重装和第二次冷启通过。真实已接管场景及 R139 仍待核验。父项 #3、#12 增量，完整 3/12。[R146](nm-companion-disabled-r146/README.md)
 
 R147 为父项 #4 补证。前序正式 Core 在旧 OPC UA Driver 撤销后丢失已选替代服务。Core fe99316fbd 的 ARM64 正式包经两个真实回环 OPC UA 端点读到 14701 → 14702，撤销旧服务后仍为 14702，撤销当前服务后从备用端点读回 14701。两个模块 184 项测试通过。其余 API 消费者与系统实装继续按台账验收，完整 3/12。[R147](asset-driver-replacement-r147/README.md)
+
+R148 为父项 #4 补齐真实 WireAsset 读写和 PreparedRead 释放证据。R147 Core 配套重建当前 Wires，399 项单测通过；WireAdmin 输入实际写入两个 OPC UA 端点，切换、撤销、回退后由独立客户端分别读回 14821、14822。受控 Driver 的三份句柄均恰好关闭一次。完整 3/12。[R148](wire-asset-prepared-r148/README.md)

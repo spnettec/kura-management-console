@@ -1,0 +1,21 @@
+ADDITIONAL_REVISION org.eclipse.kura.script.provider 1.0.0.202612010833
+START org.eclipse.equinox.cm 1.6.400.v20251209-1342
+START org.apache.felix.scr 2.2.14
+START org.eclipse.equinox.event 1.7.300.v20250518-0609
+START org.eclipse.equinox.wireadmin 1.0.800.v20180827-1235
+START org.eclipse.kura.wire.helper.provider 3.0.0.202612010833
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+START org.eclipse.kura.wire.component.provider 3.0.0.202612010833
+2026-12-02T18:25:18.144517Z ConfigurationListener Event Queue ERROR Log4j API could not find a logging provider.
+ASSET org.eclipse.kura.internal.wire.asset.component.WireAsset org.eclipse.kura.wire.WireAsset~r148
+WIRE_OUTPUT first-prepared org.eclipse.kura.wire.WireAsset~r148 14801
+WIRE_OUTPUT replace-with-ordinary org.eclipse.kura.wire.WireAsset~r148 14802
+Exception in thread "main" java.lang.AssertionError: java.lang.AssertionError: released prepared emitter retained
+	at Load.main(Load.java:57)
+Caused by: java.lang.AssertionError: released prepared emitter retained
+	at r148.Probe.run(Probe.java:161)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at Load.main(Load.java:54)

@@ -1,0 +1,63 @@
+No signing policy available, user certificate cannot get verified
+No encrypting policy available, password may get transferred in plaintext
+PEER A 127.0.0.1 52030 ns=2;s=sample 14811
+No signing policy available, user certificate cannot get verified
+No encrypting policy available, password may get transferred in plaintext
+PEER B 127.0.0.1 52031 ns=2;s=sample 14812
+START org.eclipse.equinox.cm 1.6.400.v20251209-1342
+START org.apache.felix.scr 2.2.14
+START org.eclipse.equinox.event 1.7.300.v20250518-0609
+START org.eclipse.equinox.wireadmin 1.0.800.v20180827-1235
+START org.eclipse.kura.wire.helper.provider 3.0.0.202612021826
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+START org.eclipse.kura.wire.component.provider 3.0.0.202612021826
+IMPORT org.eclipse.kura.wire.component.provider org.eclipse.kura.asset.provider 2.1.0 org.eclipse.kura.asset.provider
+IMPORT org.eclipse.kura.wire.component.provider org.eclipse.kura.channel 2.0.0 org.eclipse.kura.api
+IMPORT org.eclipse.kura.wire.component.provider org.eclipse.kura.driver 2.0.0 org.eclipse.kura.api
+IMPORT org.eclipse.kura.wire.component.provider org.eclipse.kura.wire 2.0.0 org.eclipse.kura.api
+IMPORT org.eclipse.kura.wire.helper.provider org.eclipse.kura.wire 2.0.0 org.eclipse.kura.api
+IMPORT org.eclipse.kura.driver.opcua.provider org.eclipse.kura.channel 2.0.0 org.eclipse.kura.api
+IMPORT org.eclipse.kura.driver.opcua.provider org.eclipse.kura.driver 2.0.0 org.eclipse.kura.api
+2026-12-02T18:27:36.927599Z ConfigurationListener Event Queue ERROR Log4j API could not find a logging provider.
+ASSET org.eclipse.kura.internal.wire.asset.component.WireAsset org.eclipse.kura.wire.WireAsset~r148
+WIRE_OUTPUT first-prepared org.eclipse.kura.wire.WireAsset~r148 14801
+WIRE_OUTPUT replace-with-ordinary org.eclipse.kura.wire.WireAsset~r148 14802
+WIRE_OUTPUT old-withdrawal org.eclipse.kura.wire.WireAsset~r148 14802
+WIRE_OUTPUT second-prepared org.eclipse.kura.wire.WireAsset~r148 14803
+WIRE_OUTPUT fallback-to-ordinary org.eclipse.kura.wire.WireAsset~r148 14802
+NO_OUTPUT after-final-withdrawal
+WIRE_OUTPUT new-registration org.eclipse.kura.wire.WireAsset~r148 14801
+COUNTS 14801 prepare/execute/close/ordinary/invalid [2, 2, 2, 0, 0]
+COUNTS 14802 prepare/execute/close/ordinary/invalid [2, 0, 0, 3, 0]
+COUNTS 14803 prepare/execute/close/ordinary/invalid [1, 1, 1, 0, 0]
+PASS two WireAdmin connections and prepared handle lifecycle
+DRIVER 61 rank=1 org.eclipse.kura.driver.opcua.provider
+BOUND 61
+WIRE_OUTPUT opc-first-peer org.eclipse.kura.wire.WireAsset~r148-opc 14811
+WIRE_OUTPUT sample-before-write-14821 org.eclipse.kura.wire.WireAsset~r148-opc 14811
+WIRE_OUTPUT opc-first-write-readback org.eclipse.kura.wire.WireAsset~r148-opc 14821
+DRIVER 62 rank=10 org.eclipse.kura.driver.opcua.provider
+DRIVER 61 rank=1 org.eclipse.kura.driver.opcua.provider
+BOUND 62
+WIRE_OUTPUT opc-replacement-peer org.eclipse.kura.wire.WireAsset~r148-opc 14812
+WIRE_OUTPUT sample-before-write-14822 org.eclipse.kura.wire.WireAsset~r148-opc 14812
+WIRE_OUTPUT opc-second-write-readback org.eclipse.kura.wire.WireAsset~r148-opc 14822
+DRIVER 62 rank=10 org.eclipse.kura.driver.opcua.provider
+BOUND 62
+WIRE_OUTPUT opc-after-old-withdrawal org.eclipse.kura.wire.WireAsset~r148-opc 14822
+DRIVER 62 rank=10 org.eclipse.kura.driver.opcua.provider
+DRIVER 63 rank=1 org.eclipse.kura.driver.opcua.provider
+BOUND 62
+WIRE_OUTPUT opc-lower-arrival org.eclipse.kura.wire.WireAsset~r148-opc 14822
+DRIVER 63 rank=1 org.eclipse.kura.driver.opcua.provider
+BOUND 63
+WIRE_OUTPUT opc-active-withdrawal-fallback org.eclipse.kura.wire.WireAsset~r148-opc 14821
+BOUND none
+NO_OUTPUT after-final-withdrawal
+PASS OPC UA final withdrawal
+Requested session timeout to be 3600000ms, got 600000ms instead
+INDEPENDENT_READBACK A 14821
+Requested session timeout to be 3600000ms, got 600000ms instead
+INDEPENDENT_READBACK B 14822
