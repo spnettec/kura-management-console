@@ -10,15 +10,13 @@ tty=""
 [ "$(gw_kind "$gw")" = orb ] || tty=/dev/tty3       # Parallels：步骤摘要同步显示在 3 号文本终端
 
 step "04 网关 ${gw}：准备虚拟机"
-ensure_httpd
-# deb 与网关侧脚本经 httpd 提供给虚拟机（整轮共用一份）
-if [ ! -f "$SHARE_DIR/kura-core.deb" ] || [ "$CORE_DEB" -nt "$SHARE_DIR/kura-core.deb" ]; then
-    cp -c "$CORE_DEB" "$SHARE_DIR/kura-core.deb" 2>/dev/null || cp "$CORE_DEB" "$SHARE_DIR/kura-core.deb"
-    cp -c "$AGENT_DEB" "$SHARE_DIR/kura-management-agent.deb" 2>/dev/null || cp "$AGENT_DEB" "$SHARE_DIR/kura-management-agent.deb"
+pair=$(python3 -B "$SCRIPT_DIR/stage_packages.py" "$SHARE_DIR" "$CORE_DEB" "$AGENT_DEB") || die "发行包校验失败"
+if [ -n "${E2E_RELEASE_PAIR:-}" ] && [ "$pair" != "$E2E_RELEASE_PAIR" ]; then
+    die "网关候选包与本轮开始时的摘要不同"
 fi
-cp "$SCRIPT_DIR"/vm/gw-*.py "$SHARE_DIR/"
-core_sha=$(shasum -a 256 "$SHARE_DIR/kura-core.deb" | cut -d' ' -f1)
-agent_sha=$(shasum -a 256 "$SHARE_DIR/kura-management-agent.deb" | cut -d' ' -f1)
+read -r core_sha agent_sha <<< "$pair"
+ensure_httpd
+cp "$SCRIPT_DIR"/vm/gw-*.py "$SHARE_DIR/" || die "网关脚本复制失败"
 note "kura-core                $(basename "$CORE_DEB")"
 note "kura-management-agent    $(basename "$AGENT_DEB")"
 
@@ -52,8 +50,12 @@ fi
 
 step "网关 ${gw}：安装并初始化"
 if gw_run "$gw" "install-$gw" "$SCRIPT_DIR/vm/vm-install.sh" \
-        FILES="$files" CORE_SHA="$core_sha" AGENT_SHA="$agent_sha" TTY="$tty"; then
-    record OK "install-$gw" "$(grep -E '^kura-(core|management-agent)=' "$LOG_DIR/install-$gw.log" | tr '\n' ' ') $(grep -E '^(active|inactive|failed)' "$LOG_DIR/install-$gw.log" | tr '\n' ' ')"
+        FILES="$files" CORE_URL="$files/packages/$core_sha.deb" AGENT_URL="$files/packages/$agent_sha.deb" CORE_SHA="$core_sha" AGENT_SHA="$agent_sha" TTY="$tty"; then
+    if ! grep -Fx -e "PACKAGE-PAIR core=$core_sha agent=$agent_sha" -e "PACKAGE-PAIR core=$core_sha agent=$agent_sha"$'\r' "$LOG_DIR/install-$gw.log" >/dev/null; then
+        record FAIL "install-$gw" "缺少与本轮发行包一致的网关下载回执"
+        exit 1
+    fi
+    record OK "install-$gw" "coreSha256=$core_sha agentSha256=$agent_sha $(grep -E '^(active|inactive|failed)' "$LOG_DIR/install-$gw.log" | tr '\n' ' ')"
     # 必须用 if：写成 [ … ] && { … } 时，OrbStack 网关（没有 tty）这一行以 1 结束，会变成脚本最终的退出码
     if [ "$tty" = /dev/tty3 ]; then vmshot "04-install-$gw-console" || true; fi
 else

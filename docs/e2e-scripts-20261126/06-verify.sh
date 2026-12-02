@@ -5,18 +5,13 @@ set -uo pipefail
 
 step "06 终验"
 api login || die "管理员登录失败"
-api list | tee "$E2E_ROOT/verify.txt"
-missing=0
-for gw in "${GW_ALL[@]}"; do
-    if grep -qE "^${gw} +online=True +kuraAvailable=True" "$E2E_ROOT/verify.txt"; then
-        note "${gw} online + kuraAvailable"
-    else
-        note "${gw} 未达标"; missing=$((missing + 1))
-    fi
-done
-if [ "$missing" = 0 ]; then
+if ! api list | tee "$E2E_ROOT/verify.txt"; then
+    record FAIL verify "无法读取完整网关清单"
+    exit 1
+fi
+if python3 -B "$SCRIPT_DIR/gateway_status.py" "$E2E_ROOT/verify.txt"; then
     record OK verify "${#GW_ALL[@]}/${#GW_ALL[@]} online + kuraAvailable"
 else
-    record FAIL verify "${missing} 台未达标"
+    record FAIL verify "四台网关的身份或在线状态未通过核验"
     exit 1
 fi

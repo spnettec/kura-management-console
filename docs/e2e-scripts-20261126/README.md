@@ -16,6 +16,8 @@ bash 07-screenshots.sh        # 登录管理中心后截网关总览（需要 No
 python3 -B check-run.py "$E2E_ROOT" --manifest <release-manifest.json>   # 核对并留档：RESULT.md、scan.json
 ```
 
+每轮开始时按所选 Core 和 Agent 文件内容固定配对，摘要写入 `release-pair.txt`。网关下载后核对 SHA-256，按 Agent、Core 顺序分别安装，逐包确认 dpkg 状态与候选版本。新版回执对照四台网关的安装日志、步骤和指定的发行清单；旧现场仍可按留存的网关身份与在线状态复查。部署六组件时等 Core 配置完成，再安装 GWT 等附加组件。R152 的同 Root 升级和中间状态续装见[正式包回执](../checkpoints/20261201/recorded-plan-audit-r152/README.md)。
+
 `00-run-all.sh` 任一步失败即停止并以非 0 退出。每步结果追加到 `$E2E_ROOT/steps.tsv`。
 第 01 步按实际身份列出冲突的 VM、容器、卷和卷的消费者，并拒绝继续。
 第 04 步只接受显式传入的测试 VM UUID、目录及其关机快照 UUID，还原前后各检查一次完全关机状态。

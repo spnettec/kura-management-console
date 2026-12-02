@@ -17,6 +17,9 @@ fi
 export E2E_ROOT
 . ./e2e-common.sh
 
+E2E_RELEASE_PAIR=$(python3 -B "$SCRIPT_DIR/stage_packages.py" "$SHARE_DIR" "$CORE_DEB" "$AGENT_DEB") || die "无法准备本轮发行包"
+printf '%s\n' "$E2E_RELEASE_PAIR" > "$E2E_ROOT/release-pair.txt" || die "无法记录本轮发行包摘要"
+export E2E_RELEASE_PAIR
 step "YOFC Kura E2E 部署开始   $(date '+%Y-%m-%d %H:%M:%S')"
 note "E2E_ROOT = $E2E_ROOT"
 failed=""

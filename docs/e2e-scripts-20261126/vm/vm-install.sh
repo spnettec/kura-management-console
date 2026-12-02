@@ -30,19 +30,26 @@ say "      java $(java -version 2>&1 | head -1 | cut -d'"' -f2)"
 
 say "[2/5] download debs, verify sha256"
 install -d -m 0700 /tmp/e2e/debs /tmp/enroll
-curl -fsS -m 900 -o /tmp/e2e/debs/kura-management-agent.deb "$FILES/kura-management-agent.deb"
-curl -fsS -m 900 -o /tmp/e2e/debs/kura-core.deb "$FILES/kura-core.deb"
+curl -fsS -m 900 -o /tmp/e2e/debs/kura-management-agent.deb "${AGENT_URL:-$FILES/kura-management-agent.deb}"
+curl -fsS -m 900 -o /tmp/e2e/debs/kura-core.deb "${CORE_URL:-$FILES/kura-core.deb}"
 echo "$AGENT_SHA  /tmp/e2e/debs/kura-management-agent.deb" | sha256sum -c
 echo "$CORE_SHA  /tmp/e2e/debs/kura-core.deb" | sha256sum -c
 
 say "[3/5] install kura-management-agent and kura-core"
 # 两个 deb 都交给 apt 安装：apt 先把 deb 声明的依赖配齐，再配置本包，日志里不会出现
 # “dpkg -i 先报依赖错误、再用 apt-get install -f 收敛”的那条报错。agent 先于 core。
-apt-get install -y -qq /tmp/e2e/debs/kura-management-agent.deb
-apt-get install -y -qq /tmp/e2e/debs/kura-core.deb
+for package in kura-management-agent kura-core; do
+    deb="/tmp/e2e/debs/$package.deb"
+    [ "$(dpkg-deb -f "$deb" Package)" = "$package" ]
+done
+for package in kura-management-agent kura-core; do
+    deb="/tmp/e2e/debs/$package.deb"
+    apt-get install -y -qq "$deb"
+    [ "$(dpkg-query -W -f='${db:Status-Status}' "$package")" = installed ]
+    [ "$(dpkg-query -W -f='${Version}' "$package")" = "$(dpkg-deb -f "$deb" Version)" ]
+done
 dpkg-query -W -f='${Package} ${db:Status-Status} ${Version}\n' kura-core kura-management-agent
-[ "$(dpkg-query -W -f='${db:Status-Status}' kura-core)" = installed ]
-[ "$(dpkg-query -W -f='${db:Status-Status}' kura-management-agent)" = installed ]
+printf 'PACKAGE-PAIR core=%s agent=%s\n' "$CORE_SHA" "$AGENT_SHA"
 say "      $(dpkg-query -W -f='${Package}=${Version}' kura-core)  $(dpkg-query -W -f='${Package}=${Version}' kura-management-agent)"
 
 say "      verify native recovery TLS before starting Core"
