@@ -1,0 +1,37 @@
+{
+  "operationId": "871e4ac8-5cdd-425e-8c35-c90cfa5578eb",
+  "caFingerprint": "4b15b2d8543c80fd3b2aa5164f6c707d855db331384244d06c907477009df3b6",
+  "caGeneration": null,
+  "policyRevision": 0,
+  "requiredCount": 2,
+  "entries": [
+    {
+      "id": "r89-edge-a",
+      "name": "r89-edge-a",
+      "certificateSha256": "11d70a0c4b1465d41fb5f48ca6584dd369ab83f57ce5076ff7f62154aa75c2d4",
+      "renewal": {
+        "binding": {
+          "previousCertificateSha256": "7a8cf2e3bf07e788ed96b410ea96efbc3f33e4e0216054402a0041195c818d0f",
+          "previousBindingGeneration": 1
+        }
+      }
+    },
+    {
+      "id": "r89-edge-b",
+      "name": "r89-edge-b",
+      "certificateSha256": "731bad35d3d2a7c975bbd2c317aeb09b91f2ec2313f08df74183d4bd02b59413",
+      "renewal": {
+        "binding": {
+          "previousCertificateSha256": "fdf90b6c29f1fd7debf97485b9c39e9293cee856091fbe343a3f6a69389b6f1c",
+          "previousBindingGeneration": 1
+        }
+      }
+    }
+  ],
+  "approvedCount": 1,
+  "viewerApproved": true,
+  "state": "PENDING",
+  "decisionApproverIds": null,
+  "rejectionCode": null,
+  "signingManifestSha256": "61bc00250f7acf00bd3c0f7d36bbdb740c65ab5625f0adbc046e4a57e5a2d28d"
+}
