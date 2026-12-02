@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 2,
+  "requestId": "a62d465d-7ade-42f7-98fe-f6974ed18ba3",
+  "config": {
+    "controlGid": 995,
+    "endpoint": "https://127.0.0.1:28444",
+    "gatewayId": "yofc-r165-gw",
+    "identityReceiptSha256": "4a487b5619ad37a77f5a164df0f119d3795a2fb75225d61b36407ab0fc0ea4a8",
+    "initializationId": "f38dddcb-59ca-4de0-87cb-426eeba1fdd5",
+    "minimumBindingGeneration": 1,
+    "nativeUid": 996,
+    "originalEndpoint": "https://127.0.0.1:18444",
+    "peerAuthorizationId": "5f95a087-1fc0-4499-9c88-0220284a1a03",
+    "peerAuthorizationResultSha256": "b93c784c823e5a0f5e78997df7734718f4429e3bea5d2954ea556374ef3feeb5",
+    "profile": "native-transport-endpoint-v1",
+    "remoteEnabled": false,
+    "requestId": "a62d465d-7ade-42f7-98fe-f6974ed18ba3",
+    "schemaVersion": 1,
+    "unitStarted": false
+  },
+  "retainedBusiness": {
+    "inputFiles": {
+      "results.sqlite": {
+        "bytes": 69632,
+        "sha256": "ad98db9ba3a5c7bf9b601abe350e812047e0ea8b32f86122ce225a4053340544"
+      },
+      "results.sqlite-wal": {
+        "bytes": 37112,
+        "sha256": "857c72b05c33762e3a02f54c0be47262571687517d3375edefaa2d8478aacdf4"
+      }
+    },
+    "inventory": {
+      "executionStates": {
+        "SUCCEEDED": 3
+      },
+      "initializationId": "f38dddcb-59ca-4de0-87cb-426eeba1fdd5",
+      "logicalSha256": "4d8514f0115ab6f2b90af6a65017b94afdf3e8698a8c16514d127e9912064f6f",
+      "profile": "native-execution-inventory-v1",
+      "recordsChanged": false,
+      "replayPerformed": false,
+      "schemaSha256": "70be30f7fd709f4a84a765c769431ceef7679bbeab498dfaad5d2f6ac31c3b8e",
+      "schemaVersion": 1,
+      "tableCounts": {
+        "execution_resolutions": 0,
+        "executions": 3,
+        "firewall_execution_authorities": 0,
+        "imported_remote_connection_barriers": 0,
+        "imported_remote_connection_confirmations": 0,
+        "imported_remote_originals": 0,
+        "native_profile_generation": 1,
+        "results": 0
+      },
+      "unresolvedExecutions": 0
+    },
+    "nativeGid": 995,
+    "nativeUid": 996,
+    "noNewPrivileges": true,
+    "profile": "native-retained-state-inspection-v1",
+    "schemaVersion": 1
+  },
+  "stateFingerprintSha256": "221afed235d5126a210bc2780b6beaa6546a1a1947014cad2ca87713c0a906e9",
+  "unitStarted": false,
+  "remoteEnabled": false
+}
