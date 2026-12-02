@@ -1,0 +1,10 @@
+Package: kura-management-agent
+Version: 0.1.0~r99.1.39b6c30-1
+Architecture: arm64
+4ecdc4bb730da2d4f50a3a3bdf663c5a09ff7411c75120efe463042f419c8fbd  agent-deb/kura-management-agent_0.1.0~r99.1.39b6c30-1_arm64.deb
+dd739ff26eea3731ecefae104f7175dfa0ddba8b882443da94da5d7722bbdec0  agent-target/release/yofc-management-agent
+Package: kura-management-nm-observer
+Version: 0.1.0~r99.1.39b6c30-1
+Architecture: all
+Depends: kura-management-agent (= 0.1.0~r99.1.39b6c30-1), systemd
+25208a6f7d646dfd3dfec27b9834eb76555798e739d0806e7e9ba7389d785645  observer-deb/kura-management-nm-observer_0.1.0~r99.1.39b6c30-1_all.deb

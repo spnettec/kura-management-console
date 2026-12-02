@@ -68,3 +68,5 @@ R96 核证历史签回 CSR 的持久停机、正式导入中断后冷启拒绝�
 R97 补齐现行正式包无故障注入的 Cockpit 签回正向链。新 Debian 13 ARM64 上确认停机、刷新按原号核验、错误端点拒绝、直接导入和单独启动均通过。真实未决业务和 NetworkManager 委托事务待核。完整通过仍为 3/12。[R97](legacy-csr-live-r97/README.md)
 
 R98 通过真实首次绑定未决的停机门禁。Agent PID 1 重启后接管本机只读服务，远程 OFF，原 PENDING 与其他服务保持。当前非 root Agent 对真实 NetworkManager 的本机管理入口返回 `UNSUPPORTED`，仍需正式窄委托和实际事务门禁。完整通过仍为 3/12。[R98](maintenance-live-r98/README.md)
+
+R99 补父项 #3、#6、#12。将非 root Agent 的本机 NM 查读和预览接到固定系统总线的同版本配套 broker，独立实装、实际来源、接口授权及原配置保留重装和 purge 已核。真实持久有线配置的预览正向、受托写入、确认、回滚和相关 R017 停机门禁继续待验。完整通过仍为 3/12。[R99](nm-observer-r99/README.md)

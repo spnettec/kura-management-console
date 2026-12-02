@@ -1,0 +1,22 @@
+
+running 18 tests
+test nm::tests::absent_nm_and_expired_overall_deadline_do_not_fall_back_or_issue_other_calls ... ok
+test nm::tests::active_profile_identity_mismatch_and_zero_applied_lease_are_rejected ... ok
+test nm::tests::bus_or_nm_owner_change_invalidates_the_complete_observation ... ok
+test nm::tests::applied_only_unknown_groups_cannot_report_a_supported_wired_shape ... ok
+test nm::tests::candidate_is_source_bound_read_only_and_never_publishes_raw_settings ... ok
+test nm::tests::candidate_rejects_unconfigured_inactive_unmanaged_and_unsupported_sources ... ok
+test nm::tests::no_active_profile_is_explicit_absence_and_never_an_editable_empty_profile ... ok
+test nm::tests::config_is_bounded_explicit_and_cannot_inject_addresses_programs_or_interfaces ... ok
+test nm::tests::path_interface_and_reply_type_are_checked_before_following_object_references ... ok
+test nm::tests::preview_mtu_respects_existing_ipv6_even_when_family_is_not_in_the_patch ... ok
+test nm::tests::preview_rejects_unknown_fields_empty_duplicate_and_unbound_inputs ... ok
+test nm::tests::preview_entry_rechecks_actual_source_before_compiling ... ok
+test nm::tests::readonly_remote_contract_rejects_ungranted_malformed_and_write_commands_before_bus ... ok
+test nm::tests::readonly_remote_contract_view_does_not_require_a_write_engine ... ok
+test nm::tests::recheck_catches_applied_version_profile_and_active_connection_changes ... ok
+test nm::tests::source_binds_bus_owner_applied_version_and_profile_without_values_or_write_grant ... ok
+test nm::tests::unknown_sensitive_profile_groups_are_unprojectable_and_never_returned ... ok
+test nm::tests::private_config_rejects_public_files_and_symlinks ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 842 filtered out; finished in 0.03s
