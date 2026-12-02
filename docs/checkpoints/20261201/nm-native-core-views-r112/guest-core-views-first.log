@@ -1,0 +1,51 @@
+Connection 'r112-paired-source' (db147c10-9bcb-4ca0-8b80-874b9b1bc5fa) successfully added.
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/2)
+wrong-initialization-exit 1
+{"schemaVersion": 1, "initializationId": "d08b6986-e4f4-4ba4-a9fe-7022a6548c80", "rootProvisioned": true}
+Id=kura.service
+ActiveState=active
+MainPID=25298
+
+Id=kura-management-agent-v2.service
+ActiveState=active
+MainPID=24994
+
+Id=NetworkManager.service
+ActiveState=active
+MainPID=2021
+/run/kura-key-service/writers/lease.lock
+Read-only provider readiness INTERNAL
+{"sourceDigest": "21000c84a8f2322d4da1b7ee5c5f07d4625308739f62ce3dc39f3af68304d33e", "selectedRuleCount": 114, "originalChains": 58, "writerModelSha256": "1418be1b68f3eb682f048521764dcb3e2183c96da062ed49f4c125d4dbdb6c0e"}
+Operation 23db1bea-87dd-4ea1-a3b7-2d5249f16887
+Once-only export prepared and original readback matched
+Before markers {'markerPairVerified': False, 'operationId': '23db1bea-87dd-4ea1-a3b7-2d5249f16887', 'planSha256': 'b8df290d127024d8d6dca8dad8c68d9adb114dcc5387634113aa098bdf3a2e6f', 'schemaVersion': 1, 'state': 'PREPARED'}
+Actual Java drain refused before both fences; no native intent
+Publisher refusal: FORBIDDEN: installed Root publisher required exit 1
+Publisher refusal: FORBIDDEN: original local Root operation required exit 1
+Current registration and token refusals left original PREPARED and no markers or arm
+Single publisher dispatch exit 0
+Published and read back {'markerPairVerified': True, 'operationId': '23db1bea-87dd-4ea1-a3b7-2d5249f16887', 'planSha256': 'b8df290d127024d8d6dca8dad8c68d9adb114dcc5387634113aa098bdf3a2e6f', 'schemaVersion': 1, 'state': 'FENCED'}
+/etc/kura/firewall-owner-agent inode 3147606 sha256 2fc70831a649bbb868b5e6fd6ddd90e9aae7bef27c476f42263556156049cfe9
+/etc/kura/network-owner-agent inode 3147609 sha256 ec47100b8cd301d535326a91c2b4b398584d20dfa2b6816c77614b481ead6459
+/var/lib/kura-management-nm-writer/nm-ownership/23db1bea-87dd-4ea1-a3b7-2d5249f16887.root-fence-arm.json inode 2884976 sha256 00efc770bbe8c66a4ed0a26845d0af4a6f474a6bee94d1badfc4ad40cd51a066
+/var/lib/kura-management-nm-writer/nm-ownership/23db1bea-87dd-4ea1-a3b7-2d5249f16887.root-fence-dispatch.json inode 2884935 sha256 00efc770bbe8c66a4ed0a26845d0af4a6f474a6bee94d1badfc4ad40cd51a066
+/var/lib/kura-management-nm-writer/nm-ownership/transaction.json inode 2884950 sha256 53e4d058365bf9cd63f28da98f8c0162302e35ac8ded870fc8d5d594497fd832
+Publisher refusal: OUTCOME_UNKNOWN: query the original fence exit 1
+Template unchanged; repeat rejected at admission; original marker and journal bytes unchanged
+Initialize without native outcome OUTCOME_UNKNOWN
+Unregistered local Root cannot access the Core views
+Traceback (most recent call last):
+  File "/srv/yofc-r112/invoke-core-probe.py", line 44, in <module>
+    assert match, installed
+           ^^^^^
+AssertionError: install file:/opt/eclipse/kura/data/r112-bundle/native-core-views.jar
+Bundle ID: 227
+g!
+Traceback (most recent call last):
+  File "/srv/yofc-r112/native-fence-probe.py", line 152, in <module>
+    subprocess.run(["/usr/bin/python3", "-B", "invoke-core-probe.py", "before"], check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/usr/bin/python3', '-B', 'invoke-core-probe.py', 'before']' returned non-zero exit status 1.

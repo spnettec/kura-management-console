@@ -94,3 +94,5 @@ R109 在同 Root 安装正式 ARM64 后继，修复 writer 沙箱的单一转发
 R110 正式 ARM64 非 root Agent 与独立 Root 发布器在新 VM 核证实际注册 JVM、原计划与双围栏。一次发布后独立读取为 FENCED，第二次请求遭拒，原模板和回执保持。实际 broker 写入需提交租约，Java drain、策略初始化、启动归属和 R017 继续待验。补 #3、#5、#6、#12，完整 3/12。[R110](nm-native-fence-r110/README.md)
 
 R111 正式 ARM64 实机核证实际 JVM 双 writer 排空及原 nft 批次 APPLIED，114 条原规则接管，导入策略修订 1 的初始化回执 COMMITTED。主接管仍 FENCED，无提交租约时业务 broker 禁写。启动确认视图、原归属、提交租约以及经 broker 的真实 NM 写入与恢复待验。补 #3、#5、#6、#12，完整 3/12。[R111](nm-native-transfer-r111/README.md)
+
+R112 正式 ARM64 实机验证同一个注册 Kura Main 在未初始化时拒绝读取，初始化后读取并校验原密文、策略修订 1 和原内核布局，错误分片绑定拒绝。正式外部 PID 启动归属、提交租约和真实业务 broker 写入仍待核。补 #3、#5、#6、#12，完整 3/12。[R112](nm-native-core-views-r112/README.md)

@@ -1,0 +1,20 @@
+active
+active
+active
+active
+Original primary route matches; NetworkManager checkpoints 0
+Active secondary profile db147c10-9bcb-4ca0-8b80-874b9b1bc5fa
+Original native writer Root 2050:2884735 0:0:700
+/run/kura-key-service/writers/lease.lock
+Uid:	994	994	994	994
+CapEff:	0000000000000400
+CapBnd:	0000000000000400
+NoNewPrivs:	1
+{"markerPairVerified":true,"operationId":"23db1bea-87dd-4ea1-a3b7-2d5249f16887","planSha256":"b8df290d127024d8d6dca8dad8c68d9adb114dcc5387634113aa098bdf3a2e6f","schemaVersion":1,"state":"FENCED"}
+Delegated broker after fence and before lease {'error': 'UNSUPPORTED'}
+{"networkManager":"ABSENT","nmOwnership":"UNVERIFIED"}
+0:984:600 2050:2884299 /var/lib/kura-management-nm-writer/nm-ownership/transaction.json
+f79bdab1698710e987eeec511dcea5621ae54b6b6b2bfd1883201d6bb88a8247  /var/lib/kura-management-nm-writer/nm-ownership/transaction.json
+0:984:600 2050:2884298 /var/lib/kura-management-nm-writer/firewall/imported-confirmed.json
+b555eb4ece89647b696aadddcd36866902b141f4fda42bbc824f36e78bc0e58b  /var/lib/kura-management-nm-writer/firewall/imported-confirmed.json
+Same legal Kura Main refused uninitialized reads and verified both confirmed views

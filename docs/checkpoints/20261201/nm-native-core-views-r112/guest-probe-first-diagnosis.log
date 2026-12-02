@@ -1,0 +1,37 @@
+{"markerPairVerified":true,"operationId":"23db1bea-87dd-4ea1-a3b7-2d5249f16887","planSha256":"b8df290d127024d8d6dca8dad8c68d9adb114dcc5387634113aa098bdf3a2e6f","schemaVersion":1,"state":"FENCED"}
+Original fenced state has no native or initialization intent. The JVM probe never started.
+Trying 127.0.0.1...
+Connected to 127.0.0.1.
+Escape character is '^]'.
+____________________________
+Welcome to Apache Felix Gogo
+
+g! ss yofc.acceptance.native.core.views.r112
+"Framework is launched."
+
+
+id	State       Bundle
+227	INSTALLED   yofc.acceptance.native.core.views.r112_1.0.0
+g! bundle 227
+Module               osgi.identity; type="osgi.bundle"; version:Version="1.0.0"; osgi.identity="yofc.acceptance.native.core.views.r112" [id=227]
+Location             file:/opt/eclipse/kura/data/r112-bundle/native-core-views.jar
+State                2
+Bundle                 227|Installed  |    1|yofc.acceptance.native.core.views.r112 (1.0.0)
+LastModified         1796196229377
+Version              1.0.0
+RegisteredServices   null
+ServicesInUse        null
+BundleContext        null
+SymbolicName         yofc.acceptance.native.core.views.r112
+Headers               Bundle-Activator = yofc.acceptance.ConfirmedCoreViews
+ Bundle-ManifestVersion = 2
+ Bundle-SymbolicName = yofc.acceptance.native.core.views.r112
+ Bundle-Version = 1.0.0
+ Created-By = 21.0.13.1 (Eclipse Adoptium)
+ Import-Package = org.osgi.framework,com.google.gson,org.eclipse.kura.management.bridge;version="[1.2.0,2.0.0)"
+ Manifest-Version = 1.0
+
+
+BundleId             227
+
+g! Connection closed by foreign host.
