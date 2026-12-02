@@ -26,3 +26,5 @@
 ## 待核证
 
 本机开关首次授权和 [R70 同号补全](r017-resume-r70/README.md) 已通过。初始初始化与基础授权按已发布的网关安装入口执行。Cockpit 历史身份材料已核对 [R95 身份包](legacy-bundle-maintenance-r95/README.md)、[R96 CSR 冷续接](legacy-csr-maintenance-r96/README.md) 和 [R97 CSR 正向流程](legacy-csr-live-r97/README.md)。[R88](tls-live-r88/README.md) 实装核证中心叶证书热切换、同卷重启及原 Agent 会话重连。[R98](maintenance-live-r98/README.md) 实装核证真实首次绑定未决阻止停机。R123 已在 Ubuntu 26.04.1 ARM64 实机通过实际 NetworkManager 写事务的待确认停机拒绝、原号回滚归档后的放行。[真实事务和停机读回](nm-native-r017-r123/guest-r017.log) 当前父项的证据边界见 [R162 核对](parent-review-r162.md)。新版单网关 CSR、登记、绑定和续期沿用 [方案 A 的真实实装证据](client-ca-release-acceptance.md)，历史批量和多人现场保管交接范围以 [用户核定版本口径](client-ca-release-scope.md) 为准。
+
+Ubuntu 平台的历史 CSR 签回已在实装 Cockpit 360 的 Ubuntu 26.04.1 ARM64 系统容器复验。记录保留普通用户拒绝、确认停机、刷新原号、错址拒绝、安装后再独立激活，以及正式服务进程和中心公开证书登记的独立核对。[R163 界面、原号和边界](ubuntu-cockpit-r163/README.md)

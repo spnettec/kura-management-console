@@ -16,3 +16,5 @@
 **仍未签收 #9 的依据。** 原父项复核第 9 行明确保留了旧 v1 现场身份与正式续接缺口。已找回 229 的原始预检摘要：同一机器的归档 Root 为 229:257，复机为 78:257，业务派发和原号查询均为 0，正式持久 Root 依据记录为 internal pending。它属于防火墙发布历史，与 R78/R79 的身份包导入 v2 是不同的操作。R92 的维护停机 UNKNOWN 也有独立原号。本次旧工作目录 .management-close-20261116 已不存在，未启动任何 VM，未跨 Root 查询。另需逐项对齐跨平台产品界面证据：R97 是 Debian 的真实 Cockpit 签回；R123 在 Ubuntu 验证了已装 Cockpit **后端**，R86 证明了 Ubuntu 网关上线。这些记录各自保留原覆盖范围。[原父项表第 9 行](../20261116/parent-status-review-20261124.md) · [229 原始预检字段 root229Guard](../20261116/actual-api2-firewall-live-model-20261126-checkpoint.json)
 
 冷核 R83、R86、R88、R90、R92、R95、R96、R97、R123 九份原 SHA256SUMS，共 383 个条目，全部通过；另外直接读取了上述 JSON 原号、四个布尔状态对及 R123 三个业务阶段。工作空间 .management-restart-20261201/parent-review-r162 保留每项校验的路径与结果。当前累计 3/12。后续优先按 #9 的跨平台界面缺项推进；229 单列为原现场证据缺口，不能据此重做历史操作。R21 占唯一测试 VM 名额期间，保留其原 boot。
+
+2026-12-03 补证。R163 在两个独立 Ubuntu 26.04.1 ARM64 systemd 容器验证实际 Cockpit PAM 登录、原 CSR 下载、管理员显式停机、原号导入和独立激活。首个 Root 启动后因进程核对权限留下 UNKNOWN，已原地暂停保留。独立 Root 完整复验退出 0，补上 Ubuntu 实际浏览器证据。旧防火墙 229 的原围栏续接缺口仍保留，完整闭环仍为 3/12。[R163 复验与原件](ubuntu-cockpit-r163/README.md)
