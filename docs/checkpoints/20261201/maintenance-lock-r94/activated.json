@@ -1,0 +1,62 @@
+{
+  "operation": {
+    "operationId": "8f45df04-e42a-412a-a4c5-27b36278acd7",
+    "initializationId": "3e2b4b3b-8b97-4f86-ba95-2008483366cf",
+    "state": "ACTIVATED",
+    "currentStopped": false,
+    "authorizationId": null
+  },
+  "overview": {
+    "schemaVersion": 1,
+    "profile": "native-nonroot-v1",
+    "initializationId": "3e2b4b3b-8b97-4f86-ba95-2008483366cf",
+    "sourceManifestSha256": "70eaa13560e1483245b1ade62d552e8d314318a574324d74888a9da60e79a01f",
+    "nativeUid": 499,
+    "controlGid": 989,
+    "permission": "NONE",
+    "requestId": null,
+    "readiness": "READY",
+    "services": [
+      {
+        "unit": "kura.service",
+        "state": "active",
+        "pid": 17470,
+        "connections": null,
+        "jobPending": false
+      },
+      {
+        "unit": "kura-management-agent-v2.service",
+        "state": "active",
+        "pid": 17126,
+        "connections": null,
+        "jobPending": false
+      },
+      {
+        "unit": "kura-management-agent-enrollment.socket",
+        "state": "active",
+        "pid": null,
+        "connections": 0,
+        "jobPending": false
+      },
+      {
+        "unit": "kura-management-enrollment-reader.socket",
+        "state": "active",
+        "pid": null,
+        "connections": 0,
+        "jobPending": false
+      },
+      {
+        "unit": "kura-management-agent.service",
+        "state": "inactive",
+        "pid": 0,
+        "connections": null,
+        "jobPending": false
+      }
+    ],
+    "allStopped": false
+  },
+  "data": {
+    "results.sqlite": "881fb8f796c623b5b5703aadf523f01e491a61573a2749826ffd8bb67be237bb",
+    "remote-management.json": "d497acdf08e74de79b8bef8f3c74a0ea4e6df51b0249b3d79dd39de682adf255"
+  }
+}

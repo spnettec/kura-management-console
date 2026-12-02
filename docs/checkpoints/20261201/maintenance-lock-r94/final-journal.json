@@ -1,0 +1,45 @@
+{
+  "activationIntent": {
+    "bootId": "ce8806ee-a8e3-44cf-a200-5de95ad0b54b",
+    "stopReceiptSha256": "a8eae8022f897f26d2de28393d28227783a24177919020fd81be7b645435fbd8",
+    "units": [
+      "kura-management-agent-enrollment.socket",
+      "kura-management-enrollment-reader.socket",
+      "kura.service",
+      "kura-management-agent-v2.service"
+    ]
+  },
+  "activationReceipt": {
+    "intentSha256": "cc2d640e03d5ed9a150028347d0074ffb01ebab84bb410b49b925783999ece3d",
+    "returnCode": 0
+  },
+  "operationId": "8f45df04-e42a-412a-a4c5-27b36278acd7",
+  "schemaVersion": 1,
+  "stopIntent": {
+    "reviewSha256": "b3a65c37ec1eafe4134c0f3066053ef822be199549434b006985ef7a0cf38fed",
+    "scope": {
+      "bootId": "ce8806ee-a8e3-44cf-a200-5de95ad0b54b",
+      "initializationId": "3e2b4b3b-8b97-4f86-ba95-2008483366cf",
+      "machineSha256": "79000fe060d9ad4ed7c824d9392a44c12b40c499788a6ba2674bf04c5a086aef",
+      "root": [
+        174,
+        257
+      ],
+      "sourceSha256": "70eaa13560e1483245b1ade62d552e8d314318a574324d74888a9da60e79a01f"
+    },
+    "systemChangeLock": {
+      "device": 174,
+      "inode": 33176
+    },
+    "units": [
+      "kura-management-agent-enrollment.socket",
+      "kura-management-enrollment-reader.socket",
+      "kura.service",
+      "kura-management-agent-v2.service"
+    ]
+  },
+  "stopReceipt": {
+    "intentSha256": "10aaa71060bd77a9bd62af08a9df70c4667bbef890129afdf1b7dc05769af2f0",
+    "returnCode": 0
+  }
+}

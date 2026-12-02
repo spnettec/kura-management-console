@@ -43,6 +43,8 @@ R92 起，已配置和运行中的原生网关可从同一 Cockpit 页操作。�
 
 R93 将 NetworkManager 协调事务、接管和模板纳入同一审查。Agent 核对原意图及终态回执；未决或证据无法核实时，Cockpit 和固定安装器拒绝停机。[R93 实装门禁](checkpoints/20261201/nm-maintenance-r93/README.md)
 
+R94 在最终审查前取得 Agent 原系统变更共享锁，持续到停机回执。系统变更已有独占锁时，固定安装器在写停机意图前拒绝；停机请求持共享锁时，原生只读检查可继续。[R94 实装竞争核证](checkpoints/20261201/maintenance-lock-r94/README.md)
+
 ## 组织 CA 保管与审批
 
 [组织 CA 保管审查](provisioning-ui-security-review.md) 的威胁分析与建议继续保留，但不把其中可选 B 方案自动转成当前选择。需要落实多个具名管理员、独立外部签发职责、人员不可用时的组织恢复与高影响变更的多人审批。单人持有测试 CA 或一个主机 Root 账号不能冒充已实现多人 custody/quorum；应用审批也不能证明能抵抗同时控制主机、数据库和解密材料的人。
