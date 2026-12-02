@@ -4,6 +4,7 @@
 set -uo pipefail
 . "$(dirname "$0")/e2e-common.sh"
 gw="${1:?usage: 04-gateway-install.sh <gateway-id>}"
+case "$gw" in yofc-gw-[1-4]) ;; *) die "未知网关标识";; esac
 files="$(gw_file_url "$gw")"
 tty=""
 [ "$(gw_kind "$gw")" = orb ] || tty=/dev/tty3       # Parallels：步骤摘要同步显示在 3 号文本终端
@@ -22,11 +23,13 @@ note "kura-core                $(basename "$CORE_DEB")"
 note "kura-management-agent    $(basename "$AGENT_DEB")"
 
 if [ "$(gw_kind "$gw")" = orb ]; then
-    if orb_exists "$gw"; then die "${gw} 已存在：先运行 01-wipe.sh"; fi
+    names=$(orb_list_names) || die "无法读取 OrbStack 清单"
+    if grep -qx "$gw" <<< "$names"; then die "${gw} 已存在，请保留该现场"; fi
     # 创建时要向 OrbStack 的镜像源取一次索引，偶发网络 EOF：退避后重试，最多 3 次，每次失败都记在输出里。
     for attempt in 1 2 3; do
         if orbctl create --arch arm64 --memory 2G --cpus 2 debian:trixie "$gw" >/dev/null 2>"$LOG_DIR/create-$gw.attempt$attempt.log"; then break; fi
-        orbctl delete "$gw" >/dev/null 2>&1 || true
+        names=$(orb_list_names) || die "创建失败后无法核对 OrbStack 清单"
+        if grep -qx "$gw" <<< "$names"; then die "${gw} 创建状态不明确，请保留现场"; fi
         [ "$attempt" -lt 3 ] || { cat "$LOG_DIR/create-$gw.attempt$attempt.log"; die "创建 ${gw} 失败（已尝试 ${attempt} 次）"; }
         note "创建 ${gw} 第 ${attempt} 次失败（$(tr -d '\n' < "$LOG_DIR/create-$gw.attempt$attempt.log" | cut -c1-120)），$((attempt * 10)) 秒后重试"
         sleep $((attempt * 10))
@@ -36,8 +39,9 @@ if [ "$(gw_kind "$gw")" = orb ]; then
     note "OrbStack 虚拟机 ${gw} 已创建"
 else
     # 必须在停机状态下还原快照再冷启动，内存里才不会残留上一轮的任何状态。
-    [ "$(parallels_state)" = stopped ] || die "Parallels 虚拟机不是停机状态（先运行 01-wipe.sh）"
+    require_cold_parallels > "$LOG_DIR/parallels-before-restore.json" || die "Parallels 测试基线未通过身份检查"
     prlctl snapshot-switch "$PARALLELS_VM" --id "$PARALLELS_SNAPSHOT" --skip-resume >/dev/null || die "快照还原失败"
+    require_cold_parallels --require-current-snapshot > "$LOG_DIR/parallels-after-restore.json" || die "无法确认原 VM 已还原至指定关机快照"
     prlctl start "$PARALLELS_VM" >/dev/null || die "Parallels 虚拟机启动失败"
     for i in $(seq 1 60); do parallels_exec_retry cat /proc/sys/kernel/random/boot_id >/dev/null 2>&1 && break; sleep 3; done
     note "Parallels 虚拟机已还原到基线并启动"

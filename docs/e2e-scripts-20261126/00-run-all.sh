@@ -7,9 +7,15 @@
 #      ./00-run-all.sh
 set -uo pipefail
 cd "$(dirname "$0")"
-export CORE_DEB="${CORE_DEB:-}" AGENT_DEB="${AGENT_DEB:-}" E2E_ROOT="${E2E_ROOT:-}"
+export CORE_DEB="${CORE_DEB:-}" AGENT_DEB="${AGENT_DEB:-}"
+: "${E2E_ROOT:?请设置独立验收目录的绝对路径}"
+case "$E2E_ROOT" in /*) ;; *) printf '%s\n' "请使用独立验收目录的绝对路径" >&2; exit 1;; esac
+if [ -e "$E2E_ROOT" ]; then
+    contents=$(ls -A "$E2E_ROOT") || exit 1
+    [ -z "$contents" ] || { printf '%s\n' "请保留旧现场，选择空的验收目录" >&2; exit 1; }
+fi
+export E2E_ROOT
 . ./e2e-common.sh
-: > "$E2E_ROOT/steps.tsv"
 
 step "YOFC Kura E2E 部署开始   $(date '+%Y-%m-%d %H:%M:%S')"
 note "E2E_ROOT = $E2E_ROOT"

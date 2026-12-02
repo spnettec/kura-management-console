@@ -27,8 +27,9 @@ HOST_IP_ORB="${HOST_IP_ORB:-198.18.0.1}"                     # OrbStack 虚拟�
 HOST_IP_PARALLELS="${HOST_IP_PARALLELS:-10.211.55.2}"        # Parallels 虚拟机看到的宿主地址
 ENDPOINT_ORB="https://${HOST_IP_ORB}:18444"                  # 网关连中心 gRPC 的地址
 ENDPOINT_PARALLELS="https://${HOST_IP_PARALLELS}:18444"
-PARALLELS_VM="${PARALLELS_VM:-YOFC Review ARM64 20261124}"
-PARALLELS_SNAPSHOT="${PARALLELS_SNAPSHOT:-{ce60c087-5614-477b-92d1-8c003317d150}}"
+PARALLELS_VM="${PARALLELS_VM_UUID:-}"
+PARALLELS_SNAPSHOT="${PARALLELS_SNAPSHOT:-}"
+PARALLELS_VM_HOME="${PARALLELS_VM_HOME:-}"
 HTTP_PORT="${HTTP_PORT:-18999}"                              # 宿主 httpd 端口
 FILE_URL_ORB="http://host.orb.internal:${HTTP_PORT}"         # 虚拟机取文件的地址
 FILE_URL_PARALLELS="http://${HOST_IP_PARALLELS}:${HTTP_PORT}"
@@ -66,7 +67,7 @@ ensure_httpd() {
     served=$(curl -s -m 3 "http://127.0.0.1:${HTTP_PORT}/.e2e-root" 2>/dev/null)
     [ "$served" = "$E2E_ROOT" ] && return 0
     if curl -s -m 2 -o /dev/null "http://127.0.0.1:${HTTP_PORT}/"; then
-        die "端口 ${HTTP_PORT} 被其它 httpd 占用（服务目录不是 $SHARE_DIR）。先运行 01-wipe.sh，或换一个 HTTP_PORT。"
+        die "端口 ${HTTP_PORT} 被其它 httpd 占用（服务目录不是 $SHARE_DIR）。请选择独立的 HTTP_PORT。"
     fi
     (cd "$SHARE_DIR" && nohup python3 -m http.server "$HTTP_PORT" --bind 0.0.0.0 > "$LOG_DIR/httpd.log" 2>&1 &)
     sleep 2
@@ -77,7 +78,16 @@ ensure_httpd() {
 # ---------------------------------------------------------------- Parallels 访问
 # prlctl exec 按空格重切参数、偶发 PrlJob_GetResult 失败：只传单个命令，读取类命令带重试。
 parallels_exec_retry() { local out="" i; for i in 1 2 3 4 5 6 7 8; do out=$(prlctl exec "$PARALLELS_VM" "$@" 2>/dev/null) && [ -n "$out" ] && { printf '%s\n' "$out"; return 0; }; sleep 3; done; return 1; }
-parallels_state() { prlctl list -a -o status,name --no-header 2>/dev/null | awk -v n="$PARALLELS_VM" '{state=$1; $1=""; sub(/^[ \t]+/, ""); sub(/[ \t]+$/, ""); if ($0 == n) print tolower(state)}'; }
+require_fresh_legacy_resources() {
+    python3 -B "$SCRIPT_DIR/deployment-preflight.py" \
+        --orb "${GW_ORB[0]}" --orb "${GW_ORB[1]}" --orb "${GW_ORB[2]}" \
+        --container docker-console-1 --container yofc-e2e-pg --volume docker_console-data \
+        --network docker_default
+}
+require_cold_parallels() {
+    python3 -B "$SCRIPT_DIR/deployment-preflight.py" --vm-uuid "$PARALLELS_VM" \
+        --snapshot "$PARALLELS_SNAPSHOT" --vm-home "$PARALLELS_VM_HOME" "$@"
+}
 
 # ---------------------------------------------------------------- OrbStack 虚拟机清单
 # orbctl list 在刚删除虚拟机后可能瞬时失败：以它的退出码为准并重试，失败不等于"不存在"。
@@ -89,7 +99,6 @@ orb_list_names() {
     done
     return 1
 }
-orb_exists() { orb_list_names | grep -qx "$1"; }
 
 # ---------------------------------------------------------------- 在网关里执行步骤脚本
 # gw_run <网关ID> <名称> <脚本文件> [VAR=VALUE ...]
