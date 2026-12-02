@@ -1,0 +1,14 @@
+Continuing only the original PREPARED operation; no new prepare or export
+Before markers {'markerPairVerified': False, 'operationId': '7b8213f2-5fec-4e2d-bf59-7e7c305fa523', 'planSha256': 'fd173729cabb4b240a96d26ebe5209de78c5e52ae4a17cca26fe4400e04b1335', 'schemaVersion': 1, 'state': 'PREPARED'}
+Publisher refusal: FORBIDDEN: installed Root publisher required exit 1
+Publisher refusal: FORBIDDEN: original local Root operation required exit 1
+Current registration and token refusals left original PREPARED and no markers or arm
+Single publisher dispatch exit 0
+Published and read back {'markerPairVerified': True, 'operationId': '7b8213f2-5fec-4e2d-bf59-7e7c305fa523', 'planSha256': 'fd173729cabb4b240a96d26ebe5209de78c5e52ae4a17cca26fe4400e04b1335', 'schemaVersion': 1, 'state': 'FENCED'}
+/etc/kura/firewall-owner-agent inode 3147630 sha256 0e3c89246379b6b76a5a8c2a23f116be2d7c99d22fdec6d43b16f82afd0fda23
+/etc/kura/network-owner-agent inode 3147633 sha256 6add1325f99899e0d6d08e2efd745c9078c4df4c92a99a4f818c44b483e1c6e0
+/var/lib/kura-management-nm-writer/nm-ownership/7b8213f2-5fec-4e2d-bf59-7e7c305fa523.root-fence-arm.json inode 2884295 sha256 5bc3673b05fa257c5584a5671ef4affbe084836f4a21ab38521befd266917e82
+/var/lib/kura-management-nm-writer/nm-ownership/7b8213f2-5fec-4e2d-bf59-7e7c305fa523.root-fence-dispatch.json inode 2884299 sha256 5bc3673b05fa257c5584a5671ef4affbe084836f4a21ab38521befd266917e82
+/var/lib/kura-management-nm-writer/nm-ownership/transaction.json inode 2884300 sha256 4b73be8b47dff1e03f6d2d247113cc215214f042cb780ccac96a3f465025dea4
+Publisher refusal: OUTCOME_UNKNOWN: query the original fence exit 1
+Template unchanged; repeat rejected at admission; original marker and journal bytes unchanged

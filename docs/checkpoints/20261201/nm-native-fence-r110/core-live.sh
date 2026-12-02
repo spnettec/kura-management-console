@@ -1,0 +1,62 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+export DEBIAN_FRONTEND=noninteractive
+test "$(hostname)" = yofc-nm-native-fence-r110-20261202
+cd /srv/yofc-r110
+test "$(dpkg --print-architecture)" = arm64
+test ! -e /opt/eclipse/kura
+sha256sum --strict -c core-pair.sha256
+apt-get -o Acquire::ForceIPv4=true -o Acquire::Retries=3 -o Dpkg::Lock::Timeout=60 install -y ./kura-core.deb ./kura-networking.deb
+systemctl stop kura.service kura-management-agent-v2.service
+test -z "$(dpkg --audit)"
+test ! -e /var/lib/kura-management-agent/nm-ownership
+printf '%s\n' "$(cat /proc/sys/kernel/random/uuid)" > peer.id
+/usr/sbin/kura-agent-setup authorize-kura-peer --request-id "$(cat peer.id)"
+primary=$(cat primary)
+test "$(nmcli -g GENERAL.NM-MANAGED device show "$primary")" = no
+test "$(systemctl is-enabled firewall.service || :)" = disabled
+test "$(systemctl is-active firewall.service || :)" = inactive
+test "$(getent hosts "$(hostname)" | awk 'NR==1{print $1}')" = 127.0.1.1
+for f in /etc/sysconfig/iptables /etc/sysconfig/ip6tables /etc/init.d/firewall_cust /etc/kura/firewall-owner-agent /etc/kura/network-owner-agent /var/lib/kura-legacy-firewall/boot-restore/pending.json; do
+    test ! -e "$f" && test ! -L "$f"
+done
+test -z "$(find /var/lib/kura-legacy-firewall/publication -maxdepth 1 -mindepth 1 -print -quit)"
+peer=$(ss -Hnt state established '( sport = :22 )' | awk 'NR==1 {sub(/:[0-9]+$/,"",$NF); print $NF}')
+python3 - "$peer" <<'PY'
+import ipaddress,sys
+ipaddress.IPv4Address(sys.argv[1])
+PY
+rule=(-i "$primary" -s "$peer/32" -p tcp --dport 22 -m comment --comment r110-local-test-ssh -j ACCEPT)
+! iptables -w -C INPUT "${rule[@]}" 2>/dev/null
+iptables -w -I INPUT 1 "${rule[@]}"
+systemctl start firewall.service
+systemctl show firewall.service -p Result -p ExecMainStatus -p ActiveState
+find /var/lib/kura-legacy-firewall/boot-restore -maxdepth 1 -type f -printf '%f\n' | sort
+systemctl start kura-management-agent-v2.service kura.service
+systemctl start kura-management-nm-writer.socket
+python3 -B current-probe.py
+for attempt in $(seq 1 40); do
+    if test -s /var/lib/kura-legacy-firewall/rules/iptables && test -s /var/lib/kura-legacy-firewall/rules/ip6tables; then break; fi
+    sleep 1
+done
+test -s /var/lib/kura-legacy-firewall/rules/iptables
+test -s /var/lib/kura-legacy-firewall/rules/ip6tables
+iptables -w -S input-kura | grep -qE -- '--dport 22.*-j ACCEPT'
+iptables -w -D INPUT "${rule[@]}"
+! iptables -w -S INPUT | grep -q r110-local-test-ssh
+printf 'Removed this test SSH rule after the installed SSH safety rule took effect\n'
+main=$(systemctl show -P MainPID kura.service)
+agent=$(systemctl show -P MainPID kura-management-agent-v2.service)
+test "$(basename "$(readlink /proc/"$main"/exe)")" = java
+test "$(readlink /proc/"$main"/fd/9)" = /run/kura-key-service/writers/lease.lock
+test "$(awk '/^CapEff:/{print $2}' /proc/"$agent"/status)" = 0000000000000000
+test "$(awk '/^NoNewPrivs:/{print $2}' /proc/"$agent"/status)" = 1
+printf 'Kura Main %s; Agent %s\n' "$main" "$agent"
+awk '/^Uid:|^CapEff:|^NoNewPrivs:/' "/proc/$agent/status"
+dpkg-query -W -f '${Package}\t${Version}\t${db:Status-Status}\n' kura-management-agent kura-management-nm-observer kura-core kura-networking network-manager openjdk-21-jre-headless
+sha256sum /usr/bin/yofc-management-agent "/proc/$agent/exe" /opt/eclipse/kura/bin/gen_config_ini.sh \
+    /usr/share/kura-management-agent/java/org.eclipse.kura.management.bridge.jar \
+    /opt/eclipse/kura/plugins/3s/org.eclipse.kura.api-3.0.0-SNAPSHOT.jar \
+    /var/lib/kura-legacy-firewall/rules/{iptables,ip6tables}
+ip -j route show dev "$primary" | cmp - evidence/primary-pre-config.json

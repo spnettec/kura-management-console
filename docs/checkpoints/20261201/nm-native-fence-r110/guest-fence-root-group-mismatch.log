@@ -1,0 +1,35 @@
+Connection 'r110-paired-source' (81400a68-f286-48a1-afdd-c57e2ef64595) successfully added.
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/2)
+wrong-initialization-exit 1
+{"schemaVersion": 1, "initializationId": "1b8b9a37-a7ed-4c41-80dd-1e89fae5bc36", "rootProvisioned": true}
+Id=kura.service
+ActiveState=active
+MainPID=25351
+
+Id=kura-management-agent-v2.service
+ActiveState=active
+MainPID=25049
+
+Id=NetworkManager.service
+ActiveState=active
+MainPID=2024
+/run/kura-key-service/writers/lease.lock
+{"sourceDigest": "5932c1747a40cd3658dd357935b3a54a9c5a5abd405ad6f51bb40e00cfc340fd", "selectedRuleCount": 114, "originalChains": 58, "writerModelSha256": "d01551e37e31b93611b5555b18d2318cf01b5e83d24b36afca57319f0c9fc48d"}
+Operation 7b8213f2-5fec-4e2d-bf59-7e7c305fa523
+Once-only export prepared and original readback matched
+Error: FORBIDDEN: unsafe ownership evidence file
+Traceback (most recent call last):
+  File "/srv/yofc-r110/native-fence-probe.py", line 54, in <module>
+    initial = current()
+  File "/srv/yofc-r110/native-fence-probe.py", line 42, in current
+    result = json.loads(subprocess.check_output([program, "observe-native-nm-fence", operation], text=True))
+                        ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 473, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/usr/bin/yofc-management-agent', 'observe-native-nm-fence', '7b8213f2-5fec-4e2d-bf59-7e7c305fa523']' returned non-zero exit status 1.

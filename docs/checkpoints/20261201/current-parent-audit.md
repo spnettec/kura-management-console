@@ -90,3 +90,5 @@ R107 正式 ARM64 非 root Agent 增加独立 Root broker 的受托事务入口�
 R108 正式初始化专用 writer Root，并接入按原号预览、准备、一次性密文分片和核定。实机实际 Kura 的角色和存储源成功，writer 模型返回 UNSUPPORTED，未进入派发且未生成事务。补 #3、#5、#6、#12，完整仍为 3/12。先补正式 Kura 防火墙源，再验原号导出和实际接管。[R108](nm-commissioning-r108/README.md)
 
 R109 在同 Root 安装正式 ARM64 后继，修复 writer 沙箱的单一转发值读取，核对实际 Kura 的两族 writer 与 114 条规则。一次有效加密导出得到模板 READY 和接管 PREPARED，原号和原件哈希保持。留存原场，双围栏、drain、COMMITTED 租约及实际 broker 写入仍待验。补 #3、#5、#6、#12，完整 3/12。[R109](nm-firewall-source-r109/README.md)
+
+R110 正式 ARM64 非 root Agent 与独立 Root 发布器在新 VM 核证实际注册 JVM、原计划与双围栏。一次发布后独立读取为 FENCED，第二次请求遭拒，原模板和回执保持。实际 broker 写入需提交租约，Java drain、策略初始化、启动归属和 R017 继续待验。补 #3、#5、#6、#12，完整 3/12。[R110](nm-native-fence-r110/README.md)
