@@ -287,7 +287,9 @@ class AgentControl:
                 not isinstance(identity, dict) or set(identity) != {'gatewayId', 'bindingGeneration', 'certificateSha256'}
                 or not isinstance(identity['gatewayId'], str)
                 or re.fullmatch('[A-Za-z0-9][A-Za-z0-9_.-]{0,127}', identity['gatewayId']) is None
-                or type(identity['bindingGeneration']) is not int or not 1 <= identity['bindingGeneration'] <= 2**53 - 1
+                or not isinstance(identity['bindingGeneration'], str)
+                or re.fullmatch('[1-9][0-9]{0,18}', identity['bindingGeneration']) is None
+                or int(identity['bindingGeneration']) > 2**63 - 1
                 or not isinstance(identity['certificateSha256'], str)
                 or re.fullmatch('[a-f0-9]{64}', identity['certificateSha256']) is None):
             raise RuntimeError('Unsupported gateway maintenance identity')

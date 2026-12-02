@@ -92,8 +92,10 @@ class MaintenanceReviewBridgeTests(unittest.TestCase):
         with patch.object(control, 'invoke', return_value=value) as invoke:
             self.assertEqual(control.maintenance_review(), value)
             invoke.assert_called_once_with('inspect-maintenance')
-            value['identity'] = {'gatewayId': 'gateway-review', 'bindingGeneration': 1,
-                                 'certificateSha256': 'a' * 64, 'privateKey': 'unexpected'}
+            value['identity'] = {'gatewayId': 'gateway-review', 'bindingGeneration': str(2**63 - 1),
+                                 'certificateSha256': 'a' * 64}
+            self.assertEqual(control.maintenance_review(), value)
+            value['identity']['privateKey'] = 'unexpected'
             with self.assertRaisesRegex(RuntimeError, 'Unsupported gateway maintenance identity'):
                 control.maintenance_review()
 
