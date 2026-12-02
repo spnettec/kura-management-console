@@ -1,0 +1,16 @@
+765a58cbcc86a9ac6bf0c23876ae1c595f02e728e23a71ea41da303bffec1758  /opt/eclipse/kura/siblings/r176-fixture/6s/h2-probe.jar
+2f500a40f1a243022dabb404937b750648c39dfd8e70a0f088ecdae9355b5e8d  /var/lib/yofc-r176-original-launcher/kura.service
+2f500a40f1a243022dabb404937b750648c39dfd8e70a0f088ecdae9355b5e8d  /usr/lib/systemd/system/kura.service
+Removed '/etc/systemd/system/multi-user.target.wants/kura.service'.
+Created symlink '/run/systemd/system/kura.service' → '/var/lib/yofc-r176-original-launcher/kura.service'.
+MainPID=6288
+FragmentPath=/run/systemd/system/kura.service
+UnitFileState=linked-runtime
+InvocationID=aae1dcc574a2446481ce4883e13fd40a
+main=6288
+provider=org.eclipse.kura.db.h2db.provider
+url=jdbc:h2:file:/opt/eclipse/kura/data/r176-h2-evidence/storage
+operation=op-1dfcefdf-6f02-4e00-a065-1c679281174f
+receipt=CORE_COMMITTED
+rows=1
+measured=17621

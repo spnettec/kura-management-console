@@ -1,0 +1,47 @@
+openjdk version "21.0.13.1" 2026-11-17
+OpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)
+ROLE core-successor
+Package: kura-core
+Version: 6.0.0+api2~git20261202213739.74ac927-1
+Architecture: arm64
+Provides: kura-core-osgi-api2, kura-core-wire-script-engine-v1, kura-core-networking-unit-v2, kura-core-firewall-readback-v1, kura-core-firewall-forwarding-v1, kura-core-firewall-boot-model-v1, kura-core-firewall-boot-step-v1, kura-core-firewall-boot-forwarding-v1, kura-core-firewall-initialize-v1
+Depends: systemd, kmod, python3-dbus, openjdk-21-jre-headless | temurin-21-jdk | openjdk-25-jre-headless | temurin-25-jdk, setserial, zip, gzip, unzip, procps, usbutils, socat, gawk, sed, inetutils-telnet, iputils-ping, ssh | openssh, openssl, busybox, openvpn, chrony, chronyc | chrony, cron | cronie, network-manager | networkmanager, bind9 | bind, dnsmasq | isc-dhcp-server, isc-dhcp-client | dhcpcd, iw, iptables, modemmanager, logrotate, gpsd
+Pre-Depends: python3, polkitd (>= 0.106)
+ROLE gwt
+Package: kura-management-ui
+Version: 3.0.0+api2~git20261202185351.7880866-1
+Architecture: all
+Depends: kura-core (>= 6.0.0~), kura-core (<< 7.0.0~), util-linux
+Pre-Depends: kura-core-osgi-api2
+ROLE deployment
+Package: kura-deployment
+Version: 2.0.0+api2~git20261201150354.411256d-1
+Architecture: all
+Depends: kura-core (>= 6.0.0~), kura-core (<< 7.0.0~), util-linux, python3
+Pre-Depends: kura-core-osgi-api2
+ROLE wires
+Package: kura-wires
+Version: 3.0.0+api2~git20261202191014.36b6aff-1
+Architecture: all
+Depends: kura-core (>= 6.0.0~), kura-core (<< 7.0.0~), util-linux
+Pre-Depends: kura-core-osgi-api2, kura-core-wire-script-engine-v1
+ROLE agent
+Package: kura-management-agent
+Version: 0.1.0~r167.7c049a5-1
+Architecture: arm64
+Depends: libc6 (>= 2.39), libgcc-s1, openssl, systemd, passwd, iproute2, util-linux
+Pre-Depends: python3
+ROLE networking
+Package: kura-networking
+Version: 3.0.0~git20261202094245.017fe03-121
+Architecture: all
+Depends: kura-core (>= 6.0.0~), kura-core (<< 7.0.0~), kura-core-firewall-forwarding-v1, kura-core-firewall-boot-step-v1, kura-core-firewall-boot-forwarding-v1, kura-core-networking-unit-v2, util-linux, python3, network-manager | networkmanager, bind9 | bind, dnsmasq, isc-dhcp-client | dhcpcd, iw, iptables, modemmanager
+Pre-Depends: kura-core-firewall-initialize-v1
+ROLE cloud
+Package: kura-cloud
+Version: 3.0.0+api2~git20261201190952.3fe51ee-1
+Architecture: all
+Depends: kura-core (>= 6.0.0~), kura-core (<< 7.0.0~), util-linux
+Pre-Depends: kura-core-osgi-api2
+installed-api-sha256 057d92228d27da8de79943a520aacb6b898fd1bb7e11342385333ee1bae3878e

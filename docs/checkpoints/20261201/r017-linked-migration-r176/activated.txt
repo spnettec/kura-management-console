@@ -1,0 +1,49 @@
+Root 240:12098792
+683974cbd1fdc0cead9c6093b103a6166b3c4cd771601692f468cca64bec63ec  /etc/machine-id
+9e031feeecc596ba18f871a8f84a0ed151336ff04240b3c562c992e4568f9578  /proc/sys/kernel/random/boot_id
+{"schemaVersion": 1, "profile": "native-nonroot-v1", "initializationId": "3b5f2e75-b08f-4051-ba98-234462842eac", "sourceManifestSha256": "c6dc99c78d74bbac96e19da0247ed9fb9d53893a5800e7ab4da4b983f2981cc2", "nativeUid": 996, "controlGid": 995, "permission": "GRANTED", "requestId": "79b3b9ec-708f-43dd-b32a-a39b5371c9a8", "readiness": "READY", "services": [{"unit": "kura.service", "state": "active", "pid": 14750, "connections": null, "jobPending": false}, {"unit": "kura-management-agent-v2.service", "state": "active", "pid": 14752, "connections": null, "jobPending": false}, {"unit": "kura-management-agent-enrollment.socket", "state": "active", "pid": null, "connections": 0, "jobPending": false}, {"unit": "kura-management-enrollment-reader.socket", "state": "active", "pid": null, "connections": 0, "jobPending": false}, {"unit": "kura-management-agent.service", "state": "inactive", "pid": 0, "connections": null, "jobPending": false}], "allStopped": false}
+null
+MainPID=14750
+Id=kura.service
+ActiveState=active
+FragmentPath=/usr/lib/systemd/system/kura.service
+UnitFileState=disabled
+InvocationID=ab03b36cb78a43d089ccb094fd7674be
+MainPID=14752
+Id=kura-management-agent-v2.service
+ActiveState=active
+FragmentPath=/usr/lib/systemd/system/kura-management-agent-v2.service
+UnitFileState=enabled
+InvocationID=dbea4470dd8e491ba1001b82acea9c4b
+Id=kura-management-agent-enrollment.socket
+ActiveState=active
+FragmentPath=/usr/lib/systemd/system/kura-management-agent-enrollment.socket
+UnitFileState=enabled
+InvocationID=e8e2a55e781941319a5846ba20016bc9
+Id=kura-management-enrollment-reader.socket
+ActiveState=active
+FragmentPath=/usr/lib/systemd/system/kura-management-enrollment-reader.socket
+UnitFileState=enabled
+InvocationID=34f5787af6364e9e9ad7db0458d29ba2
+2f500a40f1a243022dabb404937b750648c39dfd8e70a0f088ecdae9355b5e8d  /var/lib/yofc-r176-original-launcher/kura.service
+19dd96430bf2d5b577c38c9babb94bb78c26eb5eb7f3f3180fa744c5077708c4  /opt/eclipse/kura_6.0.0-SNAPSHOT_linux/user/snapshots/snapshot_0.xml
+618d273ed97c40528b932fcce0c89bb5133d3298e279fc2097da6e5857197bc6  /etc/kura/credentials/provisioned.json
+c972d92fea66a6122bd3a2dc7b07c9d2b67a58dc90d525a343cf4ff108d61028  /var/lib/kura-management-agent-admin/initialization.json
+669f4848eaeefcb933f1aea422cf6420efad6f896caf53e1f3463a36d1cf5763  /var/lib/kura-management-agent-admin/kura-peer-current.json
+f377f63bf85b4be11395fd4e7b050a6c3c6927b358309929a432a0e8619e7ba8  /var/lib/kura-management-agent-admin/material-current.json
+b126ef9dc4838d1caf62c1315759f2279c63c04ba89369ed50eca7b90a3cf020  /var/lib/kura-management-agent-runtime/remote-management.json
+EXECUTION STORE LOGICAL SHA256 75af6c0c6b81042619a3a20eddc95488f7c0dd7562f8e0cb68d0e41dabf83fdc
+Remote switch OFF
+Uid:	993	993	993	993
+CapEff:	0000000000000400
+NoNewPrivs:	1
+Leased Java Main 14750
+/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/plugins/4s/org.eclipse.kura.script.provider-1.0.0-SNAPSHOT.jar
+ii  kura-cloud 3.0.0+api2~git20261201190952.3fe51ee-1
+ii  kura-core 6.0.0+api2~git20261202213739.74ac927-1
+ii  kura-deployment 2.0.0+api2~git20261201150354.411256d-1
+ii  kura-management-agent 0.1.0~r167.7c049a5-1
+ii  kura-management-console-installer 0.1.0~r171.530bd8d-1
+ii  kura-management-ui 3.0.0+api2~git20261202185351.7880866-1
+ii  kura-networking 3.0.0~git20261202094245.017fe03-121
+ii  kura-wires 3.0.0+api2~git20261202191014.36b6aff-1

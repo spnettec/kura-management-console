@@ -1,3 +1,7 @@
+## 2026-12-03 R176 linked-runtime 迁移、R017 与 H2 原数据
+
+父项 #9，关联 #3、#4、#12。实际 linked-runtime 正式拒绝直接迁移，按已装 Cockpit 停 Main、Networking 正式移除、配对迁移、原包重装后成为 disabled vendor。相同 R017 回执经 Core 当前后继正式解包、配置和单次显式激活。原文件型 H2 数据和原配置号读回，七包 273 件载荷及 API2 核对通过。历史 v1 原根与围栏、其他组合及候选四机继续待验，完整 3/12。[R176 证据](../20261201/r017-linked-migration-r176/README.md)
+
 ## 2026-12-03 R175 实装 OPC UA 专用编辑和实际读写
 
 父项 #4 原第 3、5 组，关联 #3、#12。新 Debian ARM64 隔离 Root 正式安装七包。英文 GWT 实际创建 Driver 和 Asset，配置端口、导入导出 CSV，拒绝错类型数据。独立 OPC UA 客户端确认正式读写。正常重启同 Root Main，原快照摘要及通道保持，英文和中文新会话均可读回。本轮签收这一条路径，完整父项仍为 3/12。[R175](../20261201/asset-ui-r175/README.md) · [逐项缺口](../20261201/current-parent-audit.md)

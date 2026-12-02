@@ -1,0 +1,71 @@
+/var/lib/yofc-r176-original-launcher/kura.service: OK
+/opt/eclipse/kura/data/r176-h2-evidence/storage.mv.db: OK
+core-successor-control/preinst: OK
+active
+(Reading database ... 18936 files and directories currently installed.)
+Removing kura-networking (3.0.0~git20261202094245.017fe03-121) ...
+Processing triggers for kura-core (6.0.0+api2~git20261202185258.7cbf79b-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+rc  3.0.0~git20261202094245.017fe03-121
+/var/lib/yofc-r176-original-launcher/kura.service: OK
+/opt/eclipse/kura/data/r176-h2-evidence/storage.mv.db: OK
+core-successor-control/preinst: OK
+/var/lib/yofc-r176-original-launcher/kura.service: OK
+/opt/eclipse/kura/data/r176-h2-evidence/storage.mv.db: OK
+core-successor-control/preinst: OK
+MainPID=0
+ActiveState=inactive
+FragmentPath=/usr/lib/systemd/system/kura.service
+UnitFileState=disabled
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following NEW packages will be installed:
+  kura-networking
+0 upgraded, 1 newly installed, 0 to remove and 0 not upgraded.
+Need to get 0 B/9418 kB of archives.
+After this operation, 9614 kB of additional disk space will be used.
+Get:1 /srv/yofc-r176/packages/b48b49775b7cb00d5e7d738cb4b1d135f3e5d8cf02a748da78e90264cb1fb204.deb kura-networking all 3.0.0~git20261202094245.017fe03-121 [9418 kB]
+W: Unable to read /srv/yofc-r176/empty-sources/ - DirectoryExists (2: No such file or directory)
+W: Unable to read /dev/null - RealFileExists (2: No such file or directory)
+Selecting previously unselected package kura-networking.
+(Reading database ...
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 18881 files and directories currently installed.)
+Preparing to unpack .../b48b49775b7cb00d5e7d738cb4b1d135f3e5d8cf02a748da78e90264cb1fb204.deb ...
+Unpacking kura-networking (3.0.0~git20261202094245.017fe03-121) ...
+Setting up kura-networking (3.0.0~git20261202094245.017fe03-121) ...
+Installing Kura networking...
+Configuring Kura networking...
+Kura networking installation completed.
+Processing triggers for kura-core (6.0.0+api2~git20261202185258.7cbf79b-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+W: Unable to read /srv/yofc-r176/empty-sources/ - DirectoryExists (2: No such file or directory)
+W: Unable to read /dev/null - RealFileExists (2: No such file or directory)
+/usr/lib/systemd/system/kura.service.d/kura-networking.conf: OK
+/var/lib/yofc-r176-original-launcher/kura.service: OK
+/opt/eclipse/kura/data/r176-h2-evidence/storage.mv.db: OK
+core-successor-control/preinst: OK
+active
+{"schemaVersion": 1, "profile": "native-nonroot-v1", "initializationId": "3b5f2e75-b08f-4051-ba98-234462842eac", "sourceManifestSha256": "c6dc99c78d74bbac96e19da0247ed9fb9d53893a5800e7ab4da4b983f2981cc2", "nativeUid": 996, "controlGid": 995, "permission": "GRANTED", "requestId": "79b3b9ec-708f-43dd-b32a-a39b5371c9a8", "readiness": "READY", "services": [{"unit": "kura.service", "state": "inactive", "pid": 0, "connections": null, "jobPending": false}, {"unit": "kura-management-agent-v2.service", "state": "active", "pid": 2815, "connections": null, "jobPending": false}, {"unit": "kura-management-agent-enrollment.socket", "state": "active", "pid": null, "connections": 0, "jobPending": false}, {"unit": "kura-management-enrollment-reader.socket", "state": "active", "pid": null, "connections": 0, "jobPending": false}, {"unit": "kura-management-agent.service", "state": "inactive", "pid": 0, "connections": null, "jobPending": false}], "allStopped": false}

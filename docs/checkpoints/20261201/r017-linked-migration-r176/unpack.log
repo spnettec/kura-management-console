@@ -1,0 +1,22 @@
+Core ordered Debian versions 6.0.0+api2~git20261202185258.7cbf79b-1 -> 6.0.0+api2~git20261202213739.74ac927-1
+Package: kura-core
+Architecture: arm64
+Version: 6.0.0+api2~git20261202213739.74ac927-1
+Provides: kura-core-osgi-api2, kura-core-wire-script-engine-v1, kura-core-networking-unit-v2, kura-core-firewall-readback-v1, kura-core-firewall-forwarding-v1, kura-core-firewall-boot-model-v1, kura-core-firewall-boot-step-v1, kura-core-firewall-boot-forwarding-v1, kura-core-firewall-initialize-v1
+{"authorizationId": null, "currentStopped": true, "initializationId": "3b5f2e75-b08f-4051-ba98-234462842eac", "operationId": "b12f2514-ac49-4084-be59-492b47c9afd8", "state": "STOPPED"}
+/var/lib/yofc-gateway-maintenance/operations/b12f2514-ac49-4084-be59-492b47c9afd8.json: OK
+(Reading database ... 18938 files and directories currently installed.)
+Preparing to unpack .../yofc-r176/core-successor.deb ...
+Kura private encryption key is ready.
+Upgrading KURA: stopping the running instance; snapshots, deployment packages and keys are preserved.
+Kura private encryption key is ready.
+
+Upgrade install of kura-core (in place). Snapshots, deployment packages (.dp) and security keys are preserved.
+Installing Kura...
+
+Unpacking kura-core (6.0.0+api2~git20261202213739.74ac927-1) over (6.0.0+api2~git20261202185258.7cbf79b-1) ...
+/var/lib/yofc-gateway-maintenance/operations/b12f2514-ac49-4084-be59-492b47c9afd8.json: OK
+The following packages have been unpacked but not yet configured.
+They must be configured using dpkg --configure or the configure
+menu option in dselect for them to work:
+ kura-core            Open-source IoT edge framework based on Java/OSGi
