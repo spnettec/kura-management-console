@@ -5025,3 +5025,5 @@ R97 用现行正式包补齐无故障注入的完整 Cockpit 签回，实测普�
 R98 由实际 GWT 派发首次绑定，Agent 在原意图落盘后中断并由 PID 1 恢复。Cockpit 识别原 PENDING，禁用停机，固定停机入口两次拒绝，原记录与相关服务状态保持。当前非 root Agent 在真实 NetworkManager 环境返回 `UNSUPPORTED`，正式 NM typed broker 和实际委托链仍为内部待办。完整父项 3/12。[R98](../20261201/maintenance-live-r98/README.md)
 
 R99 实装同版本 `kura-management-nm-observer`。非 root Agent 通过固定本机协议读取真实 NetworkManager 来源，使用既有规则拒绝过期摘要、未授权网卡及外部临时配置的预览。单独 remove、保留重装及 purge 通过，Agent 和 NetworkManager 的实际状态保持。正式 NM 委托写入、确认、回滚与真实未决的停机门禁仍待验。完整父项 3/12。[R99](../20261201/nm-observer-r99/README.md)
+
+R141 已核实 R139 三代 Core 包的 Git、Debian 顺序和 JAR 差异，并从已停 R140 复核当前已装载荷。单 VM 上限下 R21 保持原 boot，R139 实机交还尚待。完整 3/12。[最新审计](../20261201/current-parent-audit.md) · [R141](../20261201/nm-release-lineage-r141/README.md)

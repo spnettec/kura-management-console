@@ -138,3 +138,5 @@ R137 正式 ARM64 Agent 和 Core 完成实装。Core 换版后，原 framework �
 R138 已修复 Core 换版丢失原 framework 围栏。Debian 13 ARM64 隔离 systemd 容器以正式 dpkg 验证三次 iF 中断及原号续配，原目录和两个围栏身份、ctime、内容连续。独立 VM 的真实 NM 交还、冷启与再次接管待验；完整 3/12。[R138](nm-framework-r138/README.md)
 
 R140 正式 ARM64 Core 已落地交还候选的最终摘要检查。登记提交 116 项通过，安装载荷专项 8 项通过，独立现场正式暂存、准备和无来源拒绝通过。R139 的真实 NM 写者交还、换内核启动代与 Main 冷启待验，完整 3/12。[R140](nm-handback-publication-r140/README.md)
+
+R141 核对 R139 三代正式 Core 包和两个换版步骤，逐份检查内嵌 JAR 与各代 21 份配套清单，并从关机的 R140 现场逐件读回 561 个文件。R21 保持原 boot，R139 保持关机。父项 #3、#12 增量，完整 3/12。[R141](nm-release-lineage-r141/README.md)
