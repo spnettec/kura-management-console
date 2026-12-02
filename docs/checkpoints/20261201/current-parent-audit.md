@@ -82,3 +82,5 @@ R103 验证 Linux 内核锁证据和 Unix socket 跨进程交接。接收方凭�
 R104 实装独立 writer socket 和非 root Agent 的原锁交接及原接管审查。竞争拒绝、直接访问拒绝、配套包移除重装、实机未授权保持通过。实际 Kura 接管正向、类型化后端派发、真实 NAT 及 R017 仍待验，完整通过 3/12。[R104](nm-writer-review-r104/README.md)
 
 R105 将正式写入审查的原租约同 Agent 实际注册的 JVM 所有者绑定。新 ARM64 VM 实装通过 READY、合法 Main 及缺原租约时禁写。当前所有者正向比较有合成授权回归，真实接管租约、正式类型化派发、NAT 与 R017 仍待实证。父项 #3、#5、#6、#12 补证，完整 3/12。[R105](nm-kura-owner-r105/README.md)
+
+R106 将五种 NetworkManager 副作用绑定原事务的已验阶段、主意图与动作记录。ARM64 正式包和真实 NM 的持久写入、设备应用、确认与回滚通过；换锁拒绝并保留新原号。补父项 #3、#6、#12，完整仍为 3/12。正式非 root 受托写入、当前接管租约、NAT 与 R017 继续待验。[R106](nm-bound-effects-r106/README.md)

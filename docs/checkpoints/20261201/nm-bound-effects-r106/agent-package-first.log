@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/work/agent-source/packaging/build.py", line 461, in <module>
+    result = deb(args.binary, args.sha256, args.architecture, args.version, args.destination, args.source_manifest,
+                 args.bridge_bundle, args.bridge_sha256, args.core_loader_sha256, args.runtime_profile)
+  File "/work/agent-source/packaging/build.py", line 318, in deb
+    raise RuntimeError('Keep prior package output; select a new destination')
+RuntimeError: Keep prior package output; select a new destination
