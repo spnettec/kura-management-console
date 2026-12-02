@@ -1,0 +1,244 @@
+"""Durable stop, local authorization and explicit activation of the native gateway."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import time
+
+from agent_control import ENV
+from host_control import HostControl
+
+DIRECTORY = '/var/lib/yofc-gateway-maintenance'
+MANAGED = ('kura-management-agent-enrollment.socket', 'kura-management-enrollment-reader.socket',
+           'kura.service', 'kura-management-agent-v2.service')
+SETTLED = {
+    'network': {'COMMITTED', 'ROLLED_BACK'},
+    'firewall': {'COMMITTED', 'ROLLED_BACK'},
+    'ordinary-boot': {'BOOT_POLICY_COMMITTED', 'CANCELLED'},
+    'system-control': {'COMPLETED', 'CANCELLED'},
+    'recovery': {'SUCCEEDED', 'FAILED', 'COMPLETED_APPROVED_CHECKS', 'ORDINARY_ACTIVE_APPROVED_CHECKS',
+                 'ORDINARY_CANCELLED'},
+}
+DOMAINS = frozenset(SETTLED) | {
+    'sourceUpdate', 'peerAuthorization', 'materialAuthorization', 'switchAuthorization', 'transport',
+    'retainedRemoval', 'enrollment', 'renewal', 'remoteSwitch', 'remoteRecovery', 'firewallBootRestore',
+}
+
+
+def digest(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+
+
+class AgentMaintenance:
+    def __init__(self, agent):
+        self.agent = agent
+        self.store = HostControl(agent.setup)
+        self.store.directory = agent.setup.path(DIRECTORY)
+
+    def scope(self, current):
+        root = self.agent.setup.root.stat()
+        machine = self.agent.protected('/etc/machine-id', modes=(0o444, 0o644), limit=64).decode().strip()
+        if re.fullmatch('[0-9a-f]{32}', machine) is None:
+            raise RuntimeError('Gateway machine identity is unavailable')
+        boot = self.agent.setup.path('/proc/sys/kernel/random/boot_id').read_text().strip()
+        return {'root': [root.st_dev, root.st_ino], 'machineSha256': digest(machine),
+                'bootId': self.agent.identity(boot), 'initializationId': current['initializationId'],
+                'sourceSha256': current['sourceManifestSha256']}
+
+    def active(self):
+        if not self.store.directory.exists():
+            return None
+        records = self.store.directory / 'operations'
+        if not records.is_dir() or records.is_symlink():
+            raise RuntimeError('Gateway maintenance records are unavailable')
+        outstanding = [self.store.journal(path.stem) for path in records.glob('*.json')]
+        outstanding = [record for record in outstanding if record.get('activationReceipt') is None]
+        if len(outstanding) > 1:
+            raise RuntimeError('More than one retained gateway maintenance operation')
+        return next(iter(outstanding), None)
+
+    @staticmethod
+    def settled(review):
+        counts = review['executions']
+        transactions = review['transactions']
+        return (review['remoteEnabled'] is False and counts is not None
+                and all(not count or name in ('SUCCEEDED', 'FAILED', 'EXPIRED', 'ROLLED_BACK', 'CANCELLED')
+                        for name, count in counts.items())
+                and transactions.keys() == DOMAINS
+                and all(state == 'ABSENT' or state in SETTLED.get(name, ())
+                        for name, state in transactions.items()))
+
+    @staticmethod
+    def stopped(services):
+        return all(row['state'] == 'inactive' and row['pid'] in (0, None)
+                   and row['connections'] in (0, None) and not row['jobPending'] for row in services)
+
+    @staticmethod
+    def running_cohort(services):
+        if any(row['jobPending'] or row['connections'] not in (0, None) or row['state'] not in ('active', 'inactive')
+               or (row['pid'] is not None and (row['pid'] > 0) != (row['state'] == 'active'))
+               or (row['unit'] not in MANAGED and row['state'] != 'inactive') for row in services):
+            return None
+        active = {row['unit'] for row in services if row['state'] == 'active'}
+        return [name for name in MANAGED if name in active]
+
+    def legal_main(self, services):
+        main = next(row for row in services if row['unit'] == 'kura.service')
+        if main['state'] != 'active':
+            return main['state'] == 'inactive'
+        proc = self.agent.setup.root / 'proc' / str(main['pid'])
+        try:
+            return (Path(os.readlink(proc / 'exe')).name == 'java'
+                    and os.readlink(proc / 'fd/9') == '/run/kura-key-service/writers/lease.lock')
+        except OSError:
+            return False
+
+    def observe(self, current):
+        scope = self.scope(current)
+        review = self.agent.maintenance_review()
+        if review['initializationId'] != scope['initializationId'] or current != self.agent.overview():
+            raise RuntimeError('Gateway state changed while reviewing maintenance')
+        return review, digest({'scope': scope, 'review': review, 'services': current['services']}), scope
+
+    @staticmethod
+    def view(record, scope, services):
+        if record is None:
+            return None
+        original = record['stopIntent']['scope']
+        if {k: v for k, v in original.items() if k != 'bootId'} != {
+                k: v for k, v in scope.items() if k != 'bootId'}:
+            raise RuntimeError('Different gateway installation; retain the original maintenance')
+        stop = record.get('stopReceipt')
+        start = record.get('activationIntent')
+        activated = record.get('activationReceipt')
+        if (stop is not None and stop != {'intentSha256': digest(record['stopIntent']), 'returnCode': 0}
+                or activated is not None and (start is None or stop is None
+                    or activated != {'intentSha256': digest(start), 'returnCode': 0})):
+            raise RuntimeError('Gateway maintenance receipt differs from its original intent')
+        state = 'ACTIVATED' if activated else 'UNKNOWN' if start or not stop else 'STOPPED'
+        return {'operationId': record['operationId'], 'initializationId': original['initializationId'],
+                'state': state, 'currentStopped': scope == original and AgentMaintenance.stopped(services),
+                'authorizationId': record.get('authorizationId')}
+
+    def review(self):
+        current = self.agent.overview()
+        review, fingerprint, scope = self.observe(current)
+        active = self.view(self.active(), scope, current['services'])
+        return {'review': review, 'reviewSha256': fingerprint, 'active': active,
+                'canStop': active is None and current['readiness'] == 'READY' and self.settled(review)
+                and bool(self.running_cohort(current['services'])) and self.legal_main(current['services'])}
+
+    def status(self, operation=None, initialization=None):
+        current = self.agent.overview()
+        if initialization is not None and current['initializationId'] != self.agent.identity(initialization):
+            raise RuntimeError('Different gateway installation')
+        record = self.store.journal(operation) if operation is not None else self.active()
+        return self.view(record, self.scope(current), current['services'])
+
+    def command(self, action, units):
+        result = self.agent.setup.run(['/usr/bin/systemctl', '--no-ask-password', '--job-mode=fail', action, *units],
+                                      env=ENV, capture_output=True, timeout=75)
+        return result.returncode == 0
+
+    def stop(self, operation, initialization, reviewed):
+        self.agent.identity(operation)
+        self.agent.identity(initialization)
+        if not isinstance(reviewed, str) or re.fullmatch('[a-f0-9]{64}', reviewed) is None:
+            raise RuntimeError('Reviewed gateway state digest required')
+        with self.store.locked():
+            current = self.agent.overview()
+            if current['initializationId'] != initialization:
+                raise RuntimeError('Different gateway installation')
+            record = self.store.read('operations/' + operation + '.json', optional=True)
+            if record is not None:
+                if record['stopIntent']['reviewSha256'] != reviewed:
+                    raise RuntimeError('Original maintenance review differs')
+                return self.status(operation, initialization)
+            if self.active() is not None:
+                raise RuntimeError('Resolve the original gateway maintenance by its own ID')
+            review, fingerprint, scope = self.observe(current)
+            units = self.running_cohort(current['services'])
+            if (current['readiness'] != 'READY' or not units or not self.settled(review)
+                    or reviewed != fingerprint or not self.legal_main(current['services'])):
+                raise RuntimeError('Gateway state changed or is unsettled; review before stopping')
+            intent = {'scope': scope, 'reviewSha256': fingerprint, 'units': units}
+            record = {'schemaVersion': 1, 'operationId': operation, 'stopIntent': intent}
+            # A first stop also needs the newly created store anchored in /var/lib.
+            parent = os.open(self.store.directory.parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+            try:
+                os.fsync(parent)
+            finally:
+                os.close(parent)
+            self.store.save(record, new=True)
+            if self.command('stop', units):
+                after = self.agent.overview()
+                checked, _, after_scope = self.observe(after)
+                if self.stopped(after['services']) and checked == review and scope == after_scope:
+                    record['stopReceipt'] = {'intentSha256': digest(intent), 'returnCode': 0}
+                    self.store.save(record)
+            return self.status(operation, initialization)
+
+    def require_stopped(self, operation, initialization, current):
+        if current['initializationId'] != self.agent.identity(initialization):
+            raise RuntimeError('Different gateway installation')
+        record = self.active()
+        if record is None or record['operationId'] != self.agent.identity(operation):
+            raise RuntimeError('Original gateway maintenance required')
+        view = self.view(record, self.scope(current), current['services'])
+        if view['state'] != 'STOPPED' or not view['currentStopped']:
+            raise RuntimeError('An original verified stop receipt and inactive units are required')
+        return record
+
+    def authorize(self, action, operation, initialization, maintenance):
+        self.agent.identity(operation)
+        with self.store.locked():
+            current = self.agent.overview()
+            record = self.require_stopped(maintenance, initialization, current)
+            original = record.get('authorizationId')
+            if original is not None or action == 'complete':
+                if original != operation:
+                    raise RuntimeError('Retain the original local authorization ID')
+                selected = 'complete' if action == 'complete' and current['permission'] == 'PENDING' else 'status'
+                return self.agent.request(selected, operation, initialization)
+            if current['permission'] != 'NONE' or current['readiness'] != 'READY':
+                raise RuntimeError('An ungranted, ready native profile is required')
+            record['authorizationId'] = operation
+            self.store.save(record)
+            return self.agent.request('authorize', operation, initialization)
+
+    def activate(self, operation, initialization):
+        with self.store.locked():
+            observed = self.status(operation, initialization)
+            if observed['state'] != 'STOPPED':
+                return observed
+            current = self.agent.overview()
+            record = self.require_stopped(operation, initialization, current)
+            review, _, scope = self.observe(current)
+            if current['readiness'] != 'READY' or not self.settled(review):
+                raise RuntimeError('Gateway must be ready and settled before explicit activation')
+            if observed['authorizationId'] is not None:
+                outcome = self.agent.request('status', observed['authorizationId'], initialization)
+                if outcome['state'] != 'APPLIED' or current['permission'] != 'GRANTED':
+                    raise RuntimeError('Verify the original authorization before activation')
+            units = record['stopIntent']['units']
+            if not units or units != [name for name in MANAGED if name in units]:
+                raise RuntimeError('Original activation units differ')
+            intent = {'bootId': scope['bootId'], 'units': units,
+                      'stopReceiptSha256': digest(record['stopReceipt'])}
+            record['activationIntent'] = intent
+            self.store.save(record)
+            if self.command('start', units):
+                for _ in range(30):
+                    after = self.agent.overview()
+                    if self.running_cohort(after['services']) == units and self.legal_main(after['services']):
+                        break
+                    time.sleep(0.5)
+                else:
+                    return self.status(operation, initialization)
+                checked, _, after_scope = self.observe(after)
+                if after['readiness'] == 'READY' and checked == review and after_scope == scope:
+                    record['activationReceipt'] = {'intentSha256': digest(intent), 'returnCode': 0}
+                    self.store.save(record)
+            return self.status(operation, initialization)

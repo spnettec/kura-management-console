@@ -23,6 +23,7 @@ from docker_control import DockerControl
 from docker_maintenance import MaintenanceControl
 from native_packages import NativePackages
 from agent_control import AgentControl
+from agent_maintenance import AgentMaintenance
 
 DOCKER = '/usr/bin/docker'
 LABEL = 'com.yofc.console.installation'
@@ -31,7 +32,7 @@ INSTALLER_FILES={
     '/usr/lib/kura-management-console/host_control.py','/usr/sbin/kura-console-setup',
     '/usr/lib/kura-management-console/docker_control.py','/usr/lib/kura-management-console/docker_maintenance.py','/usr/share/kura-management-console-installer/images.json',
     '/usr/lib/kura-management-console/native_packages.py','/usr/share/kura-management-console-installer/packages.json',
-    '/usr/lib/kura-management-console/agent_control.py',
+    '/usr/lib/kura-management-console/agent_control.py','/usr/lib/kura-management-console/agent_maintenance.py',
     *('/usr/share/cockpit/yofc-console-setup/'+name for name in ['index.html','installer.js','native-packages.js','agent-control.js','installer.css','manifest.json'])}
 DESKTOP_FILES={'/usr/share/applications/com.yofc.KuraConsoleSetup.desktop'}
 HOST_UI_FILES={'/usr/lib/kura-management-console/host_ui.py','/usr/sbin/kura-console-host-ui',
@@ -214,6 +215,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=['status','start','credential','containers',
         'agent-transport-inspect','agent-transport-configure','agent-transport-complete','agent-bundle-finish','agent-bundle-inspect','agent-bundle-review','agent-bundle-import','agent-legacy-csr','agent-legacy-installed','agent-legacy-review','agent-legacy-activate','agent-overview','agent-maintenance-review','agent-authorize','agent-complete','agent-status',
+        'agent-maintenance-state','agent-maintenance-active','agent-maintenance-status','agent-maintenance-stop','agent-maintenance-activate',
         'native-overview','native-operation','native-upload-prepare','native-install','native-retire','native-verify','native-finalize',
         'docker-overview','docker-operation','docker-upload-prepare','docker-import','docker-verify-import','docker-deploy','docker-status',
         'docker-maintenance-begin','docker-maintenance-stop','docker-maintenance-resume','docker-maintenance-upgrade','docker-maintenance-verify-start',
@@ -224,6 +226,8 @@ def main():
     parser.add_argument('--port', type=int)
     parser.add_argument('--operation')
     parser.add_argument('--initialization')
+    parser.add_argument('--maintenance')
+    parser.add_argument('--review')
     parser.add_argument('--image')
     parser.add_argument('--name')
     parser.add_argument('--http-port',type=int)
@@ -235,14 +239,25 @@ def main():
         raise RuntimeError('Host administrator authorization is required')
     verify_installer_payload()
     if args.action.startswith('agent-'):
-        supplied={key for key in ['operation','initialization','package','instance','container','port','image','name','http_port','grpc_port','deployment'] if getattr(args,key) is not None}
-        allowed=set() if args.action in ('agent-overview','agent-maintenance-review','agent-transport-inspect','agent-bundle-inspect','agent-bundle-review','agent-bundle-import','agent-legacy-csr','agent-legacy-installed','agent-legacy-review','agent-legacy-activate') else {'operation','initialization'}
+        supplied={key for key in ['operation','initialization','maintenance','review','package','instance','container','port','image','name','http_port','grpc_port','deployment'] if getattr(args,key) is not None}
+        allowed=set() if args.action in ('agent-overview','agent-maintenance-review','agent-maintenance-state','agent-maintenance-active','agent-transport-inspect','agent-bundle-inspect','agent-bundle-review','agent-bundle-import','agent-legacy-csr','agent-legacy-installed','agent-legacy-review','agent-legacy-activate') else {'operation','initialization'}
         if args.action=='agent-bundle-finish':allowed={'operation'}
         if args.action=='agent-transport-configure':allowed={'operation','initialization','port'}
+        if args.action=='agent-maintenance-stop':allowed={'operation','initialization','review'}
+        if args.action in ('agent-authorize','agent-complete'):allowed={'operation','initialization','maintenance'}
         if supplied!=allowed:raise RuntimeError('Fixed local native agent action arguments required')
         control=AgentControl()
         if args.action=='agent-maintenance-review':
             print(json.dumps(control.maintenance_review()));return
+        if args.action.startswith('agent-maintenance-') or args.action in ('agent-authorize','agent-complete'):
+            maintenance=AgentMaintenance(control)
+            if args.action=='agent-maintenance-state':value=maintenance.review()
+            elif args.action=='agent-maintenance-active':value=maintenance.status()
+            elif args.action=='agent-maintenance-status':value=maintenance.status(args.operation,args.initialization)
+            elif args.action=='agent-maintenance-stop':value=maintenance.stop(args.operation,args.initialization,args.review)
+            elif args.action=='agent-maintenance-activate':value=maintenance.activate(args.operation,args.initialization)
+            else:value=maintenance.authorize(args.action.removeprefix('agent-'),args.operation,args.initialization,args.maintenance)
+            print(json.dumps(value));return
         if args.action=='agent-transport-inspect':
             print(json.dumps(control.inspect_transport()));return
         if args.action in ('agent-transport-configure','agent-transport-complete'):
@@ -271,7 +286,8 @@ def main():
         value=control.overview() if args.action=='agent-overview' else control.request(
             args.action.removeprefix('agent-'),args.operation,args.initialization)
         print(json.dumps(value));return
-    if args.initialization is not None:raise RuntimeError('Unexpected native agent initialization context')
+    if any(value is not None for value in (args.initialization,args.maintenance,args.review)):
+        raise RuntimeError('Unexpected native agent initialization context')
     if args.action.startswith('native-'):
         supplied={key for key in ['operation','package','instance','container','port','image','name','http_port','grpc_port','deployment'] if getattr(args,key) is not None}
         allowed={'native-overview':set(),'native-upload-prepare':{'operation','package'},

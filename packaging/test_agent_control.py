@@ -201,17 +201,29 @@ class NativeAgentBridgeTests(unittest.TestCase):
 
     def test_installer_routes_only_fixed_host_agent_arguments(self):
         import installer
+        maintenance_id = str(uuid.uuid4())
         for action in ['authorize','complete','status']:
+            arguments = ['installer','agent-'+action,'--operation',self.operation,'--initialization',self.initial]
+            if action != 'status':
+                arguments.extend(['--maintenance', maintenance_id])
             with self.subTest(action=action),patch.object(installer,'verify_installer_payload'),\
                     patch.object(installer,'AgentControl') as factory,patch.object(installer.os,'geteuid',return_value=0),\
-                    patch.object(sys,'argv',['installer','agent-'+action,'--operation',self.operation,'--initialization',self.initial]),redirect_stdout(io.StringIO()):
+                    patch.object(installer,'AgentMaintenance') as maintenance,patch.object(sys,'argv',arguments),redirect_stdout(io.StringIO()):
                 factory.return_value.request.return_value={}
-                installer.main();factory.return_value.request.assert_called_once_with(action,self.operation,self.initial)
+                maintenance.return_value.authorize.return_value={}
+                installer.main()
+                if action == 'status':
+                    factory.return_value.request.assert_called_once_with(action,self.operation,self.initial)
+                    maintenance.assert_not_called()
+                else:
+                    maintenance.return_value.authorize.assert_called_once_with(action,self.operation,self.initial,maintenance_id)
+                    factory.return_value.request.assert_not_called()
 
     def test_installer_rejects_extra_paths_and_wrong_target_arguments_before_agent_construction(self):
         import installer
         for arguments in [['agent-overview','--operation',self.operation],
                           ['agent-status','--operation',self.operation],
+                          ['agent-authorize','--operation',self.operation,'--initialization',self.initial],
                           ['agent-authorize','--operation',self.operation,'--initialization',self.initial,'--instance','other'],
                           ['agent-authorize','--operation',self.operation,'--initialization',self.initial,'--package','/tmp/other']]:
             with patch.object(installer,'verify_installer_payload'),patch.object(installer,'AgentControl') as factory,\

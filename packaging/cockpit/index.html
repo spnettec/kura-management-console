@@ -28,6 +28,19 @@
     <button id="maintenanceReview" type="button" aria-describedby="agentMaintenanceHelp"></button>
     <p id="agentMaintenanceHelp"></p><p id="maintenanceStatus" role="status"></p>
     <pre id="maintenanceDetails" hidden></pre>
+    <form id="gatewayStopForm" method="post" action="." aria-labelledby="gatewayStopLegend">
+      <fieldset id="gatewayStopFields" disabled>
+        <legend id="gatewayStopLegend"></legend>
+        <div class="approval">
+          <input id="gatewayStopConfirm" name="confirmGatewayStop" type="checkbox" required aria-describedby="agentMaintenanceHelp">
+          <label id="gatewayStopLabel" for="gatewayStopConfirm"></label>
+        </div>
+        <button id="gatewayStop" type="submit"></button>
+      </fieldset>
+    </form>
+    <button id="gatewayMaintenanceObserve" type="button"></button>
+    <button id="gatewayMaintenanceActivate" type="button" disabled></button>
+    <p id="gatewayMaintenanceResult" role="status"></p>
     <p id="agentStopHelp"></p><pre id="agentServices"></pre>
     <form id="agentGrantForm" method="post" action="." aria-labelledby="agentTitle">
       <fieldset><legend id="agentLegend"></legend>

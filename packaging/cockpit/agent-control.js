@@ -7,9 +7,9 @@
       zh:{transportTitle:'网关独立连接端口',transportHelp:'保留登记主机名和证书。填写 1–65535 的连接端口，并在主机服务页停妥 Kura、Agent 和材料 socket。',transportRead:'读取端口与原操作',transportPortLabel:'新连接端口',transportConfirmLabel:'我已核对登记地址并停妥相关服务。',transportApply:'应用连接端口',transportFinish:'续接原端口配置',transportRegistered:'登记地址',transportSelected:'选定连接地址',transportPending:'待续接',transportConfigured:'已发布',transportUnconfigured:'尚未设置',transportUnknown:'待核实',bundleInspect:'读取原导入记录',bundleFinish:'续接原导入',finishConfirmLabel:'我已核对原操作号、登记指纹并已停服。',bundleTitle:'导入网关留存的历史身份包',bundleHelp:'读取本网关 /etc/kura-management-agent/legacy-identity.tar（root 所有，权限 0600）。请与中心登记信息核对后，在主机服务页停止历史 Agent。',bundleReview:'核对本机身份包',bundleConfirmLabel:'我已核对登记的网关、端点和证书指纹，并已停服。',bundleImport:'导入已核对的身份包',legacyReadInstalled:'读取已安装证书',legacyEndpointLabel:'已登记的中心 HTTPS 地址',legacyCaLabel:'公开 CA 证书',legacyCertLabel:'签回的网关证书',legacyReview:'核对签回证书',legacyConfirmLabel:'已核对指纹及登记信息，并已停止历史 Agent',legacyActivate:'导入已核对的证书',legacyInstalled:'已读回安装证书',legacyCsrTitle:'历史网关待签请求',legacyCsrDownload:'下载原公开 CSR',agentTitle:'网关本机权限',agentHelp:'此项管理当前主机已安装的 Kura 与独立 agent。授权后，本机 Kura 管理员可控制中心通道；通道仍保持关闭，须随后在 Kura 远程管理页明确开启。',
         agentRefresh:'读取本机身份与服务',agentGrant:'授权本机 Kura 控制开关',agentObserve:'核对原授权',agentComplete:'补全原授权记录',
         agentLegend:'确认本机权限',agentApproveLabel:'我同意让本机 Kura 管理员控制中心通道。授权会保留原身份、密钥和数据。',
-        agentStopHelp:'授权前，请在主机“服务”页停止下表中的 Kura、独立 agent 和两个材料 socket，并等待连接退出。授权完成后，在“服务”页重新启动它们；远程通道保持关闭。',
-        idle:'先读取当前主机的身份。',ready:'本机身份已核实，所需服务已停止，可明确授权。',running:'本机身份已核实。请先在主机“服务”页停服并等待材料连接退出，然后重新读取。',
-        granted:'原授权已发布。按主机服务状态完成启动后，可在 Kura 远程管理页控制通道。',pending:'原授权结果尚未闭环。保留原编号，仅核对状态或补全原记录；不会另建授权。',
+        agentStopHelp:'授权需要本页生成的原停机回执。授权完成后，在本页单独确认激活；远程通道保持关闭。',
+        idle:'先读取当前主机的身份。',ready:'本机身份已核实，所需服务已停止，可按已核定的维护编号授权。',running:'本机身份已核实。请审查维护状态并明确停机。',
+        granted:'原授权已发布。确认激活后，可在 Kura 远程管理页控制通道。',pending:'原授权结果尚未闭环。保留原编号，仅核对状态或补全原记录；不会另建授权。',
         refused:'当前安装未通过完整核验。请保留原记录，完成原维护或恢复。',unknown:'本次结果尚未核实。原编号已保留，不会重发授权或改用新编号。',
         foreign:'保存的请求属于另一安装身份。本页已阻止查询和补全该请求，请回到原主机。',changed:'本机身份或源码在确认后发生变化。请重新核对并明确确认。',conflict:'本机已有另一个原授权编号。保存的请求已保留，请核对原记录。',
         storage:'本地公开请求记录无法可靠保存。已停止提交；可继续读取本机身份。',unsupported:'当前浏览器不能串行保护本地请求记录。请使用支持 Web Locks 的浏览器继续；读取仍可用。',
@@ -17,9 +17,9 @@
       en:{transportTitle:'Separate gateway connection port',transportHelp:'Keep the registered host and certificate. Enter a connection port from 1 to 65535 and stop Kura, the agent and enrollment sockets on the host Services page.',transportRead:'Read ports and original operation',transportPortLabel:'New connection port',transportConfirmLabel:'I checked the registered address and stopped the required services.',transportApply:'Apply connection port',transportFinish:'Finish original port configuration',transportRegistered:'Registered address',transportSelected:'Selected connection address',transportPending:'Pending',transportConfigured:'Published',transportUnconfigured:'Unconfigured',transportUnknown:'Unverified',bundleInspect:'Read original import record',bundleFinish:'Finish original import',finishConfirmLabel:'I verified the original operation and registered fingerprint and stopped the agent.',bundleTitle:'Import a retained gateway identity bundle',bundleHelp:'Review /etc/kura-management-agent/legacy-identity.tar on this gateway (root-owned, mode 0600). Match it to the center registration and stop the legacy agent on the host Services page.',bundleReview:'Review local identity bundle',bundleConfirmLabel:'I verified the registered gateway, endpoint and certificate fingerprint and stopped the agent.',bundleImport:'Import reviewed identity bundle',legacyReadInstalled:'Read installed certificate',legacyEndpointLabel:'Registered center HTTPS endpoint',legacyCaLabel:'Public CA certificate',legacyCertLabel:'Signed gateway certificate',legacyReview:'Review signed certificate',legacyConfirmLabel:'I verified the fingerprint and registration and stopped the legacy agent',legacyActivate:'Import reviewed certificate',legacyInstalled:'Installed certificate verified',legacyCsrTitle:'Pending legacy gateway request',legacyCsrDownload:'Download original public CSR',agentTitle:'Local gateway permission',agentHelp:'This manages Kura and the separate agent installed on this host. The grant lets local Kura administrators control the center channel. The channel stays off until explicitly enabled on the Kura remote management page.',
         agentRefresh:'Read local identity and services',agentGrant:'Authorize local Kura switch control',agentObserve:'Observe original grant',agentComplete:'Complete original grant records',
         agentLegend:'Confirm local permission',agentApproveLabel:'I authorize local Kura administrators to control the center channel. The original identity, keys and data are retained.',
-        agentStopHelp:'Before granting, use the host Services page to stop Kura, the separate agent and both material sockets listed below, and wait for connections to drain. After the grant, start them on the Services page. The remote channel stays off.',
-        idle:'Read the current host identity first.',ready:'The local identity is verified and the required services are stopped. An explicit grant is available.',running:'The local identity is verified. Stop the required services and drain material connections on the host Services page, then read again.',
-        granted:'The original grant is published. Complete startup using the host service states, then control the channel on the Kura remote management page.',pending:'The original grant is unsettled. Keep its ID; observe or complete its original records. Another grant will not be created.',
+        agentStopHelp:'Granting requires the original stop receipt from this page. After granting, activate separately here. The remote channel stays off.',
+        idle:'Read the current host identity first.',ready:'The local identity is verified and the required services are stopped. Use the verified maintenance operation to grant access.',running:'The local identity is verified. Review maintenance state and explicitly stop the services.',
+        granted:'The original grant is published. After you confirm activation, use the Kura remote management page to control the channel.',pending:'The original grant is unsettled. Keep its ID; observe or complete its original records. Another grant will not be created.',
         refused:'The installation did not pass full verification. Retain its records and complete the original maintenance or recovery.',unknown:'The outcome is unverified. Its original ID is retained; the grant will not be resent or replaced with a new ID.',
         foreign:'The saved request belongs to another installation. Query and completion are blocked here. Return to its original host.',changed:'The local identity or source changed after confirmation. Review it and explicitly confirm again.',conflict:'This host has a different original grant ID. The saved request is retained; inspect its original records.',
         storage:'The public local request journal cannot be saved reliably. Submission is blocked; local identity can still be read.',unsupported:'This browser cannot serialize the local request journal. Use a browser with Web Locks to proceed. Reading remains available.',
@@ -30,6 +30,12 @@
         button:'审查本机维护状态', help:'读取当前身份、执行库和事务原记录。请在停机前审查。',
         reading:'正在读取本机原记录。', reviewed:'已读取本机维护状态。', unknown:'无法核实本机维护状态。',
         partial:'执行库未核实，请重新审查。',
+        blocked:'当前状态不允许停机。请核对远程决定、执行库、事务和服务状态。',
+        stopLegend:'确认维护停机', stopLabel:'我已核对审查结果，同意停止当前运行的网关服务（必选）。',
+        stop:'写入维护记录并停机', observe:'核对原维护', activate:'激活原网关服务',
+        STOPPED:'原停机回执已核实', ACTIVATED:'原网关服务已激活',
+        UNKNOWN:'结果未核实，请按原号核对。', changedUnits:'原停机回执仍在，当前服务状态或启动现场已变化。',
+        noOperation:'当前没有待处理的维护操作。', verifying:'正在核对原维护记录。',
         remote:'远程通道决定', on:'开启', off:'关闭', noDecision:'无已发布决定', gateway:'已登记网关',
         unbound:'未绑定', generation:'绑定代际', certificate:'叶证书 SHA-256', executions:'执行库',
         none:'无执行记录', transactions:'事务原记录', absent:'无记录',
@@ -43,6 +49,12 @@
         button:'Review local maintenance state', help:'Read the current identity, execution journal and transaction records before stopping services.',
         reading:'Reading local records.', reviewed:'Local maintenance state has been read.', unknown:'Local maintenance state could not be verified.',
         partial:'The execution journal could not be verified. Review the maintenance state again.',
+        blocked:'The current state does not allow a stop. Check the remote decision, executions, transactions and services.',
+        stopLegend:'Confirm maintenance stop', stopLabel:'I reviewed the status and agree to stop the running gateway services (required).',
+        stop:'Record maintenance and stop services', observe:'Observe original maintenance', activate:'Activate original gateway services',
+        STOPPED:'Original stop receipt verified', ACTIVATED:'Original gateway services activated',
+        UNKNOWN:'The outcome is unverified. Observe the original operation.', changedUnits:'The original stop receipt remains. The services or the boot context have changed.',
+        noOperation:'There is no outstanding maintenance operation.', verifying:'Checking the original maintenance record.',
         remote:'Remote channel decision', on:'Enabled', off:'Disabled', noDecision:'No published decision', gateway:'Registered gateway',
         unbound:'Unbound', generation:'Binding generation', certificate:'Leaf certificate SHA-256', executions:'Execution journal',
         none:'No executions', transactions:'Transaction records', absent:'No record',
@@ -55,6 +67,9 @@
     };
     let maintenance = null;
     let maintenanceNotice = '';
+    let maintenanceDigest = null;
+    let maintenanceOperation = null;
+    let operationNotice = '';
     let saved=null,broken=false,unsupported=false,current=null,notice='idle';
     const text=id=>words[getLanguage()][id];
     function decode(raw) {
@@ -73,6 +88,13 @@
     }
     function local() {return current && (!saved || current.initializationId===saved.initializationId);}
     function matching() {return local() && (!saved || !current.requestId || current.requestId===saved.requestId);}
+    function stoppedForMaintenance() {
+      return maintenanceOperation?.state === 'STOPPED' && maintenanceOperation.currentStopped
+        && current?.initializationId === maintenanceOperation.initializationId;
+    }
+    function operationArgs(operation) {
+      return ['--operation', operation.operationId, '--initialization', operation.initializationId];
+    }
     const transportKey=key+'.transport';
     let transport=null;
     let transportUnverified=false;
@@ -93,12 +115,18 @@
       $('bundleImport').disabled=getBusy() || !reviewedBundle || !$('bundleConfirm').checked;
       $('legacyConfirm').disabled=getBusy() || !reviewed;
       $('legacyActivate').disabled=getBusy() || !reviewed || !$('legacyConfirm').checked;
-      const idle=!getBusy(),same=matching(),canGrant=idle && !broken && !unsupported && !saved && same && current.permission==='NONE' && current.readiness==='READY' && current.allStopped===true;
+      const idle=!getBusy(),same=matching(),stopped=stoppedForMaintenance();
+      const canGrant=idle && !broken && !unsupported && !saved && same && current.permission==='NONE' && current.readiness==='READY' && stopped;
       $('agentRefresh').disabled=!idle;
       $('maintenanceReview').disabled=!idle;
+      $('gatewayStopFields').disabled=!idle || !maintenanceDigest;
+      $('gatewayMaintenanceObserve').disabled=!idle;
+      $('gatewayMaintenanceActivate').disabled=!idle || !stopped || current.readiness!=='READY'
+        || (maintenanceOperation.authorizationId !== null && current.permission!=='GRANTED');
       $('agentApprove').disabled=!canGrant;$('agentGrant').disabled=!canGrant;
       $('agentObserve').disabled=!idle || broken || !same || !(saved || current?.requestId);
-      $('agentComplete').disabled=!idle || broken || unsupported || !same || !saved || current.permission!=='PENDING' || current.requestId!==saved.requestId || current.allStopped!==true;
+      $('agentComplete').disabled=!idle || broken || unsupported || !same || !saved || current.permission!=='PENDING'
+        || current.requestId!==saved.requestId || !stopped || maintenanceOperation.authorizationId!==saved.requestId;
     }
     function render() {
       for(const id of ['transportTitle','transportHelp','transportRead','transportPortLabel','transportConfirmLabel','transportApply','transportFinish','bundleInspect','bundleFinish','finishConfirmLabel','bundleTitle','bundleHelp','bundleReview','bundleConfirmLabel','bundleImport','legacyReadInstalled','legacyEndpointLabel','legacyCaLabel','legacyCertLabel','legacyReview','legacyConfirmLabel','legacyActivate','legacyCsrTitle','legacyCsrDownload','agentTitle','agentHelp','agentRefresh','agentGrant','agentObserve','agentComplete','agentLegend','agentApproveLabel','agentStopHelp'])$(id).textContent=text(id);
@@ -118,6 +146,16 @@
       $('maintenanceReview').textContent = label.button;
       $('agentMaintenanceHelp').textContent = label.help;
       $('maintenanceStatus').textContent = maintenanceNotice ? label[maintenanceNotice] : '';
+      $('gatewayStopLegend').textContent = label.stopLegend;
+      $('gatewayStopLabel').textContent = label.stopLabel;
+      $('gatewayStop').textContent = label.stop;
+      $('gatewayMaintenanceObserve').textContent = label.observe;
+      $('gatewayMaintenanceActivate').textContent = label.activate;
+      const state = maintenanceOperation?.state === 'STOPPED' && !maintenanceOperation.currentStopped
+        ? 'changedUnits' : maintenanceOperation?.state;
+      $('gatewayMaintenanceResult').textContent = [
+        label[operationNotice || state] || '', maintenanceOperation?.operationId || ''
+      ].filter(Boolean).join(' · ');
       $('maintenanceDetails').hidden = maintenance === null;
       if (maintenance === null) {
         $('maintenanceDetails').textContent = '';
@@ -140,13 +178,31 @@
     async function refresh() {
       const previous=current;current=null;
       maintenance = null;
+      maintenanceDigest = null;
       maintenanceNotice = '';
+      operationNotice = '';
+      $('gatewayStopConfirm').checked = false;
       const value=await invoke('agent-overview',[]);
       if(value.schemaVersion!==1 || !uuid.test(value.initializationId) || !Array.isArray(value.services) || typeof value.allStopped!=='boolean' ||
           !['NONE','PENDING','GRANTED'].includes(value.permission) || !['READY','REFUSED'].includes(value.readiness))throw new Error('unavailable');
       current=value;
+      const active = await invoke('agent-maintenance-active', []);
+      if (active !== null) readMaintenanceOperation(active);
+      else if (maintenanceOperation?.initializationId !== value.initializationId) maintenanceOperation = null;
+      else if (maintenanceOperation.state === 'STOPPED') {
+        readMaintenanceOperation(await invoke('agent-maintenance-status', operationArgs(maintenanceOperation)),
+          maintenanceOperation.operationId);
+      }
       if(previous && (previous.initializationId!==value.initializationId || previous.sourceManifestSha256!==value.sourceManifestSha256))$('agentApprove').checked=false;
       notice=value.permission==='PENDING'?'pending':value.readiness!=='READY'?'refused':value.permission==='GRANTED'?'granted':saved?'unknown':value.allStopped?'ready':'running';
+    }
+    function readMaintenanceOperation(value, expected) {
+      if (!value || !uuid.test(value.operationId) || value.initializationId !== current?.initializationId
+          || (expected && expected !== value.operationId) || !['STOPPED','UNKNOWN','ACTIVATED'].includes(value.state)
+          || typeof value.currentStopped !== 'boolean' || (value.authorizationId !== null && !uuid.test(value.authorizationId))) {
+        throw new Error('changed');
+      }
+      maintenanceOperation = value;
     }
     async function run(fn) {
       await action(async()=>{
@@ -323,14 +379,68 @@
       try {
         await refresh();
         maintenanceNotice = 'reading';
-        const value = await invoke('agent-maintenance-review', []);
-        if (value.schemaVersion !== 1 || value.initializationId !== current.initializationId) {
+        const value = await invoke('agent-maintenance-state', []);
+        if (value.review.schemaVersion !== 1 || value.review.initializationId !== current.initializationId) {
           throw new Error('changed');
         }
-        maintenance = value;
-        maintenanceNotice = value.executions === null ? 'partial' : 'reviewed';
+        if (value.active !== null) readMaintenanceOperation(value.active);
+        maintenance = value.review;
+        maintenanceDigest = value.canStop === true && /^[a-f0-9]{64}$/.test(value.reviewSha256) ? value.reviewSha256 : null;
+        maintenanceNotice = maintenance.executions === null ? 'partial' :
+          maintenanceDigest || value.active ? 'reviewed' : 'blocked';
       } catch {
         maintenanceNotice = 'unknown';
+      } finally {
+        render();
+      }
+    }));
+    $('gatewayStopForm').addEventListener('submit', event => {
+      event.preventDefault();
+      if (getBusy() || !maintenanceDigest || !$('gatewayStopForm').reportValidity()) return;
+      const submitted = {operationId:crypto.randomUUID(), initializationId:current.initializationId};
+      const review = maintenanceDigest;
+      void action(async () => {
+        maintenanceDigest = null;
+        $('gatewayStopConfirm').checked = false;
+        maintenanceOperation = {...submitted, state:'UNKNOWN', currentStopped:false, authorizationId:null};
+        operationNotice = 'verifying';
+        render();
+        try {
+          const result = await invoke('agent-maintenance-stop', [...operationArgs(submitted), '--review', review]);
+          await refresh();
+          readMaintenanceOperation(result, submitted.operationId);
+        } catch {
+          operationNotice = 'UNKNOWN';
+        } finally {
+          render();
+        }
+      });
+    });
+    $('gatewayMaintenanceObserve').addEventListener('click', () => action(async () => {
+      try {
+        await refresh();
+        if (maintenanceOperation !== null) {
+          const original = maintenanceOperation.operationId;
+          readMaintenanceOperation(await invoke('agent-maintenance-status', operationArgs(maintenanceOperation)), original);
+        } else operationNotice = 'noOperation';
+      } catch {
+        operationNotice = 'UNKNOWN';
+      } finally {
+        render();
+      }
+    }));
+    $('gatewayMaintenanceActivate').addEventListener('click', () => action(async () => {
+      if (!stoppedForMaintenance()) return;
+      const submitted = maintenanceOperation;
+      operationNotice = 'verifying';
+      render();
+      try {
+        const result = await invoke('agent-maintenance-activate', operationArgs(submitted));
+        await refresh();
+        readMaintenanceOperation(result, submitted.operationId);
+      } catch {
+        maintenanceOperation = {...submitted, state:'UNKNOWN', currentStopped:false};
+        operationNotice = 'UNKNOWN';
       } finally {
         render();
       }
@@ -342,9 +452,9 @@
       run(()=>exclusive(async()=>{
         await refresh();
         if(current.initializationId!==reviewed.initializationId || current.sourceManifestSha256!==reviewed.sourceManifestSha256)throw new Error('changed');
-        if(broken || saved || !local() || current.permission!=='NONE' || current.readiness!=='READY' || !current.allStopped)throw new Error('unavailable');
+        if(broken || saved || !local() || current.permission!=='NONE' || current.readiness!=='READY' || !stoppedForMaintenance())throw new Error('unavailable');
         persist({schemaVersion:1,initializationId:current.initializationId,requestId:crypto.randomUUID(),step:'REQUESTED'});
-        accept(await invoke('agent-authorize',args()));
+        accept(await invoke('agent-authorize',[...args(), '--maintenance', maintenanceOperation.operationId]));
         await refresh();
       }));
     });
@@ -354,9 +464,10 @@
       accept(await invoke('agent-status',args()));
     }));
     $('agentComplete').addEventListener('click',()=>run(()=>exclusive(async()=>{
-      await refresh();if(broken || !saved || !matching() || current.permission!=='PENDING' || current.requestId!==saved.requestId || !current.allStopped)return;
+      await refresh();if(broken || !saved || !matching() || current.permission!=='PENDING'
+          || current.requestId!==saved.requestId || !stoppedForMaintenance() || maintenanceOperation.authorizationId!==saved.requestId)return;
       persist({...saved,step:'COMPLETE_REQUESTED'});
-      accept(await invoke('agent-complete',args()));await refresh();
+      accept(await invoke('agent-complete',[...args(), '--maintenance', maintenanceOperation.operationId]));await refresh();
     })));
     render();return {render,buttons};
   };

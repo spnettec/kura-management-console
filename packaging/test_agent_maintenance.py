@@ -1,0 +1,138 @@
+"""Gateway stop admission, original-ID continuity and receipt-loss regressions."""
+import os
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import Mock, patch
+import uuid
+
+from agent_control import AgentControl, UNITS
+from agent_maintenance import AgentMaintenance, DOMAINS, MANAGED
+from setup import Setup
+
+
+@unittest.skipUnless(os.geteuid() == 0, 'Root-owned durable records required')
+class AgentMaintenanceTests(unittest.TestCase):
+    def setUp(self):
+        root = tempfile.TemporaryDirectory()
+        self.addCleanup(root.cleanup)
+        self.agent = AgentControl(Setup(Path(root.name)))
+        (self.agent.setup.root / 'var/lib').mkdir(parents=True)
+        self.maintenance = AgentMaintenance(self.agent)
+        self.initialization = str(uuid.uuid4())
+        self.operation = str(uuid.uuid4())
+        self.permissions = 'NONE'
+        self.active = set(MANAGED)
+        self.review = {'schemaVersion': 1, 'initializationId': self.initialization,
+                       'remoteEnabled': False, 'identity': None, 'executions': {},
+                       'transactions': dict.fromkeys(DOMAINS, 'ABSENT')}
+        self.scope = {'root': [1, 2], 'machineSha256': 'a' * 64, 'bootId': str(uuid.uuid4()),
+                      'initializationId': self.initialization, 'sourceSha256': 'b' * 64}
+        for item, method, args in [
+                (self.agent, 'overview', {'side_effect': self.overview}),
+                (self.agent, 'maintenance_review', {'side_effect': lambda: self.review.copy()}),
+                (self.maintenance, 'scope', {'side_effect': lambda _: self.scope.copy()}),
+                (self.maintenance, 'legal_main', {'return_value': True})]:
+            mocked = patch.object(item, method, **args)
+            mocked.start()
+            self.addCleanup(mocked.stop)
+        self.command = Mock(side_effect=self.dispatch)
+        self.maintenance.command = self.command
+
+    def overview(self):
+        return {'initializationId': self.initialization, 'sourceManifestSha256': 'b' * 64,
+                'readiness': 'READY', 'permission': self.permissions, 'services': [{
+                    'unit': unit, 'state': 'active' if unit in self.active else 'inactive',
+                    'pid': None if unit.endswith('.socket') else 12 if unit in self.active else 0,
+                    'connections': 0 if unit.endswith('.socket') else None, 'jobPending': False
+                } for unit in UNITS]}
+
+    def dispatch(self, action, units):
+        record = self.maintenance.store.journal(self.operation)
+        self.assertEqual(units, list(MANAGED))
+        if action == 'stop':
+            self.assertNotIn('stopReceipt', record)
+            self.assertEqual(record['stopIntent']['scope'], self.scope)
+            self.active.clear()
+        else:
+            self.assertNotIn('activationReceipt', record)
+            self.assertIn('activationIntent', record)
+            self.active.update(units)
+        return True
+
+    def stop(self):
+        reviewed = self.maintenance.review()
+        self.assertTrue(reviewed['canStop'])
+        return self.maintenance.stop(self.operation, self.initialization, reviewed['reviewSha256'])
+
+    def test_fixed_stop_and_separate_activation_use_durable_original_intents(self):
+        result = self.stop()
+        self.assertEqual(result['state'], 'STOPPED')
+        self.assertTrue(result['currentStopped'])
+        self.assertEqual(self.maintenance.status(), result)
+        self.assertEqual(self.command.call_count, 1)
+        result = self.maintenance.activate(self.operation, self.initialization)
+        self.assertEqual(result['state'], 'ACTIVATED')
+        self.assertIsNone(self.maintenance.status())
+        self.assertEqual(self.maintenance.status(self.operation, self.initialization), result)
+        self.assertEqual(self.maintenance.activate(self.operation, self.initialization), result)
+        self.assertEqual(self.command.call_count, 2)
+
+    def test_lost_stop_receipt_cannot_be_inferred_from_stopped_units_or_resubmitted(self):
+        fingerprint = self.maintenance.review()['reviewSha256']
+        def interrupted(action, units):
+            self.dispatch(action, units)
+            raise OSError('Reply lost after systemctl')
+        self.command.side_effect = interrupted
+        with self.assertRaises(OSError):
+            self.maintenance.stop(self.operation, self.initialization, fingerprint)
+        original = self.maintenance.status(self.operation, self.initialization)
+        self.assertEqual(original['state'], 'UNKNOWN')
+        self.assertTrue(original['currentStopped'])
+        self.assertEqual(self.maintenance.stop(self.operation, self.initialization, fingerprint), original)
+        self.assertEqual(self.maintenance.activate(self.operation, self.initialization), original)
+        with self.assertRaisesRegex(RuntimeError, 'original gateway maintenance'):
+            self.maintenance.stop(str(uuid.uuid4()), self.initialization, fingerprint)
+        with self.assertRaisesRegex(RuntimeError, 'original verified stop receipt'):
+            self.maintenance.authorize('authorize', str(uuid.uuid4()), self.initialization, self.operation)
+        self.command.assert_called_once()
+
+    def test_changed_review_running_execution_and_remote_channel_refuse_before_intent(self):
+        fingerprint = self.maintenance.review()['reviewSha256']
+        for key, new in [('remoteEnabled', True), ('executions', {'RUNNING': 1}), ('executions', {'UNKNOWN': 1}),
+                         ('transactions', dict(self.review['transactions'], network='WAIT_CONFIRM'))]:
+            with self.subTest(key=key, value=new), patch.dict(self.review, {key: new}):
+                self.assertFalse(self.maintenance.review()['canStop'])
+                with self.assertRaisesRegex(RuntimeError, 'changed or is unsettled'):
+                    self.maintenance.stop(self.operation, self.initialization, fingerprint)
+        self.assertIsNone(self.maintenance.status())
+        self.command.assert_not_called()
+
+    def test_material_requires_original_stop_and_activation_checks_original_grant(self):
+        grant = str(uuid.uuid4())
+        with patch.object(self.agent, 'request') as request:
+            with self.assertRaisesRegex(RuntimeError, 'Original gateway maintenance required'):
+                self.maintenance.authorize('authorize', grant, self.initialization, self.operation)
+            request.assert_not_called()
+            self.stop()
+            request.return_value = {'state': 'UNKNOWN'}
+            self.maintenance.authorize('authorize', grant, self.initialization, self.operation)
+            self.assertEqual(self.maintenance.status()['authorizationId'], grant)
+            with self.assertRaisesRegex(RuntimeError, 'Verify the original authorization'):
+                self.maintenance.activate(self.operation, self.initialization)
+            self.assertEqual(self.command.call_count, 1)
+            self.permissions = 'GRANTED'
+            request.return_value = {'state': 'APPLIED'}
+            self.assertEqual(self.maintenance.activate(self.operation, self.initialization)['state'], 'ACTIVATED')
+
+    def test_boot_change_preserves_stop_receipt_and_fences_start_and_material(self):
+        self.stop()
+        self.scope['bootId'] = str(uuid.uuid4())
+        outcome = self.maintenance.status(self.operation, self.initialization)
+        self.assertEqual(outcome['state'], 'STOPPED')
+        self.assertFalse(outcome['currentStopped'])
+        with self.assertRaisesRegex(RuntimeError, 'original verified stop receipt'):
+            self.maintenance.activate(self.operation, self.initialization)
+        with self.assertRaisesRegex(RuntimeError, 'Different gateway installation'):
+            self.maintenance.status(self.operation, str(uuid.uuid4()))
+        self.command.assert_called_once()
