@@ -1,6 +1,6 @@
 # 2026-12-01 原 12 个父项当前核证
 
-截至 2026-12-03 R169，完整通过 **3/12**，为用户确认范围的父项 #2、G021/G022 的 #10 和已核证冻结范围的上游逻辑同步 #11。其余九项已有分段实证，按下表核对尚需的证据。R37 和 R86 各以当时登记的制品通过四网关同时在线、Kura 可用的部署验收。R86 之后，最新安装链已核到单网关的合法 Main、正式绑定、三笔中心任务及原绑定下的两代证书与端口迁移。后续按 [原 12 个父项](../20261116/OPEN-TASKS.md#冻结完整台账) 验收。[R37](current-release-e2e-r37.md) · [R86](candidate-r86/README.md) · [R158](main-cold-r158/README.md) · [R159](gateway-bind-r159/README.md) · [R167](transport-renewed-r167/README.md)
+截至 2026-12-03 R170，完整通过 **3/12**，为用户确认范围的父项 #2、G021/G022 的 #10 和已核证冻结范围的上游逻辑同步 #11。其余九项已有分段实证，按下表核对尚需的证据。R37 和 R86 各以当时登记的制品通过四网关同时在线、Kura 可用的部署验收。R86 之后，最新安装链已核到单网关的合法 Main、正式绑定、三笔中心任务及原绑定下的两代证书与端口迁移。后续按 [原 12 个父项](../20261116/OPEN-TASKS.md#冻结完整台账) 验收。[R37](current-release-e2e-r37.md) · [R86](candidate-r86/README.md) · [R158](main-cold-r158/README.md) · [R159](gateway-bind-r159/README.md) · [R167](transport-renewed-r167/README.md)
 
 ## 后续联验顺序
 
@@ -203,3 +203,5 @@ R167 · 父项 #7，关联 #3、#9、#12。正式 Agent 承认已结算的原续
 R168 · 父项 #4 原第 4、6、7 组，关联 #12。Debian 13 ARM64 实装七包，核对 273 件载荷及 8 项延迟声明。已装 GWT 具名创建 MQTT transport，同 Root 正式 Main 停启后按原号读回，独立订阅者前后收到 QoS 1。直接服务端入口仍接收错误持久化类型，已保留原提交与实际连接失败。完整 3/12。[R168](factory-lifecycle-r168/README.md) · [14 组证据表](original-groups-current.md)
 
 R169 · 父项 #4、#12。修复 R168 类型错误被接收的问题。正式七包实装时错误配置在派发前拒绝，持久回执跨 Main 重启，CM、服务、快照和派发意图比对通过。合法配置两次实际投递，关联源码、DEB 与安装载荷配对通过。完整 3/12。[R169](factory-types-r169/README.md)
+
+R170 · 父项 #9，关联 #3、#12。Cockpit 真实停机后正式升级临时启用的 Core vendor Main。成功配置时原维护号仍为 STOPPED。在新窗口按原号显式激活恢复合法 Java Main 与原 Agent、两个 socket。原回执、启动选择、快照及 Agent 原结果库保持。273 件后继装机载荷配对通过。完整 3/12。[R170](r017-runtime-upgrade-r170/README.md)

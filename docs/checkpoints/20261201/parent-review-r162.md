@@ -18,3 +18,5 @@
 冷核 R83、R86、R88、R90、R92、R95、R96、R97、R123 九份原 SHA256SUMS，共 383 个条目，全部通过；另外直接读取了上述 JSON 原号、四个布尔状态对及 R123 三个业务阶段。工作空间 .management-restart-20261201/parent-review-r162 保留每项校验的路径与结果。当前累计 3/12。后续优先按 #9 的跨平台界面缺项推进；229 单列为原现场证据缺口，不能据此重做历史操作。R21 占唯一测试 VM 名额期间，保留其原 boot。
 
 2026-12-03 补证。R163 在两个独立 Ubuntu 26.04.1 ARM64 systemd 容器验证实际 Cockpit PAM 登录、原 CSR 下载、管理员显式停机、原号导入和独立激活。首个 Root 启动后因进程核对权限留下 UNKNOWN，已原地暂停保留。独立 Root 完整复验退出 0，补上 Ubuntu 实际浏览器证据。旧防火墙 229 的原围栏续接缺口仍保留，完整闭环仍为 3/12。[R163 复验与原件](ubuntu-cockpit-r163/README.md)
+
+R170 补一个 launcher 组合。Debian 13.7 ARM64 实装 Cockpit 对 `enabled-runtime` 的 vendor Main 按原号明确停机。正式 Core 后继解包和配置保持原停机回执、临时启动选择和原数据。新浏览器按原号显式激活，合法 Java Main、恢复 HTTPS 与四个原单元均通过。本轮覆盖同一 boot 的这组 launcher 与发行件。其余存储和 launcher、历史 v1 连续性及候选跨平台部署继续验收。完整父项 3/12。[R170 正式回执](r017-runtime-upgrade-r170/README.md)

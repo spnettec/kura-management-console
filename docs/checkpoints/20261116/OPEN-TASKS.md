@@ -1,3 +1,7 @@
+## 2026-12-03 R170 原维护号跨 Core 后继及临时启动策略
+
+父项 #9，关联 #3、#12。Debian ARM64 `enabled-runtime` vendor Main 经实装 Cockpit 明确停机。当前 Core 后继正式解包、配置，原 `STOPPED` 回执未变。新浏览器按原号显式激活，原四单元恢复，实际 Java Main 持写租约，启动选择和原快照及执行库保持。完整 3/12。[R170](../20261201/r017-runtime-upgrade-r170/README.md)
+
 ## 2026-12-03 R169 条件计划的工厂类型准入
 
 Core `74ac9271a9` 在派发前按已登记静态 metatype 核对工厂属性。两项旧代码回归均失败，修复后配置模块 311 项通过。正式 ARM64 七包实装核对 273 件载荷。已装 GWT 对错类型原号返回 `REJECTED / INVALID_ARGUMENT`，CM、服务和快照保持，未创建派发意图。合法 MQTT 前后真实投递，同 Root 新 Main 只读核对原拒绝号。完整 3/12。[R169](../20261201/factory-types-r169/README.md)
