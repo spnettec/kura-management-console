@@ -1,0 +1,58 @@
+   Compiling yofc-management-agent v0.1.0 (/work/agent-source)
+    Finished `release` profile [optimized] target(s) in 3m 21s
+     Running unittests src/main.rs (/work/agent-target/release/deps/yofc_management_agent-4c1e5d9cfc48e42f)
+
+running 7 tests
+test runtime_identity::transport::tests::a_replacement_can_return_to_the_registered_port_without_changing_identity ... ok
+test runtime_identity::transport::tests::cross_hostname_requires_the_new_root_profile_and_keeps_the_registered_binding ... ok
+test runtime_identity::transport::tests::explicit_root_port_configuration_retains_gateway_identity_and_never_enables_a_channel ... ok
+test runtime_identity::transport::tests::independently_validated_renewal_retains_only_the_same_gateway_and_center_route ... ok
+test runtime_identity::transport::tests::malformed_or_foreign_transport_address_never_becomes_a_fallback ... ok
+test runtime_identity::transport::tests::root_configuration_cannot_follow_a_different_installation_or_role ... ok
+test runtime_identity::transport::tests::transport_json_rejects_extra_duplicate_boolean_or_noninteger_authority ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 882 filtered out; finished in 0.00s
+
+    Finished `release` profile [optimized] target(s) in 0.25s
+     Running unittests src/main.rs (/work/agent-target/release/deps/yofc_management_agent-4c1e5d9cfc48e42f)
+
+running 37 tests
+test enrollment::reader::native::nonroot_tests::dedicated_native_consumer ... ignored, child of the disposable native relay fixture only
+test enrollment::reader::native::nonroot_tests::dedicated_native_store_receives_the_root_relay ... ignored, explicit disposable Root Linux container only
+test enrollment::reader::native::tests::cross_uid_consumer ... ignored, child of the isolated cross-UID native-store test only
+test enrollment::reader::native::tests::cross_uid_native_store_uses_readonly_publisher ... ignored, requires a disposable Root Linux container with NET_ADMIN and setpriv
+test enrollment::reader::native::tests::descriptor_uid_is_checked_independently_of_the_response_header ... ok
+test enrollment::reader::native::tests::reads_fragmented_readonly_descriptors_and_closes_every_received_fd ... ok
+test enrollment::reader::native::tests::receives_late_rights_and_rejects_rights_on_an_extra_frame ... ok
+test enrollment::reader::native::tests::refuses_malformed_partial_extra_and_oversized_frames ... ok
+test enrollment::reader::native::tests::refuses_missing_duplicate_extra_and_truncated_rights_without_leaks ... ok
+test enrollment::reader::native::tests::refuses_writable_directory_linked_large_and_loose_descriptors ... ok
+test enrollment::reader::native::tests::refuses_wrong_binding_labels_unknown_and_duplicate_json_fields ... ok
+test enrollment::renewal::tests::changed_parent_receipt_does_not_become_a_new_enrollment_or_repaired_history ... ok
+test enrollment::renewal::tests::every_interruption_retains_original_intent_and_never_replays_or_reenables ... ok
+test enrollment::renewal::tests::expired_historical_identity_can_renew_but_expired_new_material_cannot_enroll ... ok
+test enrollment::renewal::tests::known_admission_refusals_survive_later_renewal_without_changing_switch_or_canceling_work ... ok
+test enrollment::renewal::tests::mismatched_public_center_confirmation_is_durably_rejected_without_changing_identity ... ok
+test enrollment::renewal::tests::missing_definite_refusal_proof_is_unknown_and_cannot_be_rebuilt_after_restart ... ok
+test enrollment::renewal::tests::missing_original_result_is_unknown_even_when_current_credential_matches ... ok
+test enrollment::renewal::tests::runtime_publishes_new_config_without_enabling_and_duplicate_uuid_cannot_commit_again ... ok
+test enrollment::renewal::tests::two_renewals_preserve_old_original_proof_and_restart_disabled ... ok
+test enrollment::renewal::tests::unresolved_write_states_block_runtime_renewal_without_altering_rows_or_intents ... ok
+test enrollment::tests::changed_material_or_private_key_never_becomes_authoritative ... ok
+test enrollment::tests::explicit_issuer_cannot_be_supplemented_by_ambient_openssl_ca_directory ... ok
+test enrollment::tests::failed_identity_commit_cannot_be_cleared_by_remote_switch_recovery ... ok
+test enrollment::tests::first_binding_validates_transport_before_the_receipt_is_published ... ok
+test enrollment::tests::independent_certificate_policy_rejects_signed_but_inapplicable_material ... ok
+test enrollment::tests::independently_validates_copies_commits_and_reloads_without_enabling ... ok
+test enrollment::tests::interrupted_identity_commit_never_replays_and_restarts_blocked_or_durably_off ... ok
+test enrollment::tests::java_sunec_minimal_pkcs8_is_adapted_for_actual_tls_without_replacing_key_material ... ok
+test enrollment::tests::lost_pointer_with_retained_receipt_never_becomes_fresh_unbound_install ... ok
+test enrollment::tests::native_reader_requires_the_exact_explicit_native_grant_and_nonroot_uid ... ok
+test enrollment::tests::parses_only_fixed_safe_addresses_and_private_format ... ok
+test enrollment::tests::pending_or_corrupt_identity_keeps_local_process_but_inhibits_binding ... ok
+test enrollment::tests::permission_links_and_unknown_files_are_rejected_before_handoff ... ok
+test enrollment::tests::unbound_enrollment_cannot_bypass_unknown_execution_or_network_recovery ... ok
+test local::remote_control_tests::enrollment_requires_its_own_grant_even_for_delegated_kura ... ok
+test local::renewal_tests::renewal_requires_enrollment_and_channel_grants_and_rejects_extra_fields ... ok
+
+test result: ok. 33 passed; 0 failed; 4 ignored; 0 measured; 852 filtered out; finished in 111.66s

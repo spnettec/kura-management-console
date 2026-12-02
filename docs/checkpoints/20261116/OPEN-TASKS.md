@@ -1,3 +1,7 @@
+## 2026-12-03 R171 已绑定网关迁移同一中心主机名
+
+父项 #7，关联 #3、#9、#12。已装 Cockpit 拒绝同 CA 异公钥的新 HTTPS 地址，原地址保持。发布实际同中心新主机名后，同一绑定代 mTLS 恢复、原维护号 READY、合法 Main、原 CSR 及三笔 PostgreSQL 回执保持。中心发布地址维护及最终候选部署仍待，完整 3/12。[R171](../20261201/transport-host-r171/README.md)
+
 ## 2026-12-03 R170 原维护号跨 Core 后继及临时启动策略
 
 父项 #9，关联 #3、#12。Debian ARM64 `enabled-runtime` vendor Main 经实装 Cockpit 明确停机。当前 Core 后继正式解包、配置，原 `STOPPED` 回执未变。新浏览器按原号显式激活，原四单元恢复，实际 Java Main 持写租约，启动选择和原快照及执行库保持。完整 3/12。[R170](../20261201/r017-runtime-upgrade-r170/README.md)
