@@ -1,0 +1,40 @@
+cold-boot 67aa983f-9686-4df3-8824-a2e571b3a426
+same-machine SHA-256 de6fd869d7a188cb55921ea4f12e4d4261acb8726da393cd384a8f905a4cb117
+same-system-root 2050:2
+same-writer-root 2050:2884735 0:0:700
+same-operation 6dbbe339-b320-46b9-9d92-8b30a1d98325
+Id=kura.service
+ActiveState=active
+SubState=running
+UnitFileState=enabled
+MainPID=1570
+
+Id=kura-management-agent-v2.service
+ActiveState=inactive
+SubState=dead
+UnitFileState=disabled
+MainPID=0
+
+Id=NetworkManager.service
+ActiveState=active
+SubState=running
+UnitFileState=enabled
+MainPID=1014
+
+Id=kura-management-nm-observer.socket
+ActiveState=inactive
+SubState=dead
+UnitFileState=disabled
+
+Id=kura-management-nm-writer.socket
+ActiveState=inactive
+SubState=dead
+UnitFileState=disabled
+kura-core	6.0.0+api2~git20261202081151.27cdab1-1	installed
+kura-management-agent	0.1.0~r116.1.80c9148-1	installed
+kura-management-nm-observer	0.1.0~r116.1.80c9148-1	installed
+kura-networking	3.0.0~git20261202081128.3f065f7-116	installed
+bc3f7f60379c5b038eb8eec09633029e6b479011d1ae62bfebf595097d39ee36  /usr/bin/yofc-management-agent
+48183b5d07cb5f507764465fdbca8e6abc39c00cf4a7b3b61731380e18533f69  /usr/lib/systemd/system/kura.service
+02a7f7976c5d538d8a6fc301a72eb417baf349a97feea061f7783f46b607f6a3  /opt/eclipse/kura/bin/start_kura_background.sh
+e22521ef1b8c428cd519010b775a0069eeb5bb53553ffbe51716101246736128  /etc/kura-startup/nm-owner.jvm.args

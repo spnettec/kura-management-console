@@ -1,0 +1,38 @@
+Id=kura-management-agent-v2.service
+ActiveState=active
+SubState=running
+MainPID=2200
+Result=success
+ExecMainStatus=0
+ExecStartPre={ path=/usr/bin/nsenter ; argv[]=/usr/bin/nsenter --mount=/proc/1/ns/mnt --root=/proc/1/root --wd=/ -- /usr/bin/python3 -I /usr/lib/kura-management-agent/runtime_setup.py check --publish-snapshot-validation-peer ; ignore_errors=no ; start_time=[Wed 2026-12-02 08:24:21 UTC] ; stop_time=[Wed 2026-12-02 08:24:21 UTC] ; pid=2189 ; code=exited ; status=0 }
+
+Id=kura-management-nm-writer.socket
+ActiveState=active
+SubState=listening
+Result=success
+
+Id=kura-management-nm-observer.socket
+ActiveState=active
+SubState=listening
+Result=success
+● kura-management-agent-v2.service - Independent Kura management agent with a dedicated non-Root identity
+     Loaded: loaded (/usr/lib/systemd/system/kura-management-agent-v2.service; disabled; preset: enabled)
+     Active: active (running) since Wed 2026-12-02 08:24:21 UTC; 10s ago
+ Invocation: 7ca37a2440e84dda99c7e075a6ff28e0
+    Process: 2189 ExecStartPre=/usr/bin/nsenter --mount=/proc/1/ns/mnt --root=/proc/1/root --wd=/ -- /usr/bin/python3 -I /usr/lib/kura-management-agent/runtime_setup.py check --publish-snapshot-validation-peer (code=exited, status=0/SUCCESS)
+   Main PID: 2200 (yofc-management)
+      Tasks: 6 (limit: 32)
+     Memory: 13M (max: 256M, available: 242.9M, peak: 69.7M)
+        CPU: 254ms
+     CGroup: /system.slice/kura-management-agent-v2.service
+             └─2200 /usr/bin/yofc-management-agent
+
+Dec 02 08:24:21 yofc-nm-native-startup-r116-20261202 systemd[1]: Starting kura-management-agent-v2.service - Independent Kura management agent with a dedicated non-Root identity...
+Dec 02 08:24:21 yofc-nm-native-startup-r116-20261202 systemd[1]: Started kura-management-agent-v2.service - Independent Kura management agent with a dedicated non-Root identity.
+Dec 02 08:24:21 yofc-nm-native-startup-r116-20261202 yofc-management-agent[2200]: 2026-12-02T08:24:21.750037Z  INFO yofc_management_agent: agent local control ready socket=/run/kura-management-agent-runtime/control.sock
+/run/kura-management-agent-runtime/control.sock socket 995:984:660
+/run/kura-management-nm-writer.sock socket 0:983:660
+stat: cannot statx '/var/lib/kura-management-nm-writer/.system-change.lock': No such file or directory
+Dec 02 08:24:21 yofc-nm-native-startup-r116-20261202 systemd[1]: Starting kura-management-agent-v2.service - Independent Kura management agent with a dedicated non-Root identity...
+Dec 02 08:24:21 yofc-nm-native-startup-r116-20261202 systemd[1]: Started kura-management-agent-v2.service - Independent Kura management agent with a dedicated non-Root identity.
+Dec 02 08:24:21 yofc-nm-native-startup-r116-20261202 yofc-management-agent[2200]: 2026-12-02T08:24:21.750037Z  INFO yofc_management_agent: agent local control ready socket=/run/kura-management-agent-runtime/control.sock

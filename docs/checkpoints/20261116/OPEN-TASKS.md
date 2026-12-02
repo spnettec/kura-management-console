@@ -1,3 +1,7 @@
+## 2026-12-02 R117 同 Root 冷读与 native firewall boot 候选
+
+R116 持久 NM、原接管租约和三笔历史跨启动保持。新 JVM 已注册，实际 broker 来源返回 CONFLICT，冷启规则为空，停机态拒绝当前所有者。已生成接入固定 Root 的正式 ARM64 boot 候选，待新现场验证真实内核恢复及 rebind。补 #3、#5、#6、#12，完整 3/12。[R117 实机和候选](../20261201/nm-native-cold-r117/README.md)
+
 ## 2026-12-02 R116 正式非 root Agent 的实际 NM 写入
 
 Core vendor 启动配对通过。真实、同原号的双围栏、Java 排空、内核与策略初始化、启停、新 JVM 归属和租约提交均通过。正式 Agent 经 broker 对同一隔离网卡完成实际写入、显式回滚、确认、到期恢复和三笔原号归档。退役后的原 native inverse、跨 boot 恢复、停机态观察、真实 NAT 和 R017 待核。补 #3、#5、#6、#12，完整 3/12。[R116 源码、制品和原号证据](../20261201/nm-native-startup-r116/README.md)

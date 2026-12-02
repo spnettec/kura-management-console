@@ -1,0 +1,16 @@
+firewall root:kura-management 700
+nm/history root:kura-management 700
+nm/intents root:kura-management 700
+nm-ownership root:kura-management 700
+nm/receipts root:kura-management 700
+nm/remote-history root:kura-management 700
+nm root:kura-management 700
+nm-template root:kura-management 700
+ root:root 700
+/var/lib/kura-management-nm-writer/system-change.lock 0:984 600
+firewall.service               disabled enabled
+kura-firewall-publish@.service static   -
+kura-firewall-tables.service   static   -
+kura-firewall-publish.socket   static   -
+kura-firewall-tables.socket    static   -
+tables 0

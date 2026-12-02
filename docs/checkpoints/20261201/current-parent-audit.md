@@ -104,3 +104,5 @@ R114 为正式 ARM64 包加入精确配对的 Core 启动模板。包内、实�
 R115 用同组 ARM64 正式包实机核证 Agent 准入及实际 JVM 注册。Core 防火墙发布助手的独立单位配对返回 UNPAIRED_EXPORT，双族规则文件未生成，停在接管前。正常停放，保留现场。补 #3、#5、#6、#12，完整 3/12。[R115](nm-native-startup-r115/README.md)
 
 R116 正式 ARM64 配对包通过 Core 启动配对、完整当前接管主路径、实际租约及非 root NetworkManager 写入。显式回滚、确认及到期恢复已按三笔原号归档。补 #3、#5、#6、#12，完整仍为 3/12。[R116](nm-native-startup-r116/README.md)
+
+R117 在同一 R116 Root 跨启动核定原租约及三笔真实历史，停机态读原号通过且当前 broker 拒绝。冷启 kernel 为空，实际来源 CONFLICT。native boot 固定 Root 候选已完成 ARM64 打包和定向回归，实际恢复与 rebind 待验。完整 3/12。[R117](nm-native-cold-r117/README.md)
