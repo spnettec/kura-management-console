@@ -1,5 +1,8 @@
 import concurrent.futures
 import json
+import hashlib
+import ssl
+from datetime import datetime, timezone
 import os
 from pathlib import Path
 import subprocess
@@ -31,6 +34,8 @@ class ReleaseEvidenceTest(unittest.TestCase):
         openssl('req','-new','-x509','-newkey','ec','-pkeyopt','ec_paramgen_curve:P-256',
                 '-nodes','-keyout','ca.key','-out',ca,'-subj','/CN=Evidence Test CA',
                 '-addext','basicConstraints=critical,CA:TRUE','-days','2')
+        (pki/'server-ca.pem').write_bytes(ca.read_bytes())
+        ca_sha = hashlib.sha256(ca.read_bytes()).hexdigest()
         (self.root/'extensions').write_text('basicConstraints=critical,CA:FALSE\nextendedKeyUsage=clientAuth\n')
         rows = []
         for gw in GATEWAYS:
@@ -48,7 +53,14 @@ class ReleaseEvidenceTest(unittest.TestCase):
             (work/'registration.json').write_text(json.dumps(dict(registerStatus=201,readStatus=200,
                                                                   onlineBeforeBind=False,receipt=record)))
             (work/'online.json').write_text(json.dumps(dict(record,online=True,kuraAvailable=True)))
-            bind = 'Identity accepted locally (request / staged material SHA256 / client certificate SHA256) · ' + ' · '.join([request,'a'*64,cert])
+            expiry = subprocess.check_output(['openssl','x509','-in',work/'leaf.pem','-noout','-enddate'],text=True)
+            utc = datetime.fromtimestamp(ssl.cert_time_to_seconds(expiry.strip().split('=',1)[1]),timezone.utc)
+            raw = json.dumps(dict(schema='yofc.kura.remote.certificates.v1', requestId=request, gatewayId=gw,
+                                  endpoint='https://localhost:18444', publicKeySha256=spki, clientCertificateSha256=cert,
+                                  issuerCaSha256=ca_sha, consoleCaSha256=ca_sha,
+                                  notAfter=utc.strftime('%Y-%m-%dT%H:%M:%SZ'))).encode()
+            (work/'staged-manifest.json').write_bytes(raw)
+            bind = 'Identity accepted locally (request / staged material SHA256 / client certificate SHA256) · ' + ' · '.join([request,hashlib.sha256(raw).hexdigest(),cert])
             (work/'bind.txt').write_text(bind)
             (work/'enrollment.json').write_text(json.dumps(dict(verifiedAt=int(time.time()),gateway=gw,
                 requestId=request,spkiSha256=spki,certificateSha256=cert)))
@@ -58,6 +70,26 @@ class ReleaseEvidenceTest(unittest.TestCase):
     def test_certificate_cohort_rejects_shared_key_with_distinct_valid_leaves(self):
         rows = self.enrollment_fixture(shared_key=True)
         self.assertTrue(any('same request, key or leaf' in e for e in check_cohort(self.root, GATEWAYS, rows)))
+
+    def test_binding_proves_the_public_stage(self):
+        rows = self.enrollment_fixture()
+        gateway = GATEWAYS[0]
+        work = self.root / 'gw' / gateway
+        manifest = work / 'staged-manifest.json'
+        original = manifest.read_bytes()
+        bind = work / 'bind.txt'
+        receipt = bind.read_text()
+        self.assertEqual(check_cohort(self.root, GATEWAYS, rows), [])
+        sha = hashlib.sha256(original).hexdigest()
+        bind.write_text(receipt.replace(sha, 'f' * 64))
+        self.assertTrue(any('binding receipt' in error for error in check_cohort(self.root, GATEWAYS, rows)))
+        altered = json.loads(original)
+        altered['consoleCaSha256'] = 'f' * 64
+        manifest.write_text(json.dumps(altered))
+        bind.write_text(receipt.replace(sha, hashlib.sha256(manifest.read_bytes()).hexdigest()))
+        self.assertTrue(any('trust anchors' in error for error in check_cohort(self.root, GATEWAYS, rows)))
+        manifest.unlink()
+        self.assertTrue(any('staged-manifest.json' in error for error in check_cohort(self.root, GATEWAYS, rows)))
 
     def test_staging_tracks_content_and_reuses_identical_bytes(self):
         packages = self.root / 'packages'

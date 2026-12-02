@@ -1,10 +1,14 @@
 """Verify the public evidence linking a gateway CSR, client leaf and binding."""
 import argparse
+import base64
+from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
 import re
+import ssl
 import subprocess
+import sys
 import time
 import uuid
 
@@ -49,7 +53,39 @@ def leaf_identity(work, gateway, issuer, at_time=None):
     return request, hashlib.sha256(key).hexdigest(), certificate
 
 
-def verify_enrollment(work, gateway, issuer, at_time=None):
+def trust_hash(path):
+    # The Kura backend orders trust anchors by their DER digest and writes canonical PEM.
+    pem = path.read_text(encoding='ascii')
+    pattern = r'-----BEGIN CERTIFICATE-----[A-Za-z0-9+/=\s]+?-----END CERTIFICATE-----'
+    blocks = re.findall(pattern, pem)
+    if not blocks or re.sub(pattern, '', pem).strip():
+        raise ValueError('expected a public CA bundle')
+    anchors = sorted((ssl.PEM_cert_to_DER_cert(block) for block in blocks),
+                     key=lambda der: hashlib.sha256(der).digest())
+    return hashlib.sha256(''.join(ssl.DER_cert_to_PEM_cert(der) for der in anchors).encode('ascii')).hexdigest()
+
+
+def staged_digest(raw, work, gateway, issuer, request, spki, cert, endpoint=None):
+    if len(raw) > 4096:
+        raise ValueError('oversized public stage manifest')
+    manifest = json.loads(raw)
+    if not isinstance(manifest, dict):
+        raise ValueError('expected a public stage manifest object')
+    expected_endpoint = manifest.get('endpoint') if endpoint is None else endpoint
+    if not isinstance(expected_endpoint, str) or not expected_endpoint.startswith('https://'):
+        raise ValueError('expected a management HTTPS endpoint')
+    expiry = openssl('x509', '-in', str(work/'leaf.pem'), '-noout', '-enddate').decode('ascii').strip()
+    utc = datetime.fromtimestamp(ssl.cert_time_to_seconds(expiry.removeprefix('notAfter=')), timezone.utc)
+    expected = dict(schema='yofc.kura.remote.certificates.v1', requestId=request, gatewayId=gateway,
+                    endpoint=expected_endpoint, publicKeySha256=spki, clientCertificateSha256=cert,
+                    issuerCaSha256=trust_hash(issuer), consoleCaSha256=trust_hash(issuer.with_name('server-ca.pem')),
+                    notAfter=utc.strftime('%Y-%m-%dT%H:%M:%SZ'))
+    if manifest != expected:
+        raise ValueError('public stage manifest differs from the selected identity, endpoint or trust anchors')
+    return hashlib.sha256(raw).hexdigest()
+
+
+def verify_enrollment(work, gateway, issuer, at_time=None, *, require_stage=False):
     request, spki, cert = leaf_identity(work, gateway, issuer, at_time)
     registration = json.loads((work / 'registration.json').read_text())
     record = registration['receipt']
@@ -58,8 +94,11 @@ def verify_enrollment(work, gateway, issuer, at_time=None):
             record['bindingGeneration'] != 1 or record['certificateSha256'] != cert):
         raise ValueError('center registration differs from the CSR identity')
     binding = (work / 'bind.txt').read_text().strip()
+    stage = work / 'staged-manifest.json'
+    stage_hash = (staged_digest(stage.read_bytes(), work, gateway, issuer, request, spki, cert)
+                  if require_stage or stage.exists() else r'[a-f0-9]{64}')
     expected = (r'Identity accepted locally \(request / staged material SHA256 / client certificate SHA256\)'
-                + r'\s*·\s*' + re.escape(request) + r'\s*·\s*[a-f0-9]{64}\s*·\s*' + cert)
+                + r'\s*·\s*' + re.escape(request) + r'\s*·\s*' + stage_hash + r'\s*·\s*' + cert)
     if not re.fullmatch(expected, binding):
         raise ValueError('GWT binding receipt differs from the original request or leaf')
     return request, spki, cert
@@ -75,7 +114,7 @@ def check_cohort(run, gateways, steps):
             when = checked['verifiedAt']
             if type(when) is not int or not (0 < when <= time.time() + 300):
                 raise ValueError('invalid verification time')
-            request, spki, cert = verify_enrollment(work, gateway, run / 'pki/client-ca.pem', when)
+            request, spki, cert = verify_enrollment(work, gateway, run / 'pki/client-ca.pem', when, require_stage=True)
             if checked != dict(verifiedAt=when, gateway=gateway, requestId=request, spkiSha256=spki, certificateSha256=cert):
                 raise ValueError('evidence differs from recorded enrollment')
             rows = [row for row in steps if len(row) == 4 and row[1:3] == ['OK', 'enroll-' + gateway]]
@@ -98,10 +137,11 @@ def check_cohort(run, gateways, steps):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('phase', choices=('csr','leaf','binding','cohort'))
+    parser.add_argument('phase', choices=('csr','leaf','stage','binding','cohort'))
     parser.add_argument('work', type=Path)
     parser.add_argument('gateway', nargs='?')
     parser.add_argument('issuer', type=Path, nargs='?')
+    parser.add_argument('--endpoint')
     args = parser.parse_args()
     if args.phase == 'cohort':
         from gateway_status import GATEWAYS
@@ -116,8 +156,20 @@ if __name__ == '__main__':
     else:
         if not args.issuer:
             parser.error('expected an issuer CA')
-        check = leaf_identity if args.phase == 'leaf' else verify_enrollment
-        request, spki, cert = check(args.work, args.gateway, args.issuer)
+        if args.phase == 'binding':
+            request, spki, cert = verify_enrollment(args.work, args.gateway, args.issuer, require_stage=True)
+        else:
+            request, spki, cert = leaf_identity(args.work, args.gateway, args.issuer)
+        if args.phase == 'stage':
+            if not args.endpoint:
+                parser.error('expected the selected management endpoint')
+            encoded = sys.stdin.buffer.read(8193)
+            if len(encoded) > 8192:
+                raise ValueError('oversized encoded stage manifest')
+            raw = base64.b64decode(encoded.strip(), validate=True)
+            staged_digest(raw, args.work, args.gateway, args.issuer, request, spki, cert, args.endpoint)
+            with (args.work / 'staged-manifest.json').open('xb') as out:
+                out.write(raw)
         if args.phase == 'binding':
             with (args.work / 'enrollment.json').open('x') as out:
                 json.dump(dict(verifiedAt=int(time.time()), gateway=args.gateway, requestId=request,

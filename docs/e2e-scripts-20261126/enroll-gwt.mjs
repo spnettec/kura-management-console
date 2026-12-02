@@ -89,6 +89,7 @@ try {
     }
     await button('Validate and stage certificates').click();
     await expect(page.getByText(/^Certificates validated and staged/)).toBeVisible({timeout:22000});
+    execFileSync('bash',[join(scripts,'read-staged.sh')],{stdio:'inherit'});
     await shot('gwt-staged');
     await button('Read agent status').click();
     await expect(page.getByText('Identity not configured; local agent running',{exact:true})).toBeVisible();
