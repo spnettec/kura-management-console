@@ -4837,3 +4837,5 @@ R85 当前 18 仓候选正式构建并实装首台 Debian 网关。Core 已绑�
 R86 用 R85 的七件候选实装三台 Debian 13 OrbStack 与一台 Ubuntu 26.04.1 Parallels。四台在同一窗口通过 React、中心 API 和独立 PostgreSQL 核验，现场已正常停放，完整父项仍为 3/12。[R86 终验](../20261201/candidate-r86/README.md)
 
 R87 修复历史身份导入在配置暂存文件刚创建后的中断。在新 Debian ARM64 实装后复现，原 Root 冷启，实际 Cockpit 按原号续接并启动 Agent。已核对原钥、备份、远程关闭和终态幂等，完整父项仍为 3/12。[R87 证据](../20261201/legacy-settings-r87/README.md)
+
+R88 实装现行非 root Agent 及七件候选，在已登记通道验证 React 中心叶证书热切换和同卷中心重启。Agent 保持原进程并两次自动重连，三次实际只读任务核对各自连接纪元。完整父项仍为 3/12。[R88 证据](../20261201/tls-live-r88/README.md)
