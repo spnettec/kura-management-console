@@ -5049,3 +5049,5 @@ R149 补齐三版配置 API 的反向准入、热刷新及冷启动证据，装�
 R152 为父项 #4/#12 补充具名计划审计、会话事件及 Core/GWT 正式升级证据。提交 7cbf79b3dc 与 7880866，原号 UNKNOWN 保留，已关机。未注册所有者授权、正式 Main 双浏览器以及其他父项继续。完整 3/12。[R152](../20261201/recorded-plan-audit-r152/README.md)
 
 R153 为 #12 补充逐机配对摘要、安装状态和四个独立网关身份核对。脚本 eb2f01d 的安装段经 Debian ARM64 实测，R152 Core 保持、Agent R143 → R144b 及错包拒绝通过。六组件正式 Main 和四网关上线继续。完整 3/12。[R153](../20261201/release-pair-r153/README.md)
+
+R154 为 #4/#12 核对 Wires 脚本来源。Core 5/5、Wires 394/394，两个 Wires 包均无 Core provider。保留 R151 已装机字节码对照和 R21 原 boot，正式网关门禁仍待验。完整 3/12。[R154](../20261201/wires-script-cleanup-r154/README.md)

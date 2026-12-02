@@ -162,3 +162,5 @@ R149 以 R151 正式 Core 和 R144b Agent 桥接验证了配置 API 1.2、1.8、
 R152 修复具名配置计划成功重复通知、部分写入 UNKNOWN 提前通知，以及 GWT 轮询漏掉其他会话变更。六种调用均已核对原号审计及回执，正式 Core/GWT 同 Root 后继升级通过，五处已装载荷摘要一致。完整 3/12。[R152](recorded-plan-audit-r152/README.md)
 
 R153 修复 Core 不变时暂存旧 Agent、重复网关状态被报告为 4/4 两个问题。正式包同 Root 单独升级 Agent、四项载荷及错误下载拒绝通过。旧四网关原记录冷读通过，新候选四机尚待终验。完整 3/12。[R153](release-pair-r153/README.md)
+
+R154 将引擎本身的 5 项回归归入 Core，Wires 394 项组件及其他回归全部通过。新 Wires deb 和 DP 均只消费 Core 引擎，工作树旧暂存件已清除。完整 3/12。[R154 源码、制品与磁盘回执](wires-script-cleanup-r154/README.md)
