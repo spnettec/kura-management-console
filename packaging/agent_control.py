@@ -13,6 +13,7 @@ import stat
 import subprocess
 import tempfile
 import uuid
+from urllib.parse import urlsplit
 from setup import Setup
 
 PROGRAM='/usr/lib/kura-management-agent/runtime_setup.py'
@@ -276,6 +277,51 @@ class AgentControl:
     def stopped(rows):
         return all(row['pid'] in [None,0] and row['connections'] in [None,0] and not row['jobPending']
                    and row['state'] in ['inactive','failed'] for row in rows)
+
+    def inspect_transport(self):
+        value=self.invoke('inspect-native-transport-endpoint')
+        if set(value)!={'initializationId','state','requestId','originalEndpoint','endpoint'}:
+            raise RuntimeError('Unexpected original transport inspection')
+        self.identity(value['initializationId'])
+        if value['state'] not in ('UNCONFIGURED','PENDING','CONFIGURED'):
+            raise RuntimeError('Unknown transport configuration state')
+        if value['state']=='UNCONFIGURED':
+            if value['requestId'] is not None or value['endpoint']!=value['originalEndpoint']:
+                raise RuntimeError('Unexpected transport operation')
+        else:
+            self.identity(value['requestId'])
+        return {**value,'allStopped':self.stopped(self.services())}
+
+    def transport_request(self,action,operation,initialization,port=None):
+        self.identity(initialization)
+        self.identity(operation)
+        value=self.inspect_transport()
+        if value['initializationId']!=initialization:
+            raise RuntimeError('Different native transport installation')
+        if action=='configure':
+            if value['state']!='UNCONFIGURED' or type(port) is not int or not 1<=port<=65535:
+                raise RuntimeError('Unconfigured transport and an explicit port required')
+            registered=urlsplit(value['originalEndpoint'])
+            host=registered.hostname
+            if not host or port==(registered.port or 443):
+                raise RuntimeError('Select a different port for the registered HTTPS host')
+            authority='['+host+']' if ':' in host else host
+            command='configure-native-transport-endpoint'
+            extra=('--endpoint',f'https://{authority}:{port}')
+        elif action=='complete' and value['state']=='PENDING' and value['requestId']==operation:
+            command='complete-native-transport-endpoint'
+            extra=()
+        else:
+            raise RuntimeError('Only the original pending transport operation may be completed')
+        if not value['allStopped']:
+            raise RuntimeError('Explicit stopped original services required')
+        outcome=self.invoke(command,'--request-id',operation,'--initialization-id',initialization,*extra)
+        if outcome.get('requestId')!=operation or outcome.get('state') not in ('APPLIED','UNKNOWN'):
+            raise RuntimeError('Original transport outcome is unverified')
+        observed=self.inspect_transport()
+        if observed['initializationId']!=initialization or observed['requestId']!=operation:
+            raise RuntimeError('Original transport outcome is unverified')
+        return observed
 
     def request(self,action,operation,initialization):
         self.identity(initialization);self.identity(operation)

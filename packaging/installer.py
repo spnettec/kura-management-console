@@ -213,7 +213,7 @@ def probe_listener(description,readiness=False):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=['status','start','credential','containers',
-        'agent-bundle-finish','agent-bundle-inspect','agent-bundle-review','agent-bundle-import','agent-legacy-csr','agent-legacy-installed','agent-legacy-review','agent-legacy-activate','agent-overview','agent-authorize','agent-complete','agent-status',
+        'agent-transport-inspect','agent-transport-configure','agent-transport-complete','agent-bundle-finish','agent-bundle-inspect','agent-bundle-review','agent-bundle-import','agent-legacy-csr','agent-legacy-installed','agent-legacy-review','agent-legacy-activate','agent-overview','agent-authorize','agent-complete','agent-status',
         'native-overview','native-operation','native-upload-prepare','native-install','native-retire','native-verify','native-finalize',
         'docker-overview','docker-operation','docker-upload-prepare','docker-import','docker-verify-import','docker-deploy','docker-status',
         'docker-maintenance-begin','docker-maintenance-stop','docker-maintenance-resume','docker-maintenance-upgrade','docker-maintenance-verify-start',
@@ -236,10 +236,16 @@ def main():
     verify_installer_payload()
     if args.action.startswith('agent-'):
         supplied={key for key in ['operation','initialization','package','instance','container','port','image','name','http_port','grpc_port','deployment'] if getattr(args,key) is not None}
-        allowed=set() if args.action in ('agent-overview','agent-bundle-inspect','agent-bundle-review','agent-bundle-import','agent-legacy-csr','agent-legacy-installed','agent-legacy-review','agent-legacy-activate') else {'operation','initialization'}
+        allowed=set() if args.action in ('agent-overview','agent-transport-inspect','agent-bundle-inspect','agent-bundle-review','agent-bundle-import','agent-legacy-csr','agent-legacy-installed','agent-legacy-review','agent-legacy-activate') else {'operation','initialization'}
         if args.action=='agent-bundle-finish':allowed={'operation'}
+        if args.action=='agent-transport-configure':allowed={'operation','initialization','port'}
         if supplied!=allowed:raise RuntimeError('Fixed local native agent action arguments required')
         control=AgentControl()
+        if args.action=='agent-transport-inspect':
+            print(json.dumps(control.inspect_transport()));return
+        if args.action in ('agent-transport-configure','agent-transport-complete'):
+            print(json.dumps(control.transport_request(args.action.removeprefix('agent-transport-'),
+                  args.operation,args.initialization,args.port)));return
         if args.action in ('agent-bundle-inspect','agent-bundle-finish'):
             print(json.dumps(control.recover_local_import(args.operation)));return
         if args.action=='agent-bundle-review':

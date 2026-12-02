@@ -4,7 +4,7 @@
     const $=id=>document.getElementById(id),key='yofc.kura.local-switch-grant.v1';
     const uuid=/^(?!00000000-0000-0000-0000-000000000000$)[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
     const words={
-      zh:{bundleInspect:'读取原导入记录',bundleFinish:'续接原导入',finishConfirmLabel:'我已核对原操作号、登记指纹并已停服。',bundleTitle:'导入网关留存的历史身份包',bundleHelp:'读取本网关 /etc/kura-management-agent/legacy-identity.tar（root 所有，权限 0600）。请与中心登记信息核对后，在主机服务页停止历史 Agent。',bundleReview:'核对本机身份包',bundleConfirmLabel:'我已核对登记的网关、端点和证书指纹，并已停服。',bundleImport:'导入已核对的身份包',legacyReadInstalled:'读取已安装证书',legacyEndpointLabel:'已登记的中心 HTTPS 地址',legacyCaLabel:'公开 CA 证书',legacyCertLabel:'签回的网关证书',legacyReview:'核对签回证书',legacyConfirmLabel:'已核对指纹及登记信息，并已停止历史 Agent',legacyActivate:'导入已核对的证书',legacyInstalled:'已读回安装证书',legacyCsrTitle:'历史网关待签请求',legacyCsrDownload:'下载原公开 CSR',agentTitle:'网关本机权限',agentHelp:'此项管理当前主机已安装的 Kura 与独立 agent。授权后，本机 Kura 管理员可控制中心通道；通道仍保持关闭，须随后在 Kura 远程管理页明确开启。',
+      zh:{transportTitle:'网关独立连接端口',transportHelp:'保留登记主机名和证书。填写 1–65535 的连接端口，并在主机服务页停妥 Kura、Agent 和材料 socket。',transportRead:'读取端口与原操作',transportPortLabel:'新连接端口',transportConfirmLabel:'我已核对登记地址并停妥相关服务。',transportApply:'应用连接端口',transportFinish:'续接原端口配置',transportRegistered:'登记地址',transportSelected:'选定连接地址',transportPending:'待续接',transportConfigured:'已发布',transportUnconfigured:'尚未设置',transportUnknown:'待核实',bundleInspect:'读取原导入记录',bundleFinish:'续接原导入',finishConfirmLabel:'我已核对原操作号、登记指纹并已停服。',bundleTitle:'导入网关留存的历史身份包',bundleHelp:'读取本网关 /etc/kura-management-agent/legacy-identity.tar（root 所有，权限 0600）。请与中心登记信息核对后，在主机服务页停止历史 Agent。',bundleReview:'核对本机身份包',bundleConfirmLabel:'我已核对登记的网关、端点和证书指纹，并已停服。',bundleImport:'导入已核对的身份包',legacyReadInstalled:'读取已安装证书',legacyEndpointLabel:'已登记的中心 HTTPS 地址',legacyCaLabel:'公开 CA 证书',legacyCertLabel:'签回的网关证书',legacyReview:'核对签回证书',legacyConfirmLabel:'已核对指纹及登记信息，并已停止历史 Agent',legacyActivate:'导入已核对的证书',legacyInstalled:'已读回安装证书',legacyCsrTitle:'历史网关待签请求',legacyCsrDownload:'下载原公开 CSR',agentTitle:'网关本机权限',agentHelp:'此项管理当前主机已安装的 Kura 与独立 agent。授权后，本机 Kura 管理员可控制中心通道；通道仍保持关闭，须随后在 Kura 远程管理页明确开启。',
         agentRefresh:'读取本机身份与服务',agentGrant:'授权本机 Kura 控制开关',agentObserve:'核对原授权',agentComplete:'补全原授权记录',
         agentLegend:'确认本机权限',agentApproveLabel:'我同意让本机 Kura 管理员控制中心通道。授权会保留原身份、密钥和数据。',
         agentStopHelp:'授权前，请在主机“服务”页停止下表中的 Kura、独立 agent 和两个材料 socket，并等待连接退出。授权完成后，在“服务”页重新启动它们；远程通道保持关闭。',
@@ -14,7 +14,7 @@
         foreign:'保存的请求属于另一安装身份。本页已阻止查询和补全该请求，请回到原主机。',changed:'本机身份或源码在确认后发生变化。请重新核对并明确确认。',conflict:'本机已有另一个原授权编号。保存的请求已保留，请核对原记录。',
         storage:'本地公开请求记录无法可靠保存。已停止提交；可继续读取本机身份。',unsupported:'当前浏览器不能串行保护本地请求记录。请使用支持 Web Locks 的浏览器继续；读取仍可用。',
         unavailable:'无法核实本机原生 agent 或服务。请确认已安装支持本机权限管理的配对版本。',identity:'本机安装 ID',request:'原授权 ID',source:'当前源码指纹',services:'服务状态',connections:'连接',pid:'进程'},
-      en:{bundleInspect:'Read original import record',bundleFinish:'Finish original import',finishConfirmLabel:'I verified the original operation and registered fingerprint and stopped the agent.',bundleTitle:'Import a retained gateway identity bundle',bundleHelp:'Review /etc/kura-management-agent/legacy-identity.tar on this gateway (root-owned, mode 0600). Match it to the center registration and stop the legacy agent on the host Services page.',bundleReview:'Review local identity bundle',bundleConfirmLabel:'I verified the registered gateway, endpoint and certificate fingerprint and stopped the agent.',bundleImport:'Import reviewed identity bundle',legacyReadInstalled:'Read installed certificate',legacyEndpointLabel:'Registered center HTTPS endpoint',legacyCaLabel:'Public CA certificate',legacyCertLabel:'Signed gateway certificate',legacyReview:'Review signed certificate',legacyConfirmLabel:'I verified the fingerprint and registration and stopped the legacy agent',legacyActivate:'Import reviewed certificate',legacyInstalled:'Installed certificate verified',legacyCsrTitle:'Pending legacy gateway request',legacyCsrDownload:'Download original public CSR',agentTitle:'Local gateway permission',agentHelp:'This manages Kura and the separate agent installed on this host. The grant lets local Kura administrators control the center channel. The channel stays off until explicitly enabled on the Kura remote management page.',
+      en:{transportTitle:'Separate gateway connection port',transportHelp:'Keep the registered host and certificate. Enter a connection port from 1 to 65535 and stop Kura, the agent and enrollment sockets on the host Services page.',transportRead:'Read ports and original operation',transportPortLabel:'New connection port',transportConfirmLabel:'I checked the registered address and stopped the required services.',transportApply:'Apply connection port',transportFinish:'Finish original port configuration',transportRegistered:'Registered address',transportSelected:'Selected connection address',transportPending:'Pending',transportConfigured:'Published',transportUnconfigured:'Unconfigured',transportUnknown:'Unverified',bundleInspect:'Read original import record',bundleFinish:'Finish original import',finishConfirmLabel:'I verified the original operation and registered fingerprint and stopped the agent.',bundleTitle:'Import a retained gateway identity bundle',bundleHelp:'Review /etc/kura-management-agent/legacy-identity.tar on this gateway (root-owned, mode 0600). Match it to the center registration and stop the legacy agent on the host Services page.',bundleReview:'Review local identity bundle',bundleConfirmLabel:'I verified the registered gateway, endpoint and certificate fingerprint and stopped the agent.',bundleImport:'Import reviewed identity bundle',legacyReadInstalled:'Read installed certificate',legacyEndpointLabel:'Registered center HTTPS endpoint',legacyCaLabel:'Public CA certificate',legacyCertLabel:'Signed gateway certificate',legacyReview:'Review signed certificate',legacyConfirmLabel:'I verified the fingerprint and registration and stopped the legacy agent',legacyActivate:'Import reviewed certificate',legacyInstalled:'Installed certificate verified',legacyCsrTitle:'Pending legacy gateway request',legacyCsrDownload:'Download original public CSR',agentTitle:'Local gateway permission',agentHelp:'This manages Kura and the separate agent installed on this host. The grant lets local Kura administrators control the center channel. The channel stays off until explicitly enabled on the Kura remote management page.',
         agentRefresh:'Read local identity and services',agentGrant:'Authorize local Kura switch control',agentObserve:'Observe original grant',agentComplete:'Complete original grant records',
         agentLegend:'Confirm local permission',agentApproveLabel:'I authorize local Kura administrators to control the center channel. The original identity, keys and data are retained.',
         agentStopHelp:'Before granting, use the host Services page to stop Kura, the separate agent and both material sockets listed below, and wait for connections to drain. After the grant, start them on the Services page. The remote channel stays off.',
@@ -43,10 +43,20 @@
     }
     function local() {return current && (!saved || current.initializationId===saved.initializationId);}
     function matching() {return local() && (!saved || !current.requestId || current.requestId===saved.requestId);}
+    const transportKey=key+'.transport';
+    let transport=null;
+    let transportUnverified=false;
+    let savedTransport=null;
     let reviewed=null;
     let reviewedBundle=null;
     let pendingImport=null;
     function buttons() {
+      const configurable=transport?.state==='UNCONFIGURED' && transport.allStopped && !transportUnverified;
+      const pending=transport?.state==='PENDING' && transport.allStopped && !transportUnverified;
+      $('transportPort').disabled=getBusy() || !configurable;
+      $('transportConfirm').disabled=getBusy() || !(configurable || pending);
+      $('transportApply').disabled=getBusy() || !configurable || !$('transportConfirm').checked;
+      $('transportFinish').disabled=getBusy() || !pending || !$('transportConfirm').checked;
       $('finishConfirm').disabled=getBusy() || !pendingImport;
       $('bundleFinish').disabled=getBusy() || !pendingImport || !$('finishConfirm').checked;
       $('bundleConfirm').disabled=getBusy() || !reviewedBundle;
@@ -60,7 +70,7 @@
       $('agentComplete').disabled=!idle || broken || unsupported || !same || !saved || current.permission!=='PENDING' || current.requestId!==saved.requestId || current.allStopped!==true;
     }
     function render() {
-      for(const id of ['bundleInspect','bundleFinish','finishConfirmLabel','bundleTitle','bundleHelp','bundleReview','bundleConfirmLabel','bundleImport','legacyReadInstalled','legacyEndpointLabel','legacyCaLabel','legacyCertLabel','legacyReview','legacyConfirmLabel','legacyActivate','legacyCsrTitle','legacyCsrDownload','agentTitle','agentHelp','agentRefresh','agentGrant','agentObserve','agentComplete','agentLegend','agentApproveLabel','agentStopHelp'])$(id).textContent=text(id);
+      for(const id of ['transportTitle','transportHelp','transportRead','transportPortLabel','transportConfirmLabel','transportApply','transportFinish','bundleInspect','bundleFinish','finishConfirmLabel','bundleTitle','bundleHelp','bundleReview','bundleConfirmLabel','bundleImport','legacyReadInstalled','legacyEndpointLabel','legacyCaLabel','legacyCertLabel','legacyReview','legacyConfirmLabel','legacyActivate','legacyCsrTitle','legacyCsrDownload','agentTitle','agentHelp','agentRefresh','agentGrant','agentObserve','agentComplete','agentLegend','agentApproveLabel','agentStopHelp'])$(id).textContent=text(id);
       $('agentResult').textContent=text(broken?'storage':current && !local()?'foreign':current && !matching()?'conflict':unsupported?'unsupported':notice);
       const details=[];
       if(current)details.push(text('identity')+': '+current.initializationId,text('source')+': '+current.sourceManifestSha256);
@@ -107,6 +117,66 @@
       notice=value.state==='APPLIED' && value.currentReadiness==='READY'?'granted':'pending';
     }
     const args=()=>['--operation',saved.requestId,'--initialization',saved.initializationId];
+    function showTransport(record) {
+      transport=record;
+      savedTransport=JSON.parse(localStorage.getItem(transportKey) || 'null');
+      transportUnverified=Boolean(savedTransport && (savedTransport.initializationId!==record.initializationId ||
+        savedTransport.originalEndpoint!==record.originalEndpoint ||
+        record.requestId && savedTransport.requestId!==record.requestId));
+      if(savedTransport && record.state==='UNCONFIGURED' && !transportUnverified)
+        $('transportPort').value=String(savedTransport.port);
+      const state=(transportUnverified || savedTransport && record.state==='UNCONFIGURED')?'transportUnknown':{
+        PENDING:'transportPending', CONFIGURED:'transportConfigured', UNCONFIGURED:'transportUnconfigured'
+      }[record.state];
+      $('transportResult').textContent=text('transportRegistered')+' '+record.originalEndpoint+' · '+
+        text('transportSelected')+' '+record.endpoint+' · '+text(state)+
+        (record.requestId?' · '+record.requestId:'')+(savedTransport && !record.requestId?' · '+savedTransport.requestId:'');
+      $('transportConfirm').checked=false;
+      buttons();
+    }
+    $('transportRead').addEventListener('click',()=>action(async()=>{
+      transport=null;
+      $('transportResult').textContent='';
+      showTransport(await invoke('agent-transport-inspect',[]));
+    }));
+    $('transportConfirm').addEventListener('change',buttons);
+    $('transportPort').addEventListener('input',()=>{$('transportConfirm').checked=false;buttons();});
+    async function changeTransport(finish) {
+      const reviewed=transport;
+      const port=$('transportPort').valueAsNumber;
+      if(!reviewed || !$('transportConfirm').checked || !navigator.locks?.request)return;
+      await navigator.locks.request(transportKey,async()=>{
+        const fresh=await invoke('agent-transport-inspect',[]);
+        showTransport(fresh);
+        if(!fresh.allStopped || fresh.initializationId!==reviewed.initializationId || fresh.state!==reviewed.state ||
+            fresh.requestId!==reviewed.requestId || fresh.originalEndpoint!==reviewed.originalEndpoint)
+          throw new Error('changed');
+        const operation=fresh.requestId || savedTransport?.requestId || crypto.randomUUID();
+        const args=['--initialization',fresh.initializationId,'--operation',operation];
+        if(!finish){
+          if(transportUnverified || fresh.state!=='UNCONFIGURED' || !Number.isInteger(port) || port<1 || port>65535)
+            throw new Error('unavailable');
+          if(port===Number(new URL(fresh.originalEndpoint).port || '443') || savedTransport && port!==savedTransport.port)
+            throw new Error('unavailable');
+          localStorage.setItem(transportKey,JSON.stringify({initializationId:fresh.initializationId,requestId:operation,
+            originalEndpoint:fresh.originalEndpoint,port}));
+          args.push('--port',String(port));
+        }else if(fresh.state!=='PENDING' || transportUnverified)throw new Error('unavailable');
+        transport=null;
+        const record=await invoke(finish?'agent-transport-complete':'agent-transport-configure',args);
+        if(record.requestId!==operation || record.initializationId!==fresh.initializationId)
+          throw new Error('changed');
+        if(record.state==='CONFIGURED')localStorage.removeItem(transportKey);
+        showTransport(record);
+      });
+    }
+    $('transportForm').addEventListener('submit',event=>{
+      event.preventDefault();
+      if(!$('transportApply').disabled)action(()=>changeTransport(false));
+    });
+    $('transportFinish').addEventListener('click',()=>{
+      if(!$('transportFinish').disabled)action(()=>changeTransport(true));
+    });
     function resetReview() {
       reviewed=null;
       $('legacyConfirm').checked=false;

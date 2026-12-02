@@ -48,6 +48,26 @@ class LegacyBundleTests(unittest.TestCase):
                 control.local_identity_bundle(public['bundleSha256'])
 
 
+class NativeTransportBridgeTests(unittest.TestCase):
+    def test_paired_host_daemon_only_receives_the_new_port_for_original_ipv6_host(self):
+        control = AgentControl()
+        initialization, operation = (str(uuid.uuid4()) for _ in range(2))
+        current = dict(initializationId=initialization, requestId=None, state='UNCONFIGURED',
+                       originalEndpoint='https://[2001:db8::7]', endpoint='https://[2001:db8::7]',
+                       allStopped=True)
+        next_view = dict(current, requestId=operation, state='CONFIGURED',
+                         endpoint='https://[2001:db8::7]:19444')
+        with patch.object(control, 'inspect_transport', side_effect=[current, next_view]), \
+                patch.object(control, 'invoke', return_value={'state':'APPLIED','requestId':operation}) as invoke:
+            self.assertEqual(control.transport_request('configure',operation,initialization,19444),next_view)
+            invoke.assert_called_once_with('configure-native-transport-endpoint','--request-id',operation,
+                '--initialization-id',initialization,'--endpoint','https://[2001:db8::7]:19444')
+        with patch.object(control, 'inspect_transport', return_value=dict(current,allStopped=False)), \
+                patch.object(control, 'invoke') as invoke:
+            with self.assertRaisesRegex(RuntimeError, 'stopped original services'):
+                control.transport_request('configure',operation,initialization,19444)
+            invoke.assert_not_called()
+
 class NativeAgentBridgeTests(unittest.TestCase):
     def setUp(self):
         self.control=AgentControl();self.initial=str(uuid.uuid4());self.operation=str(uuid.uuid4());self.calls=[]

@@ -35,6 +35,20 @@
     <button id="agentObserve" type="button" disabled></button><button id="agentComplete" type="button" disabled></button>
     <p id="agentResult" role="status" aria-live="polite"></p>
   </section>
+  <section aria-labelledby="transportTitle">
+    <h2 id="transportTitle"></h2>
+    <p id="transportHelp"></p>
+    <button id="transportRead" type="button"></button>
+    <p id="transportResult" role="status"></p>
+    <form id="transportForm" aria-labelledby="transportTitle">
+      <label><span id="transportPortLabel"></span>
+        <input id="transportPort" type="number" min="1" max="65535" step="1" required aria-describedby="transportHelp">
+      </label>
+      <label><input id="transportConfirm" type="checkbox" disabled><span id="transportConfirmLabel"></span></label>
+      <button id="transportApply" type="submit" disabled></button>
+      <button id="transportFinish" type="button" disabled></button>
+    </form>
+  </section>
   <section aria-labelledby="legacyCsrTitle"><h2 id="legacyCsrTitle"></h2>
     <button type="button" id="legacyCsrDownload"></button>
     <label><span id="legacyEndpointLabel"></span><input id="legacyEndpoint" type="url"></label>
