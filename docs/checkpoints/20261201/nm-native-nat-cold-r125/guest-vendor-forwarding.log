@@ -1,0 +1,67 @@
+/var/lib/kura-management-nm-writer/nm-ownership/8bb43147-4c86-47ed-9205-ae7fcf3ca30d.lease.json: OK
+/var/lib/kura-management-nm-writer/nm/nat-confirmed.json: OK
+/var/lib/kura-management-nm-writer/nm/history/a5fb502d-13d2-4c91-a2b0-0eb362bce589.receipt.json: OK
+/var/lib/kura-management-nm-writer/nm/history/052f8f6d-946c-48a8-a3fa-f6a178eda1c9.receipt.json: OK
+Cold boot 022af461-3808-41e1-b889-305f781117c8 on original R124 System Root and writer Root
+Id=kura-networking-shared-firewall-boot.service
+ActiveState=active
+SubState=exited
+MainPID=0
+Result=success
+ExecMainStartTimestampMonotonic=4994814
+ExecMainStatus=0
+Id=kura-management-nm-firewall-boot.service
+ActiveState=active
+SubState=exited
+MainPID=0
+Result=success
+ExecMainStartTimestampMonotonic=5829588
+ExecMainStatus=0
+Id=NetworkManager.service
+ActiveState=active
+SubState=running
+MainPID=1185
+Result=success
+ExecMainStartTimestampMonotonic=6755691
+ExecMainStatus=0
+Id=kura-management-agent-v2.service
+ActiveState=active
+SubState=running
+MainPID=1319
+Result=success
+ExecMainStartTimestampMonotonic=7496098
+ExecMainStatus=0
+Id=kura.service
+ActiveState=active
+SubState=running
+MainPID=1627
+Result=success
+ExecMainStartTimestampMonotonic=8670000
+ExecMainStatus=0
+ExecCondition={ path=/usr/bin/setpriv ; argv[]=/usr/bin/setpriv --bounding-set=-all,+setgid,+setpcap --inh-caps=-all --ambient-caps=-all --no-new-privs /usr/bin/python3 -I -B /opt/eclipse/kura/bin/kura_nm_boot_condition.py ; ignore_errors=no ; start_time=[Wed 2026-12-02 11:37:54 UTC] ; stop_time=[Wed 2026-12-02 11:37:54 UTC] ; pid=1211 ; code=exited ; status=0 }
+ExecCondition={ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 -I -B /opt/eclipse/kura/bin/kura_recovery_launch.py condition ; ignore_errors=no ; start_time=[Wed 2026-12-02 11:37:54 UTC] ; stop_time=[Wed 2026-12-02 11:37:54 UTC] ; pid=1309 ; code=exited ; status=0 }
+Dec 02 11:37:52 yofc-nm-native-nat-r124-20261202 systemd[1]: Starting kura-networking-shared-firewall-boot.service - Publish the original Networking firewall baseline for native boot...
+Dec 02 11:37:53 yofc-nm-native-nat-r124-20261202 yofc-management-agent[736]: {"baselineSha256":"f058923b3b1156ebc2d497dfa0da856772c118c5d0c7e142a8ef54b575f4b8f3","bootId":"022af461-3808-41e1-b889-305f781117c8","state":"PUBLISHED"}
+Dec 02 11:37:53 yofc-nm-native-nat-r124-20261202 systemd[1]: Finished kura-networking-shared-firewall-boot.service - Publish the original Networking firewall baseline for native boot.
+Dec 02 11:37:53 yofc-nm-native-nat-r124-20261202 systemd[1]: Starting kura-management-nm-firewall-boot.service - Restore the original commissioned Kura NetworkManager firewall...
+Dec 02 11:37:54 yofc-nm-native-nat-r124-20261202 yofc-management-agent[1159]: {"bootId":"022af461-3808-41e1-b889-305f781117c8","bootReceiptSha256":"1da7e30fe63f1e4d334a5f30459c73c8a52be5de86f8bc946597928afd198519","revision":1,"sourceDigest":"0918f93f38efdc20d6595f3cfc5e1fefd6e812822fda081ad65db53a64c47ab7","state":"REBOUND"}
+Dec 02 11:37:54 yofc-nm-native-nat-r124-20261202 systemd[1]: Finished kura-management-nm-firewall-boot.service - Restore the original commissioned Kura NetworkManager firewall.
+Dec 02 11:37:54 yofc-nm-native-nat-r124-20261202 systemd[1]: Starting kura.service - Kura...
+Dec 02 11:37:54 yofc-nm-native-nat-r124-20261202 setpriv[1247]: {"bootId":"022af461-3808-41e1-b889-305f781117c8","state":"REBOUND"}
+Dec 02 11:37:54 yofc-nm-native-nat-r124-20261202 python3[1322]: Kura su PAM policy check-installed accepted.
+Dec 02 11:37:56 yofc-nm-native-nat-r124-20261202 systemd[1]: Started kura.service - Kura.
+lan saved and active UUID and IPv4
+c49d92c4-6345-46a1-aac7-5d0ac14d7df9
+192.0.2.12/24
+yes
+c49d92c4-6345-46a1-aac7-5d0ac14d7df9
+192.0.2.12/24
+wan saved and active UUID and IPv4
+b9869517-7385-4ea1-bfd6-18d8824f9000
+198.51.100.10/24
+yes
+b9869517-7385-4ea1-bfd6-18d8824f9000
+198.51.100.10/24
+IPv4 forwarding 1
+Legacy NAT rule and active Netfilter tables
+iptables v1.8.11 (nf_tables): table `nat' is incompatible, use 'nft' tool.

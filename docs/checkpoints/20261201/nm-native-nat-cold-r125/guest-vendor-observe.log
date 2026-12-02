@@ -1,0 +1,91 @@
+/var/lib/kura-management-nm-writer/nm-ownership/8bb43147-4c86-47ed-9205-ae7fcf3ca30d.lease.json: OK
+/var/lib/kura-management-nm-writer/nm/nat-confirmed.json: OK
+/var/lib/kura-management-nm-writer/nm/history/a5fb502d-13d2-4c91-a2b0-0eb362bce589.receipt.json: OK
+/var/lib/kura-management-nm-writer/nm/history/052f8f6d-946c-48a8-a3fa-f6a178eda1c9.receipt.json: OK
+Cold boot 0316980e-f718-46d6-853e-059055393cb2 on original R124 System Root and writer Root
+Id=kura-networking-shared-firewall-boot.service
+ActiveState=failed
+SubState=failed
+MainPID=0
+Result=exit-code
+ExecMainStartTimestampMonotonic=5184397
+ExecMainStatus=1
+Id=kura-management-nm-firewall-boot.service
+ActiveState=failed
+SubState=failed
+MainPID=0
+Result=exit-code
+ExecMainStartTimestampMonotonic=5949160
+ExecMainStatus=1
+Id=NetworkManager.service
+ActiveState=active
+SubState=running
+MainPID=1152
+Result=success
+ExecMainStartTimestampMonotonic=6359917
+ExecMainStatus=0
+Id=kura-management-agent-v2.service
+ActiveState=active
+SubState=running
+MainPID=1429
+Result=success
+ExecMainStartTimestampMonotonic=7145805
+ExecMainStatus=0
+Id=kura.service
+ActiveState=inactive
+SubState=dead
+MainPID=0
+Result=exec-condition
+ExecMainStartTimestampMonotonic=0
+ExecMainStatus=0
+ExecCondition={ path=/usr/bin/setpriv ; argv[]=/usr/bin/setpriv --bounding-set=-all,+setgid,+setpcap --inh-caps=-all --ambient-caps=-all --no-new-privs /usr/bin/python3 -I -B /opt/eclipse/kura/bin/kura_nm_boot_condition.py ; ignore_errors=no ; start_time=[Wed 2026-12-02 11:36:29 UTC] ; stop_time=[Wed 2026-12-02 11:36:30 UTC] ; pid=1176 ; code=exited ; status=1 }
+ExecCondition={ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 -I -B /opt/eclipse/kura/bin/kura_recovery_launch.py condition ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+Dec 02 11:36:28 yofc-nm-native-nat-r124-20261202 systemd[1]: Starting kura-networking-shared-firewall-boot.service - Publish the original Networking firewall baseline for native boot...
+Dec 02 11:36:29 yofc-nm-native-nat-r124-20261202 yofc-management-agent[861]: Error: FORBIDDEN: requested address family forwarding is not enabled by the system owner
+Dec 02 11:36:29 yofc-nm-native-nat-r124-20261202 systemd[1]: kura-networking-shared-firewall-boot.service: Main process exited, code=exited, status=1/FAILURE
+Dec 02 11:36:29 yofc-nm-native-nat-r124-20261202 systemd[1]: kura-networking-shared-firewall-boot.service: Failed with result 'exit-code'.
+Dec 02 11:36:29 yofc-nm-native-nat-r124-20261202 systemd[1]: Failed to start kura-networking-shared-firewall-boot.service - Publish the original Networking firewall baseline for native boot.
+Dec 02 11:36:29 yofc-nm-native-nat-r124-20261202 systemd[1]: Starting kura-management-nm-firewall-boot.service - Restore the original commissioned Kura NetworkManager firewall...
+Dec 02 11:36:29 yofc-nm-native-nat-r124-20261202 yofc-management-agent[1143]: Error: CONFLICT: independently restored shared firewall declarations differ from the original baseline
+Dec 02 11:36:29 yofc-nm-native-nat-r124-20261202 systemd[1]: kura-management-nm-firewall-boot.service: Main process exited, code=exited, status=1/FAILURE
+Dec 02 11:36:29 yofc-nm-native-nat-r124-20261202 systemd[1]: kura-management-nm-firewall-boot.service: Failed with result 'exit-code'.
+Dec 02 11:36:29 yofc-nm-native-nat-r124-20261202 systemd[1]: Failed to start kura-management-nm-firewall-boot.service - Restore the original commissioned Kura NetworkManager firewall.
+Dec 02 11:36:29 yofc-nm-native-nat-r124-20261202 systemd[1]: Starting kura.service - Kura...
+Dec 02 11:36:30 yofc-nm-native-nat-r124-20261202 setpriv[1213]: Error: CONFLICT: Core cold boot requires original firewall restore and rebind
+Dec 02 11:36:30 yofc-nm-native-nat-r124-20261202 setpriv[1176]: Core native NM startup refused: Command '['/usr/bin/setpriv', '--regid=kura-management', '--clear-groups', '--bounding-set=-all', '--inh-caps=-all', '--ambient-caps=-all', '--no-new-privs', PosixPath('/usr/bin/yofc-management-agent'), 'native-nm-firewall-boot', 'check-core']' returned non-zero exit status 1.
+Dec 02 11:36:30 yofc-nm-native-nat-r124-20261202 systemd[1]: kura.service: Skipped due to 'exec-condition'.
+Dec 02 11:36:30 yofc-nm-native-nat-r124-20261202 systemd[1]: Condition check resulted in kura.service - Kura being skipped.
+lan saved and active UUID and IPv4
+c49d92c4-6345-46a1-aac7-5d0ac14d7df9
+192.0.2.12/24
+yes
+c49d92c4-6345-46a1-aac7-5d0ac14d7df9
+192.0.2.12/24
+wan saved and active UUID and IPv4
+b9869517-7385-4ea1-bfd6-18d8824f9000
+198.51.100.10/24
+yes
+b9869517-7385-4ea1-bfd6-18d8824f9000
+198.51.100.10/24
+IPv4 forwarding 0
+Legacy NAT rule and active Netfilter tables
+[]
+{'table': 0, 'chain': 0, 'rule': 0}
+{"state":"NO_RECORD"}
+original-networking-baseline exit 0
+{"schemaVersion":1,"state":"NO_RECORD"}
+original exit 0
+Error: CONFLICT: Core cold boot requires original firewall restore and rebind
+check-core exit 1
+Uid:	995	995	995	995
+CapEff:	0000000000000000
+NoNewPrivs:	1
+agent.status error None observations {'agentAvailable': True, 'kuraAvailable': False}
+remote.status error None observations {'enabled': False}
+network.nm.writer.review error UNSUPPORTED observations {}
+network.nm.writer.execute error UNSUPPORTED observations {}
+Primary original route exact
+Error: No such file or directory
+list table inet yofc_nm
+                ^^^^^^^
+Original archived decision persists; owned automatic NAT is missing in the cold kernel

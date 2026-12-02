@@ -1,0 +1,10 @@
+/var/lib/kura-management-nm-writer/nm/nat-confirmed.json: OK
+ActiveState=active
+Result=success
+ExecMainStartTimestampMonotonic=3848695
+ExecMainStatus=0
+Kernel IPv4 forwarding before owner file 0
+1f284aef7c20b77c58c8615d34603b0923d8a6c15dbd9b4e2fc85a69ea7988ea  /etc/sysctl.d/97-yofc-r125-fixture-ipv4-forwarding.conf
+# /etc/sysctl.d/97-yofc-r125-fixture-ipv4-forwarding.conf
+net.ipv4.ip_forward = 1
+System owner file only; active kernel untouched pending next cold boot

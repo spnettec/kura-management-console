@@ -1,3 +1,7 @@
+## 2026-12-02 R125 已确认自动 NAT 的同 Root 冷启缺口
+
+R124 原安装冷启，系统转发关闭时保留防火墙与 Core 的拒绝证据。由夹具系统所有者持久启用转发后，原共享基线、legacy NAT、合法 Core、两份实际 NM 配置及原回执恢复。直接 `nft` 证实已确认的 `inet yofc_nm` 仍缺席；等待真实 JVM 登记后正式 writer Review 和 Source 返回 `UNSUPPORTED`。原事务与原件保持，VM 正常关机。补 #3、#5、#6、#12，完整 3/12。[R125](../20261201/nm-native-nat-cold-r125/README.md)
+
 ## 2026-12-02 R124 正式非 root broker 的自动 NAT 与原号回滚
 
 ARM64 新实机按真实 Kura LAN/WAN 角色完成原接管。相反方向被拒，正向分别实写、创建内核 MASQUERADE、回滚并退役新表，以及确认保留并绑定归档回执。原租约、原规则、WAN profile 和主路由保持。已正常关机，原件保留。逐包判定、多 WAN、NAT 冷启与退役逆向仍待核。补 #3、#5、#6、#12，完整 3/12。[R124](../20261201/nm-native-nat-r124/README.md)

@@ -1,0 +1,52 @@
+/var/lib/kura-management-nm-writer/nm-ownership/8bb43147-4c86-47ed-9205-ae7fcf3ca30d.lease.json: OK
+/var/lib/kura-management-nm-writer/nm/nat-confirmed.json: OK
+/var/lib/kura-management-nm-writer/nm/history/a5fb502d-13d2-4c91-a2b0-0eb362bce589.receipt.json: OK
+/var/lib/kura-management-nm-writer/nm/history/052f8f6d-946c-48a8-a3fa-f6a178eda1c9.receipt.json: OK
+Unarmed cold state, preserve actual services and two original profiles
+Id=kura.service
+ActiveState=inactive
+UnitFileState=enabled
+MainPID=0
+Result=exec-condition
+ExecCondition={ path=/usr/bin/setpriv ; argv[]=/usr/bin/setpriv --bounding-set=-all,+setgid,+setpcap --inh-caps=-all --ambient-caps=-all --no-new-privs /usr/bin/python3 -I -B /opt/eclipse/kura/bin/kura_nm_boot_condition.py ; ignore_errors=no ; start_time=[Wed 2026-12-02 11:35:47 UTC] ; stop_time=[Wed 2026-12-02 11:35:48 UTC] ; pid=1126 ; code=exited ; status=1 }
+ExecCondition={ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 -I -B /opt/eclipse/kura/bin/kura_recovery_launch.py condition ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+Id=kura-management-agent-v2.service
+ActiveState=inactive
+UnitFileState=disabled
+MainPID=0
+Result=success
+Id=kura-networking-shared-firewall-boot.service
+ActiveState=inactive
+UnitFileState=static
+MainPID=0
+Result=success
+Id=kura-management-nm-firewall-boot.service
+ActiveState=inactive
+UnitFileState=disabled
+MainPID=0
+Result=success
+Id=NetworkManager.service
+ActiveState=active
+UnitFileState=enabled
+MainPID=1026
+Result=success
+[]
+MACAddress=[fixture-mac]
+MACAddress=[fixture-mac]
+Unmanaged=yes
+Unmanaged=yes
+7c047632e587ec645617ab89875bcb2f765edff3785463bea66576f27c640962  /boot/initrd.img-7.0.0-44-generic
+7c047632e587ec645617ab89875bcb2f765edff3785463bea66576f27c640962  evidence/nat-cold-r125/initrd-before-7.0.0-44-generic.img
+4e11df242cd67248d9f257c2b1aa132d92ccffc12909a9ad3dc6d6b986f1c184  /boot/initrd.img-7.0.0-44-generic
+ed68abb9a796e8a7e91989464373a306a1e1d338b62a80bc4e9ff5616fe800c3  /etc/systemd/network/05-r124-secondary-unmanaged.network
+1706f5707af8cdbd0ae957fe3c05b5e7426ecc3b9a986f20da2695e66aa078a9  /etc/systemd/network/05-r124-wan-unmanaged.network
+2a43c79e9a6824e191a90d2eee7e71e63fcf3483b24978bed4be82698ddf0251  /etc/dracut.conf.d/96-yofc-r125-network-scope.conf
+Created symlink '/etc/systemd/system/NetworkManager.service.wants/kura-management-nm-firewall-boot.service' → '/usr/lib/systemd/system/kura-management-nm-firewall-boot.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/kura-management-agent-v2.service' → '/usr/lib/systemd/system/kura-management-agent-v2.service'.
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-management-nm-writer.socket' → '/usr/lib/systemd/system/kura-management-nm-writer.socket'.
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-management-nm-observer.socket' → '/usr/lib/systemd/system/kura-management-nm-observer.socket'.
+static
+enabled
+enabled
+enabled
+Both origin profiles isolated from early DHCP and vendor boot units enabled; no transaction replay
