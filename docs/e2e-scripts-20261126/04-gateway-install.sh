@@ -23,7 +23,6 @@ if [ -n "${E2E_RELEASE_PAIR:-}" ] && [ "$pair" != "$E2E_RELEASE_PAIR" ]; then
     die "网关候选包与指定的 Core/Agent 配对不同"
 fi
 ensure_httpd
-cp "$SCRIPT_DIR"/vm/gw-*.py "$SHARE_DIR/" || die "网关脚本复制失败"
 
 if [ "$(gw_kind "$gw")" = orb ]; then
     names=$(orb_list_names) || die "无法读取 OrbStack 清单"

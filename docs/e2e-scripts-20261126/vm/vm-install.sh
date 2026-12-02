@@ -29,7 +29,7 @@ apt-get install -y -qq python3 libssl3 gpsd openjdk-21-jre-headless dnsmasq-base
 say "      java $(java -version 2>&1 | head -1 | cut -d'"' -f2)"
 
 say "[2/5] download debs, verify sha256"
-install -d -m 0700 /tmp/e2e/debs /tmp/enroll
+install -d -m 0700 /tmp/e2e/debs
 packages=(kura-management-agent kura-core)
 hashes=("$AGENT_SHA" "$CORE_SHA")
 urls=("${AGENT_URL:-$FILES/kura-management-agent.deb}" "${CORE_URL:-$FILES/kura-core.deb}")
@@ -103,10 +103,14 @@ systemctl is-active --quiet kura-key-recovery.service
 say "[4/5] initialize, stop units, authorize-kura-peer, authorize-enrollment-reader"
 # 初始化与授权期间将两个服务置于停止状态。
 systemctl stop kura.service kura-management-agent-v2.service 2>/dev/null || true
-python3 "$SETUP" initialize --request-id "$(uuid)"
+initialization_id=$(uuid)
+python3 "$SETUP" initialize --request-id "$initialization_id"
 systemctl stop kura.service kura-management-agent-v2.service 2>/dev/null || true
 python3 "$SETUP" authorize-kura-peer --request-id "$(uuid)"
 python3 "$SETUP" authorize-enrollment-reader --request-id "$(uuid)"
+
+python3 "$SETUP" authorize-kura-remote-switch --request-id "$(uuid)" --initialization-id "$initialization_id"
+systemctl enable --now kura-management-agent-enrollment.socket kura-management-enrollment-reader.socket
 
 say "[5/5] enable the local agent at boot and start Kura"
 systemctl enable --now kura-management-agent-v2.service

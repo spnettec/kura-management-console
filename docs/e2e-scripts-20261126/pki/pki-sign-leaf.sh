@@ -11,6 +11,6 @@ extendedKeyUsage=clientAuth
 subjectKeyIdentifier=hash
 authorityKeyIdentifier=keyid,issuer
 EOT
-openssl x509 -req -in "gw-@@ID@@.csr" -CA client-ca.pem -CAkey client-ca.key -CAcreateserial \
+openssl x509 -req -in "gw-@@ID@@.csr" -CA client-ca.pem -CAkey client-ca.key -set_serial "0x$(openssl rand -hex 16)" \
     -out "gw-@@ID@@-leaf.pem" -days 3650 -extfile "gw-@@ID@@.ext" -sha256
 openssl x509 -in "gw-@@ID@@-leaf.pem" -noout -subject -fingerprint -sha256

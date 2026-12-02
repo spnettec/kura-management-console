@@ -13,6 +13,7 @@ Usage: e2e-api.py --root <E2E_ROOT> <action> [args...]
 Environment: CONSOLE_ORIGIN, ADMIN_USER, ADMIN_PASSWORD
 """
 import argparse
+import hashlib
 import http.cookiejar
 import json
 import os
@@ -26,7 +27,7 @@ from pathlib import Path
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--root', required=True)
-    parser.add_argument('action', choices=['login', 'register', 'list', 'get'])
+    parser.add_argument('action', choices=['login', 'register', 'list', 'get', 'observe'])
     parser.add_argument('args', nargs='*')
     options = parser.parse_args()
     root = Path(options.root)
@@ -60,13 +61,49 @@ def main():
         changed = json.loads(body).get('mustChangePassword')
         print(f'login ok: {os.environ["ADMIN_USER"]} at {origin} mustChangePassword={changed}')
     elif options.action == 'register':
-        gateway, name, leaf = options.args
+        gateway, name, leaf, *receipts = options.args
+        if len(receipts) > 1 or (receipts and Path(receipts[0]).exists()):
+            sys.exit('expected an unused registration receipt path')
+        fingerprint = hashlib.sha256(ssl.PEM_cert_to_DER_cert(Path(leaf).read_text())).hexdigest()
         status, body = call('POST', '/api/v1/gateways',
                             {'id': gateway, 'name': name, 'clientCertificatePem': Path(leaf).read_text()}, csrf)
         if status != 201:
             sys.exit(f'register {gateway} failed: HTTP {status} {body[:300]!r}')
         record = json.loads(body)
+        if (record.get('id') != gateway or record.get('bindingGeneration') != 1 or
+                record.get('certificateSha256') != fingerprint):
+            sys.exit('registration response does not match the submitted identity')
+        if receipts:
+            status, body = call('GET', '/api/v1/gateways/' + gateway)
+            current = json.loads(body) if status == 200 else {}
+            if (current.get('id') != gateway or current.get('bindingGeneration') != 1 or
+                    current.get('certificateSha256') != fingerprint or current.get('online') is not False):
+                sys.exit('registered gateway did not match the expected offline identity before binding')
+            with Path(receipts[0]).open('x') as out:
+                json.dump({'registerStatus': 201, 'readStatus': 200, 'onlineBeforeBind': False,
+                           'receipt': {key: record[key] for key in ('id','bindingGeneration','certificateSha256')}},
+                          out, indent=2)
+                out.write('\n')
         print(f"registered {record['id']} generation={record['bindingGeneration']} certificateSha256={record['certificateSha256']}")
+    elif options.action == 'observe':
+        gateway, = options.args
+        work = root / 'gw' / gateway
+        fingerprint = json.loads((work / 'enrollment.json').read_text())['certificateSha256']
+        status, body = call('GET', '/api/v1/gateways/' + gateway)
+        current = json.loads(body) if status == 200 else {}
+        if (current.get('id') != gateway or current.get('certificateSha256') != fingerprint or
+                current.get('bindingGeneration') != 1 or current.get('online') is not True or
+                current.get('kuraAvailable') is not True):
+            sys.exit(f'{gateway}: center did not confirm the bound identity online with Kura')
+        evidence = {k: current[k] for k in ('id','certificateSha256','bindingGeneration','online','kuraAvailable')}
+        path = work / 'online.json'
+        try:
+            with path.open('x') as out:
+                json.dump(evidence, out, indent=2)
+                out.write('\n')
+        except FileExistsError:
+            if json.loads(path.read_text()) != evidence:
+                sys.exit(f'{gateway}: preserved online receipt differs from the current observation')
     else:
         status, body = call('GET', '/api/v1/gateways')
         if status != 200:

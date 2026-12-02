@@ -55,7 +55,7 @@ SHOTS="${SHOTS:-$E2E_ROOT/screenshots}"
 CHROME="${CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}"
 PKG_IMAGE="${PKG_IMAGE:-yofc-agent-packager:latest}"         # 自带 OpenSSL 3.5 的打包镜像，用于签证书
 
-for d in "$PKI_DIR" "$LOG_DIR" "$SHARE_DIR" "$SHOTS" "$E2E_ROOT/gw"; do mkdir -p "$d"; done
+mkdir -p "$PKI_DIR" "$LOG_DIR" "$SHARE_DIR" "$SHOTS" "$E2E_ROOT/gw" || exit 1
 
 step() { printf '\n\033[1;32m==> %s\033[0m\n' "$*"; }
 note() { printf '    %s\n' "$*"; }
@@ -157,7 +157,7 @@ gw_run() {
 
 # ---------------------------------------------------------------- OpenSSL（在 Linux 容器里做，避免 macOS LibreSSL 的显式参数编码）
 # openssl_box <脚本文件>：脚本在 /work 下执行，/work 即 $PKI_DIR
-openssl_box() { docker run --rm --platform linux/arm64 -v "$PKI_DIR:/work" -w /work --entrypoint bash "$PKG_IMAGE" "$1"; }
+openssl_box() { docker run --rm --network none --platform linux/arm64 -v "$PKI_DIR:/work" -w /work --entrypoint bash "$PKG_IMAGE" "$1"; }
 
 # ---------------------------------------------------------------- 控制台 REST
 api() { python3 -B "$SCRIPT_DIR/e2e-api.py" --root "$E2E_ROOT" "$@"; }

@@ -6,7 +6,10 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import uuid
+import time
 
+from enrollment_evidence import check_cohort, leaf_identity
 from gateway_status import GATEWAYS, online_gateways
 from stage_packages import PACKAGE_KEYS, digest, publish
 
@@ -18,6 +21,43 @@ class ReleaseEvidenceTest(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
+
+    def enrollment_fixture(self, shared_key=False):
+        def openssl(*args):
+            subprocess.run(['openssl', *args], cwd=self.root, check=True, capture_output=True)
+        pki = self.root / 'pki'
+        pki.mkdir()
+        ca = pki / 'client-ca.pem'
+        openssl('req','-new','-x509','-newkey','ec','-pkeyopt','ec_paramgen_curve:P-256',
+                '-nodes','-keyout','ca.key','-out',ca,'-subj','/CN=Evidence Test CA',
+                '-addext','basicConstraints=critical,CA:TRUE','-days','2')
+        (self.root/'extensions').write_text('basicConstraints=critical,CA:FALSE\nextendedKeyUsage=clientAuth\n')
+        rows = []
+        for gw in GATEWAYS:
+            work = self.root / 'gw' / gw
+            work.mkdir(parents=True)
+            key = self.root / ('shared.key' if shared_key else gw + '.key')
+            if not key.exists():
+                openssl('genpkey','-algorithm','EC','-pkeyopt','ec_paramgen_curve:P-256','-out',key)
+            openssl('req','-new','-key',key,'-subj','/CN='+gw,'-out',work/'gateway.csr')
+            openssl('x509','-req','-in',work/'gateway.csr','-CA',ca,'-CAkey','ca.key',
+                    '-CAcreateserial','-days','1','-extfile','extensions','-out',work/'leaf.pem')
+            (work/'request-id').write_text(str(uuid.uuid4()))
+            request, spki, cert = leaf_identity(work, gw, ca)
+            record = dict(id=gw, bindingGeneration=1, certificateSha256=cert)
+            (work/'registration.json').write_text(json.dumps(dict(registerStatus=201,readStatus=200,
+                                                                  onlineBeforeBind=False,receipt=record)))
+            (work/'online.json').write_text(json.dumps(dict(record,online=True,kuraAvailable=True)))
+            bind = 'Identity accepted locally (request / staged material SHA256 / client certificate SHA256) · ' + ' · '.join([request,'a'*64,cert])
+            (work/'bind.txt').write_text(bind)
+            (work/'enrollment.json').write_text(json.dumps(dict(verifiedAt=int(time.time()),gateway=gw,
+                requestId=request,spkiSha256=spki,certificateSha256=cert)))
+            rows.append(['00:00:00','OK','enroll-'+gw,'Kura CSR '+request+' · '+bind])
+        return rows
+
+    def test_certificate_cohort_rejects_shared_key_with_distinct_valid_leaves(self):
+        rows = self.enrollment_fixture(shared_key=True)
+        self.assertTrue(any('same request, key or leaf' in e for e in check_cohort(self.root, GATEWAYS, rows)))
 
     def test_staging_tracks_content_and_reuses_identical_bytes(self):
         packages = self.root / 'packages'
@@ -128,6 +168,10 @@ class ReleaseEvidenceTest(unittest.TestCase):
         receipt = 'PACKAGE-SET ' + ' '.join(hashes)
         for gw in GATEWAYS:
             (logs / f'install-{gw}.log').write_text(f'PACKAGE-PAIR core={core} agent={agent}\n{receipt}\n')
+        check(1)  # Installation alone cannot certify current enrollment.
+        for row in self.enrollment_fixture():
+            text = ledger.read_text().replace(row[2] + '\tdone', row[2] + '\t' + row[3])
+            ledger.write_text(text)
         check(0)
         pin.unlink()
         check(1)

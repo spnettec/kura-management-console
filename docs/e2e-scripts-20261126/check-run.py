@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 
 from stage_packages import PACKAGE_KEYS, manifest_hashes
+from enrollment_evidence import check_cohort
 from gateway_status import GATEWAYS, online_gateways
 
 SUSPICIOUS = re.compile(
@@ -130,6 +131,9 @@ def main():
         parser.error('发行清单和组件条目必须为 JSON 对象')
     pair_errors, pair_status = check_package_receipts(run, steps, manifest)
     six_errors, six_status = check_six_packages(run, steps, manifest)
+    require_enrollment = (run / 'release-packages.txt').exists() or any(
+        len(row) == 4 and row[2].startswith('enroll-') and row[3].startswith('Kura CSR ') for row in steps)
+    enrollment_errors = check_cohort(run, GATEWAYS, steps) if require_enrollment else []
     if manifest is not None and manifest.get('failed', 0) != 0:
         pair_errors.append('指定发行清单记录了构建失败')
     # 供手册引用：错误、警告逐条列出；警告再按文本汇总（只数 logs/ 里的，transcript 是它们的回显）
@@ -150,6 +154,9 @@ def main():
     if six_status:
         lines.append(f'- 六组件核对：{six_status}')
     lines.extend(f'- {message}' for message in six_errors)
+    if require_enrollment:
+        lines.append('- 方案 A 登记核对：' + ('未通过' if enrollment_errors else '四个独立 CSR、证书、绑定回执和在线身份均已核对'))
+        lines.extend(f'- {message}' for message in enrollment_errors)
     if missing:
         lines.append('- 缺少成功步骤：' + ', '.join(missing))
     if manifest:
@@ -173,7 +180,7 @@ def main():
     for hit in warns:
         print('  W', hit)
     print(f'wrote {run / "RESULT.md"}')
-    return 0 if not failed and not missing and not pair_errors and not six_errors and len(online) == len(GATEWAYS) and passed_banner else 1
+    return 0 if not failed and not missing and not pair_errors and not six_errors and not enrollment_errors and len(online) == len(GATEWAYS) and passed_banner else 1
 
 
 if __name__ == '__main__':
