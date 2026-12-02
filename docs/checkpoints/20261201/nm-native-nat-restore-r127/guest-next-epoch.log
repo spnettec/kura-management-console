@@ -1,0 +1,71 @@
+/var/lib/kura-management-nm-writer/nm-ownership/8bb43147-4c86-47ed-9205-ae7fcf3ca30d.lease.json: OK
+/var/lib/kura-management-nm-writer/nm/nat-confirmed.json: OK
+/var/lib/kura-management-nm-writer/nm/history/a5fb502d-13d2-4c91-a2b0-0eb362bce589.receipt.json: OK
+/var/lib/kura-management-nm-writer/nm/history/052f8f6d-946c-48a8-a3fa-f6a178eda1c9.receipt.json: OK
+/usr/bin/yofc-management-agent: OK
+Id=kura-networking-shared-firewall-boot.service
+ActiveState=active
+SubState=exited
+MainPID=0
+Result=success
+ExecMainStartTimestampMonotonic=5024715
+ExecMainStatus=0
+Id=kura-management-nm-firewall-boot.service
+ActiveState=active
+SubState=exited
+MainPID=0
+Result=success
+ExecMainStartTimestampMonotonic=6440179
+ExecMainStatus=0
+Id=NetworkManager.service
+ActiveState=active
+SubState=running
+MainPID=1188
+Result=success
+ExecMainStartTimestampMonotonic=8446337
+ExecMainStatus=0
+Id=kura-management-agent-v2.service
+ActiveState=active
+SubState=running
+MainPID=1416
+Result=success
+ExecMainStartTimestampMonotonic=9354682
+ExecMainStatus=0
+Id=kura.service
+ActiveState=active
+SubState=running
+MainPID=1885
+Result=success
+ExecMainStartTimestampMonotonic=10830000
+ExecMainStatus=0
+Id=kura-management-nm-writer.socket
+ActiveState=active
+SubState=listening
+Result=success
+Dec 02 11:55:58 yofc-nm-native-nat-r124-20261202 systemd[1]: Starting kura-networking-shared-firewall-boot.service - Publish the original Networking firewall baseline for native boot...
+Dec 02 11:55:59 yofc-nm-native-nat-r124-20261202 yofc-management-agent[742]: {"baselineSha256":"f058923b3b1156ebc2d497dfa0da856772c118c5d0c7e142a8ef54b575f4b8f3","bootId":"1699fef7-e7a4-4b64-a23b-147677847235","state":"PUBLISHED"}
+Dec 02 11:55:59 yofc-nm-native-nat-r124-20261202 systemd[1]: Finished kura-networking-shared-firewall-boot.service - Publish the original Networking firewall baseline for native boot.
+Dec 02 11:55:59 yofc-nm-native-nat-r124-20261202 systemd[1]: Starting kura-management-nm-firewall-boot.service - Restore the original commissioned Kura NetworkManager firewall...
+Dec 02 11:56:01 yofc-nm-native-nat-r124-20261202 yofc-management-agent[1162]: {"bootId":"1699fef7-e7a4-4b64-a23b-147677847235","bootReceiptSha256":"1d5ee96bb8368f2c832b9b1ec206be98c8d3af0ff551033e334a3fcc2129755c","revision":1,"sourceDigest":"46b65df3d317802cf576f931960f56891a80f9ebb3ec44d7d399c937756f84db","state":"REBOUND"}
+Dec 02 11:56:01 yofc-nm-native-nat-r124-20261202 systemd[1]: Finished kura-management-nm-firewall-boot.service - Restore the original commissioned Kura NetworkManager firewall.
+Dec 02 11:56:01 yofc-nm-native-nat-r124-20261202 systemd[1]: Starting kura.service - Kura...
+Dec 02 11:56:02 yofc-nm-native-nat-r124-20261202 setpriv[1250]: {"bootId":"1699fef7-e7a4-4b64-a23b-147677847235","state":"REBOUND"}
+Dec 02 11:56:03 yofc-nm-native-nat-r124-20261202 python3[1490]: Kura su PAM policy check-installed accepted.
+Dec 02 11:56:04 yofc-nm-native-nat-r124-20261202 systemd[1]: Started kura.service - Kura.
+/proc/1416/exe: OK
+Uid:	995	995	995	995
+CapEff:	0000000000000000
+NoNewPrivs:	1
+{"baselineSha256":"f058923b3b1156ebc2d497dfa0da856772c118c5d0c7e142a8ef54b575f4b8f3","bootId":"1699fef7-e7a4-4b64-a23b-147677847235","state":"PUBLISHED","wireSha256":"0d14c0e009bcb18ea73c4045f8d81dcbb2eb03844dd6c6a3b0c46fb2929266ce"}
+{"intentSha256":"8d8ecd791c99eb62df482600c847570e6ef2700a7713e5105738b62f837cb972","originalBootId":"1699fef7-e7a4-4b64-a23b-147677847235","pendingIntentRetained":false,"receiptSha256":"1d5ee96bb8368f2c832b9b1ec206be98c8d3af0ff551033e334a3fcc2129755c","revision":1,"schemaVersion":1,"state":"RESTORED"}
+{"bootId":"1699fef7-e7a4-4b64-a23b-147677847235","state":"REBOUND"}
+{"bootId":"1699fef7-e7a4-4b64-a23b-147677847235","state":"REBOUND"}
+Original LAN .12 and WAN .10 profiles are active, IPv4 forwarding 1
+Exact original NAT table semantics restored
+{"generation": 3, "nativeFamilySha256": {"ipv4": "b9edab18105f709b459658ade9d7fac97ee9e1ecad597f57e87949d52db87f34", "ipv6": "569664740cfffa9954e42109633d473391547797df8d94ee9a6b43e4bcb0d5bb"}, "normalizedJsonSha256": "0800be71a254541fcf9e714299b3774e54e5d18bd36c0ed2e6a2bc05317ed746", "rawSha256": "4322b0f60a2f93042d1228fa8ca6583e463cf5500814160c77ec7c17877930e7", "rows": {"chain": 59, "rule": 161, "table": 7}}
+{"bootId":"1699fef7-e7a4-4b64-a23b-147677847235","revision":1,"state":"ALREADY_REBOUND"}
+{"generation": 3, "nativeFamilySha256": {"ipv4": "b9edab18105f709b459658ade9d7fac97ee9e1ecad597f57e87949d52db87f34", "ipv6": "569664740cfffa9954e42109633d473391547797df8d94ee9a6b43e4bcb0d5bb"}, "normalizedJsonSha256": "0800be71a254541fcf9e714299b3774e54e5d18bd36c0ed2e6a2bc05317ed746", "rawSha256": "b759b191fec1f331cc286e008d9e18a8fc2ccd332c6c9286c149b033e97baa6d", "rows": {"chain": 59, "rule": 161, "table": 7}}
+Repeated restore did not change the actual kernel generation or canonical state
+/var/lib/kura-management-nm-writer/firewall/networking-baseline/1699fef7-e7a4-4b64-a23b-147677847235.receipt.json: OK
+/var/lib/kura-management-nm-writer/firewall/boot-restore/1699fef7-e7a4-4b64-a23b-147677847235.receipt.json: OK
+/var/lib/kura-management-nm-writer/firewall/boot-restore/1699fef7-e7a4-4b64-a23b-147677847235.rebind.json: OK

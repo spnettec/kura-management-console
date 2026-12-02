@@ -1,0 +1,31 @@
+/var/lib/kura-management-nm-writer/nm-ownership/8bb43147-4c86-47ed-9205-ae7fcf3ca30d.lease.json: OK
+/var/lib/kura-management-nm-writer/nm/nat-confirmed.json: OK
+/var/lib/kura-management-nm-writer/nm/history/a5fb502d-13d2-4c91-a2b0-0eb362bce589.receipt.json: OK
+/var/lib/kura-management-nm-writer/nm/history/052f8f6d-946c-48a8-a3fa-f6a178eda1c9.receipt.json: OK
+agent.deb: OK
+observer.deb: OK
+Failed to add match 'a4a51666-08e2-428c-8ef9-7aaf5556aadd': Invalid argument
+Id=kura.service
+ActiveState=active
+MainPID=1871
+ControlPID=0
+Result=success
+
+Id=kura-management-agent-v2.service
+ActiveState=active
+MainPID=1454
+ControlPID=0
+Result=success
+Id=kura.service
+ActiveState=inactive
+MainPID=0
+ControlPID=0
+Result=success
+Id=kura-management-agent-v2.service
+ActiveState=inactive
+MainPID=0
+ControlPID=0
+Result=success
+Incoming package prior mode 0:0:644
+Original initialization f6591654-bb8f-49a4-9ce1-71fad1deff7a, reviewed maintenance operation e5bd3647-e566-4608-b355-007e09531726, incoming 0.1.0~r126.1.edbe152-1
+Native agent setup refused: Unexpected native package data or control payload

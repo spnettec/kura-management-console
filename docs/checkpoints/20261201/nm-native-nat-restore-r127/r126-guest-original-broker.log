@@ -1,0 +1,20 @@
+/var/lib/kura-management-nm-writer/nm-ownership/8bb43147-4c86-47ed-9205-ae7fcf3ca30d.lease.json: OK
+/var/lib/kura-management-nm-writer/nm/nat-confirmed.json: OK
+/var/lib/kura-management-nm-writer/nm/history/a5fb502d-13d2-4c91-a2b0-0eb362bce589.receipt.json: OK
+/var/lib/kura-management-nm-writer/nm/history/052f8f6d-946c-48a8-a3fa-f6a178eda1c9.receipt.json: OK
+kura-management-agent	0.1.0~r123.1.94aeae8-1
+kura-management-nm-observer	0.1.0~r123.1.94aeae8-1
+ActiveState=active
+SubState=listening
+UnitFileState=enabled
+Listen=/run/kura-management-nm-writer.sock (Stream)
+NConnections=0
+NAccepted=0
+/run/kura-management-nm-writer.sock 0:983:660
+Old registered read-only owner review UNSUPPORTED
+ActiveState=active
+NConnections=0
+NAccepted=1
+Dec 02 11:48:32 yofc-nm-native-nat-r124-20261202 systemd[1]: Starting kura-management-nm-writer@0-1-1478_710-995.service - Execute authorized native NetworkManager transactions (PID 1478/UID 995)...
+Dec 02 11:48:32 yofc-nm-native-nat-r124-20261202 systemd[1]: Started kura-management-nm-writer@0-1-1478_710-995.service - Execute authorized native NetworkManager transactions (PID 1478/UID 995).
+Dec 02 11:48:32 yofc-nm-native-nat-r124-20261202 systemd[1]: kura-management-nm-writer@0-1-1478_710-995.service: Deactivated successfully.

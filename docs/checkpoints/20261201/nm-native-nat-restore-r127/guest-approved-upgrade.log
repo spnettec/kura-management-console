@@ -1,0 +1,40 @@
+/var/lib/kura-management-nm-writer/nm-ownership/8bb43147-4c86-47ed-9205-ae7fcf3ca30d.lease.json: OK
+/var/lib/kura-management-nm-writer/nm/nat-confirmed.json: OK
+/var/lib/kura-management-nm-writer/nm/history/a5fb502d-13d2-4c91-a2b0-0eb362bce589.receipt.json: OK
+/var/lib/kura-management-nm-writer/nm/history/052f8f6d-946c-48a8-a3fa-f6a178eda1c9.receipt.json: OK
+agent.deb: OK
+observer.deb: OK
+runtime_setup.py: OK
+setup.py: OK
+Id=kura.service
+ActiveState=active
+MainPID=2066
+ControlPID=0
+Result=success
+
+Id=kura-management-agent-v2.service
+ActiveState=active
+MainPID=1389
+ControlPID=0
+Result=success
+Original initialization f6591654-bb8f-49a4-9ce1-71fad1deff7a, original maintenance request e5bd3647-e566-4608-b355-007e09531726, verified incoming 0.1.0~r127.1.72692b2-1
+{'schemaVersion': 1, 'requestId': 'e5bd3647-e566-4608-b355-007e09531726', 'state': 'UNKNOWN', 'replayed': False}
+(Reading database… 154814 files and directories currently installed.)
+Preparing to unpack ./agent.deb…
+Unpacking kura-management-agent (0.1.0~r127.1.72692b2-1) over (0.1.0~r123.1.94aeae8-1)…
+Preparing to unpack ./observer.deb…
+Unpacking kura-management-nm-observer (0.1.0~r127.1.72692b2-1) over (0.1.0~r123.1.94aeae8-1)…
+Setting up kura-management-agent (0.1.0~r127.1.72692b2-1)…
+Original native source pair published; state and initialization retained, units remain stopped.
+Setting up kura-management-nm-observer (0.1.0~r127.1.72692b2-1)…
+{'state': 'APPLIED', 'requestId': 'e5bd3647-e566-4608-b355-007e09531726', 'unitStarted': False}
+enabled
+enabled
+enabled
+enabled
+enabled
+820f89da3997060498eca7fb26abc0e1b592bd939f1eab5ff3f6a9af4636b285  /usr/bin/yofc-management-agent
+/var/lib/kura-management-nm-writer/nm-ownership/8bb43147-4c86-47ed-9205-ae7fcf3ca30d.lease.json: OK
+/var/lib/kura-management-nm-writer/nm/nat-confirmed.json: OK
+/var/lib/kura-management-nm-writer/nm/history/a5fb502d-13d2-4c91-a2b0-0eb362bce589.receipt.json: OK
+/var/lib/kura-management-nm-writer/nm/history/052f8f6d-946c-48a8-a3fa-f6a178eda1c9.receipt.json: OK

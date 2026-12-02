@@ -1,0 +1,18 @@
+/var/lib/kura-management-nm-writer/nm-ownership/8bb43147-4c86-47ed-9205-ae7fcf3ca30d.lease.json: OK
+/var/lib/kura-management-nm-writer/nm/nat-confirmed.json: OK
+/var/lib/kura-management-nm-writer/nm/history/a5fb502d-13d2-4c91-a2b0-0eb362bce589.receipt.json: OK
+/var/lib/kura-management-nm-writer/nm/history/052f8f6d-946c-48a8-a3fa-f6a178eda1c9.receipt.json: OK
+Registered writer review None CURRENT_CORE_VERIFIED
+Physical 192.0.2.12 profile c49d92c4-6345-46a1-aac7-5d0ac14d7df9 checkpoints 0
+r127-cold-successor-source {"sourceDigest": "c80fd76fa662b16a9c21dd55f911324dec71f45696154d793e547203ff77a2be", "writeEnabled": false}
+r127-cold-successor-prepare {"candidateDigest": "6d3742ebe3179497124b47b4e0fe0e9aa750e068b3a86e464847a49cf68c79b9", "operationId": "0d6e57ec-93b4-4533-9d58-924edeba585b", "state": "PREPARED", "writeEnabled": true}
+r127-cold-successor-apply {"operationId": "0d6e57ec-93b4-4533-9d58-924edeba585b", "state": "WAIT_CONFIRM"}
+Physical 192.0.2.16 profile c49d92c4-6345-46a1-aac7-5d0ac14d7df9 checkpoints 1
+r127-cold-successor-rollback {"operationId": "0d6e57ec-93b4-4533-9d58-924edeba585b", "state": "ROLLED_BACK"}
+Physical 192.0.2.12 profile c49d92c4-6345-46a1-aac7-5d0ac14d7df9 checkpoints 0
+r127-cold-successor-archive {}
+Archived post-cold real broker rollback preserved the original NAT table
+/var/lib/kura-management-nm-writer/nm-ownership/8bb43147-4c86-47ed-9205-ae7fcf3ca30d.lease.json: OK
+/var/lib/kura-management-nm-writer/nm/nat-confirmed.json: OK
+/var/lib/kura-management-nm-writer/nm/history/a5fb502d-13d2-4c91-a2b0-0eb362bce589.receipt.json: OK
+/var/lib/kura-management-nm-writer/nm/history/052f8f6d-946c-48a8-a3fa-f6a178eda1c9.receipt.json: OK
