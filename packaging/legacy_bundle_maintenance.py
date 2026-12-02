@@ -225,7 +225,12 @@ class LegacyBundleMaintenance(AgentMaintenance):
                 scope, unit = self.legacy_context()
                 if scope == record['intent']['scope'] and unit['ActiveState'] == 'active' and int(unit['MainPID']) > 0:
                     executable = self.agent.setup.root / 'proc' / unit['MainPID'] / 'exe'
-                    if os.path.samestat(executable.stat(), self.agent.setup.path(BINARY).stat()):
+                    try:
+                        running_binary = executable.stat()
+                    except (FileNotFoundError, PermissionError):
+                        # Keep the durable activation intent when the process cannot be verified.
+                        return self.legacy_view(record, scope, unit)
+                    if os.path.samestat(running_binary, self.agent.setup.path(BINARY).stat()):
                         record['activationReceipt'] = digest(start)
                         self.store.write(RECORD, record)
             return self.legacy_view(record, scope, unit)

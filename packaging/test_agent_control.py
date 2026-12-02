@@ -20,6 +20,51 @@ from setup import Setup
 
 
 class LegacyBundleTests(unittest.TestCase):
+    def test_unverifiable_running_binary_returns_original_unknown_without_restart(self):
+        for failure in (PermissionError, FileNotFoundError):
+            with self.subTest(error=failure.__name__):
+                self.check_unverifiable_running_binary(failure)
+
+    def check_unverifiable_running_binary(self, failure):
+        control = Mock(wraps=AgentControl())
+        control.setup = AgentControl().setup
+        maintenance = LegacyBundleMaintenance(control)
+        maintenance.store = Mock()
+        maintenance.store.locked.return_value = nullcontext()
+        operation, import_id = (str(uuid.uuid4()) for _ in range(2))
+        bundle = dict(gatewayId='gw', endpoint='https://center', fingerprint='1'*64,
+                      bundleSha256='2'*64)
+        binary = b'original Agent'
+        scope = {'binarySha256': hashlib.sha256(binary).hexdigest(), 'stateGid': 17}
+        lock = {'device': 7, 'inode': 41}
+        unit = dict(UnitFileState='enabled', ActiveState='inactive', MainPID='0')
+        intent = dict(scope=scope, bundle=bundle, enablement='enabled', lock=lock)
+        record = dict(schemaVersion=1, operationId=operation, intent=intent,
+                      stopReceipt=digest(intent), importIntent=bundle['bundleSha256'])
+        maintenance.store.read.side_effect = lambda *_, **__: copy.deepcopy(record)
+        maintenance.store.write.side_effect = lambda _, value: record.update(copy.deepcopy(value))
+        control.protected.return_value = binary
+        control.installed_legacy_certificate.return_value = bundle
+
+        def start(action, units):
+            self.assertEqual(record['activationIntent']['importOperationId'], import_id)
+            unit.update(ActiveState='active', MainPID='123')
+            return True
+
+        with patch.object(maintenance, 'legacy_context', side_effect=lambda: (scope, unit.copy())), \
+                patch.object(maintenance, 'original_import', return_value={
+                    'state': 'COMPLETE', 'operationId': import_id}), \
+                patch.object(maintenance, 'system_change_lock', return_value=nullcontext(lambda: lock)), \
+                patch.object(maintenance, 'command', side_effect=start) as command, \
+                patch.object(Path, 'stat', side_effect=failure):
+            result = maintenance.activate(operation)
+            self.assertEqual(result, dict(state='UNKNOWN', operationId=operation, currentStopped=False,
+                                          bundle=bundle, importOperationId=import_id))
+            self.assertNotIn('activationReceipt', record)
+            self.assertEqual(maintenance.observe(), result)
+            self.assertEqual(maintenance.activate(operation), result)
+            command.assert_called_once_with('start', ['kura-management-agent.service'])
+
     def test_indeterminate_managed_import_keeps_the_original_stop_and_is_not_dispatched_again(self):
         control = Mock(wraps=AgentControl())
         control.setup = AgentControl().setup
