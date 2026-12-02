@@ -24,6 +24,7 @@ from docker_maintenance import MaintenanceControl
 from native_packages import NativePackages
 from agent_control import AgentControl
 from agent_maintenance import AgentMaintenance
+from legacy_bundle_maintenance import LegacyBundleMaintenance, RECORD as LEGACY_BUNDLE_MAINTENANCE_RECORD
 
 DOCKER = '/usr/bin/docker'
 LABEL = 'com.yofc.console.installation'
@@ -33,6 +34,7 @@ INSTALLER_FILES={
     '/usr/lib/kura-management-console/docker_control.py','/usr/lib/kura-management-console/docker_maintenance.py','/usr/share/kura-management-console-installer/images.json',
     '/usr/lib/kura-management-console/native_packages.py','/usr/share/kura-management-console-installer/packages.json',
     '/usr/lib/kura-management-console/agent_control.py','/usr/lib/kura-management-console/agent_maintenance.py',
+    '/usr/lib/kura-management-console/legacy_bundle_maintenance.py',
     *('/usr/share/cockpit/yofc-console-setup/'+name for name in ['index.html','installer.js','native-packages.js','agent-control.js','installer.css','manifest.json'])}
 DESKTOP_FILES={'/usr/share/applications/com.yofc.KuraConsoleSetup.desktop'}
 HOST_UI_FILES={'/usr/lib/kura-management-console/host_ui.py','/usr/sbin/kura-console-host-ui',
@@ -216,6 +218,7 @@ def main():
     parser.add_argument('action', choices=['status','start','credential','containers',
         'agent-transport-inspect','agent-transport-configure','agent-transport-complete','agent-bundle-finish','agent-bundle-inspect','agent-bundle-review','agent-bundle-import','agent-legacy-csr','agent-legacy-installed','agent-legacy-review','agent-legacy-activate','agent-overview','agent-maintenance-review','agent-authorize','agent-complete','agent-status',
         'agent-maintenance-state','agent-maintenance-active','agent-maintenance-status','agent-maintenance-stop','agent-maintenance-activate',
+        'agent-bundle-maintenance','agent-bundle-maintenance-stop','agent-bundle-maintenance-finish','agent-bundle-maintenance-activate',
         'native-overview','native-operation','native-upload-prepare','native-install','native-retire','native-verify','native-finalize',
         'docker-overview','docker-operation','docker-upload-prepare','docker-import','docker-verify-import','docker-deploy','docker-status',
         'docker-maintenance-begin','docker-maintenance-stop','docker-maintenance-resume','docker-maintenance-upgrade','docker-maintenance-verify-start',
@@ -242,11 +245,21 @@ def main():
         supplied={key for key in ['operation','initialization','maintenance','review','package','instance','container','port','image','name','http_port','grpc_port','deployment'] if getattr(args,key) is not None}
         allowed=set() if args.action in ('agent-overview','agent-maintenance-review','agent-maintenance-state','agent-maintenance-active','agent-transport-inspect','agent-bundle-inspect','agent-bundle-review','agent-bundle-import','agent-legacy-csr','agent-legacy-installed','agent-legacy-review','agent-legacy-activate') else {'operation','initialization'}
         if args.action=='agent-bundle-finish':allowed={'operation'}
+        if args.action=='agent-bundle-maintenance':allowed=set()
+        if args.action=='agent-bundle-maintenance-stop':allowed={'operation','review'}
+        if args.action in ('agent-bundle-import','agent-bundle-maintenance-finish','agent-bundle-maintenance-activate'):allowed={'operation'}
         if args.action=='agent-transport-configure':allowed={'operation','initialization','port'}
         if args.action=='agent-maintenance-stop':allowed={'operation','initialization','review'}
         if args.action in ('agent-authorize','agent-complete'):allowed={'operation','initialization','maintenance'}
         if supplied!=allowed:raise RuntimeError('Fixed local native agent action arguments required')
         control=AgentControl()
+        if args.action.startswith('agent-bundle-maintenance') or args.action=='agent-bundle-import':
+            bundle=LegacyBundleMaintenance(control)
+            if args.action=='agent-bundle-maintenance':value=bundle.review()
+            elif args.action=='agent-bundle-maintenance-stop':value=bundle.stop(args.operation,args.review)
+            elif args.action=='agent-bundle-maintenance-activate':value=bundle.activate(args.operation)
+            else:value=bundle.apply_bundle(args.operation,finish=args.action=='agent-bundle-maintenance-finish')
+            print(json.dumps(value));return
         if args.action=='agent-maintenance-review':
             print(json.dumps(control.maintenance_review()));return
         if args.action.startswith('agent-maintenance-') or args.action in ('agent-authorize','agent-complete'):
@@ -264,16 +277,12 @@ def main():
             print(json.dumps(control.transport_request(args.action.removeprefix('agent-transport-'),
                   args.operation,args.initialization,args.port)));return
         if args.action in ('agent-bundle-inspect','agent-bundle-finish'):
+            if args.action=='agent-bundle-finish' and LegacyBundleMaintenance(control).store.read(
+                    LEGACY_BUNDLE_MAINTENANCE_RECORD, optional=True) is not None:
+                raise RuntimeError('Use the original managed legacy maintenance operation')
             print(json.dumps(control.recover_local_import(args.operation)));return
         if args.action=='agent-bundle-review':
             print(json.dumps(control.local_identity_bundle()));return
-        if args.action=='agent-bundle-import':
-            raw=sys.stdin.buffer.read(129)
-            if len(raw)>128:raise RuntimeError('Reviewed bundle digest required')
-            request=control.decode(raw)
-            if not isinstance(request,dict) or set(request)!={'bundleSha256'} or not isinstance(request['bundleSha256'],str):
-                raise RuntimeError('Reviewed bundle digest required')
-            print(json.dumps(control.local_identity_bundle(request['bundleSha256'])));return
         if args.action in ('agent-legacy-review','agent-legacy-activate'):
             raw=sys.stdin.buffer.read(150001)
             if len(raw)>150000:raise RuntimeError('Certificate input too large')

@@ -1,6 +1,6 @@
 """Host bridge contracts; synthetic Root fixtures are not installed-host proof."""
 import copy
-from contextlib import redirect_stdout
+from contextlib import nullcontext, redirect_stdout
 import hashlib
 import json
 import io
@@ -10,20 +10,59 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 import uuid
 import agent_control as module
 from agent_control import AgentControl,FILES,SHARE,UNITS
+from agent_maintenance import digest
+from legacy_bundle_maintenance import LegacyBundleMaintenance
 from setup import Setup
 
 
 class LegacyBundleTests(unittest.TestCase):
+    def test_indeterminate_managed_import_keeps_the_original_stop_and_is_not_dispatched_again(self):
+        control = Mock(wraps=AgentControl())
+        control.setup = AgentControl().setup
+        maintenance = LegacyBundleMaintenance(control)
+        maintenance.store = Mock()
+        maintenance.store.locked.return_value = nullcontext()
+        operation, boot = (str(uuid.uuid4()) for _ in range(2))
+        bundle = dict(gatewayId='gw', endpoint='https://center', fingerprint='1'*64,
+                      caFingerprint='2'*64, bundleSha256='3'*64)
+        scope = {'stateGid': 17}
+        unit = dict(UnitFileState='enabled', ActiveState='inactive', MainPID='0')
+        lock = {'device': 7, 'inode': 41}
+        intent = dict(scope=scope, bundle=bundle, enablement='enabled', bootId=boot, lock=lock)
+        record = dict(schemaVersion=1, operationId=operation, intent=intent, stopReceipt=digest(intent))
+        maintenance.store.read.side_effect = lambda *_: copy.deepcopy(record)
+        maintenance.store.write.side_effect = lambda _, value: record.update(copy.deepcopy(value))
+
+        def lose_reply(expected=None):
+            if expected is None:
+                return bundle
+            self.assertEqual(record['importIntent'], expected)
+            raise TimeoutError('lost original agent response')
+
+        control.local_identity_bundle.side_effect = lose_reply
+        with patch.object(maintenance, 'legacy_context', return_value=(scope, unit)), \
+                patch.object(maintenance, 'original_import', return_value=None), \
+                patch.object(maintenance, 'boot_id', return_value=boot), \
+                patch.object(maintenance, 'system_change_lock', side_effect=lambda *args: nullcontext(lambda: lock)):
+            with self.assertRaisesRegex(RuntimeError, 'Original verified'):
+                maintenance.apply_bundle(str(uuid.uuid4()))
+            with self.assertRaisesRegex(TimeoutError, 'lost original agent response'):
+                maintenance.apply_bundle(operation)
+            self.assertEqual(maintenance.apply_bundle(operation)['state'], 'UNKNOWN')
+            self.assertEqual(control.local_identity_bundle.call_count, 2)
+
     def test_installer_dispatches_inspection_and_fixed_operation(self):
         import installer
         operation = str(uuid.uuid4())
         with patch.object(installer.os, 'geteuid', return_value=0), patch.object(installer, 'verify_installer_payload'), \
-                patch.object(installer, 'AgentControl') as bridge, redirect_stdout(io.StringIO()):
+                patch.object(installer, 'AgentControl') as bridge, \
+                patch.object(installer, 'LegacyBundleMaintenance') as maintenance, redirect_stdout(io.StringIO()):
             bridge.return_value.recover_local_import.return_value = {}
+            maintenance.return_value.store.read.return_value = None
             for action, args, expected in [('agent-bundle-inspect', [], None),
                                           ('agent-bundle-finish', ['--operation', operation], operation)]:
                 with patch.object(sys, 'argv', ['installer.py', action, *args]):

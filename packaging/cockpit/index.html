@@ -80,8 +80,14 @@
     <p id="bundleHelp"></p>
     <button type="button" id="bundleReview"></button>
     <p id="bundleResult" role="status"></p>
-    <label><input id="bundleConfirm" type="checkbox" disabled><span id="bundleConfirmLabel"></span></label>
+    <form id="bundleStopForm">
+      <fieldset id="bundleStopFields" disabled>
+        <label><input id="bundleConfirm" name="confirm" type="checkbox" required><span id="bundleConfirmLabel"></span></label>
+        <button type="submit" id="bundleStop"></button>
+      </fieldset>
+    </form>
     <button type="button" id="bundleImport" disabled></button>
+    <button type="button" id="bundleStart" disabled></button>
     <button type="button" id="bundleInspect"></button>
     <label><input id="finishConfirm" type="checkbox" disabled><span id="finishConfirmLabel"></span></label>
     <button type="button" id="bundleFinish" disabled></button>

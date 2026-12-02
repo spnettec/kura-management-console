@@ -65,7 +65,9 @@ class IndependentInstallerPackageTests(unittest.TestCase):
             self.assertIn('Exec=/usr/bin/python3 /usr/lib/kura-management-console/host_ui.py gui',contents)
             self.assertIn('Name[zh_CN]=YOFC 管理中心安装设置',contents)
             self.assertEqual(result['hostUiBootstrapProtocolVersion'],1)
-            self.assertEqual(len(result['criticalFiles']),20)
+            self.assertEqual(len(result['criticalFiles']),22)
+            self.assertIn('/usr/lib/kura-management-console/legacy_bundle_maintenance.py',
+                          {row['path'] for row in result['criticalFiles']})
             self.assertTrue({'usr/lib/kura-management-console/host_ui.py','usr/sbin/kura-console-host-ui',
                              'usr/share/polkit-1/actions/com.yofc.console.host-ui.policy'}<=names)
             import xml.etree.ElementTree as ET

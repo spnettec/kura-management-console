@@ -103,7 +103,16 @@
     let savedTransport=null;
     let reviewed=null;
     let reviewedBundle=null;
+    let managedBundle=null;
     let pendingImport=null;
+    const bundleLabels={
+      zh:{help:'核对网关、登记指纹和本机运行状态，再确认停机。导入完成后可单独启动 Agent。',confirm:'我已核对登记信息，同意停止当前 Agent（必选）。',stop:'确认并停止 Agent',start:'启动 Agent',
+        cannotStop:'当前状态不允许停机', remote:'远程通道',off:'关闭',on:'开启',runs:'执行记录',transactions:'事务已核定',noRuns:'无',missing:'未核定',
+        STOPPED:'原停机回执已核实',IMPORTED:'身份导入完成',IMPORT_PENDING:'导入待同号续接',ACTIVATED:'Agent 已启动',UNKNOWN:'结果未核实，请按原号核对'},
+      en:{help:'Review the gateway, registered fingerprint and local state before confirming the stop. Start the agent separately after import.',confirm:'I verified the registration and approve stopping this agent (required).',stop:'Confirm and stop agent',start:'Start agent',
+        cannotStop:'The current state does not permit a stop',remote:'Remote channel',off:'off',on:'on',runs:'Execution journal',transactions:'Transactions verified',noRuns:'empty',missing:'unverified',
+        STOPPED:'Original stop verified',IMPORTED:'Identity imported',IMPORT_PENDING:'Resume the original import',ACTIVATED:'Agent started',UNKNOWN:'Outcome unverified. Inspect the original operation.'}
+    };
     function buttons() {
       const configurable=transport?.state==='UNCONFIGURED' && transport.allStopped && !transportUnverified;
       const pending=transport?.state==='PENDING' && transport.allStopped && !transportUnverified;
@@ -113,8 +122,9 @@
       $('transportFinish').disabled=getBusy() || !pending || !$('transportConfirm').checked;
       $('finishConfirm').disabled=getBusy() || !pendingImport;
       $('bundleFinish').disabled=getBusy() || !pendingImport || !$('finishConfirm').checked;
-      $('bundleConfirm').disabled=getBusy() || !reviewedBundle;
-      $('bundleImport').disabled=getBusy() || !reviewedBundle || !$('bundleConfirm').checked;
+      $('bundleStopFields').disabled=getBusy() || !reviewedBundle?.canStop;
+      $('bundleImport').disabled=getBusy() || managedBundle?.state!=='STOPPED' || !managedBundle.currentStopped;
+      $('bundleStart').disabled=getBusy() || managedBundle?.state!=='IMPORTED' || !managedBundle.currentStopped;
       $('legacyConfirm').disabled=getBusy() || !reviewed;
       $('legacyActivate').disabled=getBusy() || !reviewed || !$('legacyConfirm').checked;
       const idle=!getBusy(),same=matching(),stopped=stoppedForMaintenance();
@@ -132,6 +142,11 @@
     }
     function render() {
       for(const id of ['transportTitle','transportHelp','transportRead','transportPortLabel','transportConfirmLabel','transportApply','transportFinish','bundleInspect','bundleFinish','finishConfirmLabel','bundleTitle','bundleHelp','bundleReview','bundleConfirmLabel','bundleImport','legacyReadInstalled','legacyEndpointLabel','legacyCaLabel','legacyCertLabel','legacyReview','legacyConfirmLabel','legacyActivate','legacyCsrTitle','legacyCsrDownload','agentTitle','agentHelp','agentRefresh','agentGrant','agentObserve','agentComplete','agentLegend','agentApproveLabel','agentStopHelp'])$(id).textContent=text(id);
+      const bundle=bundleLabels[getLanguage()];
+      $('bundleHelp').textContent=bundle.help;
+      $('bundleConfirmLabel').textContent=bundle.confirm;
+      $('bundleStop').textContent=bundle.stop;
+      $('bundleStart').textContent=bundle.start;
       $('agentResult').textContent=text(broken?'storage':current && !local()?'foreign':current && !matching()?'conflict':unsupported?'unsupported':notice);
       const details=[];
       if(current)details.push(text('identity')+': '+current.initializationId,text('source')+': '+current.sourceManifestSha256);
@@ -302,6 +317,7 @@
     for (const id of ['legacyEndpoint','legacyCa','legacyCert']) $(id).addEventListener('input',resetReview);
     $('legacyConfirm').addEventListener('change',buttons);
     function clearBundle() {
+      managedBundle=null;
       pendingImport=null;
       $('finishConfirm').checked=false;
       reviewedBundle=null;
@@ -314,8 +330,19 @@
     function showImport(record) {
       $('bundleResult').textContent=record.gatewayId+' · '+record.endpoint+' · '+record.operationId+' · '+record.state+' · SHA-256 '+record.fingerprint;
     }
+    function showManagedBundle(record) {
+      managedBundle=record;
+      const label=bundleLabels[getLanguage()];
+      if (record.state==='IMPORT_PENDING' && record.currentStopped) pendingImport=record.operationId;
+      $('bundleResult').textContent=[label[record.state],record.bundle.gatewayId,record.bundle.endpoint,
+        record.operationId,record.importOperationId,'SHA-256 '+record.bundle.fingerprint].filter(Boolean).join(' · ');
+      buttons();
+    }
     $('bundleInspect').addEventListener('click',()=>action(async()=>{
       clearBundle();
+      let value;
+      try { value=await invoke('agent-bundle-maintenance',[]); } catch { /* Read the original import receipt below. */ }
+      if (value?.active) { showManagedBundle(value.active); return; }
       const record=await invoke('agent-bundle-inspect',[]);
       if (record.state==='PENDING') pendingImport=record.operationId;
       showImport(record);
@@ -323,21 +350,45 @@
     $('bundleFinish').addEventListener('click',()=>action(async()=>{
       if (!pendingImport || !$('finishConfirm').checked) return;
       const operation=pendingImport;
+      const managed=Boolean(managedBundle);
       clearBundle();
-      showImport(await invoke('agent-bundle-finish',['--operation',operation]));
+      const value=await invoke(managed?'agent-bundle-maintenance-finish':'agent-bundle-finish',['--operation',operation]);
+      if (managed) showManagedBundle(value); else showImport(value);
     }));
     $('bundleReview').addEventListener('click',()=>action(async()=>{
       clearBundle();
-      const value=await invoke('agent-bundle-review',[]);
-      reviewedBundle=value.bundleSha256;
-      $('bundleResult').textContent=value.gatewayId+' · '+value.endpoint+' · SHA-256 '+value.fingerprint+' · CA SHA-256 '+value.caFingerprint;
+      const value=await invoke('agent-bundle-maintenance',[]);
+      if (value.active) { showManagedBundle(value.active); return; }
+      reviewedBundle=value.review;
+      const {bundle,remoteEnabled,executions,transactionsSettled,canStop}=value.review;
+      const label=bundleLabels[getLanguage()];
+      const counts=Object.entries(executions).map(([state,count])=>`${state} ${count}`).join(', ');
+      $('bundleResult').textContent=[bundle.gatewayId,bundle.endpoint,'SHA-256 '+bundle.fingerprint,
+        'CA SHA-256 '+bundle.caFingerprint,label.remote+' '+(remoteEnabled?label.on:label.off),
+        label.runs+' '+(counts||label.noRuns),transactionsSettled?label.transactions:label.missing,
+        canStop?null:label.cannotStop].filter(Boolean).join(' · ');
     }));
+    $('bundleStopForm').addEventListener('submit',event=>{
+      event.preventDefault();
+      if (!reviewedBundle?.canStop || !$('bundleConfirm').checked) return;
+      const digest=reviewedBundle.reviewSha256;
+      const operation=crypto.randomUUID();
+      action(async()=>{
+        clearBundle();
+        showManagedBundle(await invoke('agent-bundle-maintenance-stop',['--operation',operation,'--review',digest]));
+      });
+    });
     $('bundleImport').addEventListener('click',()=>action(async()=>{
-      if (!reviewedBundle || !$('bundleConfirm').checked) return;
-      const digest=reviewedBundle;
+      if (managedBundle?.state!=='STOPPED' || !managedBundle.currentStopped) return;
+      const operation=managedBundle.operationId;
       clearBundle();
-      const value=await invoke('agent-bundle-import',[],{bundleSha256:digest});
-      $('bundleResult').textContent=text('legacyInstalled')+' · '+value.gatewayId+' · SHA-256 '+value.fingerprint;
+      showManagedBundle(await invoke('agent-bundle-import',['--operation',operation]));
+    }));
+    $('bundleStart').addEventListener('click',()=>action(async()=>{
+      if (managedBundle?.state!=='IMPORTED' || !managedBundle.currentStopped) return;
+      const operation=managedBundle.operationId;
+      clearBundle();
+      showManagedBundle(await invoke('agent-bundle-maintenance-activate',['--operation',operation]));
     }));
     $('legacyReadInstalled').addEventListener('click',()=>action(async()=>{
       resetReview();

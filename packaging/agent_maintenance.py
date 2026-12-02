@@ -151,10 +151,10 @@ class AgentMaintenance:
         return self.view(record, self.scope(current), current['services'])
 
     @contextmanager
-    def system_change_lock(self, current):
+    def system_change_lock(self, current, state_path=NATIVE_STATE):
         """Exclude native writers while allowing the paired read-only inspector."""
         owner = current['nativeUid'], current['controlGid']
-        path = self.agent.setup.path(NATIVE_STATE)
+        path = self.agent.setup.path(state_path)
         directory = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
         try:
             state = os.fstat(directory)
