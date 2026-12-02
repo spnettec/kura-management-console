@@ -169,6 +169,9 @@ class AgentControl:
         endpoint = request['endpoint']
         if not isinstance(endpoint,str) or len(endpoint)>2048 or not re.fullmatch(r'https://[A-Za-z0-9.:\[\]-]+/?',endpoint):
             raise RuntimeError('HTTPS endpoint required')
+        parsed_endpoint = urlsplit(endpoint)
+        if not parsed_endpoint.hostname or parsed_endpoint.port == 0:
+            raise RuntimeError('Valid HTTPS endpoint required')
         with tempfile.TemporaryDirectory(prefix='kura-legacy-public-') as temp:
             files = {}
             for name in ('caPem','certPem'):
@@ -189,16 +192,21 @@ class AgentControl:
             if key != run('/usr/bin/openssl','req','-pubkey','-noout',data=original['csrPem'].encode()):
                 raise RuntimeError('Signed certificate differs from original CSR')
             fingerprint = hashlib.sha256(run('/usr/bin/openssl','x509','-in',files['certPem'],'-outform','DER')).hexdigest()
+            ca_fingerprint = hashlib.sha256(run('/usr/bin/openssl','x509','-in',files['caPem'],'-outform','DER')).hexdigest()
+            material = [original['csrSha256'], endpoint, ca_fingerprint, fingerprint]
+            material_sha = hashlib.sha256(json.dumps(material,separators=(',',':')).encode()).hexdigest()
             if apply:
                 if self.setup.root != Path('/'):
                     raise RuntimeError('Installed gateway required')
                 run('/usr/sbin/kura-agent-setup','activate-pending-certificate','--expected-csr-sha256',
-                    original['csrSha256'],'--endpoint',endpoint,'--ca',files['caPem'],'--cert',files['certPem'])
+                    original['csrSha256'],'--expected-material-sha256',material_sha,
+                    '--endpoint',endpoint,'--ca',files['caPem'],'--cert',files['certPem'])
                 installed = self.protected('/etc/kura-management-agent/agent.pem',modes=(0o600,),limit=65536)
                 if installed != files['certPem'].read_bytes():
                     raise RuntimeError('Installed certificate readback differs')
             return {'gatewayId':original['gatewayId'],'csrSha256':original['csrSha256'],
-                    'fingerprint':fingerprint,'endpoint':endpoint,'installed':apply}
+                    'fingerprint':fingerprint,'endpoint':endpoint,'caFingerprint':ca_fingerprint,
+                    'bundleSha256':material_sha}
 
     def verify(self):
         if self.protected(SHARE+'package-v2')!=b'kura-management-agent-v2\n':

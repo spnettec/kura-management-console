@@ -219,6 +219,7 @@ def main():
         'agent-transport-inspect','agent-transport-configure','agent-transport-complete','agent-bundle-finish','agent-bundle-inspect','agent-bundle-review','agent-bundle-import','agent-legacy-csr','agent-legacy-installed','agent-legacy-review','agent-legacy-activate','agent-overview','agent-maintenance-review','agent-authorize','agent-complete','agent-status',
         'agent-maintenance-state','agent-maintenance-active','agent-maintenance-status','agent-maintenance-stop','agent-maintenance-activate',
         'agent-bundle-maintenance','agent-bundle-maintenance-stop','agent-bundle-maintenance-finish','agent-bundle-maintenance-activate',
+        'agent-legacy-observe','agent-legacy-stop','agent-legacy-finish','agent-legacy-start',
         'native-overview','native-operation','native-upload-prepare','native-install','native-retire','native-verify','native-finalize',
         'docker-overview','docker-operation','docker-upload-prepare','docker-import','docker-verify-import','docker-deploy','docker-status',
         'docker-maintenance-begin','docker-maintenance-stop','docker-maintenance-resume','docker-maintenance-upgrade','docker-maintenance-verify-start',
@@ -243,11 +244,12 @@ def main():
     verify_installer_payload()
     if args.action.startswith('agent-'):
         supplied={key for key in ['operation','initialization','maintenance','review','package','instance','container','port','image','name','http_port','grpc_port','deployment'] if getattr(args,key) is not None}
-        allowed=set() if args.action in ('agent-overview','agent-maintenance-review','agent-maintenance-state','agent-maintenance-active','agent-transport-inspect','agent-bundle-inspect','agent-bundle-review','agent-bundle-import','agent-legacy-csr','agent-legacy-installed','agent-legacy-review','agent-legacy-activate') else {'operation','initialization'}
+        allowed=set() if args.action in ('agent-overview','agent-maintenance-review','agent-maintenance-state','agent-maintenance-active','agent-transport-inspect','agent-bundle-inspect','agent-bundle-review','agent-legacy-csr','agent-legacy-installed','agent-legacy-review','agent-legacy-observe') else {'operation','initialization'}
         if args.action=='agent-bundle-finish':allowed={'operation'}
         if args.action=='agent-bundle-maintenance':allowed=set()
-        if args.action=='agent-bundle-maintenance-stop':allowed={'operation','review'}
-        if args.action in ('agent-bundle-import','agent-bundle-maintenance-finish','agent-bundle-maintenance-activate'):allowed={'operation'}
+        if args.action in ('agent-bundle-maintenance-stop','agent-legacy-stop'):allowed={'operation','review'}
+        if args.action in ('agent-bundle-import','agent-bundle-maintenance-finish','agent-bundle-maintenance-activate',
+                           'agent-legacy-activate','agent-legacy-finish','agent-legacy-start'):allowed={'operation'}
         if args.action=='agent-transport-configure':allowed={'operation','initialization','port'}
         if args.action=='agent-maintenance-stop':allowed={'operation','initialization','review'}
         if args.action in ('agent-authorize','agent-complete'):allowed={'operation','initialization','maintenance'}
@@ -283,10 +285,20 @@ def main():
             print(json.dumps(control.recover_local_import(args.operation)));return
         if args.action=='agent-bundle-review':
             print(json.dumps(control.local_identity_bundle()));return
-        if args.action in ('agent-legacy-review','agent-legacy-activate'):
-            raw=sys.stdin.buffer.read(150001)
-            if len(raw)>150000:raise RuntimeError('Certificate input too large')
-            value=control.signed_legacy_certificate(control.decode(raw),apply=args.action=='agent-legacy-activate')
+        if args.action in ('agent-legacy-review','agent-legacy-stop','agent-legacy-activate',
+                           'agent-legacy-observe','agent-legacy-finish','agent-legacy-start'):
+            legacy=LegacyBundleMaintenance(control)
+            if args.action in ('agent-legacy-review','agent-legacy-stop','agent-legacy-activate'):
+                raw=sys.stdin.buffer.read(150001)
+                if len(raw)>150000:raise RuntimeError('Certificate input too large')
+                request=control.decode(raw)
+                if not isinstance(request,dict):raise RuntimeError('Original public certificate pair required')
+                if args.action=='agent-legacy-review':value=legacy.review(request)
+                elif args.action=='agent-legacy-stop':value=legacy.stop(args.operation,args.review,request)
+                else:value=legacy.apply_bundle(args.operation,request=request)
+            elif args.action=='agent-legacy-observe':value=legacy.observe()
+            elif args.action=='agent-legacy-finish':value=legacy.apply_bundle(args.operation,finish=True)
+            else:value=legacy.activate(args.operation)
             print(json.dumps(value));return
         if args.action=='agent-legacy-installed':
             print(json.dumps(control.installed_legacy_certificate()));return

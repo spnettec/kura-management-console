@@ -71,8 +71,18 @@
     <label><span id="legacyCaLabel"></span><input id="legacyCa" type="file" accept=".pem,.crt,.cer"></label>
     <label><span id="legacyCertLabel"></span><input id="legacyCert" type="file" accept=".pem,.crt,.cer"></label>
     <button type="button" id="legacyReview"></button>
-    <label><input id="legacyConfirm" type="checkbox" disabled><span id="legacyConfirmLabel"></span></label>
+    <form id="legacyStopForm" method="post" aria-labelledby="legacyStopLegend">
+      <fieldset id="legacyStopFields" disabled>
+        <legend id="legacyStopLegend"></legend>
+        <input id="legacyConfirm" name="confirm" type="checkbox" required>
+        <label id="legacyConfirmLabel" for="legacyConfirm"></label>
+        <button type="submit" id="legacyStop"></button>
+      </fieldset>
+    </form>
+    <button type="button" id="legacyObserve"></button>
     <button type="button" id="legacyActivate" disabled></button>
+    <button type="button" id="legacyFinish" disabled></button>
+    <button type="button" id="legacyStart" disabled></button>
     <button type="button" id="legacyReadInstalled"></button>
     <p id="legacyCsrResult" role="status"></p>
   </section>

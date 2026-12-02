@@ -54,12 +54,27 @@ class LegacyBundleMaintenance(AgentMaintenance):
                                       capture_output=True, check=True, timeout=30)
         return self.agent.decode(result.stdout)
 
-    def review(self):
+    def observe(self):
+        record = self.store.read(RECORD, optional=True)
+        return None if record is None else self.legacy_view(record, *self.legacy_context())
+
+    def review(self, request=None):
         scope, unit = self.legacy_context()
         record = self.store.read(RECORD, optional=True)
         if record is not None:
-            return {'review': None, 'active': self.legacy_view(record, scope, unit)}
-        reviewed = self.inspect_agent('review-local-bundle-maintenance')
+            active = self.legacy_view(record, scope, unit)
+            if request is not None and active['state'] == 'STOPPED':
+                if self.agent.signed_legacy_certificate(request, apply=False) != active['bundle']:
+                    raise RuntimeError('The signed material differs from the original stopped operation')
+            return {'review': None, 'active': active}
+        if request is None:
+            reviewed = self.inspect_agent('review-local-bundle-maintenance')
+        else:
+            reviewed = self.inspect_agent('review-local-csr-maintenance')
+            signed = self.agent.signed_legacy_certificate(request, apply=False)
+            if reviewed.pop('csrSha256') != signed['csrSha256']:
+                raise RuntimeError('Original CSR changed during maintenance review')
+            reviewed['bundle'] = signed
         if reviewed['scope']['scopeSha256'] != scope['scopeSha256'] or self.legacy_context() != (scope, unit):
             raise RuntimeError('Legacy gateway changed during bundle review')
         return {'review': {**reviewed, 'canStop': self.admitted(reviewed, unit),
@@ -80,7 +95,8 @@ class LegacyBundleMaintenance(AgentMaintenance):
             return None
         value = self.agent.recover_local_import()
         expected = record['intent']['bundle']
-        if any(value[key] != expected[key] for key in ('bundleSha256', 'gatewayId', 'endpoint', 'fingerprint')):
+        if any(value.get(key) != expected.get(key) for key in (
+                'bundleSha256', 'gatewayId', 'endpoint', 'fingerprint', 'csrSha256')):
             raise RuntimeError('Original agent import does not match the maintained bundle')
         return value
 
@@ -110,7 +126,7 @@ class LegacyBundleMaintenance(AgentMaintenance):
                 'currentStopped': unit['ActiveState'] == 'inactive' and unit['MainPID'] == '0',
                 'importOperationId': original['operationId'] if original is not None else None}
 
-    def stop(self, operation, reviewed):
+    def stop(self, operation, reviewed, request=None):
         self.agent.identity(operation)
         with self.store.locked():
             scope, unit = self.legacy_context()
@@ -121,7 +137,7 @@ class LegacyBundleMaintenance(AgentMaintenance):
                 return self.legacy_view(record, scope, unit)
             lock_owner = {'nativeUid': 0, 'controlGid': scope['stateGid']}
             with self.system_change_lock(lock_owner, LEGACY_STATE) as verify:
-                review = self.review()['review']
+                review = self.review(request)['review']
                 if (review is None or not review['canStop'] or reviewed != review['reviewSha256']
                         or self.legacy_context() != (scope, unit)):
                     raise RuntimeError('Review the original legacy gateway before stopping')
@@ -147,7 +163,7 @@ class LegacyBundleMaintenance(AgentMaintenance):
     def boot_id(self):
         return self.agent.identity(self.agent.setup.path('/proc/sys/kernel/random/boot_id').read_text().strip())
 
-    def apply_bundle(self, operation, finish=False):
+    def apply_bundle(self, operation, finish=False, request=None):
         self.agent.identity(operation)
         with self.store.locked():
             scope, unit = self.legacy_context()
@@ -167,11 +183,18 @@ class LegacyBundleMaintenance(AgentMaintenance):
                     if record['intent']['bootId'] != self.boot_id():
                         raise RuntimeError('Original legacy maintenance boot is required before first import')
                     original = record['intent']['bundle']
-                    if self.original_import(record) is not None or self.agent.local_identity_bundle() != original:
+                    if ('csrSha256' in original) != (request is not None):
+                        raise RuntimeError('Original legacy identity material type required')
+                    reviewed = (self.agent.local_identity_bundle() if request is None else
+                                self.agent.signed_legacy_certificate(request, apply=False))
+                    if self.original_import(record) is not None or reviewed != original:
                         raise RuntimeError('The reviewed legacy bundle or original import state changed')
                     record['importIntent'] = original['bundleSha256']
                     self.store.write(RECORD, record)
-                    self.agent.local_identity_bundle(record['importIntent'])
+                    if request is None:
+                        self.agent.local_identity_bundle(record['importIntent'])
+                    else:
+                        self.agent.signed_legacy_certificate(request, apply=True)
                 verify()
             return self.legacy_view(record, *self.legacy_context())
 

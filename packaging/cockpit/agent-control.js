@@ -102,6 +102,7 @@
     let transportUnverified=false;
     let savedTransport=null;
     let reviewed=null;
+    let managedCsr=null;
     let reviewedBundle=null;
     let managedBundle=null;
     let pendingImport=null;
@@ -112,6 +113,12 @@
       en:{help:'Review the gateway, registered fingerprint and local state before confirming the stop. Start the agent separately after import.',confirm:'I verified the registration and approve stopping this agent (required).',stop:'Confirm and stop agent',start:'Start agent',
         cannotStop:'The current state does not permit a stop',remote:'Remote channel',off:'off',on:'on',runs:'Execution journal',transactions:'Transactions verified',noRuns:'empty',missing:'unverified',stopChanged:'The current stopped state could not be verified',
         STOPPED:'Original stop verified',IMPORTED:'Identity imported',IMPORT_PENDING:'Resume the original import',ACTIVATED:'Agent started',UNKNOWN:'Outcome unverified. Inspect the original operation.'}
+    };
+    const csrLabels={
+      zh:{legend:'确认维护停机',confirm:'我已核对登记指纹，同意停止当前 Agent（必选）。',stop:'确认并停止 Agent',
+        observe:'读取原维护记录',apply:'导入签回证书',finish:'续接原导入',start:'启动 Agent',none:'当前没有历史 CSR 维护记录。'},
+      en:{legend:'Confirm the maintenance stop',confirm:'I verified the registered fingerprint and approve stopping this agent (required).',stop:'Confirm and stop agent',
+        observe:'Read original maintenance',apply:'Import signed certificate',finish:'Finish original import',start:'Start agent',none:'There is no original CSR maintenance record.'}
     };
     function buttons() {
       const configurable=transport?.state==='UNCONFIGURED' && transport.allStopped && !transportUnverified;
@@ -125,8 +132,10 @@
       $('bundleStopFields').disabled=getBusy() || !reviewedBundle?.canStop;
       $('bundleImport').disabled=getBusy() || managedBundle?.state!=='STOPPED' || !managedBundle.currentStopped;
       $('bundleStart').disabled=getBusy() || managedBundle?.state!=='IMPORTED' || !managedBundle.currentStopped;
-      $('legacyConfirm').disabled=getBusy() || !reviewed;
-      $('legacyActivate').disabled=getBusy() || !reviewed || !$('legacyConfirm').checked;
+      $('legacyStopFields').disabled=getBusy() || !reviewed?.canStop || Boolean(managedCsr);
+      $('legacyActivate').disabled=getBusy() || !reviewed || managedCsr?.state!=='STOPPED' || !managedCsr.currentStopped;
+      $('legacyFinish').disabled=getBusy() || managedCsr?.state!=='IMPORT_PENDING' || !managedCsr.currentStopped;
+      $('legacyStart').disabled=getBusy() || managedCsr?.state!=='IMPORTED' || !managedCsr.currentStopped;
       const idle=!getBusy(),same=matching(),stopped=stoppedForMaintenance();
       const canGrant=idle && !broken && !unsupported && !saved && same && current.permission==='NONE' && current.readiness==='READY' && stopped;
       $('agentRefresh').disabled=!idle;
@@ -147,6 +156,9 @@
       $('bundleConfirmLabel').textContent=bundle.confirm;
       $('bundleStop').textContent=bundle.stop;
       $('bundleStart').textContent=bundle.start;
+      const csr=csrLabels[getLanguage()];
+      for (const [element,key] of Object.entries({legacyStopLegend:'legend',legacyConfirmLabel:'confirm',legacyStop:'stop',
+        legacyObserve:'observe',legacyActivate:'apply',legacyFinish:'finish',legacyStart:'start'})) $(element).textContent=csr[key];
       $('agentResult').textContent=text(broken?'storage':current && !local()?'foreign':current && !matching()?'conflict':unsupported?'unsupported':notice);
       const details=[];
       if(current)details.push(text('identity')+': '+current.initializationId,text('source')+': '+current.sourceManifestSha256);
@@ -330,14 +342,26 @@
     function showImport(record) {
       $('bundleResult').textContent=record.gatewayId+' · '+record.endpoint+' · '+record.operationId+' · '+record.state+' · SHA-256 '+record.fingerprint;
     }
-    function showManagedBundle(record) {
-      managedBundle=record;
+    function describeLegacyRecord(record) {
       const label=bundleLabels[getLanguage()];
-      if (record.state==='IMPORT_PENDING' && record.currentStopped) pendingImport=record.operationId;
       const stopChanged=['STOPPED','IMPORT_PENDING','IMPORTED'].includes(record.state) && !record.currentStopped;
-      $('bundleResult').textContent=[label[record.state],record.bundle.gatewayId,record.bundle.endpoint,
-        record.operationId,record.importOperationId,'SHA-256 '+record.bundle.fingerprint,
-        stopChanged?label.stopChanged:null].filter(Boolean).join(' · ');
+      return [label[record.state],record.bundle.gatewayId,record.bundle.endpoint,record.operationId,
+        record.importOperationId,'SHA-256 '+record.bundle.fingerprint,stopChanged?label.stopChanged:null].filter(Boolean).join(' · ');
+    }
+    function describeLegacyReview({bundle,remoteEnabled,executions,transactionsSettled,canStop}) {
+      const label=bundleLabels[getLanguage()];
+      const counts=executions===null?label.missing:
+        Object.entries(executions).map(([state,count])=>`${state} ${count}`).join(', ')||label.noRuns;
+      return [bundle.gatewayId,bundle.endpoint,'SHA-256 '+bundle.fingerprint,
+        'CA SHA-256 '+bundle.caFingerprint,label.remote+' '+(remoteEnabled===null?label.missing:remoteEnabled?label.on:label.off),
+        label.runs+' '+counts,transactionsSettled?label.transactions:label.missing,
+        canStop?null:label.cannotStop].filter(Boolean).join(' · ');
+    }
+    function showManagedBundle(record) {
+      if (record.bundle.csrSha256) { showManagedCsr(record); return; }
+      managedBundle=record;
+      if (record.state==='IMPORT_PENDING' && record.currentStopped) pendingImport=record.operationId;
+      $('bundleResult').textContent=describeLegacyRecord(record);
       buttons();
     }
     $('bundleInspect').addEventListener('click',()=>action(async()=>{
@@ -362,14 +386,7 @@
       const value=await invoke('agent-bundle-maintenance',[]);
       if (value.active) { showManagedBundle(value.active); return; }
       reviewedBundle=value.review;
-      const {bundle,remoteEnabled,executions,transactionsSettled,canStop}=value.review;
-      const label=bundleLabels[getLanguage()];
-      const counts=executions===null?label.missing:
-        Object.entries(executions).map(([state,count])=>`${state} ${count}`).join(', ')||label.noRuns;
-      $('bundleResult').textContent=[bundle.gatewayId,bundle.endpoint,'SHA-256 '+bundle.fingerprint,
-        'CA SHA-256 '+bundle.caFingerprint,label.remote+' '+(remoteEnabled===null?label.missing:remoteEnabled?label.on:label.off),
-        label.runs+' '+counts,transactionsSettled?label.transactions:label.missing,
-        canStop?null:label.cannotStop].filter(Boolean).join(' · ');
+      $('bundleResult').textContent=describeLegacyReview(value.review);
     }));
     $('bundleStopForm').addEventListener('submit',event=>{
       event.preventDefault();
@@ -398,6 +415,11 @@
       const value=await invoke('agent-legacy-installed',[]);
       $('legacyCsrResult').textContent=value.gatewayId+' · '+value.endpoint+' · SHA-256 '+value.fingerprint;
     }));
+    function showManagedCsr(record) {
+      managedCsr=record?.bundle.csrSha256?record:null;
+      $('legacyCsrResult').textContent=managedCsr?describeLegacyRecord(record):csrLabels[getLanguage()].none;
+      buttons();
+    }
     $('legacyReview').addEventListener('click',()=>action(async()=>{
       resetReview();
       const original=await invoke('agent-legacy-csr',[]);
@@ -406,15 +428,45 @@
       const payload={endpoint:$('legacyEndpoint').value.trim(),csrSha256:original.csrSha256,
         caPem:await ca.text(),certPem:await cert.text()};
       const value=await invoke('agent-legacy-review',[],payload);
-      reviewed=payload;
-      $('legacyCsrResult').textContent=value.gatewayId+' · '+value.endpoint+' · SHA-256 '+value.fingerprint;
+      if (value.active) {
+        if (value.active.state==='STOPPED' && value.active.bundle.csrSha256) reviewed={payload};
+        showManagedCsr(value.active);
+        return;
+      }
+      const {canStop,reviewSha256}=value.review;
+      reviewed={payload,canStop,reviewSha256};
+      $('legacyCsrResult').textContent=describeLegacyReview(value.review);
+    }));
+    $('legacyStopForm').addEventListener('submit',event=>{
+      event.preventDefault();
+      if (!reviewed?.canStop || managedCsr || !$('legacyConfirm').checked) return;
+      const {payload,reviewSha256}=reviewed;
+      const operation=crypto.randomUUID();
+      action(async()=>{
+        resetReview();
+        const record=await invoke('agent-legacy-stop',['--operation',operation,'--review',reviewSha256],payload);
+        if (record.state==='STOPPED') reviewed={payload};
+        showManagedCsr(record);
+      });
+    });
+    $('legacyObserve').addEventListener('click',()=>action(async()=>{
+      resetReview();
+      showManagedCsr(await invoke('agent-legacy-observe',[]));
     }));
     $('legacyActivate').addEventListener('click',()=>action(async()=>{
-      if (!reviewed || !$('legacyConfirm').checked) return;
-      const payload=reviewed;
+      if (!reviewed || managedCsr?.state!=='STOPPED' || !managedCsr.currentStopped) return;
+      const {payload}=reviewed;
+      const {operationId}=managedCsr;
       resetReview();
-      const value=await invoke('agent-legacy-activate',[],payload);
-      $('legacyCsrResult').textContent=text('legacyInstalled')+' · '+value.gatewayId+' · SHA-256 '+value.fingerprint;
+      showManagedCsr(await invoke('agent-legacy-activate',['--operation',operationId],payload));
+    }));
+    $('legacyFinish').addEventListener('click',()=>action(async()=>{
+      if (managedCsr?.state!=='IMPORT_PENDING' || !managedCsr.currentStopped) return;
+      showManagedCsr(await invoke('agent-legacy-finish',['--operation',managedCsr.operationId]));
+    }));
+    $('legacyStart').addEventListener('click',()=>action(async()=>{
+      if (managedCsr?.state!=='IMPORTED' || !managedCsr.currentStopped) return;
+      showManagedCsr(await invoke('agent-legacy-start',['--operation',managedCsr.operationId]));
     }));
     $('legacyCsrDownload').addEventListener('click',()=>action(async()=>{
       resetReview();
