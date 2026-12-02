@@ -4827,3 +4827,5 @@ R80 对 R4 留存的中心原响应、React 导出、GWT APPLIED 及两代 mTLS 
 R81 核对 R70 图形原号补全并修复已登记身份快照不符时先写私有索引的问题。五个实进程中断点按原号恢复 READY，远程保持 OFF。3/12。[R81 证据](../20261201/switch-index-r81/README.md)
 
 R82 实现独立端口的 Cockpit 配置及原号续接，ARM64 包载荷与浏览器交互测试通过，实际新端口 mTLS 待验。3/12。[R82 回执](../20261201/transport-r82/README.md)
+
+R83 在独立 Debian 13 ARM64 网关正式安装 R82，实际 Cockpit 配置同一主机的新端口，正式 Agent mTLS 上线，原登记地址、身份回执、证书和代际均一致。3/12。[R83 联合验收](../20261201/transport-live-r83/README.md)
