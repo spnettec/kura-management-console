@@ -1,0 +1,44 @@
+/opt/eclipse/kura/siblings/deployment/4s/org.eclipse.kura.core.deployment-2.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/siblings/deployment/5s/org.eclipse.kura.hook.file.move.provider-2.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/siblings/cloud/4s/org.eclipse.kura.cloudconnection.kapua.mqtt.provider-3.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/siblings/management-ui/6s/org.eclipse.kura.web2_3.0.0-SNAPSHOT.jar: OK
+kura-cloud	3.0.0+api2~git20261202003829.3fe51ee-1	installed
+kura-core	6.0.0+api2~git20261202004408.4322e80-1	installed
+kura-deployment	2.0.0+api2~git20261202003738.411256d-1	installed
+kura-management-agent	0.1.0~r85.1.e7918db-1	installed
+kura-management-ui	3.0.0+api2~git20261202003928.789e6f9-1	installed
+kura-networking	3.0.0~git20261202003747.3f065f7-1	installed
+kura-wires	3.0.0+api2~git20261202003807.78a8ddd-1	installed
+/opt/eclipse/kura/bin/gen_config_ini.sh: OK
+/usr/share/kura-management-agent/java/org.eclipse.kura.management.bridge.jar: OK
+/opt/eclipse/kura/plugins/3s/org.eclipse.kura.api-3.0.0-SNAPSHOT.jar: OK
+/opt/eclipse/kura/libexec/key-recovery/lib/org.eclipse.kura.api-3.0.0-SNAPSHOT.jar: OK
+/usr/bin/yofc-management-agent: OK
+/opt/eclipse/kura/libexec/key-backup/manifest.json: OK
+Reading package lists...
+Building dependency tree...
+Reading state information...
+curl is already the newest version (8.14.1-2+deb13u7).
+0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+recovery HTTPS 200
+{"schemaVersion": 1, "requestId": "d04de312-9107-4acf-8d42-0b384a77d6fd", "initialized": true, "created": true, "remoteEnabled": false, "unitStarted": false}
+{"schemaVersion": 1, "requestId": "79a5d2b1-7b5c-4937-8eb8-46567126ae31", "state": "APPLIED", "unitStarted": false, "kuraUid": 995, "currentReadiness": "READY", "remoteEnabled": false, "replayed": false}
+{"schemaVersion": 1, "requestId": "567e20fa-fa34-4249-a1cc-ee4c3717d508", "state": "APPLIED", "currentReadiness": "READY", "remoteEnabled": false, "unitStarted": false, "replayed": false}
+{"schemaVersion": 1, "requestId": "a2bfff2b-277b-4296-8ff9-7e72af440b99", "state": "APPLIED", "currentReadiness": "READY", "canControl": true, "unitStarted": false, "remoteEnabled": false, "replayed": false}
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-management-agent-enrollment.socket' → '/usr/lib/systemd/system/kura-management-agent-enrollment.socket'.
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-management-enrollment-reader.socket' → '/usr/lib/systemd/system/kura-management-enrollment-reader.socket'.
+active
+MainPID=2635
+active
+MainPID=13653
+active
+MainPID=13682
+Uid:	995	995	995	995
+CapEff:	0000000000000400
+NoNewPrivs:	1
+Uid:	500	500	500	500
+CapEff:	0000000000000000
+NoNewPrivs:	1
+openjdk version "21.0.13.1" 2026-11-17
+OpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)

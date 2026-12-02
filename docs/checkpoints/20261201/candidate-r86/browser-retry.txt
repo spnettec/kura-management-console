@@ -1,0 +1,11 @@
+four-enable-1-first.log
+locator.waitFor: Timeout 25000ms exceeded.
+four-enable-2-before-retry.log
+locator.waitFor: Timeout 25000ms exceeded.
+
+GWT landing attempt=1 path=/admin/auth response=404
+GWT landing attempt=1 error=TimeoutError
+GWT landing attempt=2 path=/ response=200
+GWT remote channel: Connected to management center
+Master running (pid=66497)
+Could not find or decode certificate from <stdin>
