@@ -332,6 +332,7 @@ fn server_csr_missing_stage_receipt_blocks_legacy_upload_and_activation() {
                 operation_id: activation_id,
                 expected_generation: serde_json::from_value(status["generation"].clone()).unwrap(),
                 pending_revision: status["pendingRevision"].as_str().unwrap().into(),
+                new_origin: None,
             },
             "admin",
         )

@@ -65,7 +65,7 @@ pub(super) async fn approve(
 pub(super) async fn policy_writer(app: &App, headers: &HeaderMap) -> Result<auth::Principal, ApiError> {
     let actor = auth::principal(&app.pool, headers).await?;
     require_admin(&actor)?;
-    auth::csrf(headers, &actor, &app.config.origin)?;
+    auth::csrf(headers, &actor, &app.origin())?;
     if actor.must_change_password {
         return Err(ApiError::forbidden());
     }

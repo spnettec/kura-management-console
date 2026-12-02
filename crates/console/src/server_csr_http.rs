@@ -43,9 +43,10 @@ pub(super) async fn create(
 ) -> Result<Json<Value>, ApiError> {
     let principal = auth::principal(&app.pool, &headers).await?;
     require_admin(&principal)?;
-    auth::csrf(&headers, &principal, &app.config.origin)?;
+    let origin = app.origin();
+    auth::csrf(&headers, &principal, &origin)?;
     let Json(input) = input?;
-    if input.origin != app.config.origin
+    if input.origin != origin
         || input.request_id.is_nil()
         || server_csr::origin_host(&input.origin).is_err()
     {
@@ -93,7 +94,7 @@ pub(super) async fn import(
 ) -> Result<Json<Value>, ApiError> {
     let principal = auth::principal(&app.pool, &headers).await?;
     require_admin(&principal)?;
-    auth::csrf(&headers, &principal, &app.config.origin)?;
+    auth::csrf(&headers, &principal, &app.origin())?;
     let Json(input) = input?;
     if input.operation_id.is_some_and(|id| id.is_nil()) {
         return Err(ApiError::new(StatusCode::BAD_REQUEST, "INVALID_ARGUMENT"));
@@ -137,7 +138,7 @@ pub(super) async fn retire(
 ) -> Result<Json<Value>, ApiError> {
     let principal = auth::principal(&app.pool, &headers).await?;
     require_admin(&principal)?;
-    auth::csrf(&headers, &principal, &app.config.origin)?;
+    auth::csrf(&headers, &principal, &app.origin())?;
     db::audit(
         &app.pool,
         &principal.tenant_id,
@@ -159,7 +160,7 @@ pub(super) async fn stage(
 ) -> Result<Json<Value>, ApiError> {
     let principal = auth::principal(&app.pool, &headers).await?;
     require_admin(&principal)?;
-    auth::csrf(&headers, &principal, &app.config.origin)?;
+    auth::csrf(&headers, &principal, &app.origin())?;
     let _guard = match &app.tls {
         Some(runtime) => Some(runtime.changes.lock().await),
         None => None,

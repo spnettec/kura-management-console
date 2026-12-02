@@ -3601,6 +3601,8 @@ export interface components {
             /** Format: uuid */
             expectedGeneration: string;
             pendingRevision: string;
+            /** @description Publish a canonical HTTPS origin covered by the active server certificate. Address publication requires settled TLS and client CA selections. */
+            newOrigin?: string;
         };
         TlsActivationStatus: {
             /** Format: uuid */
@@ -3612,6 +3614,13 @@ export interface components {
             pendingCaFingerprint: string | null;
             pendingRevision: string;
             activationRequired: boolean;
+            /** @description Active published HTTPS origin and origin used to authorize admin writes. */
+            origin: string;
+            /**
+             * Format: uuid
+             * @description Original operation id of the last published address, retained across later TLS-only activations.
+             */
+            originOperationId: string | null;
             registeredGateways: number;
             /** @description A missing original receipt blocks all later activation requests, including requests by another administrator. */
             blockingOperationId: string | null;

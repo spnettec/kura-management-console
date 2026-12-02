@@ -272,6 +272,7 @@ async fn configured_custody_policy_controls_https_publication_and_grpc_trust() {
         operation_id: Uuid::new_v4(),
         expected_generation: serde_json::from_value(tls["generation"].clone()).unwrap(),
         pending_revision: tls["pendingRevision"].as_str().unwrap().into(),
+        new_origin: None,
     };
     approve_ca(&f, &superseded, None).await.error_for_status().unwrap();
     let old_approval: Value = approve_ca(&f, &superseded, Some(&second)).await
@@ -632,6 +633,7 @@ async fn tls_runtime_http_and_real_grpc_activation_are_joint_and_idempotent() {
         operation_id: Uuid::new_v4(),
         expected_generation: serde_json::from_value(status["generation"].clone()).unwrap(),
         pending_revision: status["pendingRevision"].as_str().unwrap().into(),
+        new_origin: None,
     };
     let activation = format!("{}/api/v1/settings/tls-activation", f.origin);
     for _ in 0..2 {
@@ -766,6 +768,7 @@ async fn tls_runtime_http_auth_csrf_and_missing_receipt_do_not_repeat_activation
         operation_id: Uuid::new_v4(),
         expected_generation: Uuid::new_v4(),
         pending_revision: "a".repeat(64),
+        new_origin: None,
     };
     let response = f
         .client
@@ -808,6 +811,7 @@ async fn tls_runtime_http_auth_csrf_and_missing_receipt_do_not_repeat_activation
         operation_id: Uuid::new_v4(),
         expected_generation: serde_json::from_value(status["generation"].clone()).unwrap(),
         pending_revision: status["pendingRevision"].as_str().unwrap().into(),
+        new_origin: None,
     };
     let (_, second) = approval_admin(&f, "tls-second-admin", "tls-review").await;
     approve_ca(&f, &req, None).await.error_for_status().unwrap();

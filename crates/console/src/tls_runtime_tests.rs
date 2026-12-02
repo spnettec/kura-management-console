@@ -64,7 +64,56 @@ fn request(runtime: &TlsRuntime) -> ActivationRequest {
         operation_id: Uuid::new_v4(),
         expected_generation: serde_json::from_value(status["generation"].clone()).unwrap(),
         pending_revision: status["pendingRevision"].as_str().unwrap().into(),
+        new_origin: None,
     }
+}
+
+#[test]
+fn published_origin_is_bound_to_the_original_generation_and_receipt() {
+    let (_dir, config) = fixture();
+    let runtime = TlsRuntime::open(config.clone()).unwrap();
+    let initial = runtime.status().unwrap();
+    let target = "https://127.0.0.1:18443";
+    for origin in ["https://uncovered.example", "https://127.0.0.1:18443/path"] {
+        let invalid = ActivationRequest { new_origin: Some(origin.into()), ..request(&runtime) };
+        assert_eq!(runtime.activate(invalid, "review-admin").unwrap()["state"], "REJECTED");
+        assert_eq!(runtime.status().unwrap(), initial);
+    }
+    let previous_web = runtime.transport(false).unwrap().1;
+    let previous_grpc = runtime.transport(true).unwrap().1;
+    let change = ActivationRequest { new_origin: Some(target.into()), ..request(&runtime) };
+    let competing = ActivationRequest { operation_id: Uuid::new_v4(), ..change.clone() };
+    let record = runtime.activate(change.clone(), "review-admin").unwrap();
+    assert_eq!(record["state"], "APPLIED");
+    assert_eq!(record["request"]["newOrigin"], target);
+    assert_eq!(runtime.activate(change.clone(), "review-admin").unwrap(), record);
+    assert_eq!(runtime.activate(competing, "review-admin").unwrap()["state"], "REJECTED");
+    assert!(!previous_web.is_cancelled() && !previous_grpc.is_cancelled());
+    assert_eq!(runtime.config().origin, target);
+    assert_eq!(runtime.status().unwrap()["certificateFingerprint"], initial["certificateFingerprint"]);
+    assert_eq!(maintenance_web_config(&config).unwrap().0, target);
+
+    let tls_change = stage(&runtime);
+    let combined = ActivationRequest {
+        new_origin: Some("https://localhost:19443".into()),
+        ..request(&runtime)
+    };
+    assert_eq!(runtime.activate(combined, "review-admin").unwrap()["state"], "REJECTED");
+    assert_eq!(runtime.activate(tls_change, "review-admin").unwrap()["state"], "APPLIED");
+    assert!(previous_web.is_cancelled() && previous_grpc.is_cancelled());
+    drop(runtime);
+
+    let runtime = TlsRuntime::open(config).unwrap();
+    assert_eq!(runtime.origin(), target);
+    assert_eq!(runtime.status().unwrap()["originOperationId"], json!(change.operation_id));
+    let original = runtime.operation(change.operation_id).unwrap().unwrap();
+    assert_eq!(original["state"], "APPLIED");
+    assert_eq!(original["observedActive"], false);
+
+    fs::remove_file(runtime.operation_path(change.operation_id, "receipt")).unwrap();
+    assert_eq!(runtime.operation(change.operation_id).unwrap().unwrap()["state"], "UNKNOWN");
+    let later = ActivationRequest { new_origin: Some("https://localhost:19443".into()), ..request(&runtime) };
+    assert_eq!(runtime.activate(later, "review-admin").unwrap()["state"], "REJECTED");
 }
 
 #[test]

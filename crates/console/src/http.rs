@@ -72,6 +72,9 @@ impl App {
             sse_slots: Arc::new(Semaphore::new(128)),
         })
     }
+    pub(crate) fn origin(&self) -> String {
+        self.tls.as_ref().map_or_else(|| self.config.origin.clone(), |runtime| runtime.origin())
+    }
     fn effective_config(&self) -> Config {
         self.tls.as_ref().map(|runtime| runtime.config()).unwrap_or_else(|| self.config.clone())
     }
@@ -223,7 +226,7 @@ async fn ready(State(app): State<App>) -> Result<Json<Value>, ApiError> {
 
 async fn configured_setup_status(State(app): State<App>) -> Result<Json<Value>, ApiError> {
     let saved = crate::console_settings::load_at(std::path::Path::new(&app.config.state_dir))?;
-    Ok(Json(json!({"configured":true,"maintenance":app.gate.status()?.is_some(),"origin":app.config.origin,
+    Ok(Json(json!({"configured":true,"maintenance":app.gate.status()?.is_some(),"origin":app.origin(),
         "operationId":saved.as_ref().map(|s|s.settings.operation_id),
         "installationId":saved.map(|s|s.settings.installation_id)})))
 }
@@ -288,7 +291,7 @@ async fn login(
     input: Result<Json<Login>, JsonRejection>,
 ) -> Result<Response, ApiError> {
     let Json(input) = input?;
-    auth::origin(&headers, &app.config.origin)?;
+    auth::origin(&headers, &app.origin())?;
     if input.username.len() > 128 || input.password.len() > 256 {
         return Err(ApiError::new(StatusCode::BAD_REQUEST, "INVALID_ARGUMENT"));
     }
@@ -374,7 +377,7 @@ async fn change_password(
 ) -> Result<Response, ApiError> {
     let Json(input) = input?;
     let p = auth::principal(&app.pool, &headers).await?;
-    auth::csrf(&headers, &p, &app.config.origin)?;
+    auth::csrf(&headers, &p, &app.origin())?;
     let _permit = app
         .login_slots
         .clone()
@@ -430,7 +433,7 @@ async fn session(
 }
 async fn logout(State(app): State<App>, headers: HeaderMap) -> Result<Response, ApiError> {
     let p = auth::principal(&app.pool, &headers).await?;
-    auth::csrf(&headers, &p, &app.config.origin)?;
+    auth::csrf(&headers, &p, &app.origin())?;
     if let Some(token) = auth::cookie(&headers) {
         sqlx::query("DELETE FROM mgmt_sessions WHERE token_hash=$1")
             .bind(auth::hash(token.as_bytes()))
@@ -530,7 +533,7 @@ async fn register_transfer_signer(
 ) -> Result<(StatusCode, Json<serde_json::Value>), ApiError> {
     let Json(input) = input?;
     let principal = auth::principal(&app.pool, &headers).await?;
-    auth::csrf(&headers, &principal, &app.config.origin)?;
+    auth::csrf(&headers, &principal, &app.origin())?;
     require_admin(&principal)?;
     if !transfer::valid_identifier(&input.key_id)
         || input.public_key_pem.is_empty()
@@ -591,7 +594,7 @@ async fn revoke_transfer_signer(
 ) -> Result<Json<serde_json::Value>, ApiError> {
     let Path(key_id) = path?;
     let principal = auth::principal(&app.pool, &headers).await?;
-    auth::csrf(&headers, &principal, &app.config.origin)?;
+    auth::csrf(&headers, &principal, &app.origin())?;
     require_admin(&principal)?;
     let mut transaction = app.pool.begin().await?;
     let row = sqlx::query(
@@ -679,7 +682,7 @@ async fn revoke_transfer_issuance(
     let transfer_id = Uuid::parse_str(&transfer_id)
         .map_err(|_| ApiError::new(StatusCode::BAD_REQUEST, "INVALID_ARGUMENT"))?;
     let principal = auth::principal(&app.pool, &headers).await?;
-    auth::csrf(&headers, &principal, &app.config.origin)?;
+    auth::csrf(&headers, &principal, &app.origin())?;
     require_admin(&principal)?;
     let mut transaction = app.pool.begin().await?;
     sqlx::query(
@@ -784,7 +787,7 @@ async fn request_transfer_approval(
     let Json(input) = input?;
     let Path(gateway_id) = path?;
     let principal = auth::principal(&app.pool, &headers).await?;
-    auth::csrf(&headers, &principal, &app.config.origin)?;
+    auth::csrf(&headers, &principal, &app.origin())?;
     require_admin(&principal)?;
     if !transfer::valid_transfer_endpoint(&input.new_endpoint)
         || !transfer::valid_identifier(&input.new_gateway_id)
@@ -846,7 +849,7 @@ async fn transfer_approval_action(
     action: &str,
 ) -> Result<Json<serde_json::Value>, ApiError> {
     let principal = auth::principal(&app.pool, &headers).await?;
-    auth::csrf(&headers, &principal, &app.config.origin)?;
+    auth::csrf(&headers, &principal, &app.origin())?;
     require_admin(&principal)?;
     let action = transfer::ApprovalAction::parse(action)
         .ok_or(ApiError::new(StatusCode::BAD_REQUEST, "INVALID_ARGUMENT"))?;
@@ -908,7 +911,7 @@ async fn register_gateway(
 ) -> Result<(StatusCode, Json<Value>), ApiError> {
     let p = auth::principal(&app.pool, &headers).await?;
     require_admin(&p)?;
-    auth::csrf(&headers, &p, &app.config.origin)?;
+    auth::csrf(&headers, &p, &app.origin())?;
     let Json(input) = input?;
     crate::gateway_registration::validate(&input.id, &p.tenant_id, &input.name)
         .map_err(|_| ApiError::new(StatusCode::BAD_REQUEST, "INVALID_ARGUMENT"))?;
@@ -1148,7 +1151,7 @@ async fn settings_tls_put(
 ) -> Result<Json<Value>, ApiError> {
     let p = auth::principal(&app.pool, &headers).await?;
     require_admin(&p)?;
-    auth::csrf(&headers, &p, &app.config.origin)?;
+    auth::csrf(&headers, &p, &app.origin())?;
     let Json(input) = input?;
     crate::server_csr::ensure_no_uncertain_stage(std::path::Path::new(&app.config.state_dir))?;
     crate::tls_store::validate_pair(&input.server_pem, &input.server_key)
@@ -1195,7 +1198,7 @@ async fn settings_client_ca_put(
 ) -> Result<Json<Value>, ApiError> {
     let p = auth::principal(&app.pool, &headers).await?;
     require_admin(&p)?;
-    auth::csrf(&headers, &p, &app.config.origin)?;
+    auth::csrf(&headers, &p, &app.origin())?;
     let Json(input) = input?;
     let fingerprint = crate::client_ca_store::validate(&input.client_ca_pem)
         .map_err(|_| ApiError::new(StatusCode::BAD_REQUEST, "INVALID_ARGUMENT"))?;
@@ -1246,7 +1249,7 @@ async fn settings_tls_approve(State(app): State<App>, headers: HeaderMap,
     -> Result<Json<crate::ca_quorum::Status>, ApiError> {
     let p = auth::principal(&app.pool, &headers).await?;
     require_admin(&p)?;
-    auth::csrf(&headers, &p, &app.config.origin)?;
+    auth::csrf(&headers, &p, &app.origin())?;
     if p.must_change_password {
         return Err(ApiError::forbidden());
     }
@@ -1267,7 +1270,7 @@ async fn settings_tls_activate(State(app): State<App>, headers: HeaderMap,
     input: Result<Json<crate::tls_runtime::ActivationRequest>, JsonRejection>) -> Result<Json<Value>, ApiError> {
     let p = auth::principal(&app.pool, &headers).await?;
     require_admin(&p)?;
-    auth::csrf(&headers, &p, &app.config.origin)?;
+    auth::csrf(&headers, &p, &app.origin())?;
     let Json(input) = input?;
     let runtime = app.tls.as_ref().ok_or(ApiError::new(StatusCode::SERVICE_UNAVAILABLE, "UNSUPPORTED"))?;
     let _guard = runtime.changes.lock().await;
@@ -1340,7 +1343,7 @@ async fn settings_task_key_backup(
 ) -> Result<Response, ApiError> {
     let p = auth::principal(&app.pool, &headers).await?;
     require_admin(&p)?;
-    auth::csrf(&headers, &p, &app.config.origin)?;
+    auth::csrf(&headers, &p, &app.origin())?;
     let Json(input) = input?;
     let passphrase = input.passphrase.into_bytes();
     if !(16..=1024).contains(&passphrase.len()) {
@@ -1377,7 +1380,7 @@ async fn settings_task_key_restore(
 ) -> Result<Json<Value>, ApiError> {
     let p = auth::principal(&app.pool, &headers).await?;
     require_admin(&p)?;
-    auth::csrf(&headers, &p, &app.config.origin)?;
+    auth::csrf(&headers, &p, &app.origin())?;
     let Json(input) = input?;
     if input.backup_base64.len() > 8192 {
         return Err(ApiError::new(StatusCode::BAD_REQUEST, "INVALID_ARGUMENT"));
@@ -1471,7 +1474,7 @@ async fn rotate_gateway_certificate(
     }
     let p = auth::principal(&app.pool, &headers).await?;
     require_admin(&p)?;
-    auth::csrf(&headers, &p, &app.config.origin)?;
+    auth::csrf(&headers, &p, &app.origin())?;
     let client_operation = input.operation_id.is_some();
     let operation = match &input.operation_id {
         Some(value) => crate::gateway_certificate::operation(value)?,
@@ -1579,7 +1582,7 @@ async fn settings_task_key_rotate(
 ) -> Result<Response, ApiError> {
     let p = auth::principal(&app.pool, &headers).await?;
     require_admin(&p)?;
-    auth::csrf(&headers, &p, &app.config.origin)?;
+    auth::csrf(&headers, &p, &app.origin())?;
     let Json(input) = input?;
     if !input.confirmed {
         return Err(ApiError::new(StatusCode::BAD_REQUEST, "INVALID_ARGUMENT"));
@@ -1708,7 +1711,7 @@ async fn create_task(
     let Json(input) = input?;
     let Path(id) = path?;
     let p = auth::principal(&app.pool, &headers).await?;
-    auth::csrf(&headers, &p, &app.config.origin)?;
+    auth::csrf(&headers, &p, &app.origin())?;
     if !p.can_command() {
         db::audit(
             &app.pool,

@@ -25,6 +25,15 @@ struct Manifest {
     tls: Option<tls_store::Generation>,
     client_ca: Option<client_ca_store::Generation>,
     material_digest: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    published_origin: Option<PublishedOrigin>,
+}
+
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+struct PublishedOrigin {
+    origin: String,
+    operation_id: Uuid,
 }
 
 #[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -33,6 +42,8 @@ pub(crate) struct ActivationRequest {
     pub operation_id: Uuid,
     pub expected_generation: Uuid,
     pub pending_revision: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub new_origin: Option<String>,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -49,6 +60,11 @@ struct Intent {
 impl Intent {
     fn valid(&self, id: Uuid) -> bool {
         self.request.operation_id == id && self.target.id == id
+            && self.request.new_origin.as_ref().is_none_or(|origin| {
+                self.target.published_origin.as_ref().is_some_and(|published| {
+                    published.operation_id == id && published.origin == *origin
+                })
+            })
             && match (self.schema_version, &self.ca_approval) {
                 (1, None) => true,
                 (2, Some(proof)) => self.target.client_ca.is_some() && proof.valid(),
@@ -100,6 +116,11 @@ fn resolve(base: &Config, manifest: &Manifest) -> Result<Active> {
         "unsupported joint TLS generation"
     );
     let mut config = base.clone();
+    if let Some(published) = &manifest.published_origin {
+        ensure!(!published.operation_id.is_nil(), "origin publication id required");
+        crate::server_csr::origin_host(&published.origin)?;
+        config.origin.clone_from(&published.origin);
+    }
     if let Some(g) = &manifest.tls {
         tls_store::select(&mut config, g)?;
     }
@@ -112,11 +133,15 @@ fn resolve(base: &Config, manifest: &Manifest) -> Result<Active> {
     let certificate_fingerprint =
         tls_store::validate_server_identity(std::str::from_utf8(&cert)?, std::str::from_utf8(&key)?, &config.origin)?;
     let ca_fingerprint = client_ca_store::validate(std::str::from_utf8(&ca)?)?;
-    let digest = auth::hash(&serde_json::to_vec(&[
+    let materials = [
         auth::hash(&cert),
         auth::hash(&key),
         auth::hash(&ca),
-    ])?);
+    ];
+    let digest = auth::hash(&match &manifest.published_origin {
+        Some(published) => serde_json::to_vec(&(materials, published))?,
+        None => serde_json::to_vec(&materials)?,
+    });
     ensure!(
         manifest.material_digest.is_empty() || manifest.material_digest == digest,
         "joint TLS material changed"
@@ -163,7 +188,8 @@ fn observe_selected(base: &Config) -> Result<Active> {
         serde_json::from_slice(&files::read_private(&pointer)?)?
     } else {
         Manifest{schema_version:1,id:Uuid::nil(),tls:tls_store::selection(base,false)?,
-            client_ca:client_ca_store::selection(base,false)?,material_digest:String::new()}
+            client_ca:client_ca_store::selection(base,false)?,material_digest:String::new(),
+            published_origin:None}
     };
     resolve(base,&manifest)
 }
@@ -172,8 +198,9 @@ pub(crate) fn readiness_fingerprint(base: &Config) -> Result<String> {
     Ok(observe_selected(base)?.certificate_fingerprint)
 }
 
-pub(crate) fn maintenance_web_config(base: &Config) -> Result<Arc<rustls::ServerConfig>> {
-    Ok(observe_selected(base)?.web)
+pub(crate) fn maintenance_web_config(base: &Config) -> Result<(String, Arc<rustls::ServerConfig>)> {
+    let active = observe_selected(base)?;
+    Ok((active.config.origin, active.web))
 }
 
 impl TlsRuntime {
@@ -204,6 +231,7 @@ impl TlsRuntime {
                 tls: tls_store::selection(&base, false)?,
                 client_ca: client_ca_store::selection(&base, false)?,
                 material_digest: String::new(),
+                published_origin: None,
             }
         };
         let active = resolve(&base, &manifest)?;
@@ -222,6 +250,10 @@ impl TlsRuntime {
 
     pub fn config(&self) -> Config {
         self.active.read().unwrap().config.clone()
+    }
+
+    pub(crate) fn origin(&self) -> String {
+        self.active.read().unwrap().config.origin.clone()
     }
 
     pub(crate) fn client_ca_authority(&self) -> crate::ca_enrollment::Trust {
@@ -293,6 +325,8 @@ impl TlsRuntime {
             "pendingTlsFingerprint":if tls.is_some(){Some(tls_fp(&proposed)?)}else{None},
             "pendingCaFingerprint":if ca.is_some(){Some(ca_fp(&proposed)?)}else{None},
             "pendingRevision":revision,"activationRequired":tls.is_some() || ca.is_some(),
+            "origin":active.config.origin,
+            "originOperationId":active.manifest.published_origin.as_ref().map(|value|value.operation_id),
             "blockingOperationId":blocking_operation,
             "blockingCsrRequestId":crate::server_csr::uncertain_stage(Path::new(&self.base.state_dir))?}),
         )
@@ -407,7 +441,7 @@ impl TlsRuntime {
             );
             return Ok(record); // Observation only; never repeat an existing intent.
         }
-        let candidate = match self.candidate(&request) {
+        let mut candidate = match self.candidate(&request) {
             Ok(candidate) => candidate,
             Err(_) => {
                 let rejected = Rejected {
@@ -463,7 +497,16 @@ impl TlsRuntime {
                 .operation(request.operation_id)?
                 .context("activation intent missing");
         }
-        let previous = std::mem::replace(&mut *self.active.write().unwrap(), candidate);
+        let previous = {
+            let mut active = self.active.write().unwrap();
+            if request.new_origin.is_some() {
+                // Only the published web origin changed. Keep live gateway
+                // streams and retain both epochs for the next TLS activation.
+                candidate.grpc_epoch = active.grpc_epoch.clone();
+                candidate.web_epoch = active.web_epoch.clone();
+            }
+            std::mem::replace(&mut *active, candidate)
+        };
         // Persist the receipt before closing old connections. A failed receipt
         // remains UNKNOWN even if the new generation is currently observable.
         if files::publish_new(
@@ -478,8 +521,10 @@ impl TlsRuntime {
                 .unwrap()
                 .insert(request.operation_id);
         }
-        previous.grpc_epoch.cancel();
-        previous.web_epoch.cancel();
+        if request.new_origin.is_none() {
+            previous.grpc_epoch.cancel();
+            previous.web_epoch.cancel();
+        }
         self.operation(request.operation_id)?
             .context("activation intent missing")
     }
@@ -493,7 +538,7 @@ impl TlsRuntime {
         );
         let (tls, ca, revision) = self.pending()?;
         ensure!(
-            (tls.is_some() || ca.is_some()) && revision == request.pending_revision,
+            revision == request.pending_revision,
             "pending TLS selection changed"
         );
         let active = self.active.read().unwrap();
@@ -502,6 +547,18 @@ impl TlsRuntime {
             "active TLS generation changed"
         );
         resolve(&self.base, &active.manifest)?; // Reject out-of-band material drift.
+        let published_origin = if let Some(origin) = &request.new_origin {
+            ensure!(
+                !request.operation_id.is_nil() && tls.is_none() && ca.is_none()
+                    && *origin != active.config.origin,
+                "origin publication requires a different address and settled TLS material"
+            );
+            crate::server_csr::origin_host(origin)?;
+            Some(PublishedOrigin { origin: origin.clone(), operation_id: request.operation_id })
+        } else {
+            ensure!(tls.is_some() || ca.is_some(), "no pending TLS selection");
+            active.manifest.published_origin.clone()
+        };
         if let Some(g) = &ca {
             client_ca_store::approved_for(
                 g,
@@ -516,6 +573,7 @@ impl TlsRuntime {
             tls: tls.or_else(|| active.manifest.tls.clone()),
             client_ca: ca.or_else(|| active.manifest.client_ca.clone()),
             material_digest: String::new(),
+            published_origin,
         };
         resolve(&self.base, &target) // Both TLS configurations before intent.
     }
@@ -553,6 +611,7 @@ fn platform_maintenance_requires_the_exact_tls_receipt_not_just_a_file() {
             operation_id: id,
             expected_generation: Uuid::new_v4(),
             pending_revision: "test-revision".into(),
+            new_origin: None,
         };
         let intent = Intent {
             schema_version: 1,
@@ -564,6 +623,7 @@ fn platform_maintenance_requires_the_exact_tls_receipt_not_just_a_file() {
                 tls: None,
                 client_ca: None,
                 material_digest: "test-only-digest".into(),
+                published_origin: None,
             },
             ca_approval: None,
         };
@@ -599,6 +659,7 @@ pub(crate) fn validate_config(config: &Config) -> Result<()> {
             tls: None,
             client_ca: None,
             material_digest: String::new(),
+            published_origin: None,
         },
     )?;
     Ok(())

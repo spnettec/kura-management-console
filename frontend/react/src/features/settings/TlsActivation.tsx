@@ -15,12 +15,26 @@ type ActivationStatus = {
   registeredGateways: number;
   blockingOperationId: string | null;
   blockingCsrRequestId?: string | null;
+  origin: string;
+  originOperationId: string | null;
 };
-type ActivationRequest = { operationId: string; expectedGeneration: string; pendingRevision: string };
+type ActivationRequest = { operationId: string; expectedGeneration: string; pendingRevision: string; newOrigin?: string };
 type Approval = ActivationRequest & { approvedCount: number; requiredCount: number; quorumMet: boolean; stale?: boolean };
 type Operation = { operationId: string; state: "APPLIED" | "UNKNOWN" | "REJECTED"; observedActive: boolean; request: ActivationRequest };
 const activationPath = "/settings/tls-activation";
 const uuidPattern = "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}";
+
+function canonicalHttpsOrigin(value: string): string | undefined {
+  try {
+    const url = new URL(value);
+    if (/^https:\/\//i.test(value) && url.protocol === "https:" && url.hostname &&
+        url.pathname === "/" && !/[@?#\\\s]/.test(value) && url.port !== "0") {
+      return url.origin;
+    }
+  } catch {
+    return undefined;
+  }
+}
 
 export function TlsActivation({ user, revision, onApplied }: { user: Session; revision: number; onApplied: () => void }) {
   const { t } = useI18n();
@@ -34,7 +48,10 @@ export function TlsActivation({ user, revision, onApplied }: { user: Session; re
   const [error, setError] = useState<unknown>();
   const [proposalId, setProposalId] = useState("");
   const [approval, setApproval] = useState<Approval>();
+  const [originDraft, setOriginDraft] = useState("");
+  const [published, setPublished] = useState<Operation>();
   const proposalInput = useId();
+  const originInput = useId();
   const refresh = useCallback(async () => {
     setConfirmed(false);
     try { setStatus(await api<ActivationStatus>("/settings/tls-activation")); }
@@ -69,7 +86,10 @@ export function TlsActivation({ user, revision, onApplied }: { user: Session; re
         const saved: ActivationRequest = JSON.parse(raw);
         const uuid = new RegExp(`^${uuidPattern}$`);
         if (!saved || !uuid.test(saved.operationId) || !uuid.test(saved.expectedGeneration)
-          || !/^[0-9a-f]{64}$/.test(saved.pendingRevision)) throw new Error("Invalid saved activation");
+          || !/^[0-9a-f]{64}$/.test(saved.pendingRevision)
+          || (saved.newOrigin !== undefined && canonicalHttpsOrigin(saved.newOrigin) !== saved.newOrigin)) {
+          throw new Error("Invalid saved activation");
+        }
         setRequest(saved);
         void observe(saved); // Read the original operation; never repeat POST.
       } catch (e) { setRequest(undefined); setError(e); }
@@ -80,7 +100,19 @@ export function TlsActivation({ user, revision, onApplied }: { user: Session; re
     return () => window.removeEventListener("storage", changed);
   }, [storageKey, observe]);
 
-  const canReview = !busy && request === null && status?.healthy && status.activationRequired
+  useEffect(() => {
+    const id = status?.originOperationId;
+    if (request !== null || !id) return;
+    let cancelled = false;
+    void api<Operation>(`${activationPath}/${id}`).then(result => {
+      if (!cancelled) setPublished(result);
+    }).catch(e => { if (!cancelled) setError(e); });
+    return () => { cancelled = true; };
+  }, [status?.originOperationId, request]);
+
+  const proposedOrigin = !status?.activationRequired ? canonicalHttpsOrigin(originDraft) : undefined;
+  const newOrigin = proposedOrigin !== status?.origin ? proposedOrigin : undefined;
+  const canReview = !busy && request === null && status?.healthy && (status.activationRequired || !!newOrigin)
     && !status.blockingOperationId && !status.blockingCsrRequestId;
   const currentApproval = !approval?.stale && approval?.operationId === proposalId
     && approval.expectedGeneration === status?.generation
@@ -124,13 +156,14 @@ export function TlsActivation({ user, revision, onApplied }: { user: Session; re
       operationId: status.pendingCaFingerprint ? currentApproval!.operationId : crypto.randomUUID(),
       expectedGeneration: status.generation,
       pendingRevision: status.pendingRevision,
+      ...(newOrigin ? { newOrigin } : {}),
     };
     try {
       // Saving must succeed before dispatch. A lost response keeps this id across
       // reloads; even a subsequent 404 never authorizes a second activation.
       localStorage.setItem(storageKey, JSON.stringify(saved));
       setRequest(saved);
-      const result = await api<Operation>("/settings/tls-activation", "POST", saved, user.csrf);
+      const result = await api<Operation>(activationPath, "POST", saved, user.csrf);
       setOperation(result);
       if (result.state === "APPLIED") onApplied();
       await refresh();
@@ -156,6 +189,7 @@ export function TlsActivation({ user, revision, onApplied }: { user: Session; re
       setError(undefined);
       setProposalId("");
       setApproval(undefined);
+      setOriginDraft("");
       void refresh();
       onApplied();
     } catch (e) { setError(e); }
@@ -169,11 +203,20 @@ export function TlsActivation({ user, revision, onApplied }: { user: Session; re
       {status && <>
         {fingerprint(t("settings.activation.tls"), status.pendingTlsFingerprint ?? status.certificateFingerprint)}
         {fingerprint(t("settings.activation.ca"), status.pendingCaFingerprint ?? status.caFingerprint)}
+        {status.origin && <p>{t("settings.activation.originCurrent")} <Typography.Text code>{status.origin}</Typography.Text></p>}
         <p>{t("settings.ca.gateways")}: <strong>{status.registeredGateways}</strong></p>
         {!status.healthy && <Alert type="error" title={t("settings.activation.degraded")} />}
           {status.blockingCsrRequestId && <Alert type="warning" title={t("csr.UNKNOWN")} description={status.blockingCsrRequestId} />}
       </>}
       <Button disabled={busy} onClick={() => void refresh()}>{t("settings.activation.refresh")}</Button>
+      {status?.origin && !status.activationRequired && request === null && <div>
+        <label htmlFor={originInput}>{t("settings.activation.originInput")}</label>
+        <Input id={originInput} type="url" maxLength={256} value={originDraft}
+          autoCorrect="off" autoCapitalize="none" spellCheck={false} aria-describedby={`${originInput}-help`}
+          disabled={busy || !status.healthy || !!status.blockingOperationId || !!status.blockingCsrRequestId}
+          onChange={event => { setOriginDraft(event.target.value); setConfirmed(false); }} />
+        <Typography.Text id={`${originInput}-help`} type="secondary">{t("settings.activation.originHelp")}</Typography.Text>
+      </div>}
       {status?.pendingCaFingerprint && request === null && <>
         <form method="get" action={`/api/v1${activationPath}/approvals/${proposalId}`}
           onSubmit={event => { event.preventDefault(); void reviewApproval(); }}>
@@ -192,19 +235,29 @@ export function TlsActivation({ user, revision, onApplied }: { user: Session; re
         {approval && !currentApproval && <Alert type="warning" title={t("settings.activation.approvalStale")} />}
       </>}
       <Checkbox checked={confirmed} disabled={!canReview}
-        onChange={event => setConfirmed(event.target.checked)}>{t("settings.activation.confirm")}</Checkbox>
+        onChange={event => setConfirmed(event.target.checked)}>
+        {t(newOrigin ? "settings.activation.originConfirm" : "settings.activation.confirm")}
+      </Checkbox>
       {status?.pendingCaFingerprint && request === null &&
         <Button disabled={!canReview || !confirmed || !!(proposalId && !currentApproval)} onClick={() => void approve()}>
           {t("settings.activation.approve")}
         </Button>}
       <Button type="primary" loading={busy} disabled={!canReview || !confirmed || !!(status?.pendingCaFingerprint && !currentApproval?.quorumMet)}
-        onClick={() => void activate()}>{t("settings.activation.apply")}</Button>
+        onClick={() => void activate()}>{t(newOrigin ? "settings.activation.originApply" : "settings.activation.apply")}</Button>
+      {request === null && published?.operationId === status?.originOperationId && published && (
+        <p role="status">
+          {t("settings.activation.originReceipt")} <Typography.Text copyable code>{published.operationId}</Typography.Text>
+          {" "}{published.state}
+        </p>
+      )}
       {request && <>
         <Typography.Text copyable code>{request.operationId}</Typography.Text>
         <Alert type={operation?.state === "APPLIED" ? "success" : "warning"}
           title={operation?.state === "APPLIED" ? t("settings.activation.applied")
             : operation?.state === "REJECTED" ? t("settings.activation.rejected") : t("settings.activation.unknown")}
           description={operation?.observedActive ? t("settings.activation.observed") : undefined} />
+        {request.newOrigin && canonicalHttpsOrigin(request.newOrigin) === request.newOrigin && operation?.state !== "REJECTED" &&
+          <a href={`${request.newOrigin}/settings`}>{t("settings.activation.originOpen")} {request.newOrigin}</a>}
         <Button disabled={busy} onClick={() => void observe(request)}>{t("settings.activation.observe")}</Button>
         {operation && ["APPLIED", "REJECTED"].includes(operation.state) &&
           <Button disabled={busy} onClick={finish}>{t("settings.activation.finish")}</Button>}

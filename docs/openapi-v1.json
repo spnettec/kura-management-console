@@ -6735,6 +6735,11 @@
           "pendingRevision": {
             "type": "string",
             "pattern": "^[0-9a-f]{64}$"
+          },
+          "newOrigin": {
+            "type": "string",
+            "maxLength": 256,
+            "description": "Publish a canonical HTTPS origin covered by the active server certificate. Address publication requires settled TLS and client CA selections."
           }
         }
       },
@@ -6750,7 +6755,9 @@
           "pendingRevision",
           "activationRequired",
           "registeredGateways",
-          "blockingOperationId"
+          "blockingOperationId",
+          "origin",
+          "originOperationId"
         ],
         "properties": {
           "generation": {
@@ -6796,6 +6803,18 @@
           },
           "activationRequired": {
             "type": "boolean"
+          },
+          "origin": {
+            "type": "string",
+            "description": "Active published HTTPS origin and origin used to authorize admin writes."
+          },
+          "originOperationId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Original operation id of the last published address, retained across later TLS-only activations."
           },
           "registeredGateways": {
             "type": "integer",

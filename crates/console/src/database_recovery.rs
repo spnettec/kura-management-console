@@ -599,6 +599,7 @@ pub(crate) async fn serve() -> Result<()> {
         "settle the original pending task key before recovery"
     );
     let config = crate::config::Config::overrides(installation.settings.config.clone())?;
+    let (origin, web_tls) = crate::tls_runtime::maintenance_web_config(&config)?;
     let source = Database::parse(url)?;
     let target = crate::config::setting("CONSOLE_DATABASE_RESTORE_URL")?
         .map(Database::parse)
@@ -625,7 +626,7 @@ pub(crate) async fn serve() -> Result<()> {
     let app = Arc::new(Recovery {
         root,
         directory,
-        origin: config.origin.clone(),
+        origin,
         token,
         backup_key: hmac::Key::new(hmac::HMAC_SHA256, &bytes),
         source,
@@ -649,9 +650,7 @@ pub(crate) async fn serve() -> Result<()> {
             "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")))
         .with_state(app.clone());
     let listener = crate::listeners::bind(config.http_addr)?;
-    let tls = axum_server::tls_rustls::RustlsConfig::from_config(
-        crate::tls_runtime::maintenance_web_config(&config)?,
-    );
+    let tls = axum_server::tls_rustls::RustlsConfig::from_config(web_tls);
     files::publish_replace(&app.directory.join("access.token"), app.token.as_bytes())?;
     let handle = axum_server::Handle::new();
     let mut terminate = tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate())?;
