@@ -155,7 +155,7 @@ async fn fixture() -> Fixture {
         state_dir: root.join("state").to_str().unwrap().into(),
     };
     let runtime = TlsRuntime::open(cfg.clone()).unwrap();
-    let mut app = App::new(pool.clone(), cfg, cipher).unwrap();
+    let mut app = App::new(pool.clone(), cfg, cipher, root.join("task.key")).unwrap();
     app.tls = Some(runtime.clone());
     let router = router(app.clone()).into_make_service_with_connect_info::<std::net::SocketAddr>();
     let web = tokio::spawn(async move {

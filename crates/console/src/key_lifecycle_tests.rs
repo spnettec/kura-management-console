@@ -48,7 +48,7 @@ async fn fixture() -> Fixture {
         web_dir: String::new(),
         state_dir: dir.to_string_lossy().into(),
     };
-    let app = App::new(pool, config, cipher).unwrap();
+    let app = App::new(pool, config, cipher, dir.join("task.key")).unwrap();
     let mut headers = HeaderMap::new();
     headers.insert(
         header::COOKIE,

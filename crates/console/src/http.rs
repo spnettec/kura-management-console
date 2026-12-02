@@ -52,6 +52,7 @@ pub struct App {
     // Shared so the runtime task-key rotation swaps it without a restart.
     pub cipher: Arc<tokio::sync::RwLock<TaskCipher>>,
     pub config: Config,
+    task_key_file: std::path::PathBuf,
     pub(crate) tls: Option<Arc<crate::tls_runtime::TlsRuntime>>,
     pub(crate) gate: Arc<crate::maintenance::Gate>,
     pub login_slots: Arc<Semaphore>,
@@ -59,12 +60,18 @@ pub struct App {
     pub sse_slots: Arc<Semaphore>,
 }
 impl App {
-    pub fn new(pool: PgPool, config: Config, cipher: TaskCipher) -> anyhow::Result<Self> {
+    pub fn new(
+        pool: PgPool,
+        config: Config,
+        cipher: TaskCipher,
+        task_key_file: std::path::PathBuf,
+    ) -> anyhow::Result<Self> {
         let gate = Arc::new(crate::maintenance::Gate::for_state(std::path::Path::new(&config.state_dir))?);
         Ok(Self {
             pool,
             cipher: Arc::new(tokio::sync::RwLock::new(cipher)),
             config,
+            task_key_file,
             tls: None,
             gate,
             login_slots: Arc::new(Semaphore::new(4)),
@@ -1310,7 +1317,7 @@ async fn settings_task_key(
     let p = auth::principal(&app.pool, &headers).await?;
     require_admin(&p)?;
     let cipher = app.cipher.read().await;
-    Ok(Json(crate::settings::task_key_status(&app.config, &cipher)?))
+    Ok(Json(crate::settings::task_key_status(&app.config, &app.task_key_file, &cipher)?))
 }
 
 #[derive(Deserialize)]
@@ -2215,7 +2222,7 @@ mod password_setup_tests {
             web_dir: String::new(),
             state_dir: String::new(),
         };
-        let app = App::new(pool.clone(), config, TaskCipher::load(&key).unwrap()).unwrap();
+        let app = App::new(pool.clone(), config, TaskCipher::load(&key).unwrap(), key).unwrap();
         let mut sessions = Vec::new();
         for _ in 0..2 {
             let token = auth::random_token();
@@ -2356,7 +2363,7 @@ mod gateway_registration_tests {
             web_dir: String::new(),
             state_dir: String::new(),
         };
-        let app = App::new(pool.clone(), config, TaskCipher::load(&key).unwrap()).unwrap();
+        let app = App::new(pool.clone(), config, TaskCipher::load(&key).unwrap(), key).unwrap();
         let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
         let base = format!("http://{}", listener.local_addr().unwrap());
         let server = tokio::spawn(async move {

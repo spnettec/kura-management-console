@@ -83,19 +83,21 @@ pub fn client_ca_status(config: &Config) -> Result<Value> {
     }))
 }
 
-pub fn task_key_status(config: &Config, cipher: &crate::task_crypto::TaskCipher) -> Result<Value> {
-    let configured =
-        std::env::var("CONSOLE_DATA_KEY_FILE").context("CONSOLE_DATA_KEY_FILE required")?;
+pub fn task_key_status(
+    config: &Config,
+    configured: &Path,
+    cipher: &crate::task_crypto::TaskCipher,
+) -> Result<Value> {
     let slot = Path::new(&config.state_dir)
         .join("pending/keys")
         .join(format!("{}.key", cipher.fingerprint()));
     let path = if slot.exists() {
-        slot
+        slot.as_path()
     } else {
-        PathBuf::from(configured)
+        configured
     };
     ensure!(
-        crate::task_crypto::TaskCipher::load(&path)?.fingerprint() == cipher.fingerprint(),
+        crate::task_crypto::TaskCipher::load(path)?.fingerprint() == cipher.fingerprint(),
         "active task key recovery material unavailable"
     );
     let pending = pending_path(config, "task-data.key").exists();
@@ -115,6 +117,42 @@ pub fn live_client_ca(config: &Config) -> Result<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn task_key_status_uses_the_configured_file_then_the_matching_live_slot() {
+        use crate::task_crypto::TaskCipher;
+        use std::{fs, os::unix::fs::PermissionsExt};
+
+        let root = tempfile::tempdir().unwrap();
+        fs::set_permissions(root.path(), fs::Permissions::from_mode(0o700)).unwrap();
+        let configured = root.path().join("configured-task-key");
+        let first = TaskCipher::from_key_bytes(&[17; 32]);
+        first.persist_new(&configured).unwrap();
+        let config = Config {
+            http_addr: "127.0.0.1:0".parse().unwrap(),
+            grpc_addr: "127.0.0.1:0".parse().unwrap(),
+            origin: "https://localhost".into(),
+            tls_cert: String::new(),
+            tls_key: String::new(),
+            client_ca: String::new(),
+            web_dir: String::new(),
+            state_dir: root.path().to_str().unwrap().into(),
+        };
+
+        let initial = task_key_status(&config, &configured, &first).unwrap();
+        assert_eq!(initial["keyPath"], json!(configured));
+        assert_eq!(initial["keyFingerprint"], first.fingerprint());
+        assert_eq!(initial["pendingRestoreStaged"], false);
+
+        let rotated = TaskCipher::from_key_bytes(&[29; 32]);
+        assert!(task_key_status(&config, &configured, &rotated).is_err());
+        let slot = crate::task_key_store::prepare(root.path(), &first, &rotated).unwrap();
+        rotated.persist_new(&pending_path(&config, "task-data.key")).unwrap();
+        let status = task_key_status(&config, &configured, &rotated).unwrap();
+        assert_eq!(status["keyPath"], json!(slot));
+        assert_eq!(status["keyFingerprint"], rotated.fingerprint());
+        assert_eq!(status["pendingRestoreStaged"], true);
+    }
 
     #[test]
     fn fingerprint_rejects_non_certificate() {

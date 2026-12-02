@@ -338,9 +338,10 @@ async fn main() -> Result<()> {
     } else { (None, None) };
     if startup_permit.is_none(){startup_permit=Some(gate.enter()?);}
     let (database_url, key_path, saved_settings) = console_settings::connection()?;
+    let key_path = std::path::PathBuf::from(key_path);
     let pool = console_settings::connect_database(&database_url,saved_settings.as_ref()).await?;
     let state = console_settings::state_dir()?;
-    let cipher = task_key_store::recover(&pool, Path::new(&key_path), &state).await?;
+    let cipher = task_key_store::recover(&pool, &key_path, &state).await?;
     let migrated = cipher.prepare_storage(&pool).await?;
     tracing::info!(migrated_tasks = migrated, "task storage key verified");
     if saved_settings.is_none() { auth::ensure_bootstrap_admin(&pool).await?; }
@@ -785,7 +786,7 @@ async fn main() -> Result<()> {
             .is_file(),
         "React build missing; run frontend/react npm ci and npm run build"
     );
-    let mut app = http::App::new(pool.clone(), cfg.clone(), cipher)?;
+    let mut app = http::App::new(pool.clone(), cfg.clone(), cipher, key_path)?;
     app.gate=gate.clone();
     app.tls = Some(tls_runtime.clone());
     let grpc_listener = tokio::net::TcpListener::from_std(listeners::bind(cfg.grpc_addr)?)?;
