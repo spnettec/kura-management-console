@@ -4831,3 +4831,5 @@ R82 实现独立端口的 Cockpit 配置及原号续接，ARM64 包载荷与浏�
 R83 在独立 Debian 13 ARM64 网关正式安装 R82，实际 Cockpit 配置同一主机的新端口，正式 Agent mTLS 上线，原登记地址、身份回执、证书和代际均一致。3/12。[R83 联合验收](../20261201/transport-live-r83/README.md)
 
 R84 将历史部署入口的清场改为只读。实查原卷消费者、Parallels 测试 VM 与关机快照，现有资源全部保留。独立命名空间已核对，当前候选四网关终验仍待跑。3/12。[R84 证据](../20261201/deployment-preflight-r84/README.md)
+
+R85 当前 18 仓候选正式构建并实装首台 Debian 网关。Core 已绑定 R65/R66/R67 前代，当前候选首台以新 CSR 登记并实际 mTLS 上线。已停放，候选 1/4，父项 3/12。[R85 证据](../20261201/candidate-r85/README.md)
