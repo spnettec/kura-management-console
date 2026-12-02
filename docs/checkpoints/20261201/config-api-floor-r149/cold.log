@@ -1,0 +1,8 @@
+GATE org.eclipse.kura.core.configuration 1.9.0 requirement=(&(osgi.wiring.package=org.eclipse.kura.configuration)(&(version>=1.9.0)(!(version>=2.0.0)))) matches=true resolved=true
+WIRE org.eclipse.kura.core.configuration config=1.9.0 apiId=1
+GATE org.eclipse.kura.management.bridge 1.9.0 requirement=(&(osgi.wiring.package=org.eclipse.kura.configuration)(&(version>=1.9.0)(!(version>=2.0.0)))) matches=true resolved=true
+WIRE org.eclipse.kura.management.bridge config=1.9.0 apiId=1
+WIRE compat.v12 config=1.9.0 apiId=1
+WIRE compat.v18 config=1.9.0 apiId=1
+READ beta count=2 binding=null
+PASS cold

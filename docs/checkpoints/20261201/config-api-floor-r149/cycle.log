@@ -1,0 +1,42 @@
+GATE org.eclipse.kura.core.configuration 1.2.0 requirement=(&(osgi.wiring.package=org.eclipse.kura.configuration)(&(version>=1.9.0)(!(version>=2.0.0)))) matches=false resolved=false
+GATE org.eclipse.kura.management.bridge 1.2.0 requirement=(&(osgi.wiring.package=org.eclipse.kura.configuration)(&(version>=1.9.0)(!(version>=2.0.0)))) matches=false resolved=false
+WIRE compat.v12 config=1.2.0 apiId=1
+CLIENT REJECTED compat.v18 config=1.2.0
+WIRE compat.v12 config=1.2.0 apiId=1
+GATE org.eclipse.kura.core.configuration 1.8.0 requirement=(&(osgi.wiring.package=org.eclipse.kura.configuration)(&(version>=1.9.0)(!(version>=2.0.0)))) matches=false resolved=false
+GATE org.eclipse.kura.management.bridge 1.8.0 requirement=(&(osgi.wiring.package=org.eclipse.kura.configuration)(&(version>=1.9.0)(!(version>=2.0.0)))) matches=false resolved=false
+WIRE compat.v12 config=1.8.0 apiId=1
+WIRE compat.v18 config=1.8.0 apiId=1
+WRITE r149.writer.a registeredServices=0 change=0->1 value=alpha
+EVENT yofc.r149.unregistered publisher=org.eclipse.equinox.cm
+READ alpha count=1 binding=null
+GATE org.eclipse.kura.core.configuration 1.9.0 requirement=(&(osgi.wiring.package=org.eclipse.kura.configuration)(&(version>=1.9.0)(!(version>=2.0.0)))) matches=true resolved=true
+WIRE org.eclipse.kura.core.configuration config=1.9.0 apiId=1
+GATE org.eclipse.kura.management.bridge 1.9.0 requirement=(&(osgi.wiring.package=org.eclipse.kura.configuration)(&(version>=1.9.0)(!(version>=2.0.0)))) matches=true resolved=true
+WIRE org.eclipse.kura.management.bridge config=1.9.0 apiId=1
+WIRE compat.v12 config=1.9.0 apiId=1
+WIRE compat.v18 config=1.9.0 apiId=1
+READ alpha count=1 binding=null
+WRITE r149.writer.b registeredServices=0 change=1->2 value=beta
+EVENT yofc.r149.unregistered publisher=org.eclipse.equinox.cm
+READ beta count=2 binding=null
+WIRE org.eclipse.kura.core.configuration config=1.9.0 apiId=1
+WIRE org.eclipse.kura.management.bridge config=1.9.0 apiId=1
+GATE org.eclipse.kura.core.configuration 1.8.0 requirement=(&(osgi.wiring.package=org.eclipse.kura.configuration)(&(version>=1.9.0)(!(version>=2.0.0)))) matches=false resolved=false
+GATE org.eclipse.kura.management.bridge 1.8.0 requirement=(&(osgi.wiring.package=org.eclipse.kura.configuration)(&(version>=1.9.0)(!(version>=2.0.0)))) matches=false resolved=false
+WIRE compat.v12 config=1.8.0 apiId=1
+WIRE compat.v18 config=1.8.0 apiId=1
+READ beta count=2 binding=null
+GATE org.eclipse.kura.core.configuration 1.2.0 requirement=(&(osgi.wiring.package=org.eclipse.kura.configuration)(&(version>=1.9.0)(!(version>=2.0.0)))) matches=false resolved=false
+GATE org.eclipse.kura.management.bridge 1.2.0 requirement=(&(osgi.wiring.package=org.eclipse.kura.configuration)(&(version>=1.9.0)(!(version>=2.0.0)))) matches=false resolved=false
+WIRE compat.v12 config=1.2.0 apiId=1
+CLIENT REJECTED compat.v18 config=1.2.0
+READ beta count=2 binding=null
+GATE org.eclipse.kura.core.configuration 1.9.0 requirement=(&(osgi.wiring.package=org.eclipse.kura.configuration)(&(version>=1.9.0)(!(version>=2.0.0)))) matches=true resolved=true
+WIRE org.eclipse.kura.core.configuration config=1.9.0 apiId=1
+GATE org.eclipse.kura.management.bridge 1.9.0 requirement=(&(osgi.wiring.package=org.eclipse.kura.configuration)(&(version>=1.9.0)(!(version>=2.0.0)))) matches=true resolved=true
+WIRE org.eclipse.kura.management.bridge config=1.9.0 apiId=1
+WIRE compat.v12 config=1.9.0 apiId=1
+WIRE compat.v18 config=1.9.0 apiId=1
+READ beta count=2 binding=null
+PASS cycle

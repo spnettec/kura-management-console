@@ -1,0 +1,4 @@
+GATE org.eclipse.kura.core.configuration 1.8.0 requirement=(&(osgi.wiring.package=org.eclipse.kura.configuration)(&(version>=1.9.0)(!(version>=2.0.0)))) matches=false resolved=false
+Exception in thread "main" java.lang.NullPointerException: Cannot invoke "org.osgi.framework.Bundle.adapt(java.lang.Class)" because "<local9>" is null
+	at Floor.verify(Floor.java:45)
+	at Floor.main(Floor.java:137)

@@ -5043,3 +5043,5 @@ R147 修复父项 #4 的 Asset 服务更替缺陷。正式 Core ARM64 与 OPC UA
 R148 以正式 Core、当前 Wires 和 OPC UA 包走通两条真实 WireAdmin 连接，核对 Driver 更替时的读写归属与 PreparedRead 释放。历史 Wires 与新 Core 同名 script-provider 摘要差异已留证；新 Wires 包与 Core 的两项共享载荷相同。完整 3/12，原配置 writer 和最低版本准入剩项继续按合同核验。[R148](../20261201/wire-asset-prepared-r148/README.md)
 
 R151 取代 R148 中 Wires 重复发布 script-provider 的安排。脚本引擎源码和发行载荷归 Core 独有，Wires Filter/Conditional 直接复用。ARM64 包升级、旧包清理及单独移除后的 Core 脚本校验均有实测。完整 3/12，R149 与网关门禁继续。[R151](../20261201/wires-script-source-r151/README.md)
+
+R149 补齐三版配置 API 的反向准入、热刷新及冷启动证据，装机 API、配置和桥接字节与正式输入一致。父项 #4 原组 7 的具名计划审计、未注册所有者授权移交和整机混版门禁继续。完整 3/12。[R149](../20261201/config-api-floor-r149/README.md)
