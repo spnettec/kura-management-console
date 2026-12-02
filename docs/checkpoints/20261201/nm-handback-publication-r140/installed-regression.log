@@ -1,0 +1,116 @@
+test_disagreeing_applied_or_unrepresentable_change (test_nm_handback.HandbackProjectionTest.test_disagreeing_applied_or_unrepresentable_change) ... Installed kura_nm_handback.py 7b192c0006025daa0421434d8e3c8af5865140ccf5e2d5df9440b0e91ef42c3e
+Installed kura_recovery_launch.py 052de75a5b2460c53b3d4dd3111fca83bae76cbc9c5ae9c0a361b7cbc2292dc6
+Installed kura_snapshot_publication.py 23fdf6bf93a2928774f20e98c3de692938ce7ee0708c392b0f64a2dc5d0f229e
+Installed kura_key_service.py 75c499643ffc7d85f6e7658895fe0b0a5e9417b9a5ce0d47d875b13fff984cdd
+ok
+test_exact_archived_address_change (test_nm_handback.HandbackProjectionTest.test_exact_archived_address_change) ... ok
+test_original_bindings_and_other_configuration (test_nm_handback.HandbackProjectionTest.test_original_bindings_and_other_configuration) ... ok
+test_reject_duplicate_rows (test_nm_handback.HandbackProjectionTest.test_reject_duplicate_rows) ... ok
+test_changed_staged_bytes_refused_before_original_intent (test_nm_handback.HandbackPublicationTest.test_changed_staged_bytes_refused_before_original_intent) ... ERROR
+test_continuation_uses_the_published_inode_and_original_approval (test_nm_handback.HandbackPublicationTest.test_continuation_uses_the_published_inode_and_original_approval) ... ERROR
+test_same_bytes_at_another_inode_leave_publication_unknown (test_nm_handback.HandbackPublicationTest.test_same_bytes_at_another_inode_leave_publication_unknown) ... ERROR
+test_unpublished_ready_requires_the_approved_physical_source (test_nm_handback.HandbackPublicationTest.test_unpublished_ready_requires_the_approved_physical_source) ... ERROR
+
+======================================================================
+ERROR: test_changed_staged_bytes_refused_before_original_intent (test_nm_handback.HandbackPublicationTest.test_changed_staged_bytes_refused_before_original_intent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/srv/yofc-r140/test_nm_handback.py", line 125, in test_changed_staged_bytes_refused_before_original_intent
+    approval = self.invoke('review')['reviewSha256']
+               ~~~~~~~~~~~^^^^^^^^^^
+  File "/srv/yofc-r140/test_nm_handback.py", line 122, in invoke
+    return p.locked(action, approval, None, None, self.proof, None, None)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/kura_nm_handback.py", line 253, in locked
+    archive = self.lifecycle.read(WRITER / 'nm/history' / (self.matrix + '.profile.intent.json'), limit=1<<20)
+  File "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/kura_key_service_lifecycle.py", line 1238, in read
+    self.directory(path.parent, private=private)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/kura_key_service_lifecycle.py", line 1232, in directory
+    require(stat.S_ISDIR(m.st_mode) and m.st_uid == self.owner and not m.st_mode & 0o022,
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            "Unsafe key-service directory; preserve state")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/kura_key_service_lifecycle.py", line 121, in require
+    raise Refused(message)
+kura_key_service_lifecycle.Refused: Unsafe key-service directory; preserve state
+
+======================================================================
+ERROR: test_continuation_uses_the_published_inode_and_original_approval (test_nm_handback.HandbackPublicationTest.test_continuation_uses_the_published_inode_and_original_approval)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/srv/yofc-r140/test_nm_handback.py", line 169, in test_continuation_uses_the_published_inode_and_original_approval
+    approval = self.invoke('review')['reviewSha256']
+               ~~~~~~~~~~~^^^^^^^^^^
+  File "/srv/yofc-r140/test_nm_handback.py", line 122, in invoke
+    return p.locked(action, approval, None, None, self.proof, None, None)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/kura_nm_handback.py", line 253, in locked
+    archive = self.lifecycle.read(WRITER / 'nm/history' / (self.matrix + '.profile.intent.json'), limit=1<<20)
+  File "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/kura_key_service_lifecycle.py", line 1238, in read
+    self.directory(path.parent, private=private)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/kura_key_service_lifecycle.py", line 1232, in directory
+    require(stat.S_ISDIR(m.st_mode) and m.st_uid == self.owner and not m.st_mode & 0o022,
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            "Unsafe key-service directory; preserve state")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/kura_key_service_lifecycle.py", line 121, in require
+    raise Refused(message)
+kura_key_service_lifecycle.Refused: Unsafe key-service directory; preserve state
+
+======================================================================
+ERROR: test_same_bytes_at_another_inode_leave_publication_unknown (test_nm_handback.HandbackPublicationTest.test_same_bytes_at_another_inode_leave_publication_unknown)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/srv/yofc-r140/test_nm_handback.py", line 152, in test_same_bytes_at_another_inode_leave_publication_unknown
+    approval = self.invoke('review')['reviewSha256']
+               ~~~~~~~~~~~^^^^^^^^^^
+  File "/srv/yofc-r140/test_nm_handback.py", line 122, in invoke
+    return p.locked(action, approval, None, None, self.proof, None, None)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/kura_nm_handback.py", line 253, in locked
+    archive = self.lifecycle.read(WRITER / 'nm/history' / (self.matrix + '.profile.intent.json'), limit=1<<20)
+  File "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/kura_key_service_lifecycle.py", line 1238, in read
+    self.directory(path.parent, private=private)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/kura_key_service_lifecycle.py", line 1232, in directory
+    require(stat.S_ISDIR(m.st_mode) and m.st_uid == self.owner and not m.st_mode & 0o022,
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            "Unsafe key-service directory; preserve state")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/kura_key_service_lifecycle.py", line 121, in require
+    raise Refused(message)
+kura_key_service_lifecycle.Refused: Unsafe key-service directory; preserve state
+
+======================================================================
+ERROR: test_unpublished_ready_requires_the_approved_physical_source (test_nm_handback.HandbackPublicationTest.test_unpublished_ready_requires_the_approved_physical_source)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/srv/yofc-r140/test_nm_handback.py", line 140, in test_unpublished_ready_requires_the_approved_physical_source
+    approval = self.invoke('review')['reviewSha256']
+               ~~~~~~~~~~~^^^^^^^^^^
+  File "/srv/yofc-r140/test_nm_handback.py", line 122, in invoke
+    return p.locked(action, approval, None, None, self.proof, None, None)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/kura_nm_handback.py", line 253, in locked
+    archive = self.lifecycle.read(WRITER / 'nm/history' / (self.matrix + '.profile.intent.json'), limit=1<<20)
+  File "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/kura_key_service_lifecycle.py", line 1238, in read
+    self.directory(path.parent, private=private)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/kura_key_service_lifecycle.py", line 1232, in directory
+    require(stat.S_ISDIR(m.st_mode) and m.st_uid == self.owner and not m.st_mode & 0o022,
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            "Unsafe key-service directory; preserve state")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/kura_key_service_lifecycle.py", line 121, in require
+    raise Refused(message)
+kura_key_service_lifecycle.Refused: Unsafe key-service directory; preserve state
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.009s
+
+FAILED (errors=4)
+Traceback (most recent call last):
+  File "<stdin>", line 13, in <module>
+AssertionError

@@ -1,0 +1,20 @@
+test_disagreeing_applied_or_unrepresentable_change (test_nm_handback.HandbackProjectionTest.test_disagreeing_applied_or_unrepresentable_change) ... ok
+test_exact_archived_address_change (test_nm_handback.HandbackProjectionTest.test_exact_archived_address_change) ... ok
+test_original_bindings_and_other_configuration (test_nm_handback.HandbackProjectionTest.test_original_bindings_and_other_configuration) ... ok
+test_reject_duplicate_rows (test_nm_handback.HandbackProjectionTest.test_reject_duplicate_rows) ... ok
+test_changed_staged_bytes_refused_before_original_intent (test_nm_handback.HandbackPublicationTest.test_changed_staged_bytes_refused_before_original_intent) ... FAIL
+test_continuation_uses_the_published_inode_and_original_approval (test_nm_handback.HandbackPublicationTest.test_continuation_uses_the_published_inode_and_original_approval) ... ok
+
+======================================================================
+FAIL: test_changed_staged_bytes_refused_before_original_intent (test_nm_handback.HandbackPublicationTest.test_changed_staged_bytes_refused_before_original_intent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/src/kura/distrib/src/test/test_nm_handback.py", line 133, in test_changed_staged_bytes_refused_before_original_intent
+    with patch.object(handback, 'require_projection', side_effect=complete_projection), self.assertRaises(Failure):
+                                                                                        ~~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: Failure not raised
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.074s
+
+FAILED (failures=1)

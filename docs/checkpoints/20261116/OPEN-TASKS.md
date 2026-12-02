@@ -1,3 +1,7 @@
+## 2026-12-03 R140 交还候选最终摘要与发布续接
+
+R140 正式 ARM64 Core 已落地交还候选的最终摘要检查。登记提交 116 项通过，安装载荷专项 8 项通过，独立现场正式暂存、准备和无来源拒绝通过。R139 的真实 NM 写者交还、换内核启动代与 Main 冷启待验，完整 3/12。[证据](../20261201/nm-handback-publication-r140/README.md)
+
 ## 2026-12-03 R138 Core 升级保留原 framework 围栏
 
 R138 已修复 Core 换版丢失原 framework 围栏。Debian 13 ARM64 隔离 systemd 容器以正式 dpkg 验证三次 iF 中断及原号续配，原目录和两个围栏身份、ctime、内容连续。独立 VM 的真实 NM 交还、冷启与再次接管待验；完整 3/12。[实装](../20261201/nm-framework-r138/README.md)
