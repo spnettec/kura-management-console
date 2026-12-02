@@ -68,6 +68,36 @@ class NativeTransportBridgeTests(unittest.TestCase):
                 control.transport_request('configure',operation,initialization,19444)
             invoke.assert_not_called()
 
+
+class MaintenanceReviewBridgeTests(unittest.TestCase):
+    def test_route_dispatches_only_fixed_read_and_rejects_foreign_selector(self):
+        import installer
+        with patch.object(installer.os, 'geteuid', return_value=0), patch.object(installer, 'verify_installer_payload'), \
+                patch.object(installer, 'AgentControl') as bridge, redirect_stdout(io.StringIO()):
+            bridge.return_value.maintenance_review.return_value = {}
+            with patch.object(sys, 'argv', ['installer.py', 'agent-maintenance-review']):
+                installer.main()
+            bridge.return_value.maintenance_review.assert_called_once_with()
+            bridge.reset_mock()
+            with patch.object(sys, 'argv', ['installer.py', 'agent-maintenance-review', '--initialization', str(uuid.uuid4())]):
+                with self.assertRaisesRegex(RuntimeError, 'Fixed local native agent action'):
+                    installer.main()
+            bridge.assert_not_called()
+
+    def test_bridge_preserves_unavailable_inventory_and_rejects_private_identity_fields(self):
+        control = AgentControl()
+        value = {'schemaVersion': 1, 'initializationId': str(uuid.uuid4()),
+                 'remoteEnabled': False, 'identity': None, 'executions': None,
+                 'transactions': {'network': 'RECOVERY_REQUIRED'}}
+        with patch.object(control, 'invoke', return_value=value) as invoke:
+            self.assertEqual(control.maintenance_review(), value)
+            invoke.assert_called_once_with('inspect-maintenance')
+            value['identity'] = {'gatewayId': 'gateway-review', 'bindingGeneration': 1,
+                                 'certificateSha256': 'a' * 64, 'privateKey': 'unexpected'}
+            with self.assertRaisesRegex(RuntimeError, 'Unsupported gateway maintenance identity'):
+                control.maintenance_review()
+
+
 class NativeAgentBridgeTests(unittest.TestCase):
     def setUp(self):
         self.control=AgentControl();self.initial=str(uuid.uuid4());self.operation=str(uuid.uuid4());self.calls=[]

@@ -273,6 +273,37 @@ class AgentControl:
         value=self.inspect();rows=self.services()
         return {**value,'services':rows,'allStopped':self.stopped(rows)}
 
+    def maintenance_review(self):
+        value = self.invoke('inspect-maintenance')
+        fields = {'schemaVersion', 'initializationId', 'identity', 'remoteEnabled',
+                  'executions', 'transactions'}
+        if (not isinstance(value, dict) or set(value) != fields or type(value['schemaVersion']) is not int
+                or value['schemaVersion'] != 1
+                or (value['remoteEnabled'] is not None and type(value['remoteEnabled']) is not bool)):
+            raise RuntimeError('Unsupported gateway maintenance review')
+        self.identity(value['initializationId'])
+        identity = value['identity']
+        if identity is not None and (
+                not isinstance(identity, dict) or set(identity) != {'gatewayId', 'bindingGeneration', 'certificateSha256'}
+                or not isinstance(identity['gatewayId'], str)
+                or re.fullmatch('[A-Za-z0-9][A-Za-z0-9_.-]{0,127}', identity['gatewayId']) is None
+                or type(identity['bindingGeneration']) is not int or not 1 <= identity['bindingGeneration'] <= 2**53 - 1
+                or not isinstance(identity['certificateSha256'], str)
+                or re.fullmatch('[a-f0-9]{64}', identity['certificateSha256']) is None):
+            raise RuntimeError('Unsupported gateway maintenance identity')
+        executions = value['executions']
+        if executions is not None and (
+                not isinstance(executions, dict) or any(re.fullmatch('[A-Z][A-Z0-9_]{0,40}', key) is None
+                or type(count) is not int or not 0 <= count <= 1_000_000 for key, count in executions.items())):
+            raise RuntimeError('Unsupported gateway maintenance execution counts')
+        transactions = value['transactions']
+        if (not isinstance(transactions, dict) or not 1 <= len(transactions) <= 32
+                or any(re.fullmatch('[a-z][a-zA-Z-]{0,47}', domain) is None or not isinstance(state, str)
+                       or re.fullmatch('[A-Z][A-Z0-9_]{0,47}', state) is None
+                       for domain, state in transactions.items())):
+            raise RuntimeError('Unsupported gateway maintenance transactions')
+        return value
+
     @staticmethod
     def stopped(rows):
         return all(row['pid'] in [None,0] and row['connections'] in [None,0] and not row['jobPending']

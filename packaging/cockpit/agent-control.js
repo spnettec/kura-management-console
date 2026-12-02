@@ -25,6 +25,36 @@
         storage:'The public local request journal cannot be saved reliably. Submission is blocked; local identity can still be read.',unsupported:'This browser cannot serialize the local request journal. Use a browser with Web Locks to proceed. Reading remains available.',
         unavailable:'The local native agent or services could not be verified. Install a paired version that supports local permission management.',identity:'Local installation ID',request:'Original grant ID',source:'Current source fingerprint',services:'Service states',connections:'connections',pid:'process'}
     };
+    const maintenanceWords = {
+      zh: {
+        button:'审查本机维护状态', help:'读取当前身份、执行库和事务原记录。请在停机前审查。',
+        reading:'正在读取本机原记录。', reviewed:'已读取本机维护状态。', unknown:'无法核实本机维护状态。',
+        partial:'执行库未核实，请重新审查。',
+        remote:'远程通道决定', on:'开启', off:'关闭', noDecision:'无已发布决定', gateway:'已登记网关',
+        unbound:'未绑定', generation:'绑定代际', certificate:'叶证书 SHA-256', executions:'执行库',
+        none:'无执行记录', transactions:'事务原记录', absent:'无记录',
+        sourceUpdate:'源码换版', peerAuthorization:'本机 Kura 授权', materialAuthorization:'材料读取授权',
+        switchAuthorization:'开关授权', transport:'连接端口', retainedRemoval:'保留移除',
+        enrollment:'首次绑定', renewal:'证书续期', remoteSwitch:'远程开关', remoteRecovery:'远程开关恢复',
+        firewallBootRestore:'防火墙开机恢复', network:'网络', firewall:'防火墙', recovery:'恢复',
+        'ordinary-boot':'普通启动', 'system-control':'系统控制'
+      },
+      en: {
+        button:'Review local maintenance state', help:'Read the current identity, execution journal and transaction records before stopping services.',
+        reading:'Reading local records.', reviewed:'Local maintenance state has been read.', unknown:'Local maintenance state could not be verified.',
+        partial:'The execution journal could not be verified. Review the maintenance state again.',
+        remote:'Remote channel decision', on:'Enabled', off:'Disabled', noDecision:'No published decision', gateway:'Registered gateway',
+        unbound:'Unbound', generation:'Binding generation', certificate:'Leaf certificate SHA-256', executions:'Execution journal',
+        none:'No executions', transactions:'Transaction records', absent:'No record',
+        sourceUpdate:'Source update', peerAuthorization:'Local Kura authorization', materialAuthorization:'Enrollment material authorization',
+        switchAuthorization:'Remote switch authorization', transport:'Connection port', retainedRemoval:'Retained removal',
+        enrollment:'First binding', renewal:'Certificate renewal', remoteSwitch:'Remote switch', remoteRecovery:'Remote switch recovery',
+        firewallBootRestore:'Firewall boot restore', network:'Networking', firewall:'Firewall', recovery:'Recovery',
+        'ordinary-boot':'Ordinary boot', 'system-control':'System control'
+      }
+    };
+    let maintenance = null;
+    let maintenanceNotice = '';
     let saved=null,broken=false,unsupported=false,current=null,notice='idle';
     const text=id=>words[getLanguage()][id];
     function decode(raw) {
@@ -65,6 +95,7 @@
       $('legacyActivate').disabled=getBusy() || !reviewed || !$('legacyConfirm').checked;
       const idle=!getBusy(),same=matching(),canGrant=idle && !broken && !unsupported && !saved && same && current.permission==='NONE' && current.readiness==='READY' && current.allStopped===true;
       $('agentRefresh').disabled=!idle;
+      $('maintenanceReview').disabled=!idle;
       $('agentApprove').disabled=!canGrant;$('agentGrant').disabled=!canGrant;
       $('agentObserve').disabled=!idle || broken || !same || !(saved || current?.requestId);
       $('agentComplete').disabled=!idle || broken || unsupported || !same || !saved || current.permission!=='PENDING' || current.requestId!==saved.requestId || current.allStopped!==true;
@@ -79,10 +110,37 @@
       $('agentIdentity').textContent=details.join('\n');
       $('agentServices').textContent=current ? text('services')+'\n'+current.services.map(row=>
         `${row.unit}: ${row.state}${row.pid===null?'':` · ${text('pid')} ${row.pid}`}${row.connections===null?'':` · ${text('connections')} ${row.connections}`}`).join('\n') : '';
+      renderMaintenance();
       buttons();
+    }
+    function renderMaintenance() {
+      const label = maintenanceWords[getLanguage()];
+      $('maintenanceReview').textContent = label.button;
+      $('agentMaintenanceHelp').textContent = label.help;
+      $('maintenanceStatus').textContent = maintenanceNotice ? label[maintenanceNotice] : '';
+      $('maintenanceDetails').hidden = maintenance === null;
+      if (maintenance === null) {
+        $('maintenanceDetails').textContent = '';
+        return;
+      }
+      const {identity, remoteEnabled, executions, transactions} = maintenance;
+      const decision = remoteEnabled === null ? label.noDecision : remoteEnabled ? label.on : label.off;
+      const details = [`${label.gateway} · ${identity ? identity.gatewayId : label.unbound}`];
+      if (identity) details.push(`${label.generation} · ${identity.bindingGeneration}`,
+                                 `${label.certificate} · ${identity.certificateSha256}`);
+      details.push(`${label.remote} · ${decision}`, '', label.executions);
+      const counts = executions && Object.entries(executions).sort();
+      if (!counts) details.push(label.partial);
+      else if (counts.length) details.push(...counts.map(([state, count]) => `${state} · ${count}`));
+      else details.push(label.none);
+      details.push('', label.transactions, ...Object.entries(transactions).map(([domain, state]) =>
+        `${label[domain] || domain} · ${state === 'ABSENT' ? label.absent : state}`));
+      $('maintenanceDetails').textContent = details.join('\n');
     }
     async function refresh() {
       const previous=current;current=null;
+      maintenance = null;
+      maintenanceNotice = '';
       const value=await invoke('agent-overview',[]);
       if(value.schemaVersion!==1 || !uuid.test(value.initializationId) || !Array.isArray(value.services) || typeof value.allStopped!=='boolean' ||
           !['NONE','PENDING','GRANTED'].includes(value.permission) || !['READY','REFUSED'].includes(value.readiness))throw new Error('unavailable');
@@ -258,6 +316,25 @@
       $('legacyCsrResult').textContent=result.gatewayId+' · SHA-256 '+result.csrSha256;
     }));
     $('agentRefresh').addEventListener('click',()=>run(refresh));
+    $('maintenanceReview').addEventListener('click', () => action(async () => {
+      maintenance = null;
+      maintenanceNotice = 'reading';
+      renderMaintenance();
+      try {
+        await refresh();
+        maintenanceNotice = 'reading';
+        const value = await invoke('agent-maintenance-review', []);
+        if (value.schemaVersion !== 1 || value.initializationId !== current.initializationId) {
+          throw new Error('changed');
+        }
+        maintenance = value;
+        maintenanceNotice = value.executions === null ? 'partial' : 'reviewed';
+      } catch {
+        maintenanceNotice = 'unknown';
+      } finally {
+        render();
+      }
+    }));
     $('agentGrantForm').addEventListener('submit',event=>{
       event.preventDefault();if(!$('agentGrantForm').reportValidity())return;
       if(getBusy() || $('agentGrant').disabled)return;
