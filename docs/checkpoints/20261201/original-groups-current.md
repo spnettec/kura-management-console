@@ -6,9 +6,9 @@
 | --- | --- | --- |
 | 1 云、Camel 与受限服务生命周期 | [Camel 实际端点](camel-cloud-endpoint-current.md)、[provider](camel-cloud-provider-current.md) | 英文 Linux 编辑、更多受限栈和失败恢复 |
 | 2 截止时间、回滚预检与并发边界 | [R66 回滚预检及实装成功](rollback-owner-r66/README.md)、 [配置与操作回执运行测试](config-api-r61/README.md)、[直接写入冲突](direct-cm-r63/README.md) | 任意 SCC、外部所有者、文件及部分写入的并发与耗时边界 |
-| 3 双语 provider 交互 | [实装 GWT 下载失败反馈](wires-download-error-current.md) | 各 provider 的双语成功、失败和确认后回读 |
+| 3 双语 provider 交互 | [实装 GWT 下载失败反馈](wires-download-error-current.md)、[R175 同一 OPC UA Asset 的英文和中文读回](asset-ui-r175/README.md) | 各 provider 的其余双语成功、失败和确认后回读 |
 | 4 配置完整值与类型 | [现行配置测试](config-api-r61/README.md)包含密码更新、回滚等场景。[R168](factory-lifecycle-r168/README.md) 留有 MQTT 类型错误实际到达 provider 的原件。[R169](factory-types-r169/README.md) 实装修复后，按静态 metatype 在同批计划派发前拒绝错误类型，原号和快照读回通过。 | 各 provider 的归一化、容器和空值、增加及移除字段及其余入口的值约束。 |
-| 5 专用编辑入口和依赖 | [Wires 实装导出](wires-download-error-current.md)、[通道数值精度](api-wiring-r62/README.md)、[真实 WireAsset、OPC UA 读写和句柄关闭](wire-asset-prepared-r148/README.md) | 云、Driver、Asset、通道、CSV 导入克隆以及端口的完整编辑路径 |
+| 5 专用编辑入口和依赖 | [Wires 实装导出](wires-download-error-current.md)、[通道数值精度](api-wiring-r62/README.md)、[真实 WireAsset、OPC UA 读写和句柄关闭](wire-asset-prepared-r148/README.md)。实装 GWT 创建 OPC UA Driver 与 Asset，配置端口、CSV 导入导出、拒绝错误类型、真实节点读写和同 Root 重启回读。[R175](asset-ui-r175/README.md) | 云与其余 provider 的专用编辑路径、CSV 克隆和其余依赖组合 |
 | 6 延迟及动态工厂、PID 调用者 | [历史 H2 首次消费](../../reviews/gwt-delayed-factory-20261107.md)、[R168 当前七包的 8 项声明及 MQTT 实际消费](factory-lifecycle-r168/README.md)。MQTT 在测试调用前已被 Core 的消费方激活，实际投递和 Main 冷启后重连均通过。 | 原 12 项逐一对证。当前七包和源树扫描范围各自有限。动态业务健康、剩余 provider 和 PID 过滤调用者待验。 |
 | 7 直接 CM、非 DS、审计与版本准入 | [R64 直接写入来源与会话事件修复](config-audit-r64/README.md)、 [直接写入冲突及程序化注册更替](direct-cm-r63/README.md)、[历史配置客户端配对](config-api-r61/README.md)、[R149 三版正式载荷的 OSGi 最低导入、换代与冷启](config-api-floor-r149/README.md)、[R152 具名计划审计、UNKNOWN 与 GWT 会话](recorded-plan-audit-r152/README.md) | 未注册 writer 的授权归属、其他入口、正式 Main 浏览器和混版整机门禁 |
 | 8 UNKNOWN、回执及业务恢复 | [R61 实际回执服务](config-api-r61/README.md)，历史 [创建与删除恢复](../../management-delivery-status-20261108.md) | 按原业务类型核对迟到、丢回复、部分写入和冷启动后的业务结果 |

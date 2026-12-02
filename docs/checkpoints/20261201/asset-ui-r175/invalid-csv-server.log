@@ -1,0 +1,4 @@
+2026-12-02T22:33:16,283 [qtp1783508860-114] ERROR o.a.f.http - Exception while processing request to /admin/denali/file/asset
+jakarta.servlet.ServletException: Validation exception on CSV file.
+	at org.eclipse.kura.web.server.util.AssetConfigValidator.validateCsv(AssetConfigValidator.java:312)
+	at org.eclipse.kura.web.server.servlet.FileServlet.doPostAsset(FileServlet.java:350)

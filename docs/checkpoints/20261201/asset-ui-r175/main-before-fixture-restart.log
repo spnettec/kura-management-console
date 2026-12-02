@@ -1,0 +1,16 @@
+root=240:12093673
+MainPID=4235
+ControlGroup=/system.slice/kura.service
+User=kurad
+ActiveState=active
+SubState=running
+InvocationID=552ff73b962d4fc7a42928a921280798
+exe=/usr/lib/jvm/java-21-openjdk-arm64/bin/java
+lease=/run/kura-key-service/writers/lease.lock
+lock:	1: FLOCK  ADVISORY  READ 2647 00:fe:588 0 EOF
+b583585317c118b2c09f03f2386f12a2d0a7ec87d59bffba67270703394f8c37  /opt/eclipse/kura/user/snapshots/snapshot_1796250788470.xml
+User=kura-management-agent
+ActiveState=active
+SubState=running
+active
+LISTEN 0      50                 *:443              *:*
