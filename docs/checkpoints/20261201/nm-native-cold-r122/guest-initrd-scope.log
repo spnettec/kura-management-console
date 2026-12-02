@@ -1,0 +1,8 @@
+MACAddress=[fixture-mac]
+Unmanaged=yes
+7c047632e587ec645617ab89875bcb2f765edff3785463bea66576f27c640962  /boot/initrd.img-7.0.0-44-generic
+7c047632e587ec645617ab89875bcb2f765edff3785463bea66576f27c640962  evidence/initrd-before-7.0.0-44-generic.img
+9460c6c08ccb9d26ab2d9b591ab28222e6eb64ec2beae3f3d921673b2cbbb395  /boot/initrd.img-7.0.0-44-generic
+0fd28f5ba8e412da08e47538d581f9f628b6b2a25df71123c648f455ac931f71  /etc/systemd/network/05-r122-secondary-unmanaged.network
+9c180f5b02064dccb3d4ba707a58422e0cbaec2726273265f4ea48a607fae807  /etc/dracut.conf.d/96-yofc-r122-network-scope.conf
+Installed a boot image with the isolation rule; generic early DHCP for other links retained

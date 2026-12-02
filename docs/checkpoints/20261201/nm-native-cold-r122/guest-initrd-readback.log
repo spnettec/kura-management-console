@@ -1,0 +1,94 @@
+Kernel release 7.0.0-44-generic
+BOOT_IMAGE=/boot/vmlinuz-7.0.0-44-generic root=UUID=286ad709-3655-4224-9daf-8a666db67efd ro console=tty0 crashkernel=2G-4G:320M,4G-32G:512M,32G-64G:1024M,64G-128G:2048M,128G-:4096M
+/usr/bin/dracut
+/usr/bin/lsinitrd
+/usr/sbin/update-initramfs
+dracut	110-11ubuntu0.1
+dracut-core	110-11ubuntu0.1
+initramfs-tools
+-rw------- 1 root root 84484191 Dec  1 15:46 /boot/initrd.img-7.0.0-44-generic
+
+/etc/dracut.conf.d/:
+total 0
+Image: /boot/initrd.img-7.0.0-44-generic: 81M
+========================================================================
+Version: dracut-110-11ubuntu0.1
+[Match]
+Kind=!*
+Type=!loopback
+
+[Network]
+DHCP=yes
+
+[DHCPv4]
+ClientIdentifier=mac
+RequestOptions=17
+
+[DHCPv6]
+RequestOptions=59 60
+
+dracut modules:
+dyn-netconf
+console-setup
+dash
+systemd
+systemd-ask-password
+systemd-battery-check
+systemd-initrd
+systemd-journald
+systemd-modules-load
+systemd-networkd
+systemd-pcrextend
+systemd-sysctl
+systemd-tmpfiles
+systemd-udevd
+i18n
+drm
+net-lib
+plymouth
+simpledrm
+copymods
+overlayroot
+fs-lib
+kernel-modules
+kernel-modules-export
+kernel-modules-extra
+kernel-network-modules
+overlayfs
+overlayfs-crypt
+rootfs-block
+terminfo
+udev-rules
+dracut-systemd
+initqueue
+usrmount
+systemd-sysusers
+base
+shell-interpreter
+shutdown
+========================================================================
+drwxr-xr-x   2 root     root            0 Dec  1 15:46 etc/cmdline.d
+-rw-r--r--   1 root     root           86 Dec  1 15:46 etc/cmdline.d/20-root-dev.conf
+-rw-r--r--   1 root     root          131 Sep  9 13:09 usr/lib/dracut/dracut-default.network
+-rw-r--r--   1 root     root          542 Mar 13  2026 usr/lib/systemd/network/80-6rd-tunnel.network
+-rw-r--r--   1 root     root          664 Mar 13  2026 usr/lib/systemd/network/80-container-host0.network
+-rw-r--r--   1 root     root          692 Mar 13  2026 usr/lib/systemd/network/80-container-vb.network
+-rw-r--r--   1 root     root          846 Mar 13  2026 usr/lib/systemd/network/80-container-ve.network
+-rw-r--r--   1 root     root          831 Mar 13  2026 usr/lib/systemd/network/80-container-vz.network
+-rw-r--r--   1 root     root          799 Mar 13  2026 usr/lib/systemd/network/80-vm-vt.network
+-rw-r--r--   1 root     root          452 Mar 13  2026 usr/lib/systemd/network/80-wifi-adhoc.network
+-rw-r--r--   1 root     root          504 Mar 13  2026 usr/lib/systemd/network/99-default.link
+Filesystem     1024-blocks    Used Available Capacity Mounted on
+/dev/sda2         64653932 8203832  53133416      14% /
+/dev/sda2         64653932 8203832  53133416      14% /
+/var/lib/kura-management-nm-writer 700 0:0 2050:2884735
+/var/lib/kura-management-nm-writer/nm 700 0:984 2050:2884996
+/var/lib/kura-management-nm-writer/nm-ownership 700 0:984 2050:2884974
+/var/lib/kura-management-nm-writer/nm-template 700 0:984 2050:2884968
+/var/lib/kura-management-nm-writer/system-change.lock 600 0:984 2050:2884967
+kura-management:x:984:kurad
+Writer inspector at package default effective GID
+{"networkManager":"ABSENT","nmOwnership":"UNVERIFIED"}
+Writer inspector at installed writer effective GID
+Error: FORBIDDEN: original native state directory required
+Writer group invocation exit 1

@@ -1,0 +1,58 @@
+cold-boot 224987c0-e64f-49e8-9779-3629c0731a72 original-operation 76cc98fa-e360-4000-9a25-19de1432262e writer-root 2050:2884735
+Original lease, receipt, machine and both Roots match
+Id=kura-networking-shared-firewall-boot.service
+ActiveState=active
+SubState=exited
+MainPID=0
+Result=success
+ExecMainStartTimestampMonotonic=4845356
+ExecMainStatus=0
+Id=kura-management-nm-firewall-boot.service
+ActiveState=active
+SubState=exited
+MainPID=0
+Result=success
+ExecMainStartTimestampMonotonic=5724298
+ExecMainStatus=0
+Id=NetworkManager.service
+ActiveState=active
+SubState=running
+MainPID=1172
+Result=success
+ExecMainStartTimestampMonotonic=6745502
+ExecMainStatus=0
+Id=kura-management-agent-v2.service
+ActiveState=active
+SubState=running
+MainPID=1413
+Result=success
+ExecMainStartTimestampMonotonic=7427326
+ExecMainStatus=0
+Id=kura.service
+ActiveState=active
+SubState=running
+MainPID=1773
+Result=success
+ExecMainStartTimestampMonotonic=8470000
+ExecMainStatus=0
+ExecCondition={ path=/usr/bin/setpriv ; argv[]=/usr/bin/setpriv --bounding-set=-all,+setgid,+setpcap --inh-caps=-all --ambient-caps=-all --no-new-privs /usr/bin/python3 -I -B /opt/eclipse/kura/bin/kura_nm_boot_condition.py ; ignore_errors=no ; start_time=[Wed 2026-12-02 10:00:02 UTC] ; stop_time=[Wed 2026-12-02 10:00:02 UTC] ; pid=1193 ; code=exited ; status=0 }
+ExecCondition={ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 -I -B /opt/eclipse/kura/bin/kura_recovery_launch.py condition ; ignore_errors=no ; start_time=[Wed 2026-12-02 10:00:02 UTC] ; stop_time=[Wed 2026-12-02 10:00:02 UTC] ; pid=1386 ; code=exited ; status=0 }
+Dec 02 10:00:00 yofc-nm-native-cold-r122-20261202 systemd[1]: Starting kura-networking-shared-firewall-boot.service - Publish the original Networking firewall baseline for native boot...
+Dec 02 10:00:01 yofc-nm-native-cold-r122-20261202 yofc-management-agent[730]: {"baselineSha256":"f058923b3b1156ebc2d497dfa0da856772c118c5d0c7e142a8ef54b575f4b8f3","bootId":"224987c0-e64f-49e8-9779-3629c0731a72","state":"PUBLISHED"}
+Dec 02 10:00:01 yofc-nm-native-cold-r122-20261202 systemd[1]: Finished kura-networking-shared-firewall-boot.service - Publish the original Networking firewall baseline for native boot.
+Dec 02 10:00:01 yofc-nm-native-cold-r122-20261202 systemd[1]: Starting kura-management-nm-firewall-boot.service - Restore the original commissioned Kura NetworkManager firewall...
+Dec 02 10:00:02 yofc-nm-native-cold-r122-20261202 yofc-management-agent[1153]: {"bootId":"224987c0-e64f-49e8-9779-3629c0731a72","bootReceiptSha256":"689f28fd7ee3d7e31b68aa9075a50cb194afaf9c9e8cf231fdc5a1b3eb463278","revision":1,"sourceDigest":"be3015fa79a3aa9f879d8d3652857cfdb9f68a0c27427cac993d23af80168a75","state":"REBOUND"}
+Dec 02 10:00:02 yofc-nm-native-cold-r122-20261202 systemd[1]: Finished kura-management-nm-firewall-boot.service - Restore the original commissioned Kura NetworkManager firewall.
+Dec 02 10:00:02 yofc-nm-native-cold-r122-20261202 systemd[1]: Starting kura.service - Kura...
+Dec 02 10:00:02 yofc-nm-native-cold-r122-20261202 setpriv[1233]: {"bootId":"224987c0-e64f-49e8-9779-3629c0731a72","state":"REBOUND"}
+Dec 02 10:00:03 yofc-nm-native-cold-r122-20261202 python3[1474]: Kura su PAM policy check-installed accepted.
+Dec 02 10:00:03 yofc-nm-native-cold-r122-20261202 systemd[1]: Started kura.service - Kura.
+{"baselineSha256":"f058923b3b1156ebc2d497dfa0da856772c118c5d0c7e142a8ef54b575f4b8f3","bootId":"224987c0-e64f-49e8-9779-3629c0731a72","state":"PUBLISHED","wireSha256":"0d14c0e009bcb18ea73c4045f8d81dcbb2eb03844dd6c6a3b0c46fb2929266ce"}
+{"intentSha256":"90bec0b18693ac1e4aee934b3ccfb770dae37e0488faa18d8930cc1e0b75f7cd","originalBootId":"224987c0-e64f-49e8-9779-3629c0731a72","pendingIntentRetained":false,"receiptSha256":"689f28fd7ee3d7e31b68aa9075a50cb194afaf9c9e8cf231fdc5a1b3eb463278","revision":1,"schemaVersion":1,"state":"RESTORED"}
+{'table': 6, 'chain': 58, 'rule': 157}
+Persistent saved profile and currently active connection
+20e2c56f-242d-47a1-bcf3-12a492124548
+192.0.2.13/24
+yes
+20e2c56f-242d-47a1-bcf3-12a492124548
+192.0.2.13/24

@@ -1,0 +1,140 @@
+Id=NetworkManager.service
+ActiveState=active
+MainPID=1176
+ExecMainStartTimestampMonotonic=6411697
+
+Id=systemd-networkd.service
+ActiveState=active
+MainPID=1177
+ExecMainStartTimestampMonotonic=6412767
+
+Id=prltoolsd.service
+ActiveState=inactive
+MainPID=0
+ExecMainStartTimestampMonotonic=0
+
+Id=yofc-r122-link-observation.service
+ActiveState=active
+MainPID=708
+ExecMainStartTimestampMonotonic=4809397
+Secondary enp0s6, connection state and address
+100 (connected (externally))
+enp0s6
+54854e0f-73f6-418e-a714-e253093a160c
+[fixture-dhcp-ip]/24
+NAME                UUID                                  DEVICE  STATE      AUTOCONNECT  AUTOCONNECT-PRIORITY  FILENAME
+enp0s6              54854e0f-73f6-418e-a714-e253093a160c  enp0s6  activated  yes          0                     /run/NetworkManager/system-connections/enp0s6.nmconnection
+lo                  b96fb74f-087c-4f40-8966-6be192258c3f  lo      activated  yes          0                     /run/NetworkManager/system-connections/lo.nmconnection
+r122-paired-source  20e2c56f-242d-47a1-bcf3-12a492124548  --      --         yes          0                     /run/NetworkManager/system-connections/netplan-NM-20e2c56f-242d-47a1-bcf3-12a492124548.nmconnection
+                Network File: n/a
+                       State: routable (unmanaged)
+                      Driver: virtio_net
+            Hardware Address: [fixture-mac] (Parallels, Inc.)
+                     Address: [fixture-dhcp-ip]
+
+Scoped link events
+
+Scoped boot messages
+[    0.304262] yofc-r37-gw-4 systemd[1]: Detected virtualization parallels.
+[    0.682014] yofc-r37-gw-4 kernel: virtio_net virtio2 enp0s6: renamed from eth1
+[    0.682701] yofc-r37-gw-4 systemd-networkd[225]: eth1: Interface name change detected, renamed to enp0s6.
+[    0.876171] yofc-r37-gw-4 systemd-networkd[225]: enp0s6: Configuring with /run/systemd/network/zzzz-dracut-default.network.
+[    0.876432] yofc-r37-gw-4 systemd-networkd[225]: enp0s6: Link UP
+[    0.877457] yofc-r37-gw-4 systemd-networkd[225]: enp0s6: Gained carrier
+[    0.889246] yofc-r37-gw-4 systemd-networkd[225]: enp0s6: Unable to shorten overlong DHCP hostname 'YOFC\032NM\032Native\032Cold\032ARM64\032R122\03220261202', ignoring: Numerical argument out of domain
+[    0.889259] yofc-r37-gw-4 systemd-networkd[225]: enp0s6: DHCPv4 address [fixture-dhcp-ip]/24 acquired from [fixture-dhcp-ip]
+[    2.207843] yofc-r37-gw-4 systemd-networkd[225]: enp0s6: Gained IPv6LL
+[    3.780529] yofc-nm-native-cold-r122-20261202 systemd[1]: Detected virtualization parallels.
+[    4.867235] yofc-nm-native-cold-r122-20261202 (udev-worker)[765]: enp0s6: Could not set WakeOnLan to magic, ignoring: Operation not supported
+[    6.447196] yofc-nm-native-cold-r122-20261202 systemd-networkd[1177]: enp0s6: Link UP
+[    6.447197] yofc-nm-native-cold-r122-20261202 systemd-networkd[1177]: enp0s6: Gained carrier
+[    6.447245] yofc-nm-native-cold-r122-20261202 systemd-networkd[1177]: enp0s6: Gained IPv6LL
+[    6.448481] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.8923] CONFIG:   match-device=interface-name:enp0s6
+[    6.489210] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9330] ++ connection.interface-name = 'enp0s6'
+[    6.493713] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9375] device[35539b205c7b5b62] (enp0s6): ifindex: set ifindex 3 (l3cfg: df70e33dd359b326)
+[    6.493818] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9376] device[35539b205c7b5b62] (enp0s6): constructed (NMDeviceEthernet)
+[    6.493879] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9377] device[35539b205c7b5b62] (enp0s6): start setup of NMDeviceEthernet, kernel ifindex 3
+[    6.493895] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9377] device[35539b205c7b5b62] (enp0s6): assume-state: set guess-assume=1, connection=(null)
+[    6.493901] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9377] device[35539b205c7b5b62] (enp0s6): hw-addr: hardware address now [fixture-mac]
+[    6.493902] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9377] device[35539b205c7b5b62] (enp0s6): hw-addr: update initial MAC address [fixture-mac]
+[    6.493905] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9377] device[35539b205c7b5b62] (enp0s6): hw-addr: read permanent MAC address '[fixture-mac]'
+[    6.493948] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <info>  [1796205388.9377] device (enp0s6): carrier: link connected
+[    6.494029] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9378] device[35539b205c7b5b62] (enp0s6): unmanaged: flags set to [platform-init,!user-udev=0x4/0x84/unmanaged/unrealized], set-managed [user-udev=0x80])
+[    6.494031] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9378] device[35539b205c7b5b62] (enp0s6): unmanaged: flags set to [platform-init,!user-conf,!user-udev=0x4/0xc4/unmanaged/unrealized], set-managed [user-conf=0x40])
+[    6.494034] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9378] device[35539b205c7b5b62] (enp0s6): unmanaged: flags set to [platform-init,!user-settings,!user-conf,!user-udev=0x4/0xd4/unmanaged/unrealized], set-managed [user-settings=0x10])
+[    6.494037] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9378] device[35539b205c7b5b62] (enp0s6): unmanaged: flags set to [!platform-init,!user-settings,!user-conf,!user-udev=0x0/0xd4/managed/unrealized], set-managed [platform-init=0x4])
+[    6.494043] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9378] device[35539b205c7b5b62] (enp0s6): unmanaged: flags set to [!nm-disabled,!platform-init,!user-settings,!user-conf,!user-udev=0x0/0xd5/managed/unrealized], set-managed [nm-disabled=0x1])
+[    6.494278] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <info>  [1796205388.9381] manager: (enp0s6): new Ethernet device (/org/freedesktop/NetworkManager/Devices/3)
+[    6.494520] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9383] Connection 'enp0s6' differs from candidate 'r122-paired-source' in 802-3-ethernet.mac-address, ipv4.addresses, ipv4.method, ipv6.method
+[    6.494552] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9383] manager: (enp0s6): assume: generated connection 'enp0s6' (54854e0f-73f6-418e-a714-e253093a160c)
+[    6.494569] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9383] device[35539b205c7b5b62] (enp0s6): assume-state: set guess-assume=0, connection=(null)
+[    6.494864] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9386] ++ connection.id             = 'enp0s6'
+[    6.494871] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9386] ++ connection.interface-name = 'enp0s6'
+[    6.495264] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <info>  [1796205388.9390] device (enp0s6): state change: unmanaged -> unavailable (reason 'connection-assumed', managed-type: 'external')
+[    6.495265] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9390] device[35539b205c7b5b62] (enp0s6): add_pending_action (1): 'in-state-change'
+[    6.495645] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9394] device[35539b205c7b5b62] (enp0s6): add_pending_action (2): 'recheck-available'
+[    6.495759] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9395] device[35539b205c7b5b62] (enp0s6): remove_pending_action (1): 'in-state-change'
+[    6.495768] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <info>  [1796205388.9395] device (enp0s6): state change: unavailable -> disconnected (reason 'connection-assumed', managed-type: 'external')
+[    6.495770] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9395] device[35539b205c7b5b62] (enp0s6): add_pending_action (2): 'in-state-change'
+[    6.495817] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9396] device[35539b205c7b5b62] (enp0s6): add_pending_action (3): 'autoactivate'
+[    6.495820] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9396] device[35539b205c7b5b62] (enp0s6): remove_pending_action (2): 'in-state-change'
+[    6.495828] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9396] active-connection[490478b3d6f13a80]: set device "enp0s6" [0xbf6a247880c0]
+[    6.495832] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9396] device[35539b205c7b5b62] (enp0s6): add_pending_action (3): 'activation-2'
+[    6.495903] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <info>  [1796205388.9397] device (enp0s6): Activation: starting connection 'enp0s6' (54854e0f-73f6-418e-a714-e253093a160c)
+[    6.495906] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9397] device[35539b205c7b5b62] (enp0s6): activation-stage: schedule activate_stage1_device_prepare
+[    6.500630] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9444] device[35539b205c7b5b62] (enp0s6): remove_pending_action (2): 'recheck-available'
+[    6.500631] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9444] device[35539b205c7b5b62] (enp0s6): remove_pending_action (1): 'autoactivate'
+[    6.500633] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9444] device[35539b205c7b5b62] (enp0s6): activation-stage: invoke activate_stage1_device_prepare
+[    6.500635] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9444] device[35539b205c7b5b62] (enp0s6): ip4: set state pending (was none, reason: stage1)
+[    6.500646] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <info>  [1796205388.9444] device (enp0s6): state change: disconnected -> prepare (reason 'none', managed-type: 'external')
+[    6.500647] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9444] device[35539b205c7b5b62] (enp0s6): add_pending_action (2): 'in-state-change'
+[    6.500693] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9445] device[35539b205c7b5b62] (enp0s6): remove_pending_action (1): 'in-state-change'
+[    6.500695] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9445] device[35539b205c7b5b62] (enp0s6): activation-stage: synchronously invoke activate_stage2_device_config
+[    6.500697] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <info>  [1796205388.9445] device (enp0s6): state change: prepare -> config (reason 'none', managed-type: 'external')
+[    6.500698] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9445] device[35539b205c7b5b62] (enp0s6): add_pending_action (2): 'in-state-change'
+[    6.500719] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9445] device[35539b205c7b5b62] (enp0s6): remove_pending_action (1): 'in-state-change'
+[    6.500722] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9445] device[35539b205c7b5b62] (enp0s6): activation-stage: synchronously invoke activate_stage3_ip_config
+[    6.500727] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9445] device[35539b205c7b5b62] (enp0s6): ip4: required-timeout: disabled
+[    6.500738] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <info>  [1796205388.9445] device (enp0s6): state change: config -> ip-config (reason 'none', managed-type: 'external')
+[    6.500740] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9445] device[35539b205c7b5b62] (enp0s6): add_pending_action (2): 'in-state-change'
+[    6.500761] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9445] device[35539b205c7b5b62] (enp0s6): remove_pending_action (1): 'in-state-change'
+[    6.500946] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9447] device[35539b205c7b5b62] (enp0s6): ip4: set state done (was pending, reason: check-ip-state)
+[    6.500958] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9447] device[35539b205c7b5b62] (enp0s6): ip: set (combined) state done (was none, reason: check-ip-state)
+[    6.500959] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <info>  [1796205388.9447] device (enp0s6): state change: ip-config -> ip-check (reason 'none', managed-type: 'external')
+[    6.500961] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9447] device[35539b205c7b5b62] (enp0s6): add_pending_action (2): 'in-state-change'
+[    6.501051] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9448] device[35539b205c7b5b62] (enp0s6): remove_pending_action (1): 'in-state-change'
+[    6.530251] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9740] device[35539b205c7b5b62] (enp0s6): add_pending_action (2): 'queued-state-change-secondaries'
+[    6.530254] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9740] device[35539b205c7b5b62] (enp0s6): queue-state[secondaries, reason:none, id:67]: queue state change
+[    6.530784] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9746] device[35539b205c7b5b62] (enp0s6): queue-state[secondaries, reason:none, id:67]: change state
+[    6.530785] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <info>  [1796205388.9746] device (enp0s6): state change: ip-check -> secondaries (reason 'none', managed-type: 'external')
+[    6.530787] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9746] device[35539b205c7b5b62] (enp0s6): add_pending_action (3): 'in-state-change'
+[    6.530814] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9746] device[35539b205c7b5b62] (enp0s6): add_pending_action (4): 'queued-state-change-activated'
+[    6.530817] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9746] device[35539b205c7b5b62] (enp0s6): queue-state[activated, reason:none, id:69]: queue state change
+[    6.530821] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9746] device[35539b205c7b5b62] (enp0s6): device entered SECONDARIES state
+[    6.530822] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9746] device[35539b205c7b5b62] (enp0s6): remove_pending_action (3): 'in-state-change'
+[    6.530824] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9746] device[35539b205c7b5b62] (enp0s6): remove_pending_action (2): 'queued-state-change-secondaries'
+[    6.534898] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9787] manager: startup complete is waiting for device 'enp0s6' (activation-2)
+[    6.534901] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9787] device[35539b205c7b5b62] (enp0s6): queue-state[activated, reason:none, id:69]: change state
+[    6.534904] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <info>  [1796205388.9787] device (enp0s6): state change: secondaries -> activated (reason 'none', managed-type: 'external')
+[    6.534906] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9787] device[35539b205c7b5b62] (enp0s6): add_pending_action (3): 'in-state-change'
+[    6.536500] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9803] device[35539b205c7b5b62] (enp0s6): remove_pending_action (2): 'activation-2'
+[    6.538157] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <info>  [1796205388.9819] device (enp0s6): Activation: successful, device activated.
+[    6.538161] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9819] device[35539b205c7b5b62] (enp0s6): set metered value 4
+[    6.539226] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9830] device[35539b205c7b5b62] (enp0s6): remove_pending_action (1): 'in-state-change'
+[    6.539234] yofc-nm-native-cold-r122-20261202 NetworkManager[1176]: <debug> [1796205388.9830] device[35539b205c7b5b62] (enp0s6): remove_pending_action (0): 'queued-state-change-activated'
+[    6.609405] yofc-nm-native-cold-r122-20261202 named[1198]: listening on IPv4 interface enp0s6, [fixture-dhcp-ip]#53
+[    6.609844] yofc-nm-native-cold-r122-20261202 named[1198]: listening on IPv6 interface enp0s6, fe80::21c:42ff:fef6:9c60%3#53
+
+Known network clients
+State  Recv-Q Send-Q                         Local Address:Port Peer Address:PortProcess
+UNCONN 0      0                        [fixture-dhcp-ip]%enp0s5:68        0.0.0.0:*    users:(("systemd-network",pid=1177,fd=34))
+    956 networkd-dispat
+   1176 NetworkManager
+
+Scoped installed configuration references
+/run/systemd/network/10-netplan-NM-20e2c56f-242d-47a1-bcf3-12a492124548.link
+/etc/netplan/90-NM-20e2c56f-242d-47a1-bcf3-12a492124548.yaml
+/run/NetworkManager/system-connections/enp0s6.nmconnection
+/run/NetworkManager/system-connections/netplan-NM-20e2c56f-242d-47a1-bcf3-12a492124548.nmconnection
+45a6e8a859384da5a124a27ef0737af42c14046688e52ebfee40a95172674240  /etc/NetworkManager/conf.d/90-r122-isolated-secondary.conf
+0fd28f5ba8e412da08e47538d581f9f628b6b2a25df71123c648f455ac931f71  /etc/systemd/network/05-r122-secondary-unmanaged.network

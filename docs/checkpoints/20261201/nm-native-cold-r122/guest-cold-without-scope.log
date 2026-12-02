@@ -1,0 +1,61 @@
+cold-boot f79078cb-02bf-4416-8ea6-7033caa2ed4d original-operation 76cc98fa-e360-4000-9a25-19de1432262e writer-root 2050:2884735
+Original lease, receipt, machine and both Roots match
+Id=kura-networking-shared-firewall-boot.service
+ActiveState=active
+SubState=exited
+MainPID=0
+Result=success
+ExecMainStartTimestampMonotonic=4831155
+ExecMainStatus=0
+Id=kura-management-nm-firewall-boot.service
+ActiveState=active
+SubState=exited
+MainPID=0
+Result=success
+ExecMainStartTimestampMonotonic=5557942
+ExecMainStatus=0
+Id=NetworkManager.service
+ActiveState=active
+SubState=running
+MainPID=1176
+Result=success
+ExecMainStartTimestampMonotonic=6411697
+ExecMainStatus=0
+Id=kura-management-agent-v2.service
+ActiveState=active
+SubState=running
+MainPID=1392
+Result=success
+ExecMainStartTimestampMonotonic=7057193
+ExecMainStatus=0
+Id=kura.service
+ActiveState=active
+SubState=running
+MainPID=1773
+Result=success
+ExecMainStartTimestampMonotonic=8040000
+ExecMainStatus=0
+ExecCondition={ path=/usr/bin/setpriv ; argv[]=/usr/bin/setpriv --bounding-set=-all,+setgid,+setpcap --inh-caps=-all --ambient-caps=-all --no-new-privs /usr/bin/python3 -I -B /opt/eclipse/kura/bin/kura_nm_boot_condition.py ; ignore_errors=no ; start_time=[Wed 2026-12-02 09:56:28 UTC] ; stop_time=[Wed 2026-12-02 09:56:29 UTC] ; pid=1197 ; code=exited ; status=0 }
+ExecCondition={ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 -I -B /opt/eclipse/kura/bin/kura_recovery_launch.py condition ; ignore_errors=no ; start_time=[Wed 2026-12-02 09:56:29 UTC] ; stop_time=[Wed 2026-12-02 09:56:29 UTC] ; pid=1383 ; code=exited ; status=0 }
+Dec 02 09:56:27 yofc-nm-native-cold-r122-20261202 systemd[1]: Starting kura-networking-shared-firewall-boot.service - Publish the original Networking firewall baseline for native boot...
+Dec 02 09:56:27 yofc-nm-native-cold-r122-20261202 yofc-management-agent[728]: {"baselineSha256":"f058923b3b1156ebc2d497dfa0da856772c118c5d0c7e142a8ef54b575f4b8f3","bootId":"f79078cb-02bf-4416-8ea6-7033caa2ed4d","state":"PUBLISHED"}
+Dec 02 09:56:28 yofc-nm-native-cold-r122-20261202 systemd[1]: Finished kura-networking-shared-firewall-boot.service - Publish the original Networking firewall baseline for native boot.
+Dec 02 09:56:28 yofc-nm-native-cold-r122-20261202 systemd[1]: Starting kura-management-nm-firewall-boot.service - Restore the original commissioned Kura NetworkManager firewall...
+Dec 02 09:56:28 yofc-nm-native-cold-r122-20261202 yofc-management-agent[1157]: {"bootId":"f79078cb-02bf-4416-8ea6-7033caa2ed4d","bootReceiptSha256":"0a7fe91d1b298ebcbcc088c956447de76c30e0f338fe0869297e4563e80801ee","revision":1,"sourceDigest":"244a6f592ee414d6640b0f459cf742a1e214ae6582cbf2f074ed04164a1019df","state":"REBOUND"}
+Dec 02 09:56:28 yofc-nm-native-cold-r122-20261202 systemd[1]: Finished kura-management-nm-firewall-boot.service - Restore the original commissioned Kura NetworkManager firewall.
+Dec 02 09:56:28 yofc-nm-native-cold-r122-20261202 systemd[1]: Starting kura.service - Kura...
+Dec 02 09:56:29 yofc-nm-native-cold-r122-20261202 setpriv[1258]: {"bootId":"f79078cb-02bf-4416-8ea6-7033caa2ed4d","state":"REBOUND"}
+Dec 02 09:56:29 yofc-nm-native-cold-r122-20261202 python3[1471]: Kura su PAM policy check-installed accepted.
+Dec 02 09:56:30 yofc-nm-native-cold-r122-20261202 systemd[1]: Started kura.service - Kura.
+{"baselineSha256":"f058923b3b1156ebc2d497dfa0da856772c118c5d0c7e142a8ef54b575f4b8f3","bootId":"f79078cb-02bf-4416-8ea6-7033caa2ed4d","state":"PUBLISHED","wireSha256":"0d14c0e009bcb18ea73c4045f8d81dcbb2eb03844dd6c6a3b0c46fb2929266ce"}
+{"intentSha256":"9046d5801b10cd435734dc39904b30abc5cedf0267e08483471514886fbb4bb5","originalBootId":"f79078cb-02bf-4416-8ea6-7033caa2ed4d","pendingIntentRetained":false,"receiptSha256":"0a7fe91d1b298ebcbcc088c956447de76c30e0f338fe0869297e4563e80801ee","revision":1,"schemaVersion":1,"state":"RESTORED"}
+{'table': 6, 'chain': 58, 'rule': 157}
+Persistent saved profile and currently active connection
+20e2c56f-242d-47a1-bcf3-12a492124548
+192.0.2.13/24
+yes
+54854e0f-73f6-418e-a714-e253093a160c
+[fixture-dhcp-ip]/24
+{"bootId":"f79078cb-02bf-4416-8ea6-7033caa2ed4d","state":"REBOUND"}
+Current Registry, original paired lease and bridge verified
+Original secondary profile is retained but another connection is active

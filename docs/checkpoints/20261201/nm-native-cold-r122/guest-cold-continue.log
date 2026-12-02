@@ -1,0 +1,142 @@
++ test 224987c0-e64f-49e8-9779-3629c0731a72 = 224987c0-e64f-49e8-9779-3629c0731a72
++ test '!' -e /var/lib/kura-management-nm-writer/nm/transaction.json
++ test 224987c0-e64f-49e8-9779-3629c0731a72 '!=' 2f58baad-4ca7-4328-ac1b-6b5c22592956
++ test 224987c0-e64f-49e8-9779-3629c0731a72 '!=' f79078cb-02bf-4416-8ea6-7033caa2ed4d
+++ sha256sum /etc/machine-id
+++ cut -d ' ' -f1
++ test 9f9bfbf3987b150b4523971ac9a7510aafe9dde5321f6d1a29181075ff455f94 = 9f9bfbf3987b150b4523971ac9a7510aafe9dde5321f6d1a29181075ff455f94
+++ stat -c %d:%i /
++ test 2050:2 = 2050:2
+++ stat -c %d:%i /var/lib/kura-management-nm-writer
++ test 2050:2884735 = 2050:2884735
+++ cat operation.id
++ test 76cc98fa-e360-4000-9a25-19de1432262e = 76cc98fa-e360-4000-9a25-19de1432262e
+++ sha256sum /var/lib/kura-management-nm-writer/nm-ownership/76cc98fa-e360-4000-9a25-19de1432262e.lease.json
+++ cut -d ' ' -f1
++ test bf62c3c5b318b5b4ba70caeef311e794ba548b16984cabb376b8697536ccd3fb = bf62c3c5b318b5b4ba70caeef311e794ba548b16984cabb376b8697536ccd3fb
+++ cat /var/lib/kura-management-nm-writer/nm/history/9ff35f3a-25c8-4ec8-bc4d-6f6c37281d2b.receipt.json
+++ sha256sum
+++ cut -d ' ' -f1
++ test bf0cd3b39070a71d9b07cb23dd89a3367bec2516fc79804dca1cc4360519f717 = bf0cd3b39070a71d9b07cb23dd89a3367bec2516fc79804dca1cc4360519f717
+cold-boot 224987c0-e64f-49e8-9779-3629c0731a72 original-operation 76cc98fa-e360-4000-9a25-19de1432262e writer-root 2050:2884735
+Original lease, receipt, machine and both Roots match
++ printf 'cold-boot %s original-operation %s writer-root %s\n' 224987c0-e64f-49e8-9779-3629c0731a72 76cc98fa-e360-4000-9a25-19de1432262e 2050:2884735
++ printf 'Original lease, receipt, machine and both Roots match\n'
+++ seq 1 55
++ for attempt in $(seq 1 55)
++ systemctl is-active --quiet NetworkManager.service
+++ systemctl show -P Result kura.service
++ test success '!=' success
+++ systemctl show -P MainPID kura.service
++ test 1773 -gt 1
++ break
++ for service in kura-networking-shared-firewall-boot.service kura-management-nm-firewall-boot.service NetworkManager.service kura-management-agent-v2.service kura.service
++ systemctl show kura-networking-shared-firewall-boot.service -p Id -p ActiveState -p SubState -p Result -p MainPID -p ExecCondition -p ExecMainStartTimestampMonotonic -p ExecMainStatus
+Id=kura-networking-shared-firewall-boot.service
+ActiveState=active
+SubState=exited
+MainPID=0
+Result=success
+ExecMainStartTimestampMonotonic=4845356
+ExecMainStatus=0
++ for service in kura-networking-shared-firewall-boot.service kura-management-nm-firewall-boot.service NetworkManager.service kura-management-agent-v2.service kura.service
++ systemctl show kura-management-nm-firewall-boot.service -p Id -p ActiveState -p SubState -p Result -p MainPID -p ExecCondition -p ExecMainStartTimestampMonotonic -p ExecMainStatus
+Id=kura-management-nm-firewall-boot.service
+ActiveState=active
+SubState=exited
+MainPID=0
+Result=success
+ExecMainStartTimestampMonotonic=5724298
+ExecMainStatus=0
++ for service in kura-networking-shared-firewall-boot.service kura-management-nm-firewall-boot.service NetworkManager.service kura-management-agent-v2.service kura.service
++ systemctl show NetworkManager.service -p Id -p ActiveState -p SubState -p Result -p MainPID -p ExecCondition -p ExecMainStartTimestampMonotonic -p ExecMainStatus
+Id=NetworkManager.service
+ActiveState=active
+SubState=running
+MainPID=1172
+Result=success
+ExecMainStartTimestampMonotonic=6745502
+ExecMainStatus=0
++ for service in kura-networking-shared-firewall-boot.service kura-management-nm-firewall-boot.service NetworkManager.service kura-management-agent-v2.service kura.service
++ systemctl show kura-management-agent-v2.service -p Id -p ActiveState -p SubState -p Result -p MainPID -p ExecCondition -p ExecMainStartTimestampMonotonic -p ExecMainStatus
+Id=kura-management-agent-v2.service
+ActiveState=active
+SubState=running
+MainPID=1413
+Result=success
+ExecMainStartTimestampMonotonic=7427326
+ExecMainStatus=0
++ for service in kura-networking-shared-firewall-boot.service kura-management-nm-firewall-boot.service NetworkManager.service kura-management-agent-v2.service kura.service
++ systemctl show kura.service -p Id -p ActiveState -p SubState -p Result -p MainPID -p ExecCondition -p ExecMainStartTimestampMonotonic -p ExecMainStatus
+Id=kura.service
+ActiveState=active
+SubState=running
+MainPID=1773
+Result=success
+ExecMainStartTimestampMonotonic=8470000
+ExecMainStatus=0
+ExecCondition={ path=/usr/bin/setpriv ; argv[]=/usr/bin/setpriv --bounding-set=-all,+setgid,+setpcap --inh-caps=-all --ambient-caps=-all --no-new-privs /usr/bin/python3 -I -B /opt/eclipse/kura/bin/kura_nm_boot_condition.py ; ignore_errors=no ; start_time=[Wed 2026-12-02 10:00:02 UTC] ; stop_time=[Wed 2026-12-02 10:00:02 UTC] ; pid=1193 ; code=exited ; status=0 }
+ExecCondition={ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 -I -B /opt/eclipse/kura/bin/kura_recovery_launch.py condition ; ignore_errors=no ; start_time=[Wed 2026-12-02 10:00:02 UTC] ; stop_time=[Wed 2026-12-02 10:00:02 UTC] ; pid=1386 ; code=exited ; status=0 }
++ journalctl -q -b -u kura-networking-shared-firewall-boot.service -u kura-management-nm-firewall-boot.service -u kura.service --no-pager
+Dec 02 10:00:00 yofc-nm-native-cold-r122-20261202 systemd[1]: Starting kura-networking-shared-firewall-boot.service - Publish the original Networking firewall baseline for native boot...
+Dec 02 10:00:01 yofc-nm-native-cold-r122-20261202 yofc-management-agent[730]: {"baselineSha256":"f058923b3b1156ebc2d497dfa0da856772c118c5d0c7e142a8ef54b575f4b8f3","bootId":"224987c0-e64f-49e8-9779-3629c0731a72","state":"PUBLISHED"}
+Dec 02 10:00:01 yofc-nm-native-cold-r122-20261202 systemd[1]: Finished kura-networking-shared-firewall-boot.service - Publish the original Networking firewall baseline for native boot.
+Dec 02 10:00:01 yofc-nm-native-cold-r122-20261202 systemd[1]: Starting kura-management-nm-firewall-boot.service - Restore the original commissioned Kura NetworkManager firewall...
+Dec 02 10:00:02 yofc-nm-native-cold-r122-20261202 yofc-management-agent[1153]: {"bootId":"224987c0-e64f-49e8-9779-3629c0731a72","bootReceiptSha256":"689f28fd7ee3d7e31b68aa9075a50cb194afaf9c9e8cf231fdc5a1b3eb463278","revision":1,"sourceDigest":"be3015fa79a3aa9f879d8d3652857cfdb9f68a0c27427cac993d23af80168a75","state":"REBOUND"}
+Dec 02 10:00:02 yofc-nm-native-cold-r122-20261202 systemd[1]: Finished kura-management-nm-firewall-boot.service - Restore the original commissioned Kura NetworkManager firewall.
+Dec 02 10:00:02 yofc-nm-native-cold-r122-20261202 systemd[1]: Starting kura.service - Kura...
+Dec 02 10:00:02 yofc-nm-native-cold-r122-20261202 setpriv[1233]: {"bootId":"224987c0-e64f-49e8-9779-3629c0731a72","state":"REBOUND"}
+Dec 02 10:00:03 yofc-nm-native-cold-r122-20261202 python3[1474]: Kura su PAM policy check-installed accepted.
+Dec 02 10:00:03 yofc-nm-native-cold-r122-20261202 systemd[1]: Started kura.service - Kura.
++ action=(/usr/sbin/runuser --user root --group kura-management -- /usr/bin/yofc-management-agent native-nm-firewall-boot)
++ /usr/sbin/runuser --user root --group kura-management -- /usr/bin/yofc-management-agent native-nm-firewall-boot original-networking-baseline
++ tee evidence/cold-baseline.json
+{"baselineSha256":"f058923b3b1156ebc2d497dfa0da856772c118c5d0c7e142a8ef54b575f4b8f3","bootId":"224987c0-e64f-49e8-9779-3629c0731a72","state":"PUBLISHED","wireSha256":"0d14c0e009bcb18ea73c4045f8d81dcbb2eb03844dd6c6a3b0c46fb2929266ce"}
++ /usr/sbin/runuser --user root --group kura-management -- /usr/bin/yofc-management-agent native-nm-firewall-boot original
++ tee evidence/cold-restore.json
+{"intentSha256":"90bec0b18693ac1e4aee934b3ccfb770dae37e0488faa18d8930cc1e0b75f7cd","originalBootId":"224987c0-e64f-49e8-9779-3629c0731a72","pendingIntentRetained":false,"receiptSha256":"689f28fd7ee3d7e31b68aa9075a50cb194afaf9c9e8cf231fdc5a1b3eb463278","revision":1,"schemaVersion":1,"state":"RESTORED"}
++ find /var/lib/kura-management-nm-writer/firewall -maxdepth 2 -name pending.json -printf 'Pending retained %P\n'
++ nft -j list ruleset
++ python3 -c 'import json,sys; rows=json.load(sys.stdin)["nftables"]; print({name:sum(name in r for r in rows) for name in ("table","chain","rule")})'
+{'table': 6, 'chain': 58, 'rule': 157}
+Persistent saved profile and currently active connection
++ printf 'Persistent saved profile and currently active connection\n'
++ nmcli -g connection.uuid,ipv4.addresses,connection.autoconnect connection show r122-paired-source
+20e2c56f-242d-47a1-bcf3-12a492124548
+192.0.2.13/24
+yes
+++ cat secondary
++ nmcli -g GENERAL.CON-UUID,IP4.ADDRESS device show enp0s6
+20e2c56f-242d-47a1-bcf3-12a492124548
+192.0.2.13/24
++ systemctl is-active --quiet kura-networking-shared-firewall-boot.service
++ systemctl is-active --quiet kura-management-nm-firewall-boot.service
+++ systemctl show -P ExecMainStartTimestampMonotonic kura-networking-shared-firewall-boot.service
++ baseline=4845356
+++ systemctl show -P ExecMainStartTimestampMonotonic kura-management-nm-firewall-boot.service
++ overlay=5724298
+++ systemctl show -P ExecMainStartTimestampMonotonic NetworkManager.service
++ nm=6745502
++ [[ 4845356 -lt 5724298 ]]
++ [[ 5724298 -lt 6745502 ]]
++ test -s /var/lib/kura-management-nm-writer/firewall/boot-restore/224987c0-e64f-49e8-9779-3629c0731a72.rebind.json
+++ systemctl show -P MainPID kura.service
++ main=1773
++ test 1773 -gt 1
++++ readlink /proc/1773/exe
+++ basename /usr/lib/jvm/java-21-openjdk-arm64/bin/java
++ test java = java
+++ readlink /proc/1773/fd/9
++ test /run/kura-key-service/writers/lease.lock = /run/kura-key-service/writers/lease.lock
++ /usr/sbin/runuser --user root --group kura-management -- /usr/bin/yofc-management-agent native-nm-firewall-boot check-core
+{"bootId":"224987c0-e64f-49e8-9779-3629c0731a72","state":"REBOUND"}
++ set +x
+Current Registry, original paired lease and bridge verified
+Physical 192.0.2.13 profile 20e2c56f-242d-47a1-bcf3-12a492124548 checkpoints 0
+cold-successor-source {"sourceDigest": "0244094c4a117a5aa7ea358df41d87b5d2b38b82f43dd738332d3ebe81ee2436", "writeEnabled": false}
+cold-successor-prepare {"candidateDigest": "3e4827da9fb57bbf4325a783fd180f2598e640bef24fb6509d08446c458c3ee0", "operationId": "d3154959-4942-4e70-ab96-3f4e1af58b77", "state": "PREPARED", "writeEnabled": true}
+cold-successor-apply {"operationId": "d3154959-4942-4e70-ab96-3f4e1af58b77", "state": "WAIT_CONFIRM"}
+Physical 192.0.2.14 profile 20e2c56f-242d-47a1-bcf3-12a492124548 checkpoints 1
+cold-successor-rollback {"operationId": "d3154959-4942-4e70-ab96-3f4e1af58b77", "state": "ROLLED_BACK"}
+Physical 192.0.2.13 profile 20e2c56f-242d-47a1-bcf3-12a492124548 checkpoints 0
+cold-successor-archive {}
