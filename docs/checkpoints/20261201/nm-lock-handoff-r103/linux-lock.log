@@ -1,0 +1,25 @@
+nm-linux-test: OK
+
+running 8 tests
+test system_change::tests::early_firewall_attaches_to_the_existing_lock_without_reinitializing_it ... ok
+test system_change::tests::inherited_lock_remains_exclusive_until_the_last_open_description_closes ... ok
+test system_change::tests::incomplete_ownership_never_unlocks_other_writers_but_original_controller_can_observe_it ... ok
+test system_change::tests::original_lock_proof_rejects_shared_and_replaced_files ... ok
+test system_change::tests::original_outcome_waits_for_the_writer_and_keeps_an_exclusive_guard ... ok
+
+running 1 test
+test system_change::tests::transferred_lock_is_proved_in_a_separate_process_without_reacquiring_it ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 868 filtered out; finished in 0.00s
+
+test system_change::tests::shared_observation_waits_for_writer_and_times_out_without_admission ... ok
+test system_change::tests::transferred_lock_is_proved_in_a_separate_process_without_reacquiring_it ... ok
+test system_change::tests::writers_share_one_lock_and_recovery_required_blocks_admission ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 861 filtered out; finished in 0.07s
+
+
+running 1 test
+test nm::coordinator::tests::replacing_the_held_system_change_lock_cannot_dispatch_a_checkpoint ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 868 filtered out; finished in 0.03s
