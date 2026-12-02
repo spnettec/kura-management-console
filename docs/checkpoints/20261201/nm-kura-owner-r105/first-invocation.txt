@@ -1,0 +1,1 @@
+远程 Agent 安装日志写到配套包 installed 后，首个宿主包装命令返回 0，但未写独立安装退出文件，未进入 Core 安装。OpenSSH 仍可从宿主的 shell heredoc 读入后续命令。使用新 SSH 调用并断开输入，核验实际初始化回执仍在、两个正式包均为 installed、dpkg 校验无差异、Agent active、观察 socket 仍禁用、/opt/eclipse/kura 不存在。未重复初始化。随后正式安装 Core 与 Networking，并独立记录退出码。
