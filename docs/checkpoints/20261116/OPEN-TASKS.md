@@ -5055,3 +5055,5 @@ R154 为 #4/#12 核对 Wires 脚本来源。Core 5/5、Wires 394/394，两个 Wi
 R155 为 #3/#4/#12 增补六组件安装、Wires 后继解包后的冷续配、Core 包级 READY 与实际脚本 provider 验证。正式 Main 的凭据预检失败及标准 systemd 样本复验已留证。当前候选四网关未终验，完整 3/12。[R155](../20261201/six-component-release-r155/README.md)
 
 R156 为 #3/#12 接通六包正式安装、摘要和逐机清单核对。同版本不同 Wires JAR 的实装反例被拒，正式重装恢复；9443 门禁仍未通过，四机当前候选待验。完整 3/12。[R156](../20261201/six-package-install-r156/README.md)
+
+R157 · 父项 #12、关联 #2/#4。当前 GWT 包 22 项通过，四份独立后端 CSR 在真实 ARM64 中心与独立 PostgreSQL 完成登记及绑定前离线读回。Wires 使用 Core 引擎的来源和载荷核对通过。候选实机浏览器绑定、9443/Main、四网关完整终验仍待，完整 3/12。[可冷读回执](../20261201/gateway-enrollment-r157/README.md)

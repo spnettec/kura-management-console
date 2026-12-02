@@ -168,3 +168,5 @@ R154 将引擎本身的 5 项回归归入 Core，Wires 394 项组件及其他回
 R155 六组件在新 ARM64 系统容器正式安装，Wires 解包后经历同 Root 的 PID 1 冷续配，265 份载荷及五份原数据核对通过。Main 在 systemd 凭据交付环节未启动。归档修复了旧步骤误证当前发行清单的情况。完整 3/12。[R155](six-component-release-r155/README.md)
 
 R156 将六组件接入正式网关安装与归档，ARM64 实装拒绝错位包、同 Debian 版本异载荷，原包保留重装后 265 项比对通过。完整安装仍停在 9443，正式 Main 和四机终验待验。完整 3/12。[R156](six-package-install-r156/README.md)
+
+R157 四份当前 GWT 发行载荷生成的独立 CSR 已经外部签发、在原请求中暂存并登记到新 ARM64 中心。四份中心回执均为第一代、绑定前离线。Wires 的源码与 deb/DP 归属再次冷核通过。候选网关正式 Main、原 GWT 实机绑定及四机同时上线待验，完整 3/12。[R157](gateway-enrollment-r157/README.md)
