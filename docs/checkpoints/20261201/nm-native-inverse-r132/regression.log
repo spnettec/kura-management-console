@@ -1,0 +1,36 @@
+host-tests-first exit 101
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    nm::handover::native::lineage::retired::tests::inverse_readback_requires_next_generation_original_policy_and_all_foreign_slots
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 835 filtered out; finished in 1.93s
+
+error: test failed, to rerun pass `--bin yofc-management-agent`
+cargo-arguments exit 1
+error: unexpected argument 'nm::coordinator' found
+
+Usage: cargo test [OPTIONS] [TESTNAME] [-- [ARGS]...]
+
+For more information, try '--help'.
+host-tests exit 0
+test nm::coordinator::tests::template_controller_source_change_after_export_refuses_the_plan_without_any_fence ... ok
+test nm::coordinator::tests::update2_version_id_argument_binds_the_observed_profile_version ... ok
+test nm::coordinator::tests::writer_refuses_nm_versions_below_the_1_44_write_contract ... ok
+test nm::handover::native::lineage::retired::tests::inverse_readback_requires_next_generation_original_policy_and_all_foreign_slots ... ok
+test nm::handover::native::lineage::retired::tests::retired_inverse_remaps_foreign_anchor_and_checks_opaque_parameters_before_insertion ... ok
+test nm::handover::native::lineage::retired::tests::retired_inverse_targets_only_current_owned_handles_and_restores_original_raw_rules ... ok
+
+test result: ok. 139 passed; 0 failed; 1 ignored; 0 measured; 698 filtered out; finished in 314.32s
+
+linux-inverse-lineage exit 0
+test system_change::tests::transferred_lock_is_proved_in_a_separate_process_without_reacquiring_it ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 884 filtered out; finished in 0.00s
+
+ok
+test system_change::tests::writers_share_one_lock_and_recovery_required_blocks_admission ... ok
+
+test result: ok. 43 passed; 0 failed; 3 ignored; 0 measured; 839 filtered out; finished in 5.11s
+

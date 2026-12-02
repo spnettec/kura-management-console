@@ -1,0 +1,6 @@
+拒绝 retired-inverse-prepare Error: CONFLICT: retired inverse review digest changed
+拒绝 retired-inverse-apply Error: FORBIDDEN: original ownership actor and token required
+拒绝 retired-inverse-apply Error: NOT_FOUND: prepare this exact reviewed inverse before applying
+已准备并重复读取，内核和原回执保持 cae1b78c09505e7f61334eb0030669f700ed17598d906f10afedc6d1e99e5711
+首次调用退出 0，客户端丢弃返回体，同号查询与重复执行一致
+{"agent": {"CapEff": "0000000000000000", "NoNewPrivs": "1", "Uid": "995\t995\t995\t995"}, "boot": "d8c8d1e9-8c82-4417-b60e-a2f0b43c9b43", "kernelRulesAtOriginalPositions": 163, "preservedOriginalFiles": 6, "receipt": {"issuedSha256": "fa0a6a47f265a617d1231b87db29e7771ddb724e57414456d0c1a656a5626f0c", "operationId": "5721ad94-fcaa-44b6-98f9-001e6f173b94", "physicalEpoch": {"bootId": "d8c8d1e9-8c82-4417-b60e-a2f0b43c9b43", "namespaceDevice": 5, "namespaceInode": 4026531833}, "readback": {"generation": 4, "kernelSha256": "6c5c4543de60d5bf2d1e3f8a7d73532c9a2b52dc723b27eef0f4c69e6ff05a50", "restoredOriginalRules": 120, "retainedRules": 45}, "reviewSha256": "cae1b78c09505e7f61334eb0030669f700ed17598d906f10afedc6d1e99e5711", "schemaVersion": 1, "state": "RETIRED_INVERSE_APPLIED"}}
