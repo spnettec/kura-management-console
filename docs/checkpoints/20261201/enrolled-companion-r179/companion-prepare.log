@@ -1,0 +1,29 @@
+{"authorizationId": null, "currentStopped": true, "initializationId": "ca95e20f-3429-49c4-af8f-689a50d36c80", "operationId": "7b3b704a-0c7b-461e-9a1f-9357320dcd6e", "state": "STOPPED"}
+/root/yofc-r179-input/core-successor.deb: OK
+/root/yofc-r179-input/networking-successor.deb: OK
+9233fbd4c3b8fb2dbb86bef43bbfc3632e75e8aa312481d1391b8a90e9314b14  /var/lib/kura-management-agent-runtime/results.sqlite
+86e26898436c78b1d3ec1daa1450f94ed1f6efad6fce3be5d24493a09c932443  /var/lib/kura-management-agent-runtime/enrollment/identity.json
+bff5f0a3b5193d9c10d7465d02f6d1a31137ffc7834c47f052fe531452de486a  /var/lib/kura-management-agent-runtime/remote-management.json
+379ce1257abca76ae61c8b67f7bf53ae9fccadb2fb771162d87a24148b7e0b63  /opt/eclipse/kura/data/management-enrollment/d12037e6-fe40-4aa7-8703-98aae11b549e/gateway.id
+b7b456464a2596ca07aac6278ccc296da0cd206831c28f07f79f70a82c50dda4  /opt/eclipse/kura/data/management-enrollment/d12037e6-fe40-4aa7-8703-98aae11b549e/public.der
+bca7030db6a76c27c1d84a659f441cf5f3060e8b6ca89f05bf447016964df7f8  /opt/eclipse/kura/data/management-enrollment/d12037e6-fe40-4aa7-8703-98aae11b549e/request.pem
+b82487711ed93d02e2f710ea7744b5e450edb049370923f4defdf8bef07b3a14  /var/lib/yofc-gateway-maintenance/operations/7b3b704a-0c7b-461e-9a1f-9357320dcd6e.json
+7ef310e1b827ce06be0f9afe2d587943ed5ca7ee80f2abed723032dc9abbfe08  /var/lib/kura-management-agent-admin/initialization.json
+19dd96430bf2d5b577c38c9babb94bb78c26eb5eb7f3f3180fa744c5077708c4  /opt/eclipse/kura/user/snapshots/snapshot_0.xml
+ae91df78a6e31d3f810b209f34ef6a5ed3332d9dd8f530dca669a6b8febfc667  /opt/eclipse/kura/user/snapshots/snapshot_1796253649471.xml
+b49a827a14e334715a812660647c5dcfbaa4c866793814e7d37272b390bfa872  /var/lib/kura-management-agent-runtime/results.sqlite-wal
+kura-core	6.0.0+api2~git20261202213739.74ac927-1	6.0.0+api2~git20261202230028.c9f6513-1
+Package: kura-core
+Version: 6.0.0+api2~git20261202230028.c9f6513-1
+Architecture: arm64
+Provides: kura-core-osgi-api2, kura-core-wire-script-engine-v1, kura-core-networking-unit-v2, kura-core-firewall-readback-v1, kura-core-firewall-forwarding-v1, kura-core-firewall-boot-model-v1, kura-core-firewall-boot-step-v1, kura-core-firewall-boot-forwarding-v1, kura-core-firewall-initialize-v1
+Pre-Depends: python3, polkitd (>= 0.106)
+kura-networking	3.0.0~git20261202094245.017fe03-121	3.0.0~git20261202230921.017fe03-178
+Package: kura-networking
+Version: 3.0.0~git20261202230921.017fe03-178
+Architecture: all
+Pre-Depends: kura-core-firewall-initialize-v1
+{"schemaVersion": 1, "requestId": "9e0451b2-12da-4ec5-a525-58541c9c9b91", "state": "UNKNOWN", "replayed": false}
+Enrolled binding {"bindingGeneration": 1, "requestId": "d12037e6-fe40-4aa7-8703-98aae11b549e"}
+Encrypted execution inventory {"inputFiles": {"results.sqlite": {"bytes": 69632, "sha256": "9233fbd4c3b8fb2dbb86bef43bbfc3632e75e8aa312481d1391b8a90e9314b14"}, "results.sqlite-wal": {"bytes": 37112, "sha256": "b49a827a14e334715a812660647c5dcfbaa4c866793814e7d37272b390bfa872"}}, "inventory": {"executionStates": {"SUCCEEDED": 3}, "initializationId": "ca95e20f-3429-49c4-af8f-689a50d36c80", "logicalSha256": "23cfe48641e2d5e2a07f4d9fbdc6ae7a6f39740fcad386452d1e22a8ec3ad038", "profile": "native-execution-inventory-v1", "recordsChanged": false, "replayPerformed": false, "schemaSha256": "70be30f7fd709f4a84a765c769431ceef7679bbeab498dfaad5d2f6ac31c3b8e", "schemaVersion": 1, "tableCounts": {"execution_resolutions": 0, "executions": 3, "firewall_execution_authorities": 0, "imported_remote_connection_barriers": 0, "imported_remote_connection_confirmations": 0, "imported_remote_originals": 0, "native_profile_generation": 1, "results": 0}, "unresolvedExecutions": 0}, "nativeGid": 995, "nativeUid": 996, "noNewPrivileges": true, "profile": "native-retained-state-inspection-v1", "schemaVersion": 1}
+{"schemaVersion": 1, "requestId": "9e0451b2-12da-4ec5-a525-58541c9c9b91", "state": "UNKNOWN", "replayed": false}

@@ -26,3 +26,5 @@ R176 已补配对 linked-runtime 与文件型 H2 路径。实装 Cockpit 和正�
 R177 已核证 SQLCipher 加密 SQLite 组合。正式 GWT 安装 DP，实际 R017 同号跨 Deployment 与原生库 purge、重装和显式激活，原加密 QoS 1 记录与 DP 注册保持。新 Main 的实际 JNI 摘要与部署件一致，继续保留 noexec 的 /tmp。直接更换已配对 Core 后的旧授权拒绝另有原件，配套升级待走正式原 scope 维护。历史 v1 和四机终验仍待核证。[R177](r017-sqlcipher-r177/README.md)
 
 R178 在原本机三项授权保持、远程 OFF 的独立 Root 完成正式 Core 与 Networking 配套换版。实际 Cockpit R017 号停妥后保持，原授权随配套号发布后仍 READY，新会话沿原 R017 显式激活，原 H2 文件型业务读回。已绑定组合和独立内核启动代仍按原范围核对。[R178 证据](core-companion-r178/README.md)
+
+R179 结算已绑定网关的 Core 与 Networking 正式配套组合。实际 Cockpit 同号停机与显式激活，原三项授权 READY；Core 签名数据交接、原 SQLite/WAL、原绑定代和证书、三笔历史任务及两笔新任务通过。旧防火墙 v1 的原 Root 连续性与当前候选四机仍按原条件核证。[R179](enrolled-companion-r179/README.md)
