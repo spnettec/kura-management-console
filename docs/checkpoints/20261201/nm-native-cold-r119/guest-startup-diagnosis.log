@@ -1,0 +1,24 @@
+Same boot a6ba6c2c-b982-49dc-bc21-362bbaa03f35
+Id=kura.service
+ActiveState=inactive
+MainPID=0
+Result=exec-condition
+ExecCondition={ path=/usr/bin/setpriv ; argv[]=/usr/bin/setpriv --bounding-set=-all --inh-caps=-all --ambient-caps=-all --no-new-privs /usr/bin/python3 -I -B /opt/eclipse/kura/bin/kura_nm_boot_condition.py ; ignore_errors=no ; start_time=[Wed 2026-12-02 09:17:54 UTC] ; stop_time=[Wed 2026-12-02 09:17:54 UTC] ; pid=29218 ; code=exited ; status=1 }
+ExecCondition={ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 -I -B /opt/eclipse/kura/bin/kura_recovery_launch.py condition ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+
+Id=kura-management-agent-v2.service
+ActiveState=active
+MainPID=24987
+Result=success
+
+Id=NetworkManager.service
+ActiveState=active
+MainPID=2047
+Result=success
+/var/lib/kura-management-nm-writer 700 0:0 2050:2884735
+/var/lib/kura-management-nm-writer/firewall 700 0:984 2050:2884916
+/etc/kura/network-owner-agent 600 0:984 2050:3147609
+/etc/kura/firewall-owner-agent 600 0:984 2050:3147606
+-rw------- 1 root kura-management 0 Dec  2 09:17 /var/lib/kura-management-nm-writer/system-change.lock
+Root no-caps check exit 1
+Root default check exit 1

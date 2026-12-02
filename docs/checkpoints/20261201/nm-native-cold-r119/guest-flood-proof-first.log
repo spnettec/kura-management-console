@@ -1,0 +1,7 @@
+iptables: Bad rule (does a matching rule exist in that chain?).
+Traceback (most recent call last):
+  File "<stdin>", line 11, in <module>
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['iptables', '-w', '-t', 'mangle', '-C', 'prerouting-kura', '-p', 'tcp', '!', '--syn', '-m', 'conntrack', '--ctstate', 'NEW', '-j', 'DROP']' returned non-zero exit status 1.

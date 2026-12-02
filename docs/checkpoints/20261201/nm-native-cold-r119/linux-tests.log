@@ -1,0 +1,29 @@
+test nm::handover::startup::tests::startup_argument_contract_cannot_be_stripped_or_replaced_without_original_review_binding ... ok
+test nm::handover::startup::tests::startup_execution_lease_also_serializes_lost_receipt_pointer_acknowledgement ... ok
+test nm::handover::startup::tests::startup_execution_lease_blocks_competing_admission_during_the_actual_external_stop ... ok
+test nm::handover::startup::tests::startup_execution_lease_missing_unsafe_or_foreign_binding_denies_new_publication_before_intent ... ok
+test nm::handover::startup::tests::startup_execution_lease_replacement_aborts_all_three_effects_without_reissuing_unknown ... ok
+test nm::handover::startup::tests::startup_execution_lease_survives_admission_and_keeps_original_unknown_queries_available ... ok
+test nm::handover::startup::tests::startup_files_acknowledge_an_existing_original_stop_receipt_before_file_publication_without_another_stop ... ok
+test nm::handover::startup::tests::startup_files_alias_between_arguments_and_a_retained_fence_is_refused_before_admission ... ok
+test nm::handover::startup::tests::startup_files_alias_of_arguments_through_a_pinned_ancestor_path_is_refused_before_admission ... ok
+test nm::handover::startup::tests::startup_files_descriptor_or_authority_changes_after_admission_do_not_publish_into_a_replaced_directory_or_retry ... ok
+test nm::handover::startup::tests::startup_files_original_prefixes_settle_only_complete_original_receipts_and_never_redispatch_uncertain_file_actions ... ok
+test nm::handover::startup::tests::startup_files_refuse_unstopped_drifted_symlinked_or_preexisting_destinations_before_publication_admission ... ok
+test nm::handover::startup::tests::startup_files_retain_kura_inode_and_metadata_publish_the_planned_generation_and_never_copy_key_bodies_to_agent_records ... ok
+test nm::handover::startup::tests::startup_start_complete_original_receipt_can_acknowledge_a_lost_pointer_but_acknowledged_missing_evidence_is_never_recreated ... ok
+test nm::handover::startup::tests::startup_start_never_replays_unentered_or_lost_ack_intents_and_never_uses_a_later_active_unit_as_a_receipt ... ok
+test nm::handover::startup::tests::startup_start_original_receipt_is_historical_and_repeated_queries_never_start_again_or_approve_adoption ... ok
+test nm::handover::startup::tests::startup_start_rechecks_original_stopped_authority_after_durable_admission_without_reconstructing_dispatch ... ok
+test nm::handover::startup::tests::startup_start_refuses_changed_files_policy_enablement_existing_invocations_and_unknown_publication_before_any_start_intent ... ok
+test nm::handover::startup::tests::startup_stop_budget_already_expired_never_creates_intent_or_dispatches ... ok
+test nm::handover::startup::tests::startup_stop_budget_expiring_during_full_recheck_never_creates_intent_or_dispatches ... ok
+test nm::handover::startup::tests::startup_stop_checks_the_shared_full_cgroup_policy_before_any_intent_or_service_action ... ok
+test nm::handover::startup::tests::startup_stop_fresh_admission_rejects_expiry_and_drift_after_arming_without_issuing_the_command ... ok
+test nm::handover::startup::tests::startup_stop_preserves_schema3_original_bytes_and_association_without_granting_new_stop_authority ... ok
+test nm::handover::startup::tests::startup_stop_review_cannot_accept_a_different_but_still_bounded_effective_policy_after_preparation ... ok
+test nm::handover::startup::tests::startup_stop_unknown_prefixes_or_missing_receipts_never_dispatch_or_manufacture_proof_from_an_inactive_unit ... ok
+test nm::handover::startup::tests::startup_stop_uses_the_fixed_original_unit_once_and_retains_a_historical_receipt_without_publishing_startup_files ... ok
+test nm::handover::startup::tests::writer_profile_published_properties_fixture ... ignored, explicit new owned publication-to-SCR fixture;no production switch
+
+test result: ok. 157 passed; 0 failed; 5 ignored; 0 measured; 716 filtered out; finished in 303.24s

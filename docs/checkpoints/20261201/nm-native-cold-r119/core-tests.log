@@ -1,0 +1,30 @@
+OK
+test_absent_marker_does_not_resolve_a_device (test_watchdog_maintenance.WatchdogMaintenanceTest.test_absent_marker_does_not_resolve_a_device) ... ok
+test_active_nowayout_can_still_be_fed (test_watchdog_maintenance.WatchdogMaintenanceTest.test_active_nowayout_can_still_be_fed) ... ok
+test_admission_refuses_nondevice_paths_and_unsafe_markers (test_watchdog_maintenance.WatchdogMaintenanceTest.test_admission_refuses_nondevice_paths_and_unsafe_markers) ... ok
+test_nowayout_refuses_maintenance_without_opening_the_device (test_watchdog_maintenance.WatchdogMaintenanceTest.test_nowayout_refuses_maintenance_without_opening_the_device) ... ok
+test_only_exact_device_identity_receives_fixed_actions (test_watchdog_maintenance.WatchdogMaintenanceTest.test_only_exact_device_identity_receives_fixed_actions) ... ok
+test_packaged_unit_binds_typed_handoff_in_manifest (test_watchdog_maintenance.WatchdogMaintenanceTest.test_packaged_unit_binds_typed_handoff_in_manifest) ... ok
+test_registered_device_must_belong_to_watchdog_subsystem (test_watchdog_maintenance.WatchdogMaintenanceTest.test_registered_device_must_belong_to_watchdog_subsystem) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.003s
+
+OK
+test_claim_requires_exact_lease_and_cannot_be_replaced (test_recovery_launch.LaunchProjectionTest.test_claim_requires_exact_lease_and_cannot_be_replaced) ... ok
+test_fixed_condition_issues_only_one_systemd_invocation (test_recovery_launch.LaunchProjectionTest.test_fixed_condition_issues_only_one_systemd_invocation) ... ok
+test_guarded_marker_keeps_original_selection_and_pins_new_plan (test_recovery_launch.LaunchProjectionTest.test_guarded_marker_keeps_original_selection_and_pins_new_plan) ... ok
+test_guarded_release_receipt_requires_confirmation_after_commit (test_recovery_launch.LaunchProjectionTest.test_guarded_release_receipt_requires_confirmation_after_commit) ... ok
+test_guarded_snapshot_must_be_latest_exact_and_regular (test_recovery_launch.LaunchProjectionTest.test_guarded_snapshot_must_be_latest_exact_and_regular) ... ok
+test_guarded_status_preserves_uncertain_publication_on_original_number (test_recovery_launch.LaunchProjectionTest.test_guarded_status_preserves_uncertain_publication_on_original_number) ... ok
+test_lost_start_reply_keeps_original_intent_and_never_dispatches_again (test_recovery_launch.LaunchProjectionTest.test_lost_start_reply_keeps_original_intent_and_never_dispatches_again) ... ok
+test_projection_binds_snapshot_request_and_root (test_recovery_launch.LaunchProjectionTest.test_projection_binds_snapshot_request_and_root) ... ok
+test_request_replacement_and_non_private_result_directory_refused (test_recovery_launch.LaunchProjectionTest.test_request_replacement_and_non_private_result_directory_refused) ... ok
+test_snapshot_publication_convert_runs_exact_subcommand_and_refuses_every_failure (test_recovery_launch.LaunchProjectionTest.test_snapshot_publication_convert_runs_exact_subcommand_and_refuses_every_failure) ... ok
+test_snapshot_publication_fingerprints_the_converted_publish_and_refuses_the_source_digest (test_recovery_launch.LaunchProjectionTest.test_snapshot_publication_fingerprints_the_converted_publish_and_refuses_the_source_digest) ... ok
+test_snapshot_publication_observes_original_inode_at_either_name (test_recovery_launch.LaunchProjectionTest.test_snapshot_publication_observes_original_inode_at_either_name) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.097s
+
+OK
