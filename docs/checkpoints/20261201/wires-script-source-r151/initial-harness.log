@@ -1,0 +1,9 @@
+kura-core: /opt/eclipse/kura_6.0.0-SNAPSHOT_linux/plugins/4s/org.eclipse.kura.script.provider-1.0.0-SNAPSHOT.jar
+59ecd2821b976d7993a696b4aa29f9b6213435b42b5ed17ecb9d9e89401b86a7  /opt/eclipse/kura_6.0.0-SNAPSHOT_linux/plugins/4s/org.eclipse.kura.script.provider-1.0.0-SNAPSHOT.jar
+/opt/eclipse/kura/siblings/wires/4s/org.eclipse.kura.wire.script.tools-3.0.0-SNAPSHOT.jar
+Exception in thread "main" org.osgi.framework.BundleException: A bundle is already installed with the name "com.google.gson" and version "2.11.0"
+	at org.eclipse.osgi.container.ModuleContainer.install(ModuleContainer.java:479)
+	at org.eclipse.osgi.storage.Storage.install(Storage.java:753)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl.installBundle(BundleContextImpl.java:183)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl.installBundle(BundleContextImpl.java:176)
+	at Check.main(Check.java:34)

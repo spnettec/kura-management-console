@@ -5041,3 +5041,5 @@ R146 在正式 prerm 退出 0、两个 socket 已 disabled、包文件尚在时�
 R147 修复父项 #4 的 Asset 服务更替缺陷。正式 Core ARM64 与 OPC UA 双端点复验通过，旧注册撤销保留当前读取，当前注册撤销回退至备用端点，最后撤销后按约报告未接入。保留旧包失败、184 项模块测试及正式载荷 SHA-256。其余消费组和网关门禁继续核验，完整 3/12。[R147](../20261201/asset-driver-replacement-r147/README.md)
 
 R148 以正式 Core、当前 Wires 和 OPC UA 包走通两条真实 WireAdmin 连接，核对 Driver 更替时的读写归属与 PreparedRead 释放。历史 Wires 与新 Core 同名 script-provider 摘要差异已留证；新 Wires 包与 Core 的两项共享载荷相同。完整 3/12，原配置 writer 和最低版本准入剩项继续按合同核验。[R148](../20261201/wire-asset-prepared-r148/README.md)
+
+R151 取代 R148 中 Wires 重复发布 script-provider 的安排。脚本引擎源码和发行载荷归 Core 独有，Wires Filter/Conditional 直接复用。ARM64 包升级、旧包清理及单独移除后的 Core 脚本校验均有实测。完整 3/12，R149 与网关门禁继续。[R151](../20261201/wires-script-source-r151/README.md)

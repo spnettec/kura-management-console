@@ -1,0 +1,14 @@
+Package: kura-wires
+Version: 3.0.0+api2~git20261202183932.6e40ef4-1
+Pre-Depends: kura-core-osgi-api2, kura-core-wire-script-engine-v1
+Package: kura-core
+Version: 6.0.0+api2~git20261202183854.7114b60-1
+Provides: kura-core-osgi-api2, kura-core-wire-script-engine-v1, kura-core-networking-unit-v2, kura-core-firewall-readback-v1, kura-core-firewall-forwarding-v1, kura-core-firewall-boot-model-v1, kura-core-firewall-boot-step-v1, kura-core-firewall-boot-forwarding-v1, kura-core-firewall-initialize-v1
+ kura-wires pre-depends on kura-core-wire-script-engine-v1
+  kura-core-wire-script-engine-v1 is not installed.
+Unpacking kura-core (6.0.0+api2~git20261202183854.7114b60-1) over (6.0.0+api2~git20261202181633.fe99316-1) ...
+Setting up kura-core (6.0.0+api2~git20261202183854.7114b60-1) ...
+CONFIGURED upgrade /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Unpacking kura-wires (3.0.0+api2~git20261202183932.6e40ef4-1) over (3.0.0+api2~git20261202182624.b9d063c-1) ...
+Setting up kura-wires (3.0.0+api2~git20261202183932.6e40ef4-1) ...
+CONFIGURED upgrade /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
