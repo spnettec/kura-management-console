@@ -1,3 +1,7 @@
+## 2026-12-02 R121 独立共享基线、同 Root 冷启恢复与实际写入
+
+R121 在新 ARM64 隔离网关验收原 Networking 基线独立发布、43 条共享规则和 114 条 Agent 托管规则、同 Root 同原号恢复与 rebind、正式 Core Main 重新登记。隔离网口冷启另选连接，原持久 profile 保持。经正式 NetworkManager 激活原 profile 后，实际 broker 再写入、回滚、归档通过。原租约及原事务保持。自动激活、重复调用时的原始输出比较、NAT/R017 与逆向仍待核。补 #3、#5、#6、#12，完整 3/12。[R121](../20261201/nm-native-cold-r121/README.md)
+
 ## 2026-12-02 R120 Core 冷启门禁实机正负验收
 
 R120 以正式 ARM64 修正版完成独立实机正负验收。首个受管 JVM 完成原号到 COMMITTED，Agent 实际写入并归档。新启动代的共享基线仍缺，Core 条件退出 1，未派发 JVM。NM 与非 root Agent 正常，broker 拒绝，原状态保持。下一轮实现独立发布再复验冷启恢复及 rebind。补 #3、#5、#6、#12，完整 3/12。[R120](../20261201/nm-native-cold-r120/README.md)

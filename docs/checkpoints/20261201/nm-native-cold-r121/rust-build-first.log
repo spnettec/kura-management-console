@@ -1,0 +1,42 @@
+   Compiling url v2.5.8
+   Compiling hashlink v0.10.0
+   Compiling futures-intrusive v0.5.0
+   Compiling spin v0.9.9
+   Compiling async-trait v0.1.92
+   Compiling tonic v0.14.9
+   Compiling flume v0.11.1
+   Compiling sqlx-core v0.8.6
+   Compiling atoi v2.0.0
+   Compiling yofc-management-protocol v0.1.0 (/work/agent-source/vendor/8f917123bc3b40aca824cc4fbace587d6582ad650a384d98dfa3c9f76c2587f9/yofc-management-protocol-0.1.0)
+   Compiling serde_urlencoded v0.7.1
+   Compiling futures-executor v0.3.34
+   Compiling lazy_static v1.5.1
+   Compiling sharded-slab v0.1.7
+   Compiling tonic-prost v0.14.9
+   Compiling uuid v1.29.0
+   Compiling matchers v0.2.0
+   Compiling tracing-log v0.2.0
+   Compiling thread_local v1.1.10
+   Compiling nu-ansi-term v0.50.3
+   Compiling unsafe-libyaml v0.2.11
+   Compiling serde_yaml_ng v0.10.0
+   Compiling tracing-subscriber v0.3.23
+   Compiling sqlx-sqlite v0.8.6
+   Compiling sqlx v0.8.6
+   Compiling kura-firewall-policy v0.1.17 (/work/agent-source/crates/firewall-policy)
+   Compiling rand_core v0.6.4
+   Compiling yofc-management-agent v0.1.0 (/work/agent-source)
+error[E0603]: function `dispatch` is private
+  --> src/nm/handover/native/lineage/boot/independent.rs:27:20
+   |
+27 |         raw::wire::dispatch(
+   |                    ^^^^^^^^ private function
+   |
+note: the function `dispatch` is defined here
+  --> src/nm/handover/native/raw/wire.rs:54:1
+   |
+54 | pub(super) fn dispatch(bytes: &[u8], first: u32, end: u32, deadline: Instant) -> Result<()> {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0603`.
+error: could not compile `yofc-management-agent` (bin "yofc-management-agent") due to 1 previous error

@@ -1,0 +1,42 @@
+[INFO]      [exec]     guard = firewall_maintenance_source()
+[INFO]      [exec]   File "/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-native-cold-r121/source/kura-networking/distrib/../distrib/prepare-modem-provider.py", line 30, in firewall_maintenance_source
+[INFO]      [exec]     raise ValueError('Firewall maintenance helper differs from its locked source crate')
+[INFO]      [exec] ValueError: Firewall maintenance helper differs from its locked source crate
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary:
+[INFO]
+[INFO] kura-firewall-only.distrib 3.0.0-SNAPSHOT .......... SKIPPED
+[INFO] Kura Networking Deployment Package 3.0.0-SNAPSHOT .. SKIPPED
+[INFO] kura-networking 3.0.0-SNAPSHOT ..................... SKIPPED
+[INFO] Parent POM for kura-networking 3.0.0-SNAPSHOT ...... SUCCESS [  0.114 s]
+[INFO] org.eclipse.kura.management.bridge 1.0.0-SNAPSHOT .. SUCCESS [  3.338 s]
+[INFO] org.eclipse.kura.firewall.agent 1.0.0-SNAPSHOT ..... SUCCESS [  1.208 s]
+[INFO] org.eclipse.kura.net.configuration 3.0.0-SNAPSHOT .. SUCCESS [  1.120 s]
+[INFO] org.eclipse.kura.core.net 3.0.0-SNAPSHOT ........... SUCCESS [  1.279 s]
+[INFO] org.eclipse.kura.linux.net 3.0.0-SNAPSHOT .......... SUCCESS [  1.821 s]
+[INFO] org.eclipse.kura.linux.systemd.provider 3.0.0-SNAPSHOT SUCCESS [  1.128 s]
+[INFO] org.eclipse.kura.net.admin.firewall 3.0.0-SNAPSHOT . SUCCESS [  1.158 s]
+[INFO] org.eclipse.kura.netplan 1.0.0-SNAPSHOT ............ SUCCESS [  1.111 s]
+[INFO] org.eclipse.kura.network.threat.manager 3.0.0-SNAPSHOT SUCCESS [  1.064 s]
+[INFO] org.eclipse.kura.nm 2.0.0-SNAPSHOT ................. SUCCESS [  3.243 s]
+[INFO] org.eclipse.kura.rest.network.configuration.provider 3.0.0-SNAPSHOT SUCCESS [  1.291 s]
+[INFO] org.eclipse.kura.rest.network.status.provider 3.0.0-SNAPSHOT SUCCESS [  1.230 s]
+[ERROR] kura-networking.distrib 3.0.0-SNAPSHOT ............. FAILURE [  0.475 s]
+[INFO] ------------------------------------------------------------------------
+[ERROR] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  20.157 s
+[INFO] Finished at: 2026-12-02T17:41:15+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-antrun-plugin:3.1.0:run (pair-typed-modem-provider) on project kura-networking.distrib: An Ant BuildException has occured: exec returned: 1
+[ERROR] around Ant part ...<exec failonerror="true" executable="python3">... @ 7:51 in /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-native-cold-r121/source/kura-networking/distrib/target/antrun/build-main.xml
+[ERROR] -> [Help 1]
+[ERROR]
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR]
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
+[ERROR]
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :kura-networking.distrib

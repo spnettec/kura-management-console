@@ -112,3 +112,5 @@ R118 正式配对包在隔离 ARM64 实机完成同原号跨冷启复验。恢�
 R119 实机逐条核定早期 Networking 洪泛防护为 IPv4 17 条、IPv6 26 条。正式 Core 新准入在普通启动允许 JVM，在首次受管启动因准入进程组不符拒绝。原启动意图已发出，回执缺失，保留原号。实机以指定组和空能力集单独冷读同启动代成功，源码已修正。补 #3、#5、#6、#12，完整 3/12。[R119](nm-native-cold-r119/README.md)
 
 R120 以正式 ARM64 修正版完成独立实机正负验收。首个受管 JVM 完成原号到 COMMITTED，Agent 实际写入并归档。新启动代的共享基线仍缺，Core 条件退出 1，未派发 JVM。NM 与非 root Agent 正常，broker 拒绝，原状态保持。下一轮实现独立发布再复验冷启恢复及 rebind。补 #3、#5、#6、#12，完整 3/12。[R120](nm-native-cold-r120/README.md)
+
+R121 在新 ARM64 隔离网关验收原 Networking 基线独立发布、43 条共享规则和 114 条 Agent 托管规则、同 Root 同原号恢复与 rebind、正式 Core Main 重新登记。隔离网口冷启另选连接，原持久 profile 保持。经正式 NetworkManager 激活原 profile 后，实际 broker 再写入、回滚、归档通过。原租约及原事务保持。自动激活、重复调用时的原始输出比较、NAT/R017 与逆向仍待核。补 #3、#5、#6、#12，完整 3/12。[R121](nm-native-cold-r121/README.md)

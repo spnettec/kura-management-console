@@ -1,0 +1,35 @@
+aarch64
+nm-linux-test: OK
+
+running 29 tests
+test firewall::boot::tests::a_copied_pending_intent_cannot_query_its_receipt_under_another_root ... ok
+test firewall::boot::tests::a_fresh_root_cannot_supply_an_owner_by_confirmed_policy_alone ... ok
+test firewall::boot::tests::actual_boot_creates_once_and_observes_the_same_receipt ... ignored, requires a fresh unshared network namespace with CAP_NET_ADMIN
+test firewall::boot::tests::actual_boot_refuses_a_foreign_table_without_writing ... ignored, requires a fresh unshared network namespace with CAP_NET_ADMIN
+test firewall::boot::tests::approved_policy_requires_its_original_settled_typed_decision ... ok
+test firewall::boot::tests::exclusive_compilation_never_destroys_an_existing_table ... ok
+test firewall::boot::tests::observation_only_advertises_the_original_record_and_acknowledges_existing_receipts ... ok
+test firewall::boot::tests::original_observation_never_accepts_a_replaced_or_foreign_receipt ... ok
+test firewall::boot::tests::unresolved_intent_blocks_other_writes_and_new_boot_dispatch ... ok
+test nm::handover::native::lineage::boot::tests::imported_boot_image_constructs_original_policies_and_jumps_without_historical_receipts ... ok
+test nm::handover::native::lineage::boot::tests::imported_boot_image_kernel_output_drop_roundtrip ... ignored, requires a fresh disposable Linux namespace and distinct output-drop policy fixture
+test nm::handover::native::lineage::boot::tests::imported_boot_requires_the_independent_shared_baseline_and_keeps_typed_declarations ... ok
+test nm::handover::native::lineage::boot::tests::imported_shared_plan_requires_the_raw_foreign_witness_and_uses_only_new_anchors ... ok
+test nm::handover::native::lineage::boot::tests::independent_publication_must_account_for_the_original_raw_rules_and_layout ... ok
+test nm::handover::native::raw::writer::match_tests::base_chains_bind_type_hook_signed_priority_and_policy_without_silent_omission ... ok
+test nm::handover::native::raw::writer::match_tests::bounded_transport_header_has_exact_default_module_and_creation_protocol ... ok
+test nm::handover::native::raw::writer::match_tests::conntrack_state_uses_a_data_register_and_the_state_key_with_no_ignored_fields ... ok
+test nm::handover::native::raw::writer::match_tests::interface_prefixes_compare_stem_bytes_and_exact_names_keep_the_terminator ... ok
+test nm::handover::native::raw::writer::match_tests::inverse_keeps_original_expression_bytes_and_restores_creation_only_module_context ... ok
+test nm::handover::native::raw::writer::match_tests::mac_matches_require_ethernet_and_compare_six_octets_not_text ... ok
+test nm::handover::native::raw::writer::match_tests::native_chain_update_kernel_fixture ... ignored, V33 fresh chain-update namespace only;explicit marker and NET_ADMIN
+test nm::handover::native::raw::writer::match_tests::native_wire_kernel_fixture ... ignored, V33 fresh namespace only;requires its own marker and NET_ADMIN
+test nm::handover::native::raw::writer::match_tests::original_jump_uses_the_verdict_register_code_and_chain_attribute ... ok
+test nm::handover::native::raw::writer::match_tests::typed_icmp_module_preserves_family_type_codes_and_creation_context ... ok
+test nm::handover::native::raw::writer::match_tests::unbounded_or_ambiguous_names_and_malformed_macs_are_refused_before_dispatch ... ok
+test nm::handover::native::raw::writer::match_tests::version_nibbles_and_inet_addresses_keep_protocol_context_and_network_bytes ... ok
+test nm::handover::native::raw::writer::tests::generation_is_mandatory_and_unknown_commands_or_expressions_never_encode ... ok
+test nm::handover::native::raw::writer::tests::inverse_raw_rule_must_match_the_original_family_table_and_chain ... ok
+test nm::handover::native::raw::writer::tests::native_command_error_aborts_atomic_batch_with_end_only_ack ... ignored, requires a fresh disposable Linux namespace with NET_ADMIN and explicit fixture marker
+
+test result: ok. 23 passed; 0 failed; 6 ignored; 0 measured; 850 filtered out; finished in 0.95s

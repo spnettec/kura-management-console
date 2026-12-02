@@ -1,0 +1,21 @@
+Secondary device enp0s6 has active d3eb8a86-a406-4984-8a96-7f7e0d60e748 and retained c7a8f78a-101a-4e90-9645-1ed7541d8bdd
+100 (connected (externally))
+enp0s6
+[fixture DHCP IPv4]
+enp0s6
+802-3-ethernet
+yes
+auto
+r121-paired-source
+802-3-ethernet
+yes
+manual
+yes
+                Network File: n/a
+                       State: routable (unmanaged)
+            Hardware Address: [fixture MAC] (Parallels, Inc.)
+                     Address: [fixture DHCP IPv4]
+active
+State  Recv-Q Send-Q                         Local Address:Port Peer Address:PortProcess
+UNCONN 0      0                        [fixture primary IPv4]%enp0s5:68        0.0.0.0:*    users:(("systemd-network",pid=1176,fd=34))
+Original primary route and both bootstrap receipts retained
