@@ -1,0 +1,23 @@
+Setting up kura-management-nm-observer (0.1.0~r137.1.b58b456-1) ...
+{"agentPid": 172, "agentUid": 996, "filesCompared": 5, "nmPid": 62, "phase": "configured", "remoteEnabled": false, "serviceIds": ["a2383d03352949a59b9419ddb93aafdf", "99c1ba9c8484468490cfe4791479c854"], "writerReview": {"error": "UNSUPPORTED"}}
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-management-nm-observer.socket' → '/usr/lib/systemd/system/kura-management-nm-observer.socket'.
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-management-nm-writer.socket' → '/usr/lib/systemd/system/kura-management-nm-writer.socket'.
+Created symlink '/etc/systemd/system/NetworkManager.service.wants/kura-management-nm-firewall-boot.service' → '/usr/lib/systemd/system/kura-management-nm-firewall-boot.service'.
+{"agentPid": 172, "agentUid": 996, "filesCompared": 5, "nmPid": 62, "phase": "re-enabled", "remoteEnabled": false, "serviceIds": ["a2383d03352949a59b9419ddb93aafdf", "99c1ba9c8484468490cfe4791479c854"], "writerReview": {"result": {"lockVerified": true, "ownership": "ABSENT", "schemaVersion": 1, "writeEnabled": false}}}
+ordinary user EACCES at both sockets
+SocketGroup=kura-management-agent
+SocketMode=0660
+NAccepted=1
+ActiveState=active
+ActiveState=inactive
+ConditionResult=no
+Conditions=[unprintable]
+lo:loopback:connected (externally)
+(Reading database ... 10755 files and directories currently installed.)
+Removing kura-management-nm-observer (0.1.0~r137.1.b58b456-1) ...
+Removed '/etc/systemd/system/sockets.target.wants/kura-management-nm-observer.socket'.
+Removed '/etc/systemd/system/sockets.target.wants/kura-management-nm-writer.socket'.
+Removed '/etc/systemd/system/NetworkManager.service.wants/kura-management-nm-firewall-boot.service'.
+Purging configuration files for kura-management-nm-observer (0.1.0~r137.1.b58b456-1) ...
+{"agentPid": 172, "agentUid": 996, "filesCompared": 5, "nmPid": 62, "phase": "purged", "remoteEnabled": false, "serviceIds": ["a2383d03352949a59b9419ddb93aafdf", "99c1ba9c8484468490cfe4791479c854"], "writerReview": {"error": "UNSUPPORTED"}}
+dpkg-query: no packages found matching kura-management-nm-observer

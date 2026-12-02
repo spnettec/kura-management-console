@@ -5027,3 +5027,5 @@ R98 由实际 GWT 派发首次绑定，Agent 在原意图落盘后中断并由 P
 R99 实装同版本 `kura-management-nm-observer`。非 root Agent 通过固定本机协议读取真实 NetworkManager 来源，使用既有规则拒绝过期摘要、未授权网卡及外部临时配置的预览。单独 remove、保留重装及 purge 通过，Agent 和 NetworkManager 的实际状态保持。正式 NM 委托写入、确认、回滚与真实未决的停机门禁仍待验。完整父项 3/12。[R99](../20261201/nm-observer-r99/README.md)
 
 R141 已核实 R139 三代 Core 包的 Git、Debian 顺序和 JAR 差异，并从已停 R140 复核当前已装载荷。单 VM 上限下 R21 保持原 boot，R139 实机交还尚待。完整 3/12。[最新审计](../20261201/current-parent-audit.md) · [R141](../20261201/nm-release-lineage-r141/README.md)
+
+R142 从无已接管所有权的独立 Debian ARM64 现场验证 NM 配套包的 socket 准入、单独移除、同 Root 冷续配、显式重启用及直接 purge。两个系统服务与五份原数据已核对。已接管状态的维护仍待，完整 3/12。[R142](../20261201/nm-broker-lifecycle-r142/README.md)

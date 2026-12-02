@@ -1,0 +1,17 @@
+{"agentPid": 331, "agentUid": 996, "filesCompared": 5, "nmPid": 82, "phase": "disabled", "remoteEnabled": false, "serviceIds": ["68659949a58f44eb9dac27a0419ca918", "b6df9d23a577438f9c2922453cf9a6f6"], "writerReview": {"error": "UNSUPPORTED"}}
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-management-nm-observer.socket' → '/usr/lib/systemd/system/kura-management-nm-observer.socket'.
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-management-nm-writer.socket' → '/usr/lib/systemd/system/kura-management-nm-writer.socket'.
+Created symlink '/etc/systemd/system/NetworkManager.service.wants/kura-management-nm-firewall-boot.service' → '/usr/lib/systemd/system/kura-management-nm-firewall-boot.service'.
+{"agentPid": 331, "agentUid": 996, "filesCompared": 5, "nmPid": 82, "phase": "enabled", "remoteEnabled": false, "serviceIds": ["68659949a58f44eb9dac27a0419ca918", "b6df9d23a577438f9c2922453cf9a6f6"], "writerReview": {"result": {"lockVerified": true, "ownership": "ABSENT", "schemaVersion": 1, "writeEnabled": false}}}
+ordinary user EACCES at both sockets
+(Reading database ... 10755 files and directories currently installed.)
+Removing kura-management-nm-observer (0.1.0~r137.1.b58b456-1) ...
+Removed '/etc/systemd/system/sockets.target.wants/kura-management-nm-observer.socket'.
+Removed '/etc/systemd/system/sockets.target.wants/kura-management-nm-writer.socket'.
+Removed '/etc/systemd/system/NetworkManager.service.wants/kura-management-nm-firewall-boot.service'.
+{"agentPid": 331, "agentUid": 996, "filesCompared": 5, "nmPid": 82, "phase": "removed", "remoteEnabled": false, "serviceIds": ["68659949a58f44eb9dac27a0419ca918", "b6df9d23a577438f9c2922453cf9a6f6"], "writerReview": {"error": "UNSUPPORTED"}}
+Selecting previously unselected package kura-management-nm-observer.
+(Reading database ... 10750 files and directories currently installed.)
+Preparing to unpack ./observer.deb ...
+Unpacking kura-management-nm-observer (0.1.0~r137.1.b58b456-1) ...
+dpkg unpacked; stopping before configure
