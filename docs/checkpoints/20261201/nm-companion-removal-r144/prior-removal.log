@@ -1,0 +1,13 @@
+(Reading database ... 10755 files and directories currently installed.)
+Removing kura-management-nm-observer (0.1.0~r143.1.2e83707-1) ...
+ Removed '/etc/systemd/system/sockets.target.wants/kura-management-nm-observer.socket'.
+Removed '/etc/systemd/system/sockets.target.wants/kura-management-nm-writer.socket'.
+Removed '/etc/systemd/system/NetworkManager.service.wants/kura-management-nm-firewall-boot.service'.
+ dpkg exit 0
+status deinstall ok config-files scope writer original lock 191 11734710 services unchanged False
+{"NetworkManager.service": "MainPID=81\nActiveState=active\nUnitFileState=enabled\nInvocationID=a9ec68571fc1402eb0811701d71413ee", "kura-management-agent-v2.service": "MainPID=328\nActiveState=active\nUnitFileState=enabled\nInvocationID=9c9d6e0df2e24ab7acdc340d57d0f68b", "kura-management-nm-firewall-boot.service": "MainPID=0\nActiveState=inactive\nUnitFileState=\nInvocationID=", "kura-management-nm-observer.socket": "ActiveState=inactive\nUnitFileState=\nInvocationID=", "kura-management-nm-writer.socket": "ActiveState=inactive\nUnitFileState=\nInvocationID="}
+Traceback (most recent call last):
+  File "/srv/acceptance.py", line 25, in <module>
+    assert rc.returncode!=0 and status.endswith(' installed') and after==baseline, 'in-flight maintenance must preserve the installed companion and its running services'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: in-flight maintenance must preserve the installed companion and its running services

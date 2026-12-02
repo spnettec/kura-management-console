@@ -1,0 +1,14 @@
+operation 32af1bcc-68d9-4fdd-8743-ac97c9f5e2b6 state {'networkManager': 'PENDING', 'nmOwnership': 'ABSENT'} Root 200 11741038
+transaction.json ino 11754666 sha256 db46b03d9208afe0b280d8b9bfbd30dec6c4deecfb77d03c93887a8f41934161
+32af1bcc-68d9-4fdd-8743-ac97c9f5e2b6.json ino 11754668 sha256 87ab0155841cfb37a79d9c9f1680031eda5f8f4f7c08d054e634acebf85dc52d
+system-change.lock ino 11741092 sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+(Reading database ... 10757 files and directories currently installed.)
+Removing kura-management-nm-observer (0.1.0~r144.2.3846d5d-1) ...
+ Error: CONFLICT: pending or unverified NetworkManager transaction
+Cannot deactivate NetworkManager companion: Command '['/usr/bin/setpriv', '--no-new-privs', '--clear-groups', '--reuid=0', '--regid=995', '/usr/bin/yofc-management-agent', 'check-nm-companion-removal', 'writer']' returned non-zero exit status 1.
+dpkg: error processing package kura-management-nm-observer (--purge):
+ installed kura-management-nm-observer package pre-removal script subprocess returned error exit status 1
+Errors were encountered while processing:
+ kura-management-nm-observer
+ dpkg exit 1
+original intent, journal, lock, unit invocations and service PIDs retained

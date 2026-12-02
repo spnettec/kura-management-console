@@ -1,0 +1,15 @@
+Cannot deactivate NetworkManager companion: Original Kura ownership fence requires the NM companion
+fence /etc/kura/network-owner-agent dpkg=1
+Cannot deactivate NetworkManager companion: Original Kura ownership fence requires the NM companion
+fence /etc/kura/firewall-owner-agent dpkg=1
+Cannot deactivate NetworkManager companion: Original Kura ownership fence requires the NM companion
+fence /opt/eclipse/kura/framework/network-owner-agent dpkg=1
+Cannot deactivate NetworkManager companion: Original Kura ownership fence requires the NM companion
+fence /opt/eclipse/kura/framework/firewall-owner-agent dpkg=1
+(Reading database ... 10757 files and directories currently installed.)
+Removing kura-management-nm-observer (0.1.0~r144.1.ec03073-1) ...
+Cannot deactivate NetworkManager companion: Unexpected original NM state Root
+dpkg: error processing package kura-management-nm-observer (--purge):
+ installed kura-management-nm-observer package pre-removal script subprocess returned error exit status 1
+Errors were encountered while processing:
+ kura-management-nm-observer

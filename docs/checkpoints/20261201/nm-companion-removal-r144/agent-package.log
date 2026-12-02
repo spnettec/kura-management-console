@@ -1,0 +1,11 @@
+Package: kura-management-agent
+Version: 0.1.0~r144.2.3846d5d-1
+Architecture: arm64
+df83d7c9b07a849208c6a3f6ef181dad68d5130ff5367c3d71a1a027f360e51c  agent-deb/kura-management-agent_0.1.0~r144.2.3846d5d-1_arm64.deb
+c03c78768987feb46ce49a5c8acf8617796df24a5a423379f2af851d4e87aee2  agent-target/release/yofc-management-agent
+Package: kura-management-nm-observer
+Version: 0.1.0~r144.2.3846d5d-1
+Architecture: all
+Depends: kura-management-agent (= 0.1.0~r144.2.3846d5d-1), systemd, nftables, python3, util-linux
+  exec /usr/bin/python3 -I -B /usr/lib/kura-management-nm-observer/maintenance.py
+65365ed1daa59ed8dac1b67b9d01b57822faae50b7fb8ffb38c59e54843f7ddb  observer-deb/kura-management-nm-observer_0.1.0~r144.2.3846d5d-1_all.deb

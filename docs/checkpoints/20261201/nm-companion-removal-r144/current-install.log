@@ -1,0 +1,32 @@
+0531f829331afc36d5188c98e45bf4b14d87e8e6eb7cff366a432cddd2213132
+Failed to connect to system scope bus via local transport: No such file or directory
+Root 191:11740784
+6e878326090d5decb82da11a994339136c491189fa10b8817d9b8734f0716953  /etc/machine-id
+df83d7c9b07a849208c6a3f6ef181dad68d5130ff5367c3d71a1a027f360e51c  agent.deb
+6cced5fccfbd80a25dfbd4bd17cc16372d08cb76c9d1159532ba0f668aa77c37  nft.deb
+65365ed1daa59ed8dac1b67b9d01b57822faae50b7fb8ffb38c59e54843f7ddb  observer.deb
+Selecting previously unselected package nftables.
+(Reading database ... 10685 files and directories currently installed.)
+Preparing to unpack nft.deb ...
+Unpacking nftables (1.1.3-1) ...
+Selecting previously unselected package kura-management-agent.
+Preparing to unpack agent.deb ...
+Unpacking kura-management-agent (0.1.0~r144.2.3846d5d-1) ...
+Setting up nftables (1.1.3-1) ...
+Setting up kura-management-agent (0.1.0~r144.2.3846d5d-1) ...
+Native payload configured. Initialize with the original request ID; remote management remains disabled.
+{"schemaVersion": 1, "requestId": "4f5b626f-5dc5-459f-9c97-e3c44283cf81", "initialized": true, "created": true, "remoteEnabled": false, "unitStarted": false}
+{"schemaVersion": 1, "initializationId": "4f5b626f-5dc5-459f-9c97-e3c44283cf81", "rootProvisioned": true}
+Created symlink '/etc/systemd/system/multi-user.target.wants/kura-management-agent-v2.service' → '/usr/lib/systemd/system/kura-management-agent-v2.service'.
+Selecting previously unselected package kura-management-nm-observer.
+(Reading database ... 10750 files and directories currently installed.)
+Preparing to unpack observer.deb ...
+Unpacking kura-management-nm-observer (0.1.0~r144.2.3846d5d-1) ...
+Setting up kura-management-nm-observer (0.1.0~r144.2.3846d5d-1) ...
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-management-nm-observer.socket' → '/usr/lib/systemd/system/kura-management-nm-observer.socket'.
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-management-nm-writer.socket' → '/usr/lib/systemd/system/kura-management-nm-writer.socket'.
+Created symlink '/etc/systemd/system/NetworkManager.service.wants/kura-management-nm-firewall-boot.service' → '/usr/lib/systemd/system/kura-management-nm-firewall-boot.service'.
+active
+active
+active
+active

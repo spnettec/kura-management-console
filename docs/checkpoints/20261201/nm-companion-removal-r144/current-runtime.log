@@ -1,0 +1,10 @@
+(Reading database ... 10757 files and directories currently installed.)
+Removing kura-management-nm-observer (0.1.0~r144.2.3846d5d-1) ...
+ Cannot deactivate NetworkManager companion: Original runtime NM writer is busy
+dpkg: error processing package kura-management-nm-observer (--remove):
+ installed kura-management-nm-observer package pre-removal script subprocess returned error exit status 1
+Errors were encountered while processing:
+ kura-management-nm-observer
+ dpkg exit 1
+status deinstall ok installed scope runtime original lock 191 11741073 services unchanged True
+{"NetworkManager.service": "MainPID=68\nActiveState=active\nUnitFileState=enabled\nInvocationID=27905923727a49cda5125e76516d20e8", "kura-management-agent-v2.service": "MainPID=328\nActiveState=active\nUnitFileState=enabled\nInvocationID=0da96c210c774fdfaf86a11414107c4a", "kura-management-nm-firewall-boot.service": "MainPID=0\nActiveState=inactive\nUnitFileState=enabled\nInvocationID=", "kura-management-nm-observer.socket": "ActiveState=active\nUnitFileState=enabled\nInvocationID=a2f7a3f9545c4ccb8b2193a7019bb491", "kura-management-nm-writer.socket": "ActiveState=active\nUnitFileState=enabled\nInvocationID=0fea69328f924763ae802d78a415421c"}

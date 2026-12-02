@@ -1,0 +1,8 @@
+uid=996(kura-management-agent) gid=993(kura-management-agent) groups=993(kura-management-agent)
+User=kura-management-agent
+Group=kura-management
+/var/lib/kura-management-agent-runtime 996:995 700
+/var/lib/kura-management-nm-writer 0:0 700
+Package: kura-management-nm-observer
+Status: purge ok installed
+Priority: optional

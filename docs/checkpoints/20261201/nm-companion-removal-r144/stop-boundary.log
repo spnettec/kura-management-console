@@ -1,0 +1,21 @@
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-management-nm-observer.socket' → '/usr/lib/systemd/system/kura-management-nm-observer.socket'.
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-management-nm-writer.socket' → '/usr/lib/systemd/system/kura-management-nm-writer.socket'.
+Created symlink '/etc/systemd/system/NetworkManager.service.wants/kura-management-nm-firewall-boot.service' → '/usr/lib/systemd/system/kura-management-nm-firewall-boot.service'.
+(Reading database ... 10757 files and directories currently installed.)
+Removing kura-management-nm-observer (0.1.0~r144.2.3846d5d-1) ...
+Removed '/etc/systemd/system/sockets.target.wants/kura-management-nm-observer.socket'.
+Removed '/etc/systemd/system/sockets.target.wants/kura-management-nm-writer.socket'.
+Removed '/etc/systemd/system/NetworkManager.service.wants/kura-management-nm-firewall-boot.service'.
+/run/lock/kura-management-agent-setup.lock	247	3	busy
+/var/lib/kura-management-nm-writer/system-change.lock	200	11741092	busy
+/var/lib/kura-management-agent-runtime/system-change.lock	200	11741073	busy
+Selecting previously unselected package kura-management-nm-observer.
+(Reading database ... 10750 files and directories currently installed.)
+Preparing to unpack observer.deb ...
+Unpacking kura-management-nm-observer (0.1.0~r144.2.3846d5d-1) ...
+Setting up kura-management-nm-observer (0.1.0~r144.2.3846d5d-1) ...
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-management-nm-observer.socket' → '/usr/lib/systemd/system/kura-management-nm-observer.socket'.
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-management-nm-writer.socket' → '/usr/lib/systemd/system/kura-management-nm-writer.socket'.
+Created symlink '/etc/systemd/system/NetworkManager.service.wants/kura-management-nm-firewall-boot.service' → '/usr/lib/systemd/system/kura-management-nm-firewall-boot.service'.
+active
+active
