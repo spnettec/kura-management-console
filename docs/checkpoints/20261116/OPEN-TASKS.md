@@ -5053,3 +5053,5 @@ R153 为 #12 补充逐机配对摘要、安装状态和四个独立网关身份�
 R154 为 #4/#12 核对 Wires 脚本来源。Core 5/5、Wires 394/394，两个 Wires 包均无 Core provider。保留 R151 已装机字节码对照和 R21 原 boot，正式网关门禁仍待验。完整 3/12。[R154](../20261201/wires-script-cleanup-r154/README.md)
 
 R155 为 #3/#4/#12 增补六组件安装、Wires 后继解包后的冷续配、Core 包级 READY 与实际脚本 provider 验证。正式 Main 的凭据预检失败及标准 systemd 样本复验已留证。当前候选四网关未终验，完整 3/12。[R155](../20261201/six-component-release-r155/README.md)
+
+R156 为 #3/#12 接通六包正式安装、摘要和逐机清单核对。同版本不同 Wires JAR 的实装反例被拒，正式重装恢复；9443 门禁仍未通过，四机当前候选待验。完整 3/12。[R156](../20261201/six-package-install-r156/README.md)
