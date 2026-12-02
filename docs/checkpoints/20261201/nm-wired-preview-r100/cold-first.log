@@ -1,0 +1,13 @@
+Created symlink '/etc/systemd/system/multi-user.target.wants/kura-management-agent-v2.service' → '/usr/lib/systemd/system/kura-management-agent-v2.service'.
+enabled
+disabled
+{c8a5b074-54e7-4c21-aac8-d67f61d27198}  stopped      YOFC NM Preview ARM64 R100 20261202
+Starting the VM...
+The VM has been successfully started.
+enabled
+active
+Traceback (most recent call last):
+  File "/srv/yofc-r100/probe.py", line 41, in <module>
+    assert profile["uuid"] == persistent_uuid and profile["wiredShape"], profile
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'appliedSha256': '0433eb5d575c11426bf7ae64ab0ff8eaeaea7e5ae38edda2b08baca5c1895a7e', 'appliedVersion': 2, 'connectionType': '802-3-ethernet', 'flags': 15, 'profilePath': '/org/freedesktop/NetworkManager/Settings/3', 'requiresAdoption': True, 'settingsSha256': '0433eb5d575c11426bf7ae64ab0ff8eaeaea7e5ae38edda2b08baca5c1895a7e', 'unsaved': True, 'uuid': '36df6250-2d3d-4ae1-acc8-53070204c547', 'versionId': 2, 'wiredShape': True}

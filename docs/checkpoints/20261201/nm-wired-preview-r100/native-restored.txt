@@ -1,0 +1,23 @@
+ActiveState=active
+MainPID=2474
+
+ActiveState=active
+MainPID=11802
+10 (unmanaged)
+no
+100 (connected)
+yes
+[{"dst":"default","gateway":"<test-primary-network>","protocol":"dhcp","prefsrc":"<test-primary-network>","metric":1024,"flags":[]},{"dst":"<test-primary-network>","protocol":"kernel","scope":"link","prefsrc":"<test-primary-network>","metric":1024,"flags":[]},{"dst":"<test-primary-network>","protocol":"dhcp","scope":"link","prefsrc":"<test-primary-network>","metric":1024,"flags":[]}]
+[{"dst":"192.0.2.0/24","protocol":"kernel","scope":"link","prefsrc":"192.0.2.10","metric":100,"flags":[]}]
+[('192.0.2.10', 24)]
+600 root:root 437 3539
+600 root:root 620 3147470
+c1b08f11ec69aeff5db649c8d0664463dc34479877c80945da2ee94280626ce9  /run/NetworkManager/system-connections/netplan-NM-d74de887-12cf-463b-8965-d54bd3af1b69.nmconnection
+1265634e8ed9ffdd5ba49c81ca7a01eb4ed6f38f0d23cf8eca9de0dfc4a4e80c  /etc/netplan/90-NM-d74de887-12cf-463b-8965-d54bd3af1b69.yaml
+profile=d74de887-12cf-463b-8965-d54bd3af1b69 devicePath=/org/freedesktop/NetworkManager/Devices/3 profileObject=/org/freedesktop/NetworkManager/Settings/2
+u 1
+t 4
+u 0
+b false
+applied version 3
+applied settings SHA-256 fb146cee896cb9e321a3b3a8eea524b249715ca1e10132dc25aded684160994b

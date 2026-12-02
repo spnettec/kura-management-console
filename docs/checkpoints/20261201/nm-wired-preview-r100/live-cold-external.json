@@ -1,0 +1,42 @@
+{
+  "inspect": {
+    "backend": "NetworkManager",
+    "schemaVersion": 1,
+    "source": {
+      "devices": [
+        {
+          "activeConnectionPath": "/org/freedesktop/NetworkManager/ActiveConnection/2",
+          "activeProfile": {
+            "appliedSha256": "0433eb5d575c11426bf7ae64ab0ff8eaeaea7e5ae38edda2b08baca5c1895a7e",
+            "appliedVersion": 2,
+            "connectionType": "802-3-ethernet",
+            "flags": 15,
+            "profilePath": "/org/freedesktop/NetworkManager/Settings/3",
+            "requiresAdoption": true,
+            "settingsSha256": "0433eb5d575c11426bf7ae64ab0ff8eaeaea7e5ae38edda2b08baca5c1895a7e",
+            "unsaved": true,
+            "uuid": "36df6250-2d3d-4ae1-acc8-53070204c547",
+            "versionId": 2,
+            "wiredShape": true
+          },
+          "devicePath": "/org/freedesktop/NetworkManager/Devices/3",
+          "deviceType": 1,
+          "interface": "enp0s6",
+          "managed": true,
+          "state": 100
+        }
+      ],
+      "identity": {
+        "busId": "994372d6777bd37bbbaa9ca96b0f972b",
+        "serviceOwner": ":1.7"
+      },
+      "version": "1.54.3"
+    },
+    "sourceDigest": "4693d1c060d163aef72da1add1b5b3d208b92bf94d1c445a0c73825b5f0dce22",
+    "writeEnabled": false
+  },
+  "preview": {
+    "error": "UNSUPPORTED"
+  },
+  "remoteEnabled": false
+}

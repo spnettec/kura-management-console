@@ -1,0 +1,20 @@
+2026-12-02T03:57:58Z
+DEVICE  TYPE      STATE                   CONNECTION
+enp0s6  ethernet  connected (externally)  enp0s6
+lo      loopback  connected (externally)  lo
+enp0s5  ethernet  unmanaged               --
+NAME        UUID                                  FILENAME                                                                                             TYPE      DEVICE
+enp0s6      36df6250-2d3d-4ae1-acc8-53070204c547  /run/NetworkManager/system-connections/enp0s6.nmconnection                                           ethernet  enp0s6
+lo          d1177978-b32f-4faf-9b0f-efb82f7becc5  /run/NetworkManager/system-connections/lo.nmconnection                                               loopback  lo
+r100-wired  d74de887-12cf-463b-8965-d54bd3af1b69  /run/NetworkManager/system-connections/netplan-NM-d74de887-12cf-463b-8965-d54bd3af1b69.nmconnection  ethernet  --
+                Network File: n/a
+                       State: routable (unmanaged)
+                        Type: ether
+                      Driver: virtio_net
+            Hardware Address: 00:1c:42:47:4d:a8 (Parallels, Inc.)
+                     Address: <test-host-only-network>
+[{"ifindex":3,"ifname":"enp0s6","flags":["BROADCAST","MULTICAST","UP","LOWER_UP"],"mtu":1500,"qdisc":"pfifo_fast","operstate":"UP","group":"default","txqlen":1000,"altnames":["enx001c42474da8"],"addr_info":[{"family":"inet","local":"<test-host-only-network>","prefixlen":24,"metric":1024,"broadcast":"<test-host-only-network>","scope":"global","dynamic":true,"label":"enp0s6","valid_life_time":1770,"preferred_life_time":1770}]}]
+[{"dst":"<test-host-only-network>","protocol":"kernel","scope":"link","prefsrc":"<test-host-only-network>","metric":1024,"flags":[]},{"dst":"<test-host-only-network>","protocol":"dhcp","scope":"link","prefsrc":"<test-host-only-network>","metric":1024,"flags":[]}]
+active
+2050:2
+90a81928-f4ea-4f57-b84e-1a6e031b1aa7
