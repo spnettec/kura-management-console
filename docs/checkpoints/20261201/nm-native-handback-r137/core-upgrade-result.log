@@ -1,0 +1,66 @@
+/etc/kura/firewall-owner-agent: OK
+/etc/kura/network-owner-agent: OK
+/var/lib/kura-management-nm-writer/nm-ownership/transaction.json: OK
+/var/lib/kura-management-nm-writer/nm-ownership/confirmed.json: OK
+/var/lib/kura-management-nm-writer/nm-ownership/bb32c2de-d4fb-4cf6-8bc0-1d5b34fce233.lease.json: OK
+/var/lib/kura-management-nm-writer/firewall/imported-confirmed.json: OK
+/var/lib/kura-management-nm-writer/nm/nat-confirmed.json: OK
+/var/lib/kura-management-nm-writer/nm/history/cd2c5ad6-1295-48c8-81b6-9e6d982e567c.receipt.json: OK
+/var/lib/kura-management-nm-writer/nm-ownership/retirement.json: OK
+core.deb: OK
+kura-core-osgi-api2, kura-core-networking-unit-v2, kura-core-firewall-readback-v1, kura-core-firewall-forwarding-v1, kura-core-firewall-boot-model-v1, kura-core-firewall-boot-step-v1, kura-core-firewall-boot-forwarding-v1, kura-core-firewall-initialize-v1
+/opt/eclipse/kura/user/snapshots/snapshot_1796221422839.xml: OK
+/var/lib/kura-recovery-launch/rec-f31bdc22-e56a-4908-a0a4-5e7f8748cb19/plan.json: OK
+/var/lib/kura-recovery-launch/rec-f31bdc22-e56a-4908-a0a4-5e7f8748cb19/snapshot_0.xml: OK
+Core before 6.0.0+api2~git20261202092337.5be18a5-1 candidate 6.0.0+api2~git20261202154905.9f73769-1
+(Reading database… 107976 files and directories currently installed.)
+Preparing to unpack ./core.deb…
+Kura private encryption key is ready.
+Upgrading KURA: stopping the running instance; snapshots, deployment packages and keys are preserved.
+Kura private encryption key is ready.
+
+Upgrade install of kura-core (in place). Snapshots, deployment packages (.dp) and security keys are preserved.
+Installing Kura...
+
+Unpacking kura-core (6.0.0+api2~git20261202154905.9f73769-1) over (6.0.0+api2~git20261202092337.5be18a5-1)…
+Setting up kura-core (6.0.0+api2~git20261202154905.9f73769-1)…
+
+Finished. KURA has been UPGRADED in place at /opt/eclipse/kura; existing service enablement is preserved.
+Snapshots, deployment packages and security keys were preserved.
+Other Kura package versions and dpkg states during Core configuration
+    kura-artemis not-installed
+    kura-camel not-installed
+    kura-cloud not-installed
+    kura-core-firewall-boot-forwarding-v1 not-installed
+    kura-core-firewall-boot-model-v1 not-installed
+    kura-core-firewall-boot-step-v1 not-installed
+    kura-core-firewall-forwarding-v1 not-installed
+    kura-core-firewall-initialize-v1 not-installed
+    kura-core-firewall-readback-v1 not-installed
+    kura-core-networking-unit-v2 not-installed
+    kura-core-osgi-api2 not-installed
+    kura-deployment not-installed
+    kura-firewall-only not-installed
+    kura-management-agent 0.1.0~r137.1.b58b456-1 installed
+    kura-management-nm-observer 0.1.0~r137.1.b58b456-1 installed
+    kura-management-ui not-installed
+    kura-networking 3.0.0~git20261202094245.017fe03-121 installed
+    kura-opcua not-installed
+    kura-position not-installed
+    kura-triton not-installed
+    kura-wires not-installed
+
+Kura encryption key is provisioned privately; existing encrypted data was not reencrypted.
+CONFIGURED upgrade /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+35a5c7bd4e1884118eed5ee9e244a680d03feb70aeb4f6fbf9b6da5c36316027  /opt/eclipse/kura/bin/kura_nm_handback.py
+1c1272ca5a5e6c19fcd37cd917092bf3e077ca8e421b1dc63901540b054295c6  /opt/eclipse/kura/user/snapshots/snapshot_1796221422839.xml
+aaab6dfdb498addcebd61fef68d55c6f40cedcbce1d502cac74f2d5efd97755d  /var/lib/kura-recovery-launch/rec-f31bdc22-e56a-4908-a0a4-5e7f8748cb19/plan.json
+/etc/kura/firewall-owner-agent: OK
+/etc/kura/network-owner-agent: OK
+/var/lib/kura-management-nm-writer/nm-ownership/transaction.json: OK
+/var/lib/kura-management-nm-writer/nm-ownership/confirmed.json: OK
+/var/lib/kura-management-nm-writer/nm-ownership/bb32c2de-d4fb-4cf6-8bc0-1d5b34fce233.lease.json: OK
+/var/lib/kura-management-nm-writer/firewall/imported-confirmed.json: OK
+/var/lib/kura-management-nm-writer/nm/nat-confirmed.json: OK
+/var/lib/kura-management-nm-writer/nm/history/cd2c5ad6-1295-48c8-81b6-9e6d982e567c.receipt.json: OK
+/var/lib/kura-management-nm-writer/nm-ownership/retirement.json: OK

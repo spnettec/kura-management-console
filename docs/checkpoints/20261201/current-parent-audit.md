@@ -132,3 +132,5 @@ R134 增补退役逆向已记录派发、内核尚未接受时的实机中断。
 R135 原 Core 快照与已确认 LAN 地址存在差异。已在 R133 实机绑定原交易、原租约和当前 profile，原机隔离候选通过 Core 解码，原件保持。正式发布、写者交还、冷启及再次接管仍待核。完整 3/12。[R135](nm-native-handback-r135/README.md)
 
 R136 已安装 Core 接收 LAN 候选并生成正式恢复计划。非 root 配置的 ARM64 Agent 补上原锁内的退役来源核验与历史编辑字段回读。普通快照发布仍要求另一来源的停机回执，交还专用发布与冷启动保留待验。完整 3/12。[R136](nm-native-handback-r136/README.md)
+
+R137 正式 ARM64 Agent 和 Core 完成实装。Core 换版后，原 framework 目录 inode 改变且两份围栏缺席，Agent 原号核验拒绝，交还未发布。升级前关机快照和升级后现场均保留，父项仍为 3/12。[R137](nm-native-handback-r137/README.md)
