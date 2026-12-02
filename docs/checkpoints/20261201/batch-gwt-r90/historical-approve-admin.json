@@ -1,0 +1,37 @@
+{
+  "operationId": "68187e77-63c0-46f8-ae0c-ed1764df1c52",
+  "caFingerprint": "882ef802d1295c8e80e96f3497e2c27c846d5d178541df4477f37f24c1fd7d4c",
+  "caGeneration": null,
+  "policyRevision": 0,
+  "requiredCount": 2,
+  "entries": [
+    {
+      "id": "r90-gateway",
+      "name": "R90 gateway",
+      "certificateSha256": "fff714ceb31543efb20e33f73e94b8ab507d8a7b38c52b82e7ee2c031d489eac",
+      "renewal": {
+        "binding": {
+          "previousCertificateSha256": "2f6a3266c189b06397c5a6df2c50faa3fe0b03e7c8ecd7f9e766e67f630d9ef2",
+          "previousBindingGeneration": 1
+        }
+      }
+    },
+    {
+      "id": "r90-witness",
+      "name": "r90-witness",
+      "certificateSha256": "7d0f181fdb617c8f0a4469d01464fe6223e788eca5b65c73284abe00e0bdc182",
+      "renewal": {
+        "binding": {
+          "previousCertificateSha256": "feab4a20fe0dd65d0dba2906778b7e1d66df20f561a61d30a95e707a6c4f0d35",
+          "previousBindingGeneration": 1
+        }
+      }
+    }
+  ],
+  "approvedCount": 1,
+  "viewerApproved": true,
+  "state": "PENDING",
+  "decisionApproverIds": null,
+  "rejectionCode": null,
+  "signingManifestSha256": "53e0fb27eb72672807273ff1b350455e2b3de81d3be12a7e30af09c039e7481b"
+}

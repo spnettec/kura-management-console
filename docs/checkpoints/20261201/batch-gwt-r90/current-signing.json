@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "operationId": "68187e77-63c0-46f8-ae0c-ed1764df1c52",
+  "entries": [
+    {
+      "id": "r90-gateway",
+      "name": "R90 gateway",
+      "path": "requests/01.csr.pem",
+      "csrSha256": "fbe443a8cd9172649637d22d5aaafcab30b883436d9809acad28f0e06c549be1",
+      "publicKeySha256": "cef36aff2a34094c1d11e2dbd364507a23e157fea583fc3d0e996e53e258620e",
+      "renewal": {
+        "previousCertificateSha256": "2f6a3266c189b06397c5a6df2c50faa3fe0b03e7c8ecd7f9e766e67f630d9ef2",
+        "previousBindingGeneration": 1
+      }
+    },
+    {
+      "id": "r90-witness",
+      "name": "r90-witness",
+      "path": "requests/02.csr.pem",
+      "csrSha256": "064bd7a67e3fbba2305abcc1f04c656a03947bd82cdc4a32231a78fb47676927",
+      "publicKeySha256": "0d5f8f3151b826e20f2612e81a71d70c422b428afff3e86daebdbfcbd2318e0b",
+      "renewal": {
+        "previousCertificateSha256": "feab4a20fe0dd65d0dba2906778b7e1d66df20f561a61d30a95e707a6c4f0d35",
+        "previousBindingGeneration": 1
+      }
+    }
+  ],
+  "manifestSha256": "53e0fb27eb72672807273ff1b350455e2b3de81d3be12a7e30af09c039e7481b"
+}
