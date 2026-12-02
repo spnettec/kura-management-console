@@ -29,3 +29,5 @@ cargo build --release --locked --offline
 ```
 
 配对验收前核对 Agent 暂存记录、Debian 包中的源码清单和已安装 ELF 摘要。用独立 PostgreSQL 及真实 mTLS 流验证登记、心跳和实际任务返还。外部仓库发布需要由发行人员在正式门禁核定后执行。
+
+R174 已逐文件核对两版中心所用协议源流，并实证同一网关和数据库在中心先换、Agent 再换时的三组版本组合。协议文件相同的候选继续引用已登记归档和原发行提交。两部件运行制品各自保留实际 Git 与 SHA-256。[R174 联合换版](checkpoints/20261201/protocol-lineage-r174/README.md)
