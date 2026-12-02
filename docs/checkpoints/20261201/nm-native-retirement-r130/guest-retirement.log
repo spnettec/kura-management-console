@@ -1,0 +1,22 @@
+still running 1 Error: CONFLICT: fixed startup unit has not stopped
+wrong original token 1 Error: FORBIDDEN: original ownership actor and token required
+no retirement yet 1 Error: NOT_FOUND: original retirement receipt
+
+Caused by:
+    No such file or directory (os error 2)
+retirement-block-source {"sourceDigest": "2bf9a6650a3bee3007993e2d8dfbc0e6365606a6dac3f3c9a8228b51cadbf0d4", "writeEnabled": false}
+retirement-block-prepare {"candidateDigest": "d43840ff7a28608733e9a985f4122a458300db58713a482bbd2b8febaed30d4b", "operationId": "00161e4c-dddd-4ef7-b744-10799c2c240c", "state": "PREPARED", "writeEnabled": true}
+retirement-block-apply {"operationId": "00161e4c-dddd-4ef7-b744-10799c2c240c", "state": "WAIT_CONFIRM"}
+Physical 192.0.2.16 profile 8471875d-0c70-4674-b5e0-1cbb9121e83f checkpoints 1
+original active NetworkManager checkpoint 1 Error: CONFLICT: unresolved joint NM transaction
+Physical 192.0.2.16 profile 8471875d-0c70-4674-b5e0-1cbb9121e83f checkpoints 1
+retirement-block-rollback {"operationId": "00161e4c-dddd-4ef7-b744-10799c2c240c", "state": "ROLLED_BACK"}
+retirement-block-archive {}
+Physical 192.0.2.12 profile 8471875d-0c70-4674-b5e0-1cbb9121e83f checkpoints 0
+duplicate retirement 1 Error: FORBIDDEN: native ownership retired; query the original retirement
+fresh source no longer grants authority 1 Error: FORBIDDEN: native ownership retired; query the original retirement
+installed Core start admission 1 Error: FORBIDDEN: native ownership retired; query the original retirement
+Physical 192.0.2.12 profile 8471875d-0c70-4674-b5e0-1cbb9121e83f checkpoints 0
+Retirement {"kernelEffect": false, "operationId": "5721ad94-fcaa-44b6-98f9-001e6f173b94", "retirementSha256": "2363e231e46d8c2b4c1556be01e11649067469e8d67465e7eb2a4009582544ea", "schemaVersion": 1, "state": "RETIRED", "stoppedSource": {"cohortDigest": "229b10c9f8e98891173ca2f7c3c375fb13d567b1cde65f048d8776b0664df612", "kernelEffect": false, "operationId": "5721ad94-fcaa-44b6-98f9-001e6f173b94", "ownerGrant": false, "physicalEpoch": {"bootId": "c97777a3-ee5e-422a-bdb1-7156f2272a51", "namespaceDevice": 5, "namespaceInode": 4026531833}, "revision": 1, "runtimeSha256": "0877954459ae1e9cba013d537d60df42cda7761530af0e126c78e69ed1421b55", "schemaVersion": 1, "sourceDigest": "e64032cd6b55c5ba1ca45a91e962f06d15efd75b4e54288bfc6dff6e81f4ac40", "state": "STOPPED_SOURCE_VERIFIED"}, "unitActionsIssued": false}
+Systemd Core attempted start 0 exec-condition MainPID 0
+Original journals, fences, archived pending rollback, and actual NM and NAT retained

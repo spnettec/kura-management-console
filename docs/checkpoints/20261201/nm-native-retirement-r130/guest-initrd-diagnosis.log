@@ -1,0 +1,13 @@
+7c047632e587ec645617ab89875bcb2f765edff3785463bea66576f27c640962  /boot/initrd.img-7.0.0-44-generic
+d622b85ffbe5a6c01afe6d7d592e78653e124e82c0c2752c03268eea25c9cd03  /boot/.yofc-r130-initrd-7.0.0-44-generic
+7c047632e587ec645617ab89875bcb2f765edff3785463bea66576f27c640962  evidence/r130-cold/initrd-before-7.0.0-44-generic.img
+install_items+=" /etc/systemd/network/04-r130-lan.network /etc/systemd/network/04-r130-wan-a.network /etc/systemd/network/04-r130-wan-b.network "
+/etc/systemd/network/04-r130-lan.network bytes: 0
+/etc/systemd/network/04-r130-wan-a.network bytes: 0
+/etc/systemd/network/04-r130-wan-b.network bytes: 59
+dyn-netconf
+systemd-networkd
+rootfs-block
+131
+131
+disabled

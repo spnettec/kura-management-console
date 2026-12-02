@@ -1,0 +1,14 @@
++ set -euo pipefail
++ umask 077
++ b=<workspace>/.management-restart-20261201/nm-native-retirement-r130
+++ cat <workspace>/.management-restart-20261201/nm-native-retirement-r130/evidence/clone-after-restore.exit
++ test 0 = 0
++ test --resume-identified = --resume-identified
+++ cat <workspace>/.management-restart-20261201/nm-native-retirement-r130/evidence/verify-fresh-mac-and-key.exit
++ test 0 = 0
+++ prlctl list -o uuid --no-header
+++ xargs
+++ cat <workspace>/.management-restart-20261201/nm-native-retirement-r130/private/vm
++ test '{5c2c9416-e718-4cff-b56a-3aa2ca917140}' = '{5c2c9416-e718-4cff-b56a-3aa2ca917140}'
++ sshcmd=(bash "$b/control/ssh.sh" root)
++ bash <workspace>/.management-restart-20261201/nm-native-retirement-r130/control/ssh.sh root bash -ec 'test "$(hostname)" = yofc-nm-native-nat-r130-20261202; ! test -e /srv/yofc-r130/links.tsv; install -d -m700 /srv/yofc-r130'

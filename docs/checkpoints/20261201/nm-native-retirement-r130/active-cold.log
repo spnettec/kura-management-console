@@ -1,0 +1,39 @@
+/var/lib/kura-management-nm-writer/nm-ownership/5721ad94-fcaa-44b6-98f9-001e6f173b94.lease.json: OK
+/var/lib/kura-management-nm-writer/nm/nat-confirmed.json: OK
+/var/lib/kura-management-nm-writer/nm/history/3deef433-a9a2-4987-91ad-98ff5f489fa4.receipt.json: OK
+Id=kura-networking-shared-firewall-boot.service
+ActiveState=active
+MainPID=0
+Result=success
+ExecMainStartTimestampMonotonic=4958685
+
+Id=kura-management-nm-firewall-boot.service
+ActiveState=active
+MainPID=0
+Result=success
+ExecMainStartTimestampMonotonic=5772987
+
+Id=NetworkManager.service
+ActiveState=active
+MainPID=1194
+Result=success
+ExecMainStartTimestampMonotonic=6708755
+
+Id=kura-management-agent-v2.service
+ActiveState=active
+MainPID=1384
+Result=success
+ExecMainStartTimestampMonotonic=7655392
+
+Id=kura.service
+ActiveState=active
+MainPID=1920
+Result=success
+ExecMainStartTimestampMonotonic=8620000
+lan enp0s6 192.0.2.12/24
+wan enp0s7 198.51.100.10/24
+wan-b enp0s8 203.0.113.10/24
+original-networking-baseline PUBLISHED
+original RESTORED
+Same confirmed two-rule NAT policy restored
+REBOUND

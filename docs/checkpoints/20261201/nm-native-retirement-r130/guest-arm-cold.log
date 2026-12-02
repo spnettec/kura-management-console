@@ -1,0 +1,15 @@
+/boot/initrd.img-7.0.0-44-generic: OK
+/boot/.yofc-r130-initrd-7.0.0-44-generic: OK
+91ce4df194e6fbf2755a312692b56cec5738e9c78ee35b4a64a0f80056796bf8  /etc/systemd/network/04-r130-lan.network
+1103ed937eab9a4a3bac08eb6793cd05fcd2b20acd6be61b68bfd258a8c12b49  /etc/systemd/network/04-r130-wan-a.network
+8d5b906653f0983beae7454dfa44c69e39782fbfa22553d575cc6e67fc02d8fb  /etc/systemd/network/04-r130-wan-b.network
+d622b85ffbe5a6c01afe6d7d592e78653e124e82c0c2752c03268eea25c9cd03  /boot/initrd.img-7.0.0-44-generic
+Created symlink '/etc/systemd/system/NetworkManager.service.wants/kura-management-nm-firewall-boot.service' → '/usr/lib/systemd/system/kura-management-nm-firewall-boot.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/kura-management-agent-v2.service' → '/usr/lib/systemd/system/kura-management-agent-v2.service'.
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-management-nm-writer.socket' → '/usr/lib/systemd/system/kura-management-nm-writer.socket'.
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-management-nm-observer.socket' → '/usr/lib/systemd/system/kura-management-nm-observer.socket'.
+static
+enabled
+enabled
+enabled
+All three original scope files matched after unpacking archive hard links

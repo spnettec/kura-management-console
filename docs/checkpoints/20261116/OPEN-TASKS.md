@@ -1,3 +1,7 @@
+## 2026-12-02 R130 正式退役及同 Root 冷启
+
+R130 在独立 ARM64 网关验证正式退役。真实 NM 写入处于 WAIT_CONFIRM 时拒绝退役，沿原号回滚归档后退役成功。同 Root 冷启后 Core 启动受阻，Agent、NetworkManager、原 NAT 和退役回执均经实测。跨启动原生逆向及重新接管待核。补 #3、#5、#6、#12，完整 3/12。[R130](../20261201/nm-native-retirement-r130/README.md)
+
 ## 2026-12-02 R129 原接管的停机态来源只读实机验收
 
 Agent `b1b016a` 增加绑定原接管号和确认令牌的本机 Root `stopped-source`。ARM64 正式包沿 R128 原 Root 保留式升级，新冷启后实际停服完成两次一致的来源复核。已装 Agent 与 NetworkManager 持续运行，原围栏、内核 NAT、确认指针及历史回执保持。运行态、非 Root 和错误 ID/令牌均拒绝；合法 Core 原 FD9 重启与 broker 登记通过。正式退役与原号逆向仍待核。补 #3、#5、#6、#12，完整 3/12。[R129](../20261201/nm-native-stopped-r129/README.md)
