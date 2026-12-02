@@ -18,7 +18,12 @@ if python3 -B "$SCRIPT_DIR/gateway_status.py" "$E2E_ROOT/verify.txt"; then
     if [ -e "$E2E_ROOT/release-packages.txt" ] || [ -e "$E2E_ROOT/gw/${GW_ALL[0]}/enrollment.json" ]; then
         python3 -B "$SCRIPT_DIR/enrollment_evidence.py" cohort "$E2E_ROOT" || { record FAIL verify "逐机登记回执不匹配"; exit 1; }
     fi
-    record OK verify "${#GW_ALL[@]}/${#GW_ALL[@]} online + kuraAvailable"
+    image_detail=""
+    if [ -n "${GATEWAY_MANIFEST:-}" ] || [ -e "$E2E_ROOT/console-release.json" ]; then
+        image=$(python3 -B "$SCRIPT_DIR/console_release.py" "$E2E_ROOT" final docker-console-1) || { record FAIL verify "中心容器或镜像已变化"; exit 1; }
+        image_detail=" consoleImage=$image"
+    fi
+    record OK verify "${#GW_ALL[@]}/${#GW_ALL[@]} online + kuraAvailable$image_detail"
 else
     record FAIL verify "四台网关的身份或在线状态未通过核验"
     exit 1

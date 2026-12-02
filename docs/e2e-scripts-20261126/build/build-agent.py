@@ -11,16 +11,19 @@ Usage: python3 -B build-agent.py stage test build package
 """
 from pathlib import Path
 import datetime
+import fcntl
 import hashlib
 import io
 import json
+import os
 import shutil
 import subprocess as sp
 import sys
 import tarfile
 
-here = Path(__file__).resolve().parent
-hot = here.parents[1]
+layout = Path(os.environ.get("YOFC_AGENT_INPUT_LAYOUT", Path(__file__).resolve().parent))
+here = Path(os.environ.get("YOFC_AGENT_WORK_DIR", layout))
+hot = layout.parents[1]
 workspace = Path('/Users/heyoulin/iot-kura-develop/git')
 repo = workspace / 'kura-management-agent'
 revisions = dict(line.split()[:2] for line in (here.parent / 'source-revisions.txt').read_text().splitlines())
@@ -34,7 +37,8 @@ cache = hot.parent / 'configuration-capability-20261120/linux-agent-cargo'
 image = 'sha256:7cf1e580ef5539f03b58560753e8ab84c8c360960d99dff714004aa98f203977'
 packager = 'yofc-agent-packager:latest'
 tool = '/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin'
-exported, source, target, out = here / 'git', here / 'source', here / 'target', here / 'release'
+exported, source, out = here / 'git', here / 'source', here / 'release'
+target = Path(os.environ.get("YOFC_ARM64_AGENT_TARGET", here / 'target'))
 binary = target / 'release/yofc-management-agent'
 
 
@@ -78,8 +82,8 @@ def stage():
     assert read('git', '-C', str(repo), 'rev-parse', 'HEAD') == revision
     assert not read('git', '-C', str(repo), 'status', '--porcelain'), 'commit the merged tree first'
     assert sha(protocol['file']) == protocol['sha256'] and sha(core_loader) and bridge.is_file()
-    shutil.rmtree(exported, ignore_errors=True)
-    shutil.rmtree(source, ignore_errors=True)
+    if source.exists() or source.is_symlink():
+        raise FileExistsError(source)
     exported.mkdir()
     with tarfile.open(fileobj=io.BytesIO(sp.check_output(['git', '-C', str(repo), 'archive', revision]))) as archive:
         archive.extractall(exported, filter='data')
@@ -93,16 +97,15 @@ def test():
 
 
 def build():
-    target.mkdir(exist_ok=True)                # 编译缓存由 rebuild-all.sh 的清空步骤负责，这里不再删 target/release
+    target.mkdir(exist_ok=True)
     assert cargo('build', '--release', '--locked', '--offline', sandbox=True) == 0
 
 
 def package():
-    head = read('git', '-C', str(repo), 'rev-parse', 'HEAD')
+    head = revision
     stamp = datetime.datetime.fromtimestamp(int(read('git', '-C', str(repo), 'show', '-s', '--format=%ct', head)),
                                             datetime.timezone.utc).strftime('%Y%m%d%H%M%S')
     version = '0.1.0~cohort' + stamp + '.' + head[:7] + '-1'
-    shutil.rmtree(out, ignore_errors=True)
     out.mkdir()
     digest, bridge_digest, loader_digest = sha(binary), sha(bridge), sha(core_loader)
     code = logged(['docker', 'run', '--rm', '--network', 'none', '--platform', 'linux/arm64',
@@ -126,9 +129,11 @@ def package():
 
 
 if __name__ == '__main__':
-    status = 0
-    for action in sys.argv[1:]:
-        status = globals()[action]() or 0      # test 返回 cargo 的退出码，其余阶段失败时直接抛出
-        if status:
-            break                              # 某一阶段失败就停在这里，退出码不被后面的阶段覆盖
-    raise SystemExit(status)
+    target.mkdir(exist_ok=True)
+    # Keep the selected release binary paired with its source through Debian packaging.
+    with (target / '.yofc-build.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        for action in sys.argv[1:]:
+            status = globals()[action]() or 0
+            if status:
+                raise SystemExit(status)

@@ -17,6 +17,8 @@ bash 07-screenshots.sh        # 登录管理中心后截网关总览（需要 No
 python3 -B check-run.py "$E2E_ROOT" --manifest <release-manifest.json>   # 核对并留档：RESULT.md、scan.json
 ```
 
+完整部署可在清单中登记 `"console": {"image": "sha256:<64 位镜像 ID>", "revision": "<40 位 Git 提交>"}`。仅含六个网关包的清单通过 `E2E_CONSOLE_IMAGE` 选择本机候选镜像，默认读取本机 `yofc-management-console:latest`。候选镜像须含 `org.opencontainers.image.revision` 构建标签。生成方式见 [中心镜像构建入口](build/README.md)。00 在预检前固定镜像 ID 和标签，03 按 ID 启动 ARM64 中心，06 比较实际容器与镜像。check-run 离线核对三个回执，历史报告按原范围复核。
+
 六组件清单为 JSON，顶层字段为 `core`、`agent`、`networking`、`gwt`、`deployment`、`wires`。每项提供 `deb`、`sha256` 及构建提交的完整 `revision`。相对制品路径从清单所在目录解析。00 保存本轮清单和六份摘要，每台来宾先验证全部下载的摘要和 Debian 包名，再按 Agent、Core、Networking、GWT、Deployment、Wires 的顺序逐包安装。最终比对包内全部普通 JAR，以及 Agent 可执行文件和 runtime_setup.py 与实际安装字节。04 还要通过恢复服务 HTTPS 和后续启动门禁才能记录安装成功。
 
 归档程序对照起始清单、四台网关各自的安装步骤、六组件载荷回执和指定清单的构建提交。完整部署需要六组件清单。单独执行 04 复查两包安装时，沿用原来的 `CORE_DEB`、`AGENT_DEB` 输入并取消 `GATEWAY_MANIFEST`。历史两包部署的成果可按原范围复核。

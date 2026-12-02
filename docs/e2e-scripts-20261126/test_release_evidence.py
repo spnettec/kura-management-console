@@ -205,6 +205,34 @@ class ReleaseEvidenceTest(unittest.TestCase):
             text = ledger.read_text().replace(row[2] + '\tdone', row[2] + '\t' + row[3])
             ledger.write_text(text)
         check(0)
+        snapshot_path = self.root / "gateway-manifest.json"
+        snapshot_path.write_text(json.dumps({**manifest, "consoleEvidenceVersion": 1}))
+        check(1)  # A new-format snapshot always requires image receipts.
+        # Both terminal steps and the supplied manifest must match the observed image.
+        legacy_steps = ledger.read_text()
+        image = "sha256:" + "b" * 64
+        center = {"image": image, "revision": "d" * 40}
+        observed = {**center, "container": "a" * 64}
+        ledger.write_text(legacy_steps.replace("\tconsole\tdone", "\tconsole\tdone consoleImage=" + image)
+                          .replace("\tverify\tdone", "\tverify\tdone consoleImage=" + image))
+        manifest["console"] = center
+        file.write_text(json.dumps(manifest))
+        (self.root / "gateway-manifest.json").write_text(json.dumps(manifest))
+        for phase, value in (("release", center), ("started", observed), ("final", observed)):
+            (self.root / f"console-{phase}.json").write_text(json.dumps(value))
+        check(0)
+        manifest["console"] = {**center, "revision": "e" * 40}
+        file.write_text(json.dumps(manifest))
+        check(1)
+        manifest["console"] = center
+        file.write_text(json.dumps(manifest))
+        final = self.root / "console-final.json"
+        final.write_text(json.dumps({**observed, "container": "b" * 64}))
+        check(1)
+        final.unlink()
+        check(1)
+        final.write_text(json.dumps(observed))
+        check(0)
         pin.unlink()
         check(1)
         pin.write_text(' '.join(hashes) + '\n')

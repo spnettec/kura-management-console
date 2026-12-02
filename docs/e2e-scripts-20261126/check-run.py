@@ -13,6 +13,7 @@ import re
 import sys
 from pathlib import Path
 
+from console_release import audit as audit_console
 from stage_packages import PACKAGE_KEYS, manifest_hashes
 from enrollment_evidence import check_cohort
 from gateway_status import GATEWAYS, online_gateways
@@ -154,6 +155,16 @@ def main():
     if six_status:
         lines.append(f'- 六组件核对：{six_status}')
     lines.extend(f'- {message}' for message in six_errors)
+    console_error = None
+    try:
+        console_receipt = audit_console(run, steps, manifest)
+        if console_receipt:
+            lines.append(f"- 中心运行镜像与源码已核对：`{console_receipt['image']}` @ `{console_receipt['revision']}`")
+        else:
+            lines.append('- 本次归档缺少中心运行镜像回执。')
+    except (OSError, ValueError) as exc:
+        console_error = str(exc)
+        lines.append(f'- 中心镜像核验失败：{exc}')
     if require_enrollment:
         lines.append('- 方案 A 登记核对：' + ('未通过' if enrollment_errors else '四个独立 CSR、证书、绑定回执和在线身份均已核对'))
         lines.extend(f'- {message}' for message in enrollment_errors)
@@ -166,7 +177,7 @@ def main():
             if isinstance(item, dict) and all(isinstance(item.get(field), str) for field in ('deb','sha256','revision')):
                 lines.append(f"- {key}：`{Path(item['deb']).name}`  SHA-256 `{item['sha256']}`  源码 {item['revision'][:10]}")
         console = manifest.get('console')
-        if isinstance(console, dict) and 'image' in console and 'revision' in console:
+        if isinstance(console, dict) and all(isinstance(console.get(key), str) for key in ('image', 'revision')):
             lines.append(f"- 管理中心镜像：`{console['image']}`  源码 {console['revision'][:10]}")
     lines += ['', '## 步骤（steps.tsv 原文）', '', '| 时间 | 结果 | 步骤 | 说明 |', '|---|---|---|---|']
     lines += ['| ' + ' | '.join(row) + ' |' for row in steps]
@@ -180,7 +191,7 @@ def main():
     for hit in warns:
         print('  W', hit)
     print(f'wrote {run / "RESULT.md"}')
-    return 0 if not failed and not missing and not pair_errors and not six_errors and not enrollment_errors and len(online) == len(GATEWAYS) and passed_banner else 1
+    return 0 if not failed and not missing and not pair_errors and not six_errors and not console_error and not enrollment_errors and len(online) == len(GATEWAYS) and passed_banner else 1
 
 
 if __name__ == '__main__':

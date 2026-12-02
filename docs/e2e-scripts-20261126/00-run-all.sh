@@ -25,6 +25,7 @@ printf '%s %s\n' "$core_sha" "$agent_sha" > "$E2E_ROOT/release-pair.txt" || die 
 export GATEWAY_MANIFEST="$E2E_ROOT/gateway-manifest.json"
 printf '%s\n' "$E2E_RELEASE_HASHES" > "$E2E_ROOT/release-packages.txt" || die "无法记录六组件摘要"
 export E2E_RELEASE_HASHES
+python3 -B "$SCRIPT_DIR/console_release.py" "$E2E_ROOT" pin "$GATEWAY_MANIFEST" || die "中心发行镜像核对失败"
 step "YOFC Kura E2E 部署开始   $(date '+%Y-%m-%d %H:%M:%S')"
 note "E2E_ROOT = $E2E_ROOT"
 failed=""

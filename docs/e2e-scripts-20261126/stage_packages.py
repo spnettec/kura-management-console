@@ -74,6 +74,7 @@ if __name__ == "__main__":
             publish(source, packages, sha)
             manifest[key]['deb'] = str(source)
         if args.snapshot:
+            manifest['consoleEvidenceVersion'] = 1
             with args.snapshot.open('x') as out:
                 json.dump(manifest, out, indent=2)
                 out.write('\n')

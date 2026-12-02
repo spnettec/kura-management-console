@@ -5,7 +5,7 @@ services:
     build:
       context: ..
       dockerfile: docker/Dockerfile
-    image: yofc-management-console:latest
+    image: ${YOFC_CONSOLE_IMAGE:-yofc-management-console:latest}
     ports:
       - "18443:18443"
       - "18444:18444"
