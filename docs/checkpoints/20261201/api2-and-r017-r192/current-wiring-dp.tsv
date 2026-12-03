@@ -1,0 +1,46 @@
+WIRE	com.yofc.iot.yofc-iot-api-comp	org.eclipse.kura.channel	org.eclipse.kura.api	2.0.0
+WIRE	com.yofc.iot.yofc-iot-apps-abplc	org.eclipse.kura.channel	org.eclipse.kura.api	2.0.0
+WIRE	com.yofc.iot.yofc-iot-apps-abplc	org.eclipse.kura.driver	org.eclipse.kura.api	2.0.0
+WIRE	com.yofc.iot.yofc-iot-apps-comp	org.eclipse.kura.channel	org.eclipse.kura.api	2.0.0
+WIRE	com.yofc.iot.yofc-iot-apps-comp	org.eclipse.kura.driver	org.eclipse.kura.api	2.0.0
+WIRE	com.yofc.iot.yofc-iot-apps-opcuaserver	org.eclipse.kura.channel	org.eclipse.kura.api	2.0.0
+WIRE	com.yofc.iot.yofc-iot-apps-opcuaserver	org.eclipse.kura.driver	org.eclipse.kura.api	2.0.0
+WIRE	org.eclipse.kura.asset.cloudlet.provider	org.eclipse.kura.channel	org.eclipse.kura.api	2.0.0
+WIRE	org.eclipse.kura.asset.cloudlet.provider	org.eclipse.kura.message	org.eclipse.kura.api	2.0.0
+WIRE	org.eclipse.kura.asset.helper.provider	org.eclipse.kura.driver	org.eclipse.kura.api	2.0.0
+WIRE	org.eclipse.kura.asset.provider	org.eclipse.kura.channel	org.eclipse.kura.api	2.0.0
+WIRE	org.eclipse.kura.asset.provider	org.eclipse.kura.driver	org.eclipse.kura.api	2.0.0
+WIRE	org.eclipse.kura.camel	org.eclipse.kura.message	org.eclipse.kura.api	2.0.0
+WIRE	org.eclipse.kura.camel.xml	org.eclipse.kura.message	org.eclipse.kura.api	2.0.0
+WIRE	org.eclipse.kura.cloudconnection.eclipseiot.mqtt.provider	org.eclipse.kura.message	org.eclipse.kura.api	2.0.0
+WIRE	org.eclipse.kura.cloudconnection.kapua.mqtt.provider	org.eclipse.kura.message	org.eclipse.kura.api	2.0.0
+WIRE	org.eclipse.kura.cloudconnection.raw.mqtt.provider	org.eclipse.kura.message	org.eclipse.kura.api	2.0.0
+WIRE	org.eclipse.kura.cloudconnection.sparkplug.mqtt.provider	org.eclipse.kura.message	org.eclipse.kura.api	2.0.0
+WIRE	org.eclipse.kura.configuration.change.manager	org.eclipse.kura.message	org.eclipse.kura.api	2.0.0
+WIRE	org.eclipse.kura.core.certificates	org.eclipse.kura.message	org.eclipse.kura.api	2.0.0
+WIRE	org.eclipse.kura.core.comm	org.eclipse.kura.comm	org.eclipse.kura.api	2.0.0
+WIRE	org.eclipse.kura.core.configuration	org.eclipse.kura.message	org.eclipse.kura.api	2.0.0
+WIRE	org.eclipse.kura.core.deployment	org.eclipse.kura.message	org.eclipse.kura.api	2.0.0
+WIRE	org.eclipse.kura.core.inventory	org.eclipse.kura.message	org.eclipse.kura.api	2.0.0
+WIRE	org.eclipse.kura.driver.helper.provider	org.eclipse.kura.driver	org.eclipse.kura.api	2.0.0
+WIRE	org.eclipse.kura.driver.opcua.provider	org.eclipse.kura.channel	org.eclipse.kura.api	2.0.0
+WIRE	org.eclipse.kura.driver.opcua.provider	org.eclipse.kura.driver	org.eclipse.kura.api	2.0.0
+WIRE	org.eclipse.kura.json.marshaller.unmarshaller.provider	org.eclipse.kura.message	org.eclipse.kura.api	2.0.0
+WIRE	org.eclipse.kura.linux.position	org.eclipse.kura.comm	org.eclipse.kura.api	2.0.0
+WIRE	org.eclipse.kura.linux.position.spi	org.eclipse.kura.comm	org.eclipse.kura.api	2.0.0
+WIRE	org.eclipse.kura.misc.cloudcat	org.eclipse.kura.message	org.eclipse.kura.api	2.0.0
+WIRE	org.eclipse.kura.request.handler.jaxrs	org.eclipse.kura.message	org.eclipse.kura.api	2.0.0
+WIRE	org.eclipse.kura.rest.asset.provider	org.eclipse.kura.channel	org.eclipse.kura.api	2.0.0
+WIRE	org.eclipse.kura.rest.inventory.provider	org.eclipse.kura.message	org.eclipse.kura.api	2.0.0
+WIRE	org.eclipse.kura.rest.keystore.provider	org.eclipse.kura.message	org.eclipse.kura.api	2.0.0
+WIRE	org.eclipse.kura.rest.position.provider	org.eclipse.kura.message	org.eclipse.kura.api	2.0.0
+WIRE	org.eclipse.kura.rest.tamper.detection.provider	org.eclipse.kura.message	org.eclipse.kura.api	2.0.0
+WIRE	org.eclipse.kura.rest.wire.provider	org.eclipse.kura.driver	org.eclipse.kura.api	2.0.0
+WIRE	org.eclipse.kura.web2	org.eclipse.kura.channel	org.eclipse.kura.api	2.0.0
+WIRE	org.eclipse.kura.web2	org.eclipse.kura.driver	org.eclipse.kura.api	2.0.0
+WIRE	org.eclipse.kura.wire.component.provider	org.eclipse.kura.channel	org.eclipse.kura.api	2.0.0
+WIRE	org.eclipse.kura.wire.component.provider	org.eclipse.kura.driver	org.eclipse.kura.api	2.0.0
+WIRE	org.eclipse.kura.wire.component.provider	org.eclipse.kura.message	org.eclipse.kura.api	2.0.0
+PROBE org.eclipse.kura.driver.opcua.provider scale=9007199254740993 offset=-3
+PROBE org.eclipse.kura.wire.component.provider scale=9007199254740993 offset=-3
+PROBE position open=132 receive=257

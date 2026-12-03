@@ -1,0 +1,515 @@
+Compiled from "Channel.java"
+public class org.eclipse.kura.channel.Channel {
+  public org.eclipse.kura.channel.Channel(java.lang.String, org.eclipse.kura.channel.ChannelType, org.eclipse.kura.type.DataType, org.eclipse.kura.channel.ScaleOffsetType, java.lang.Number, java.lang.Number, java.util.Map<java.lang.String, java.lang.Object>);
+    descriptor: (Ljava/lang/String;Lorg/eclipse/kura/channel/ChannelType;Lorg/eclipse/kura/type/DataType;Lorg/eclipse/kura/channel/ScaleOffsetType;Ljava/lang/Number;Ljava/lang/Number;Ljava/util/Map;)V
+
+  public java.util.Map<java.lang.String, java.lang.Object> getConfiguration();
+    descriptor: ()Ljava/util/Map;
+
+  public java.lang.String getName();
+    descriptor: ()Ljava/lang/String;
+
+  public org.eclipse.kura.channel.ChannelType getType();
+    descriptor: ()Lorg/eclipse/kura/channel/ChannelType;
+
+  public org.eclipse.kura.type.DataType getValueType();
+    descriptor: ()Lorg/eclipse/kura/type/DataType;
+
+  public org.eclipse.kura.channel.ScaleOffsetType getScaleOffsetType();
+    descriptor: ()Lorg/eclipse/kura/channel/ScaleOffsetType;
+
+  public boolean isEnabled();
+    descriptor: ()Z
+
+  public java.lang.Number getValueScaleAsNumber();
+    descriptor: ()Ljava/lang/Number;
+
+  public java.lang.Number getValueOffsetAsNumber();
+    descriptor: ()Ljava/lang/Number;
+
+  public java.lang.String getUnit();
+    descriptor: ()Ljava/lang/String;
+
+  public void setName(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  public void setType(org.eclipse.kura.channel.ChannelType);
+    descriptor: (Lorg/eclipse/kura/channel/ChannelType;)V
+
+  public void setValueType(org.eclipse.kura.type.DataType);
+    descriptor: (Lorg/eclipse/kura/type/DataType;)V
+
+  public void setScaleOffsetType(org.eclipse.kura.channel.ScaleOffsetType);
+    descriptor: (Lorg/eclipse/kura/channel/ScaleOffsetType;)V
+
+  public void setEnabled(boolean);
+    descriptor: (Z)V
+
+  public void setScale(double);
+    descriptor: (D)V
+
+  public void setScale(java.lang.Number);
+    descriptor: (Ljava/lang/Number;)V
+
+  public void setOffset(double);
+    descriptor: (D)V
+
+  public void setOffset(java.lang.Number);
+    descriptor: (Ljava/lang/Number;)V
+
+  public void setUnit(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  public java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+
+  public org.eclipse.kura.channel.ChannelRecord createReadRecord();
+    descriptor: ()Lorg/eclipse/kura/channel/ChannelRecord;
+
+  public org.eclipse.kura.channel.ChannelRecord createWriteRecord(org.eclipse.kura.type.TypedValue<?>);
+    descriptor: (Lorg/eclipse/kura/type/TypedValue;)Lorg/eclipse/kura/channel/ChannelRecord;
+
+  public int hashCode();
+    descriptor: ()I
+
+  public boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+}
+Compiled from "CommURI.java"
+public class org.eclipse.kura.comm.CommURI {
+  public static final int DATABITS_5;
+    descriptor: I
+  public static final int DATABITS_6;
+    descriptor: I
+  public static final int DATABITS_7;
+    descriptor: I
+  public static final int DATABITS_8;
+    descriptor: I
+  public static final int PARITY_NONE;
+    descriptor: I
+  public static final int PARITY_ODD;
+    descriptor: I
+  public static final int PARITY_EVEN;
+    descriptor: I
+  public static final int PARITY_MARK;
+    descriptor: I
+  public static final int PARITY_SPACE;
+    descriptor: I
+  public static final int STOPBITS_1;
+    descriptor: I
+  public static final int STOPBITS_1_5;
+    descriptor: I
+  public static final int STOPBITS_2;
+    descriptor: I
+  public static final int FLOWCONTROL_NONE;
+    descriptor: I
+  public static final int FLOWCONTROL_RTSCTS_IN;
+    descriptor: I
+  public static final int FLOWCONTROL_RTSCTS_OUT;
+    descriptor: I
+  public static final int FLOWCONTROL_XONXOFF_IN;
+    descriptor: I
+  public static final int FLOWCONTROL_XONXOFF_OUT;
+    descriptor: I
+  public java.lang.String getPort();
+    descriptor: ()Ljava/lang/String;
+
+  public int getBaudRate();
+    descriptor: ()I
+
+  public int getDataBits();
+    descriptor: ()I
+
+  public int getStopBits();
+    descriptor: ()I
+
+  public int getParity();
+    descriptor: ()I
+
+  public int getFlowControl();
+    descriptor: ()I
+
+  public int getOpenTimeout();
+    descriptor: ()I
+
+  public int getReceiveTimeout();
+    descriptor: ()I
+
+  public java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+
+  public static org.eclipse.kura.comm.CommURI parseString(java.lang.String) throws java.net.URISyntaxException;
+    descriptor: (Ljava/lang/String;)Lorg/eclipse/kura/comm/CommURI;
+}
+Compiled from "CommURI.java"
+public class org.eclipse.kura.comm.CommURI$Builder {
+  public org.eclipse.kura.comm.CommURI$Builder(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  public org.eclipse.kura.comm.CommURI$Builder withBaudRate(int);
+    descriptor: (I)Lorg/eclipse/kura/comm/CommURI$Builder;
+
+  public org.eclipse.kura.comm.CommURI$Builder withDataBits(int);
+    descriptor: (I)Lorg/eclipse/kura/comm/CommURI$Builder;
+
+  public org.eclipse.kura.comm.CommURI$Builder withStopBits(int);
+    descriptor: (I)Lorg/eclipse/kura/comm/CommURI$Builder;
+
+  public org.eclipse.kura.comm.CommURI$Builder withParity(int);
+    descriptor: (I)Lorg/eclipse/kura/comm/CommURI$Builder;
+
+  public org.eclipse.kura.comm.CommURI$Builder withFlowControl(int);
+    descriptor: (I)Lorg/eclipse/kura/comm/CommURI$Builder;
+
+  public org.eclipse.kura.comm.CommURI$Builder withOpenTimeout(int);
+    descriptor: (I)Lorg/eclipse/kura/comm/CommURI$Builder;
+
+  public org.eclipse.kura.comm.CommURI$Builder withReceiveTimeout(int);
+    descriptor: (I)Lorg/eclipse/kura/comm/CommURI$Builder;
+
+  public org.eclipse.kura.comm.CommURI build();
+    descriptor: ()Lorg/eclipse/kura/comm/CommURI;
+}
+Compiled from "KuraBirthPayload.java"
+public class org.eclipse.kura.message.KuraBirthPayload extends org.eclipse.kura.message.KuraPayload {
+  public org.eclipse.kura.message.KuraBirthPayload();
+    descriptor: ()V
+
+  public java.lang.String getUptime();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getDisplayName();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getModelName();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getModelId();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getPartNumber();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getSerialNumber();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getFirmwareVersion();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getBiosVersion();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getCpuVersion();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getOs();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getOsVersion();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getJvmName();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getJvmVersion();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getJvmProfile();
+    descriptor: ()Ljava/lang/String;
+
+  public org.eclipse.kura.message.KuraBirthPayload$TamperStatus getTamperStatus();
+    descriptor: ()Lorg/eclipse/kura/message/KuraBirthPayload$TamperStatus;
+
+  public java.lang.String getApplicationFramework();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getApplicationFrameworkVersion();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getConnectionInterface();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getConnectionIp();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getAcceptEncoding();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getApplicationIdentifiers();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getAvailableProcessors();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getTotalMemory();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getOsArch();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getOsgiFramework();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getOsgiFrameworkVersion();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getModemImei();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getModemImsi();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getModemIccid();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getModemEid();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getModemRssi();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getModemFirmwareVersion();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getPayloadEncoding();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getJvmVendor();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getJdkVendorVersion();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+
+  public void addMetric(java.lang.String, java.lang.Object);
+    descriptor: (Ljava/lang/String;Ljava/lang/Object;)V
+}
+Compiled from "KuraDeviceProfile.java"
+public class org.eclipse.kura.message.KuraDeviceProfile {
+  public static final java.lang.String UPTIME_KEY;
+    descriptor: Ljava/lang/String;
+  public static final java.lang.String DISPLAY_NAME_KEY;
+    descriptor: Ljava/lang/String;
+  public static final java.lang.String MODEL_NAME_KEY;
+    descriptor: Ljava/lang/String;
+  public static final java.lang.String MODEL_ID_KEY;
+    descriptor: Ljava/lang/String;
+  public static final java.lang.String PART_NUMBER_KEY;
+    descriptor: Ljava/lang/String;
+  public static final java.lang.String SERIAL_NUMBER_KEY;
+    descriptor: Ljava/lang/String;
+  public static final java.lang.String AVAILABLE_PROCESSORS_KEY;
+    descriptor: Ljava/lang/String;
+  public static final java.lang.String TOTAL_MEMORY_KEY;
+    descriptor: Ljava/lang/String;
+  public static final java.lang.String FIRMWARE_VERSION_KEY;
+    descriptor: Ljava/lang/String;
+  public static final java.lang.String CPU_VERSION_KEY;
+    descriptor: Ljava/lang/String;
+  public static final java.lang.String BIOS_VERSION_KEY;
+    descriptor: Ljava/lang/String;
+  public static final java.lang.String OS_KEY;
+    descriptor: Ljava/lang/String;
+  public static final java.lang.String OS_VERSION_KEY;
+    descriptor: Ljava/lang/String;
+  public static final java.lang.String OS_ARCH_KEY;
+    descriptor: Ljava/lang/String;
+  public static final java.lang.String JVM_NAME_KEY;
+    descriptor: Ljava/lang/String;
+  public static final java.lang.String JVM_VERSION_KEY;
+    descriptor: Ljava/lang/String;
+  public static final java.lang.String JVM_PROFILE_KEY;
+    descriptor: Ljava/lang/String;
+  public static final java.lang.String KURA_VERSION_KEY;
+    descriptor: Ljava/lang/String;
+  public static final java.lang.String APPLICATION_FRAMEWORK_KEY;
+    descriptor: Ljava/lang/String;
+  public static final java.lang.String APPLICATION_FRAMEWORK_VERSION_KEY;
+    descriptor: Ljava/lang/String;
+  public static final java.lang.String OSGI_FRAMEWORK_KEY;
+    descriptor: Ljava/lang/String;
+  public static final java.lang.String OSGI_FRAMEWORK_VERSION_KEY;
+    descriptor: Ljava/lang/String;
+  public static final java.lang.String CONNECTION_INTERFACE_KEY;
+    descriptor: Ljava/lang/String;
+  public static final java.lang.String CONNECTION_IP_KEY;
+    descriptor: Ljava/lang/String;
+  public static final java.lang.String DEFAULT_APPLICATION_FRAMEWORK;
+    descriptor: Ljava/lang/String;
+  public static final java.lang.String JVM_VENDOR_KEY;
+    descriptor: Ljava/lang/String;
+  public static final java.lang.String JDK_VENDOR_VERSION_KEY;
+    descriptor: Ljava/lang/String;
+  public org.eclipse.kura.message.KuraDeviceProfile();
+    descriptor: ()V
+
+  public java.lang.String getUptime();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getDisplayName();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getModelName();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getModelId();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getPartNumber();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getSerialNumber();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getFirmwareVersion();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getBiosVersion();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getCpuVersion();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getOs();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getOsVersion();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getJvmName();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getJvmVersion();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getJvmProfile();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getApplicationFramework();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getApplicationFrameworkVersion();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getConnectionInterface();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getConnectionIp();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.Double getLatitude();
+    descriptor: ()Ljava/lang/Double;
+
+  public java.lang.Double getLongitude();
+    descriptor: ()Ljava/lang/Double;
+
+  public java.lang.Double getAltitude();
+    descriptor: ()Ljava/lang/Double;
+
+  public java.lang.String getJvmVendor();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getJdkVendorVersion();
+    descriptor: ()Ljava/lang/String;
+
+  public void setUptime(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  public void setDisplayName(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  public void setModelName(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  public void setModelId(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  public void setPartNumber(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  public void setSerialNumber(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  public void setFirmwareVersion(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  public void setBiosVersion(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  public void setCpuVersion(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  public void setOs(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  public void setOsVersion(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  public void setJvmName(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  public void setJvmVersion(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  public void setJvmProfile(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  public void setConnectionInterface(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  public void setConnectionIp(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  public void setLatitude(java.lang.Double);
+    descriptor: (Ljava/lang/Double;)V
+
+  public void setLongitude(java.lang.Double);
+    descriptor: (Ljava/lang/Double;)V
+
+  public void setAltitude(java.lang.Double);
+    descriptor: (Ljava/lang/Double;)V
+
+  public void setJvmVendor(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  public void setJdkVendorVersion(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  public java.lang.String getAvailableProcessors();
+    descriptor: ()Ljava/lang/String;
+
+  public void setAvailableProcessors(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  public void setApplicationFramework(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  public void setApplicationFrameworkVersion(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  public java.lang.String getTotalMemory();
+    descriptor: ()Ljava/lang/String;
+
+  public void setTotalMemory(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  public java.lang.String getOsArch();
+    descriptor: ()Ljava/lang/String;
+
+  public void setOsArch(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  public java.lang.String getOsgiFramework();
+    descriptor: ()Ljava/lang/String;
+
+  public void setOsgiFramework(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  public java.lang.String getOsgiFrameworkVersion();
+    descriptor: ()Ljava/lang/String;
+
+  public void setOsgiFrameworkVersion(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+}
