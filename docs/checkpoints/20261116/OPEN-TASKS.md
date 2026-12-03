@@ -1,3 +1,7 @@
+## 2026-12-04 R244 Core 解包后独立 PID 1 冷启与正式续配
+
+父项 #3/#12，关联 #6。当前 ARM64 配对在新 Root 正式解包后正常停机，19 件冷读相符。重启同容器得到新 PID 1 和 D-Bus，原 Root、Linux boot、签名记录保持，Main 为 0，Agent 自动启动且零重启。正式 postinst 在第一条用户态指令前被终止，dpkg 退出 1 进入 half-configured，原签名和 Agent 调用保持。同 Root 续配退出 0，原 Agent 接回合法 Main，VLAN 244 的 11 个字段、双栈报文、265 件安装载荷、16 件停机文件和两件正式历史通过。R244 正常停放，R190/R21/R229 保留。half-configured 独立冷启、较深中断、其余发行矩阵和四网关终验待验，完整 3/12。[R244](../20261201/core-agent-pid1-cold-r244/README.md)
+
 ## 2026-12-04 R241–R243 Core 换版期间 Agent 冷启动
 
 父项 #3/#12，关联 #6。R241 复现旧 Agent 在 Core unpacked 时的原 peer 拒绝，容器冷启 Root 设备号变化，现场保留。R242 实证 Networking 模板已随 Core 原数据暂存，首次候选仍缺模板。Agent 本地 `2c11ef4`、`7eb8f4a` 将正式启动限定在已核签的 Core 升级与原 peer 上。R243 正式 ARM64 同 Root 解包时原 Agent 保持，重新启动 Agent 后 Main 为 0、UDS 可用、自动重启为 0。正式续配后同一 Agent 接回 Main，原 VLAN UUID、双栈 802.1Q、11 个原字段、265 件实装载荷及 16 件冷读原件通过。三测试容器正常停放，R190/R21/R229 原身份保持。独立 PID 1 冷启与其余中断矩阵待验，完整 3/12。[R241–R243](../20261201/core-agent-cold-maintenance-r243/README.md)

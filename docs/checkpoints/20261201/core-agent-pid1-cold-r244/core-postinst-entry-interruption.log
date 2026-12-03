@@ -1,0 +1,34 @@
+/opt/eclipse/.kura-preserve/.capture.json: OK
+/var/lib/kura-key-service/maintenance.json: OK
+/opt/eclipse/kura/bin/gen_config_ini.sh: OK
+Postinst exec stop before userspace, dpkg: 400 postinst: 401 control SHA-256: 18c5e13bbf7b7460c3426cc14f91184ff36d4e230c7242c4f3357c871b4c09bc
+Setting up kura-core (6.0.0+api2~git20261203195107.3014285-1) ...
+dpkg: error processing package kura-core (--configure):
+ installed kura-core package post-installation script subprocess was killed by signal (Killed)
+Errors were encountered while processing:
+ kura-core
+
+dpkg exit 1 actual package state install ok half-configured
+/opt/eclipse/.kura-preserve/user/snapshots/snapshot_0.xml: OK
+/opt/eclipse/.kura-preserve/user/snapshots/snapshot_1796329079615.xml: OK
+/opt/eclipse/.kura-preserve/user/snapshots/snapshot_1796329079972.xml: OK
+/etc/kura-management-runtime/agent.json: OK
+/etc/kura-management-runtime/kura-peer.json: OK
+/etc/kura-management-runtime/enrollment-reader.json: OK
+/etc/kura-management-runtime/kura-remote-switch.json: OK
+/etc/kura-management-runtime/continuity.json: OK
+/var/lib/kura-management-agent-admin/initialization.json: OK
+/var/lib/kura-management-agent-admin/kura-peer-current.json: OK
+/var/lib/kura-management-agent-admin/material-current.json: OK
+/var/lib/kura-management-agent-admin/kura-remote-switch-current.json: OK
+/etc/NetworkManager/conf.d/90-r244-fixture.conf: OK
+/etc/kura/credentials/kura_encryption_key: OK
+/etc/kura/credentials/provisioned.json: OK
+/var/lib/kura-management-agent-runtime/remote-management.json: OK
+/opt/eclipse/.kura-preserve/.capture.json: OK
+/var/lib/kura-key-service/maintenance.json: OK
+/opt/eclipse/kura/bin/gen_config_ini.sh: OK
+MainPID=330
+NRestarts=0
+InvocationID=4a74f6e423484d5c87446cd46eef4689
+{"agentAvailable": true, "kuraAvailable": false, "uptimeSeconds": 62, "version": "0.1.0"}
