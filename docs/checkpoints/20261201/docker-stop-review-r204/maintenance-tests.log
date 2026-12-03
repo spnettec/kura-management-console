@@ -1,0 +1,131 @@
+.E.....EEEEEEEEEEEEE....
+======================================================================
+ERROR: test_explicit_stop_review_dispatches_once_and_preserves_original_signal (test_docker_maintenance.MaintenanceTests.test_explicit_stop_review_dispatches_once_and_preserves_original_signal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/srv/yofc-r204/test-packaging/test_docker_maintenance.py", line 163, in test_explicit_stop_review_dispatches_once_and_preserves_original_signal
+    with patch.object(self.control,'generation',return_value=record['oldGeneration']), +                patch.object(self.control,'managed_container',return_value=container), +                patch.object(self.control,'payload_file',return_value=('',json.dumps(fence).encode())), +                patch('docker_maintenance.subprocess.run',return_value=subprocess.CompletedProcess([],0)):
+                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: bad operand type for unary +: '_patch'
+
+======================================================================
+ERROR: test_stop_review_reads_private_original_fence_without_signaling_or_docker_mutation (test_docker_maintenance.MaintenanceTests.test_stop_review_reads_private_original_fence_without_signaling_or_docker_mutation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/srv/yofc-r204/test-packaging/test_docker_maintenance.py", line 180, in test_stop_review_reads_private_original_fence_without_signaling_or_docker_mutation
+    with patch.object(self.control,'generation',return_value=record['oldGeneration']), +                patch.object(self.control,'managed_container',return_value=container), +                patch.object(self.control,'payload_file',return_value=('',json.dumps(fence).encode())) as payload, +                patch.object(self.control,'signal_once') as send,patch.object(self.control,'mutate') as mutate:
+                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: bad operand type for unary +: '_patch'
+
+======================================================================
+ERROR: test_stop_review_rejects_changed_selection_and_fence (test_docker_maintenance.MaintenanceTests.test_stop_review_rejects_changed_selection_and_fence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/srv/yofc-r204/test-packaging/test_docker_maintenance.py", line 154, in test_stop_review_rejects_changed_selection_and_fence
+    with patch.object(self.control,'generation',return_value={'containerId':'c'*64}), +                patch.object(self.control,'managed_container') as managed:
+                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: bad operand type for unary +: '_patch'
+
+======================================================================
+ERROR: test_stop_review_rejects_legacy_missing_and_mismatched_original_proofs (test_docker_maintenance.MaintenanceTests.test_stop_review_rejects_legacy_missing_and_mismatched_original_proofs) (fault='legacy')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/srv/yofc-r204/test-packaging/test_docker_maintenance.py", line 132, in test_stop_review_rejects_legacy_missing_and_mismatched_original_proofs
+    with patch.object(self.control,'generation',return_value=record['oldGeneration']), +                        patch.object(self.control,'managed_container',return_value=container), +                        patch.object(self.control,'payload_file',return_value=('',json.dumps(fence).encode())), +                        patch.object(self.control,'mutate') as mutate:
+                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: bad operand type for unary +: '_patch'
+
+======================================================================
+ERROR: test_stop_review_rejects_legacy_missing_and_mismatched_original_proofs (test_docker_maintenance.MaintenanceTests.test_stop_review_rejects_legacy_missing_and_mismatched_original_proofs) (fault='missing-signal')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/srv/yofc-r204/test-packaging/test_docker_maintenance.py", line 132, in test_stop_review_rejects_legacy_missing_and_mismatched_original_proofs
+    with patch.object(self.control,'generation',return_value=record['oldGeneration']), +                        patch.object(self.control,'managed_container',return_value=container), +                        patch.object(self.control,'payload_file',return_value=('',json.dumps(fence).encode())), +                        patch.object(self.control,'mutate') as mutate:
+                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: bad operand type for unary +: '_patch'
+
+======================================================================
+ERROR: test_stop_review_rejects_legacy_missing_and_mismatched_original_proofs (test_docker_maintenance.MaintenanceTests.test_stop_review_rejects_legacy_missing_and_mismatched_original_proofs) (fault='different-process')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/srv/yofc-r204/test-packaging/test_docker_maintenance.py", line 132, in test_stop_review_rejects_legacy_missing_and_mismatched_original_proofs
+    with patch.object(self.control,'generation',return_value=record['oldGeneration']), +                        patch.object(self.control,'managed_container',return_value=container), +                        patch.object(self.control,'payload_file',return_value=('',json.dumps(fence).encode())), +                        patch.object(self.control,'mutate') as mutate:
+                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: bad operand type for unary +: '_patch'
+
+======================================================================
+ERROR: test_stop_review_rejects_legacy_missing_and_mismatched_original_proofs (test_docker_maintenance.MaintenanceTests.test_stop_review_rejects_legacy_missing_and_mismatched_original_proofs) (fault='later-stage')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/srv/yofc-r204/test-packaging/test_docker_maintenance.py", line 132, in test_stop_review_rejects_legacy_missing_and_mismatched_original_proofs
+    with patch.object(self.control,'generation',return_value=record['oldGeneration']), +                        patch.object(self.control,'managed_container',return_value=container), +                        patch.object(self.control,'payload_file',return_value=('',json.dumps(fence).encode())), +                        patch.object(self.control,'mutate') as mutate:
+                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: bad operand type for unary +: '_patch'
+
+======================================================================
+ERROR: test_stop_review_rejects_legacy_missing_and_mismatched_original_proofs (test_docker_maintenance.MaintenanceTests.test_stop_review_rejects_legacy_missing_and_mismatched_original_proofs) (fault='different-target')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/srv/yofc-r204/test-packaging/test_docker_maintenance.py", line 132, in test_stop_review_rejects_legacy_missing_and_mismatched_original_proofs
+    with patch.object(self.control,'generation',return_value=record['oldGeneration']), +                        patch.object(self.control,'managed_container',return_value=container), +                        patch.object(self.control,'payload_file',return_value=('',json.dumps(fence).encode())), +                        patch.object(self.control,'mutate') as mutate:
+                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: bad operand type for unary +: '_patch'
+
+======================================================================
+ERROR: test_stop_review_requires_original_normal_exit_and_restart_policy (test_docker_maintenance.MaintenanceTests.test_stop_review_requires_original_normal_exit_and_restart_policy) (change={'Running': True, 'Pid': 42})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/srv/yofc-r204/test-packaging/test_docker_maintenance.py", line 145, in test_stop_review_requires_original_normal_exit_and_restart_policy
+    with patch.object(self.control,'generation',return_value=record['oldGeneration']), +                        patch.object(self.control,'managed_container',return_value=container), +                        patch.object(self.control,'payload_file') as payload:
+                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: bad operand type for unary +: '_patch'
+
+======================================================================
+ERROR: test_stop_review_requires_original_normal_exit_and_restart_policy (test_docker_maintenance.MaintenanceTests.test_stop_review_requires_original_normal_exit_and_restart_policy) (change={'ExitCode': 1})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/srv/yofc-r204/test-packaging/test_docker_maintenance.py", line 145, in test_stop_review_requires_original_normal_exit_and_restart_policy
+    with patch.object(self.control,'generation',return_value=record['oldGeneration']), +                        patch.object(self.control,'managed_container',return_value=container), +                        patch.object(self.control,'payload_file') as payload:
+                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: bad operand type for unary +: '_patch'
+
+======================================================================
+ERROR: test_stop_review_requires_original_normal_exit_and_restart_policy (test_docker_maintenance.MaintenanceTests.test_stop_review_requires_original_normal_exit_and_restart_policy) (change={'OOMKilled': True})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/srv/yofc-r204/test-packaging/test_docker_maintenance.py", line 145, in test_stop_review_requires_original_normal_exit_and_restart_policy
+    with patch.object(self.control,'generation',return_value=record['oldGeneration']), +                        patch.object(self.control,'managed_container',return_value=container), +                        patch.object(self.control,'payload_file') as payload:
+                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: bad operand type for unary +: '_patch'
+
+======================================================================
+ERROR: test_stop_review_requires_original_normal_exit_and_restart_policy (test_docker_maintenance.MaintenanceTests.test_stop_review_requires_original_normal_exit_and_restart_policy) (change={'Restarting': True})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/srv/yofc-r204/test-packaging/test_docker_maintenance.py", line 145, in test_stop_review_requires_original_normal_exit_and_restart_policy
+    with patch.object(self.control,'generation',return_value=record['oldGeneration']), +                        patch.object(self.control,'managed_container',return_value=container), +                        patch.object(self.control,'payload_file') as payload:
+                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: bad operand type for unary +: '_patch'
+
+======================================================================
+ERROR: test_stop_review_requires_original_normal_exit_and_restart_policy (test_docker_maintenance.MaintenanceTests.test_stop_review_requires_original_normal_exit_and_restart_policy) (change={'StartedAt': '2026-12-03T02:00:00Z'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/srv/yofc-r204/test-packaging/test_docker_maintenance.py", line 145, in test_stop_review_requires_original_normal_exit_and_restart_policy
+    with patch.object(self.control,'generation',return_value=record['oldGeneration']), +                        patch.object(self.control,'managed_container',return_value=container), +                        patch.object(self.control,'payload_file') as payload:
+                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: bad operand type for unary +: '_patch'
+
+======================================================================
+ERROR: test_stop_review_requires_original_normal_exit_and_restart_policy (test_docker_maintenance.MaintenanceTests.test_stop_review_requires_original_normal_exit_and_restart_policy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/srv/yofc-r204/test-packaging/test_docker_maintenance.py", line 149, in test_stop_review_requires_original_normal_exit_and_restart_policy
+    with patch.object(self.control,'generation',return_value=record['oldGeneration']), +                patch.object(self.control,'managed_container',return_value=container):
+                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: bad operand type for unary +: '_patch'
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.010s
+
+FAILED (errors=14)

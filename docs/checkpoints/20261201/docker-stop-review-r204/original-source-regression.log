@@ -1,0 +1,14 @@
+E
+======================================================================
+ERROR: test_stop_target_is_captured_before_signal_dispatch (test_docker_maintenance.MaintenanceTests.test_stop_target_is_captured_before_signal_dispatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/srv/yofc-r204/before-test-packaging/test_docker_maintenance.py", line 153, in test_stop_target_is_captured_before_signal_dispatch
+    self.assertEqual(record['stopTarget'],expected)
+                     ~~~~~~^^^^^^^^^^^^^^
+KeyError: 'stopTarget'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (errors=1)

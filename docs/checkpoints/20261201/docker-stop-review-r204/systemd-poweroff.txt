@@ -1,0 +1,59 @@
+[  OK  ] Unmounted etc-hosts.mount - /etc/hosts.
+
+etc-hostname.mount: Deactivated successfully.
+
+[  OK  ] Unmounted etc-hostname.mount - /etc/hostname.
+
+etc-resolv.conf.mount: Deactivated successfully.
+
+[  OK  ] Unmounted etc-resolv.conf.mount - /etc/resolv.conf.
+
+run-lock.mount: Deactivated successfully.
+
+[  OK  ] Unmounted run-lock.mount - Legacy Locks Directory /run/lock.
+
+tmp.mount: Deactivated successfully.
+
+[  OK  ] Unmounted tmp.mount - Temporary Directory /tmp.
+
+[  OK  ] Stopped target local-fs-pre.target…Preparation for Local File Systems.
+
+[  OK  ] Stopped target swap.target - Swaps.
+
+[  OK  ] Reached target umount.target - Unmount All Filesystems.
+
+systemd-tmpfiles-setup-dev.service: Deactivated successfully.
+
+[  OK  ] Stopped systemd-tmpfiles-setup-dev…Create Static Device Nodes in /dev.
+
+systemd-sysusers.service: Deactivated successfully.
+
+[  OK  ] Stopped systemd-sysusers.service - Create System Users.
+
+systemd-remount-fs.service: Deactivated successfully.
+
+[  OK  ] Stopped systemd-remount-fs.service…mount Root and Kernel File Systems.
+
+systemd-tmpfiles-setup-dev-early.service: Deactivated successfully.
+
+[  OK  ] Stopped systemd-tmpfiles-setup-dev…ic Device Nodes in /dev gracefully.
+
+[  OK  ] Reached target shutdown.target - System Shutdown.
+
+[  OK  ] Reached target final.target - Late Shutdown Services.
+
+systemd-poweroff.service: Deactivated successfully.
+
+[  OK  ] Finished systemd-poweroff.service - System Power Off.
+
+[  OK  ] Reached target poweroff.target - System Power Off.
+
+Shutting down.
+
+Sending SIGTERM to remaining processes...
+
+Sending SIGKILL to remaining processes...
+
+All filesystems, swaps, loop devices, MD devices and DM devices detached.
+
+Powering off.

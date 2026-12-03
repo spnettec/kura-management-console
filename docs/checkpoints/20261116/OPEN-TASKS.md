@@ -1,3 +1,7 @@
+## 2026-12-03 R204 原停机核定与同号正式续启
+
+父项 #7，关联 #3、#8、#12。console 336d52d 增加有完整原进程、StartedAt、原信号和冻结文件证明时的固定 verify-stop 阶段，接通正式 CLI 与 Cockpit 双语入口。ARM64 正式安装器 33 项回归通过。新独占 Root 中先实测运行中核定拒绝且原记录不变，再在原进程正常退出后由新会话显式核定 UNKNOWN→STOPPED，同号正式续启 COMPLETE。原配置、证书、任务数据钥和 PostgreSQL 连续。R204 正常关机并冷读完成原件，旧 R203 UNKNOWN、R190 与 R21 原现场保持，完整 3/12。[R204 正式链](../20261201/docker-stop-review-r204/README.md)
+
 ## 2026-12-03 R203 停机观察超时与原号保护
 
 父项 #7，关联 #3、#8、#12。当前正式 ARM64 镜像与正式新安装器在独占 Debian 系统容器通过真实 Cockpit 部署和冻结。测试暂停原 Rust 进程调度后，正式 stop 阶段发送原 pidfd SIGINT，观察超时进入 UNKNOWN。恢复调度后原中心自行退出 0，新浏览器仍读原 UNKNOWN，原 stopReceipt 缺失、无新代和解除围栏。原配置、证书、任务数据钥和 PostgreSQL 连续。R203 正常关机后冷读原记录和冻结文件相符，R190/R21 保持。完整 3/12。[R203 正式回执](../20261201/docker-stop-r203/README.md)
