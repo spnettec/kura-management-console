@@ -1,3 +1,7 @@
+## 2026-12-03 R181 修复 Deployment 门禁期间的 Agent 冷启动
+
+父项 #3、#12，关联 #9。Agent 本地提交 `30d02f5`，Linux ARM64 99 项回归通过。采用正式 `native-nonroot-v1` 后继包在独立 Root 重现 Deployment 直接 purge 的半安装状态。同 Root 冷启时原门禁继续拒绝 Main，非 root Agent 已 active，真实本机 socket 可用。沿原 dpkg 状态完成 purge 和重装后合法 Main 恢复，Agent 保持冷启调用，原授权和 273 件实装载荷通过。完整仍 3/12。[R181](../20261201/deployment-agent-fence-r181/README.md)
+
 ## 2026-12-03 R180 Deployment 直接 purge、冷续接与 Agent 启动缺陷
 
 父项 #3、#12，关联 #9。真实 FileMove 作业完成后从已装态直接 purge，登记锁导致 postrm 退出 1，包半安装。原 Root 冷启保持正式 Main 断言，旧 Agent 冷启因该断言退出。按同 Root 原 Debian 状态续接，完成 purge 并保留重装，实际 Main、FileMove provider 和 15 份原件回读通过，旧 Agent 在完成 purge 后恢复。完整仍 3/12。[实装](../20261201/deployment-direct-purge-r180/README.md)

@@ -1,0 +1,37 @@
+/etc/machine-id: OK
+/opt/eclipse/kura-deployment-main-gate/transition.json: OK
+/etc/systemd/system-generators/kura-deployment-main-transition: OK
+/opt/eclipse/kura/framework/sibling-install-order: OK
+(Reading database ... 11584 files and directories currently installed.)
+Removing kura-deployment (2.0.0+api2~git20261201150354.411256d-1) ...
+Purging configuration files for kura-deployment (2.0.0+api2~git20261201150354.411256d-1) ...
+Selecting previously unselected package kura-deployment.
+(Reading database ... 11586 files and directories currently installed.)
+Preparing to unpack deployment.deb ...
+Unpacking kura-deployment (2.0.0+api2~git20261201150354.411256d-1) ...
+Processing triggers for kura-core (6.0.0+api2~git20261202230028.c9f6513-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Assertion failed on job for kura.service.
+Core start while guarded exit=1
+Setting up kura-deployment (2.0.0+api2~git20261201150354.411256d-1) ...
+Installing Kura Deployment addon...
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-filemove.socket' -> '/usr/lib/systemd/system/kura-filemove.socket'.
+Kura Deployment addon installation completed.
+Restored leased Java Main PID=1255
+active
+active
+MainPID=289
+NRestarts=0
+ActiveState=active
+InvocationID=cbb42448b7f04db6a8ab5970fbf2c931
+Uid:	996	996	996	996
+CapEff:	0000000000000000
+NoNewPrivs:	1
+/var/lib/kura-management-agent-admin/initialization.json: OK
+/var/lib/kura-management-agent-admin/kura-peer-current.json: OK
+/var/lib/kura-management-agent-admin/material-current.json: OK
+/var/lib/kura-management-agent-admin/kura-remote-switch-current.json: OK
+/var/lib/kura-management-agent-runtime/remote-management.json: OK
+/etc/kura-management-runtime/kura-peer.json: OK
+{"currentReadiness": "READY", "kuraUid": 993, "remoteEnabled": false, "replayed": false, "requestId": "99e0680a-2aaf-4a0b-8043-9cee1962d5f6", "schemaVersion": 1, "state": "APPLIED", "unitStarted": false}

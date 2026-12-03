@@ -1,0 +1,24 @@
+/etc/machine-id: OK
+Previous D-Bus {"type":"s","data":["0593216afe3a4c37b4c54a036b10b806"]}
+Current D-Bus {"type":"s","data":["c4eb8a51d64392fc1d1f3c5c6b10b854"]}
+/opt/eclipse/kura-deployment-main-gate/transition.json: OK
+/etc/systemd/system-generators/kura-deployment-main-transition: OK
+/opt/eclipse/kura/framework/sibling-install-order: OK
+Assertion failed on job for kura.service.
+Core start while guarded exit=1
+active
+active
+MainPID=289
+NRestarts=0
+ActiveState=active
+InvocationID=cbb42448b7f04db6a8ab5970fbf2c931
+Uid:	996	996	996	996
+CapEff:	0000000000000000
+NoNewPrivs:	1
+/var/lib/kura-management-agent-admin/initialization.json: OK
+/var/lib/kura-management-agent-admin/kura-peer-current.json: OK
+/var/lib/kura-management-agent-admin/material-current.json: OK
+/var/lib/kura-management-agent-admin/kura-remote-switch-current.json: OK
+/var/lib/kura-management-agent-runtime/remote-management.json: OK
+/etc/kura-management-runtime/kura-peer.json: OK
+{"currentReadiness": "READY", "kuraUid": 993, "remoteEnabled": false, "replayed": false, "requestId": "99e0680a-2aaf-4a0b-8043-9cee1962d5f6", "schemaVersion": 1, "state": "APPLIED", "unitStarted": false}

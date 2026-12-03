@@ -1,0 +1,17 @@
+/etc/machine-id: OK
+Running as unit: r181-registry-holder.service; invocation ID: a52f56bb30454d5683bc469b4a38c9a8
+(Reading database ... 11600 files and directories currently installed.)
+Removing kura-deployment (2.0.0+api2~git20261201150354.411256d-1) ...
+Removed '/etc/systemd/system/sockets.target.wants/kura-filemove.socket'.
+Kura deployment registry removal failed.
+dpkg: error processing package kura-deployment (--purge):
+ installed kura-deployment package post-removal script subprocess returned error exit status 1
+Processing triggers for kura-core (6.0.0+api2~git20261202230028.c9f6513-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Errors were encountered while processing:
+ kura-deployment
+Direct purge with locked registry exit=1
+Assertion failed on job for kura.service.
+Core start while guarded exit=1
+{"action": "remove", "anchor": ".kura-deployment-f82a41f6524747678aa0c863fe647955", "device": 240, "inode": 12191065, "root": "240:12189138:02fc9f06d420638fce837d6a10162facffe54db4b8f2d79071fed2dbc4fe7a93", "schema": 3, "sha256": "8f834375abf1306688ef0373dccd057800c1fd0aac60f5ad1a63d87839fe2da0"}
