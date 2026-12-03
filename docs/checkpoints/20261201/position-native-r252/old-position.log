@@ -1,0 +1,12 @@
+main=4098
+bundle=org.osgi.util.position state=4 version=1.0.1.201505202026 location=initial@reference:file:../kura/plugins/2/org.osgi.util.position-1.0.1.jar
+bundle=com.eurotech.gpsd4java state=4 version=1.0.0 location=initial@reference:file:../kura/siblings/position/3/gpsd4java-1.0.0.jar
+bundle=org.eclipse.kura.linux.position.spi state=32 version=1.0.0.202612010833 location=initial@reference:file:../kura/siblings/position/3/org.eclipse.kura.linux.position.spi-1.0.0-SNAPSHOT.jar
+bundle=org.eclipse.kura.linux.position state=32 version=2.0.0.202612010833 location=initial@reference:file:../kura/siblings/position/4s/org.eclipse.kura.linux.position-2.0.0-SNAPSHOT.jar
+bundle=org.eclipse.kura.rest.position.provider state=32 version=2.0.0.202612010833 location=initial@reference:file:../kura/siblings/position/4s/org.eclipse.kura.rest.position.provider-2.0.0-SNAPSHOT.jar
+provider=org.eclipse.kura.linux.position.gpsd.GpsdPositionProvider positionApi=3.0.0.20261203204727 sha256=789eb0e1ca6b354b2a03557802325f474546b902aea4fa5fdaa1e4f0d2e75bbc location=initial@reference:file:../kura/siblings/position/4s/org.eclipse.kura.linux.position-2.0.0-SNAPSHOT.jar
+locked=true
+latitude=37.3875
+longitude=-122.045833333
+utc=2026-12-03T21:16:21.250
+complete=true

@@ -1,0 +1,57 @@
+MainPID=673
+NRestarts=0
+Id=kura.service
+LoadState=loaded
+ActiveState=active
+UnitFileState=enabled
+InvocationID=2b778ae16d1a4c49863507654152bd26
+
+MainPID=161
+NRestarts=0
+Id=kura-key-recovery.service
+LoadState=loaded
+ActiveState=active
+UnitFileState=enabled
+InvocationID=52da3756f6114b6a8553e43044878f38
+
+MainPID=668
+NRestarts=0
+Id=kura-management-agent-v2.service
+LoadState=loaded
+ActiveState=active
+UnitFileState=enabled
+InvocationID=4d24cbd516714715a8bf8694638822a3
+unpacked 2.0.0+api2~git20261203211353.9a6c0ea-1
+/opt/eclipse/kura/data 1048735:13240187 993:990 700
+/opt/eclipse/kura/user/snapshots 1048735:13239645 993:990 700
+19dd96430bf2d5b577c38c9babb94bb78c26eb5eb7f3f3180fa744c5077708c4  /opt/eclipse/kura/user/snapshots/snapshot_0.xml
+91b810809e255eb6ca1f59997a3fdd637e18fbf3ec3a5f1ee0706027ed4dcc56  /opt/eclipse/kura/user/snapshots/snapshot_1796332578851.xml
+/opt/eclipse/kura/data 1048735:13240187 993:990 700
+/opt/eclipse/kura/user/snapshots 1048735:13239645 993:990 700
+19dd96430bf2d5b577c38c9babb94bb78c26eb5eb7f3f3180fa744c5077708c4  /opt/eclipse/kura/user/snapshots/snapshot_0.xml
+91b810809e255eb6ca1f59997a3fdd637e18fbf3ec3a5f1ee0706027ed4dcc56  /opt/eclipse/kura/user/snapshots/snapshot_1796332578851.xml
+[558538.465670] yofc-position-native-r252-20261204 yofc-management-agent[2727]: 2026-12-03T21:13:58.297726Z  INFO yofc_management_agent: agent local control ready socket=/run/kura-management-agent-runtime/control.sock
+[558538.529722] yofc-position-native-r252-20261204 python3[2762]: Kura su PAM policy check-installed accepted.
+[558538.961456] yofc-position-native-r252-20261204 sh[2803]: [gen_config_ini] duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+[558637.814401] yofc-position-native-r252-20261204 yofc-management-agent[2727]: 2026-12-03T21:15:37.646353Z  WARN yofc_management_agent::local: local control peer rejected error=unexpected end of file
+[558640.250046] yofc-position-native-r252-20261204 python3[3747]: Kura su PAM policy check-installed accepted.
+[558640.691642] yofc-position-native-r252-20261204 sh[3788]: [gen_config_ini] duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+[558721.887465] yofc-position-native-r252-20261204 yofc-management-agent[2727]: 2026-12-03T21:17:01.719491Z  WARN yofc_management_agent::local: local control peer rejected error=unexpected end of file
+[558754.941484] yofc-position-native-r252-20261204 python3[256]: Kura su PAM policy check-installed accepted.
+[558755.462543] yofc-position-native-r252-20261204 sh[333]: [gen_config_ini] duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+[558755.769344] yofc-position-native-r252-20261204 yofc-management-agent[668]: 2026-12-03T21:17:35.601361Z  INFO yofc_management_agent: agent local control ready socket=/run/kura-management-agent-runtime/control.sock
+2026-12-03 21:15:39 status triggers-awaited kura-position:all 2.0.0+api2~git20261201190858.9a6c0ea-1
+2026-12-03 21:15:39 trigproc kura-core:arm64 6.0.0+api2~git20261203204759.195823b-1 <none>
+2026-12-03 21:15:39 status half-configured kura-core:arm64 6.0.0+api2~git20261203204759.195823b-1
+2026-12-03 21:15:39 status installed kura-position:all 2.0.0+api2~git20261201190858.9a6c0ea-1
+2026-12-03 21:15:39 status installed kura-core:arm64 6.0.0+api2~git20261203204759.195823b-1
+2026-12-03 21:17:03 startup archives unpack
+2026-12-03 21:17:03 upgrade kura-position:all 2.0.0+api2~git20261201190858.9a6c0ea-1 2.0.0+api2~git20261203211353.9a6c0ea-1
+2026-12-03 21:17:03 status half-configured kura-position:all 2.0.0+api2~git20261201190858.9a6c0ea-1
+2026-12-03 21:17:03 status unpacked kura-position:all 2.0.0+api2~git20261201190858.9a6c0ea-1
+2026-12-03 21:17:03 status half-installed kura-position:all 2.0.0+api2~git20261201190858.9a6c0ea-1
+2026-12-03 21:17:03 status triggers-pending kura-core:arm64 6.0.0+api2~git20261203204759.195823b-1
+2026-12-03 21:17:03 status unpacked kura-position:all 2.0.0+api2~git20261203211353.9a6c0ea-1
+2026-12-03 21:17:03 trigproc kura-core:arm64 6.0.0+api2~git20261203204759.195823b-1 <none>
+2026-12-03 21:17:03 status half-configured kura-core:arm64 6.0.0+api2~git20261203204759.195823b-1
+2026-12-03 21:17:03 status installed kura-core:arm64 6.0.0+api2~git20261203204759.195823b-1

@@ -1,0 +1,7 @@
+/usr/sbin/gpsd: 3.25 (revision 3.25)
+Running as unit: r252-gps.service; invocation ID: e5c1125aed2444ed909c066a34979101
+active
+Dec 03 21:15:07 yofc-position-native-r252-20261204 python3[3533]: phase=initial gpsd_pid=3535 serial=/dev/pts/1
+LISTEN 0      5          127.0.0.1:12947      0.0.0.0:*    users:(("gpsd",pid=3535,fd=4))
+LISTEN 0      5              [::1]:12947         [::]:*    users:(("gpsd",pid=3535,fd=5))
+{"class": "TPV", "mode": 2, "lat": 37.3875, "lon": -122.045833333, "time": "2026-12-03T21:15:12.250Z"}

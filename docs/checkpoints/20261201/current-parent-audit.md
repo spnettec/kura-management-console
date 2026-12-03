@@ -239,3 +239,5 @@ R210 在新独立 Debian ARM64 systemd 容器结算 Wires 直接 purge 登记锁
 R211/R212 补父项 #3/#7/#12。正式 SystemUpdate 跨 Deployment purge、同 Root 冷启、原包重装和 Verifier 续接通过。候选修复正式 MQTT 原作业结果查询，新 Root 实装验收通过。原 R211 复机设备号变化的候选复验保持缺口。完整 3/12。[证据](system-update-result-r212/README.md)
 
 R213/R214 验证当前 Core/Agent 的本机发布拒绝、两次正式发布与多 provider、加密快照双侧重包。R213 原 sender INTAKE 保留，R214 关机核对 24 份现用及归档记录。完整 3/12。[原件](cohort-rewrap-r214/README.md)
+
+R252 核定 Position 在当前 Core/Agent 配对下跨同 Root 冷配、独立 purge 和保留重装，实际 GPSD 三组定位及失锁、两份原快照和常驻 Agent 通过。发现 dpkg 仍为 unpacked 时 Main 冷启加载后继 Position，作为 #3/#12 当前发行门禁待修。完整 3/12。[R252](position-native-r252/README.md)

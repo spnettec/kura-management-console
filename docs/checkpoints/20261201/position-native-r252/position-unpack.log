@@ -1,0 +1,38 @@
+MainPID=2727
+InvocationID=fd04f3697caa48608e27bb9ceb20cf5e
+/opt/eclipse/kura/data 1048735:13240187 993:990 700
+/opt/eclipse/kura/user/snapshots 1048735:13239645 993:990 700
+19dd96430bf2d5b577c38c9babb94bb78c26eb5eb7f3f3180fa744c5077708c4  /opt/eclipse/kura/user/snapshots/snapshot_0.xml
+91b810809e255eb6ca1f59997a3fdd637e18fbf3ec3a5f1ee0706027ed4dcc56  /opt/eclipse/kura/user/snapshots/snapshot_1796332578851.xml
+1c7c5508f6ec03e9fdf3e1d7dcc4573ae4ccaf447224b6550501c9ccf22ce7ba  /opt/eclipse/kura/framework/sibling-install-order
+networking
+management-ui
+deployment
+wires
+position
+(Reading database ... 11596 files and directories currently installed.)
+Preparing to unpack position-successor.deb ...
+Unpacking kura-position (2.0.0+api2~git20261203211353.9a6c0ea-1) over (2.0.0+api2~git20261201190858.9a6c0ea-1) ...
+Processing triggers for kura-core (6.0.0+api2~git20261203204759.195823b-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+jar=org.eclipse.kura.linux.position.spi-1.0.0-SNAPSHOT.jar sha256=d5c16d4d414f72498a8da3331df0a294b2c376cd08b0bec0dd76ab9c1f1e8ff4
+Bundle-SymbolicName: org.eclipse.kura.linux.position.spi
+Bundle-Version: 1.0.0.20261203204727
+Import-Package: org.eclipse.kura.comm;version="[2.0,3.0)",org.eclipse.kura.position;version="[2.0,3.0)",org.osgi.util.position;version="1.0.1"
+jar=org.eclipse.kura.linux.position-2.0.0-SNAPSHOT.jar sha256=fd821ea530637c9ced66a1dabcd6295a35e31fca58b449b2b98b9be99d36fe4b
+Bundle-SymbolicName: org.eclipse.kura.linux.position;singleton:=true
+Bundle-Version: 2.0.0.202612032113
+Import-Package: de.taimos.gpsd4java.api;version="[1.0,2.0)",de.taimos.gpsd4java.backend;version="[1.0,2.0)",de.taimos.gpsd4java.types;version="[1.0,2.0)",de.taimos.gpsd4java.types.subframes;version="[1.0,2.0)",org.eclipse.kura.comm;version="[2.0,3.0)",org.eclipse.kura.configuration;version="[1.1,3.0)",org.eclipse.kura.linux.position.options;version="[1.0,2.0)",org.eclipse.kura.linux.position.provider;version="[1.1,2.0)",org.eclipse.kura.position;version="[2.0,3.0)",org.eclipse.kura.usb;version="[2.0,3.0)",org.osgi.service.condition;version="[1.0,2.0)",org.osgi.service.event;version="1.3.0",org.osgi.util.measurement;version="1.0.1",org.osgi.util.position;version="1.0.1",org.slf4j;version="[1.7.0,3)",org.eclipse.kura;version="[1.0,2.0)",org.eclipse.kura.net.modem;version="[2.0,3.0)",org.osgi.framework,org.osgi.service.component;version="1.2.0"
+provider-class=789eb0e1ca6b354b2a03557802325f474546b902aea4fa5fdaa1e4f0d2e75bbc
+jar=org.eclipse.kura.rest.position.provider-2.0.0-SNAPSHOT.jar sha256=63a5d100ece2a44f554dbecbff8a3ac12af5fb92125f440c73f2bf139e1e9905
+Bundle-SymbolicName: org.eclipse.kura.rest.position.provider;singleton:=true
+Bundle-Version: 2.0.0.202612032113
+Import-Package: jakarta.annotation.security;version="2.1.1",jakarta.ws.rs;version="3.1.0",org.eclipse.kura;version="[1.3,2.0)",org.eclipse.kura.cloudconnection.request;version="[1.0,2.0)",org.eclipse.kura.position;version="[2.0,3.0)",org.eclipse.kura.request.handler.jaxrs;version="[2.0,3.0)",org.osgi.service.useradmin;version="1.1.0";resolution:=optional,org.osgi.util.measurement;version="1.0.1",org.osgi.util.position;version="1.0.1",org.slf4j;version="[1.7,3)",jakarta.ws.rs.core;version="3.1.0",org.apache.commons.io;version="2.11.0",org.eclipse.kura.cloudconnection.message;version="[1.0,2.0)",org.eclipse.kura.crypto;version="[2.0,3.0)",org.eclipse.kura.message;version="[2.0,3.0)",org.eclipse.kura.request.handler.jaxrs.annotation;version="[1.0,2.0)",org.osgi.framework;version="1.8.0",org.osgi.service.cm;version="1.6.0",org.osgi.service.component;version="1.2.0",org.osgi.service.event;version="1.3.0"
+jar=gpsd4java-1.0.0.jar sha256=d15811972d43e76db00ad80f00ad7eec27ab37341e102d1334f2280a53aae035
+Bundle-SymbolicName: com.eurotech.gpsd4java
+Bundle-Version: 1.0.0
+Import-Package: com.google.gson;version="[2.7,3)",org.slf4j;version="[1.7,2)"
+position-jar-count=4
+Root still unpacked, original snapshots match; Main stopped, same live Agent
+0a772a86-c508-404d-8e6a-5f2abbf021ce
