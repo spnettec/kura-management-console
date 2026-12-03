@@ -1,0 +1,108 @@
+cargo 1.95.0 (f2d3ce0bd 2026-03-21)
+rustc 1.95.0 (59807616e 2026-04-14)
+096c4214addc145c9b86070230640e67348c6ff0a90364e508bf80adb6a28add  source-manifest.json
+55d18528083ba60bb3e5aaa6030e53c923133e49db1a305004ad2ecc6eb03f6b  /bridge.jar
+   Compiling kura-firewall-policy v0.1.17 (/source/crates/firewall-policy)
+   Compiling yofc-management-agent v0.1.0 (/source)
+    Finished `release` profile [optimized] target(s) in 1m 55s
+     Running unittests src/main.rs (/target/release/deps/yofc_management_agent-4c1e5d9cfc48e42f)
+
+running 20 tests
+test runtime_identity::tests::configuration_write_policy_requires_the_verified_initialization ... ok
+test runtime_identity::tests::explicit_profile_refuses_root_wrong_identity_paths_and_broad_authority ... ok
+test runtime_identity::tests::capabilities_and_additional_groups_do_not_hide_behind_nonroot_uid ... ok
+test runtime_identity::tests::kura_remote_switch_permission_is_a_separate_root_grant_and_never_an_on_decision ... ok
+test runtime_identity::tests::local_kura_grant_binds_exact_nonroot_peer_identity_and_source ... ok
+test runtime_identity::tests::material_capability_is_fixed_readonly_and_cannot_enable_a_channel_or_change_roles ... ok
+test runtime_identity::tests::material_json_and_native_env_cannot_supply_an_unsealed_capability ... ok
+test runtime_identity::tests::local_kura_grant_json_rejects_duplicate_unknown_or_noninteger_authority ... ok
+test runtime_identity::tests::missing_or_contradictory_root_remote_switch_grant_never_falls_back_to_an_env_flag ... ok
+test runtime_identity::tests::networking_peer_requires_its_own_versioned_drop_in_evidence ... ok
+test runtime_identity::tests::remote_switch_json_rejects_extra_duplicate_boolean_and_noninteger_authority ... ok
+test runtime_identity::tests::unavailable_brokers_never_turn_into_ambient_root_backends ... ok
+test runtime_identity::tests::networking_removal_proof_is_bound_to_the_exact_native_start ... ok
+test runtime_identity::transport::tests::cross_hostname_requires_the_new_root_profile_and_keeps_the_registered_binding ... ok
+test runtime_identity::transport::tests::a_replacement_can_return_to_the_registered_port_without_changing_identity ... ok
+test runtime_identity::transport::tests::explicit_root_port_configuration_retains_gateway_identity_and_never_enables_a_channel ... ok
+test runtime_identity::transport::tests::independently_validated_renewal_retains_only_the_same_gateway_and_center_route ... ok
+test runtime_identity::transport::tests::malformed_or_foreign_transport_address_never_becomes_a_fallback ... ok
+test runtime_identity::transport::tests::root_configuration_cannot_follow_a_different_installation_or_role ... ok
+test runtime_identity::transport::tests::transport_json_rejects_extra_duplicate_boolean_or_noninteger_authority ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 879 filtered out; finished in 0.00s
+
+   Compiling yofc-management-agent v0.1.0 (/source)
+    Finished `release` profile [optimized] target(s) in 1m 05s
+/artifacts/yofc-management-agent-arm64: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=e1187631074441b64fa9bd8d3d6498ec3ad04fc6, for GNU/Linux 3.7.0, not stripped
+dpkg-deb: building package 'kura-management-agent' in '/artifacts/agent-deb/kura-management-agent_0.1.0~r239.4a2a099-1_arm64.deb'.
+{
+  "package": "/artifacts/agent-deb/kura-management-agent_0.1.0~r239.4a2a099-1_arm64.deb",
+  "sha256": "941726b5b87366ac76a6678fd464105fcbf572b40555fb5820f169fe0151066d",
+  "binarySha256": "dcfe5c3855deee237211caefbf9f5ee877e715e933b4284dc5e406caf00a8cc4",
+  "architecture": "arm64",
+  "maximumGlibc": "2.34",
+  "sourceManifestSha256": "096c4214addc145c9b86070230640e67348c6ff0a90364e508bf80adb6a28add",
+  "javaBridge": {
+    "symbolicName": "org.eclipse.kura.management.bridge",
+    "version": "1.0.0.202612020942",
+    "sha256": "55d18528083ba60bb3e5aaa6030e53c923133e49db1a305004ad2ecc6eb03f6b",
+    "path": "/usr/share/kura-management-agent/java/org.eclipse.kura.management.bridge.jar",
+    "coreLoaderProtocol": 1,
+    "coreLoaderSha256": "547a54ef690cb38f4895bfd659883c32a0003addb53bd633a236daffc706b033"
+  },
+  "enrollmentReader": {
+    "schemaVersion": 1,
+    "protocolVersion": 1,
+    "user": "kurad",
+    "socket": "/run/kura-management-enrollment-reader.sock",
+    "sourceRoot": "/opt/eclipse/kura/data/management-enrollment",
+    "files": {
+      "/usr/lib/kura-management-agent/enrollment_reader.py": "a263cd6c7df865956e657eac0a3e93a13dd15724d75aa5ebefcfe9b97573a506",
+      "/usr/lib/systemd/system/kura-management-enrollment-reader.socket": "da8c9d50f047b224d03be59ef1cd9d5ec580e3fb12c8f41044ed6934fb86f3ad",
+      "/usr/lib/systemd/system/kura-management-enrollment-reader@.service": "722b2eb5f6e5c2e2a7693f5d933c82e59bad1bcab366fc4c896c4e6530a3b120"
+    }
+  },
+  "runtimeProfile": "native-nonroot-v1",
+  "nativeProfile": {
+    "schemaVersion": 1,
+    "profile": "native-nonroot-v1",
+    "files": {
+      "/usr/lib/kura-management-agent/enrollment_reader.py": "a263cd6c7df865956e657eac0a3e93a13dd15724d75aa5ebefcfe9b97573a506",
+      "/usr/lib/systemd/system/kura-management-enrollment-reader.socket": "da8c9d50f047b224d03be59ef1cd9d5ec580e3fb12c8f41044ed6934fb86f3ad",
+      "/usr/lib/systemd/system/kura-management-enrollment-reader@.service": "722b2eb5f6e5c2e2a7693f5d933c82e59bad1bcab366fc4c896c4e6530a3b120",
+      "/usr/lib/kura-management-agent/runtime_setup.py": "28aa22fbffd655644ad20dfa2e469977b97f5cf2326cb0eeb49c407f7ab0160b",
+      "/usr/lib/kura-management-agent/enrollment_relay.py": "a59d6901d9c5eefa35223079283bd73866cee64fca3ce549cfbd1282161b85d8",
+      "/usr/lib/systemd/system/kura-management-agent-v2.service": "1292acb990bb33332a478e8ac48dcf1a7cf4efbb6b43bbb45e424fb6475363dc",
+      "/usr/lib/systemd/system/kura-management-agent-enrollment.socket": "fcef15c7eedf450ada15343f803b4519536f7ae7b6e505010a79288878bda4a0",
+      "/usr/lib/systemd/system/kura-management-agent-enrollment@.service": "3794c366580e12d985e41edf3af191d86f404d51fdd2b00ae31f707cf49b46db",
+      "/usr/lib/kura-management-agent/setup.py": "f3c5078632f60c966a6f7ec47c40941adf25d11bc11343f09758bf90623ef7e8"
+    }
+  }
+}
+dpkg-deb: building package 'kura-management-nm-observer' in '/artifacts/observer-deb/kura-management-nm-observer_0.1.0~r239.4a2a099-1_all.deb'.
+{
+  "package": "/artifacts/observer-deb/kura-management-nm-observer_0.1.0~r239.4a2a099-1_all.deb",
+  "version": "0.1.0~r239.4a2a099-1",
+  "sha256": "b36fb552ea8ab0a00d8919c5d1b6f843845cdea826e2b990c6cd2bea4279adbb",
+  "sourceManifestSha256": "096c4214addc145c9b86070230640e67348c6ff0a90364e508bf80adb6a28add",
+  "files": {
+    "usr/lib/systemd/system/kura-management-nm-observer.socket": "0a960efabb5fe2a7cdaa92f519a9d4f149c4d51296a3dbe9266a176c0c1bd6ca",
+    "usr/lib/systemd/system/kura-management-nm-observer@.service": "4c420d8fa3bfa617041ba72f31ebaf9a2b98c3b9be9ff2391a8c47949502b558",
+    "usr/lib/systemd/system/kura-management-nm-writer.socket": "3cd87e25d2fd066ade8ab448e7431dfacceee18db15a9bf67a0cf9c543c92968",
+    "usr/lib/systemd/system/kura-management-nm-writer@.service": "4d83f53c60a3622b71fd7269fb4d05d99b56fb9c72e6c59bbde83373525e3d6e",
+    "usr/lib/systemd/system/kura-management-nm-firewall-boot.service": "37012056db20ada45e7ee24b111b8685ddd6f5875c0a7d8689c16542afbbd1a5",
+    "usr/lib/systemd/system/kura-management-nm-core-boot.socket": "44ca1065ee50db0bb40278235a5a4b228d8c81b8cec65322bfb8b023e5ee49f2",
+    "usr/lib/systemd/system/kura-management-nm-core-boot@.service": "1f8059a97cc7cd04b9f8c9758dba83a798b9db71b62be4846eba7ca40e02574e",
+    "usr/lib/kura-management-nm-observer/maintenance.py": "9345bac2d4d5a8a5a9d60c8a14245c2db966f95265ab732734b6164f416d0f89",
+    "usr/share/doc/kura-management-nm-observer/config.json.example": "614e6afc93094ea7f3175988cbb22d58b4951310d5b3c795607dba510790cc58"
+  }
+}
+Package: kura-management-agent
+Version: 0.1.0~r239.4a2a099-1
+Architecture: arm64
+Package: kura-management-nm-observer
+Version: 0.1.0~r239.4a2a099-1
+Architecture: all
+Depends: kura-management-agent (= 0.1.0~r239.4a2a099-1), systemd, nftables, python3, util-linux
+941726b5b87366ac76a6678fd464105fcbf572b40555fb5820f169fe0151066d  /artifacts/agent-deb/kura-management-agent_0.1.0~r239.4a2a099-1_arm64.deb
+b36fb552ea8ab0a00d8919c5d1b6f843845cdea826e2b990c6cd2bea4279adbb  /artifacts/observer-deb/kura-management-nm-observer_0.1.0~r239.4a2a099-1_all.deb

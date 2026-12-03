@@ -1,3 +1,7 @@
+## 2026-12-04 R239 Networking 维护期间 Agent 冷启动修复
+
+父项 #3/#12，关联 #6。Agent 4a2a099 正式 ARM64 包明确核证 Root 移除回执和当前启动证明。未审查缺失或追加 drop-in 仍拒绝。独占 Root 的真实直接 purge 中断后，同容器 PID 1 冷启 Agent 零自动重启可用，Core 继续受门禁；正式 purge 后 Agent 再启动与独立 Main 均可用。原包重装期间 Agent PID 和 InvocationID 相同，原 VLAN、265 件载荷及 15 件停机记录通过。R238、R229、R190、R21 保留，无新 VM。完整 3/12。[R239](../20261201/networking-agent-retention-r239/README.md)
+
 ## 2026-12-04 R238 Networking 直接 purge 冷续与 Agent 常驻缺口
 
 父项 #3/#6/#12。当前正式 Networking 在独占 ARM64 Root 直接 purge，于登记表发布前中断，正式 dpkg 退出 1，半安装态和 12 份原件冷读保持。同 Root 正式续接和原包重装成功，原 VLAN UUID、11 个配置字段、双栈报文和 265 件载荷通过。正式 Agent 在 Networking 半安装和完全缺席时冷启拒绝原 peer，重装后自行恢复；常驻缺口保留。R238 已停放，R229、R190、R21 原现场保持，无新 VM。完整 3/12。[R238](../20261201/networking-direct-purge-r238/README.md)

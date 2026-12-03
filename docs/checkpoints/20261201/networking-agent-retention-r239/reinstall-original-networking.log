@@ -1,0 +1,45 @@
+networking.deb: OK
+Selecting previously unselected package kura-networking.
+(Reading database ... 11525 files and directories currently installed.)
+Preparing to unpack networking.deb ...
+Unpacking kura-networking (3.0.0~git20261203170443.d8c651b-226) ...
+Processing triggers for kura-core (6.0.0+api2~git20261203171603.9351c97-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Original files 15; NetworkManager connection 48aa524d-637b-4a00-bdbb-27aa41706da4
+Networking install ok unpacked
+Registry management-ui,deployment,wires
+The following packages have been unpacked but not yet configured.
+They must be configured using dpkg --configure or the configure
+menu option in dselect for them to work:
+ kura-networking      Eclipse Kura Networking UI add-on
+
+MainPID=0
+ActiveState=inactive
+InvocationID=a28469e2c3da4f1ca7799d3112764487
+
+MainPID=1439
+ActiveState=active
+InvocationID=5fa6863799f942a2b93ff4fad36618e7
+Setting up kura-networking (3.0.0~git20261203170443.d8c651b-226) ...
+Installing Kura networking...
+Configuring Kura networking...
+Kura networking installation completed.
+Original files 15; NetworkManager connection 48aa524d-637b-4a00-bdbb-27aa41706da4
+Networking install ok installed
+Registry management-ui,deployment,wires,networking
+MainPID=0
+ActiveState=inactive
+InvocationID=a28469e2c3da4f1ca7799d3112764487
+
+MainPID=1439
+ActiveState=active
+InvocationID=5fa6863799f942a2b93ff4fad36618e7
+active
+active
+MainPID=618
+InvocationID=c6842c8018d64017a261a666d3814fca
+Uid:	996	996	996	996
+CapEff:	0000000000000000
+NoNewPrivs:	1
+{'requestId': '7c034689-fb9d-41d7-90ed-0d859c72ba84', 'state': 'APPLIED', 'currentReadiness': 'READY'}

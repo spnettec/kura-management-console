@@ -1,0 +1,28 @@
+Terminating only registry mv before syscall 276 dpkg 5383 mv 5525
+Installed dpkg exit 1
+(Reading database ... 11583 files and directories currently installed.)
+Removing kura-networking (3.0.0~git20261203170443.d8c651b-226) ...
+/var/lib/dpkg/info/kura-networking.postrm: line 555:  5525 Killed                  mv -fT -- "${tmp}" "${registry}"
+dpkg: error processing package kura-networking (--purge):
+ installed kura-networking package post-removal script subprocess returned error exit status 137
+Processing triggers for kura-core (6.0.0+api2~git20261203171603.9351c97-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Errors were encountered while processing:
+ kura-networking
+
+Networking purge ok half-installed
+Registry networking,management-ui,deployment,wires
+The following packages are only half installed, due to problems during
+installation.  The installation can probably be completed by retrying it;
+the packages can be removed using dselect or dpkg --remove:
+ kura-networking      Eclipse Kura Networking UI add-on
+
+MainPID=0
+ActiveState=inactive
+InvocationID=036a88d67d914e6c90ee22c1635cbc76
+
+MainPID=3218
+ActiveState=active
+InvocationID=cc9662cb92314e2a818f714b77e3ae3a
+seed.retained interrupt.retained differ: char 842, line 7

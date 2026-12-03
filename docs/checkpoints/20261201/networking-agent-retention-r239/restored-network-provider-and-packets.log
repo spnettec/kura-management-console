@@ -1,0 +1,34 @@
+2026-12-03T19:37:47,071 [] INFO  o.e.k.n.NMDbusConnector - Applying configuration using NetworkManager Dbus connector
+/etc/machine-id: OK
+active
+active
+active
+48aa524d-637b-4a00-bdbb-27aa41706da4
+vlan
+y239lan
+y239trunk
+239
+192.0.2.10/24
+2001:db8:239::10/64
+239
+192.0.2.10/24
+2001:db8:239::10/64
+3: y239lan@y239trunk: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether 3a:db:2d:26:4c:a6 brd ff:ff:ff:ff:ff:ff promiscuity 0 allmulti 0 minmtu 0 maxmtu 65535
+    vlan protocol 802.1Q id 239 <REORDER_HDR> addrgenmode none numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536
+y239lan@y239trunk UP             192.0.2.10/24 2001:db8:239::10/64 fe80::d784:1e7:1755:6401/64
+Peer net:[4026534035]. Gateway net:[4026533397].
+PING 192.0.2.20 (192.0.2.20) from 192.0.2.10 y239lan: 56(84) bytes of data.
+802.1Q vid=239 IPv4 src=192.0.2.10 dst=192.0.2.20 icmp=8
+802.1Q vid=239 IPv4 src=192.0.2.20 dst=192.0.2.10 icmp=0
+
+--- 192.0.2.20 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2068ms
+rtt min/avg/max/mdev = 0.050/0.057/0.064/0.005 ms
+PING 2001:db8:239::20 (2001:db8:239::20) from 2001:db8:239::10 y239lan: 56 data bytes
+802.1Q vid=239 IPv6 src=2001:db8:239::10 dst=2001:db8:239::20 icmp=128
+802.1Q vid=239 IPv6 src=2001:db8:239::20 dst=2001:db8:239::10 icmp=129
+
+--- 2001:db8:239::20 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2047ms
+rtt min/avg/max/mdev = 0.068/0.075/0.085/0.007 ms

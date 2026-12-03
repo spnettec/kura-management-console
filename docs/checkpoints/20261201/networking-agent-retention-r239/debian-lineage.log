@@ -1,0 +1,12 @@
+Package: kura-management-agent
+Version: 0.1.0~r239.4a2a099-1
+Architecture: arm64
+Prior verified release 0.1.0~r235.d958345-1
+dcfe5c3855deee237211caefbf9f5ee877e715e933b4284dc5e406caf00a8cc4  /usr/bin/yofc-management-agent
+096c4214addc145c9b86070230640e67348c6ff0a90364e508bf80adb6a28add  /usr/share/kura-management-agent/source-manifest.json
+Package: kura-core
+Version: 6.0.0+api2~git20261203171603.9351c97-1
+Provides: kura-core-osgi-api2, kura-core-wire-script-engine-v1, kura-core-networking-unit-v2, kura-core-firewall-readback-v1, kura-core-firewall-forwarding-v1, kura-core-firewall-boot-model-v1, kura-core-firewall-boot-step-v1, kura-core-firewall-boot-forwarding-v1, kura-core-firewall-initialize-v1
+Package: kura-networking
+Version: 3.0.0~git20261203170443.d8c651b-226
+Pre-Depends: kura-core-firewall-initialize-v1
