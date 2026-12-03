@@ -1,3 +1,7 @@
+## 2026-12-04 R254 已装网关 Core 正式升版及旧 loader 配对保持
+
+父项 #3/#4/#12。R253 跨 loader SHA 候选在已授权网关被正式维护入口和实际 dpkg 拒绝，包版本及原授权保持，缺口继续登记。Core `78cd3f2553` 将未配置 sibling 准入放入配置生成层并保持 loader 字节，80 项 ARM64 通过。R254 旧 Agent 原位配合升序 Core 解包、同 Root 正常停机与冷续配，三份原签名回执有效。后继 Core 上 Position 未配置不装入，续配后 GPSD 原配置恢复。269 件实装载荷和 17 件原件可核，R254 正常停放，R190/R21/R229/R252/R253 保留，无新 VM。完整 3/12。[R254](../20261201/core-agent-loader-transition-r254/README.md)
+
 ## 2026-12-04 R253 原生 sibling 启动准入修复
 
 父项 #3/#4/#12。Core `fda2db7580` 按原生 Debian 状态推迟未配置 sibling，ARM64 80 项回归通过。正式 Core 与重新绑定 loader 的 Agent 同 Root 实装，Position 经 unpacked 冷启和真实 postinst 锁超时进入 half-configured，两段合法 Main 均未加载 Position；其他组件和原 Agent 保持。正式续配退出 0 后新 Main 恢复原 GPSD 数据，两份原快照、269 件载荷和最终停机回读通过。期间一次原 Main OSGi 停机超时已留证。R190/R21/R229/R252 保留，无新 VM。既有安装的跨 loader 配对换版与剩余发行矩阵待验，完整 3/12。[R253](../20261201/native-sibling-admission-r253/README.md)

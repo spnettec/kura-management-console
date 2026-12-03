@@ -243,3 +243,5 @@ R213/R214 验证当前 Core/Agent 的本机发布拒绝、两次正式发布与�
 R252 核定 Position 在当前 Core/Agent 配对下跨同 Root 冷配、独立 purge 和保留重装，实际 GPSD 三组定位及失锁、两份原快照和常驻 Agent 通过。发现 dpkg 仍为 unpacked 时 Main 冷启加载后继 Position，作为 #3/#12 当前发行门禁待修。完整 3/12。[R252](position-native-r252/README.md)
 
 R253 修复 R252 的原生启动提前加载。Position 实测 unpacked 冷启与 half-configured 重启均无服务，合法 Main 和已配置组件可用，原 Agent 持续运行。正式续配和原数据 GPSD 恢复通过。暂存原 OSGi 停机超时证据；其余组件中断组合、已装 Core/Agent 跨 loader 换版与发行终验待验。完整 3/12。[R253](native-sibling-admission-r253/README.md)
+
+R254 实证已授权网关的跨 loader SHA 候选被当前正式入口拒绝，原授权保持。修正后的实际当前候选保留旧 loader 和原 Agent，跨 Core 真实解包、同 Root 冷续配、Position 启动准入及原 GPSD 恢复通过。真正跨摘要联合维护仍待验。完整 3/12。[R254](core-agent-loader-transition-r254/README.md)

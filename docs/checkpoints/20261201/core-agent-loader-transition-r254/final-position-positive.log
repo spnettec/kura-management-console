@@ -1,0 +1,31 @@
+/etc/machine-id: OK
+Setting up kura-position (2.0.0+api2~git20261203211353.9a6c0ea-1) ...
+Installing Kura Position addon...
+Kura Position addon installation completed.
+{"agentAvailable": true, "kuraAvailable": true, "uptimeSeconds": 83, "version": "0.1.0"}
+{"coreLoaderProtocol": 1, "coreLoaderSha256": "547a54ef690cb38f4895bfd659883c32a0003addb53bd633a236daffc706b033", "path": "/usr/share/kura-management-agent/java/org.eclipse.kura.management.bridge.jar", "sha256": "55d18528083ba60bb3e5aaa6030e53c923133e49db1a305004ad2ecc6eb03f6b", "symbolicName": "org.eclipse.kura.management.bridge", "version": "1.0.0.202612020942"}
+main=2468
+bundle=org.osgi.util.position state=4 version=1.0.1.201505202026 location=initial@reference:file:../kura/plugins/2/org.osgi.util.position-1.0.1.jar
+bundle=com.eurotech.gpsd4java state=4 version=1.0.0 location=initial@reference:file:siblings/position/3/gpsd4java-1.0.0.jar
+bundle=org.eclipse.kura.linux.position.spi state=32 version=1.0.0.20261203204727 location=initial@reference:file:siblings/position/3/org.eclipse.kura.linux.position.spi-1.0.0-SNAPSHOT.jar
+bundle=org.eclipse.kura.linux.position state=32 version=2.0.0.202612032113 location=initial@reference:file:siblings/position/4s/org.eclipse.kura.linux.position-2.0.0-SNAPSHOT.jar
+bundle=org.eclipse.kura.rest.position.provider state=32 version=2.0.0.202612032113 location=initial@reference:file:siblings/position/4s/org.eclipse.kura.rest.position.provider-2.0.0-SNAPSHOT.jar
+provider=org.eclipse.kura.linux.position.gpsd.GpsdPositionProvider positionApi=3.0.0.20261203213901 sha256=789eb0e1ca6b354b2a03557802325f474546b902aea4fa5fdaa1e4f0d2e75bbc location=initial@reference:file:siblings/position/4s/org.eclipse.kura.linux.position-2.0.0-SNAPSHOT.jar
+locked=true
+latitude=47.3875
+longitude=-121.04583333300002
+utc=2026-12-03T21:42:46.250
+complete=true
+dpkg-deb: error: failed to read archive '/srv/yofc-r254/position-position.deb': No such file or directory
+Traceback (most recent call last):
+  File "/usr/local/lib/yofc-r254/position-payload.py", line 16, in <module>
+    with tarfile.open(fileobj=process.stdout, mode="r|") as archive:
+         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/tarfile.py", line 1941, in open
+    t = cls(name, filemode, stream, **kwargs)
+  File "/usr/lib/python3.13/tarfile.py", line 1817, in __init__
+    self.firstmember = self.next()
+                       ~~~~~~~~~^^
+  File "/usr/lib/python3.13/tarfile.py", line 2822, in next
+    raise ReadError("empty file") from None
+tarfile.ReadError: empty file
