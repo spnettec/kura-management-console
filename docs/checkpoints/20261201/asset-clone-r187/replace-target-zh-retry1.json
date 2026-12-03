@@ -1,0 +1,29 @@
+{
+  "mode": "replace-target-zh",
+  "side": "target",
+  "actions": [
+    "upload-replace",
+    "apply-replace-target"
+  ],
+  "requests": [
+    {
+      "route": "asset",
+      "method": "uploadChannels",
+      "status": 200,
+      "outcome": "other"
+    },
+    {
+      "route": "assetservices",
+      "method": "getUploadedCsvConfig",
+      "status": 200,
+      "outcome": "OK"
+    },
+    {
+      "route": "assetservices",
+      "method": "updateAssetConfiguration",
+      "status": 200,
+      "outcome": "OK"
+    }
+  ],
+  "pass": true
+}

@@ -1,0 +1,7 @@
+{
+  "mode": "write-target",
+  "side": "target",
+  "actions": [],
+  "requests": [],
+  "error": "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  locator('tr:visible').filter({ hasText: 'local187' }).first()\nExpected: 0\nReceived: 1\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveCount\" locator('tr:visible').filter({ hasText: 'local187' }).first() with timeout 5000ms\n  - waiting for locator('tr:visible').filter({ hasText: 'local187' }).first()\n    14 × locator resolved to 1 element\n       - unexpected value \"1\"\n\n    at captureRawStack (/Users/heyoulin/iot-kura-develop/git/kura-management-console/frontend/react/node_modules/playwright-core/lib/coreBundle.js:9282:17)\n    at callMatcherAsStep (/Users/heyoulin/iot-kura-develop/git/kura-management-console/frontend/react/node_modules/playwright/lib/matchers/expect.js:13316:57)\n    at Object.toHaveCount (/Users/heyoulin/iot-kura-develop/git/kura-management-console/frontend/react/node_modules/playwright/lib/matchers/expect.js:13308:23)\n    at /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/asset-clone-r187/control/browser.mjs:222:37"
+}

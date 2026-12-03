@@ -1,0 +1,8 @@
+8b28a4b4327cb65e21cb6e305e704ee4dbf89841 Keep absent-password coverage for channel-aware updates
+666243f2f617007586c4fb8e0e82e9a05aebb08a Persist removed channels when replacing an asset configuration
+36a860cb33141de412be75f3b3dae435c553b2b4 Compile the GWT-only editor state in its JVM regression tests
+openjdk version "21.0.13.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)
+Apache Maven 3.10.2 (61b8bc355f4c4325463c22aa9afe4e7811a290f8)
+java.lang.NoSuchMethodException: org.eclipse.kura.web.server.util.GwtComponentServiceInternal.getComponentConfiguration(org.eclipse.kura.configuration.ConfigurationService,org.eclipse.kura.web.shared.model.GwtConfigComponent)

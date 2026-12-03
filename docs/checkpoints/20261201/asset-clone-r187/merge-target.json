@@ -1,0 +1,29 @@
+{
+  "mode": "merge-target",
+  "side": "target",
+  "actions": [
+    "upload-merge",
+    "apply-merge-target"
+  ],
+  "requests": [
+    {
+      "route": "asset",
+      "method": "uploadChannels",
+      "status": 200,
+      "outcome": "other"
+    },
+    {
+      "route": "assetservices",
+      "method": "getUploadedCsvConfig",
+      "status": 200,
+      "outcome": "OK"
+    },
+    {
+      "route": "assetservices",
+      "method": "updateDriverOrAssetConfiguration",
+      "status": 200,
+      "outcome": "OK"
+    }
+  ],
+  "pass": true
+}

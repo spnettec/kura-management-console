@@ -1,0 +1,20 @@
+{
+  "mode": "write-target",
+  "side": "target",
+  "actions": [
+    "write-target-sample-once"
+  ],
+  "requests": [
+    {
+      "route": "assetservices",
+      "method": "write",
+      "status": 200,
+      "outcome": "OK"
+    }
+  ],
+  "values": {
+    "sample": 18777,
+    "readOnly": 18732
+  },
+  "pass": true
+}
