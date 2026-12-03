@@ -1,0 +1,12 @@
+116:[ERROR] org.eclipse.kura.web.server.keybackup.GatewayKeySenderAdmissionTest.aFullNoDispatchJournalClosesTheFreshBlockedRequestWithoutAKeyWriter -- Time elapsed: 1.282 s <<< FAILURE!
+122:	at org.eclipse.kura.web.server.keybackup.GatewayKeySenderAdmissionTest.aFullNoDispatchJournalClosesTheFreshBlockedRequestWithoutAKeyWriter(GatewayKeySenderAdmissionTest.java:157)
+133:	at org.eclipse.kura.web.server.keybackup.GatewayKeySenderAdmissionTest.lambda$aFullNoDispatchJournalClosesTheFreshBlockedRequestWithoutAKeyWriter$15(GatewayKeySenderAdmissionTest.java:158)
+137:[ERROR] org.eclipse.kura.web.server.keybackup.GatewayKeySenderAdmissionTest.lostCapacityClosureStaysUnknownUntilTheOriginalIsExplicitlyClosed -- Time elapsed: 1.167 s <<< FAILURE!
+145:	at org.eclipse.kura.web.server.keybackup.GatewayKeySenderAdmissionTest.lostCapacityClosureStaysUnknownUntilTheOriginalIsExplicitlyClosed(GatewayKeySenderAdmissionTest.java:198)
+150:[ERROR] org.eclipse.kura.web.server.keybackup.GatewayKeySenderAdmissionTest.positiveRootRejectionAtCapacityNeedsOnlyTheOriginalRead -- Time elapsed: 1.201 s <<< FAILURE!
+156:	at org.eclipse.kura.web.server.keybackup.GatewayKeySenderAdmissionTest.positiveRootRejectionAtCapacityNeedsOnlyTheOriginalRead(GatewayKeySenderAdmissionTest.java:180)
+167:	at org.eclipse.kura.web.server.keybackup.GatewayKeySenderAdmissionTest.lambda$positiveRootRejectionAtCapacityNeedsOnlyTheOriginalRead$20(GatewayKeySenderAdmissionTest.java:181)
+175:[ERROR]   GatewayKeySenderAdmissionTest.aFullNoDispatchJournalClosesTheFreshBlockedRequestWithoutAKeyWriter:157 Unexpected exception type thrown, expected: <org.eclipse.kura.web.server.keybackup.GatewayKeyWorkflowAdmission.NotDispatched> but was: <java.io.IOException>
+176:[ERROR]   GatewayKeySenderAdmissionTest.lostCapacityClosureStaysUnknownUntilTheOriginalIsExplicitlyClosed:198 expected: <1> but was: <0>
+177:[ERROR]   GatewayKeySenderAdmissionTest.positiveRootRejectionAtCapacityNeedsOnlyTheOriginalRead:180 Unexpected exception type thrown, expected: <org.eclipse.kura.web.server.keybackup.GatewayKeyWorkflowAdmission.NotDispatched> but was: <java.io.IOException>
+179:[ERROR] Tests run: 16, Failures: 3, Errors: 0, Skipped: 0

@@ -1,0 +1,58 @@
+-------------------------------------------------------------------------------
+Test set: org.eclipse.kura.web.server.keybackup.GatewayKeySenderAdmissionTest
+-------------------------------------------------------------------------------
+Tests run: 16, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 4.236 s <<< FAILURE! -- in org.eclipse.kura.web.server.keybackup.GatewayKeySenderAdmissionTest
+org.eclipse.kura.web.server.keybackup.GatewayKeySenderAdmissionTest.aFullNoDispatchJournalClosesTheFreshBlockedRequestWithoutAKeyWriter -- Time elapsed: 1.282 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <org.eclipse.kura.web.server.keybackup.GatewayKeyWorkflowAdmission.NotDispatched> but was: <java.io.IOException>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:67)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)
+	at org.eclipse.kura.web.server.keybackup.GatewayKeySenderAdmissionTest.aFullNoDispatchJournalClosesTheFreshBlockedRequestWithoutAKeyWriter(GatewayKeySenderAdmissionTest.java:157)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: java.io.IOException: CAPACITY
+	at org.eclipse.kura.web.server.keybackup.GatewayKeyNoDispatchJournal.record(GatewayKeyNoDispatchJournal.java:106)
+	at org.eclipse.kura.web.server.keybackup.GatewayKeyWorkflowAdmission.lambda$submitMetadata$3(GatewayKeyWorkflowAdmission.java:140)
+	at org.eclipse.kura.web.server.keybackup.GatewayKeyWorkflowAdmission.locked(GatewayKeyWorkflowAdmission.java:307)
+	at org.eclipse.kura.web.server.keybackup.GatewayKeyWorkflowAdmission.locked(GatewayKeyWorkflowAdmission.java:281)
+	at org.eclipse.kura.web.server.keybackup.GatewayKeyWorkflowAdmission.submitMetadata(GatewayKeyWorkflowAdmission.java:119)
+	at org.eclipse.kura.web.server.keybackup.GatewayKeyWorkflowAdmission.submit(GatewayKeyWorkflowAdmission.java:115)
+	at org.eclipse.kura.web.server.keybackup.GatewayKeySenderAdmissionTest.lambda$aFullNoDispatchJournalClosesTheFreshBlockedRequestWithoutAKeyWriter$15(GatewayKeySenderAdmissionTest.java:158)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:53)
+	... 6 more
+
+org.eclipse.kura.web.server.keybackup.GatewayKeySenderAdmissionTest.lostCapacityClosureStaysUnknownUntilTheOriginalIsExplicitlyClosed -- Time elapsed: 1.167 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <1> but was: <0>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:145)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:531)
+	at org.eclipse.kura.web.server.keybackup.GatewayKeySenderAdmissionTest.lostCapacityClosureStaysUnknownUntilTheOriginalIsExplicitlyClosed(GatewayKeySenderAdmissionTest.java:198)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+org.eclipse.kura.web.server.keybackup.GatewayKeySenderAdmissionTest.positiveRootRejectionAtCapacityNeedsOnlyTheOriginalRead -- Time elapsed: 1.201 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <org.eclipse.kura.web.server.keybackup.GatewayKeyWorkflowAdmission.NotDispatched> but was: <java.io.IOException>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:67)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)
+	at org.eclipse.kura.web.server.keybackup.GatewayKeySenderAdmissionTest.positiveRootRejectionAtCapacityNeedsOnlyTheOriginalRead(GatewayKeySenderAdmissionTest.java:180)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: java.io.IOException: CAPACITY
+	at org.eclipse.kura.web.server.keybackup.GatewayKeyNoDispatchJournal.record(GatewayKeyNoDispatchJournal.java:106)
+	at org.eclipse.kura.web.server.keybackup.GatewayKeyWorkflowAdmission.lambda$submitMetadata$3(GatewayKeyWorkflowAdmission.java:149)
+	at org.eclipse.kura.web.server.keybackup.GatewayKeyWorkflowAdmission.locked(GatewayKeyWorkflowAdmission.java:307)
+	at org.eclipse.kura.web.server.keybackup.GatewayKeyWorkflowAdmission.locked(GatewayKeyWorkflowAdmission.java:281)
+	at org.eclipse.kura.web.server.keybackup.GatewayKeyWorkflowAdmission.submitMetadata(GatewayKeyWorkflowAdmission.java:119)
+	at org.eclipse.kura.web.server.keybackup.GatewayKeyWorkflowAdmission.submit(GatewayKeyWorkflowAdmission.java:115)
+	at org.eclipse.kura.web.server.keybackup.GatewayKeySenderAdmissionTest.lambda$positiveRootRejectionAtCapacityNeedsOnlyTheOriginalRead$20(GatewayKeySenderAdmissionTest.java:181)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:53)
+	... 6 more

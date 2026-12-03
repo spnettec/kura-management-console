@@ -1,0 +1,24 @@
+{
+  "phase": "seed",
+  "attempt": "seed",
+  "mutations": [
+    {
+      "method": "listArchives"
+    },
+    {
+      "method": "createBackup"
+    }
+  ],
+  "keyFingerprint": "c9d2e851da7f09e020aff5f8b86c2f82e649e27482d919ffd3df61ae858873d5",
+  "original": {
+    "id": "3aae93de-53fe-4453-b9f4-e2ea0810f8e8",
+    "http": 200,
+    "tags": [
+      "NOT_ADMITTED",
+      "ROOT_ADMISSION_CLOSED",
+      "ORIGINAL_ADMISSION_CLOSED"
+    ]
+  },
+  "pass": false,
+  "failure": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('region', { name: 'Master-key backup and recovery' }).getByText(/^Confirmed not admitted\\./)\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('region', { name: 'Master-key backup and recovery' }).getByText(/^Confirmed not admitted\\./) with timeout 5000ms\n  - waiting for getByRole('region', { name: 'Master-key backup and recovery' }).getByText(/^Confirmed not admitted\\./)\n\n    at captureRawStack (/Users/heyoulin/iot-kura-develop/git/kura-management-console/frontend/react/node_modules/playwright-core/lib/coreBundle.js:9282:17)\n    at callMatcherAsStep (/Users/heyoulin/iot-kura-develop/git/kura-management-console/frontend/react/node_modules/playwright/lib/matchers/expect.js:13316:57)\n    at Object.toBeVisible (/Users/heyoulin/iot-kura-develop/git/kura-management-console/frontend/react/node_modules/playwright/lib/matchers/expect.js:13308:23)\n    at /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/no-dispatch-terminal-r196/control/browser.mjs:154:68"
+}
