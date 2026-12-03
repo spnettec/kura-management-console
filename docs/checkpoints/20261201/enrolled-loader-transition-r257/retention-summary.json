@@ -1,0 +1,70 @@
+{
+  "business_inputs": [
+    "results.sqlite",
+    "results.sqlite-wal"
+  ],
+  "core_operation": "b6385ea9-6506-42d3-b542-e7330678f94b",
+  "enrollment": {
+    "bindingGeneration": 1,
+    "candidateId": "4b0d38e6-98b9-4052-b3d1-4296d4f704ae",
+    "coreContextSha256": "8cd052e2bb97c93725779ee2237a2882cb6f60e9898c04e1ffd4dd1e60132c69",
+    "identityReceiptSha256": "870c30374a87b5abc6b9434b70b501f11dcee446c117a4b1f44bd2be8dc4a8dd",
+    "requestId": "c8588aa7-1e6c-4a7b-a6cf-06ae22f8cea4",
+    "schemaVersion": 1,
+    "stageSha256": "335a80600653df8a5f7bd1805c2c286dcef6e36d039d6f34979c3529913817de"
+  },
+  "inventory": {
+    "executionStates": {
+      "SUCCEEDED": 1
+    },
+    "initializationId": "2224e503-0ee1-4781-a18a-ac6a9a32392c",
+    "logicalSha256": "3671c94e023acfb8083e53362be590b649dbc6c3c85b0daec489417412f03802",
+    "profile": "native-execution-inventory-v1",
+    "recordsChanged": false,
+    "replayPerformed": false,
+    "schemaSha256": "70be30f7fd709f4a84a765c769431ceef7679bbeab498dfaad5d2f6ac31c3b8e",
+    "schemaVersion": 1,
+    "tableCounts": {
+      "execution_resolutions": 0,
+      "executions": 1,
+      "firewall_execution_authorities": 0,
+      "imported_remote_connection_barriers": 0,
+      "imported_remote_connection_confirmations": 0,
+      "imported_remote_originals": 0,
+      "native_profile_generation": 1,
+      "results": 0
+    },
+    "unresolvedExecutions": 0
+  },
+  "loader": {
+    "incoming": {
+      "coreLoaderSha256": "935e56987e9104e56a9a0476729147f2c22ce89da2f6a7e3053e01c6b4a8b0fa",
+      "jarSha256": "55d18528083ba60bb3e5aaa6030e53c923133e49db1a305004ad2ecc6eb03f6b",
+      "metadataSha256": "b78a91c6bb6efdbd8ce5698c022950ea4e8f92b5ec99a7d719fa4be3e56f4ab1"
+    },
+    "previous": {
+      "coreLoaderSha256": "547a54ef690cb38f4895bfd659883c32a0003addb53bd633a236daffc706b033",
+      "jarSha256": "55d18528083ba60bb3e5aaa6030e53c923133e49db1a305004ad2ecc6eb03f6b",
+      "metadataSha256": "823f960ff7ea79fddcbc0c88ad500038e626f9860894ab47ce844fa55871f849"
+    }
+  },
+  "native_uid": 996,
+  "no_new_privileges": true,
+  "operation": "5e88dc04-7121-4412-bae3-bb799e2d26b7",
+  "records": {
+    "admitted": "b2a0393dd8e80f08b926aff036949e702fe3de01eeb77284c4db867f09428694",
+    "intent": "b3e447e7180e0a79ec281ebd92ad4fdff833011c885aa3ff1ef2a596322f0d06",
+    "result": "5a176fc8666bff435b031eb96f1330571743e6f240d7222eb5aa0a0a6a1f2621"
+  },
+  "root": {
+    "boot": "0a772a86-c508-404d-8e6a-5f2abbf021ce",
+    "device": 1048735,
+    "inode": 13281238
+  },
+  "signed_core": {
+    "brokers-resumed": "c4072a67206a127f449c57f48c20e90f74eb49b08d67f8d336b705b3673a7057",
+    "configured": "401af69b459f6ed50b2849dae1edd1ba43bf5636bdd0166ae73e6aa462c4ef1a",
+    "ready": "ae7fdf898d4e6292d44cce1f0c3a5b47e270a253dc4aa02d4e1acbf8661b4410",
+    "runtime-data-handoff": "c35dbd1811fb23df79803e2a11f84023a5626b95e2dbdd5bf5d0f3430155ed10"
+  }
+}

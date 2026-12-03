@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/enrolled-loader-transition-r257/control/verify.py", line 32, in <module>
+    assert {row[2] for row in new if row not in old} == {'1','2'}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
