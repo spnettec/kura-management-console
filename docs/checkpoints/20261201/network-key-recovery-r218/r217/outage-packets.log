@@ -1,0 +1,26 @@
+/etc/machine-id: OK
+active
+active
+active
+active
+MainPID=5367
+InvocationID=c69b57734ea64e3e8acc6a2bde73830f
+
+MainPID=5253
+InvocationID=f7b7d30045fe4e12a9b99d58858a17f9
+udhcpc: started, v1.37.0
+udhcpc: broadcasting discover
+udhcpc: broadcasting select for 192.0.2.114, server 192.0.2.1
+udhcpc: lease of 192.0.2.114 obtained from 192.0.2.1, lease time 3600
+DHCPACK IP=192.0.2.114 DNS=192.0.2.1 Router=192.0.2.1 NetworkMask=255.255.255.0 Lease=3600 Server=192.0.2.1
+DHCPACK IP=192.0.2.114 DNS=192.0.2.1 Router=192.0.2.1 NetworkMask=255.255.255.0 Lease=3600 Server=192.0.2.1
+DNS UDP server=192.0.2.1 label=outage-v4-udp.r217.test family=IPv4 value=203.0.113.217
+DNS UDP server=2001:db8:217::1 label=outage-v6-udp.r217.test family=IPv6 value=2001:db8:ffff::217
+DNS TCP server=192.0.2.1 label=outage-v4-tcp.r217.test family=IPv4 value=203.0.113.217
+DNS TCP server=2001:db8:217::1 label=outage-v6-tcp.r217.test family=IPv6 value=2001:db8:ffff::217
+Dec 03 15:23:55 yofc-network-recovery-r217-20261203 dnsmasq[4859]: query[A] outage-v4-udp.r217.test from 198.51.100.1
+Dec 03 15:23:55 yofc-network-recovery-r217-20261203 dnsmasq[4859]: query[AAAA] outage-v6-udp.r217.test from 198.51.100.1
+Dec 03 15:23:55 yofc-network-recovery-r217-20261203 dnsmasq[4859]: query[A] outage-v4-tcp.r217.test from 198.51.100.1
+Dec 03 15:23:55 yofc-network-recovery-r217-20261203 dnsmasq[4859]: query[AAAA] outage-v6-tcp.r217.test from 198.51.100.1
+    vlan protocol 802.1Q id 217 <REORDER_HDR> addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536
+nameserver 198.51.100.2

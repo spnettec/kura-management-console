@@ -1,0 +1,16 @@
+Job for kura.service failed because the control process exited with error code.
+See "systemctl status kura.service" and "journalctl -xeu kura.service" for details.
+Ordinary systemctl start exit=1
+MainPID=0
+Result=exit-code
+NRestarts=0
+ExecMainStatus=0
+ExecCondition={ path=/usr/bin/setpriv ; argv[]=/usr/bin/setpriv --bounding-set=-all,+setgid,+setpcap --inh-caps=-all --ambient-caps=-all --no-new-privs /usr/bin/python3 -I -B /opt/eclipse/kura/bin/kura_nm_boot_condition.py ; ignore_errors=no ; start_time=[Thu 2026-12-03 15:23:55 UTC] ; stop_time=[Thu 2026-12-03 15:23:55 UTC] ; pid=5788 ; code=exited ; status=0 }
+ExecCondition={ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 -I -B /opt/eclipse/kura/bin/kura_recovery_launch.py condition ; ignore_errors=no ; start_time=[Thu 2026-12-03 15:23:55 UTC] ; stop_time=[Thu 2026-12-03 15:23:55 UTC] ; pid=5791 ; code=exited ; status=0 }
+ActiveState=activating
+SubState=auto-restart
+exit-code
+Dec 03 15:21:34 yofc-network-recovery-r217-20261203 python3[2754]: Kura su PAM policy check-installed accepted.
+Dec 03 15:21:34 yofc-network-recovery-r217-20261203 sh[2795]: [gen_config_ini] duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+Dec 03 15:22:16 yofc-network-recovery-r217-20261203 python3[3891]: Kura su PAM policy check-installed accepted.
+Dec 03 15:22:16 yofc-network-recovery-r217-20261203 sh[3932]: [gen_config_ini] duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
