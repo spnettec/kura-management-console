@@ -1,3 +1,7 @@
+## 2026-12-04 R261–R263 混合 provider 原加密快照正式重包
+
+父项 #1，关联 #3/#4/#12。R261 登记现行已核 Agent ELF，正式后继安装在独立 R262。旧 worker 拒绝 Core 原快照省略 properties 的一个空配置，原号 NOT_FOUND，原件保持。Core `30f5449f35` 及发行 `b72be74ee2` 修复并绑定双前序，离线恢复 84 项通过。同 Root 正式升版后新号 SUCCEEDED，原加密快照逐字节归档，两种原 provider 在合法 Main 各自成功签回 CSR。267 件载荷与停机冷读核证，R190/R21/R208/R229 保留，无新 VM。原启动和其余 provider、中断矩阵继续，完整 3/12。[R261–R263](../20261201/provider-pair-snapshot-r263/README.md)
+
 ## 2026-12-04 R260 混合 provider 口令库原子替换后冷续接
 
 父项 #1，关联 #3/#4/#12。当前 Core `78cd3f2` 与正式配对 Agent 在新隔离 Root 安装 PKCS12 与 PKCS#11 软件令牌工厂，正式第二代发布前后原签名公钥保持。口令库原子替换后真实中断，原号 UNKNOWN；同 Root 同 Linux boot 换 PID 1 后原待决挡住普通启动。正式原号继续至 SUCCEEDED，替换 inode、原密文和原业务保持，两种 provider 恢复签名，令牌私钥不可导出，六包 265 件载荷匹配。原快照重包因缺现行 ELF 配对在派发前拒绝，原号 NOT_FOUND，原快照字节保留。现场正常停放并冷读，R190/R21 保持，无新 VM。完整 3/12。[R260](../20261201/provider-mix-rewrap-r260/README.md)
