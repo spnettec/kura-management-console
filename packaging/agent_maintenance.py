@@ -125,8 +125,11 @@ class AgentMaintenance:
                     or activated != {'intentSha256': digest(start), 'returnCode': 0})):
             raise RuntimeError('Gateway maintenance receipt differs from its original intent')
         state = 'ACTIVATED' if activated else 'UNKNOWN' if start or not stop else 'STOPPED'
+        current_stopped = scope == original and AgentMaintenance.stopped(services)
         return {'operationId': record['operationId'], 'initializationId': original['initializationId'],
-                'state': state, 'currentStopped': scope == original and AgentMaintenance.stopped(services),
+                'state': state, 'currentStopped': current_stopped,
+                'canVerifyStop': stop is None and start is None and current_stopped
+                and record.get('stopEvidence') is not None,
                 'canVerifyActivation': state == 'UNKNOWN' and scope == original and stop is not None
                 and start is not None and record.get('activationEvidence') is not None,
                 'authorizationId': record.get('authorizationId')}
@@ -232,8 +235,41 @@ class AgentMaintenance:
                     checked, _, after_scope = self.observe(after)
                     verify_lock()
                     if self.stopped(after['services']) and checked == review and scope == after_scope:
-                        record['stopReceipt'] = {'intentSha256': digest(intent), 'returnCode': 0}
+                        receipt = {'intentSha256': digest(intent), 'returnCode': 0}
+                        identities = self.stopped_units(units)
+                        if identities is not None:
+                            record['stopEvidence'] = {**receipt, 'reviewSha256': digest(review), 'units': identities}
+                            self.store.save(record)
+                        record['stopReceipt'] = receipt
                         self.store.save(record)
+            return self.status(operation, initialization)
+
+    def verify_stop(self, operation, initialization):
+        with self.store.locked():
+            observed = self.status(operation, initialization)
+            record = self.store.journal(operation)
+            if record.get('stopReceipt') is not None:
+                return observed
+            if not observed['canVerifyStop']:
+                raise RuntimeError('Original verified stop evidence is required')
+            intent = record['stopIntent']
+            units = intent['units']
+            if not units or units != [name for name in MANAGED if name in units]:
+                raise RuntimeError('Original stop units differ')
+            current = self.agent.overview()
+            with self.system_change_lock(current) as verify_lock:
+                review, _, scope = self.observe(current)
+                if (scope != intent['scope'] or verify_lock() != intent['systemChangeLock']
+                        or not self.stopped(current['services']) or not self.settled(review)):
+                    raise RuntimeError('The original stop is no longer observable')
+                identities = self.stopped_units(units)
+                receipt = {'intentSha256': digest(intent), 'returnCode': 0}
+                if (identities is None or record['stopEvidence'] != {
+                        **receipt, 'reviewSha256': digest(review), 'units': identities
+                        } or current != self.agent.overview() or verify_lock() != intent['systemChangeLock']):
+                    raise RuntimeError('The stopped services differ from the original verified stop')
+                record['stopReceipt'] = receipt
+                self.store.save(record)
             return self.status(operation, initialization)
 
     def require_stopped(self, operation, initialization, current):
@@ -304,19 +340,49 @@ class AgentMaintenance:
                     self.store.save(record)
             return self.status(operation, initialization)
 
+    def unit_observations(self, units, properties):
+        try:
+            result = self.agent.setup.systemctl(
+                'show', *units, '--property=Id,ActiveState,Job,' + properties)
+        except (OSError, RuntimeError, subprocess.SubprocessError):
+            return None
+        if result is None:
+            return None
+        observations = {}
+        for block in result.stdout.strip().split('\n\n'):
+            fields = dict(line.split('=', 1) for line in block.splitlines() if '=' in line)
+            name = fields.get('Id')
+            if name in observations or fields.get('Job') != '':
+                return None
+            observations[name] = fields
+        return observations if observations.keys() == set(units) else None
+
+    def stopped_units(self, units):
+        """Distinguish this completed stop from a later stop of the same services."""
+        observed = self.unit_observations(units, 'InactiveEnterTimestampMonotonic,UnitFileState,MainPID,NConnections')
+        if observed is None:
+            return None
+        identities = {}
+        for name, fields in observed.items():
+            timestamp = fields.get('InactiveEnterTimestampMonotonic', '')
+            enablement = fields.get('UnitFileState', '')
+            counter = 'NConnections' if name.endswith('.socket') else 'MainPID'
+            if (fields.get('ActiveState') != 'inactive' or fields.get(counter) != '0'
+                    or not re.fullmatch('[1-9][0-9]*', timestamp) or not enablement):
+                return None
+            identities[name] = {'inactiveSince': timestamp, 'enablement': enablement}
+        return identities
+
     def activation_units(self, services, units):
         """Bind the verified start to actual systemd and process generations."""
         expected = {row['unit']: row['pid'] for row in services if row['unit'] in units}
+        observed = self.unit_observations(units, 'MainPID,InvocationID,ActiveEnterTimestampMonotonic')
+        if observed is None or observed.keys() != expected.keys():
+            return None
         identities = {}
         try:
-            result = self.agent.setup.systemctl(
-                'show', *units, '--property=Id,ActiveState,Job,MainPID,InvocationID,ActiveEnterTimestampMonotonic')
-            if result is None:
-                return None
-            for block in result.stdout.strip().split('\n\n'):
-                fields = dict(line.split('=', 1) for line in block.splitlines() if '=' in line)
-                name = fields.get('Id')
-                if name not in expected or name in identities or fields.get('ActiveState') != 'active' or fields.get('Job') != '':
+            for name, fields in observed.items():
+                if fields.get('ActiveState') != 'active':
                     return None
                 timestamp = fields.get('ActiveEnterTimestampMonotonic', '')
                 invocation = fields.get('InvocationID', '')
@@ -341,9 +407,9 @@ class AgentMaintenance:
                             return None
                     entry.update(pid=pid, startTicks=ticks, executable=[binary.st_dev, binary.st_ino])
                 identities[name] = entry
-        except (OSError, RuntimeError, subprocess.SubprocessError):
+        except OSError:
             return None
-        return identities if identities.keys() == expected.keys() else None
+        return identities
 
     def verify_activation(self, operation, initialization):
         with self.store.locked():

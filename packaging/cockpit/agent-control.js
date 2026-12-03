@@ -33,7 +33,7 @@
         blocked:'当前状态不允许停机。请核对远程决定、执行库、事务和服务状态。',
         stopLegend:'确认维护停机', stopLabel:'我已核对审查结果，同意停止当前运行的网关服务（必选）。',
         stop:'写入维护记录并停机', observe:'核对原维护', activate:'激活原网关服务',
-        verifyActivation:'核定原启动结果',
+        verifyStop:'核定原停机结果', verifyActivation:'核定原启动结果',
         STOPPED:'原停机回执已核实', ACTIVATED:'原网关服务已激活',
         UNKNOWN:'结果未核实，请按原号核对。', changedUnits:'原停机回执仍在，当前服务状态或启动现场已变化。',
         noOperation:'当前没有待处理的维护操作。', verifying:'正在核对原维护记录。',
@@ -54,7 +54,7 @@
         blocked:'The current state does not allow a stop. Check the remote decision, executions, transactions and services.',
         stopLegend:'Confirm maintenance stop', stopLabel:'I reviewed the status and agree to stop the running gateway services (required).',
         stop:'Record maintenance and stop services', observe:'Observe original maintenance', activate:'Activate original gateway services',
-        verifyActivation:'Verify original activation',
+        verifyStop:'Verify original stop', verifyActivation:'Verify original activation',
         STOPPED:'Original stop receipt verified', ACTIVATED:'Original gateway services activated',
         UNKNOWN:'The outcome is unverified. Observe the original operation.', changedUnits:'The original stop receipt remains. The services or the boot context have changed.',
         noOperation:'There is no outstanding maintenance operation.', verifying:'Checking the original maintenance record.',
@@ -149,9 +149,12 @@
       $('gatewayMaintenanceObserve').disabled=!idle;
       $('gatewayMaintenanceActivate').disabled=!idle || !stopped || current.readiness!=='READY'
         || (maintenanceOperation.authorizationId !== null && current.permission!=='GRANTED');
-      const verify = $('gatewayMaintenanceVerifyActivation');
-      verify.hidden = maintenanceOperation?.state !== 'UNKNOWN' || maintenanceOperation.canVerifyActivation !== true;
-      verify.disabled = !idle || verify.hidden;
+      for (const [id, capability] of [['gatewayMaintenanceVerifyStop', 'canVerifyStop'],
+                                      ['gatewayMaintenanceVerifyActivation', 'canVerifyActivation']]) {
+        const verify = $(id);
+        verify.hidden = !canVerifyMaintenance(capability);
+        verify.disabled = !idle || verify.hidden;
+      }
       $('agentApprove').disabled=!canGrant;$('agentGrant').disabled=!canGrant;
       $('agentObserve').disabled=!idle || broken || !same || !(saved || current?.requestId);
       $('agentComplete').disabled=!idle || broken || unsupported || !same || !saved || current.permission!=='PENDING'
@@ -187,6 +190,7 @@
       $('gatewayStopLabel').textContent = label.stopLabel;
       $('gatewayStop').textContent = label.stop;
       $('gatewayMaintenanceObserve').textContent = label.observe;
+      $('gatewayMaintenanceVerifyStop').textContent = label.verifyStop;
       $('gatewayMaintenanceActivate').textContent = label.activate;
       $('gatewayMaintenanceVerifyActivation').textContent = label.verifyActivation;
       const state = maintenanceOperation?.state === 'STOPPED' && !maintenanceOperation.currentStopped
@@ -237,6 +241,7 @@
     function readMaintenanceOperation(value, expected) {
       if (!value || !uuid.test(value.operationId) || value.initializationId !== current?.initializationId
           || (expected && expected !== value.operationId) || !['STOPPED','UNKNOWN','ACTIVATED'].includes(value.state)
+          || (value.canVerifyStop !== undefined && typeof value.canVerifyStop !== 'boolean')
           || (value.canVerifyActivation !== undefined && typeof value.canVerifyActivation !== 'boolean')
           || typeof value.currentStopped !== 'boolean' || (value.authorizationId !== null && !uuid.test(value.authorizationId))) {
         throw new Error('changed');
@@ -589,14 +594,17 @@
         render();
       }
     }));
-    $('gatewayMaintenanceVerifyActivation').addEventListener('click', async event => {
-      if (getBusy() || maintenanceOperation?.state !== 'UNKNOWN' || maintenanceOperation.canVerifyActivation !== true) return;
+    function canVerifyMaintenance(capability) {
+      return maintenanceOperation?.state === 'UNKNOWN' && maintenanceOperation[capability] === true;
+    }
+    async function verifyMaintenance(event, capability, command) {
+      if (getBusy() || !canVerifyMaintenance(capability)) return;
       const submitted = maintenanceOperation;
       const button = event.currentTarget;
       const focused = document.activeElement === button;
       await action(async () => {
         try {
-          const result = await invoke('agent-maintenance-verify-activation', operationArgs(submitted));
+          const result = await invoke(command, operationArgs(submitted));
           await refresh();
           readMaintenanceOperation(result, submitted.operationId);
         } catch {
@@ -606,7 +614,11 @@
         }
       });
       if (focused) (button.hidden ? $('gatewayMaintenanceObserve') : button).focus();
-    });
+    }
+    $('gatewayMaintenanceVerifyStop').addEventListener('click', event =>
+      verifyMaintenance(event, 'canVerifyStop', 'agent-maintenance-verify-stop'));
+    $('gatewayMaintenanceVerifyActivation').addEventListener('click', event =>
+      verifyMaintenance(event, 'canVerifyActivation', 'agent-maintenance-verify-activation'));
     $('gatewayMaintenanceActivate').addEventListener('click', () => action(async () => {
       if (!stoppedForMaintenance()) return;
       const submitted = maintenanceOperation;

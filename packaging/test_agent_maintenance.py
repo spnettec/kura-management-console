@@ -142,9 +142,45 @@ class AgentMaintenanceTests(unittest.TestCase):
             self.maintenance.stop(str(uuid.uuid4()), self.initialization, fingerprint)
         with self.assertRaisesRegex(RuntimeError, 'original verified stop receipt'):
             self.maintenance.authorize('authorize', str(uuid.uuid4()), self.initialization, self.operation)
+        with self.assertRaisesRegex(RuntimeError, 'Original verified stop evidence'):
+            self.maintenance.verify_stop(self.operation, self.initialization)
         with self.assertRaisesRegex(RuntimeError, 'Original verified activation evidence'):
             self.maintenance.verify_activation(self.operation, self.initialization)
         self.command.assert_called_once()
+
+    def test_lost_stop_receipt_uses_the_original_inactive_service_generations(self):
+        saved = self.maintenance.store.save
+        units = {unit: {'inactiveSince': '42', 'enablement': 'enabled'} for unit in MANAGED}
+
+        def lose_receipt(record, new=False):
+            if 'stopReceipt' in record:
+                raise OSError('Lost final stop receipt')
+            saved(record, new)
+
+        with patch.object(self.maintenance, 'stopped_units', return_value=units) as identity:
+            with patch.object(self.maintenance.store, 'save', side_effect=lose_receipt):
+                with self.assertRaisesRegex(OSError, 'Lost final stop receipt'):
+                    self.stop()
+            original = self.maintenance.store.journal(self.operation)
+            unknown = self.maintenance.status(self.operation, self.initialization)
+            self.assertEqual('UNKNOWN', unknown['state'])
+            self.assertTrue(unknown['canVerifyStop'])
+            self.assertFalse(unknown['canVerifyActivation'])
+            with patch.dict(self.scope, {'bootId': str(uuid.uuid4())}):
+                with self.assertRaisesRegex(RuntimeError, 'Original verified stop evidence'):
+                    self.maintenance.verify_stop(self.operation, self.initialization)
+            changed = {**units, 'kura.service': {'inactiveSince': '43', 'enablement': 'enabled'}}
+            identity.return_value = changed
+            with self.assertRaisesRegex(RuntimeError, 'differ from the original verified stop'):
+                self.maintenance.verify_stop(self.operation, self.initialization)
+            self.assertEqual(original, self.maintenance.store.journal(self.operation))
+            identity.return_value = units
+            result = self.maintenance.verify_stop(self.operation, self.initialization)
+            self.assertEqual('STOPPED', result['state'])
+            self.assertFalse(result['canVerifyStop'])
+            self.assertEqual(result, self.maintenance.verify_stop(self.operation, self.initialization))
+            self.command.assert_called_once()
+            self.assertEqual('ACTIVATED', self.maintenance.activate(self.operation, self.initialization)['state'])
 
     def test_changed_review_running_execution_and_remote_channel_refuse_before_intent(self):
         fingerprint = self.maintenance.review()['reviewSha256']
