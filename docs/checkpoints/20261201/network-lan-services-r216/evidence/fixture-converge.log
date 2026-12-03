@@ -1,0 +1,20 @@
+/etc/machine-id: OK
+Dec 03 15:06:25 yofc-network-lan-services-r216-20261203 setpriv[3259]: Firewall publication failed: CONFLICT: initial firewall chains are missing or changed
+Dec 03 15:06:25 yofc-network-lan-services-r216-20261203 setpriv[3290]: Firewall publication failed: CONFLICT: initial firewall chains are missing or changed
+Dec 03 15:07:10 yofc-network-lan-services-r216-20261203 setpriv[4231]: Firewall publication failed: CONFLICT: initial firewall chains are missing or changed
+Dec 03 15:07:10 yofc-network-lan-services-r216-20261203 setpriv[4263]: Firewall publication failed: CONFLICT: initial firewall chains are missing or changed
+Dec 03 15:07:52 yofc-network-lan-services-r216-20261203 NetworkManager[3604]: <warn>  [1796310472.5088] dns-mgr: could not commit DNS changes: Failed to rename file “/etc/resolv.conf.MQ2XZ3” to “/etc/resolv.conf”: g_rename() failed: Device or resource busy
+Dec 03 15:07:52 yofc-network-lan-services-r216-20261203 NetworkManager[3604]: <warn>  [1796310472.5119] dns-mgr: could not commit DNS changes: Failed to rename file “/etc/resolv.conf.KT5XZ3” to “/etc/resolv.conf”: g_rename() failed: Device or resource busy
+Dec 03 15:07:52 yofc-network-lan-services-r216-20261203 NetworkManager[3604]: <warn>  [1796310472.5142] dns-mgr: could not commit DNS changes: Failed to rename file “/etc/resolv.conf.OT7XZ3” to “/etc/resolv.conf”: g_rename() failed: Device or resource busy
+/dev/vdb1[/docker/containers/5cf89a1d936824f6ebf0650f7906d7791254b9dc16d0261feb70cf276eadd9c9/resolv.conf]
+nameserver 198.51.100.2
+Result=success
+ExecMainStatus=0
+table ip filter
+table ip nat
+table ip mangle
+table ip6 filter
+table ip6 nat
+table ip6 mangle
+MainPID=5489
+InvocationID=2a89e94d6f5a4cf69bb8a236e43a2f4c

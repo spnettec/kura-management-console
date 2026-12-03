@@ -1,0 +1,29 @@
+tmpfs rw,nosuid,nodev,relatime
+Running as unit: r216-udev.service; invocation ID: f931a7ef9fd3451e83f0fdb4a169d64e
+/sys/devices/virtual/net/y216trunk
+settle /sys/devices/virtual/net/y216trunk
+/sys/devices/virtual/net/y216lan4
+settle /sys/devices/virtual/net/y216lan4
+/sys/devices/virtual/net/y216wan
+settle /sys/devices/virtual/net/y216wan
+Connection 'y216-parent' (3bd31698-c7f1-4d14-ab72-2adaaa42cfc7) successfully added.
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/2)
+r216-v4 net:[4026533182]
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+wire4@if3        UP             fe80::606f:3dff:fe9c:a259/64
+r216-v6 net:[4026532974]
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+wire6@if2        UP             fe80::2075:fbff:fe98:a74d/64
+vlan216@wire6    UP             2001:db8:216::20/64 fe80::2075:fbff:fe98:a74d/64
+r216-wan net:[4026533286]
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+upstream@if4     UP             198.51.100.2/24 fe80::35:d3ff:fee0:ffb2/64
+DEVICE     TYPE      STATE         CONNECTION
+y216trunk  ethernet  connected     y216-parent
+y216lan4   ethernet  disconnected  --
+y216wan    ethernet  disconnected  --
+lo         loopback  unmanaged     --
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+y216trunk@if2    UP
+y216lan4@if2     UP
+y216wan@if2      UP

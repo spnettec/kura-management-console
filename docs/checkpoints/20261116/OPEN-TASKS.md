@@ -1,3 +1,7 @@
+## 2026-12-03 R216 修复网络 REST 快照竞态，实装 DHCP 与双栈 DNS
+
+父项 #6。在旧正式 Networking 上证实 PUT 200 后即时配置已改、快照仍为旧字节。Networking `8d84635` 通过 Core 批量 API 在同一次更新中持久化提交。正式 ARM64 原 Root 升级后，IPv4 DHCP 和以太网/VLAN 双栈 DNS 实际收发，停止三项服务再启动 Kura 后自动恢复，原快照和 31 项配置字段保持。正式禁用后无租约、双族 DNS 拒绝，33 份原件停机冷读。R190/R21 保留，无新 VM。其余网络矩阵及历史仍需补证。完整 3/12。[R216](../20261201/network-lan-services-r216/README.md)
+
 ## 2026-12-03 R215 正式 NetworkManager 双栈 VLAN 与原快照回滚
 
 父项 #6。Debian 13.7 ARM64 独占 Root 内，Kura HTTPS 正式创建和换配 VLAN 215，双栈带标签 ICMP 实测通过。停 Main 和 NetworkManager、移除运行态接口后同 Root 恢复原连接 UUID 及新地址。正式禁用后两族不通，按原快照 ID 回滚后创建新连接并恢复初始双栈地址。265 份实装载荷和七份停机原件匹配。保留 R190、R21，未增开 VM。受托 VLAN、其余双栈矩阵和原历史仍需补证。完整 3/12。[R215](../20261201/network-vlan-r215/README.md)
