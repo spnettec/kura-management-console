@@ -1,0 +1,36 @@
+System Root 1048610:13079720
+Writer Root 1048610:13082333
+Restart=on-failure
+MainPID=11231
+NRestarts=0
+Id=kura.service
+ActiveState=active
+InvocationID=9f0825332ad64044afba8936cf741016
+
+Restart=on-failure
+MainPID=2741
+NRestarts=0
+Id=kura-management-agent-v2.service
+ActiveState=active
+InvocationID=a28483a6335b4654bac9b371c49d422a
+
+Restart=on-failure
+MainPID=3647
+NRestarts=0
+Id=NetworkManager.service
+ActiveState=active
+InvocationID=e158f1b562684345849b953efc64c2be
+
+Restart=on-failure
+MainPID=14190
+NRestarts=1
+Id=named.service
+ActiveState=active
+InvocationID=d467ac1bb5574125a016f42613f50acb
+
+Restart=no
+MainPID=13880
+NRestarts=0
+Id=kura-dhcp.service
+ActiveState=active
+InvocationID=b531ea6b2e5a4618b2760620e1a71c76

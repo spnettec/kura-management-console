@@ -1,0 +1,35 @@
+Listener 5657 /usr/sbin/dnsmasq
+0::/system.slice/dnsmasq.service
+/usr/sbin/dnsmasq -x /run/dnsmasq/dnsmasq.pid -u dnsmasq -7 /etc/dnsmasq.d,.dpkg-dist,.dpkg-old,.dpkg-new --local-service --trust-anchor=.,20326,8,2,E06D44B80B8F1D39A95C0B0D7C65D08458E880409BBC683457104237C7F8EC8D --trust-anchor=.,38696,8,2,683D2D0ACB8C9B712A1948B27F741219298D0A450D612C483AF444A4C0FB2B16
+/proc/self/ns/net 5:4026532760
+/run/netns/r227-wan 5:4026533286
+[main]
+no-auto-default=*
+dns=default
+rc-manager=file
+
+[device-r227-links]
+match-device=interface-name:y227trunk;interface-name:y227trunk4;interface-name:y227wanpar
+managed=1
+DEVICE      TYPE      STATE         CONNECTION
+y227vlan    vlan      connected     kura-y227vlan-connection
+y227lan4    vlan      connected     kura-y227lan4-connection
+y227wan     vlan      connected     kura-y227wan-connection
+y227trunk   ethernet  disconnected  --
+y227trunk4  ethernet  disconnected  --
+y227wanpar  ethernet  disconnected  --
+lo          loopback  unmanaged     --
+MainPID=5880
+Id=named.service
+ActiveState=active
+FragmentPath=/usr/lib/systemd/system/named.service
+
+MainPID=5564
+Id=kura-dhcp.service
+ActiveState=active
+FragmentPath=/usr/lib/systemd/system/kura-dhcp.service
+
+MainPID=4955
+Id=r227-upstream.service
+ActiveState=active
+FragmentPath=/run/systemd/transient/r227-upstream.service

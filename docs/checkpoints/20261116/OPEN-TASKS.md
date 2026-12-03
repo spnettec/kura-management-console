@@ -1,3 +1,7 @@
+## 2026-12-04 R227–R228 接管后独立 DHCP 与 BIND 故障恢复
+
+父项 #5/#6，关联 #3/#12。R227 实测旧专用 DHCP 异常退出后无自动启动和无租约，显式恢复后原租约及双栈 DNS 通过；BIND 由 systemd 自行恢复。Core `9351c9739e` 修复 DHCP 自动重启，JDK 21 正式 ARM64 包在新 R228 通过原号接管、独立故障自动恢复及显式停启。原 Core/Agent/NM/BIND、profile 与回执保持，两个现场各 23 件原件停机冷读。R190/R21 保留，完整 3/12。[R227–R228](../20261201/nm-lan-recovery-r228/README.md)
+
 ## 2026-12-04 R225–R226 正式接管期间 DHCP 与双栈 DNS
 
 父项 #5/#6/#12。R225 以实际 D-Bus 类型核证 veth 与配置声明的 Ethernet 不符，原场景停放及 17 件冷读。R226 使用三条实际 VLAN，正式 Networking `d8c651b` 修复 IPv4 VLAN DHCP 下发 DNS 但 BIND 不监听的缺口。2,276 项 JDK 21 回归、同 Root 正式换版和实际载荷配对通过。原号接管时 Main 为 0，DHCP 及双栈 DNS 仍有报文，提交后 Main 合法、原 provider、进程与回执保持。25 件停机原件匹配，保留 R190/R21，完整 3/12。[R225–R226](../20261201/nm-delegated-lan-r226/README.md)

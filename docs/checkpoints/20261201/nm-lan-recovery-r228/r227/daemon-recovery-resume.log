@@ -1,0 +1,119 @@
+Original ownership e4de9947-689c-4c5a-9e89-81574d7b3ac9 CURRENT_CORE_VERIFIED and Agent READY
+/etc/machine-id: OK
+active
+active
+active
+active
+MainPID=13880
+InvocationID=b531ea6b2e5a4618b2760620e1a71c76
+
+MainPID=6097
+InvocationID=0a44bfa53cc347c1ae131718fd3b7d8e
+udhcpc: started, v1.37.0
+udhcpc: broadcasting discover
+udhcpc: broadcasting select for 192.0.2.110, server 192.0.2.1
+udhcpc: lease of 192.0.2.110 obtained from 192.0.2.1, lease time 3600
+DHCPACK IP=192.0.2.110 DNS=192.0.2.1 Router=192.0.2.1 NetworkMask=255.255.255.0 Lease=3600 Server=192.0.2.1
+DHCPACK IP=192.0.2.110 DNS=192.0.2.1 Router=192.0.2.1 NetworkMask=255.255.255.0 Lease=3600 Server=192.0.2.1
+DNS UDP server=192.0.2.1 label=dhcp-recovered-v4-udp.r227.test family=IPv4 value=203.0.113.229
+DNS UDP server=2001:db8:229::1 label=dhcp-recovered-v6-udp.r227.test family=IPv6 value=2001:db8:ffff::229
+DNS TCP server=192.0.2.1 label=dhcp-recovered-v4-tcp.r227.test family=IPv4 value=203.0.113.229
+DNS TCP server=2001:db8:229::1 label=dhcp-recovered-v6-tcp.r227.test family=IPv6 value=2001:db8:ffff::229
+Dec 03 17:16:13 yofc-nm-lan-recovery-r227-20261204 ip[4955]: dnsmasq[4955]: query[A] dhcp-recovered-v4-udp.r227.test from 198.51.100.1
+Dec 03 17:16:13 yofc-nm-lan-recovery-r227-20261204 ip[4955]: dnsmasq[4955]: query[AAAA] dhcp-recovered-v6-udp.r227.test from 198.51.100.1
+Dec 03 17:16:13 yofc-nm-lan-recovery-r227-20261204 ip[4955]: dnsmasq[4955]: query[A] dhcp-recovered-v4-tcp.r227.test from 198.51.100.1
+Dec 03 17:16:13 yofc-nm-lan-recovery-r227-20261204 ip[4955]: dnsmasq[4955]: query[AAAA] dhcp-recovered-v6-tcp.r227.test from 198.51.100.1
+    vlan protocol 802.1Q id 229 <REORDER_HDR> addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536
+    vlan protocol 802.1Q id 230 <REORDER_HDR> addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536
+    vlan protocol 802.1Q id 231 <REORDER_HDR> addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536
+nameserver 198.51.100.2
+/etc/kura/network-owner-agent: OK
+/etc/kura/firewall-owner-agent: OK
+/var/lib/kura-management-nm-writer/firewall/imported-confirmed.json: OK
+/var/lib/kura-management-nm-writer/nm-ownership/e4de9947-689c-4c5a-9e89-81574d7b3ac9.lease.json: OK
+/var/lib/kura-management-nm-writer/nm-ownership/transaction.json: OK
+/etc/kura/dhcp-service/dnsmasq.conf: OK
+/opt/eclipse/kura/user/snapshots/snapshot_0.xml: OK
+/opt/eclipse/kura/user/snapshots/snapshot_1796317924448.xml: OK
+/opt/eclipse/kura/user/snapshots/snapshot_1796317924690.xml: OK
+
+named.service original PID 6097 invocation 0a44bfa53cc347c1ae131718fd3b7d8e policy on-failure
+Restart=on-failure
+MainPID=6097
+Result=success
+NRestarts=0
+ExecMainCode=0
+ExecMainStatus=0
+ActiveState=active
+SubState=running
+InvocationID=0a44bfa53cc347c1ae131718fd3b7d8e
+Restart=on-failure
+MainPID=0
+Result=signal
+NRestarts=0
+ExecMainCode=2
+ExecMainStatus=9
+ActiveState=activating
+SubState=auto-restart
+InvocationID=0a44bfa53cc347c1ae131718fd3b7d8e
+Restart=on-failure
+MainPID=14190
+Result=success
+NRestarts=1
+ExecMainCode=0
+ExecMainStatus=0
+ActiveState=active
+SubState=running
+InvocationID=d467ac1bb5574125a016f42613f50acb
+listening on IPv4 interface y227lan4, 192.0.2.1#53
+listening on IPv6 interface y227vlan, 2001:db8:229::1#53
+Disabling periodic interface re-scans timer
+generating session key for dynamic DNS
+none:98: 'max-cache-size 90%' - setting to 8097MB (out of 8997MB)
+configuring command channel from '/etc/bind/rndc.key'
+command channel listening on 127.0.0.1#953
+configuring command channel from '/etc/bind/rndc.key'
+command channel listening on ::1#953
+all zones loaded
+FIPS mode is disabled
+running
+/etc/machine-id: OK
+active
+active
+active
+active
+MainPID=13880
+InvocationID=b531ea6b2e5a4618b2760620e1a71c76
+
+MainPID=14190
+InvocationID=d467ac1bb5574125a016f42613f50acb
+udhcpc: started, v1.37.0
+udhcpc: broadcasting discover
+udhcpc: broadcasting select for 192.0.2.110, server 192.0.2.1
+udhcpc: lease of 192.0.2.110 obtained from 192.0.2.1, lease time 3600
+DHCPACK IP=192.0.2.110 DNS=192.0.2.1 Router=192.0.2.1 NetworkMask=255.255.255.0 Lease=3600 Server=192.0.2.1
+DHCPACK IP=192.0.2.110 DNS=192.0.2.1 Router=192.0.2.1 NetworkMask=255.255.255.0 Lease=3600 Server=192.0.2.1
+DNS UDP server=192.0.2.1 label=bind-recovered-v4-udp.r227.test family=IPv4 value=203.0.113.229
+DNS UDP server=2001:db8:229::1 label=bind-recovered-v6-udp.r227.test family=IPv6 value=2001:db8:ffff::229
+DNS TCP server=192.0.2.1 label=bind-recovered-v4-tcp.r227.test family=IPv4 value=203.0.113.229
+DNS TCP server=2001:db8:229::1 label=bind-recovered-v6-tcp.r227.test family=IPv6 value=2001:db8:ffff::229
+Dec 03 17:16:14 yofc-nm-lan-recovery-r227-20261204 ip[4955]: dnsmasq[4955]: query[A] bind-recovered-v4-udp.r227.test from 198.51.100.1
+Dec 03 17:16:14 yofc-nm-lan-recovery-r227-20261204 ip[4955]: dnsmasq[4955]: query[AAAA] bind-recovered-v6-udp.r227.test from 198.51.100.1
+Dec 03 17:16:14 yofc-nm-lan-recovery-r227-20261204 ip[4955]: dnsmasq[4955]: query[A] bind-recovered-v4-tcp.r227.test from 198.51.100.1
+Dec 03 17:16:14 yofc-nm-lan-recovery-r227-20261204 ip[4955]: dnsmasq[4955]: query[AAAA] bind-recovered-v6-tcp.r227.test from 198.51.100.1
+    vlan protocol 802.1Q id 229 <REORDER_HDR> addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536
+    vlan protocol 802.1Q id 230 <REORDER_HDR> addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536
+    vlan protocol 802.1Q id 231 <REORDER_HDR> addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536
+nameserver 198.51.100.2
+/etc/kura/network-owner-agent: OK
+/etc/kura/firewall-owner-agent: OK
+/var/lib/kura-management-nm-writer/firewall/imported-confirmed.json: OK
+/var/lib/kura-management-nm-writer/nm-ownership/e4de9947-689c-4c5a-9e89-81574d7b3ac9.lease.json: OK
+/var/lib/kura-management-nm-writer/nm-ownership/transaction.json: OK
+/etc/kura/dhcp-service/dnsmasq.conf: OK
+/opt/eclipse/kura/user/snapshots/snapshot_0.xml: OK
+/opt/eclipse/kura/user/snapshots/snapshot_1796317924448.xml: OK
+/opt/eclipse/kura/user/snapshots/snapshot_1796317924690.xml: OK
+Original ownership e4de9947-689c-4c5a-9e89-81574d7b3ac9 CURRENT_CORE_VERIFIED and Agent READY
+62:08:a9:bc:28:a1 192.0.2.110 01:62:08:a9:bc:28:a1
+Separate DHCP and BIND recovery completed with original Core 11231 Agent 2741 NM 3647

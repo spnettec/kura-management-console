@@ -1,0 +1,9 @@
+8bc5fadb98e5c52bebb04bdd0f5183f544213e8d96df96135345fb4c72c7bbf5  /usr/lib/systemd/system/kura-dhcp.service
+547a54ef690cb38f4895bfd659883c32a0003addb53bd633a236daffc706b033  /opt/eclipse/kura/bin/gen_config_ini.sh
+Restart=on-failure
+RestartUSec=1s
+User=dnsmasq
+NoNewPrivileges=yes
+FragmentPath=/usr/lib/systemd/system/kura-dhcp.service
+StartLimitIntervalUSec=10s
+StartLimitBurst=5

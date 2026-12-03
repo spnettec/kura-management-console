@@ -1,0 +1,120 @@
+Original ownership 2510a3c4-48a1-47aa-9f35-272a123169e1 CURRENT_CORE_VERIFIED and Agent READY
+
+kura-dhcp.service original PID 5571 invocation 85da17cde5b34ea0a93a6090700e1765 policy on-failure
+Restart=on-failure
+MainPID=5571
+Result=success
+NRestarts=0
+ExecMainCode=0
+ExecMainStatus=0
+ActiveState=active
+SubState=running
+InvocationID=85da17cde5b34ea0a93a6090700e1765
+Restart=on-failure
+MainPID=0
+Result=signal
+NRestarts=0
+ExecMainCode=2
+ExecMainStatus=9
+ActiveState=activating
+SubState=auto-restart
+InvocationID=85da17cde5b34ea0a93a6090700e1765
+Restart=on-failure
+MainPID=13392
+Result=success
+NRestarts=1
+ExecMainCode=0
+ExecMainStatus=0
+ActiveState=active
+SubState=running
+InvocationID=86754f64ffb343a186ac4628dc78d0e5
+DHCPDISCOVER(y228lan4) ba:da:cd:0a:3f:c1
+DHCPOFFER(y228lan4) 192.0.2.111 ba:da:cd:0a:3f:c1
+DHCPDISCOVER(y228lan4) ba:da:cd:0a:3f:c1
+DHCPOFFER(y228lan4) 192.0.2.111 ba:da:cd:0a:3f:c1
+DHCPDISCOVER(y228lan4) ba:da:cd:0a:3f:c1
+DHCPOFFER(y228lan4) 192.0.2.111 ba:da:cd:0a:3f:c1
+DHCPREQUEST(y228lan4) 192.0.2.111 ba:da:cd:0a:3f:c1
+DHCPACK(y228lan4) 192.0.2.111 ba:da:cd:0a:3f:c1 r228-approved
+started, version 2.91 DNS disabled
+compile time options: IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset nftset auth DNSSEC loop-detect inotify dumpfile
+DHCP, IP range 192.0.2.110 -- 192.0.2.115, lease time 1h
+DHCP, sockets bound exclusively to interface y228lan4
+/etc/machine-id: OK
+active
+active
+active
+active
+MainPID=13392
+InvocationID=86754f64ffb343a186ac4628dc78d0e5
+
+MainPID=5454
+InvocationID=6eeab6d149e64d1f816728ca4fe6caff
+udhcpc: started, v1.37.0
+udhcpc: broadcasting discover
+udhcpc: broadcasting select for 192.0.2.111, server 192.0.2.1
+udhcpc: lease of 192.0.2.111 obtained from 192.0.2.1, lease time 3600
+DHCPACK IP=192.0.2.111 DNS=192.0.2.1 Router=192.0.2.1 NetworkMask=255.255.255.0 Lease=3600 Server=192.0.2.1
+DHCPACK IP=192.0.2.111 DNS=192.0.2.1 Router=192.0.2.1 NetworkMask=255.255.255.0 Lease=3600 Server=192.0.2.1
+DNS UDP server=192.0.2.1 label=dhcp-recovered-v4-udp.r228.test family=IPv4 value=203.0.113.232
+DNS UDP server=2001:db8:232::1 label=dhcp-recovered-v6-udp.r228.test family=IPv6 value=2001:db8:ffff::232
+DNS TCP server=192.0.2.1 label=dhcp-recovered-v4-tcp.r228.test family=IPv4 value=203.0.113.232
+DNS TCP server=2001:db8:232::1 label=dhcp-recovered-v6-tcp.r228.test family=IPv6 value=2001:db8:ffff::232
+Dec 03 17:20:11 yofc-nm-lan-recovery-r228-20261204 ip[5022]: dnsmasq[5022]: query[A] dhcp-recovered-v4-udp.r228.test from 198.51.100.1
+Dec 03 17:20:11 yofc-nm-lan-recovery-r228-20261204 ip[5022]: dnsmasq[5022]: query[AAAA] dhcp-recovered-v6-udp.r228.test from 198.51.100.1
+Dec 03 17:20:11 yofc-nm-lan-recovery-r228-20261204 ip[5022]: dnsmasq[5022]: query[A] dhcp-recovered-v4-tcp.r228.test from 198.51.100.1
+Dec 03 17:20:11 yofc-nm-lan-recovery-r228-20261204 ip[5022]: dnsmasq[5022]: query[AAAA] dhcp-recovered-v6-tcp.r228.test from 198.51.100.1
+    vlan protocol 802.1Q id 232 <REORDER_HDR> addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536
+    vlan protocol 802.1Q id 233 <REORDER_HDR> addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536
+    vlan protocol 802.1Q id 234 <REORDER_HDR> addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536
+nameserver 198.51.100.2
+/etc/kura/network-owner-agent: OK
+/etc/kura/firewall-owner-agent: OK
+/var/lib/kura-management-nm-writer/firewall/imported-confirmed.json: OK
+/var/lib/kura-management-nm-writer/nm-ownership/2510a3c4-48a1-47aa-9f35-272a123169e1.lease.json: OK
+/var/lib/kura-management-nm-writer/nm-ownership/transaction.json: OK
+/etc/kura/dhcp-service/dnsmasq.conf: OK
+/opt/eclipse/kura/user/snapshots/snapshot_0.xml: OK
+/opt/eclipse/kura/user/snapshots/snapshot_1796318310530.xml: OK
+/opt/eclipse/kura/user/snapshots/snapshot_1796318310684.xml: OK
+Explicit stop remained inactive with no scheduled job for five seconds
+/etc/machine-id: OK
+active
+active
+active
+active
+MainPID=13482
+InvocationID=1ad15485ff314d5bb28fe5ef740a7987
+
+MainPID=5454
+InvocationID=6eeab6d149e64d1f816728ca4fe6caff
+udhcpc: started, v1.37.0
+udhcpc: broadcasting discover
+udhcpc: broadcasting select for 192.0.2.111, server 192.0.2.1
+udhcpc: lease of 192.0.2.111 obtained from 192.0.2.1, lease time 3600
+DHCPACK IP=192.0.2.111 DNS=192.0.2.1 Router=192.0.2.1 NetworkMask=255.255.255.0 Lease=3600 Server=192.0.2.1
+DHCPACK IP=192.0.2.111 DNS=192.0.2.1 Router=192.0.2.1 NetworkMask=255.255.255.0 Lease=3600 Server=192.0.2.1
+DNS UDP server=192.0.2.1 label=operator-start-v4-udp.r228.test family=IPv4 value=203.0.113.232
+DNS UDP server=2001:db8:232::1 label=operator-start-v6-udp.r228.test family=IPv6 value=2001:db8:ffff::232
+DNS TCP server=192.0.2.1 label=operator-start-v4-tcp.r228.test family=IPv4 value=203.0.113.232
+DNS TCP server=2001:db8:232::1 label=operator-start-v6-tcp.r228.test family=IPv6 value=2001:db8:ffff::232
+Dec 03 17:20:16 yofc-nm-lan-recovery-r228-20261204 ip[5022]: dnsmasq[5022]: query[A] operator-start-v4-udp.r228.test from 198.51.100.1
+Dec 03 17:20:16 yofc-nm-lan-recovery-r228-20261204 ip[5022]: dnsmasq[5022]: query[AAAA] operator-start-v6-udp.r228.test from 198.51.100.1
+Dec 03 17:20:16 yofc-nm-lan-recovery-r228-20261204 ip[5022]: dnsmasq[5022]: query[A] operator-start-v4-tcp.r228.test from 198.51.100.1
+Dec 03 17:20:16 yofc-nm-lan-recovery-r228-20261204 ip[5022]: dnsmasq[5022]: query[AAAA] operator-start-v6-tcp.r228.test from 198.51.100.1
+    vlan protocol 802.1Q id 232 <REORDER_HDR> addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536
+    vlan protocol 802.1Q id 233 <REORDER_HDR> addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536
+    vlan protocol 802.1Q id 234 <REORDER_HDR> addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536
+nameserver 198.51.100.2
+/etc/kura/network-owner-agent: OK
+/etc/kura/firewall-owner-agent: OK
+/var/lib/kura-management-nm-writer/firewall/imported-confirmed.json: OK
+/var/lib/kura-management-nm-writer/nm-ownership/2510a3c4-48a1-47aa-9f35-272a123169e1.lease.json: OK
+/var/lib/kura-management-nm-writer/nm-ownership/transaction.json: OK
+/etc/kura/dhcp-service/dnsmasq.conf: OK
+/opt/eclipse/kura/user/snapshots/snapshot_0.xml: OK
+/opt/eclipse/kura/user/snapshots/snapshot_1796318310530.xml: OK
+/opt/eclipse/kura/user/snapshots/snapshot_1796318310684.xml: OK
+Original ownership 2510a3c4-48a1-47aa-9f35-272a123169e1 CURRENT_CORE_VERIFIED and Agent READY
+ba:da:cd:0a:3f:c1 192.0.2.111 01:ba:da:cd:0a:3f:c1
+Automatic DHCP recovery and explicit stop/start completed with original Core 10732 Agent 2741 NM 3759
