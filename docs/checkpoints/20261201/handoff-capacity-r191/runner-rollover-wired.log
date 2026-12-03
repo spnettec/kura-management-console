@@ -1,0 +1,16 @@
+node:fs:561
+  return binding.open(
+                 ^
+
+Error: EEXIST: file already exists, open '/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/handoff-capacity-r191/evidence/browser-rollover.json'
+    at Object.openSync (node:fs:561:18)
+    at writeFileSync (node:fs:2428:35)
+    at put (file:///Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/handoff-capacity-r191/control/browser.mjs:13:25)
+    at file:///Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/handoff-capacity-r191/control/browser.mjs:341:5 {
+  errno: -17,
+  code: 'EEXIST',
+  syscall: 'open',
+  path: '/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/handoff-capacity-r191/evidence/browser-rollover.json'
+}
+
+Node.js v24.15.0

@@ -1,0 +1,26 @@
+E
+======================================================================
+ERROR: test_full_authority_table_records_a_closed_gwt_request_without_issuing_credentials (__main__.HandoffCapacityTest.test_full_authority_table_records_a_closed_gwt_request_without_issuing_credentials)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/src/kura/distrib/src/test/test_key_handoff_capacity.py", line 273, in test_full_authority_table_records_a_closed_gwt_request_without_issuing_credentials
+    refused = self.reserve(frame)
+  File "/src/kura/distrib/src/test/test_key_handoff_capacity.py", line 45, in reserve
+    return self.coordinator.reserve(frame, os.getpid(), 0 if frame['source']=='local-admin' else 42, 1001, 42)
+           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/src/kura/distrib/src/main/resources/unfiltered/pkg/bin/kura_key_service.py", line 476, in reserve
+    self.require_capacity(admission=value)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/src/kura/distrib/src/main/resources/unfiltered/pkg/bin/kura_key_service.py", line 307, in require_capacity
+    require(used['operations'] <= MAX_OPERATIONS and used['admissions'] <= 256
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        and used['startups'] <= 32 and used['handoffs'] <= 32, 'CAPACITY')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/src/kura/distrib/src/main/resources/unfiltered/pkg/bin/kura_key_service.py", line 66, in require
+    raise Failure(reason)
+kura_key_service.Failure: CAPACITY
+
+----------------------------------------------------------------------
+Ran 1 test in 0.779s
+
+FAILED (errors=1)
