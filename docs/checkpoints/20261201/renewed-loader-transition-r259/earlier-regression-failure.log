@@ -1,0 +1,644 @@
+.................................................................................................................................EEEE.EEEEEEEEEEEEEEEEE
+======================================================================
+ERROR: test_bad_tls_proof_does_not_create_an_intent_or_clear_the_predecessor (test_native_transport.NativeTransportTests.test_bad_tls_proof_does_not_create_an_intent_or_clear_the_predecessor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/packaging/test_native_transport.py", line 173, in test_bad_tls_proof_does_not_create_an_intent_or_clear_the_predecessor
+    self.configure()
+  File "/packaging/test_native_transport.py", line 49, in configure
+    def configure(self):return self.control.configure(self.operation,self.endpoint)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 3932, in configure
+    state,summary=self.snapshot(local,business=business)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 3870, in snapshot
+    return self.source.enrolled_snapshot(local,summary,include_transport=False,business=business,allow_renewed=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 1250, in enrolled_snapshot
+    report=RetainedBusiness(self).inspect(business.get('packagePath'),business.get('packageSha256'),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1118, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1122, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1183, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: NativeTransportTests.empty_inventory() got an unexpected keyword argument 'loader_transition'
+
+======================================================================
+ERROR: test_changed_result_bytes_cannot_report_original_applied_fate (test_native_transport.NativeTransportTests.test_changed_result_bytes_cannot_report_original_applied_fate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/packaging/test_native_transport.py", line 216, in test_changed_result_bytes_cannot_report_original_applied_fate
+    self.configure();p=self.setup.path(self.control.record(self.operation,'result.json'));p.write_bytes(p.read_bytes()+b' ')
+    ^^^^^^^^^^^^^^^^
+  File "/packaging/test_native_transport.py", line 49, in configure
+    def configure(self):return self.control.configure(self.operation,self.endpoint)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 3932, in configure
+    state,summary=self.snapshot(local,business=business)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 3870, in snapshot
+    return self.source.enrolled_snapshot(local,summary,include_transport=False,business=business,allow_renewed=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 1250, in enrolled_snapshot
+    report=RetainedBusiness(self).inspect(business.get('packagePath'),business.get('packageSha256'),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1118, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1122, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1183, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: NativeTransportTests.empty_inventory() got an unexpected keyword argument 'loader_transition'
+
+======================================================================
+ERROR: test_cross_host_completion_keeps_the_original_proof_after_interruption (test_native_transport.NativeTransportTests.test_cross_host_completion_keeps_the_original_proof_after_interruption)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/packaging/test_native_transport.py", line 184, in test_cross_host_completion_keeps_the_original_proof_after_interruption
+    self.configure()
+  File "/packaging/test_native_transport.py", line 49, in configure
+    def configure(self):return self.control.configure(self.operation,self.endpoint)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 3932, in configure
+    state,summary=self.snapshot(local,business=business)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 3870, in snapshot
+    return self.source.enrolled_snapshot(local,summary,include_transport=False,business=business,allow_renewed=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 1250, in enrolled_snapshot
+    report=RetainedBusiness(self).inspect(business.get('packagePath'),business.get('packageSha256'),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1118, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1122, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1183, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: NativeTransportTests.empty_inventory() got an unexpected keyword argument 'loader_transition'
+
+======================================================================
+ERROR: test_duplicate_id_is_readonly_and_different_payload_or_new_id_cannot_replace_configuration (test_native_transport.NativeTransportTests.test_duplicate_id_is_readonly_and_different_payload_or_new_id_cannot_replace_configuration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/packaging/test_native_transport.py", line 58, in test_duplicate_id_is_readonly_and_different_payload_or_new_id_cannot_replace_configuration
+    self.configure();path=self.setup.path(self.control.PUBLIC);before=path.stat()
+    ^^^^^^^^^^^^^^^^
+  File "/packaging/test_native_transport.py", line 49, in configure
+    def configure(self):return self.control.configure(self.operation,self.endpoint)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 3932, in configure
+    state,summary=self.snapshot(local,business=business)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 3870, in snapshot
+    return self.source.enrolled_snapshot(local,summary,include_transport=False,business=business,allow_renewed=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 1250, in enrolled_snapshot
+    report=RetainedBusiness(self).inspect(business.get('packagePath'),business.get('packageSha256'),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1118, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1122, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1183, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: NativeTransportTests.empty_inventory() got an unexpected keyword argument 'loader_transition'
+
+======================================================================
+ERROR: test_inconsistent_global_identity_scope_is_refused_before_any_publication (test_native_transport.NativeTransportTests.test_inconsistent_global_identity_scope_is_refused_before_any_publication)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/packaging/test_native_transport.py", line 119, in test_inconsistent_global_identity_scope_is_refused_before_any_publication
+    with self.assertRaises(OSError):self.configure()
+                                    ^^^^^^^^^^^^^^^^
+  File "/packaging/test_native_transport.py", line 49, in configure
+    def configure(self):return self.control.configure(self.operation,self.endpoint)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 3932, in configure
+    state,summary=self.snapshot(local,business=business)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 3870, in snapshot
+    return self.source.enrolled_snapshot(local,summary,include_transport=False,business=business,allow_renewed=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 1250, in enrolled_snapshot
+    report=RetainedBusiness(self).inspect(business.get('packagePath'),business.get('packageSha256'),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1118, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1122, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1183, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: NativeTransportTests.empty_inventory() got an unexpected keyword argument 'loader_transition'
+
+======================================================================
+ERROR: test_inspection_keeps_registered_address_and_rejects_a_port_alias (test_native_transport.NativeTransportTests.test_inspection_keeps_registered_address_and_rejects_a_port_alias)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/packaging/test_native_transport.py", line 164, in test_inspection_keeps_registered_address_and_rejects_a_port_alias
+    self.configure()
+  File "/packaging/test_native_transport.py", line 49, in configure
+    def configure(self):return self.control.configure(self.operation,self.endpoint)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 3932, in configure
+    state,summary=self.snapshot(local,business=business)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 3870, in snapshot
+    return self.source.enrolled_snapshot(local,summary,include_transport=False,business=business,allow_renewed=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 1250, in enrolled_snapshot
+    report=RetainedBusiness(self).inspect(business.get('packagePath'),business.get('packageSha256'),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1118, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1122, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1183, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: NativeTransportTests.empty_inventory() got an unexpected keyword argument 'loader_transition'
+
+======================================================================
+ERROR: test_interrupted_replacement_resumes_only_the_reviewed_predecessor (test_native_transport.NativeTransportTests.test_interrupted_replacement_resumes_only_the_reviewed_predecessor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/packaging/test_native_transport.py", line 237, in test_interrupted_replacement_resumes_only_the_reviewed_predecessor
+    self.configure()
+  File "/packaging/test_native_transport.py", line 49, in configure
+    def configure(self):return self.control.configure(self.operation,self.endpoint)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 3932, in configure
+    state,summary=self.snapshot(local,business=business)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 3870, in snapshot
+    return self.source.enrolled_snapshot(local,summary,include_transport=False,business=business,allow_renewed=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 1250, in enrolled_snapshot
+    report=RetainedBusiness(self).inspect(business.get('packagePath'),business.get('packageSha256'),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1118, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1122, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1183, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: NativeTransportTests.empty_inventory() got an unexpected keyword argument 'loader_transition'
+
+======================================================================
+ERROR: test_lost_current_pointer_reply_never_replaces_the_pointer (test_native_transport.NativeTransportTests.test_lost_current_pointer_reply_never_replaces_the_pointer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/packaging/test_native_transport.py", line 82, in test_lost_current_pointer_reply_never_replaces_the_pointer
+    def test_lost_current_pointer_reply_never_replaces_the_pointer(self):self.interrupted(self.control.CURRENT,'replace')
+                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/test_native_transport.py", line 70, in interrupted
+    with self.assertRaises(OSError):self.configure()
+                                    ^^^^^^^^^^^^^^^^
+  File "/packaging/test_native_transport.py", line 49, in configure
+    def configure(self):return self.control.configure(self.operation,self.endpoint)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 3932, in configure
+    state,summary=self.snapshot(local,business=business)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 3870, in snapshot
+    return self.source.enrolled_snapshot(local,summary,include_transport=False,business=business,allow_renewed=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 1250, in enrolled_snapshot
+    report=RetainedBusiness(self).inspect(business.get('packagePath'),business.get('packageSha256'),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1118, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1122, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1183, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: NativeTransportTests.empty_inventory() got an unexpected keyword argument 'loader_transition'
+
+======================================================================
+ERROR: test_lost_private_intent_reply_completes_same_operation (test_native_transport.NativeTransportTests.test_lost_private_intent_reply_completes_same_operation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/packaging/test_native_transport.py", line 80, in test_lost_private_intent_reply_completes_same_operation
+    def test_lost_private_intent_reply_completes_same_operation(self):self.interrupted(self.control.record(self.operation,'intent.json'),'immutable')
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/test_native_transport.py", line 70, in interrupted
+    with self.assertRaises(OSError):self.configure()
+                                    ^^^^^^^^^^^^^^^^
+  File "/packaging/test_native_transport.py", line 49, in configure
+    def configure(self):return self.control.configure(self.operation,self.endpoint)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 3932, in configure
+    state,summary=self.snapshot(local,business=business)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 3870, in snapshot
+    return self.source.enrolled_snapshot(local,summary,include_transport=False,business=business,allow_renewed=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 1250, in enrolled_snapshot
+    report=RetainedBusiness(self).inspect(business.get('packagePath'),business.get('packageSha256'),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1118, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1122, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1183, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: NativeTransportTests.empty_inventory() got an unexpected keyword argument 'loader_transition'
+
+======================================================================
+ERROR: test_lost_publication_reply_never_replaces_the_original_config (test_native_transport.NativeTransportTests.test_lost_publication_reply_never_replaces_the_original_config)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/packaging/test_native_transport.py", line 81, in test_lost_publication_reply_never_replaces_the_original_config
+    def test_lost_publication_reply_never_replaces_the_original_config(self):self.interrupted(self.control.PUBLIC,'replace')
+                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/test_native_transport.py", line 70, in interrupted
+    with self.assertRaises(OSError):self.configure()
+                                    ^^^^^^^^^^^^^^^^
+  File "/packaging/test_native_transport.py", line 49, in configure
+    def configure(self):return self.control.configure(self.operation,self.endpoint)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 3932, in configure
+    state,summary=self.snapshot(local,business=business)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 3870, in snapshot
+    return self.source.enrolled_snapshot(local,summary,include_transport=False,business=business,allow_renewed=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 1250, in enrolled_snapshot
+    report=RetainedBusiness(self).inspect(business.get('packagePath'),business.get('packageSha256'),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1118, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1122, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1183, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: NativeTransportTests.empty_inventory() got an unexpected keyword argument 'loader_transition'
+
+======================================================================
+ERROR: test_lost_result_reply_completes_only_original_publication (test_native_transport.NativeTransportTests.test_lost_result_reply_completes_only_original_publication)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/packaging/test_native_transport.py", line 83, in test_lost_result_reply_completes_only_original_publication
+    def test_lost_result_reply_completes_only_original_publication(self):self.interrupted(self.control.record(self.operation,'result.json'),'immutable')
+                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/test_native_transport.py", line 70, in interrupted
+    with self.assertRaises(OSError):self.configure()
+                                    ^^^^^^^^^^^^^^^^
+  File "/packaging/test_native_transport.py", line 49, in configure
+    def configure(self):return self.control.configure(self.operation,self.endpoint)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 3932, in configure
+    state,summary=self.snapshot(local,business=business)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 3870, in snapshot
+    return self.source.enrolled_snapshot(local,summary,include_transport=False,business=business,allow_renewed=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 1250, in enrolled_snapshot
+    report=RetainedBusiness(self).inspect(business.get('packagePath'),business.get('packageSha256'),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1118, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1122, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1183, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: NativeTransportTests.empty_inventory() got an unexpected keyword argument 'loader_transition'
+
+======================================================================
+ERROR: test_missing_current_proof_keeps_original_fate_but_refuses_startup_or_new_config (test_native_transport.NativeTransportTests.test_missing_current_proof_keeps_original_fate_but_refuses_startup_or_new_config)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/packaging/test_native_transport.py", line 130, in test_missing_current_proof_keeps_original_fate_but_refuses_startup_or_new_config
+    self.configure();self.setup.path(self.control.CURRENT).unlink()
+    ^^^^^^^^^^^^^^^^
+  File "/packaging/test_native_transport.py", line 49, in configure
+    def configure(self):return self.control.configure(self.operation,self.endpoint)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 3932, in configure
+    state,summary=self.snapshot(local,business=business)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 3870, in snapshot
+    return self.source.enrolled_snapshot(local,summary,include_transport=False,business=business,allow_renewed=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 1250, in enrolled_snapshot
+    report=RetainedBusiness(self).inspect(business.get('packagePath'),business.get('packageSha256'),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1118, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1122, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1183, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: NativeTransportTests.empty_inventory() got an unexpected keyword argument 'loader_transition'
+
+======================================================================
+ERROR: test_modified_predecessor_blocks_current_release_and_preservation (test_native_transport.NativeTransportTests.test_modified_predecessor_blocks_current_release_and_preservation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/packaging/test_native_transport.py", line 259, in test_modified_predecessor_blocks_current_release_and_preservation
+    self.configure()
+  File "/packaging/test_native_transport.py", line 49, in configure
+    def configure(self):return self.control.configure(self.operation,self.endpoint)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 3932, in configure
+    state,summary=self.snapshot(local,business=business)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 3870, in snapshot
+    return self.source.enrolled_snapshot(local,summary,include_transport=False,business=business,allow_renewed=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 1250, in enrolled_snapshot
+    report=RetainedBusiness(self).inspect(business.get('packagePath'),business.get('packageSha256'),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1118, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1122, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1183, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: NativeTransportTests.empty_inventory() got an unexpected keyword argument 'loader_transition'
+
+======================================================================
+ERROR: test_mutated_current_receipt_or_foreign_gateway_is_not_a_configuration_target (test_native_transport.NativeTransportTests.test_mutated_current_receipt_or_foreign_gateway_is_not_a_configuration_target)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/packaging/test_native_transport.py", line 136, in test_mutated_current_receipt_or_foreign_gateway_is_not_a_configuration_target
+    self.configure();path=self.setup.path(native.V2_STATE+'/enrollment/identity.json');value=json.loads(path.read_text())
+    ^^^^^^^^^^^^^^^^
+  File "/packaging/test_native_transport.py", line 49, in configure
+    def configure(self):return self.control.configure(self.operation,self.endpoint)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 3932, in configure
+    state,summary=self.snapshot(local,business=business)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 3870, in snapshot
+    return self.source.enrolled_snapshot(local,summary,include_transport=False,business=business,allow_renewed=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 1250, in enrolled_snapshot
+    report=RetainedBusiness(self).inspect(business.get('packagePath'),business.get('packageSha256'),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1118, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1122, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1183, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: NativeTransportTests.empty_inventory() got an unexpected keyword argument 'loader_transition'
+
+======================================================================
+ERROR: test_one_root_configuration_changes_no_identity_grant_environment_or_remote_decision (test_native_transport.NativeTransportTests.test_one_root_configuration_changes_no_identity_grant_environment_or_remote_decision)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/packaging/test_native_transport.py", line 52, in test_one_root_configuration_changes_no_identity_grant_environment_or_remote_decision
+    result=self.configure();self.assertEqual((result['state'],result['currentReadiness']),('APPLIED','READY'))
+           ^^^^^^^^^^^^^^^^
+  File "/packaging/test_native_transport.py", line 49, in configure
+    def configure(self):return self.control.configure(self.operation,self.endpoint)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 3932, in configure
+    state,summary=self.snapshot(local,business=business)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 3870, in snapshot
+    return self.source.enrolled_snapshot(local,summary,include_transport=False,business=business,allow_renewed=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 1250, in enrolled_snapshot
+    report=RetainedBusiness(self).inspect(business.get('packagePath'),business.get('packageSha256'),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1118, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1122, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1183, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: NativeTransportTests.empty_inventory() got an unexpected keyword argument 'loader_transition'
+
+======================================================================
+ERROR: test_original_global_intent_completes_before_private_index_exists (test_native_transport.NativeTransportTests.test_original_global_intent_completes_before_private_index_exists)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/packaging/test_native_transport.py", line 79, in test_original_global_intent_completes_before_private_index_exists
+    def test_original_global_intent_completes_before_private_index_exists(self):self.interrupted(self.control.PENDING,'immutable')
+                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/test_native_transport.py", line 70, in interrupted
+    with self.assertRaises(OSError):self.configure()
+                                    ^^^^^^^^^^^^^^^^
+  File "/packaging/test_native_transport.py", line 49, in configure
+    def configure(self):return self.control.configure(self.operation,self.endpoint)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 3932, in configure
+    state,summary=self.snapshot(local,business=business)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 3870, in snapshot
+    return self.source.enrolled_snapshot(local,summary,include_transport=False,business=business,allow_renewed=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 1250, in enrolled_snapshot
+    report=RetainedBusiness(self).inspect(business.get('packagePath'),business.get('packageSha256'),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1118, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1122, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1183, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: NativeTransportTests.empty_inventory() got an unexpected keyword argument 'loader_transition'
+
+======================================================================
+ERROR: test_original_v1_pending_and_result_remain_readable_without_a_new_business_probe (test_native_transport.NativeTransportTests.test_original_v1_pending_and_result_remain_readable_without_a_new_business_probe)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/packaging/test_native_transport.py", line 95, in test_original_v1_pending_and_result_remain_readable_without_a_new_business_probe
+    with self.assertRaisesRegex(OSError,'legacy intent retained'):self.configure()
+                                                                  ^^^^^^^^^^^^^^^^
+  File "/packaging/test_native_transport.py", line 49, in configure
+    def configure(self):return self.control.configure(self.operation,self.endpoint)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 3932, in configure
+    state,summary=self.snapshot(local,business=business)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 3870, in snapshot
+    return self.source.enrolled_snapshot(local,summary,include_transport=False,business=business,allow_renewed=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 1250, in enrolled_snapshot
+    report=RetainedBusiness(self).inspect(business.get('packagePath'),business.get('packageSha256'),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1118, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1122, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1183, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: NativeTransportTests.empty_inventory() got an unexpected keyword argument 'loader_transition'
+
+======================================================================
+ERROR: test_pending_state_or_code_epoch_change_is_preserved_and_refused (test_native_transport.NativeTransportTests.test_pending_state_or_code_epoch_change_is_preserved_and_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/packaging/test_native_transport.py", line 107, in test_pending_state_or_code_epoch_change_is_preserved_and_refused
+    with self.assertRaises(OSError):self.configure()
+                                    ^^^^^^^^^^^^^^^^
+  File "/packaging/test_native_transport.py", line 49, in configure
+    def configure(self):return self.control.configure(self.operation,self.endpoint)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 3932, in configure
+    state,summary=self.snapshot(local,business=business)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 3870, in snapshot
+    return self.source.enrolled_snapshot(local,summary,include_transport=False,business=business,allow_renewed=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 1250, in enrolled_snapshot
+    report=RetainedBusiness(self).inspect(business.get('packagePath'),business.get('packageSha256'),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1118, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1122, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1183, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: NativeTransportTests.empty_inventory() got an unexpected keyword argument 'loader_transition'
+
+======================================================================
+ERROR: test_return_to_registered_port_preserves_history_and_refuses_a_stale_reviewer (test_native_transport.NativeTransportTests.test_return_to_registered_port_preserves_history_and_refuses_a_stale_reviewer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/packaging/test_native_transport.py", line 220, in test_return_to_registered_port_preserves_history_and_refuses_a_stale_reviewer
+    self.configure()
+  File "/packaging/test_native_transport.py", line 49, in configure
+    def configure(self):return self.control.configure(self.operation,self.endpoint)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 3932, in configure
+    state,summary=self.snapshot(local,business=business)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 3870, in snapshot
+    return self.source.enrolled_snapshot(local,summary,include_transport=False,business=business,allow_renewed=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 1250, in enrolled_snapshot
+    report=RetainedBusiness(self).inspect(business.get('packagePath'),business.get('packageSha256'),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1118, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1122, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1183, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: NativeTransportTests.empty_inventory() got an unexpected keyword argument 'loader_transition'
+
+======================================================================
+ERROR: test_schema_extra_fields_booleans_and_unsealed_flags_are_refused (test_native_transport.NativeTransportTests.test_schema_extra_fields_booleans_and_unsealed_flags_are_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/packaging/test_native_transport.py", line 211, in test_schema_extra_fields_booleans_and_unsealed_flags_are_refused
+    self.configure();config=self.control.check()
+    ^^^^^^^^^^^^^^^^
+  File "/packaging/test_native_transport.py", line 49, in configure
+    def configure(self):return self.control.configure(self.operation,self.endpoint)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 3932, in configure
+    state,summary=self.snapshot(local,business=business)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 3870, in snapshot
+    return self.source.enrolled_snapshot(local,summary,include_transport=False,business=business,allow_renewed=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 1250, in enrolled_snapshot
+    report=RetainedBusiness(self).inspect(business.get('packagePath'),business.get('packageSha256'),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1118, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1122, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1183, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: NativeTransportTests.empty_inventory() got an unexpected keyword argument 'loader_transition'
+
+======================================================================
+ERROR: test_source_evolution_preserves_original_transport_and_switch_proofs (test_native_transport.NativeTransportTests.test_source_evolution_preserves_original_transport_and_switch_proofs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/packaging/test_native_transport.py", line 269, in test_source_evolution_preserves_original_transport_and_switch_proofs
+    self.configure();paths=self.control.proof_assets()+self.switch.proof_assets()
+    ^^^^^^^^^^^^^^^^
+  File "/packaging/test_native_transport.py", line 49, in configure
+    def configure(self):return self.control.configure(self.operation,self.endpoint)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 3932, in configure
+    state,summary=self.snapshot(local,business=business)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 3870, in snapshot
+    return self.source.enrolled_snapshot(local,summary,include_transport=False,business=business,allow_renewed=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packaging/runtime_setup.py", line 1250, in enrolled_snapshot
+    report=RetainedBusiness(self).inspect(business.get('packagePath'),business.get('packageSha256'),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1118, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1122, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/mock.py", line 1183, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: NativeTransportTests.empty_inventory() got an unexpected keyword argument 'loader_transition'
+
+----------------------------------------------------------------------
+Ran 151 tests in 84.826s
+
+FAILED (errors=21)

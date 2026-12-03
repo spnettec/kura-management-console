@@ -1,0 +1,32 @@
+Setting up kura-management-agent (0.1.0~r257.c31cb18-1) ...
+Traceback (most recent call last):
+  File "/var/lib/dpkg/info/kura-management-agent.postinst", line 8531, in <module>
+    lifecycle(SCRIPT_NAME, sys.argv[1] if len(sys.argv) > 1 else '')
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/dpkg/info/kura-management-agent.postinst", line 8508, in lifecycle
+    SourceUpdate(RuntimeSetup(setup)).finish(PACKAGE_NATIVE_PAIR)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/dpkg/info/kura-management-agent.postinst", line 4736, in finish
+    or self.ticket_snapshot(ticket,publishing=True,installed_loader_ready=installed_loader_ready) != ticket['state']
+       ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/dpkg/info/kura-management-agent.postinst", line 4242, in ticket_snapshot
+    state, _ = self.enrolled_snapshot(context, ticket['retainedEnrollment'], business=business,
+               ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                       allow_renewed='installedCoreLoader' in ticket)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/dpkg/info/kura-management-agent.postinst", line 4027, in enrolled_snapshot
+    summary=enrollment.inspect(allow_renewed=allow_renewed)
+  File "/var/lib/dpkg/info/kura-management-agent.postinst", line 6906, in inspect
+    candidates=self.inspect_renewals(base,raw)
+  File "/var/lib/dpkg/info/kura-management-agent.postinst", line 6935, in inspect_renewals
+    report=inspector.execute_reader(image,identity,'inspect-retained-enrollment')
+  File "/var/lib/dpkg/info/kura-management-agent.postinst", line 7182, in execute_reader
+    return self.execute_inspector(image, account, *arguments)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/dpkg/info/kura-management-agent.postinst", line 7222, in execute_inspector
+    raise RuntimeError('Original retained native inspection refused; no records were repaired or replayed')
+RuntimeError: Original retained native inspection refused; no records were repaired or replayed
+dpkg: error processing package kura-management-agent (--configure):
+ installed kura-management-agent package post-installation script subprocess returned error exit status 1
+Errors were encountered while processing:
+ kura-management-agent

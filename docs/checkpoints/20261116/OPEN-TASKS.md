@@ -1,3 +1,7 @@
+## 2026-12-04 R258–R259 第二代绑定网关跨 Core loader 摘要冷续配
+
+父项 #3/#4/#8/#12，关联 #7。R258 的正式 Agent 续配因旧公开 peer 与已解包的新适配器不匹配而拒绝，原号 UNKNOWN、mask 和 70 份原件停放保留。Agent `45cedea` 按经原检查器核证并落盘的续期历史逐件校验，ARM64 151 项回归通过。R259 在新 Root 实际第二代绑定，Core 解包后同 Root 换 PID 1 冷续配，Agent 正式同号两次 APPLIED。两代 CSR、第二代证书、原 SQLite/WAL、四件签名 Core 证明与 265 件实装载荷核证。中心及 PostgreSQL 原进程保持，原两笔任务和两笔新任务成功。四个隔离容器正常停放，R258/R208/R190/R21/R229 原现场保留，无新 VM。真实 Linux 跨 boot 和四网关当前候选仍待验，完整 3/12。[R258](../20261201/renewed-loader-transition-r258/README.md) · [R259](../20261201/renewed-loader-transition-r259/README.md)
+
 ## 2026-12-04 R257 已登记网关跨 Core loader 摘要的正式联合换版
 
 父项 #3/#4/#8/#12，关联 #7。Agent `c31cb18` 保留原登记 UUID、材料授权和业务库存，ARM64 125 项回归通过。R257 以中心 `fd1f906` 及独立 PostgreSQL 登记，正式 Core 与 Agent 跨摘要同 Root 解包及续配均退出 0，错误登记 UUID 无派发。原号两次 APPLIED，37 份原文件、SQLite/WAL 和 265 份实装载荷核证。显式恢复合法 Main、原证书和原绑定，原中心任务行保持，新状态与快照两笔通过。三容器正常停放，10 份冷读，R208/R190/R21/R229 与先前原现场保留，无新 VM。已验证绑定代 1 和同 boot，续期、真实 Linux 跨 boot 及四网关当前候选仍待验，完整 3/12。[R257](../20261201/enrolled-loader-transition-r257/README.md)
