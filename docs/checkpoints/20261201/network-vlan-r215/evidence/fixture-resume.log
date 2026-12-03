@@ -1,0 +1,6 @@
+/etc/machine-id: OK
+tmpfs tmpfs rw,nosuid,nodev,noexec,relatime private
+tmpfs tmpfs rw,nosuid,nodev,noexec,relatime shared
+Caused by: java.lang.UnsatisfiedLinkError: could not get native definition for type `POINTER`, original error message follows: java.io.IOException: Unable to write jffi binary stub to `/tmp`. Set `TMPDIR` or Java property `java.io.tmpdir` to a read/write path that is not mounted "noexec".
+initial network fields ['pid']
+tmpfs tmpfs rw,nosuid,nodev,relatime private

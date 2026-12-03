@@ -1,0 +1,34 @@
+/etc/machine-id: OK
+REST created VLAN 215 y215trunk netIPv4StatusEnabledLAN netIPv6StatusEnabledLAN 192.0.2.10 2001:db8:215::10
+REST changed VLAN 215 y215trunk netIPv4StatusEnabledLAN netIPv6StatusEnabledLAN 192.0.2.11 2001:db8:215::11
+REST cold VLAN 215 y215trunk netIPv4StatusEnabledLAN netIPv6StatusEnabledLAN 192.0.2.11 2001:db8:215::11
+REST disabled VLAN 215 y215trunk netIPv4StatusDisabled netIPv6StatusDisabled 192.0.2.11 2001:db8:215::11
+REST rolled-back VLAN 215 y215trunk netIPv4StatusEnabledLAN netIPv6StatusEnabledLAN 192.0.2.10 2001:db8:215::10
+Snapshot created 3 retained 0 removed -
+Snapshot changed 4 retained 3 removed -
+Snapshot cold 4 retained 4 removed -
+Snapshot disabled 5 retained 4 removed -
+Snapshot rollback 6 retained 5 removed -
+Original rollback API 1796309990758 dict
+Dec 03 14:59:50 yofc-nm-vlan-r215-20261203 NetworkManager[4722]: <info>  [1796309990.7868] audit: op="connection-add" uuid="fdb7c010-0411-44b1-89c1-1d75ceb22d15" name="kura-y215lan-connection" pid=5149 uid=993 result="success"
+Dec 03 14:59:50 yofc-nm-vlan-r215-20261203 NetworkManager[4722]: <info>  [1796309990.7952] audit: op="connection-activate" uuid="fdb7c010-0411-44b1-89c1-1d75ceb22d15" name="kura-y215lan-connection" pid=5149 uid=993 result="success"
+Dec 03 15:00:44 yofc-nm-vlan-r215-20261203 NetworkManager[4722]: <info>  [1796310044.9610] audit: op="connection-update" uuid="fdb7c010-0411-44b1-89c1-1d75ceb22d15" name="kura-y215lan-connection" args="connection.timestamp,ipv4.addresses,ipv6.addresses" pid=5149 uid=993 result="success"
+Dec 03 15:00:44 yofc-nm-vlan-r215-20261203 NetworkManager[4722]: <info>  [1796310044.9640] audit: op="connection-activate" uuid="fdb7c010-0411-44b1-89c1-1d75ceb22d15" name="kura-y215lan-connection" pid=5149 uid=993 result="success"
+Dec 03 15:01:22 yofc-nm-vlan-r215-20261203 NetworkManager[6155]: <info>  [1796310082.3799] audit: op="connection-update" uuid="fdb7c010-0411-44b1-89c1-1d75ceb22d15" name="kura-y215lan-connection" args="connection.timestamp" pid=6545 uid=993 result="success"
+Dec 03 15:01:22 yofc-nm-vlan-r215-20261203 NetworkManager[6155]: <info>  [1796310082.4514] audit: op="connection-activate" uuid="fdb7c010-0411-44b1-89c1-1d75ceb22d15" name="kura-y215lan-connection" pid=6545 uid=993 result="success"
+Dec 03 15:01:59 yofc-nm-vlan-r215-20261203 NetworkManager[6155]: <info>  [1796310119.2538] audit: op="connection-delete" uuid="fdb7c010-0411-44b1-89c1-1d75ceb22d15" name="kura-y215lan-connection" pid=6545 uid=993 result="success"
+Dec 03 15:02:18 yofc-nm-vlan-r215-20261203 NetworkManager[6155]: <info>  [1796310138.3611] audit: op="connection-add" uuid="25962175-d505-4f48-a911-dc6b99e68a58" name="kura-y215lan-connection" pid=6545 uid=993 result="success"
+Dec 03 15:02:18 yofc-nm-vlan-r215-20261203 NetworkManager[6155]: <info>  [1796310138.3718] audit: op="connection-activate" uuid="25962175-d505-4f48-a911-dc6b99e68a58" name="kura-y215lan-connection" pid=6545 uid=993 result="success"
+2026-12-03T14:59:50,777 [] INFO  o.e.k.n.NMDbusConnector - Settings iface "y215lan":NM_DEVICE_TYPE_VLAN
+2026-12-03T14:59:50,791 [DBus-Signal-Receiver-4] INFO  o.e.k.n.s.h.NMDeviceCreationHandler - Created device "y215lan" at path "/org/freedesktop/NetworkManager/Devices/3"
+2026-12-03T15:00:44,918 [] INFO  o.e.k.n.NMDbusConnector - Settings iface "y215lan":NM_DEVICE_TYPE_VLAN
+2026-12-03T15:01:22,352 [] INFO  o.e.k.n.NMDbusConnector - Settings iface "y215lan":NM_DEVICE_TYPE_VLAN
+2026-12-03T15:01:59,080 [] INFO  o.e.k.n.NMDbusConnector - Settings iface "y215lan":NM_DEVICE_TYPE_VLAN
+2026-12-03T15:02:18,292 [] INFO  o.e.k.n.NMDbusConnector - Settings iface "y215lan":NM_DEVICE_TYPE_VLAN
+2026-12-03T15:02:18,363 [DBus-Signal-Receiver-3] INFO  o.e.k.n.s.h.NMDeviceCreationHandler - Created device "y215lan" at path "/org/freedesktop/NetworkManager/Devices/4"
+Firewall boot service and first model warning
+Result=success
+ActiveState=inactive
+Caused by: java.io.IOException: The managed firewall model has not been initialized
+Disk profile names and hashes
+7e57eb986a220075cceaaccd6d5ccf1cdc2df44edaa316f9d30120316c7edc63  /etc/NetworkManager/system-connections/kura-y215lan-connection.nmconnection

@@ -1,0 +1,17 @@
+/etc/machine-id: OK
+ip4.status netIPv4StatusDisabled
+ip6.status netIPv6StatusDisabled
+DEVICE     TYPE      STATE         CONNECTION
+y215trunk  ethernet  disconnected  --
+lo         loopback  unmanaged     --
+PING 192.0.2.11 (192.0.2.11) from 192.0.2.20 y215peer: 56(84) bytes of data.
+
+--- 192.0.2.11 ping statistics ---
+1 packets transmitted, 0 received, 100% packet loss, time 0ms
+
+PING 2001:db8:215::11 (2001:db8:215::11) from 2001:db8:215::20 y215peer: 56 data bytes
+
+--- 2001:db8:215::11 ping statistics ---
+1 packets transmitted, 0 received, 100% packet loss, time 0ms
+
+Disabled peer IPv4 ping exit=1 IPv6 ping exit=1

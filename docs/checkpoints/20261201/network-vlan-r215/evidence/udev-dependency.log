@@ -1,0 +1,19 @@
+Hit:1 http://deb.debian.org/debian trixie InRelease
+Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+Get:4 http://deb.debian.org/debian-security trixie-security/main arm64 Packages [314 kB]
+Fetched 405 kB in 6s (66.1 kB/s)
+Reading package lists...
+udev:
+  Installed: (none)
+  Candidate: 257.13-1~deb13u1
+  Version table:
+     257.13-1~deb13u1 500
+        500 http://deb.debian.org/debian trixie/main arm64 Packages
+Get:1 http://deb.debian.org/debian trixie/main arm64 udev arm64 257.13-1~deb13u1 [1397 kB]
+Fetched 1397 kB in 4s (348 kB/s)
+Package: udev
+Version: 257.13-1~deb13u1
+Architecture: arm64
+Depends: libblkid1 (>= 2.37.2), libc6 (>= 2.38), libsystemd-shared (= 257.13-1~deb13u1), systemd | systemd-standalone-sysusers | systemd-sysusers, libkmod2, libudev1 (= 257.13-1~deb13u1)
+eed77ec245475039937d5c2d5ae3bbd7241420f21277a2edbb28c60cf9fec1ca  udev_257.13-1~deb13u1_arm64.deb

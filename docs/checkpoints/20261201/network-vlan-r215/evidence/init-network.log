@@ -1,0 +1,10 @@
+DEVICE     TYPE      STATE      CONNECTION
+y215trunk  ethernet  unmanaged  --
+lo         loopback  unmanaged  --
+3: y215peer@y215wire: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether ba:af:e0:15:d3:7d brd ff:ff:ff:ff:ff:ff promiscuity 0 allmulti 0 minmtu 0 maxmtu 65535
+    vlan protocol 802.1Q id 215 <REORDER_HDR> addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+y215wire@if2     UP             fe80::b8af:e0ff:fe15:d37d/64
+y215peer@y215wire UP             192.0.2.20/24 2001:db8:215::20/64 fe80::b8af:e0ff:fe15:d37d/64
+nmcli tool, version 1.52.1
