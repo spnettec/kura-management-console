@@ -1,0 +1,104 @@
+{
+  "mode": "aggregate",
+  "requests": [
+    {
+      "route": "cloudservices",
+      "method": "getCloudComponentFactories",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    },
+    {
+      "route": "cloudservices",
+      "method": "getCloudStackForEditing",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    },
+    {
+      "route": "cloudservices",
+      "method": "getCloudStackForEditing",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    },
+    {
+      "route": "cloudservices",
+      "method": "updateStackComponentConfiguration",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    },
+    {
+      "route": "cloudservices",
+      "method": "getCloudStackForEditing",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    }
+  ],
+  "actions": [
+    "single-confirm-keep-alive-37"
+  ],
+  "proofs": [
+    {
+      "name": "initial",
+      "applyEnabled": false
+    },
+    {
+      "name": "single-field-edited",
+      "applyEnabled": true
+    },
+    {
+      "name": "single-field-reverted",
+      "applyEnabled": false
+    },
+    {
+      "name": "reverting-client-preserves-broker-edit",
+      "applyEnabled": true
+    },
+    {
+      "name": "reverting-text-preserves-radio-and-choice",
+      "applyEnabled": true
+    },
+    {
+      "name": "reverting-choice-preserves-radio",
+      "applyEnabled": true
+    },
+    {
+      "name": "all-reverted",
+      "applyEnabled": false
+    },
+    {
+      "name": "keep-alive-alone",
+      "applyEnabled": true
+    },
+    {
+      "name": "keep-alive-remains-eligible",
+      "applyEnabled": true
+    },
+    {
+      "name": "readback-clean",
+      "applyEnabled": false
+    },
+    {
+      "name": "draft-after-save",
+      "applyEnabled": true
+    },
+    {
+      "name": "reset-restores-current-baseline",
+      "applyEnabled": false
+    }
+  ],
+  "readback": {
+    "keepAlive": 37,
+    "broker": "mqtt://127.0.0.1:28185/",
+    "client": "r185-raw-fixture"
+  },
+  "pass": true
+}

@@ -1,0 +1,36 @@
+{
+  "mode": "inspect",
+  "requests": [
+    {
+      "route": "cloudservices",
+      "method": "getCloudComponentFactories",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    },
+    {
+      "route": "cloudservices",
+      "method": "getCloudStackForEditing",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    },
+    {
+      "route": "cloudservices",
+      "method": "getCloudStackForEditing",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    }
+  ],
+  "actions": [],
+  "readback": {
+    "keepAlive": 31,
+    "broker": "mqtt://127.0.0.1:28185/",
+    "client": "r185-raw-fixture"
+  },
+  "pass": true
+}
