@@ -1,0 +1,21 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.32s
+     Running unittests src/main.rs (target/debug/deps/yofc_management_console-8946662dc358ff62)
+
+running 1 test
+test tls_runtime::tests::tls_runtime_missing_selector_preserves_published_activation ... FAILED
+
+failures:
+
+---- tls_runtime::tests::tls_runtime_missing_selector_preserves_published_activation stdout ----
+
+thread 'tls_runtime::tests::tls_runtime_missing_selector_preserves_published_activation' (30248808) panicked at crates/console/src/tls_runtime_tests.rs:104:9:
+readiness fell back for None
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tls_runtime::tests::tls_runtime_missing_selector_preserves_published_activation
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.18s
+
+error: test failed, to rerun pass `-p yofc-management-console --bin yofc-management-console`

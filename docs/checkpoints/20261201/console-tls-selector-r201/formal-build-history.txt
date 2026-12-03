@@ -1,0 +1,29 @@
+Name:		http://buildkit-session/t9g3358yfqceiv9yc6reop23i
+Context:	-
+Dockerfile:	docker/Dockerfile
+Platforms:	linux/arm64
+
+Started:	2026-12-03 16:50:04
+Duration:	2m  6s
+Build Steps:	27/27 (22% cached)
+
+Image Resolve Mode:	local
+context:		http://buildkit-session/t9g3358yfqceiv9yc6reop23i
+
+LABEL					VALUE
+org.opencontainers.image.revision	fd1f9063b59f96f3baedf08ea8475eaa8f3db881
+
+Materials:
+URI							DIGEST
+pkg:docker/node@24-alpine?platform=linux%2Farm64	sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c
+pkg:docker/rust@1.95-bookworm?platform=linux%2Farm64	sha256:5789d79f740380a32c83f132d6adae4afe4a6611af1f986bac182cba57046a52
+pkg:docker/ubuntu@24.04?platform=linux%2Farm64		sha256:9f9468c7693a62b52ebc378c217284296df8f5ac96323d98e866a6c687afca3c
+http://buildkit-session/t9g3358yfqceiv9yc6reop23i	sha256:72311fe92bf90f77eb92767737d3108234daa3fffdb8c55929a6ade7d550f5ea
+
+Attachments:
+DIGEST									PLATFORM	TYPE
+sha256:1263304717f839d1c402990bc950ca9774fa90820117e81c587b1c3456ca1c1e			application/vnd.oci.image.config.v1+json
+sha256:c15bfb2811d89466a642728ec03d62412acd6a1567b4ea4296567c4f26693da3			https://slsa.dev/provenance/v1
+
+Print build logs: docker buildx history logs 3e80x5ymo34da39egyftiv3qv
+View build in Docker Desktop: docker-desktop://dashboard/build/orbstack/orbstack/3e80x5ymo34da39egyftiv3qv

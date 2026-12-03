@@ -1,0 +1,189 @@
+   Compiling yofc-management-console v0.1.0 (/Users/heyoulin/iot-kura-develop/git/kura-management-console/crates/console)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.07s
+     Running unittests src/main.rs (target/debug/deps/yofc_management_console-8946662dc358ff62)
+
+running 182 tests
+test ca_policy::tests::applied_policy_retains_original_quorum_proof_after_later_revisions ... ok
+test ca_policy::tests::custody_change_requires_a_canonical_distinct_roster_and_two_approvers ... ok
+test auth::browser_origin_normalizes_dns_case_without_changing_authority ... ok
+test cli::tests::invalid_commands_fail_before_any_installation_or_database_access ... ok
+test ca_signing::tests::csr_requires_the_exact_subject_and_a_valid_signature ... ok
+test ca_signing::tests::signed_import_requires_the_original_key_and_the_complete_manifest ... ok
+test cli::tests::certificate_generation_rotation_is_explicit_and_optional ... ok
+test ca_signing::tests::renewal_pin_is_explicit_and_changes_the_signing_manifest ... ok
+test ca_enrollment::tests::manifests_canonicalize_order_and_refuse_duplicate_entries_or_private_material ... ok
+test client_ca_store::client_ca_tests::ca_upload_rejects_leaf_non_signing_expired_future_and_private_material ... ok
+test ca_enrollment::tests::enrollment_requires_active_client_trust_and_the_exact_ca_generation ... ok
+test config::platform_empty_settings_are_absent_without_trimming_nonempty_credentials ... ok
+test firewall_tasks::tests::confirmation_requires_exact_action_and_new_connection_and_rejects_token_leaks ... ok
+test firewall_tasks::tests::encrypted_payload_reconstruction_accepts_only_its_operation_shape ... ok
+test firewall_tasks::tests::original_prepare_candidate_is_bound_and_connection_readiness_is_typed ... ok
+test firewall_tasks::tests::reconciliation_binds_full_original_request_and_cannot_claim_success_from_rollback ... ok
+test gateway_registration::tests::strict_public_certificate_rejects_extra_material_and_invalid_der ... ok
+test http::firewall_http_tests::postgres_firewall_http_encryption_authority_unknown_and_connection_epoch_contract ... ignored, requires explicit new isolated PostgreSQL fixture; retains all data
+test http::gateway_registration_tests::postgres_registration_http_authority_atomicity_and_no_replacement ... ignored, requires explicit isolated DATABASE_URL
+test http::http_tls_tests::configuration_update_readiness_tracks_the_authenticated_stream ... ignored, requires a fresh isolated TLS review PostgreSQL instance
+test http::http_tls_tests::configured_custody_policy_controls_https_publication_and_grpc_trust ... ignored, requires a fresh private YOFC_REVIEW_PG_URL
+test http::http_tls_tests::gateway_certificate_generation_migration_preserves_real_v25_original_receipts ... ignored, requires a fresh private YOFC_REVIEW_PG_URL
+test http::http_tls_tests::gateway_certificate_generation_receipts_reject_stale_races_and_exhaustion ... ignored, requires a fresh private YOFC_REVIEW_PG_URL
+test http::http_tls_tests::gateway_certificate_legacy_rotation_keeps_generation_for_installed_setup_tools ... ignored, requires a fresh private YOFC_REVIEW_PG_URL
+test http::http_tls_tests::gateway_certificate_original_receipts_guard_writes_and_never_reexport_bundle ... ignored, requires a fresh private YOFC_REVIEW_PG_URL
+test http::http_tls_tests::gateway_certificate_original_receipts_refuse_late_write_without_legacy_false_success ... ignored, requires a fresh private YOFC_REVIEW_PG_URL
+test http::http_tls_tests::gateway_certificate_original_receipts_registry_gateway_mismatch_fences_followup_writes ... ignored, requires a fresh private YOFC_REVIEW_PG_URL
+test client_ca_store::client_ca_tests::unavailable_staging_keeps_bootstrap_trust_unchanged ... ok
+test http::http_tls_tests::gateway_certificate_original_receipts_reject_bad_material_and_fence_pending_intent ... ignored, requires a fresh private YOFC_REVIEW_PG_URL
+test http::http_tls_tests::gateway_certificate_original_receipts_survive_response_loss_and_later_rotation ... ignored, requires a fresh private YOFC_REVIEW_PG_URL
+test http::http_tls_tests::server_csr_live_admin_permissions_external_signature_and_unknown_stage_fence ... ignored, requires a fresh private YOFC_REVIEW_PG_URL
+test http::http_tls_tests::server_csr_upload_receipts_live_rejection_and_original_signed_outcome ... ignored, requires a fresh private YOFC_REVIEW_PG_URL
+test http::http_tls_tests::tls_runtime_http_and_real_grpc_activation_are_joint_and_idempotent ... ignored, requires a fresh isolated TLS review PostgreSQL instance
+test http::http_tls_tests::tls_runtime_http_auth_csrf_and_missing_receipt_do_not_repeat_activation ... ignored, requires a fresh isolated TLS review PostgreSQL instance
+test http::key_lifecycle_tests::a_second_key_rotation_must_remain_supported_after_successful_first_rotation ... ignored, new private review PostgreSQL fixture only
+test http::key_lifecycle_tests::client_ca_http_rejects_leaf_and_unauthorized_settings_writes ... ignored, new private review PostgreSQL fixture only
+test http::key_lifecycle_tests::client_ca_upload_is_pending_until_validated_restart_activation ... ignored, new private review PostgreSQL fixture only
+test http::key_lifecycle_tests::current_cipher_backup_after_rotation_contains_the_new_key_not_the_base_file_key ... ignored, new private review PostgreSQL fixture only
+test http::key_lifecycle_tests::failed_key_staging_must_leave_the_active_database_binding_readable ... ignored, new private review PostgreSQL fixture only
+test http::key_lifecycle_tests::in_flight_writer_binding_lock_must_delay_db_rekey_until_its_commit ... ignored, new private review PostgreSQL fixture only
+test http::key_lifecycle_tests::mismatching_pending_restore_never_overwrites_the_active_key ... ignored, new private review PostgreSQL fixture only
+test http::key_lifecycle_tests::preparation_without_db_commit_keeps_the_original_key_authoritative ... ignored, new private review PostgreSQL fixture only
+test http::key_lifecycle_tests::restart_after_db_commit_selects_the_durable_new_key_without_replaying_rotation ... ignored, new private review PostgreSQL fixture only
+test http::key_lifecycle_tests::restore_api_rejects_an_authenticated_backup_for_another_database_key ... ignored, new private review PostgreSQL fixture only
+test http::key_lifecycle_tests::rotating_task_key_must_preserve_undelivered_identity_bundle_ciphertext ... ignored, new private review PostgreSQL fixture only
+test client_ca_store::client_ca_tests::legacy_ca_pending_is_preserved_and_never_copied_over_bootstrap ... ok
+test http::key_lifecycle_tests::second_tls_file_failure_must_not_publish_the_first_half_of_the_pair ... ignored, new private review PostgreSQL fixture only
+test http::key_lifecycle_tests::stale_process_key_is_fenced_before_it_can_lock_or_write_a_task ... ignored, new private review PostgreSQL fixture only
+test http::key_lifecycle_tests::task_inputs_and_results_remain_readable_and_unchanged_after_rekey ... ignored, new private review PostgreSQL fixture only
+test http::key_lifecycle_tests::tls_pair_with_another_valid_private_key_is_rejected_before_staging ... ignored, new private review PostgreSQL fixture only
+test http::key_lifecycle_tests::tls_upload_must_reject_structural_pem_that_is_not_a_private_key ... ignored, new private review PostgreSQL fixture only
+test http::key_lifecycle_tests::valid_tls_pair_control_reaches_the_staging_path ... ignored, new private review PostgreSQL fixture only
+test http::nm_http_tests::postgres_nm_http_admission_contract_mirrors_the_firewall_family ... ignored, requires explicit new isolated PostgreSQL fixture; retains all data
+test http::password_setup_tests::postgres_initial_password_setup_is_authenticated_atomic_and_cannot_bypass_later_changes ... ignored, requires explicit isolated PostgreSQL URL; uses its own disposable schema
+test http::system_control_http_tests::postgres_system_http_authority_caps_and_original_intent_are_enforced ... ignored, requires an explicit isolated PostgreSQL database
+test imported_tasks::pg_tests::postgres_confirmation_needs_its_exact_command_connection_proof_and_does_not_inherit_another_confirmation ... ignored, requires explicit private YOFC_IMPORTED_PG_URL
+test imported_tasks::pg_tests::postgres_imported_query_resolves_only_exact_owned_original_with_ack_and_one_audit ... ignored, requires explicit private YOFC_IMPORTED_PG_URL
+test imported_tasks::pg_tests::postgres_imported_reconnect_and_expiry_keep_reads_and_unissued_writes_distinct ... ignored, requires explicit private YOFC_IMPORTED_PG_URL
+test imported_tasks::tests::admission_generates_one_private_key_and_idempotency_reuses_exact_encrypted_input ... ok
+test imported_tasks::tests::original_query_receipt_rejects_cross_task_secret_leaks_and_actionable_terminal_state ... ok
+test client_ca_store::client_ca_tests::active_trust_drift_rejects_previously_approved_ca_change ... ok
+test client_ca_store::client_ca_tests::corrupted_generation_never_publishes_active_pointer ... ok
+test initial_setup::tests::initial_setup_existing_database_is_rejected_before_any_migration_or_admin_creation ... ignored, requires a distinct private first-setup PostgreSQL fixture
+test client_ca_store::client_ca_tests::crash_after_active_pointer_publication_can_finish_without_reissuing_ca_update ... ok
+test client_ca_store::client_ca_tests::second_request_cannot_replace_an_existing_pending_ca_change ... ok
+test initial_setup::tests::initial_setup_bootstrap_preparation_cannot_bypass_original_operations ... ok
+test initial_setup::tests::initial_setup_native_key_encoding_is_accepted_by_the_actual_tls_provider ... ok
+test initial_setup::tests::initial_setup_does_not_overwrite_invalid_bootstrap_preparation ... ok
+test client_ca_store::client_ca_tests::activation_uses_private_state_and_preserves_read_only_bootstrap_and_old_versions ... ok
+test initial_setup::tests::initial_setup_credential_is_private_leaf_identity_and_never_regenerated ... ok
+test initial_setup::tests::initial_setup_http2_authority_authenticates_without_a_host_header ... ok
+test initial_setup::tests::initial_setup_accepted_without_live_handle_is_unknown_and_blocks_another_id ... ok
+test initial_setup::tests::initial_setup_pairing_requires_installation_identity_origin_and_csrf ... ok
+test initial_setup::tests::initial_setup_pending_requires_a_live_job_and_never_a_lock_or_timestamp ... ok
+test initial_setup::tests::initial_setup_public_original_record_never_discloses_credentials ... ok
+test initial_setup::tests::initial_setup_client_only_certificate_cannot_be_used_as_server_identity ... ok
+test initial_setup::tests::initial_setup_invalid_material_is_durably_rejected_without_database_writes ... ok
+test initial_setup::tests::initial_setup_started_ui_journal_cannot_be_bypassed_by_legacy_fallback ... ok
+test initial_setup::tests::platform_installer_export_reads_existing_identity_without_creating_or_changing_material ... ok
+test initial_setup::tests::platform_setup_liveness_is_success_and_readiness_is_unavailable ... ok
+test listeners::tests::platform_automatic_ipv6_unavailable_falls_back_but_conflict_does_not ... ok
+test listeners::tests::platform_explicit_ipv4_does_not_expand_to_ipv6 ... ok
+test listeners::tests::platform_ipv6_wildcard_accepts_both_families ... ok
+test initial_setup::tests::platform_maintenance_refuses_original_accepted_record_without_mutation ... ok
+test initial_setup::tests::platform_status_is_readonly_and_never_exports_the_installer_token ... ok
+test initial_setup::tests::server_csr_setup_input_preserves_exact_legacy_serialization_and_digest ... ok
+test initial_setup::tests::initial_setup_saved_configuration_rejects_tampering_and_paths_outside_generation ... ok
+test maintenance::tests::consumed_receipt_waits_for_busy_check_without_bypassing_fence ... ok
+test maintenance::tests::fenced_startup_excludes_writers_and_completion_without_releasing_original_fence ... ok
+test auth::tests::passwords_and_roles ... ok
+test auth::tests::bootstrap_seed_uses_unchecked_hash ... ok
+test nm_tasks::tests::cancelled_prepare_receipt_resolves_the_original_command_as_failed ... ok
+test maintenance::tests::freeze_excludes_active_writers_persists_and_requires_original_completion ... ok
+test nm_tasks::tests::command_accepts_only_the_nm_family_with_matching_payloads ... ok
+test maintenance::tests::malformed_dangling_and_writable_fences_fail_closed ... ok
+test nm_tasks::tests::confirm_receipt_requires_verified_new_connection_and_rollback_rolls_back ... ok
+test nm_tasks::tests::prepare_receipt_binds_request_and_rejects_token_leaks ... ok
+test nm_tasks::tests::readonly_remote_contract_accepts_boolean_false_without_confirmation_authority ... ok
+test nm_tasks::tests::readonly_remote_contract_retained_states_have_no_fabricated_deadline_or_tokens ... ok
+test nm_tasks::tests::reconciliation_binds_the_original_request_and_journal ... ok
+test nm_tasks::tests::view_receipt_is_read_only_and_never_carries_tokens ... ok
+test provisioning::tests::bundle_members_match_manifest_and_tar_round_trips ... ok
+test provisioning::tests::private_key_structure_only ... ok
+test provisioning::tests::token_is_random_and_hashed_comparison ... ok
+test maintenance::tests::later_container_boot_requires_exact_completed_receipt_and_respects_a_new_fence ... ok
+test server_csr::imports::tests::legacy_signed_receipt_serialization_stays_exact_and_is_not_an_upload_operation_receipt ... ok
+test maintenance::tests::unsettled_initialization_refuses_freeze_and_retains_original_bytes ... ok
+test maintenance::tests::startup_never_overrides_native_nil_or_partially_completed_fences ... ok
+test initial_setup::tests::server_csr_setup_http_requires_pairing_origin_and_csrf_and_never_exports_a_key ... ok
+test initial_setup::tests::initial_setup_completes_only_the_missing_bootstrap_parts ... ok
+test server_csr::imports::tests::upload_query_does_not_create_or_adopt_missing_records ... ok
+test initial_setup::tests::server_csr_setup_refuses_unsettled_original_and_a_different_manual_identity ... ok
+test server_csr::imports::tests::a_visible_receipt_after_failed_durability_is_not_a_success_ack_in_this_process ... ok
+test server_csr::imports::tests::existing_upload_identity_is_only_observed_and_cannot_change_material ... ok
+test server_csr::imports::tests::missing_upload_rejection_receipt_fences_new_and_legacy_imports_and_retirement ... ok
+test server_csr::imports::tests::rejection_receipt_is_bound_to_the_exact_original_accepted_upload ... ok
+test server_csr::imports::tests::missing_signed_receipt_is_not_replaced_by_current_certificate_files ... ok
+test server_csr::tests::server_csr_invalid_origins_and_symlinks_never_generate_keys ... ok
+test server_csr::tests::server_csr_concurrent_requests_generate_one_key_and_durably_reject_the_other ... ok
+test server_csr::tests::server_csr_reads_do_not_create_material ... ok
+test initial_setup::tests::server_csr_upload_original_receipt_http_rejection_and_signed_result_are_read_only ... ok
+test server_csr::imports::tests::rejected_upload_has_an_immutable_original_receipt_and_allows_a_corrected_attempt ... ok
+test settings::tests::fingerprint_rejects_non_certificate ... ok
+test server_csr::imports::tests::signed_business_receipt_settles_the_original_without_importing_again ... ok
+test server_csr::tests::server_csr_generates_verified_public_csr_and_never_regenerates_same_identity ... ok
+test task_crypto::tests::ciphertext_is_bound_to_every_context_field_and_key ... ok
+test server_csr::tests::server_csr_missing_generation_receipt_is_unknown_and_cannot_be_replaced ... ok
+test initial_setup::tests::server_csr_installation_requires_its_original_receipt_before_permitting_renewal ... ok
+test task_crypto::tests::explicit_key_creation_never_overwrites_or_uses_public_directory ... ok
+test task_crypto::tests::invalid_or_plaintext_envelopes_fail_without_fallback ... ok
+test task_crypto::tests::postgres_backfill_is_atomic_key_bound_and_preserves_task_history ... ignored, requires isolated PostgreSQL; creates and drops a dedicated schema
+test settings::tests::task_key_status_uses_the_configured_file_then_the_matching_live_slot ... ok
+test task_lifecycle::handoff_tests::handoff_success_never_certifies_full_recovery_or_accepts_a_prepare_as_execution ... ok
+test task_lifecycle::handoff_tests::postgres_cancelled_handoff_proof_is_original_bound_encrypted_and_audited_once ... ignored, requires an explicit isolated PostgreSQL database
+test task_lifecycle::handoff_tests::postgres_handoff_late_receipt_is_encrypted_bound_and_never_requeued ... ignored, requires an explicit isolated PostgreSQL database
+test task_lifecycle::handoff_tests::postgres_handoff_proof_is_original_bound_encrypted_and_audited_once ... ignored, requires an explicit isolated PostgreSQL database
+test task_lifecycle::system_control_tests::postgres_system_expired_original_receipt_is_encrypted_bound_and_audited_once ... ignored, requires an explicit isolated PostgreSQL database
+test task_lifecycle::system_control_tests::postgres_system_unleased_queue_expires_on_connection_change_but_issued_work_only_reconciles ... ignored, requires an explicit isolated PostgreSQL database
+test task_lifecycle::system_control_tests::reboot_acceptance_is_unknown_until_actual_new_boot_and_mapped_process ... ok
+test task_lifecycle::system_control_tests::system_completion_rejects_wrong_process_boot_scope_and_selected_provider_identity ... ok
+test task_crypto::tests::randomized_ciphertext_roundtrips_json_without_plaintext ... ok
+test task_lifecycle::system_control_tests::system_plan_cancel_and_status_never_certify_a_transition ... ok
+test task_lifecycle::system_control_tests::system_reconciliation_requires_complete_original_wire_and_native_stage_proof ... ok
+test task_crypto::tests::missing_insecure_linked_and_wrong_size_keys_are_rejected ... ok
+test task_lifecycle::tests::boot_proof_is_bound_to_every_original_wire_field_and_never_certifies_boot_or_full_business ... ok
+test task_lifecycle::tests::configuration_outcome_annotation_requires_the_recorded_submission_identity ... ok
+test task_lifecycle::tests::handoff_proof_requires_original_wire_identity_and_selected_scope ... ok
+test task_lifecycle::tests::postgres_boot_outcome_checks_original_encrypted_admission_and_commits_one_audit ... ignored, requires explicit isolated PostgreSQL URL; creates a disposable schema
+test task_lifecycle::tests::network_proof_annotation_requires_matching_task_and_terminal_transaction ... ok
+test task_lifecycle::tests::postgres_reconnect_preserves_same_generation_and_never_expires_delivered_writes ... ignored, requires explicit isolated PostgreSQL URL; creates a disposable schema
+test task_lifecycle::tests::postgres_uncertain_write_reconciles_after_deadline_without_reexecution ... ignored, requires explicit isolated PostgreSQL URL; creates its own disposable schema
+test server_csr::imports::tests::missing_registered_upload_and_registry_restore_cannot_create_a_fresh_attempt ... ok
+test task_lifecycle::tests::receipt_states_cannot_disguise_uncertainty_as_success_or_expiry ... ok
+test task_storage_upgrade_tests::historical_database_backup_selects_its_old_key_after_later_rekey ... ignored, requires a second fresh pg_restore of the original schema-9 dump
+test task_storage_upgrade_tests::restored_legacy_database_upgrades_and_rekeys_without_losing_history ... ignored, requires pg_restore of the seed dump into a different isolated database
+test task_storage_upgrade_tests::seed_legacy_encrypted_database_for_dump ... ignored, requires fresh isolated PostgreSQL and private backup/restore harness directory
+test server_csr::tests::server_csr_accepts_external_signature_and_stages_without_changing_active_tls ... ok
+test server_csr::tests::server_csr_missing_sign_receipt_never_reimports_or_retires ... ok
+test server_csr::tests::server_csr_retirement_preserves_material_and_requires_a_new_identity ... ok
+test tls_runtime::platform_maintenance_requires_the_exact_tls_receipt_not_just_a_file ... ok
+test server_csr::tests::server_csr_ipv4_and_ipv6_sans_are_accepted_by_the_real_tls_provider ... ok
+test server_csr::tests::server_csr_missing_stage_receipt_blocks_legacy_upload_and_activation ... ok
+test task_crypto::tests::key_backup_rejects_weak_or_unsafe_private_inputs ... ok
+test tls_runtime::tests::tls_runtime_exclusive_lease_and_original_request_binding ... ok
+test tls_runtime::tests::platform_readiness_observes_only_selected_tls_without_publication_or_lease ... ok
+test tls_runtime::tests::tls_runtime_wrong_server_name_cannot_publish_initial_generation ... ok
+test transfer::endpoint_tests::postgres_transfer_decisions_share_authority_and_rollback_when_audit_fails ... ignored, requires explicit isolated PostgreSQL URL; creates a disposable schema
+test transfer::endpoint_tests::transfer_destination_is_a_plain_https_authority ... ok
+test transfer_authority_tests::transfer_expiry_is_milliseconds_and_bounded ... ok
+test tls_runtime::tests::tls_runtime_joint_activation_closes_both_old_epochs_and_reloads_exact_cohort ... ok
+test tls_runtime::tests::tls_runtime_joint_pointer_is_authoritative_after_legacy_migration ... ok
+test transfer_authority_tests::transfer_public_pem_rejects_truncated_spki ... ok
+test transfer_authority_tests::transfer_public_pem_is_bounded_ed25519_and_matches_signer ... ok
+test tls_runtime::tests::tls_runtime_missing_receipt_stays_unknown_on_duplicate_and_restart ... ok
+test tls_runtime::tests::published_origin_is_bound_to_the_original_generation_and_receipt ... ok
+test server_csr::tests::server_csr_rejects_wrong_key_hostname_usage_ca_and_expiration_before_import_intent ... ok
+test tls_runtime::tests::tls_runtime_real_mtls_preserves_peer_identity_and_closes_old_streams ... ok
+test tls_runtime::tests::tls_runtime_restart_does_not_approve_staged_tls_or_ca ... ok
+test tls_runtime::tests::tls_runtime_receipt_publication_failure_stays_unknown_and_blocks_another_id ... ok
+test tls_runtime::tests::tls_runtime_stale_review_or_changed_material_cannot_publish_intent ... ok
+test task_crypto::tests::encrypted_key_backup_recovers_exact_key_and_rejects_tampering ... ok
+test tls_runtime::tests::tls_runtime_missing_selector_preserves_published_activation ... ok
+
+test result: ok. 129 passed; 0 failed; 53 ignored; 0 measured; 0 filtered out; finished in 3.64s
