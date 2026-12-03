@@ -1,0 +1,85 @@
+[before-upgrade]
+root=240:12209169
+MainPID=3857
+ControlGroup=/system.slice/kura.service
+User=kurad
+ActiveState=active
+SubState=running
+InvocationID=85d8d6324d264626b8837cbaf0067272
+exe=/usr/lib/jvm/java-21-openjdk-arm64/bin/java
+lease=/run/kura-key-service/writers/lease.lock
+lock:	1: FLOCK  ADVISORY  READ 2776 00:fe:580 0 EOF
+9f8ced00c57873658281d0739956806866ce17cb09fd613b81efc386f78101b0  /opt/eclipse/kura/user/snapshots/snapshot_1796260275875.xml
+User=kura-management-agent
+ActiveState=active
+SubState=running
+active
+LISTEN 0      50                 *:443              *:*
+[after-upgrade]
+root=240:12209169
+MainPID=5037
+ControlGroup=/system.slice/kura.service
+User=kurad
+ActiveState=active
+SubState=running
+InvocationID=ef9d54117af546b5ab333f7e747a56b5
+exe=/usr/lib/jvm/java-21-openjdk-arm64/bin/java
+lease=/run/kura-key-service/writers/lease.lock
+lock:	1: FLOCK  ADVISORY  READ 2776 00:fe:580 0 EOF
+9f8ced00c57873658281d0739956806866ce17cb09fd613b81efc386f78101b0  /opt/eclipse/kura/user/snapshots/snapshot_1796260275875.xml
+User=kura-management-agent
+ActiveState=active
+SubState=running
+active
+LISTEN 0      50                 *:443              *:*
+[after-invalid]
+root=240:12209169
+MainPID=5037
+ControlGroup=/system.slice/kura.service
+User=kurad
+ActiveState=active
+SubState=running
+InvocationID=ef9d54117af546b5ab333f7e747a56b5
+exe=/usr/lib/jvm/java-21-openjdk-arm64/bin/java
+lease=/run/kura-key-service/writers/lease.lock
+lock:	1: FLOCK  ADVISORY  READ 2776 00:fe:580 0 EOF
+9f8ced00c57873658281d0739956806866ce17cb09fd613b81efc386f78101b0  /opt/eclipse/kura/user/snapshots/snapshot_1796260275875.xml
+User=kura-management-agent
+ActiveState=active
+SubState=running
+active
+LISTEN 0      50                 *:443              *:*
+[before-restart]
+root=240:12209169
+MainPID=5037
+ControlGroup=/system.slice/kura.service
+User=kurad
+ActiveState=active
+SubState=running
+InvocationID=ef9d54117af546b5ab333f7e747a56b5
+exe=/usr/lib/jvm/java-21-openjdk-arm64/bin/java
+lease=/run/kura-key-service/writers/lease.lock
+lock:	1: FLOCK  ADVISORY  READ 2776 00:fe:580 0 EOF
+00d41b22ca58576cea611c7154360088bcefb2e93c694ded70a3641c79c510b0  /opt/eclipse/kura/user/snapshots/snapshot_1796260311632.xml
+User=kura-management-agent
+ActiveState=active
+SubState=running
+active
+LISTEN 0      50                 *:443              *:*
+[after-restart]
+root=240:12209169
+MainPID=6076
+ControlGroup=/system.slice/kura.service
+User=kurad
+ActiveState=active
+SubState=running
+InvocationID=330115b465f640a493f552d378baf282
+exe=/usr/lib/jvm/java-21-openjdk-arm64/bin/java
+lease=/run/kura-key-service/writers/lease.lock
+lock:	1: FLOCK  ADVISORY  READ 2776 00:fe:580 0 EOF
+00d41b22ca58576cea611c7154360088bcefb2e93c694ded70a3641c79c510b0  /opt/eclipse/kura/user/snapshots/snapshot_1796260311632.xml
+User=kura-management-agent
+ActiveState=active
+SubState=running
+active
+LISTEN 0      50                 *:443              *:*

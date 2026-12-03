@@ -1,0 +1,18 @@
+/etc/machine-id: OK
+gwt-final.deb: OK
+Package: kura-management-ui
+Architecture: all
+Depends: kura-core (>= 6.0.0~), kura-core (<< 7.0.0~), util-linux
+Pre-Depends: kura-core-osgi-api2
+GWT previous=3.0.0+api2~git20261203004906.69c518f-1 incoming=3.0.0+api2~git20261203010828.d18b904-1
+(Reading database ... 11615 files and directories currently installed.)
+Preparing to unpack gwt-final.deb ...
+Unpacking kura-management-ui (3.0.0+api2~git20261203010828.d18b904-1) over (3.0.0+api2~git20261203004906.69c518f-1) ...
+Processing triggers for kura-core (6.0.0+api2~git20261202230028.c9f6513-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Setting up kura-management-ui (3.0.0+api2~git20261203010828.d18b904-1) ...
+Installing Kura Management UI addon...
+Kura Management UI addon installation completed.
+LISTEN 0      50     *:443 *:*
+Leased Main PID 5037 Gateway Agent Invocation 30decb983b04433e8234bf5c94b6dd3e
