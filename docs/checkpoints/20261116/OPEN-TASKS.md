@@ -1,3 +1,7 @@
+## 2026-12-04 R224 Core 原代启动门禁正式复验
+
+父项 #3/#5/#12。Agent `b5a989b` 要求 `ORIGINAL_EPOCH` 与 `REBOUND` 都核对实际 Netfilter。Debian 13.7 ARM64 实装正式配对包，55 项回归及 265 件执行载荷与两项 observer 单元匹配。观察不可用时 Core 条件退出 1、Main 为 0。恢复后同 Root 合法 Main、原 provider、READY、157 条内核规则及三份快照通过，11 件证据停机冷读。R190、R21 原身份保持，真实跨 Linux boot 待验，完整 3/12。[R224](../20261201/nm-core-boot-r224/README.md)
+
 ## 2026-12-04 R221–R223 受托 VLAN 到期恢复与冷启动门禁缺陷
 
 父项 #5、#6，关联 #3。R221 沿 R220 原 Root 实测正式恢复拒绝缺失的夹具外方回环规则，原 25 份证据保持。独立 R222 的正式 VLAN 确认通过，实际冷启动证实文件物理设备号变化会挡住恢复，也捕获了网络命名空间 inode 被复用时 Core 在空防火墙下接受 `ORIGINAL_EPOCH` 的门禁缺陷。该 Main 已停机，原回执保留。独立 R223 的 NetworkManager 检查点自然到期，先恢复两族地址和实际 VLAN UDP，再按原号 `ROLLED_BACK / expired-rollback` 结算归档，16 件证据停机冷读匹配。R190、R21 保留，未增 VM，完整 3/12。[R221–R223](../20261201/nm-vlan-expiry-r223/README.md)

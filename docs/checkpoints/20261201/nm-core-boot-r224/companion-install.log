@@ -1,0 +1,11 @@
+active
+Selecting previously unselected package kura-management-nm-observer.
+(Reading database ... 11585 files and directories currently installed.)
+Preparing to unpack observer.deb ...
+Unpacking kura-management-nm-observer (0.1.0~r224.b5a989b-1) ...
+Setting up kura-management-nm-observer (0.1.0~r224.b5a989b-1) ...
+/usr/lib/systemd/system/kura.service:41: PIDFile= references a path below legacy directory /var/run/, updating /var/run/kura.pid → /run/kura.pid; please update the unit file accordingly.
+active
+44ca1065ee50db0bb40278235a5a4b228d8c81b8cec65322bfb8b023e5ee49f2 /usr/lib/systemd/system/kura-management-nm-core-boot.socket
+1f8059a97cc7cd04b9f8c9758dba83a798b9db71b62be4846eba7ca40e02574e /usr/lib/systemd/system/kura-management-nm-core-boot@.service
+TOTALS	{'core': 233, 'networking': 10, 'gwt': 2, 'deployment': 4, 'wires': 13, 'agent': 3}

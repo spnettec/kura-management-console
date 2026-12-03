@@ -1,0 +1,184 @@
+warning: unused import: `ensure`
+ --> src/enrollment/reader.rs:3:28
+  |
+3 | use anyhow::{Result, bail, ensure};
+  |                            ^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `std::sync::atomic::Ordering`
+ --> src/firewall/boot/tests.rs:3:5
+  |
+3 | use std::sync::atomic::Ordering;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `PublishedBaseline`
+ --> src/nm/handover/initialization.rs:8:45
+  |
+8 | pub(crate) use native::lineage::{BootImage, PublishedBaseline, SharedRestore, validate_boot_readback};
+  |                                             ^^^^^^^^^^^^^^^^^
+
+warning: unused variable: `current`
+   --> src/nm/handover/root_fence.rs:237:21
+    |
+237 |         if let Some(current) = record.continuation {
+    |                     ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_current`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `group` is never read
+  --> src/enrollment/reader.rs:11:18
+   |
+11 |     AgentRelay { group: u32 },
+   |     ----------   ^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `Transport` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `endpoint` is never used
+  --> src/enrollment/reader.rs:15:19
+   |
+14 | impl Transport {
+   | -------------- method in this implementation
+15 |     pub(super) fn endpoint(self) -> (&'static str, u32, u32) {
+   |                   ^^^^^^^^
+
+warning: field `overlay_sha256` is never read
+  --> src/native_state.rs:46:5
+   |
+44 | struct RootOverlay {
+   |        ----------- field in this struct
+45 |     device: u64,
+46 |     overlay_sha256: String,
+   |     ^^^^^^^^^^^^^^
+
+warning: method `require_live` is never used
+   --> src/nm/handover/startup/legacy_source.rs:131:19
+    |
+109 | impl Binding {
+    | ------------ method in this implementation
+...
+131 |     pub(super) fn require_live(
+    |                   ^^^^^^^^^^^^
+
+warning: function `original` is never used
+   --> src/nm/handover/startup/legacy_source.rs:186:22
+    |
+186 | pub(in crate::nm) fn original(root: &Path, original: &Requirements) -> Result<Value> {
+    |                      ^^^^^^^^
+
+warning: constant `FIREWALL` is never used
+ --> src/nm/handover/fence_reader.rs:3:7
+  |
+3 | const FIREWALL: &str = "/etc/kura/firewall-owner-agent";
+  |       ^^^^^^^^
+
+warning: fields `publisher_sha256`, `wire`, and `end` are never read
+  --> src/nm/handover/native/lineage/boot/independent.rs:19:9
+   |
+17 | pub(crate) struct IndependentBaseline {
+   |                   ------------------- fields in this struct
+18 |     pub generation: u32,
+19 |     pub publisher_sha256: String,
+   |         ^^^^^^^^^^^^^^^^
+20 |     pub wire_sha256: String,
+21 |     wire: Vec<u8>,
+   |     ^^^^
+22 |     end: u32,
+   |     ^^^
+
+warning: method `dispatch` is never used
+  --> src/nm/handover/native/lineage/boot/independent.rs:26:19
+   |
+25 | impl IndependentBaseline {
+   | ------------------------ method in this implementation
+26 |     pub(crate) fn dispatch(self, deadline: Instant) -> Result<()> {
+   |                   ^^^^^^^^
+
+warning: associated items `requires_baseline`, `verify_independent_baseline`, `verify_independent_readback`, `is_source_epoch`, and `is_empty_namespace` are never used
+  --> src/nm/handover/native/lineage/boot/independent.rs:32:19
+   |
+31 | impl BootImage {
+   | -------------- associated items in this implementation
+32 |     pub(crate) fn requires_baseline(&self) -> bool {
+   |                   ^^^^^^^^^^^^^^^^^
+...
+36 |     pub(crate) fn verify_independent_baseline(&self, observed: &Value) -> Result<String> {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+42 |     pub(crate) fn verify_independent_readback(
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+52 |     pub(crate) fn is_source_epoch(&self, boot: uuid::Uuid, device: u64, inode: u64) -> bool {
+   |                   ^^^^^^^^^^^^^^^
+...
+59 |     pub(crate) fn is_empty_namespace(observed: &Value) -> Result<bool> {
+   |                   ^^^^^^^^^^^^^^^^^^
+
+warning: `yofc-management-agent` (bin "yofc-management-agent" test) generated 13 warnings (run `cargo fix --bin "yofc-management-agent" -p yofc-management-agent --tests` to apply 4 suggestions)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.29s
+     Running unittests src/main.rs (kura-management-agent/target/debug/deps/yofc_management_agent-6033ffbf20a8c365)
+
+running 55 tests
+test nm::handover::initialization::tests::epoch_cases::epoch_change_after_a_send_keeps_the_original_intent_unknown_despite_matching_forward_bytes ... ok
+test nm::handover::initialization::tests::epoch_cases::epoch_drift_during_initialization_inspection_refuses_the_first_publication ... ok
+test nm::handover::initialization::tests::epoch_cases::original_query_never_stamps_an_old_intent_with_a_new_physical_epoch ... ok
+test nm::handover::initialization::tests::epoch_cases::legacy_evidence_remains_queryable_but_cannot_be_backfilled_into_a_new_initialization_or_inverse_grant ... ok
+test nm::handover::initialization::tests::epoch_cases::a_different_epoch_cannot_start_an_inverse_or_adjudicate_a_retained_original_even_with_identical_kernel_bytes ... ok
+test nm::handover::initialization::tests::epoch_cases::physical_epoch_is_checked_before_intent_and_again_before_the_first_native_send ... ok
+test nm::handover::initialization::tests::imported_core_policies_are_the_acknowledged_kernel_values_even_when_model_defaults_differ ... ok
+test nm::handover::initialization::tests::imported_core_keeps_old_runtime_type_gap_visible_without_rebinding_the_original_evidence ... ok
+test nm::handover::initialization::tests::epoch_cases::initialization_inherits_the_first_native_intent_epoch_without_replacing_the_original_baseline ... ok
+test nm::handover::initialization::tests::imported_initialization_wrong_actor_model_or_generation_fails_before_any_new_intent ... ok
+test nm::handover::initialization::tests::imported_core_view_reads_the_original_projection_and_never_runs_the_private_backend ... ok
+test nm::handover::initialization::tests::imported_initialization_lost_reply_is_resolved_only_from_the_original_existing_file ... ok
+test nm::handover::initialization::tests::epoch_cases::legacy_unresolved_intents_without_an_epoch_never_adopt_matching_current_kernel_bytes ... ok
+test nm::handover::initialization::tests::journal_cases::active_record_anchor_and_unknown_history_backend_cannot_be_relabelled_as_current_authority ... ok
+test nm::handover::initialization::tests::imported_initialization_commits_in_the_original_journal_and_keeps_digest_zero_immutable ... ok
+test nm::handover::initialization::tests::journal_cases::caller_revision_and_rehashed_plan_metadata_cannot_manufacture_a_new_history_revision ... ok
+test nm::handover::initialization::tests::journal_cases::cancellation_before_dispatch_preserves_the_original_source_without_creating_a_current_pointer ... ok
+test nm::handover::initialization::tests::journal_cases::identical_plan_bytes_at_a_new_inode_never_replace_a_bound_history_artifact ... ok
+test nm::handover::initialization::tests::imported_core_view_refuses_uncommitted_replaced_and_overlapping_authority_without_repair ... ok
+test nm::handover::initialization::tests::journal_cases::current_pointer_fields_cannot_override_the_revision_and_source_derived_from_valid_history ... ok
+test nm::handover::initialization::tests::journal_cases::an_older_valid_pointer_cannot_hide_a_later_orphan_plan_or_unreachable_physical_outcome ... ok
+test nm::handover::initialization::tests::imported_initialization_missing_or_replaced_publication_never_republishes_or_grants_startup ... ok
+test nm::handover::initialization::tests::journal_cases::losing_both_mutable_markers_never_hides_acknowledged_current_history ... ok
+test nm::handover::initialization::tests::journal_cases::inverse_final_marker_is_completed_only_from_its_existing_acknowledged_pointer ... ok
+test nm::handover::initialization::tests::journal_cases::committed_pointer_final_marker_is_completed_without_reapplying_or_republishing has been running for over 60 seconds
+test nm::handover::initialization::tests::journal_cases::committed_pointer_final_marker_is_completed_without_reapplying_or_republishing ... ok
+test nm::handover::initialization::tests::journal_cases::retained_settled_history_from_another_initialization_is_audit_only_and_never_adopted ... ok
+test nm::handover::initialization::tests::journal_cases::missing_or_foreign_ack_never_falls_back_to_revision_one ... ok
+test nm::handover::initialization::tests::journal_cases::metadata_completion_never_recreates_a_missing_current_pointer_or_history_file ... ok
+test nm::handover::initialization::tests::journal_cases::current_view_derives_revision_policy_prefixes_and_native_source_from_same_domain_history ... ok
+test nm::handover::initialization::tests::journal_cases::orphan_plan_artifacts_block_new_ids_other_writers_and_boot_without_recreating_a_journal ... ok
+test nm::handover::initialization::tests::journal_cases::inverse_history_keeps_logical_revision_and_policy_but_publishes_a_new_physical_receipt has been running for over 60 seconds
+test nm::handover::initialization::tests::journal_cases::retained_apply_intent_blocks_new_ids_and_boot_recovery_never_calls_a_private_backend ... ok
+test nm::handover::initialization::tests::native_core_boot_preserves_first_start_and_refuses_unsettled_or_changed_epoch ... ok
+test nm::handover::initialization::tests::journal_cases::symlinked_artifact_directories_and_private_confirmed_formats_are_not_imported_history ... ok
+test nm::handover::initialization::tests::journal_cases::inverse_history_keeps_logical_revision_and_policy_but_publishes_a_new_physical_receipt ... ok
+test nm::handover::initialization::tests::observation_cases::source_observation_controller_refuses_disabled_grant_and_foreign_installation_before_any_effect ... ok
+test nm::handover::initialization::tests::observation_cases::attempted_missing_observation_history_is_unknown_and_cannot_be_recreated_or_replaced_by_new_ids ... ok
+test nm::handover::initialization::tests::observation_cases::first_unattempted_original_observation_may_publish_once_and_pending_work_blocks_every_new_id ... ok
+test nm::handover::initialization::tests::old_forwarding_models_without_runtime_prefixes_remain_unprojectable_and_immutable ... ok
+test nm::handover::initialization::tests::original_layout_preview_uses_original_receipt_and_explicit_intent_without_writing_a_transaction ... ok
+test nm::handover::initialization::tests::observation_cases::remote_service_source_observation_keeps_schema5_audit_and_has_no_dispatch_or_confirmation_bits ... ok
+test nm::handover::initialization::tests::observation_cases::lost_final_pointer_repairs_from_exact_existing_history_without_recreating_the_history ... ok
+test nm::handover::initialization::tests::original_preview_binds_explicit_native_update_identity_without_creating_or_dispatching_a_transaction ... ok
+test nm::handover::initialization::tests::observation_cases::interrupted_observation_repairs_only_existing_original_history_and_never_republishes_it ... ok
+test nm::handover::initialization::tests::observation_cases::unreachable_observation_is_not_a_no_effect_cancellation_or_a_fresh_owner_grant ... ok
+test nm::handover::initialization::tests::producer_cases::an_expired_synthetic_proof_cannot_publish_a_proposal ... ok
+test nm::handover::initialization::tests::observation_cases::source_observation_rejects_wrong_owner_context_and_schema_dispatch_bits_without_publishing ... ok
+test nm::handover::initialization::tests::observation_cases::source_observation_uses_same_history_advances_physical_head_without_revision_or_native_effect ... ok
+test nm::handover::initialization::tests::producer_cases::current_history_and_a_new_registration_do_not_rewrite_the_original_owner_or_accept_a_stale_firewall_proof ... ok
+test nm::handover::initialization::tests::observation_cases::observed_parent_supports_strict_updates_but_cancellation_never_advances_its_physical_head has been running for over 60 seconds
+test nm::handover::initialization::tests::observation_cases::observed_parent_supports_strict_updates_but_cancellation_never_advances_its_physical_head ... ok
+test nm::handover::initialization::tests::producer_cases::pending_or_lost_proposals_block_every_new_id_and_never_recreate_a_missing_active_record ... ok
+test nm::handover::initialization::tests::producer_cases::remote_decision_evidence_reads_exact_original_record_and_cannot_invent_an_ack ... ok
+test nm::handover::initialization::tests::producer_cases::stale_cohort_version_source_owner_or_invalid_plan_refuses_before_any_publication ... ok
+test nm::handover::initialization::tests::producer_cases::a_replaced_plan_or_downgraded_metadata_cannot_become_a_proposal_grant_or_cancel_source ... ok
+test nm::handover::initialization::tests::producer_cases::proposal_files_queries_and_revoked_grant_cancellation_preserve_the_original_anchor_without_a_backend_call ... ok
+test nm::handover::initialization::tests::producer_cases::no_effect_cancellation_recovery_only_finishes_an_existing_archive_and_never_republishes_a_missing_one ... ok
+
+test result: ok. 55 passed; 0 failed; 0 ignored; 0 measured; 788 filtered out; finished in 171.78s

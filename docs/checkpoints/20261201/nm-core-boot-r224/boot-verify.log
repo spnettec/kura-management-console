@@ -1,0 +1,46 @@
+/etc/machine-id: OK
+{'bootId': '0a772a86-c508-404d-8e6a-5f2abbf021ce', 'state': 'ORIGINAL_EPOCH'}
+ActiveState=active
+CapabilityBoundingSet=cap_net_admin
+AmbientCapabilities=cap_net_admin
+User=root
+Group=kura-management
+ProtectSystem=strict
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_NETLINK AF_UNIX
+157 114
+Ordinary Agent socket access rejected with EACCES
+Original Main 8122 invocation fa9e773327cb4e679af04f4e63d95762 Agent 2705 NM 3424
+Created symlink '/run/systemd/system/kura-management-nm-core-boot.socket' → '/dev/null'.
+Official Core start with observer unavailable exit 0
+MainPID=0
+Result=exec-condition
+ExecCondition={ path=/usr/bin/setpriv ; argv[]=/usr/bin/setpriv --bounding-set=-all,+setgid,+setpcap --inh-caps=-all --ambient-caps=-all --no-new-privs /usr/bin/python3 -I -B /opt/eclipse/kura/bin/kura_nm_boot_condition.py ; ignore_errors=no ; start_time=[Thu 2026-12-03 16:49:39 UTC] ; stop_time=[Thu 2026-12-03 16:49:39 UTC] ; pid=10083 ; code=exited ; status=1 }
+ExecCondition={ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 -I -B /opt/eclipse/kura/bin/kura_recovery_launch.py condition ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+ActiveState=inactive
+{ path=/usr/bin/setpriv ; argv[]=/usr/bin/setpriv --bounding-set=-all,+setgid,+setpcap --inh-caps=-all --ambient-caps=-all --no-new-privs /usr/bin/python3 -I -B /opt/eclipse/kura/bin/kura_nm_boot_condition.py ; ignore_errors=no ; start_time=[Thu 2026-12-03 16:49:39 UTC] ; stop_time=[Thu 2026-12-03 16:49:39 UTC] ; pid=10083 ; code=exited ; status=1 }
+Removed '/run/systemd/system/kura-management-nm-core-boot.socket'.
+Core HTTPS 302 Main 10498 invocation b10234ed90f24cc388fa7f2b815cc868
+{'bootId': '0a772a86-c508-404d-8e6a-5f2abbf021ce', 'state': 'ORIGINAL_EPOCH'}
+ActiveState=active
+157 114
+/etc/kura/network-owner-agent: OK
+/etc/kura/firewall-owner-agent: OK
+/var/lib/kura-management-nm-writer/firewall/imported-confirmed.json: OK
+/var/lib/kura-management-nm-writer/nm-ownership/af699f5b-acc7-41b7-be12-bf6cbbcac335.lease.json: OK
+/var/lib/kura-management-nm-writer/nm-ownership/transaction.json: OK
+/usr/bin/yofc-management-agent: OK
+/usr/lib/systemd/system/kura-management-nm-core-boot.socket: OK
+/usr/lib/systemd/system/kura-management-nm-core-boot@.service: OK
+/opt/eclipse/kura/user/snapshots/snapshot_0.xml: OK
+/opt/eclipse/kura/user/snapshots/snapshot_1796316479204.xml: OK
+/opt/eclipse/kura/user/snapshots/snapshot_1796316479466.xml: OK
+MainPID=10498
+Result=success
+ExecCondition={ path=/usr/bin/setpriv ; argv[]=/usr/bin/setpriv --bounding-set=-all,+setgid,+setpcap --inh-caps=-all --ambient-caps=-all --no-new-privs /usr/bin/python3 -I -B /opt/eclipse/kura/bin/kura_nm_boot_condition.py ; ignore_errors=no ; start_time=[Thu 2026-12-03 16:49:39 UTC] ; stop_time=[Thu 2026-12-03 16:49:39 UTC] ; pid=10127 ; code=exited ; status=0 }
+ExecCondition={ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 -I -B /opt/eclipse/kura/bin/kura_recovery_launch.py condition ; ignore_errors=no ; start_time=[Thu 2026-12-03 16:49:39 UTC] ; stop_time=[Thu 2026-12-03 16:49:39 UTC] ; pid=10146 ; code=exited ; status=0 }
+ActiveState=active
+Dec 03 16:48:55 yofc-nm-core-boot-r224-20261204 setpriv[7753]: {"bootId":"0a772a86-c508-404d-8e6a-5f2abbf021ce","state":"ORIGINAL_EPOCH"}
+Dec 03 16:49:39 yofc-nm-core-boot-r224-20261204 setpriv[10085]: Error: UNAVAILABLE: Core boot observation socket: Failed to start kura-management-nm-core-boot.socket: Unit kura-management-nm-core-boot.socket is masked.
+Dec 03 16:49:39 yofc-nm-core-boot-r224-20261204 setpriv[10083]: Core native NM startup refused: Command '['/usr/bin/setpriv', '--regid=kura-management', '--clear-groups', '--bounding-set=-all', '--inh-caps=-all', '--ambient-caps=-all', '--no-new-privs', PosixPath('/usr/bin/yofc-management-agent'), 'native-nm-firewall-boot', 'check-core']' returned non-zero exit status 1.
+Dec 03 16:49:39 yofc-nm-core-boot-r224-20261204 setpriv[10129]: {"bootId":"0a772a86-c508-404d-8e6a-5f2abbf021ce","state":"ORIGINAL_EPOCH"}
