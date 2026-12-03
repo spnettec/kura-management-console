@@ -1,0 +1,2 @@
+{"chain": "postrouting-kura", "expr": [{"match": {"left": {"meta": {"key": "oifname"}}, "op": "==", "right": "y229wan"}}, {"xt": {"name": "MASQUERADE", "type": "target"}}], "family": "ip", "handle": 26, "table": "nat"}
+{"chain": "postrouting", "expr": [{"match": {"left": {"meta": {"key": "iifname"}}, "op": "==", "right": "y229lan4"}}, {"match": {"left": {"meta": {"key": "oifname"}}, "op": "==", "right": "y229wan"}}, {"masquerade": null}], "family": "inet", "handle": 2, "table": "yofc_nm"}

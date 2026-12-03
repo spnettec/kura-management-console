@@ -1,0 +1,108 @@
+cargo 1.95.0 (f2d3ce0bd 2026-03-21)
+rustc 1.95.0 (59807616e 2026-04-14)
+603cd96f3aa133bf55e9ff065b3686afd43b25e5ee5b620605ca61039dfae4f2  source-manifest.json
+55d18528083ba60bb3e5aaa6030e53c923133e49db1a305004ad2ecc6eb03f6b  /bridge.jar
+   Compiling kura-firewall-policy v0.1.17 (/source/crates/firewall-policy)
+   Compiling yofc-management-agent v0.1.0 (/source)
+    Finished `release` profile [optimized] target(s) in 1m 50s
+     Running unittests src/main.rs (/target/release/deps/yofc_management_agent-4c1e5d9cfc48e42f)
+
+running 20 tests
+test nm::handover::handback_release::tests::only_the_published_inode_above_the_unchanged_catalog_can_be_released ... ok
+test nm::handover::handback_release::tests::snapshot_and_recovery_identifiers_cannot_escape_their_original_directories ... ok
+test nm::handover::handback_release::tests::release_preparation_requires_exact_review_and_never_replaces_original ... ok
+test nm::handover::native::lineage::tests::source_observation::epoch_mismatch_legacy_provenance_noop_and_reused_native_identity_cannot_observe ... ok
+test nm::handover::native::lineage::tests::source_observation::confirmed_initial_nat_observation_requires_exact_successor_and_complete_raw_policy ... ok
+test nm::handover::native::lineage::tests::source_observation::foreign_base_chain_rules_are_never_claimed_or_deleted_by_the_next_strict_delta ... ok
+test nm::handover::native::lineage::tests::source_observation::foreign_observation_advances_only_physical_source_and_preserves_strict_update_fence ... ok
+test nm::handover::native::lineage::tests::source_observation::owned_rule_order_raw_payload_and_loss_are_not_foreign_drift ... ok
+test nm::handover::native::lineage::tests::source_observation::protected_declarations_handles_and_receipts_cannot_be_recreated_or_modified ... ok
+test nm::handover::native::lineage::tests::source_observation::persisted_observation_cannot_change_parent_revision_anchor_or_add_fields ... ok
+test nm::handover::native::lineage::tests::source_observation::traffic_counters_remain_normalized_and_missing_raw_or_generation_never_passes ... ok
+test nm::handover::native::lineage::tests::source_observation::receipt_registry_is_derived_from_ack_history_and_never_claims_a_foreign_lookalike ... ok
+test nm::handover::startup::tests::file_recovery::file_recovery_admitted_but_unentered_intent_is_unknown_and_never_cancelled_or_reissued ... ok
+test nm::handover::startup::tests::file_recovery::file_recovery_existing_receipt_only_acknowledges_its_pointer_and_never_recreates_missing_acknowledged_evidence ... ok
+test nm::handover::startup::tests::file_recovery::file_recovery_expiry_and_unlinked_partial_evidence_refuse_admission_without_discarding_history ... ok
+test nm::handover::startup::tests::file_recovery::file_recovery_partial_effects_and_receipt_prefixes_are_retained_without_replay_or_legacy_profile_fallback ... ok
+test nm::handover::startup::tests::file_recovery::file_recovery_rechecks_changed_inputs_and_authority_before_its_own_once_only_intent ... ok
+test nm::handover::startup::tests::file_recovery::file_recovery_restores_absent_and_planned_arguments_keeps_both_preimages_and_never_resolves_original_unknown ... ok
+test nm::handover::startup::tests::file_recovery::file_recovery_refuses_foreign_backups_links_jobs_start_intents_and_unacknowledged_stops_before_review ... ok
+test nm::handover::startup::tests::file_recovery::file_recovery_review_cancel_history_and_missing_link_never_silently_unblock_forward_actions ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 875 filtered out; finished in 26.33s
+
+   Compiling yofc-management-agent v0.1.0 (/source)
+    Finished `release` profile [optimized] target(s) in 1m 01s
+/artifacts/yofc-management-agent-arm64: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=9c29abd13a0c3f729ca4e00257f883468bbed567, for GNU/Linux 3.7.0, not stripped
+dpkg-deb: building package 'kura-management-agent' in '/artifacts/agent-deb/kura-management-agent_0.1.0~r231.bebea89-1_arm64.deb'.
+{
+  "package": "/artifacts/agent-deb/kura-management-agent_0.1.0~r231.bebea89-1_arm64.deb",
+  "sha256": "7c3df624a94eaca9698bed22f4f497c945f119279aaccdf3e49a5259ddd0bb0f",
+  "binarySha256": "ed4f49392471430cf83aad4a5d5d0fb31fa1e6bd629d73ea8bcffa8082969a75",
+  "architecture": "arm64",
+  "maximumGlibc": "2.34",
+  "sourceManifestSha256": "603cd96f3aa133bf55e9ff065b3686afd43b25e5ee5b620605ca61039dfae4f2",
+  "javaBridge": {
+    "symbolicName": "org.eclipse.kura.management.bridge",
+    "version": "1.0.0.202612020942",
+    "sha256": "55d18528083ba60bb3e5aaa6030e53c923133e49db1a305004ad2ecc6eb03f6b",
+    "path": "/usr/share/kura-management-agent/java/org.eclipse.kura.management.bridge.jar",
+    "coreLoaderProtocol": 1,
+    "coreLoaderSha256": "547a54ef690cb38f4895bfd659883c32a0003addb53bd633a236daffc706b033"
+  },
+  "enrollmentReader": {
+    "schemaVersion": 1,
+    "protocolVersion": 1,
+    "user": "kurad",
+    "socket": "/run/kura-management-enrollment-reader.sock",
+    "sourceRoot": "/opt/eclipse/kura/data/management-enrollment",
+    "files": {
+      "/usr/lib/kura-management-agent/enrollment_reader.py": "a263cd6c7df865956e657eac0a3e93a13dd15724d75aa5ebefcfe9b97573a506",
+      "/usr/lib/systemd/system/kura-management-enrollment-reader.socket": "da8c9d50f047b224d03be59ef1cd9d5ec580e3fb12c8f41044ed6934fb86f3ad",
+      "/usr/lib/systemd/system/kura-management-enrollment-reader@.service": "722b2eb5f6e5c2e2a7693f5d933c82e59bad1bcab366fc4c896c4e6530a3b120"
+    }
+  },
+  "runtimeProfile": "native-nonroot-v1",
+  "nativeProfile": {
+    "schemaVersion": 1,
+    "profile": "native-nonroot-v1",
+    "files": {
+      "/usr/lib/kura-management-agent/enrollment_reader.py": "a263cd6c7df865956e657eac0a3e93a13dd15724d75aa5ebefcfe9b97573a506",
+      "/usr/lib/systemd/system/kura-management-enrollment-reader.socket": "da8c9d50f047b224d03be59ef1cd9d5ec580e3fb12c8f41044ed6934fb86f3ad",
+      "/usr/lib/systemd/system/kura-management-enrollment-reader@.service": "722b2eb5f6e5c2e2a7693f5d933c82e59bad1bcab366fc4c896c4e6530a3b120",
+      "/usr/lib/kura-management-agent/runtime_setup.py": "9523f84541ad35b99ca465a23629f00c219b3bcd82883aecc3691e92ec4ec8ac",
+      "/usr/lib/kura-management-agent/enrollment_relay.py": "a59d6901d9c5eefa35223079283bd73866cee64fca3ce549cfbd1282161b85d8",
+      "/usr/lib/systemd/system/kura-management-agent-v2.service": "1292acb990bb33332a478e8ac48dcf1a7cf4efbb6b43bbb45e424fb6475363dc",
+      "/usr/lib/systemd/system/kura-management-agent-enrollment.socket": "fcef15c7eedf450ada15343f803b4519536f7ae7b6e505010a79288878bda4a0",
+      "/usr/lib/systemd/system/kura-management-agent-enrollment@.service": "3794c366580e12d985e41edf3af191d86f404d51fdd2b00ae31f707cf49b46db",
+      "/usr/lib/kura-management-agent/setup.py": "f3c5078632f60c966a6f7ec47c40941adf25d11bc11343f09758bf90623ef7e8"
+    }
+  }
+}
+dpkg-deb: building package 'kura-management-nm-observer' in '/artifacts/observer-deb/kura-management-nm-observer_0.1.0~r231.bebea89-1_all.deb'.
+{
+  "package": "/artifacts/observer-deb/kura-management-nm-observer_0.1.0~r231.bebea89-1_all.deb",
+  "version": "0.1.0~r231.bebea89-1",
+  "sha256": "69bbfb29f84d8757942904278085ef154ae1fffc78aaad4093f9807962a0119d",
+  "sourceManifestSha256": "603cd96f3aa133bf55e9ff065b3686afd43b25e5ee5b620605ca61039dfae4f2",
+  "files": {
+    "usr/lib/systemd/system/kura-management-nm-observer.socket": "0a960efabb5fe2a7cdaa92f519a9d4f149c4d51296a3dbe9266a176c0c1bd6ca",
+    "usr/lib/systemd/system/kura-management-nm-observer@.service": "4c420d8fa3bfa617041ba72f31ebaf9a2b98c3b9be9ff2391a8c47949502b558",
+    "usr/lib/systemd/system/kura-management-nm-writer.socket": "3cd87e25d2fd066ade8ab448e7431dfacceee18db15a9bf67a0cf9c543c92968",
+    "usr/lib/systemd/system/kura-management-nm-writer@.service": "4d83f53c60a3622b71fd7269fb4d05d99b56fb9c72e6c59bbde83373525e3d6e",
+    "usr/lib/systemd/system/kura-management-nm-firewall-boot.service": "37012056db20ada45e7ee24b111b8685ddd6f5875c0a7d8689c16542afbbd1a5",
+    "usr/lib/systemd/system/kura-management-nm-core-boot.socket": "44ca1065ee50db0bb40278235a5a4b228d8c81b8cec65322bfb8b023e5ee49f2",
+    "usr/lib/systemd/system/kura-management-nm-core-boot@.service": "1f8059a97cc7cd04b9f8c9758dba83a798b9db71b62be4846eba7ca40e02574e",
+    "usr/lib/kura-management-nm-observer/maintenance.py": "9345bac2d4d5a8a5a9d60c8a14245c2db966f95265ab732734b6164f416d0f89",
+    "usr/share/doc/kura-management-nm-observer/config.json.example": "614e6afc93094ea7f3175988cbb22d58b4951310d5b3c795607dba510790cc58"
+  }
+}
+Package: kura-management-agent
+Version: 0.1.0~r231.bebea89-1
+Architecture: arm64
+Package: kura-management-nm-observer
+Version: 0.1.0~r231.bebea89-1
+Architecture: all
+Depends: kura-management-agent (= 0.1.0~r231.bebea89-1), systemd, nftables, python3, util-linux
+7c3df624a94eaca9698bed22f4f497c945f119279aaccdf3e49a5259ddd0bb0f  /artifacts/agent-deb/kura-management-agent_0.1.0~r231.bebea89-1_arm64.deb
+69bbfb29f84d8757942904278085ef154ae1fffc78aaad4093f9807962a0119d  /artifacts/observer-deb/kura-management-nm-observer_0.1.0~r231.bebea89-1_all.deb

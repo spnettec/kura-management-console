@@ -1,0 +1,16 @@
+original-before exit 1
+Error: NOT_FOUND: original prepared handback release
+
+Caused by:
+    No such file or directory (os error 2)
+wrong-restore exit 1
+Error: CONFLICT: Core publication is outside the current original handback
+release-review exit 1
+Error: CONFLICT: handback requires an original native startup from the legacy Main
+Traceback (most recent call last):
+  File "/srv/yofc-r229/r231/release-plan.py", line 48, in <module>
+    response=command('handback-release-review','release-review')
+  File "/srv/yofc-r229/r231/release-plan.py", line 29, in command
+    assert child.returncode == expect
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
