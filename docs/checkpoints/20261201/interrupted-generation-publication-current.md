@@ -32,3 +32,5 @@ Core `6abcb4f9bdda497fdbfa30c4d39d7f2aafdf399e` 让普通 Main 和安装入口�
 R21 原现场保持原 Root、boot 和围栏，启动未发出。R22 已完成原号验收，保留可供复核的隔离现场与制品。清理仅限确认未被进程或容器使用且旧 DEB 及源码均可核验的构建目录，目录减少 817,204 KiB，宿主同次可用空间增加 400,000 KiB。 [磁盘计量](publication-r22/disk-cleanup.tsv) · [本机原件](../../../../.management-restart-20261201/publication-r22/)
 
 完整父项累计 **1/12**，为已核定的 #2 单网关方案 A。R22 增补 #1 的发布与原数据、#3 的 worker 最小权限、#7 的原号浏览器交接及 #12 的配对包证据。后续验收仍覆盖授权过期与原号续期、撤销、其余密钥与组件矩阵，以及当前四网关部署终验。
+
+2026-12-03 R189 只读复核 R21。上一节中的旧活动 key 和 provisioning 原样是第一次正式续接前的观测。最后一次正式续接已形成 ring、活动 key、provisioning、generation receipt 和 Main drop-in 的持久前缀，原来源副本仍匹配。当前仍缺投影、发布完成与 current 指针，原启动号 NOT_FOUND。已装包普通记录预检因原 UNKNOWN 底稿拒绝。Root、boot、原签名回执、Main 停机和原锁复核一致。 [R189 的原始回读](original-fences-r189/README.md)

@@ -1,0 +1,32 @@
+systemd-ask-password-wall.path: Deactivated successfully.
+[  OK  ] Stopped systemd-ask-password-wall.…d Requests to Wall Directory Watch.
+[  OK  ] Stopped target slices.target - Slice Units.
+[  OK  ] Removed slice user.slice - User and Session Slice.
+user.slice: Consumed 7.662s CPU time, 322.2M memory peak.
+[  OK  ] Stopped target sockets.target - Socket Units.
+cockpit-wsinstance-https@e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.socket: Deactivated successfully.
+[  OK  ] Closed cockpit-wsinstance-https@e3…2427ae41e4649b934ca495991b7852b855.
+[  OK  ] Removed slice system-cockpit\x2dws…e /system/cockpit-wsinstance-https.
+dbus.socket: Deactivated successfully.
+[  OK  ] Closed dbus.socket - D-Bus System Message Bus Socket.
+gpsd.socket: Deactivated successfully.
+[  OK  ] Closed gpsd.socket - GPS (Global Positioning System) Daemon Sockets.
+sshd-unix-local.socket: Deactivated successfully.
+[  OK  ] Closed sshd-unix-local.socket - Op…temd-ssh-generator, AF_UNIX Local).
+systemd-hostnamed.socket: Deactivated successfully.
+[  OK  ] Closed systemd-hostnamed.socket - Hostname Service Socket.
+         Unmounting tmp.mount - Temporary Directory /tmp...
+tmp.mount: Deactivated successfully.
+[  OK  ] Unmounted tmp.mount - Temporary Directory /tmp.
+[  OK  ] Stopped target swap.target - Swaps.
+[  OK  ] Reached target shutdown.target - System Shutdown.
+[  OK  ] Reached target umount.target - Unmount All Filesystems.
+[  OK  ] Reached target final.target - Late Shutdown Services.
+systemd-poweroff.service: Deactivated successfully.
+[  OK  ] Finished systemd-poweroff.service - System Power Off.
+[  OK  ] Reached target poweroff.target - System Power Off.
+Shutting down.
+Sending SIGTERM to remaining processes...
+Sending SIGKILL to remaining processes...
+All filesystems, swaps, loop devices, MD devices and DM devices detached.
+Powering off.

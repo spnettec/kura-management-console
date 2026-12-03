@@ -1,0 +1,3 @@
+Chain OUTPUT (policy ACCEPT 1223 packets, 2690150 bytes)
+    pkts      bytes target     prot opt in     out     source               destination
+      30     1800 REJECT     tcp  --  *      lo      0.0.0.0/0            127.0.0.1            tcp dpt:19443 /* r189-ready-probe */ reject-with icmp-port-unreachable

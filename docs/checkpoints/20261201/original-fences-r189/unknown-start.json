@@ -1,0 +1,189 @@
+{
+  "deploymentId": "3fc760a5-c3cb-4330-8fdd-0c360914f917",
+  "failureType": "RuntimeError",
+  "freezeReceipt": {
+    "operationId": "9fcefe06-d7e9-420a-bc61-d7a5f482289c",
+    "phase": "FROZEN",
+    "schemaVersion": 1,
+    "scope": "installation"
+  },
+  "intents": {
+    "create-generation": {
+      "issued": true
+    },
+    "disable-restart": {
+      "issued": true
+    },
+    "freeze": {
+      "issued": true
+    },
+    "start-generation": {
+      "issued": true
+    },
+    "stop": {
+      "action": "pidfd SIGINT",
+      "issued": true,
+      "process": {
+        "bootId": "0a772a86-c508-404d-8e6a-5f2abbf021ce",
+        "containerInitPid": 3545,
+        "exeSha256": "6c0da92b7991db5d22c830095770e068265a9289c3589b10995a158d35e75350",
+        "pid": 3545,
+        "startTime": "49406613",
+        "uid": 999
+      }
+    }
+  },
+  "kind": "MAINTENANCE",
+  "liveStage": "upgrade",
+  "newGeneration": {
+    "command": [
+      "serve-maintenance",
+      "9fcefe06-d7e9-420a-bc61-d7a5f482289c"
+    ],
+    "containerId": "8b4ded97090ea7ef4c34317efc503d7c42fafbba224a441243ea9699418ca3dd",
+    "containerName": "yofc-console-r189center-g-9fcefe06-d7e9-420a-bc61-d7a5f482289c",
+    "deploymentId": "3fc760a5-c3cb-4330-8fdd-0c360914f917",
+    "engineImageId": "sha256:76758d6f3aee03519695fe02760ddeef46ff727f5e82c44ee5118d78d2c51af9",
+    "grpcPort": 19444,
+    "httpPort": 19443,
+    "image": {
+      "architecture": "arm64",
+      "archiveSha256": "98dfa51cda76d0a8c1facd8e4bceddf0cbf97181c98ededb6b918a510637612e",
+      "archiveSize": 67443369,
+      "binarySha256": "d6a8a7021942ccc0713af1801fc3efc1e0711bf42d24359db61ce1a26ad1a06b",
+      "fencedStartupCommand": "serve-maintenance",
+      "imageId": "sha256:76758d6f3aee03519695fe02760ddeef46ff727f5e82c44ee5118d78d2c51af9",
+      "key": "r188-current-arm64",
+      "maintenanceProtocolVersion": 2,
+      "manifestId": "sha256:ee27fa49ee170a66cba428f07168d4820e7a58045aa5e3bc1348876d645974bd",
+      "sourceRevision": "bb9f3c6ba3b04b5b59abc79798a60977e1c17afa",
+      "title": "R188 current ARM64"
+    },
+    "kind": "DEPLOY",
+    "name": "r189center",
+    "operationId": "9fcefe06-d7e9-420a-bc61-d7a5f482289c",
+    "phase": "PREPARED",
+    "schemaVersion": 1,
+    "stopSignal": "SIGINT",
+    "volume": "yofc-console-data-r189center"
+  },
+  "oldGeneration": {
+    "containerId": "00635fbb1faba5497d3018a3c539e5307e8cbf2f7e1f71652251c2e3735b41d0",
+    "containerName": "yofc-console-r189center",
+    "engineImageId": "sha256:3311e1e30a0013e05d35d187a9a771dfdf0640b4e7edbd47141795bb012edab6",
+    "grpcPort": 19444,
+    "httpPort": 19443,
+    "image": {
+      "architecture": "arm64",
+      "archiveSha256": "65c68e6ea71c834e1c6c95dd4a1b5e6a76ae3a6d7699316c7dc2048f04f6c3f3",
+      "archiveSize": 67444533,
+      "binarySha256": "6c0da92b7991db5d22c830095770e068265a9289c3589b10995a158d35e75350",
+      "fencedStartupCommand": "serve-maintenance",
+      "imageId": "sha256:3311e1e30a0013e05d35d187a9a771dfdf0640b4e7edbd47141795bb012edab6",
+      "key": "r188-older-arm64",
+      "maintenanceProtocolVersion": 2,
+      "manifestId": "sha256:f13ba14be63bb9937d3c768d881bb267a2c3b59555e225365a05409c81215129",
+      "sourceRevision": "439e7aee706b05b7e0c268decd07a374ec3f1144",
+      "title": "R188 older ARM64"
+    },
+    "intents": {
+      "create": {
+        "issued": true
+      },
+      "start": {
+        "issued": true
+      },
+      "volume": {
+        "issued": true
+      }
+    },
+    "kind": "DEPLOY",
+    "launchIntent": true,
+    "name": "r189center",
+    "operationId": "3fc760a5-c3cb-4330-8fdd-0c360914f917",
+    "phase": "APPLIED",
+    "receipts": {
+      "create": {
+        "commandReturnedSuccess": true
+      },
+      "start": {
+        "commandReturnedSuccess": true
+      },
+      "volume": {
+        "commandReturnedSuccess": true
+      }
+    },
+    "schemaVersion": 1,
+    "stopSignal": "SIGINT",
+    "volume": "yofc-console-data-r189center",
+    "workerClaimed": true
+  },
+  "operationId": "9fcefe06-d7e9-420a-bc61-d7a5f482289c",
+  "phase": "UNKNOWN",
+  "reason": "REVIEW_ORIGINAL_OPERATION",
+  "receipts": {
+    "create-generation": {
+      "commandReturnedSuccess": true
+    },
+    "disable-restart": {
+      "commandReturnedSuccess": true
+    },
+    "freeze": {
+      "commandReturnedSuccess": true
+    },
+    "start-generation": {
+      "commandReturnedSuccess": true
+    },
+    "stop": {
+      "process": {
+        "bootId": "0a772a86-c508-404d-8e6a-5f2abbf021ce",
+        "containerInitPid": 3545,
+        "exeSha256": "6c0da92b7991db5d22c830095770e068265a9289c3589b10995a158d35e75350",
+        "pid": 3545,
+        "startTime": "49406613",
+        "uid": 999
+      },
+      "signal": "SIGINT",
+      "signalDelivered": true
+    }
+  },
+  "schemaVersion": 1,
+  "selectedImage": {
+    "architecture": "arm64",
+    "archiveSha256": "98dfa51cda76d0a8c1facd8e4bceddf0cbf97181c98ededb6b918a510637612e",
+    "archiveSize": 67443369,
+    "binarySha256": "d6a8a7021942ccc0713af1801fc3efc1e0711bf42d24359db61ce1a26ad1a06b",
+    "fencedStartupCommand": "serve-maintenance",
+    "imageId": "sha256:76758d6f3aee03519695fe02760ddeef46ff727f5e82c44ee5118d78d2c51af9",
+    "key": "r188-current-arm64",
+    "maintenanceProtocolVersion": 2,
+    "manifestId": "sha256:ee27fa49ee170a66cba428f07168d4820e7a58045aa5e3bc1348876d645974bd",
+    "sourceRevision": "bb9f3c6ba3b04b5b59abc79798a60977e1c17afa",
+    "title": "R188 current ARM64"
+  },
+  "stageClaims": {
+    "freeze": true,
+    "stop": true,
+    "upgrade": true
+  },
+  "stageIntents": {
+    "freeze": {
+      "dispatchIssued": true
+    },
+    "stop": {
+      "dispatchIssued": true
+    },
+    "upgrade": {
+      "dispatchIssued": true
+    }
+  },
+  "stopReceipt": {
+    "containerId": "00635fbb1faba5497d3018a3c539e5307e8cbf2f7e1f71652251c2e3735b41d0",
+    "exitCode": 0,
+    "forcedSignalIssued": false,
+    "pid": 0,
+    "running": false,
+    "signal": "SIGINT",
+    "successfulReturn": true
+  }
+}

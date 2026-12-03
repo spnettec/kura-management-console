@@ -1,3 +1,7 @@
+## 2026-12-03 R189 保留 R21 原围栏并核定 Docker 原启动
+
+父项 #1、#7、#12，关联 #8。R21 在原 Root、原 boot、原锁只读核实。持久前缀已写入到 Main drop-in，worker 投影目录不可写、发布仍 UNKNOWN、启动未受理。普通预检拒绝，原号和现场继续保留。新的 Debian ARM64 独立 Root 用正式 Cockpit 复现 Docker 启动成功后就绪观察失败。撤销独立故障后，新会话按同一维护号核定 COMPLETE，原 PID、StartedAt、中心卷和数据库连续。完整仍 3/12。[R189 回执](../20261201/original-fences-r189/README.md)
+
 ## 2026-12-03 R188 正式 Cockpit Docker 中心部署和原号维护
 
 父项 #7，关联 #8、#12。安装器本地提交 `6ebcda6` 接收两代正式 Docker 发行回执，ARM64 打包与控制 27 项通过。真实 Cockpit 核证错配拒绝、两次归档导入、前代 pair→operations、原号冻结和 pidfd 停机、正式换代，以及新浏览器观察同一原号后的显式同镜像恢复。三代实际 Main 载荷、HTTPS、原管理员、独立 PostgreSQL 和原配置代、证书与任务数据钥连续。完整仍 3/12。[R188 回执](../20261201/docker-console-host-r188/README.md)

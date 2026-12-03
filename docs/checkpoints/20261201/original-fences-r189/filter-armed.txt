@@ -1,0 +1,2 @@
+-P OUTPUT ACCEPT
+-A OUTPUT -d 127.0.0.1/32 -o lo -p tcp -m tcp --dport 19443 -m comment --comment r189-ready-probe -j REJECT --reject-with icmp-port-unreachable

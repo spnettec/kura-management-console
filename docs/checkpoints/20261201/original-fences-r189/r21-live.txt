@@ -1,0 +1,20 @@
+Root=96:257
+boot=f7c94e53-d6a3-4405-82fc-0a2c9cf187db
+machineIdSha256=f52e0310fa18f07cd286627471857581cfd5d01c89268c66b0bb6dea26ba54e1
+kura-core	6.0.0+api2~git20261201095532.b39318f-1	ii
+kura-management-ui	3.0.0+api2~git20261201094426.6e78516-1	ii
+kura-wires	3.0.0+api2~git20261201031850.78a8ddd-1	ii
+MainPID=0
+ReadWritePaths=
+ProtectSystem=no
+Id=kura.service
+ActiveState=inactive
+InvocationID=
+
+MainPID=16903
+ReadWritePaths=/etc/kura/credentials /var/lib/kura-key-service -/etc/systemd/system/kura.service.d
+ProtectSystem=strict
+Id=kura-key-service.service
+ActiveState=active
+InvocationID=373b60a0168a40c488efa6e771127479
+/ ro,nosuid,noatime,nodatasum,nodatacow,ssd,discard,space_cache=v2,subvolid=401,subvol=/scon/containers/01M8RG4NQQ4MX3X2VCGE9BRFWF
