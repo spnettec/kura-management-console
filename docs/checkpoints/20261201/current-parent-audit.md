@@ -245,3 +245,5 @@ R252 核定 Position 在当前 Core/Agent 配对下跨同 Root 冷配、独立 p
 R253 修复 R252 的原生启动提前加载。Position 实测 unpacked 冷启与 half-configured 重启均无服务，合法 Main 和已配置组件可用，原 Agent 持续运行。正式续配和原数据 GPSD 恢复通过。暂存原 OSGi 停机超时证据；其余组件中断组合、已装 Core/Agent 跨 loader 换版与发行终验待验。完整 3/12。[R253](native-sibling-admission-r253/README.md)
 
 R254 实证已授权网关的跨 loader SHA 候选被当前正式入口拒绝，原授权保持。修正后的实际当前候选保留旧 loader 和原 Agent，跨 Core 真实解包、同 Root 冷续配、Position 启动准入及原 GPSD 恢复通过。真正跨摘要联合维护仍待验。完整 3/12。[R254](core-agent-loader-transition-r254/README.md)
+
+R255–R256 结算已授权且未登记凭据的真实跨 loader SHA 联合换版。两份原归档、错顺序拒绝、同 Root 冷续配、原号 APPLIED、原授权和实际 GPSD 均有证据。R255 原 UNKNOWN 保留，已有凭据或业务数据及真实跨 Linux boot 等组合仍待验。完整 3/12。[R256](core-agent-joint-loader-r256/README.md)

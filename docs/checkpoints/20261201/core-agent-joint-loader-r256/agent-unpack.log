@@ -1,0 +1,47 @@
+/etc/machine-id: OK
+(Reading database ... 11596 files and directories currently installed.)
+Preparing to unpack .../lib/yofc-r256/agent-next.deb ...
+Traceback (most recent call last):
+  File "/var/lib/dpkg/info/kura-management-agent.prerm", line 8499, in <module>
+    lifecycle(SCRIPT_NAME, sys.argv[1] if len(sys.argv) > 1 else '')
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/dpkg/info/kura-management-agent.prerm", line 8484, in lifecycle
+    admitted = native_admission(setup, PACKAGE_NATIVE_PAIR if action == 'upgrade' else None,target)
+  File "/var/lib/dpkg/info/kura-management-agent.prerm", line 8422, in native_admission
+    return SourceUpdate(profile).admit(expected,target_version)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/dpkg/info/kura-management-agent.prerm", line 4695, in admit
+    or self.ticket_snapshot(ticket, installed_loader_ready=installed_loader_ready) != ticket['state']
+       ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/dpkg/info/kura-management-agent.prerm", line 4228, in ticket_snapshot
+    material.maintenance_stopped(context,retained='retainedEnrollment' in ticket)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/dpkg/info/kura-management-agent.prerm", line 5997, in maintenance_stopped
+    raise RuntimeError('Explicitly stop and drain the original material sockets before source maintenance')
+RuntimeError: Explicitly stop and drain the original material sockets before source maintenance
+dpkg: warning: old kura-management-agent package pre-removal script subprocess returned error exit status 1
+dpkg: trying script from the new package instead ...
+dpkg: ... it looks like that went OK
+Traceback (most recent call last):
+  File "/var/lib/dpkg/tmp.ci/preinst", line 8499, in <module>
+    lifecycle(SCRIPT_NAME, sys.argv[1] if len(sys.argv) > 1 else '')
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/dpkg/tmp.ci/preinst", line 8467, in lifecycle
+    native_admission(setup, PACKAGE_NATIVE_PAIR)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/dpkg/tmp.ci/preinst", line 8422, in native_admission
+    return SourceUpdate(profile).admit(expected,target_version)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/dpkg/tmp.ci/preinst", line 4695, in admit
+    or self.ticket_snapshot(ticket, installed_loader_ready=installed_loader_ready) != ticket['state']
+       ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/dpkg/tmp.ci/preinst", line 4228, in ticket_snapshot
+    material.maintenance_stopped(context,retained='retainedEnrollment' in ticket)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/dpkg/tmp.ci/preinst", line 5997, in maintenance_stopped
+    raise RuntimeError('Explicitly stop and drain the original material sockets before source maintenance')
+RuntimeError: Explicitly stop and drain the original material sockets before source maintenance
+dpkg: error processing archive /var/lib/yofc-r256/agent-next.deb (--unpack):
+ new kura-management-agent package pre-installation script subprocess returned error exit status 1
+Errors were encountered while processing:
+ /var/lib/yofc-r256/agent-next.deb

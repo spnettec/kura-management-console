@@ -1,0 +1,57 @@
+/etc/machine-id: OK
+(Reading database ... 11596 files and directories currently installed.)
+Preparing to unpack .../lib/yofc-r255/agent-next.deb ...
+Traceback (most recent call last):
+  File "/var/lib/dpkg/info/kura-management-agent.prerm", line 8492, in <module>
+    lifecycle(SCRIPT_NAME, sys.argv[1] if len(sys.argv) > 1 else '')
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/dpkg/info/kura-management-agent.prerm", line 8477, in lifecycle
+    admitted = native_admission(setup, PACKAGE_NATIVE_PAIR if action == 'upgrade' else None,target)
+  File "/var/lib/dpkg/info/kura-management-agent.prerm", line 8415, in native_admission
+    return SourceUpdate(profile).admit(expected,target_version)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/dpkg/info/kura-management-agent.prerm", line 4683, in admit
+    InstalledCoreLoaderUpdate(self).verify_after(ticket)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/var/lib/dpkg/info/kura-management-agent.prerm", line 5850, in verify_after
+    current = self.source.stopped_bridge_core(new['coreLoaderSha256'])
+  File "/var/lib/dpkg/info/kura-management-agent.prerm", line 4302, in stopped_bridge_core
+    home = self.legacy.guard_core_loader(loader)
+  File "/var/lib/dpkg/info/kura-management-agent.prerm", line 1011, in guard_core_loader
+    return self.require_core_loader(expected)
+           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/var/lib/dpkg/info/kura-management-agent.prerm", line 1029, in require_core_loader
+    raise RuntimeError('Upgrade the paired Core optional-adapter loader before this agent package')
+RuntimeError: Upgrade the paired Core optional-adapter loader before this agent package
+dpkg: warning: old kura-management-agent package pre-removal script subprocess returned error exit status 1
+dpkg: trying script from the new package instead ...
+dpkg: ... it looks like that went OK
+Traceback (most recent call last):
+  File "/var/lib/dpkg/tmp.ci/preinst", line 8492, in <module>
+    lifecycle(SCRIPT_NAME, sys.argv[1] if len(sys.argv) > 1 else '')
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/dpkg/tmp.ci/preinst", line 8460, in lifecycle
+    native_admission(setup, PACKAGE_NATIVE_PAIR)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/dpkg/tmp.ci/preinst", line 8415, in native_admission
+    return SourceUpdate(profile).admit(expected,target_version)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/dpkg/tmp.ci/preinst", line 4683, in admit
+    InstalledCoreLoaderUpdate(self).verify_after(ticket)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/var/lib/dpkg/tmp.ci/preinst", line 5850, in verify_after
+    current = self.source.stopped_bridge_core(new['coreLoaderSha256'])
+  File "/var/lib/dpkg/tmp.ci/preinst", line 4302, in stopped_bridge_core
+    home = self.legacy.guard_core_loader(loader)
+  File "/var/lib/dpkg/tmp.ci/preinst", line 1011, in guard_core_loader
+    return self.require_core_loader(expected)
+           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/var/lib/dpkg/tmp.ci/preinst", line 1029, in require_core_loader
+    raise RuntimeError('Upgrade the paired Core optional-adapter loader before this agent package')
+RuntimeError: Upgrade the paired Core optional-adapter loader before this agent package
+dpkg: error processing archive /var/lib/yofc-r255/agent-next.deb (--unpack):
+ new kura-management-agent package pre-installation script subprocess returned error exit status 1
+Errors were encountered while processing:
+ /var/lib/yofc-r255/agent-next.deb
+Agent-before-Core dpkg exit=1
+/var/lib/kura-management-agent-admin/.source-update-pending.json: OK

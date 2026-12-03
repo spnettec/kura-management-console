@@ -1,0 +1,91 @@
+/etc/machine-id: OK
+(Reading database ... 11596 files and directories currently installed.)
+Preparing to unpack .../lib/yofc-r255/agent-next.deb ...
+Traceback (most recent call last):
+  File "/var/lib/dpkg/info/kura-management-agent.prerm", line 8492, in <module>
+    lifecycle(SCRIPT_NAME, sys.argv[1] if len(sys.argv) > 1 else '')
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/dpkg/info/kura-management-agent.prerm", line 8477, in lifecycle
+    admitted = native_admission(setup, PACKAGE_NATIVE_PAIR if action == 'upgrade' else None,target)
+  File "/var/lib/dpkg/info/kura-management-agent.prerm", line 8415, in native_admission
+    return SourceUpdate(profile).admit(expected,target_version)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/dpkg/info/kura-management-agent.prerm", line 4695, in admit
+    or self.ticket_snapshot(ticket, installed_loader_ready=installed_loader_ready) != ticket['state']
+       ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/dpkg/info/kura-management-agent.prerm", line 4217, in ticket_snapshot
+    or self.digest(self.raw(peer.ENV))!=KuraRemoteSwitch(self.profile).expected_env_sha(original)):
+                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/var/lib/dpkg/info/kura-management-agent.prerm", line 6246, in expected_env_sha
+    grant=self.check()
+  File "/var/lib/dpkg/info/kura-management-agent.prerm", line 6231, in check
+    result,_=self.original();expected,_,_=self.context(result['requestId'])
+             ~~~~~~~~~~~~~^^
+  File "/var/lib/dpkg/info/kura-management-agent.prerm", line 6197, in original
+    self.validate_ticket(ticket)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/var/lib/dpkg/info/kura-management-agent.prerm", line 6212, in validate_ticket
+    operation=self.source.uuid(ticket['requestId']);grant,original,_=self.context(operation)
+                                                                     ~~~~~~~~~~~~^^^^^^^^^^^
+  File "/var/lib/dpkg/info/kura-management-agent.prerm", line 6179, in context
+    current=peer.authority_core(original,peer_sha)
+  File "/var/lib/dpkg/info/kura-management-agent.prerm", line 5223, in authority_core
+    current=self.core()
+  File "/var/lib/dpkg/info/kura-management-agent.prerm", line 5165, in core
+    core_home=self.peer_loader(bridge['coreLoaderSha256'])
+  File "/var/lib/dpkg/info/kura-management-agent.prerm", line 4966, in peer_loader
+    core_home = self.legacy.guard_core_loader(expected)
+  File "/var/lib/dpkg/info/kura-management-agent.prerm", line 1011, in guard_core_loader
+    return self.require_core_loader(expected)
+           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/var/lib/dpkg/info/kura-management-agent.prerm", line 1029, in require_core_loader
+    raise RuntimeError('Upgrade the paired Core optional-adapter loader before this agent package')
+RuntimeError: Upgrade the paired Core optional-adapter loader before this agent package
+dpkg: warning: old kura-management-agent package pre-removal script subprocess returned error exit status 1
+dpkg: trying script from the new package instead ...
+dpkg: ... it looks like that went OK
+Traceback (most recent call last):
+  File "/var/lib/dpkg/tmp.ci/preinst", line 8492, in <module>
+    lifecycle(SCRIPT_NAME, sys.argv[1] if len(sys.argv) > 1 else '')
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/dpkg/tmp.ci/preinst", line 8460, in lifecycle
+    native_admission(setup, PACKAGE_NATIVE_PAIR)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/dpkg/tmp.ci/preinst", line 8415, in native_admission
+    return SourceUpdate(profile).admit(expected,target_version)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/dpkg/tmp.ci/preinst", line 4695, in admit
+    or self.ticket_snapshot(ticket, installed_loader_ready=installed_loader_ready) != ticket['state']
+       ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/dpkg/tmp.ci/preinst", line 4217, in ticket_snapshot
+    or self.digest(self.raw(peer.ENV))!=KuraRemoteSwitch(self.profile).expected_env_sha(original)):
+                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/var/lib/dpkg/tmp.ci/preinst", line 6246, in expected_env_sha
+    grant=self.check()
+  File "/var/lib/dpkg/tmp.ci/preinst", line 6231, in check
+    result,_=self.original();expected,_,_=self.context(result['requestId'])
+             ~~~~~~~~~~~~~^^
+  File "/var/lib/dpkg/tmp.ci/preinst", line 6197, in original
+    self.validate_ticket(ticket)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/var/lib/dpkg/tmp.ci/preinst", line 6212, in validate_ticket
+    operation=self.source.uuid(ticket['requestId']);grant,original,_=self.context(operation)
+                                                                     ~~~~~~~~~~~~^^^^^^^^^^^
+  File "/var/lib/dpkg/tmp.ci/preinst", line 6179, in context
+    current=peer.authority_core(original,peer_sha)
+  File "/var/lib/dpkg/tmp.ci/preinst", line 5223, in authority_core
+    current=self.core()
+  File "/var/lib/dpkg/tmp.ci/preinst", line 5165, in core
+    core_home=self.peer_loader(bridge['coreLoaderSha256'])
+  File "/var/lib/dpkg/tmp.ci/preinst", line 4966, in peer_loader
+    core_home = self.legacy.guard_core_loader(expected)
+  File "/var/lib/dpkg/tmp.ci/preinst", line 1011, in guard_core_loader
+    return self.require_core_loader(expected)
+           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/var/lib/dpkg/tmp.ci/preinst", line 1029, in require_core_loader
+    raise RuntimeError('Upgrade the paired Core optional-adapter loader before this agent package')
+RuntimeError: Upgrade the paired Core optional-adapter loader before this agent package
+dpkg: error processing archive /var/lib/yofc-r255/agent-next.deb (--unpack):
+ new kura-management-agent package pre-installation script subprocess returned error exit status 1
+Errors were encountered while processing:
+ /var/lib/yofc-r255/agent-next.deb

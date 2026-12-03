@@ -1,3 +1,7 @@
+## 2026-12-04 R255–R256 已授权网关跨 loader SHA 联合换版
+
+父项 #3/#4/#12。Agent `79b55e6` 绑定两份正式归档与原授权，R255 实证拒绝错误归档与 Agent 先行，随后远程开关仍用旧摘要而拒绝。R255 原 UNKNOWN 停放保留。Agent `5fb52a0` 按原意图及签名 Core 核定权限，ARM64 110 项通过。R256 真正跨摘要，沿原 Root 冷续配 Core 后排空两个材料 socket，再正式续配 Agent，原号两次 APPLIED。原三份维护记录、四件 Core 签名、17 个原件、269 件载荷及实际 GPSD 通过。原初始化和三项授权 READY，远程 OFF。R190/R21/R229 与各原现场保留，无新增 VM。已登记凭据及真实跨 Linux boot 等矩阵继续，完整 3/12。[R256](../20261201/core-agent-joint-loader-r256/README.md)
+
 ## 2026-12-04 R254 已装网关 Core 正式升版及旧 loader 配对保持
 
 父项 #3/#4/#12。R253 跨 loader SHA 候选在已授权网关被正式维护入口和实际 dpkg 拒绝，包版本及原授权保持，缺口继续登记。Core `78cd3f2553` 将未配置 sibling 准入放入配置生成层并保持 loader 字节，80 项 ARM64 通过。R254 旧 Agent 原位配合升序 Core 解包、同 Root 正常停机与冷续配，三份原签名回执有效。后继 Core 上 Position 未配置不装入，续配后 GPSD 原配置恢复。269 件实装载荷和 17 件原件可核，R254 正常停放，R190/R21/R229/R252/R253 保留，无新 VM。完整 3/12。[R254](../20261201/core-agent-loader-transition-r254/README.md)

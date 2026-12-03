@@ -1,0 +1,11 @@
+/etc/machine-id: OK
+/var/lib/kura-management-agent-admin/source-pairs/5d17f7d2-e4d3-431c-b69c-a4c43ddb4a14/intent.json: OK
+/var/lib/kura-management-agent-admin/source-pairs/5d17f7d2-e4d3-431c-b69c-a4c43ddb4a14/admitted.json: OK
+/var/lib/kura-management-agent-admin/source-pairs/5d17f7d2-e4d3-431c-b69c-a4c43ddb4a14/result.json: OK
+Running as unit: r256-post-cold-gps.service; invocation ID: 2750c444c0fc4b7abab226a94735ceec
+{"class": "TPV", "mode": 2, "lat": 50.3875, "lon": -121.045833333, "time": "2026-12-03T21:56:56.250Z"}
+Traceback (most recent call last):
+  File "/usr/local/lib/yofc-r256/socket-status.py", line 12, in <module>
+    client.connect("/run/kura-management-agent-runtime/control.sock")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory
