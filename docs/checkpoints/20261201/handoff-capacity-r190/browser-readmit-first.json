@@ -1,0 +1,12 @@
+{
+  "phase": "readmit",
+  "choices": [],
+  "requests": [
+    {
+      "method": "issue-handoff",
+      "operation": "dedbc6d5-1a60-449d-99c7-c82d60722f75"
+    }
+  ],
+  "pass": false,
+  "failure": "Error: expect(locator).toBeEnabled() failed\n\nLocator:  getByRole('region', { name: 'Master-key backup and recovery' }).getByRole('heading', { name: 'Prepare and authorize a key change', exact: true }).locator('..').getByRole('button', { name: 'Read my original handoff credential', exact: true })\nExpected: enabled\nReceived: disabled\nTimeout:  30000ms\n\nCall log:\n  - Expect \"toBeEnabled\" getByRole('region', { name: 'Master-key backup and recovery' }).getByRole('heading', { name: 'Prepare and authorize a key change', exact: true }).locator('..').getByRole('button', { name: 'Read my original handoff credential', exact: true }) with timeout 30000ms\n  - waiting for getByRole('region', { name: 'Master-key backup and recovery' }).getByRole('heading', { name: 'Prepare and authorize a key change', exact: true }).locator('..').getByRole('button', { name: 'Read my original handoff credential', exact: true })\n    63 × locator resolved to <button disabled type=\"button\" class=\"gwt-Button\">Read my original handoff credential</button>\n       - unexpected value \"disabled\"\n"
+}
