@@ -1,3 +1,7 @@
+## 2026-12-03 R206 ContainerInstance 首次消费及实际业务生命周期
+
+父项 #4 原第 6、7、8 组，关联 #12。旧正式 provider 在真实 Docker 29.1.3 上无法连接；原引擎配置已 CORE_COMMITTED，先留证。Container f611b69 增加共同 API 协商，d4935dc 单独补齐旧测试夹具。137 项全量回归及正式 DEB/DP 打包通过，267 份实装载荷逐件配对。同 Root 正式升序换版后不重发原配置号，原四份记录和快照保持。实际 SATISFIED 无消费者经首次消费成为 ACTIVE，真实容器 HTTP 返回 20601；冷启后原卷数据连续，具名更新至 20602、正式删除及删除后冷启均通过。原三个具名业务项已新增两项原件；ContainerInstance 无额外测试消费者时的产品启动/冷启、AB PLC、其他模式与历史原件继续验收。R190/R21 保持，无新增 VM，新场景按 systemd 正常关机，完整 3/12。[R206 原件与制品 SHA](../20261201/container-factory-r206/README.md)
+
 ## 2026-12-03 R205 Filesystem Keystore 实际工厂与保留删除
 
 父项 #4 原第 6、7、8 组，关联 #12。复用当前六仓登记的正式包，265 份实装载荷逐件相符，JDK 21 从实际安装 JAR 编译探针。已装 GWT 具名入口完成创建、真实私钥签名和 CSR、同 Root Main 冷读、具名删除及删除后冷启，原八份配置记录和密钥库摘要与 inode 连续。服务在测试前已由 Core 消费，首次激活未冒签。ContainerInstance、AB PLC 等剩余条件保持。R017 与 R193 沿已有原件不重跑；R190 原进程和 R21 原 boot 保持，无新 VM。新现场正常退出 0，清理编译副本 2304 KiB。完整 3/12。[R205 原件](../20261201/filesystem-factory-r205/README.md)

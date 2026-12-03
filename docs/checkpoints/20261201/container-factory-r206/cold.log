@@ -1,0 +1,13 @@
+phase=cold MainPID=7448
+engine=op-81bba62a-a856-4422-869a-29cdb1edefb1 create=op-0cbcb12b-af3f-4e43-b41f-859346d098aa update=op-eea9da9e-f1f5-49ca-b66a-514e21d09e2e delete=op-57b766e1-8e02-40f4-b656-11b900a5cafe logicalPid=r206-f324a82c15bb
+gwt=initial@reference:file:../kura/siblings/management-ui/6s/org.eclipse.kura.web2_3.0.0-SNAPSHOT.jar
+orchestrationClass=org.eclipse.kura.container.orchestration.provider.impl.ContainerOrchestrationServiceImpl
+engineReceipt=CORE_COMMITTED
+actualImageCount=3
+createReceipt=CORE_COMMITTED
+beforeState=4 consumers=[]
+provider=org.eclipse.kura.container.provider location=initial@reference:file:../kura/siblings/container/4s/org.eclipse.kura.container.provider-3.0.0-SNAPSHOT.jar
+afterState=ACTIVE serviceId=152 componentId=68
+actualContainer=60dd5aa45a404948e86c936eacaaf8d2876050dd56166da943a6247c09abf299 name=r206-f324a82c15bb actualHTTP=20601 originalBusiness=6f81ce83-ebc3-4a40-8228-f38076af5f30
+cmPid=org.eclipse.kura.container.provider.ContainerInstance-1796294772700-9 changeCount=1 businessHealthVerified=true
+startHistory=6f81ce83-ebc3-4a40-8228-f38076af5f30 20601|6f81ce83-ebc3-4a40-8228-f38076af5f30 20601

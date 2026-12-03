@@ -1,0 +1,20 @@
+[
+  {
+    "suite": "org.eclipse.kura.container.orchestration.provider.ContainerOrchestrationServiceImplTest",
+    "tests": "23",
+    "failures": [
+      {
+        "test": "testContainerInstanceDigestIsAddedToAndRemovedFromAllowlist",
+        "kind": "error",
+        "message": "Unable to connect to docker cli",
+        "trace": "java.lang.IllegalStateException: Unable to connect to docker cli\n\tat org.eclipse.kura.container.orchestration.provider.impl.ContainerOrchestrationServiceImpl.checkRequestEnv(ContainerOrchestrationServiceImpl.java:456)\n\tat org.eclipse.kura.container.orchestration.provider.impl.ContainerOrchestrationServiceImpl.startContainer(ContainerOrchestrationServiceImpl.java:366)\n\tat org.eclipse.kura.container.orchestration.provider.ContainerOrchestrationServiceImplTest.whenRunContainer(ContainerOrchestrationServiceImplTest.java:709)\n\tat org.eclipse.kura.container.orchestration.provider.ContainerOrchestrationServiceImplTest.testContainerInstanceDigestIsAddedToAndRemovedFromAllowlist(ContainerOrchestrationServiceImplTest.java:425)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n"
+      },
+      {
+        "test": "testContainerInstanceDigestIsAddedToAllowlist",
+        "kind": "error",
+        "message": "Unable to connect to docker cli",
+        "trace": "java.lang.IllegalStateException: Unable to connect to docker cli\n\tat org.eclipse.kura.container.orchestration.provider.impl.ContainerOrchestrationServiceImpl.checkRequestEnv(ContainerOrchestrationServiceImpl.java:456)\n\tat org.eclipse.kura.container.orchestration.provider.impl.ContainerOrchestrationServiceImpl.startContainer(ContainerOrchestrationServiceImpl.java:366)\n\tat org.eclipse.kura.container.orchestration.provider.ContainerOrchestrationServiceImplTest.whenRunContainer(ContainerOrchestrationServiceImplTest.java:709)\n\tat org.eclipse.kura.container.orchestration.provider.ContainerOrchestrationServiceImplTest.testContainerInstanceDigestIsAddedToAllowlist(ContainerOrchestrationServiceImplTest.java:407)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n"
+      }
+    ]
+  }
+]

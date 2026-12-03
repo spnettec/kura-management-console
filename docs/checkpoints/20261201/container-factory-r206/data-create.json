@@ -1,0 +1,47 @@
+{
+  "phase": "create",
+  "volume": {
+    "CreatedAt": "2026-12-03T10:31:56Z",
+    "Driver": "local",
+    "Labels": {
+      "org.yofc.kura.fixture": "r206-business"
+    },
+    "Mountpoint": "/var/lib/yofc-r206-docker/volumes/r206-business/_data",
+    "Name": "r206-business",
+    "Options": null,
+    "Scope": "local"
+  },
+  "files": [
+    {
+      "name": "original",
+      "sha256": "56e6ead2bc60c919a5c92a6eb26ef8be63977db6e42d3ff52f91566e1ed71a0b",
+      "inode": 12966675,
+      "device": 1048610,
+      "mode": "0o644",
+      "uid": 0,
+      "gid": 0,
+      "value": "6f81ce83-ebc3-4a40-8228-f38076af5f30\n"
+    },
+    {
+      "name": "index.html",
+      "sha256": "05614f3d121b47045dbe367205d5b067e8ea0e6c81e2209cf89fc3fa5ff0a625",
+      "inode": 12966676,
+      "device": 1048610,
+      "mode": "0o644",
+      "uid": 0,
+      "gid": 0,
+      "value": "20601\n"
+    },
+    {
+      "name": "start-history",
+      "sha256": "a2fa18cb6f853f59799ea70d94da91c689bae7f19cca57e69415e12fceec2ee1",
+      "inode": 12966677,
+      "device": 1048610,
+      "mode": "0o644",
+      "uid": 0,
+      "gid": 0,
+      "value": "6f81ce83-ebc3-4a40-8228-f38076af5f30 20601\n"
+    }
+  ],
+  "containers": "2a51ea28391a74c0db41d461c43763e15ffeda2eae9cde50cc9cb40c4d82b404 r206-f324a82c15bb Up About a minute\n"
+}

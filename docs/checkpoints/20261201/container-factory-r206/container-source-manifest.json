@@ -1,0 +1,261 @@
+{
+  "commit": "d4935dc5ac5c6d6f2c5697ea71e424a7df6c1729",
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "61b24ac19a284c606073de3fed16c533194201d1625a7f8a4fca6a81109eaf8f"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.orchestration.provider/.gitignore",
+      "sha256": "d5ff66308979b41801da62fa7f4305adee69bf5622379c47f4303a66a0f80b9c"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.orchestration.provider/META-INF/MANIFEST.MF",
+      "sha256": "ecdbc93c074b84deb32134d9afaaa4869806024fbf4c2dfe1f0d3d15fb1cbeea"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.orchestration.provider/OSGI-INF/component.xml",
+      "sha256": "fe35a878032863c601fd824237265c8a04023dd5fbe16822d27c637e1cd669b1"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.orchestration.provider/OSGI-INF/l10n/ContainerOrchestrationService_en.properties",
+      "sha256": "8cc43a431b77ab3d483193cd47c65ae89b039eef51d05afdf232986cd0919f77"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.orchestration.provider/OSGI-INF/l10n/ContainerOrchestrationService_zh.properties",
+      "sha256": "98af415e4928c1b04e47a0bc590dfdbad39e8a7f38d86300cbd523143767156e"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.orchestration.provider/OSGI-INF/metatype/org.eclipse.kura.container.orchestration.provider.ContainerOrchestrationService.xml",
+      "sha256": "4ab9b0e24fb2ffa6dc51aab48ae9271386f92f47e353301d05d22e31876c384c"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.orchestration.provider/about.html",
+      "sha256": "63efccec4234cd4423b9af4d03e532381ff354e8a5d7b1e672f0f479e48bed0a"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.orchestration.provider/about_files/epl-v20.html",
+      "sha256": "1ebf8656006f6fd26182ad9d7606fcd5036fab89a998dc31a95479c54edf9ac7"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.orchestration.provider/build.properties",
+      "sha256": "233252c3a50ac4682f1491bd607cf933550431a3a36d92b93898f0c1585197bc"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.orchestration.provider/commons-codec.jar",
+      "sha256": "ec87bfb55f22cbd1b21e2190eeda28b2b312ed2a431ee49fbdcc01812d04a5e4"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.orchestration.provider/commons-compress.jar",
+      "sha256": "27bb5d40f37c3bb7205b4a0540247df057715e9f6cbbd97d626ab8b50318bb04"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.orchestration.provider/commons-io.jar",
+      "sha256": "a58af12ee1b68cfd2ebb0c27caef164f084381a00ec81a48cc275fd7ea54e154"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.orchestration.provider/commons-lang.jar",
+      "sha256": "50f11b09f877c294d56f24463f47d28f929cf5044f648661c0f0cfbae9a2f49c"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.orchestration.provider/docker-java-api.jar",
+      "sha256": "28521c21fe277619031f9e92d8ba8cbd6af86dcdec18e965257a3d62bc12223b"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.orchestration.provider/docker-java-core.jar",
+      "sha256": "b860a3ff6de934c62de904f23fb6a2d5ad5f01541c62ed22e08afff53c3acad8"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.orchestration.provider/docker-java-transport-httpclient5.jar",
+      "sha256": "b8df259d8fd1a4fa0a42330d713c3aeefbbbc30fffc250af01fe6e68255723af"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.orchestration.provider/docker-java-transport.jar",
+      "sha256": "d15eec8034bf0f92c2a48ca9172691804048115c96dc853272f9486fa2695c3c"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.orchestration.provider/docker-java.jar",
+      "sha256": "e6140deeb4f39e141111e6755ec53a0b88e1aa67ec9219dd0cfcd2f9864a9ad9"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.orchestration.provider/httpclient5.jar",
+      "sha256": "bdef5f8841145cd76c4c605ff301bc840eea0d5292332b7b892a93316c0d8ee1"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.orchestration.provider/httpcore5-h2.jar",
+      "sha256": "c7db7026b8e2dea39132b04a6069f6671e2858309b20a146ec5c7dd6ed73a0b6"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.orchestration.provider/httpcore5.jar",
+      "sha256": "18bfbbabb478dfb67f31aeaf428c387f3c3df654582e1309f708ee1f3086830a"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.orchestration.provider/jackson-annotations.jar",
+      "sha256": "49dfdc4cfa46d165ecfed630ba164b6641d59d5fe1aa698a19c13f966d3f13cf"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.orchestration.provider/jackson-core.jar",
+      "sha256": "fb185f7e6ecba1e2b4803788d278faa023312ca6d3109b2fa146d9e0435a9494"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.orchestration.provider/jackson-databind.jar",
+      "sha256": "50eec40443f387be50a409186165298aaadbb6c4d4826d319720e245714600d2"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.orchestration.provider/jna.jar",
+      "sha256": "930273cc1c492f25661ea62413a6da3fd7f6e01bf1c4dcc0817fc8696a7b07ac"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.orchestration.provider/pom.xml",
+      "sha256": "5a919b6394b6afe0a36a2c95b6ec7a67a41091ce6c762a33feca2c52abcca4e6"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.orchestration.provider/src/main/java/org/eclipse/kura/container/orchestration/provider/impl/ContainerOrchestrationServiceImpl.java",
+      "sha256": "7caec2bacc25363c35e76e10f3eb238eefa6d1b80d566cc7f84c6a89218302db"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.orchestration.provider/src/main/java/org/eclipse/kura/container/orchestration/provider/impl/ContainerOrchestrationServiceOptions.java",
+      "sha256": "0ef455174734c732783dd180b96f78bf7c71180608d60adefc0a678f39bce7ea"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.orchestration.provider/src/main/java/org/eclipse/kura/container/orchestration/provider/impl/DockerApiVersion.java",
+      "sha256": "fe27cc466f34ad82d84efe50e5687807238bfa206bc1fe0c0bc44d9c5eed67b4"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.orchestration.provider/src/main/java/org/eclipse/kura/container/orchestration/provider/impl/enforcement/AllowlistEnforcementMonitor.java",
+      "sha256": "c1f2d1a8a7f6cbf744eaa741d78dc13cc36d1f176df21a7575957508bcf23d41"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.orchestration.provider/src/test/java/org/eclipse/kura/container/orchestration/provider/ContainerApiNegotiationTest.java",
+      "sha256": "b0ae19304ae9ffbb85465b0617ff2b9335f0c47abddfb4e7c6d730b43792f180"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.orchestration.provider/src/test/java/org/eclipse/kura/container/orchestration/provider/ContainerConfigurationTest.java",
+      "sha256": "b8085cb614db4327f750eeeb38dbd23efe0ab878c6d2ca5ea242580ce2cedd10"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.orchestration.provider/src/test/java/org/eclipse/kura/container/orchestration/provider/ContainerInstanceDescriptorTest.java",
+      "sha256": "64c2b96054493fa254b1381bec588ae211777c388cc87bd7c6b0e7bcc04ca6de"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.orchestration.provider/src/test/java/org/eclipse/kura/container/orchestration/provider/ContainerOrchestrationServiceImplFailureTest.java",
+      "sha256": "684b7ebf04cf3fac369b6ffa720b74b386cca668662507735da75b267570bd00"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.orchestration.provider/src/test/java/org/eclipse/kura/container/orchestration/provider/ContainerOrchestrationServiceImplTest.java",
+      "sha256": "3dfe19a5c98c554033db48d6814a6216029c97a6e94a09fb9e74fe7d757df46e"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.orchestration.provider/src/test/java/org/eclipse/kura/container/orchestration/provider/ContainerOrchestrationServiceOptionsTest.java",
+      "sha256": "53d734cf70abf44f56777da45de2e6521d0fb4947fe87e688568fce3b3768e16"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.orchestration.provider/src/test/java/org/eclipse/kura/container/orchestration/provider/EnforcementSecurityTest.java",
+      "sha256": "f5725ba8c84aef5a7d17a93fab0bd0ff8e7a01758aab1e8ac56b7c9255acf1e0"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.orchestration.provider/src/test/java/org/eclipse/kura/container/orchestration/provider/ImageInstanceDescriptorTest.java",
+      "sha256": "56aae8a78ac4cc5a03f1c3fbc6cf7737a29fc2240f2b4aaefd9fa77633ed692b"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.provider/META-INF/MANIFEST.MF",
+      "sha256": "e0f5dcc5ec02dfe3b9889642969d905ec49b14b1fd10962120e1293021bd3150"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.provider/OSGI-INF/containerinstance.xml",
+      "sha256": "e84d06c0aaccf10a5187558fc41ede72d4ec3c22cbe239376f9547c487349738"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.provider/OSGI-INF/l10n/ContainerInstance_en.properties",
+      "sha256": "335c7b09cdc90c7c19cd1276c10265e7464e9b4a644f8138d76afd0b53b53e3d"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.provider/OSGI-INF/l10n/ContainerInstance_zh.properties",
+      "sha256": "94c5c5d5765023fb38d25f49871e83fc1d9c070a9cb1584cb57c746c1ff56f59"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.provider/OSGI-INF/metatype/org.eclipse.kura.container.provider.ContainerInstance.xml",
+      "sha256": "b9d46bd32289bc51d3fcd35d324fb388c1bee96b1e85acc42f5f17fd68967c65"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.provider/about.html",
+      "sha256": "63efccec4234cd4423b9af4d03e532381ff354e8a5d7b1e672f0f479e48bed0a"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.provider/about_files/epl-v20.html",
+      "sha256": "1ebf8656006f6fd26182ad9d7606fcd5036fab89a998dc31a95479c54edf9ac7"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.provider/build.properties",
+      "sha256": "b2d29d59dc24b17da9138fa94308d1dd01a8a104b093fbbb422156c52d5ace00"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.provider/pom.xml",
+      "sha256": "5539b22381e658d7a4e2f64a6107ca10c930a94713a38ef9501e633015c7a698"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.provider/src/main/java/org/eclipse/kura/container/provider/ContainerInstance.java",
+      "sha256": "f20e0f9ab1dfc48d1eb4fad6f535fc8acd9c4eab9720f621c34cd72a2dba6fb7"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.provider/src/main/java/org/eclipse/kura/container/provider/ContainerInstanceOptions.java",
+      "sha256": "e65ae72a926b96d51a99cdf2b90d96d294ddd9fa746b05ff5d835e1778ae44aa"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.provider/src/test/java/org/eclipse/kura/container/provider/ContainerInstanceOptionsTest.java",
+      "sha256": "f3f19fe369d0d1a7c7e8fe2076c72f1aeeca1ae9d31d8e87116d1b3ddf50e04c"
+    },
+    {
+      "path": "bundles/org.eclipse.kura.container.provider/src/test/java/org/eclipse/kura/container/provider/ContainerInstanceTest.java",
+      "sha256": "74e3307996d0d8ffbe4c49a01dfe667e3693317ce3b35c11cc0873a9a6690803"
+    },
+    {
+      "path": "bundles/pom.xml",
+      "sha256": "fc5f4613739b4ceb08d01126053ad91e5bc7183907be29c41d3ef8489c07e0dc"
+    },
+    {
+      "path": "distrib/deb/control/control",
+      "sha256": "2f1e6f30827620bd64d2cdd5517234e7b8e19c0b5e9dd8ccef373c2148889087"
+    },
+    {
+      "path": "distrib/deb/control/postinst",
+      "sha256": "d8ef5c87e9cf486d486dd1915a7f1defa7bf960fbfa0d5bb6b5d1c093a95571c"
+    },
+    {
+      "path": "distrib/deb/control/postrm",
+      "sha256": "725718094e37c3fb6eb7df9ca6f01563fbf26bf2ef72ceb7a9ad9f2f50f978e3"
+    },
+    {
+      "path": "distrib/pom.xml",
+      "sha256": "d9473368f7af81b7a13f50319b5b857228b9464131259f66033497e00a377e09"
+    },
+    {
+      "path": "distrib/src/main/resources/scripts/kura_container_install.sh",
+      "sha256": "ec4a1319be6cb89909506f6bfd6a9591fb8ad35c4037fcbaede1401faf6a5746"
+    },
+    {
+      "path": "distrib/src/main/resources/scripts/kura_container_uninstall.sh",
+      "sha256": "cac4af3a9322624eacd9e3670b094f3a2bede0b38b6249aa38baf68c816a3026"
+    },
+    {
+      "path": "distrib/src/main/resources/scripts/sibling_registry.sh",
+      "sha256": "9a18cb1007d635d82f5fe310d61285df840540a79a6b5e58d297d7163e968e43"
+    },
+    {
+      "path": "dp/pom.xml",
+      "sha256": "4b4d947987e51507eccd35496515a9db00f38fee176cb31eea612e6be1dc661a"
+    },
+    {
+      "path": "pom.xml",
+      "sha256": "1ee60ce28c80976f6ba7d9da1b4e46cee5462f5e4422ba0d2fc607b12bf45536"
+    },
+    {
+      "path": "target-definition/kura-container.target",
+      "sha256": "bc51a9999838686333e180465cc77ac6c67aac322b4a310665e2bd46e77cf085"
+    },
+    {
+      "path": "target-definition/pom.xml",
+      "sha256": "fd293db1295c20f4c0f9bb775d53da2cb99d1f2f8eac442ca7bc0fbd69176afe"
+    }
+  ]
+}

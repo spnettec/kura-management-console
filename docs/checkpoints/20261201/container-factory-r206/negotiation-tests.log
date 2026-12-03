@@ -1,0 +1,99 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] Parent POM for kura-container                                      [pom]
+[INFO] org.eclipse.kura.container.orchestration.provider               [bundle]
+[INFO] 
+[INFO] ---------------< org.eclipse.kura:kura-container.parent >---------------
+[INFO] Building Parent POM for kura-container 3.0.0-SNAPSHOT              [1/2]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --< org.eclipse.kura:org.eclipse.kura.container.orchestration.provider >--
+[INFO] Building org.eclipse.kura.container.orchestration.provider 3.0.0-SNAPSHOT [2/2]
+[INFO]   from org.eclipse.kura.container.orchestration.provider/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.container.orchestration.provider ---
+[INFO] Executing tasks
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/kura-container/bundles/org.eclipse.kura.container.orchestration.provider/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- dependency:3.8.1:copy (copy-private-embedded-jars) @ org.eclipse.kura.container.orchestration.provider ---
+[INFO] Configured Artifact: commons-codec:commons-codec:1.16.1:jar
+[INFO] Configured Artifact: org.apache.commons:commons-compress:1.26.1:jar
+[INFO] Configured Artifact: commons-io:commons-io:2.15.1:jar
+[INFO] Configured Artifact: commons-lang:commons-lang:2.6:jar
+[INFO] Configured Artifact: com.github.docker-java:docker-java-api:3.2.12:jar
+[INFO] Configured Artifact: com.github.docker-java:docker-java-core:3.2.12:jar
+[INFO] Configured Artifact: com.github.docker-java:docker-java-transport-httpclient5:3.7.1:jar
+[INFO] Configured Artifact: com.github.docker-java:docker-java-transport:3.7.1:jar
+[INFO] Configured Artifact: com.github.docker-java:docker-java:3.2.12:jar
+[INFO] Configured Artifact: org.apache.httpcomponents.client5:httpclient5:5.6.4:jar
+[INFO] Configured Artifact: org.apache.httpcomponents.core5:httpcore5:5.4.3:jar
+[INFO] Configured Artifact: org.apache.httpcomponents.core5:httpcore5-h2:5.4.3:jar
+[INFO] Configured Artifact: com.fasterxml.jackson.core:jackson-annotations:2.10.3:jar
+[INFO] Configured Artifact: com.fasterxml.jackson.core:jackson-core:2.10.3:jar
+[INFO] Configured Artifact: com.fasterxml.jackson.core:jackson-databind:2.10.3:jar
+[INFO] Configured Artifact: net.java.dev.jna:jna:5.8.0:jar
+[INFO] commons-codec:commons-codec:1.16.1:jar already exists in /Users/heyoulin/iot-kura-develop/git/kura-container/bundles/org.eclipse.kura.container.orchestration.provider/target/classes
+[INFO] org.apache.commons:commons-compress:1.26.1:jar already exists in /Users/heyoulin/iot-kura-develop/git/kura-container/bundles/org.eclipse.kura.container.orchestration.provider/target/classes
+[INFO] commons-io:commons-io:2.15.1:jar already exists in /Users/heyoulin/iot-kura-develop/git/kura-container/bundles/org.eclipse.kura.container.orchestration.provider/target/classes
+[INFO] commons-lang:commons-lang:2.6:jar already exists in /Users/heyoulin/iot-kura-develop/git/kura-container/bundles/org.eclipse.kura.container.orchestration.provider/target/classes
+[INFO] com.github.docker-java:docker-java-api:3.2.12:jar already exists in /Users/heyoulin/iot-kura-develop/git/kura-container/bundles/org.eclipse.kura.container.orchestration.provider/target/classes
+[INFO] com.github.docker-java:docker-java-core:3.2.12:jar already exists in /Users/heyoulin/iot-kura-develop/git/kura-container/bundles/org.eclipse.kura.container.orchestration.provider/target/classes
+[INFO] com.github.docker-java:docker-java-transport-httpclient5:3.7.1:jar already exists in /Users/heyoulin/iot-kura-develop/git/kura-container/bundles/org.eclipse.kura.container.orchestration.provider/target/classes
+[INFO] com.github.docker-java:docker-java-transport:3.7.1:jar already exists in /Users/heyoulin/iot-kura-develop/git/kura-container/bundles/org.eclipse.kura.container.orchestration.provider/target/classes
+[INFO] com.github.docker-java:docker-java:3.2.12:jar already exists in /Users/heyoulin/iot-kura-develop/git/kura-container/bundles/org.eclipse.kura.container.orchestration.provider/target/classes
+[INFO] org.apache.httpcomponents.client5:httpclient5:5.6.4:jar already exists in /Users/heyoulin/iot-kura-develop/git/kura-container/bundles/org.eclipse.kura.container.orchestration.provider/target/classes
+[INFO] org.apache.httpcomponents.core5:httpcore5:5.4.3:jar already exists in /Users/heyoulin/iot-kura-develop/git/kura-container/bundles/org.eclipse.kura.container.orchestration.provider/target/classes
+[INFO] org.apache.httpcomponents.core5:httpcore5-h2:5.4.3:jar already exists in /Users/heyoulin/iot-kura-develop/git/kura-container/bundles/org.eclipse.kura.container.orchestration.provider/target/classes
+[INFO] com.fasterxml.jackson.core:jackson-annotations:2.10.3:jar already exists in /Users/heyoulin/iot-kura-develop/git/kura-container/bundles/org.eclipse.kura.container.orchestration.provider/target/classes
+[INFO] com.fasterxml.jackson.core:jackson-core:2.10.3:jar already exists in /Users/heyoulin/iot-kura-develop/git/kura-container/bundles/org.eclipse.kura.container.orchestration.provider/target/classes
+[INFO] com.fasterxml.jackson.core:jackson-databind:2.10.3:jar already exists in /Users/heyoulin/iot-kura-develop/git/kura-container/bundles/org.eclipse.kura.container.orchestration.provider/target/classes
+[INFO] net.java.dev.jna:jna:5.8.0:jar already exists in /Users/heyoulin/iot-kura-develop/git/kura-container/bundles/org.eclipse.kura.container.orchestration.provider/target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.container.orchestration.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/kura-container/bundles/org.eclipse.kura.container.orchestration.provider/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 6 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.container.orchestration.provider ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 4 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.container.orchestration.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/kura-container/bundles/org.eclipse.kura.container.orchestration.provider/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.container.orchestration.provider ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 8 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.container.orchestration.provider ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.eclipse.kura.container.orchestration.provider.ContainerApiNegotiationTest
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.357 s -- in org.eclipse.kura.container.orchestration.provider.ContainerApiNegotiationTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for Parent POM for kura-container 3.0.0-SNAPSHOT:
+[INFO] 
+[INFO] Parent POM for kura-container ...................... SUCCESS [  0.001 s]
+[INFO] org.eclipse.kura.container.orchestration.provider .. SUCCESS [  2.016 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.372 s
+[INFO] Finished at: 2026-12-03T18:40:03+08:00
+[INFO] ------------------------------------------------------------------------

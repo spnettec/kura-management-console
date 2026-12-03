@@ -1,0 +1,65 @@
+kura-reboot-broker.socket: Deactivated successfully.
+[  OK  ] Closed kura-reboot-broker.socket - YOFC Kura typed host reboot socket.
+sshd-unix-local.socket: Deactivated successfully.
+[  OK  ] Closed sshd-unix-local.socket - Op…temd-ssh-generator, AF_UNIX Local).
+systemd-hostnamed.socket: Deactivated successfully.
+[  OK  ] Closed systemd-hostnamed.socket - Hostname Service Socket.
+[  OK  ] Stopped target sysinit.target - System Initialization.
+         Stopping systemd-binfmt.service - Set Up Additional Binary Formats...
+systemd-sysctl.service: Deactivated successfully.
+[  OK  ] Stopped systemd-sysctl.service - Apply Kernel Variables.
+systemd-modules-load.service: Deactivated successfully.
+[  OK  ] Stopped systemd-modules-load.service - Load Kernel Modules.
+systemd-update-done.service: Deactivated successfully.
+[  OK  ] Stopped systemd-update-done.service - Update is Completed.
+ldconfig.service: Deactivated successfully.
+[  OK  ] Stopped ldconfig.service - Rebuild Dynamic Linker Cache.
+systemd-journal-catalog-update.service: Deactivated successfully.
+[  OK  ] Stopped systemd-journal-catalog-up….service - Rebuild Journal Catalog.
+systemd-tmpfiles-setup.service: Deactivated successfully.
+[  OK  ] Stopped systemd-tmpfiles-setup.ser…reate System Files and Directories.
+systemd-binfmt.service: Deactivated successfully.
+[  OK  ] Stopped systemd-binfmt.service - Set Up Additional Binary Formats.
+proc-sys-fs-binfmt_misc.automount: Deactivated successfully.
+[  OK  ] Unset automount proc-sys-fs-binfmt…ormats File System Automount Point.
+[  OK  ] Stopped target local-fs.target - Local File Systems.
+         Unmounting etc-hostname.mount - /etc/hostname...
+         Unmounting etc-hosts.mount - /etc/hosts...
+         Unmounting etc-resolv.conf.mount - /etc/resolv.conf...
+         Unmounting run-lock.mount - Legacy Locks Directory /run/lock...
+         Unmounting run-yofc\x2dr206\x2ddoc…n/yofc-r206-docker/netns/default...
+         Unmounting tmp.mount - Temporary Directory /tmp...
+proc-sys-fs-binfmt_misc.mount: Deactivated successfully.
+etc-hostname.mount: Deactivated successfully.
+[  OK  ] Unmounted etc-hostname.mount - /etc/hostname.
+etc-hosts.mount: Deactivated successfully.
+[  OK  ] Unmounted etc-hosts.mount - /etc/hosts.
+etc-resolv.conf.mount: Deactivated successfully.
+[  OK  ] Unmounted etc-resolv.conf.mount - /etc/resolv.conf.
+run-lock.mount: Deactivated successfully.
+[  OK  ] Unmounted run-lock.mount - Legacy Locks Directory /run/lock.
+run-yofc\x2dr206\x2ddocker-netns-default.mount: Deactivated successfully.
+[  OK  ] Unmounted run-yofc\x2dr206\x2ddock…run/yofc-r206-docker/netns/default.
+tmp.mount: Deactivated successfully.
+[  OK  ] Unmounted tmp.mount - Temporary Directory /tmp.
+[  OK  ] Stopped target local-fs-pre.target…Preparation for Local File Systems.
+[  OK  ] Stopped target swap.target - Swaps.
+[  OK  ] Reached target umount.target - Unmount All Filesystems.
+systemd-tmpfiles-setup-dev.service: Deactivated successfully.
+[  OK  ] Stopped systemd-tmpfiles-setup-dev…Create Static Device Nodes in /dev.
+systemd-sysusers.service: Deactivated successfully.
+[  OK  ] Stopped systemd-sysusers.service - Create System Users.
+systemd-remount-fs.service: Deactivated successfully.
+[  OK  ] Stopped systemd-remount-fs.service…mount Root and Kernel File Systems.
+systemd-tmpfiles-setup-dev-early.service: Deactivated successfully.
+[  OK  ] Stopped systemd-tmpfiles-setup-dev…ic Device Nodes in /dev gracefully.
+[  OK  ] Reached target shutdown.target - System Shutdown.
+[  OK  ] Reached target final.target - Late Shutdown Services.
+systemd-poweroff.service: Deactivated successfully.
+[  OK  ] Finished systemd-poweroff.service - System Power Off.
+[  OK  ] Reached target poweroff.target - System Power Off.
+Shutting down.
+Sending SIGTERM to remaining processes...
+Sending SIGKILL to remaining processes...
+All filesystems, swaps, loop devices, MD devices and DM devices detached.
+Powering off.

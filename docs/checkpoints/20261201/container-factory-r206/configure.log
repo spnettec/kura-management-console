@@ -1,0 +1,10 @@
+phase=configure MainPID=4784
+engine=op-81bba62a-a856-4422-869a-29cdb1edefb1 create=op-0cbcb12b-af3f-4e43-b41f-859346d098aa update=op-eea9da9e-f1f5-49ca-b66a-514e21d09e2e delete=op-57b766e1-8e02-40f4-b656-11b900a5cafe logicalPid=r206-f324a82c15bb
+gwt=initial@reference:file:../kura/siblings/management-ui/6s/org.eclipse.kura.web2_3.0.0-SNAPSHOT.jar
+orchestrationClass=org.eclipse.kura.container.orchestration.provider.impl.ContainerOrchestrationServiceImpl
+engineReceipt=CORE_COMMITTED
+java.lang.IllegalStateException: Unable to connect to docker cli
+	at org.eclipse.kura.container.orchestration.provider.impl.ContainerOrchestrationServiceImpl.listImageInstanceDescriptors(ContainerOrchestrationServiceImpl.java:978)
+	at test.r206.ContainerFactoryProbe.exercise(ContainerFactoryProbe.java:110)
+	at test.r206.ContainerFactoryProbe.lambda$start$0(ContainerFactoryProbe.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)

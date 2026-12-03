@@ -1,0 +1,200 @@
+[
+    {
+        "Id": "e7b8e011496ed5621994e7f1665aa5e541a5317d2da34a85ea88e2a09677ce34",
+        "Created": "2026-12-03T10:47:32.719622779Z",
+        "Path": "/usr/local/bin/r206-workload.sh",
+        "Args": [],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 8204,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-03T10:47:32.809717189Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "Image": "sha256:a492b3084b5cc2d14ac499bba80597885457ed35225b9991f28b1d8c37632559",
+        "ResolvConfPath": "/var/lib/yofc-r206-docker/containers/e7b8e011496ed5621994e7f1665aa5e541a5317d2da34a85ea88e2a09677ce34/resolv.conf",
+        "HostnamePath": "/var/lib/yofc-r206-docker/containers/e7b8e011496ed5621994e7f1665aa5e541a5317d2da34a85ea88e2a09677ce34/hostname",
+        "HostsPath": "/var/lib/yofc-r206-docker/containers/e7b8e011496ed5621994e7f1665aa5e541a5317d2da34a85ea88e2a09677ce34/hosts",
+        "LogPath": "/var/lib/yofc-r206-docker/containers/e7b8e011496ed5621994e7f1665aa5e541a5317d2da34a85ea88e2a09677ce34/e7b8e011496ed5621994e7f1665aa5e541a5317d2da34a85ea88e2a09677ce34-json.log",
+        "Name": "/r206-f324a82c15bb",
+        "RestartCount": 0,
+        "Driver": "vfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "r206-business:/data:rw"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {
+                    "max-size": "10m"
+                }
+            },
+            "NetworkMode": "host",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": null,
+            "DnsSearch": null,
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 33554432,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 100000,
+            "CpuQuota": 25000,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 67108864,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "GraphDriver": {
+            "Data": {
+                "ID": "e7b8e011496ed5621994e7f1665aa5e541a5317d2da34a85ea88e2a09677ce34",
+                "SourceDir": "/var/lib/yofc-r206-docker/vfs/dir/9e5b0400b0af35b3c2826348072da0a4bf02fc1c8e1da42f01cc858b0c30bcf0"
+            },
+            "Name": "vfs"
+        },
+        "Mounts": [
+            {
+                "Type": "volume",
+                "Name": "r206-business",
+                "Source": "/var/lib/yofc-r206-docker/volumes/r206-business/_data",
+                "Destination": "/data",
+                "Driver": "local",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": ""
+            }
+        ],
+        "Config": {
+            "Hostname": "yofc-container-factory-r206-20261203",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": false,
+            "AttachStderr": false,
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "R206_ID=6f81ce83-ebc3-4a40-8228-f38076af5f30",
+                "R206_VALUE=20602",
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+            ],
+            "Cmd": [],
+            "Image": "yofc-r206-workload:2",
+            "Volumes": null,
+            "WorkingDir": "/",
+            "Entrypoint": [
+                "/usr/local/bin/r206-workload.sh"
+            ],
+            "Labels": {
+                "org.yofc.kura.fixture": "r206-workload-image-v2"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "f5dcb4d750069b2bc4b26fb80fad6f1dbf628213aad5293ad71cf1a4533a0bae",
+            "SandboxKey": "/run/yofc-r206-docker/netns/default",
+            "Ports": {},
+            "Networks": {
+                "host": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "f81a884d8c25aa0e6b7930e69fba9012d66b2bad2c47014266b70115cc7a3bb9",
+                    "EndpointID": "d2bc18198bb85618443541bf83d61372b7de327110682928cf5742eca36abae6",
+                    "Gateway": "",
+                    "IPAddress": "",
+                    "MacAddress": "",
+                    "IPPrefixLen": 0,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": null
+                }
+            }
+        }
+    }
+]
