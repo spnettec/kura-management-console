@@ -1,3 +1,7 @@
+## 2026-12-03 R211/R212 SystemUpdate 原作业冷续与 MQTT 查询
+
+R211 在已更新、未领取 Verifier 的间隙正式 purge Deployment，同 Root 冷启动并重装后只执行原 Verifier。旧包的原作业查询返回 404。Deployment 提交 `a893fa5` 按原发布与执行回执查询，JDK 21 回归 267 项通过。原 R211 复机设备号变化，正式后继在独立 R212 新作业通过实装、UNKNOWN、COMPLETED、错号 404 和一次终态通知，16 份原件冷读。R190/R21 保留。父项 #3/#7/#12 增量，完整 3/12。[证据](../20261201/system-update-result-r212/README.md)
+
 ## 2026-12-03 R210 Wires 直接 purge 中断、冷续接与原脚本恢复
 
 父项 #3/#12，关联 #4。Debian 13.7 ARM64 R210 原 Root 内，正式 Wires 从 installed 直接 purge 在 postrm 登记锁超时退出 1，冷启保持 half-installed 和原 Agent READY。正式 purge 续接及相同摘要的 deb 重装成功。包缺席时原快照留存、Core 仍提供脚本校验；恢复合法 Main 后原 Filter、Conditional PID 执行通过，实装 class 和 JAR 配对。两次正常关机各冷读十份原件，R190 与 R21 保留。完整 3/12。[证据](../20261201/wires-direct-purge-r210/README.md)

@@ -1,0 +1,18 @@
+1796308259: Client r212-gateway negotiated TLSv1.3 cipher TLS_AES_256_GCM_SHA384
+1796308283: Client r212-sub-download-r212-download-160b911d1d954dc19bb7f4252c01fb2d negotiated TLSv1.3 cipher TLS_AES_256_GCM_SHA384
+1796308283: Client r212-pub-download negotiated TLSv1.3 cipher TLS_AES_256_GCM_SHA384
+1796308284: Client r212-sub-install-r212-install-4b2f10444ac244c1aa080d8863085b6b negotiated TLSv1.3 cipher TLS_AES_256_GCM_SHA384
+1796308284: Client r212-pub-install negotiated TLSv1.3 cipher TLS_AES_256_GCM_SHA384
+1796308284: Received PUBLISH from r212-pub-install (d0, q1, r0, m1, 'EDC/r212-account/r212-gateway/DEPLOY-V2/EXEC/install', ... (250 bytes))
+1796308285: Client r212-sub-r212-unverified-d0d19619dbdd4d65827248e033c98623 negotiated TLSv1.3 cipher TLS_AES_256_GCM_SHA384
+1796308286: Client r212-pub-unverified-get negotiated TLSv1.3 cipher TLS_AES_256_GCM_SHA384
+1796308286: Received PUBLISH from r212-pub-unverified-get (d0, q1, r0, m1, 'EDC/r212-account/r212-gateway/DEPLOY-V2/GET/install/result', ... (252 bytes))
+1796308339: Client r212-gateway negotiated TLSv1.3 cipher TLS_AES_256_GCM_SHA384
+1796308339: Received PUBLISH from r212-gateway (d0, q0, r0, m0, 'EDC/r212-account/r212-requester/DEPLOY-V2/NOTIFY/r212-gateway/install', ... (176 bytes))
+1796308339: Sending PUBLISH to r212-sub-install-r212-install-4b2f10444ac244c1aa080d8863085b6b (d0, q0, r0, m0, 'EDC/r212-account/r212-requester/DEPLOY-V2/NOTIFY/r212-gateway/install', ... (176 bytes))
+1796308341: Client r212-sub-r212-verified-3008f44993b645df91fe9b8611dd640a negotiated TLSv1.3 cipher TLS_AES_256_GCM_SHA384
+1796308341: Client r212-pub-verified-get negotiated TLSv1.3 cipher TLS_AES_256_GCM_SHA384
+1796308341: Received PUBLISH from r212-pub-verified-get (d0, q1, r0, m1, 'EDC/r212-account/r212-gateway/DEPLOY-V2/GET/install/result', ... (250 bytes))
+1796308341: Client r212-sub-r212-wrong-job-eb072cb0371948de97c8d5e90772c362 negotiated TLSv1.3 cipher TLS_AES_256_GCM_SHA384
+1796308342: Client r212-pub-wrong-job-get negotiated TLSv1.3 cipher TLS_AES_256_GCM_SHA384
+1796308342: Received PUBLISH from r212-pub-wrong-job-get (d0, q1, r0, m1, 'EDC/r212-account/r212-gateway/DEPLOY-V2/GET/install/result', ... (251 bytes))

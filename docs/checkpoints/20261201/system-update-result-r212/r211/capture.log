@@ -1,0 +1,54 @@
+stage=capture Root=1048610:12994184 job=21192160898842 publication=2a0a90d5-c2d2-43ee-b131-50c211d439af snapshot=1796307520036
+Name:	java
+held writer lease PID=3756 UID=993 startTicks=53360876 boot=0a772a86-c508-404d-8e6a-5f2abbf021ce inode=600
+legal Main PID=3756 UID=993 absent Agent
+a37bcf7042d916bc589feea6e12b75d11e5e0f563208e6fce6ecb471aad525ce  /opt/eclipse/kura/data/persistance/verification/.execution-2a0a90d5-c2d2-43ee-b131-50c211d439af-update.sh.claim
+a37bcf7042d916bc589feea6e12b75d11e5e0f563208e6fce6ecb471aad525ce  /opt/eclipse/kura/data/persistance/verification/.execution-2a0a90d5-c2d2-43ee-b131-50c211d439af-update.sh.success
+update JOB=21192160898842
+PPid:	3756
+Uid:	993	993	993	993
+CapEff:	0000000000000000
+NoNewPrivs:	1
+client.id=r211-gateway
+job.id=21192160898842
+notification.publisher.endpoint=yofc-r211-cloud
+publisherpid=org.eclipse.kura.cloud.publisher.CloudNotificationPublisher
+requester.client.id=r211-requester
+/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/data/system-update-r211/downloads/r211-update-1.0.sh: OK
+/opt/eclipse/kura/data/persistance/verification/r211-update-1.0.sh_verifier.sh: OK
+/opt/eclipse/kura/data/persistance/verification/.publication-efb83c66338e5be2653c6572173f39745e5e2c01f63a0624aa233e9df9caa37f.properties: OK
+Configuration=initial
+Snapshot=1796307520036
+Publisher endpoints=[org.eclipse.kura.cloud.CloudService, yofc-r211-cloud]
+MQTT=ssl://r211-broker:8883
+Transport=org.eclipse.kura.core.data.transport.mqtt.MqttDataTransport-1796307519269
+/opt/eclipse/kura/data/persistance/r211-update-1.0.sh_persistance 1048610:12996443 1 993:990 600 314 2026-12-03 14:19:06.974489532 +0000
+03e97c8436b0cf2b7089da22b6711523145ae385de7b1087276565800f4177d1  /opt/eclipse/kura/data/persistance/r211-update-1.0.sh_persistance
+/opt/eclipse/kura/user/snapshots/snapshot_1796307520036.xml 1048610:12996399 1 993:990 600 63642 2026-12-03 14:18:40.046427708 +0000
+45302085432d0af3cc98b999aa4eb032c0d6dbb2e7ee2a6303f36496626cc12f  /opt/eclipse/kura/user/snapshots/snapshot_1796307520036.xml
+/opt/eclipse/kura/data/system-update-r211/update.witness 1048610:12996445 1 993:990 600 97 2026-12-03 14:19:06.985232996 +0000
+83fef82a9a9ef6ef6660f5a1b76e2e56ffa252dbd0910f8bcffa54972a3fffef  /opt/eclipse/kura/data/system-update-r211/update.witness
+/opt/eclipse/kura-deployment-approvals/21192160898842/authority 1048610:12996433 1 0:0 444 478 2026-12-03 14:18:51.331346141 +0000
+d14e3995c30ed351912ab1d2320adc6015b7111515f40f9584845c0f8f824d11  /opt/eclipse/kura-deployment-approvals/21192160898842/authority
+/opt/eclipse/kura-deployment-approvals/21192160898842/update.sh 1048610:12996435 1 0:0 555 278 2026-12-03 14:18:51.337554680 +0000
+b0f0ff3cb11ab628fb0f555a4294f70646fa125b7182a9866339a5fddff3166f  /opt/eclipse/kura-deployment-approvals/21192160898842/update.sh
+/opt/eclipse/kura-deployment-approvals/21192160898842/verify.sh 1048610:12996437 1 0:0 555 278 2026-12-03 14:18:51.342187688 +0000
+4eb4dfc6096d31c874839bba39d687683d6d24e895f6b25217e5335a27e801eb  /opt/eclipse/kura-deployment-approvals/21192160898842/verify.sh
+/opt/eclipse/kura/data/persistance/verification/.execution-2a0a90d5-c2d2-43ee-b131-50c211d439af-update.sh.claim 1048610:12996444 1 993:990 600 52 2026-12-03 14:19:06.982233018 +0000
+a37bcf7042d916bc589feea6e12b75d11e5e0f563208e6fce6ecb471aad525ce  /opt/eclipse/kura/data/persistance/verification/.execution-2a0a90d5-c2d2-43ee-b131-50c211d439af-update.sh.claim
+/opt/eclipse/kura/data/persistance/verification/.execution-2a0a90d5-c2d2-43ee-b131-50c211d439af-update.sh.success 1048610:12996446 1 993:990 600 52 2026-12-03 14:19:06.985232996 +0000
+a37bcf7042d916bc589feea6e12b75d11e5e0f563208e6fce6ecb471aad525ce  /opt/eclipse/kura/data/persistance/verification/.execution-2a0a90d5-c2d2-43ee-b131-50c211d439af-update.sh.success
+/etc/kura/credentials/kura_encryption_key 1048610:12994484 1 0:0 400 32 2026-12-03 14:17:20.193004885 +0000
+94381175510eff527b687e7758c9b1526e43281a1647e4c656af3533e38bb27d  /etc/kura/credentials/kura_encryption_key
+/var/lib/kura-management-agent-admin/initialization.json 1048610:12995758 1 0:0 600 698 2026-12-03 14:17:35.539718376 +0000
+0ba47b45e0ffe495a645578f6559487c50b5f12d820aa3f64c99083964366cda  /var/lib/kura-management-agent-admin/initialization.json
+/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/data/system-update-r211/downloads/r211-update-1.0.sh 1048610:12996423 1 993:990 600 278 2026-12-03 14:18:50.822349820 +0000
+b0f0ff3cb11ab628fb0f555a4294f70646fa125b7182a9866339a5fddff3166f  /opt/eclipse/kura_6.0.0-SNAPSHOT_linux/data/system-update-r211/downloads/r211-update-1.0.sh
+/opt/eclipse/kura/data/persistance/verification/r211-update-1.0.sh_verifier.sh 1048610:12996424 1 993:990 600 278 2026-12-03 14:18:50.833349741 +0000
+4eb4dfc6096d31c874839bba39d687683d6d24e895f6b25217e5335a27e801eb  /opt/eclipse/kura/data/persistance/verification/r211-update-1.0.sh_verifier.sh
+/opt/eclipse/kura/data/persistance/verification/.publication-efb83c66338e5be2653c6572173f39745e5e2c01f63a0624aa233e9df9caa37f.properties 1048610:12996426 1 993:990 600 543 2026-12-03 14:18:50.841349683 +0000
+b169d71de95a10f574a0fa671c6eb8eabb73b1fe2d2129cd006ed5e5ef19b45b  /opt/eclipse/kura/data/persistance/verification/.publication-efb83c66338e5be2653c6572173f39745e5e2c01f63a0624aa233e9df9caa37f.properties
+active
+active
+active
+{"schemaVersion": 1, "requestId": "02803d8e-7c13-4d5c-b8ef-b9878461a500", "state": "APPLIED", "currentReadiness": "READY", "replayed": false}

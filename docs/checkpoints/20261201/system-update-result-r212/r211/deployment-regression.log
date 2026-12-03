@@ -1,0 +1,151 @@
+411256d7804f9b9ed2c8963ba9c9a773dd86098e
+openjdk version "21.0.13.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)
+Apache Maven 3.10.2 (61b8bc355f4c4325463c22aa9afe4e7811a290f8)
+Maven home: /opt/homebrew/Cellar/maven/3.10.2/libexec
+Java version: 21.0.13.1, vendor: Eclipse Adoptium, runtime: /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home
+Default locale: zh_US_#Hans, platform encoding: UTF-8, time zone: Asia/Shanghai
+OS name: "mac os x", version: "27.2.1", arch: "aarch64", family: "mac"
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] Parent POM for kura-deployment                                     [pom]
+[INFO] org.eclipse.kura.core.deployment                                [bundle]
+[INFO] org.eclipse.kura.deployment.agent                               [bundle]
+[INFO] org.eclipse.kura.hook.file.move.provider                        [bundle]
+[INFO] org.eclipse.kura.rest.packages.provider                         [bundle]
+[INFO] kura-deployment.distrib                                            [pom]
+[INFO] kura-deployment                                                    [pom]
+[INFO] 
+[INFO] --------------< org.eclipse.kura:kura-deployment.parent >---------------
+[INFO] Building Parent POM for kura-deployment 2.0.0-SNAPSHOT             [1/7]
+[INFO]   from bundles/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ kura-deployment.parent ---
+[INFO] 
+[INFO] ---------< org.eclipse.kura:org.eclipse.kura.core.deployment >----------
+[INFO] Building org.eclipse.kura.core.deployment 2.0.0-SNAPSHOT           [2/7]
+[INFO]   from bundles/org.eclipse.kura.core.deployment/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ org.eclipse.kura.core.deployment ---
+[INFO] Deleting /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.core.deployment/target
+[INFO] 
+[INFO] --- build-helper:3.6.0:add-source (compile-shared-registry) @ org.eclipse.kura.core.deployment ---
+[INFO] Source directory: /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.core.deployment/../shared-registry/src/main/java added.
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.core.deployment ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.core.deployment/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.core.deployment/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.core.deployment ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.core.deployment/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 7 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.core.deployment ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 39 source files with javac [debug parameters release 21] to target/classes
+[INFO] /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.core.deployment/src/main/java/org/eclipse/kura/core/deployment/CloudDeploymentHandlerV2.java: Some input files use or override a deprecated API.
+[INFO] /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.core.deployment/src/main/java/org/eclipse/kura/core/deployment/CloudDeploymentHandlerV2.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.core.deployment ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.core.deployment ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 13 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.core.deployment/src/test/java/org/eclipse/kura/core/deployment/CloudDeploymentHandlerV2Test.java: /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.core.deployment/src/test/java/org/eclipse/kura/core/deployment/CloudDeploymentHandlerV2Test.java uses or overrides a deprecated API.
+[INFO] /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.core.deployment/src/test/java/org/eclipse/kura/core/deployment/CloudDeploymentHandlerV2Test.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.core.deployment ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.eclipse.kura.core.deployment.install.DeploymentPackageInstallOptionsTest
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+2026-12-03T14:26:08.536320Z main ERROR Log4j API could not find a logging provider.
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.050 s -- in org.eclipse.kura.core.deployment.install.DeploymentPackageInstallOptionsTest
+[INFO] Running org.eclipse.kura.core.deployment.install.InstallImplTest
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-native-handback-r137/maven/net/bytebuddy/byte-buddy-agent/1.18.10/byte-buddy-agent-1.18.10.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[ERROR] Tests run: 19, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.881 s <<< FAILURE! -- in org.eclipse.kura.core.deployment.install.InstallImplTest
+[ERROR] org.eclipse.kura.core.deployment.install.InstallImplTest.testSystemUpdateResultRequiresTheOriginalEndpointAndJob -- Time elapsed: 0.459 s <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "org.eclipse.kura.core.deployment.download.SystemUpdateExecution.inspectResult()" because the return value of "org.eclipse.kura.core.deployment.download.SystemUpdatePublication.admitExecution(java.nio.file.Path, long)" is null
+	at org.eclipse.kura.core.deployment.install.InstallImpl.inspectSystemUpdate(InstallImpl.java:184)
+	at org.eclipse.kura.core.deployment.install.InstallImplTest.testSystemUpdateResultRequiresTheOriginalEndpointAndJob(InstallImplTest.java:498)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] Running org.eclipse.kura.core.deployment.install.InstallIoFailureTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in org.eclipse.kura.core.deployment.install.InstallIoFailureTest
+[INFO] Running org.eclipse.kura.core.deployment.uninstall.DeploymentPackageUninstallOptionsTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in org.eclipse.kura.core.deployment.uninstall.DeploymentPackageUninstallOptionsTest
+[INFO] Running org.eclipse.kura.core.deployment.download.impl.DeploymentPackageDownloadOptionsTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in org.eclipse.kura.core.deployment.download.impl.DeploymentPackageDownloadOptionsTest
+[INFO] Running org.eclipse.kura.core.deployment.download.impl.DownloadImplTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.063 s -- in org.eclipse.kura.core.deployment.download.impl.DownloadImplTest
+[INFO] Running org.eclipse.kura.core.deployment.download.impl.HttpDownloadCountingOutputStreamTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.090 s -- in org.eclipse.kura.core.deployment.download.impl.HttpDownloadCountingOutputStreamTest
+[INFO] Running org.eclipse.kura.core.deployment.download.impl.DownloadImplITTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.591 s -- in org.eclipse.kura.core.deployment.download.impl.DownloadImplITTest
+[INFO] Running org.eclipse.kura.core.deployment.download.SystemUpdatePublicationTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.304 s -- in org.eclipse.kura.core.deployment.download.SystemUpdatePublicationTest
+[INFO] Running org.eclipse.kura.core.deployment.CloudDeploymentTransferLimitsTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.068 s -- in org.eclipse.kura.core.deployment.CloudDeploymentTransferLimitsTest
+[INFO] Running org.eclipse.kura.core.deployment.CloudDeploymentHandlerV2Test
+[INFO] Tests run: 61, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.186 s -- in org.eclipse.kura.core.deployment.CloudDeploymentHandlerV2Test
+[INFO] Running org.eclipse.kura.download.hook.DownloadHookManagerTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in org.eclipse.kura.download.hook.DownloadHookManagerTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Errors: 
+[ERROR]   InstallImplTest.testSystemUpdateResultRequiresTheOriginalEndpointAndJob:498 » NullPointer Cannot invoke "org.eclipse.kura.core.deployment.download.SystemUpdateExecution.inspectResult()" because the return value of "org.eclipse.kura.core.deployment.download.SystemUpdatePublication.admitExecution(java.nio.file.Path, long)" is null
+[INFO] 
+[ERROR] Tests run: 154, Failures: 0, Errors: 1, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for kura-deployment 2.0.0-SNAPSHOT:
+[INFO] 
+[INFO] org.eclipse.kura.deployment.agent .................. SKIPPED
+[INFO] org.eclipse.kura.hook.file.move.provider ........... SKIPPED
+[INFO] org.eclipse.kura.rest.packages.provider ............ SKIPPED
+[INFO] kura-deployment.distrib ............................ SKIPPED
+[INFO] kura-deployment .................................... SKIPPED
+[INFO] Parent POM for kura-deployment ..................... SUCCESS [  0.039 s]
+[ERROR] org.eclipse.kura.core.deployment ................... FAILURE [  6.614 s]
+[INFO] ------------------------------------------------------------------------
+[ERROR] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  7.003 s
+[INFO] Finished at: 2026-12-03T22:26:13+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.6.0:test (default-test) on project org.eclipse.kura.core.deployment: 
+[ERROR] 
+[ERROR] See /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.core.deployment/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+[ERROR] 
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :org.eclipse.kura.core.deployment

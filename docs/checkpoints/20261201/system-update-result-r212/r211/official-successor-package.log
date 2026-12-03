@@ -1,0 +1,505 @@
+a893fa5dfcede729a9f3cf5c201dfd17c5eff65a
+openjdk version "21.0.13.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)
+Apache Maven 3.10.2 (61b8bc355f4c4325463c22aa9afe4e7811a290f8)
+Maven home: /opt/homebrew/Cellar/maven/3.10.2/libexec
+Java version: 21.0.13.1, vendor: Eclipse Adoptium, runtime: /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home
+Default locale: zh_US_#Hans, platform encoding: UTF-8, time zone: Asia/Shanghai
+OS name: "mac os x", version: "27.2.1", arch: "aarch64", family: "mac"
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] Parent POM for kura-deployment                                     [pom]
+[INFO] org.eclipse.kura.core.deployment                                [bundle]
+[INFO] org.eclipse.kura.deployment.agent                               [bundle]
+[INFO] org.eclipse.kura.hook.file.move.provider                        [bundle]
+[INFO] org.eclipse.kura.rest.packages.provider                         [bundle]
+[INFO] kura-deployment.distrib                                            [pom]
+[INFO] kura-deployment                                                    [pom]
+[INFO] 
+[INFO] --------------< org.eclipse.kura:kura-deployment.parent >---------------
+[INFO] Building Parent POM for kura-deployment 2.0.0-SNAPSHOT             [1/7]
+[INFO]   from bundles/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ kura-deployment.parent ---
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ kura-deployment.parent ---
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/pom.xml to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/system-update-verifier-r211/private/maven/org/eclipse/kura/kura-deployment.parent/2.0.0-SNAPSHOT/kura-deployment.parent-2.0.0-SNAPSHOT.pom
+[INFO] 
+[INFO] ---------< org.eclipse.kura:org.eclipse.kura.core.deployment >----------
+[INFO] Building org.eclipse.kura.core.deployment 2.0.0-SNAPSHOT           [2/7]
+[INFO]   from bundles/org.eclipse.kura.core.deployment/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ org.eclipse.kura.core.deployment ---
+[INFO] Deleting /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.core.deployment/target
+[INFO] 
+[INFO] --- build-helper:3.6.0:add-source (compile-shared-registry) @ org.eclipse.kura.core.deployment ---
+[INFO] Source directory: /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.core.deployment/../shared-registry/src/main/java added.
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.core.deployment ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.core.deployment/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.core.deployment/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.core.deployment ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.core.deployment/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 7 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.core.deployment ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 39 source files with javac [debug parameters release 21] to target/classes
+[INFO] /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.core.deployment/src/main/java/org/eclipse/kura/core/deployment/CloudDeploymentHandlerV2.java: Some input files use or override a deprecated API.
+[INFO] /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.core.deployment/src/main/java/org/eclipse/kura/core/deployment/CloudDeploymentHandlerV2.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.core.deployment ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.core.deployment ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 13 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.core.deployment/src/test/java/org/eclipse/kura/core/deployment/CloudDeploymentHandlerV2Test.java: /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.core.deployment/src/test/java/org/eclipse/kura/core/deployment/CloudDeploymentHandlerV2Test.java uses or overrides a deprecated API.
+[INFO] /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.core.deployment/src/test/java/org/eclipse/kura/core/deployment/CloudDeploymentHandlerV2Test.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.core.deployment ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.eclipse.kura.core.deployment.install.DeploymentPackageInstallOptionsTest
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+2026-12-03T14:27:00.565166Z main ERROR Log4j API could not find a logging provider.
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.057 s -- in org.eclipse.kura.core.deployment.install.DeploymentPackageInstallOptionsTest
+[INFO] Running org.eclipse.kura.core.deployment.install.InstallImplTest
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-native-handback-r137/maven/net/bytebuddy/byte-buddy-agent/1.18.10/byte-buddy-agent-1.18.10.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.921 s -- in org.eclipse.kura.core.deployment.install.InstallImplTest
+[INFO] Running org.eclipse.kura.core.deployment.install.InstallIoFailureTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in org.eclipse.kura.core.deployment.install.InstallIoFailureTest
+[INFO] Running org.eclipse.kura.core.deployment.uninstall.DeploymentPackageUninstallOptionsTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in org.eclipse.kura.core.deployment.uninstall.DeploymentPackageUninstallOptionsTest
+[INFO] Running org.eclipse.kura.core.deployment.download.impl.DeploymentPackageDownloadOptionsTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in org.eclipse.kura.core.deployment.download.impl.DeploymentPackageDownloadOptionsTest
+[INFO] Running org.eclipse.kura.core.deployment.download.impl.DownloadImplTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.070 s -- in org.eclipse.kura.core.deployment.download.impl.DownloadImplTest
+[INFO] Running org.eclipse.kura.core.deployment.download.impl.HttpDownloadCountingOutputStreamTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.110 s -- in org.eclipse.kura.core.deployment.download.impl.HttpDownloadCountingOutputStreamTest
+[INFO] Running org.eclipse.kura.core.deployment.download.impl.DownloadImplITTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.410 s -- in org.eclipse.kura.core.deployment.download.impl.DownloadImplITTest
+[INFO] Running org.eclipse.kura.core.deployment.download.SystemUpdatePublicationTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.296 s -- in org.eclipse.kura.core.deployment.download.SystemUpdatePublicationTest
+[INFO] Running org.eclipse.kura.core.deployment.CloudDeploymentTransferLimitsTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.068 s -- in org.eclipse.kura.core.deployment.CloudDeploymentTransferLimitsTest
+[INFO] Running org.eclipse.kura.core.deployment.CloudDeploymentHandlerV2Test
+[INFO] Tests run: 61, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.186 s -- in org.eclipse.kura.core.deployment.CloudDeploymentHandlerV2Test
+[INFO] Running org.eclipse.kura.download.hook.DownloadHookManagerTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in org.eclipse.kura.download.hook.DownloadHookManagerTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 154, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.core.deployment ---
+[WARNING] Include-Resource: overriding OSGI-INF/deployment.xml=OSGI-INF/deployment.xml,OSGI-INF/deployment_hook_manager.xml=OSGI-INF/deployment_hook_manager.xml,OSGI-INF/l10n/DeploymentService_en.properties=OSGI-INF/l10n/DeploymentService_en.properties,OSGI-INF/l10n/DeploymentService_zh.properties=OSGI-INF/l10n/DeploymentService_zh.properties,OSGI-INF/metatype/org.eclipse.kura.core.deployment.CloudDeploymentHandlerV2.xml=OSGI-INF/metatype/org.eclipse.kura.core.deployment.CloudDeploymentHandlerV2.xml,about.html=about.html,about_files/epl-v20.html=about_files/epl-v20.html with /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.core.deployment/target/classes (add {maven-resources} if you want to include the maven resources)
+[WARNING] Bundle org.eclipse.kura:org.eclipse.kura.core.deployment:bundle:2.0.0-SNAPSHOT : Export org.eclipse.kura.core.deployment,  has 2,  private references [org.eclipse.kura.core.deployment.download.impl, org.eclipse.kura.core.deployment.uninstall]
+[WARNING] Bundle org.eclipse.kura:org.eclipse.kura.core.deployment:bundle:2.0.0-SNAPSHOT : Export org.eclipse.kura.core.deployment.download,  has 2,  private references [org.eclipse.kura.core.deployment.progress, org.eclipse.kura.internal.deployment.registry]
+[WARNING] Bundle org.eclipse.kura:org.eclipse.kura.core.deployment:bundle:2.0.0-SNAPSHOT : Export org.eclipse.kura.core.deployment.install,  has 3,  private references [org.eclipse.kura.core.deployment.download.impl, org.eclipse.kura.core.deployment.uninstall, org.eclipse.kura.internal.deployment.registry]
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.core.deployment/target/org.eclipse.kura.core.deployment-2.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.core.deployment/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ org.eclipse.kura.core.deployment ---
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.core.deployment/pom.xml to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/system-update-verifier-r211/private/maven/org/eclipse/kura/org.eclipse.kura.core.deployment/2.0.0-SNAPSHOT/org.eclipse.kura.core.deployment-2.0.0-SNAPSHOT.pom
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.core.deployment/target/org.eclipse.kura.core.deployment-2.0.0-SNAPSHOT.jar to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/system-update-verifier-r211/private/maven/org/eclipse/kura/org.eclipse.kura.core.deployment/2.0.0-SNAPSHOT/org.eclipse.kura.core.deployment-2.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- bundle:6.0.0:install (default-install) @ org.eclipse.kura.core.deployment ---
+[INFO] Writing OBR metadata
+[INFO] Installing org/eclipse/kura/org.eclipse.kura.core.deployment/2.0.0-SNAPSHOT/org.eclipse.kura.core.deployment-2.0.0-SNAPSHOT.jar
+[INFO] Writing OBR metadata
+[INFO] 
+[INFO] ---------< org.eclipse.kura:org.eclipse.kura.deployment.agent >---------
+[INFO] Building org.eclipse.kura.deployment.agent 2.0.0-SNAPSHOT          [3/7]
+[INFO]   from bundles/org.eclipse.kura.deployment.agent/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ org.eclipse.kura.deployment.agent ---
+[INFO] Deleting /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.deployment.agent/target
+[INFO] 
+[INFO] --- build-helper:3.6.0:add-source (compile-shared-registry) @ org.eclipse.kura.deployment.agent ---
+[INFO] Source directory: /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.deployment.agent/../shared-registry/src/main/java added.
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.deployment.agent ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.deployment.agent/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.deployment.agent/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.deployment.agent ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.deployment.agent/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 6 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.deployment.agent ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 6 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.deployment.agent ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.deployment.agent/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.deployment.agent ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 8 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.deployment.agent ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.eclipse.kura.internal.deployment.registry.CloudInstallReceiptTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.129 s -- in org.eclipse.kura.internal.deployment.registry.CloudInstallReceiptTest
+[INFO] Running org.eclipse.kura.internal.deployment.registry.CloudUninstallReceiptTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.064 s -- in org.eclipse.kura.internal.deployment.registry.CloudUninstallReceiptTest
+[INFO] Running org.eclipse.kura.internal.deployment.registry.ArchivePublicationTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.151 s -- in org.eclipse.kura.internal.deployment.registry.ArchivePublicationTest
+[INFO] Running org.eclipse.kura.internal.deployment.registry.FelixDispatchTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in org.eclipse.kura.internal.deployment.registry.FelixDispatchTest
+[INFO] Running org.eclipse.kura.deployment.agent.impl.MarketplacePackageDescriptorTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in org.eclipse.kura.deployment.agent.impl.MarketplacePackageDescriptorTest
+[INFO] Running org.eclipse.kura.deployment.agent.impl.DeploymentAgentTransferLimitsTest
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-native-handback-r137/maven/net/bytebuddy/byte-buddy-agent/1.18.10/byte-buddy-agent-1.18.10.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.685 s -- in org.eclipse.kura.deployment.agent.impl.DeploymentAgentTransferLimitsTest
+[INFO] Running org.eclipse.kura.deployment.agent.impl.FetchRemoteDeploymentPackageTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.036 s -- in org.eclipse.kura.deployment.agent.impl.FetchRemoteDeploymentPackageTest
+[INFO] Running org.eclipse.kura.deployment.agent.impl.DeploymentAgentTest
+2026-12-03T14:27:07.783351Z main ERROR Log4j API could not find a logging provider.
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.162 s -- in org.eclipse.kura.deployment.agent.impl.DeploymentAgentTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 59, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.deployment.agent ---
+[WARNING] Include-Resource: overriding OSGI-INF/deploymentagent.xml=OSGI-INF/deploymentagent.xml,OSGI-INF/l10n/DeploymentAgent_en.properties=OSGI-INF/l10n/DeploymentAgent_en.properties,OSGI-INF/l10n/DeploymentAgent_zh.properties=OSGI-INF/l10n/DeploymentAgent_zh.properties,OSGI-INF/metatype/org.eclipse.kura.deployment.agent.xml=OSGI-INF/metatype/org.eclipse.kura.deployment.agent.xml,about.html=about.html,about_files/epl-v20.html=about_files/epl-v20.html with /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.deployment.agent/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.deployment.agent/target/org.eclipse.kura.deployment.agent-2.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.deployment.agent/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ org.eclipse.kura.deployment.agent ---
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.deployment.agent/pom.xml to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/system-update-verifier-r211/private/maven/org/eclipse/kura/org.eclipse.kura.deployment.agent/2.0.0-SNAPSHOT/org.eclipse.kura.deployment.agent-2.0.0-SNAPSHOT.pom
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.deployment.agent/target/org.eclipse.kura.deployment.agent-2.0.0-SNAPSHOT.jar to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/system-update-verifier-r211/private/maven/org/eclipse/kura/org.eclipse.kura.deployment.agent/2.0.0-SNAPSHOT/org.eclipse.kura.deployment.agent-2.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- bundle:6.0.0:install (default-install) @ org.eclipse.kura.deployment.agent ---
+[INFO] Installing org/eclipse/kura/org.eclipse.kura.deployment.agent/2.0.0-SNAPSHOT/org.eclipse.kura.deployment.agent-2.0.0-SNAPSHOT.jar
+[INFO] Writing OBR metadata
+[INFO] 
+[INFO] -----< org.eclipse.kura:org.eclipse.kura.hook.file.move.provider >------
+[INFO] Building org.eclipse.kura.hook.file.move.provider 2.0.0-SNAPSHOT   [4/7]
+[INFO]   from bundles/org.eclipse.kura.hook.file.move.provider/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ org.eclipse.kura.hook.file.move.provider ---
+[INFO] Deleting /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.hook.file.move.provider/target
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.hook.file.move.provider ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.hook.file.move.provider/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.hook.file.move.provider/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.hook.file.move.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.hook.file.move.provider/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 3 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.hook.file.move.provider ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 4 source files with javac [debug parameters release 21] to target/classes
+[INFO] /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.hook.file.move.provider/src/main/java/org/eclipse/kura/internal/hook/file/move/FileMoveDeploymentHook.java: /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.hook.file.move.provider/src/main/java/org/eclipse/kura/internal/hook/file/move/FileMoveDeploymentHook.java uses or overrides a deprecated API.
+[INFO] /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.hook.file.move.provider/src/main/java/org/eclipse/kura/internal/hook/file/move/FileMoveDeploymentHook.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.hook.file.move.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.hook.file.move.provider/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.hook.file.move.provider ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.hook.file.move.provider ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.hook.file.move.provider ---
+[WARNING] Include-Resource: overriding OSGI-INF/move_hook.xml=OSGI-INF/move_hook.xml,about.html=about.html,about_files/epl-v20.html=about_files/epl-v20.html with /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.hook.file.move.provider/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.hook.file.move.provider/target/org.eclipse.kura.hook.file.move.provider-2.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.hook.file.move.provider/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ org.eclipse.kura.hook.file.move.provider ---
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.hook.file.move.provider/pom.xml to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/system-update-verifier-r211/private/maven/org/eclipse/kura/org.eclipse.kura.hook.file.move.provider/2.0.0-SNAPSHOT/org.eclipse.kura.hook.file.move.provider-2.0.0-SNAPSHOT.pom
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.hook.file.move.provider/target/org.eclipse.kura.hook.file.move.provider-2.0.0-SNAPSHOT.jar to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/system-update-verifier-r211/private/maven/org/eclipse/kura/org.eclipse.kura.hook.file.move.provider/2.0.0-SNAPSHOT/org.eclipse.kura.hook.file.move.provider-2.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- bundle:6.0.0:install (default-install) @ org.eclipse.kura.hook.file.move.provider ---
+[INFO] Installing org/eclipse/kura/org.eclipse.kura.hook.file.move.provider/2.0.0-SNAPSHOT/org.eclipse.kura.hook.file.move.provider-2.0.0-SNAPSHOT.jar
+[INFO] Writing OBR metadata
+[INFO] 
+[INFO] ------< org.eclipse.kura:org.eclipse.kura.rest.packages.provider >------
+[INFO] Building org.eclipse.kura.rest.packages.provider 2.0.0-SNAPSHOT    [5/7]
+[INFO]   from bundles/org.eclipse.kura.rest.packages.provider/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ org.eclipse.kura.rest.packages.provider ---
+[INFO] Deleting /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.rest.packages.provider/target
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.rest.packages.provider ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.rest.packages.provider/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.rest.packages.provider/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.rest.packages.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.rest.packages.provider/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 3 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.rest.packages.provider ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 10 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.rest.packages.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.rest.packages.provider/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.rest.packages.provider ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 3 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.rest.packages.provider ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.eclipse.kura.internal.rest.deployment.agent.test.ConcurrentUploadLimiterTest
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-native-handback-r137/maven/net/bytebuddy/byte-buddy-agent/1.18.10/byte-buddy-agent-1.18.10.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.604 s -- in org.eclipse.kura.internal.rest.deployment.agent.test.ConcurrentUploadLimiterTest
+[INFO] Running org.eclipse.kura.internal.rest.deployment.agent.test.DeploymentRestServiceUnitTest
+2026-12-03T14:27:10.092378Z main ERROR Log4j API could not find a logging provider.
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.149 s -- in org.eclipse.kura.internal.rest.deployment.agent.test.DeploymentRestServiceUnitTest
+[INFO] Running org.eclipse.kura.rest.packages.provider.test.PackagesRestServiceTest
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.message.internal.MessagingBinders$EnabledProvidersBinder bindToBinder
+WARNING: A class jakarta.activation.DataSource for a default provider MessageBodyWriter<jakarta.activation.DataSource> was not found. The provider is not available.
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.server.wadl.WadlFeature configure
+WARNING: JAX-B API not found . WADL feature is disabled.
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.internal.inject.Providers checkProviderRuntime
+WARNING: A provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService registered in SERVER runtime does not implement any provider interfaces applicable in the SERVER runtime. Due to constraint configuration problems the provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService will be ignored. 
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.server.wadl.WadlFeature configure
+WARNING: JAX-B API not found . WADL feature is disabled.
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.internal.inject.Providers checkProviderRuntime
+WARNING: A provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService registered in SERVER runtime does not implement any provider interfaces applicable in the SERVER runtime. Due to constraint configuration problems the provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService will be ignored. 
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.server.wadl.WadlFeature configure
+WARNING: JAX-B API not found . WADL feature is disabled.
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.internal.inject.Providers checkProviderRuntime
+WARNING: A provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService registered in SERVER runtime does not implement any provider interfaces applicable in the SERVER runtime. Due to constraint configuration problems the provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService will be ignored. 
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.server.wadl.WadlFeature configure
+WARNING: JAX-B API not found . WADL feature is disabled.
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.internal.inject.Providers checkProviderRuntime
+WARNING: A provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService registered in SERVER runtime does not implement any provider interfaces applicable in the SERVER runtime. Due to constraint configuration problems the provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService will be ignored. 
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.server.wadl.WadlFeature configure
+WARNING: JAX-B API not found . WADL feature is disabled.
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.internal.inject.Providers checkProviderRuntime
+WARNING: A provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService registered in SERVER runtime does not implement any provider interfaces applicable in the SERVER runtime. Due to constraint configuration problems the provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService will be ignored. 
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.server.wadl.WadlFeature configure
+WARNING: JAX-B API not found . WADL feature is disabled.
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.internal.inject.Providers checkProviderRuntime
+WARNING: A provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService registered in SERVER runtime does not implement any provider interfaces applicable in the SERVER runtime. Due to constraint configuration problems the provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService will be ignored. 
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.server.wadl.WadlFeature configure
+WARNING: JAX-B API not found . WADL feature is disabled.
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.internal.inject.Providers checkProviderRuntime
+WARNING: A provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService registered in SERVER runtime does not implement any provider interfaces applicable in the SERVER runtime. Due to constraint configuration problems the provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService will be ignored. 
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.server.wadl.WadlFeature configure
+WARNING: JAX-B API not found . WADL feature is disabled.
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.internal.inject.Providers checkProviderRuntime
+WARNING: A provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService registered in SERVER runtime does not implement any provider interfaces applicable in the SERVER runtime. Due to constraint configuration problems the provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService will be ignored. 
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.server.wadl.WadlFeature configure
+WARNING: JAX-B API not found . WADL feature is disabled.
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.internal.inject.Providers checkProviderRuntime
+WARNING: A provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService registered in SERVER runtime does not implement any provider interfaces applicable in the SERVER runtime. Due to constraint configuration problems the provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService will be ignored. 
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.server.wadl.WadlFeature configure
+WARNING: JAX-B API not found . WADL feature is disabled.
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.internal.inject.Providers checkProviderRuntime
+WARNING: A provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService registered in SERVER runtime does not implement any provider interfaces applicable in the SERVER runtime. Due to constraint configuration problems the provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService will be ignored. 
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.server.wadl.WadlFeature configure
+WARNING: JAX-B API not found . WADL feature is disabled.
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.internal.inject.Providers checkProviderRuntime
+WARNING: A provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService registered in SERVER runtime does not implement any provider interfaces applicable in the SERVER runtime. Due to constraint configuration problems the provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService will be ignored. 
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.server.wadl.WadlFeature configure
+WARNING: JAX-B API not found . WADL feature is disabled.
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.internal.inject.Providers checkProviderRuntime
+WARNING: A provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService registered in SERVER runtime does not implement any provider interfaces applicable in the SERVER runtime. Due to constraint configuration problems the provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService will be ignored. 
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.server.wadl.WadlFeature configure
+WARNING: JAX-B API not found . WADL feature is disabled.
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.internal.inject.Providers checkProviderRuntime
+WARNING: A provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService registered in SERVER runtime does not implement any provider interfaces applicable in the SERVER runtime. Due to constraint configuration problems the provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService will be ignored. 
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.server.wadl.WadlFeature configure
+WARNING: JAX-B API not found . WADL feature is disabled.
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.internal.inject.Providers checkProviderRuntime
+WARNING: A provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService registered in SERVER runtime does not implement any provider interfaces applicable in the SERVER runtime. Due to constraint configuration problems the provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService will be ignored. 
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.server.wadl.WadlFeature configure
+WARNING: JAX-B API not found . WADL feature is disabled.
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.internal.inject.Providers checkProviderRuntime
+WARNING: A provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService registered in SERVER runtime does not implement any provider interfaces applicable in the SERVER runtime. Due to constraint configuration problems the provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService will be ignored. 
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.server.wadl.WadlFeature configure
+WARNING: JAX-B API not found . WADL feature is disabled.
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.internal.inject.Providers checkProviderRuntime
+WARNING: A provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService registered in SERVER runtime does not implement any provider interfaces applicable in the SERVER runtime. Due to constraint configuration problems the provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService will be ignored. 
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.server.wadl.WadlFeature configure
+WARNING: JAX-B API not found . WADL feature is disabled.
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.internal.inject.Providers checkProviderRuntime
+WARNING: A provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService registered in SERVER runtime does not implement any provider interfaces applicable in the SERVER runtime. Due to constraint configuration problems the provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService will be ignored. 
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.server.wadl.WadlFeature configure
+WARNING: JAX-B API not found . WADL feature is disabled.
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.internal.inject.Providers checkProviderRuntime
+WARNING: A provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService registered in SERVER runtime does not implement any provider interfaces applicable in the SERVER runtime. Due to constraint configuration problems the provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService will be ignored. 
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.server.wadl.WadlFeature configure
+WARNING: JAX-B API not found . WADL feature is disabled.
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.internal.inject.Providers checkProviderRuntime
+WARNING: A provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService registered in SERVER runtime does not implement any provider interfaces applicable in the SERVER runtime. Due to constraint configuration problems the provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService will be ignored. 
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.server.wadl.WadlFeature configure
+WARNING: JAX-B API not found . WADL feature is disabled.
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.internal.inject.Providers checkProviderRuntime
+WARNING: A provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService registered in SERVER runtime does not implement any provider interfaces applicable in the SERVER runtime. Due to constraint configuration problems the provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService will be ignored. 
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.server.wadl.WadlFeature configure
+WARNING: JAX-B API not found . WADL feature is disabled.
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.internal.inject.Providers checkProviderRuntime
+WARNING: A provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService registered in SERVER runtime does not implement any provider interfaces applicable in the SERVER runtime. Due to constraint configuration problems the provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService will be ignored. 
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.server.wadl.WadlFeature configure
+WARNING: JAX-B API not found . WADL feature is disabled.
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.internal.inject.Providers checkProviderRuntime
+WARNING: A provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService registered in SERVER runtime does not implement any provider interfaces applicable in the SERVER runtime. Due to constraint configuration problems the provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService will be ignored. 
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.server.wadl.WadlFeature configure
+WARNING: JAX-B API not found . WADL feature is disabled.
+12月 03, 2026 10:27:10 下午 org.glassfish.jersey.internal.inject.Providers checkProviderRuntime
+WARNING: A provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService registered in SERVER runtime does not implement any provider interfaces applicable in the SERVER runtime. Due to constraint configuration problems the provider org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService will be ignored. 
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.751 s -- in org.eclipse.kura.rest.packages.provider.test.PackagesRestServiceTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 54, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.rest.packages.provider ---
+[WARNING] Include-Resource: overriding OSGI-INF/deployment_rest_service.xml=OSGI-INF/deployment_rest_service.xml,OSGI-INF/org.eclipse.kura.internal.rest.deployment.agent.ConcurrentUploadLimiter.xml=OSGI-INF/org.eclipse.kura.internal.rest.deployment.agent.ConcurrentUploadLimiter.xml,OSGI-INF/org.eclipse.kura.internal.rest.deployment.agent.MultipartRequestBodySizeLimiter.xml=OSGI-INF/org.eclipse.kura.internal.rest.deployment.agent.MultipartRequestBodySizeLimiter.xml with /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.rest.packages.provider/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.rest.packages.provider/target/org.eclipse.kura.rest.packages.provider-2.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.rest.packages.provider/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ org.eclipse.kura.rest.packages.provider ---
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.rest.packages.provider/pom.xml to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/system-update-verifier-r211/private/maven/org/eclipse/kura/org.eclipse.kura.rest.packages.provider/2.0.0-SNAPSHOT/org.eclipse.kura.rest.packages.provider-2.0.0-SNAPSHOT.pom
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/kura-deployment/bundles/org.eclipse.kura.rest.packages.provider/target/org.eclipse.kura.rest.packages.provider-2.0.0-SNAPSHOT.jar to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/system-update-verifier-r211/private/maven/org/eclipse/kura/org.eclipse.kura.rest.packages.provider/2.0.0-SNAPSHOT/org.eclipse.kura.rest.packages.provider-2.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- bundle:6.0.0:install (default-install) @ org.eclipse.kura.rest.packages.provider ---
+[INFO] Installing org/eclipse/kura/org.eclipse.kura.rest.packages.provider/2.0.0-SNAPSHOT/org.eclipse.kura.rest.packages.provider-2.0.0-SNAPSHOT.jar
+[INFO] Writing OBR metadata
+[INFO] 
+[INFO] --------------< org.eclipse.kura:kura-deployment.distrib >--------------
+[INFO] Building kura-deployment.distrib 2.0.0-SNAPSHOT                    [6/7]
+[INFO]   from distrib/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ kura-deployment.distrib ---
+[INFO] Deleting /Users/heyoulin/iot-kura-develop/git/kura-deployment/distrib/target
+[INFO] 
+[INFO] --- build-helper:3.6.0:regex-property (regex-property) @ kura-deployment.distrib ---
+[INFO] 
+[INFO] --- antrun:3.1.0:run (read-package-git-head) @ kura-deployment.distrib ---
+[INFO] Executing tasks
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-deployment-control) @ kura-deployment.distrib ---
+[INFO] Executing tasks
+[INFO]      [copy] Copying 5 files to /Users/heyoulin/iot-kura-develop/git/kura-deployment/distrib/target/debian-control
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- dependency:3.8.1:copy-dependencies (get-bundles-to-distrib) @ kura-deployment.distrib ---
+[INFO] 
+[INFO] --- jdeb:1.14:jdeb (generate-deb) @ kura-deployment.distrib ---
+[INFO] Accepted outputTimestamp parameter: 1980-02-01T00:00:00Z
+[INFO] Creating debian package: /Users/heyoulin/iot-kura-develop/git/kura-deployment/distrib/target/deb/kura-deployment_2.0.0+api2~git20261203142658.a893fa5-1_all.deb
+[INFO] Building data
+[INFO] file:./opt/eclipse/kura/siblings/deployment/4s/org.eclipse.kura.core.deployment-2.0.0-SNAPSHOT.jar size:164655 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: ae37b737c529b939bd1309fd4a468ddf
+[INFO] file:./opt/eclipse/kura/siblings/deployment/5s/org.eclipse.kura.deployment.agent-2.0.0-SNAPSHOT.jar size:56014 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 04e0b0f5c22003e521f9f57945970967
+[INFO] file:./opt/eclipse/kura/siblings/deployment/5s/org.eclipse.kura.hook.file.move.provider-2.0.0-SNAPSHOT.jar size:33743 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 1a067e70436c8903c4de65df314fe3f3
+[INFO] file:./opt/eclipse/kura/siblings/deployment/4s/org.eclipse.kura.rest.packages.provider-2.0.0-SNAPSHOT.jar size:32157 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 5b8b8d50238e03dd3e106b60fbe3bc86
+[INFO] file:./opt/eclipse/kura/libexec/addons/deployment/kura_deployment_install.sh size:593 mode:493 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 74a7f5a745fcd1518c9df95584deb787
+[INFO] file:./opt/eclipse/kura/libexec/addons/deployment/sibling_registry.sh size:4389 mode:493 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: fc0c33333f0457eff2243631a276cd54
+[INFO] file:./opt/eclipse/kura/libexec/addons/deployment/kura_deployment_uninstall.sh size:593 mode:493 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 0622197814a49a644968d2591bd9c360
+[INFO] file:./usr/libexec/kura-filemove/broker.py size:33206 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: ad2ed26d299cb088913ef46a56272c8a
+[INFO] file:./usr/libexec/kura-filemove/main_maintenance.py size:19074 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: fc59c69abfdd730c22e921542bb30ba6
+[INFO] file:./usr/lib/systemd/system/kura-filemove.socket size:274 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 054f8454be934fd3f5797b59223d75ea
+[INFO] file:./usr/lib/systemd/system/kura-filemove.service size:982 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 2b5f48d3b87ffa37ac503cf3abd991e9
+[INFO] Total size: 345680
+[INFO] Building conffiles
+[INFO] Building control
+[INFO] Adding control: postinst
+[INFO] Adding control: postrm
+[INFO] Adding control: preinst
+[INFO] Adding control: prerm
+[INFO] Skipping 'conffiles' generation. No entries defined in maven/pom or ant/build.xml.
+[INFO] Adding control: control
+[INFO] Adding control: md5sums
+[INFO] Creating changes file: /Users/heyoulin/iot-kura-develop/git/kura-deployment/distrib/target/kura-deployment.distrib_2.0.0~git20261203142658.a893fa5_all.changes
+[INFO] Attaching created debian package /Users/heyoulin/iot-kura-develop/git/kura-deployment/distrib/target/deb/kura-deployment_2.0.0+api2~git20261203142658.a893fa5-1_all.deb
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ kura-deployment.distrib ---
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/kura-deployment/distrib/pom.xml to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/system-update-verifier-r211/private/maven/org/eclipse/kura/kura-deployment.distrib/2.0.0-SNAPSHOT/kura-deployment.distrib-2.0.0-SNAPSHOT.pom
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/kura-deployment/distrib/target/deb/kura-deployment_2.0.0+api2~git20261203142658.a893fa5-1_all.deb to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/system-update-verifier-r211/private/maven/org/eclipse/kura/kura-deployment.distrib/2.0.0-SNAPSHOT/kura-deployment.distrib-2.0.0-SNAPSHOT.deb
+[INFO] 
+[INFO] ------------------< org.eclipse.kura:kura-deployment >------------------
+[INFO] Building kura-deployment 2.0.0-SNAPSHOT                            [7/7]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ kura-deployment ---
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ kura-deployment ---
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/kura-deployment/pom.xml to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/system-update-verifier-r211/private/maven/org/eclipse/kura/kura-deployment/2.0.0-SNAPSHOT/kura-deployment-2.0.0-SNAPSHOT.pom
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for kura-deployment 2.0.0-SNAPSHOT:
+[INFO] 
+[INFO] Parent POM for kura-deployment ..................... SUCCESS [  0.061 s]
+[INFO] org.eclipse.kura.core.deployment ................... SUCCESS [  6.643 s]
+[INFO] org.eclipse.kura.deployment.agent .................. SUCCESS [  3.331 s]
+[INFO] org.eclipse.kura.hook.file.move.provider ........... SUCCESS [  0.120 s]
+[INFO] org.eclipse.kura.rest.packages.provider ............ SUCCESS [  2.124 s]
+[INFO] kura-deployment.distrib ............................ SUCCESS [  0.396 s]
+[INFO] kura-deployment .................................... SUCCESS [  0.003 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  12.963 s
+[INFO] Finished at: 2026-12-03T22:27:11+08:00
+[INFO] ------------------------------------------------------------------------
