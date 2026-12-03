@@ -5,6 +5,7 @@
   const words = {
     zh: {
       dockerVerifyStarted:'核验已启动版本并完成维护',
+      dockerVerifyStopped:'核定原进程已正常停止',
       dockerMaintenanceTitle:'Docker 中心维护与升级',dockerMaintenanceHelp:'先导入所需的新镜像，再冻结所选中心、核对任务并停服。新版本会沿用原数据卷，在写入仍冻结时启动并接受核验，最后恢复运行。历史容器和原记录保留，结果不明时仅核对原任务。',dockerFreeze:'冻结所选中心写入',dockerStop:'停止已冻结的中心',dockerResume:'完成维护并启动',dockerUpgrade:'升级为所选镜像并启动',dockerMaintenanceObserve:'核对原容器维护',dockerMaintenanceIdle:'尚未发起容器维护。',dockerMaintenanceFrozen:'所选中心已冻结，原服务仍在运行。',dockerMaintenanceStopped:'原中心已确认停止，数据卷保留。请选择完成维护或升级。',dockerMaintenanceComplete:'维护已完成，当前中心已核验并恢复运行。',dockerMaintenancePending:'主机正在执行原维护操作。仅核对状态，不重复发送。',dockerMaintenanceUnknown:'维护结果尚未核实，请保留原编号和数据卷。不会重复停服、启动或解冻。',dockerMaintenanceRefused:'维护在变更前被拒绝，请核对安装是否有未完成的任务。',dockerMaintenanceImportFirst:'当前版本需要先导入支持维护启动的新镜像。',
       dockerVerifyImport:'核定已成功载入的原镜像',
       dockerTitle:'Docker 安装',dockerHelp:'选择随安装包核定的镜像。离线镜像可在此上传、导入；创建时自动分配专用数据卷，填写实例名称及两个发布端口即可。页面断开后，原任务仍由主机执行。',dockerRefresh:'读取镜像和安装列表',dockerImageLabel:'中心镜像',dockerArchiveLabel:'离线镜像文件（tar.gz）',dockerUpload:'上传所选镜像',dockerImport:'导入已核实的上传文件',dockerNameLabel:'新实例名称',dockerHttpLabel:'中心 HTTPS 发布端口',dockerGrpcLabel:'网关连接发布端口',dockerDeploy:'创建并启动中心',dockerObserve:'核对原部署任务',dockerStatus:'核对所选容器就绪状态',dockerAvailable:'Docker 后端可用',dockerUnavailable:'当前主机的 Docker 后端不可用，请先安装并启动 Docker Engine。',dockerImagePresent:'已导入',dockerImageMissing:'尚未导入',dockerIdle:'尚未发起部署任务。',dockerUploading:'正在上传镜像。请保留当前页面；断开后核对原任务。',dockerUploadReady:'上传文件已核实，可导入镜像。',dockerUploadPending:'上传尚未核实。请保留原任务和文件，不重复上传。',dockerPending:'主机正在执行原任务，仅核对状态。',dockerApplied:'原任务已完成。',dockerUncertain:'原任务结果尚未核实，已阻止重复导入或创建。请保留原编号和现场。',dockerRefused:'主机在写入 Docker 前拒绝了任务。原记录已保留，请核对名称、镜像和端口。',dockerPollEnded:'本轮只读核对已结束，请再次核对原部署任务；不会重复发送。',dockerId:'部署任务',dockerBadArchive:'请选择与此版本匹配的离线镜像文件。',
@@ -23,6 +24,7 @@
     },
     en: {
       dockerVerifyStarted:'Verify started generation and complete maintenance',
+      dockerVerifyStopped:'Verify original normal stop',
       dockerMaintenanceTitle:'Docker center maintenance and upgrade',dockerMaintenanceHelp:'Import the target image first, freeze the selected center, check tasks and stop it. The next generation reuses the original volume and starts with writes still frozen. It is verified before service resumes. Old containers and records are retained; uncertain operations are observed only.',dockerFreeze:'Freeze selected center writes',dockerStop:'Stop frozen center',dockerResume:'Complete maintenance and start',dockerUpgrade:'Upgrade to selected image and start',dockerMaintenanceObserve:'Observe original container maintenance',dockerMaintenanceIdle:'No container maintenance was requested.',dockerMaintenanceFrozen:'The selected center is frozen. Its original service is still running.',dockerMaintenanceStopped:'The original center is confirmed stopped. Its volume is retained. Complete maintenance or choose an upgrade.',dockerMaintenanceComplete:'Maintenance completed. The selected center was verified and is running.',dockerMaintenancePending:'The host is executing the original maintenance. Observe only; requests are not repeated.',dockerMaintenanceUnknown:'Maintenance outcome is unverified. Retain the original ID and volume. Stop, start and unfreeze will not be repeated.',dockerMaintenanceRefused:'Maintenance was refused before a change. Check for unsettled installation tasks.',dockerMaintenanceImportFirst:'Import an image with maintenance startup support before freezing this version.',
       dockerVerifyImport:'Verify originally loaded image',
       dockerTitle:'Docker installation',dockerHelp:'Select an image approved by the installed package. Upload and import an offline archive here, then enter an instance name and two published ports. A dedicated data volume is allocated automatically. Accepted jobs continue on the host when this page disconnects.',dockerRefresh:'Read images and installations',dockerImageLabel:'Console image',dockerArchiveLabel:'Offline image archive (tar.gz)',dockerUpload:'Upload selected image',dockerImport:'Import verified upload',dockerNameLabel:'New instance name',dockerHttpLabel:'Published console HTTPS port',dockerGrpcLabel:'Published gateway port',dockerDeploy:'Create and start console',dockerObserve:'Observe original deployment',dockerStatus:'Read selected container readiness',dockerAvailable:'Docker backend is available',dockerUnavailable:'Docker is unavailable on this host. Install and start Docker Engine first.',dockerImagePresent:'Imported',dockerImageMissing:'Not imported',dockerIdle:'No deployment job has been requested.',dockerUploading:'Uploading the image. Keep this page open; observe the original job after a disconnect.',dockerUploadReady:'The uploaded archive is verified and ready to import.',dockerUploadPending:'The upload is unverified. Retain the original job and file; do not upload again.',dockerPending:'The host is executing the original job. Observe only.',dockerApplied:'The original job has completed.',dockerUncertain:'The original outcome is unverified. Duplicate import and creation are blocked. Retain its ID and objects.',dockerRefused:'The host refused the job before a Docker write. Its record is retained. Check the name, image and ports.',dockerPollEnded:'This read-only observation has ended. Observe the original deployment again; no request will be resent.',dockerId:'Deployment job',dockerBadArchive:'Select the offline image archive for this approved version.',
@@ -60,7 +62,7 @@
   let dmSaved=null,dmRecord=null,dmBroken=false,dmPoll=null,dmGeneration=0;
   try{
     const raw=localStorage.getItem(dmKey);
-    if(raw){const value=JSON.parse(raw);if(!/^[a-f0-9-]{36}$/.test(value.operationId)||!/^[a-f0-9-]{36}$/.test(value.deploymentId)||!['BEGIN_REQUESTED','FROZEN','STOP_REQUESTED','STOPPED','RESUME_REQUESTED','UPGRADE_REQUESTED','VERIFY_START_REQUESTED','COMPLETE','REFUSED'].includes(value.step))throw new Error('invalid');dmSaved=value;}
+    if(raw){const value=JSON.parse(raw);if(!/^[a-f0-9-]{36}$/.test(value.operationId)||!/^[a-f0-9-]{36}$/.test(value.deploymentId)||!['BEGIN_REQUESTED','FROZEN','STOP_REQUESTED','STOPPED','RESUME_REQUESTED','UPGRADE_REQUESTED','VERIFY_START_REQUESTED','VERIFY_STOP_REQUESTED','COMPLETE','REFUSED'].includes(value.step))throw new Error('invalid');dmSaved=value;}
   }catch{dmBroken=true;}
   try {
     const raw=localStorage.getItem(dockerKey);
@@ -68,7 +70,7 @@
   }catch{dockerBroken=true;}
   const controls=['mode','instance','port','container','refresh','status','start','read','download','open','maintenanceObserve','maintenanceBegin','maintenanceStop','maintenanceComplete','maintenanceCancel',
     'dockerRefresh','dockerImage','dockerArchive','dockerUpload','dockerImport','dockerVerifyImport','dockerName','dockerHttp','dockerGrpc','dockerDeploy','dockerObserve','dockerStatus',
-    'dockerFreeze','dockerStop','dockerResume','dockerUpgrade','dockerMaintenanceObserve','dockerVerifyStarted',
+    'dockerFreeze','dockerStop','dockerResume','dockerUpgrade','dockerMaintenanceObserve','dockerVerifyStarted','dockerVerifyStopped',
     'nativeRefresh','nativePackage','nativeFile','nativeUpload','nativeApprove','nativeInstall','nativeObserve','nativeRetire','nativeVerify','nativeFinalize','nativeFinish',
     'transportRead','transportPort','transportEndpoint','transportConfirm','transportApply','transportFinish','agentRefresh','agentApprove','agentGrant','agentObserve','agentComplete','legacyCsrDownload','legacyReadInstalled','legacyReview','legacyActivate','legacyObserve','legacyStop','legacyFinish','legacyStart','legacyEndpoint','legacyCa','legacyCert','legacyConfirm','bundleReview','bundleImport','bundleStop','bundleConfirm','bundleStart','bundleInspect','bundleFinish','finishConfirm'];
   const nativeUi=window.yofcNativePackages({invoke,action:fn=>action(async()=>{await fn();$('message').textContent='';}),getLanguage:()=>language,getBusy:()=>busy,
@@ -408,6 +410,10 @@
     $('dockerVerifyStarted').disabled=blocked||dmRecord?.phase!=='UNKNOWN'||!dmRecord?.newGeneration||!dmRecord?.stopReceipt||
       receipts['start-generation']?.commandReturnedSuccess!==true||intents.includes('complete')||intents.length!==Object.keys(receipts).length||
       !intents.every(key=>Object.hasOwn(receipts,key))||dmSaved?.step==='VERIFY_START_REQUESTED';
+    $('dockerVerifyStopped').disabled=blocked||dmRecord?.phase!=='UNKNOWN'||!dmRecord?.stopTarget||
+      !!dmRecord?.stopReceipt||!!dmRecord?.newGeneration||receipts.stop?.signalDelivered!==true||
+      !['disable-restart','freeze','stop'].every(key=>Object.hasOwn(receipts,key)&&intents.includes(key))||
+      intents.length!==3||!!dmRecord?.stageIntents?.['verify-stop'];
   }
   function renderDm(){
     const supported=dockerOverview?.images.some(row=>row.available&&row.maintenanceProtocolVersion===2);
@@ -422,7 +428,7 @@
     dmRecord=record;
     if(['COMPLETE','REFUSED'].includes(record.phase))rememberDm(dmSaved.operationId,dmSaved.deploymentId,record.phase);
     else if(record.phase==='FROZEN'&&['BEGIN_REQUESTED','FROZEN'].includes(dmSaved.step))rememberDm(dmSaved.operationId,dmSaved.deploymentId,'FROZEN');
-    else if(record.phase==='STOPPED'&&['BEGIN_REQUESTED','FROZEN','STOP_REQUESTED','STOPPED'].includes(dmSaved.step))rememberDm(dmSaved.operationId,dmSaved.deploymentId,'STOPPED');
+    else if(record.phase==='STOPPED'&&['BEGIN_REQUESTED','FROZEN','STOP_REQUESTED','VERIFY_STOP_REQUESTED','STOPPED'].includes(dmSaved.step))rememberDm(dmSaved.operationId,dmSaved.deploymentId,'STOPPED');
     renderDm();
   }
   function pollDm(generation,remaining=15){
@@ -439,7 +445,7 @@
       });
     },1000);
   }
-  for(const [button,stage] of [['dockerFreeze','begin'],['dockerStop','stop'],['dockerResume','resume'],['dockerUpgrade','upgrade'],['dockerVerifyStarted','verify-start'],['dockerMaintenanceObserve','observe']]){
+  for(const [button,stage] of [['dockerFreeze','begin'],['dockerStop','stop'],['dockerResume','resume'],['dockerUpgrade','upgrade'],['dockerVerifyStarted','verify-start'],['dockerVerifyStopped','verify-stop'],['dockerMaintenanceObserve','observe']]){
     $(button).onclick=()=>action(async()=>{
       if(stage==='begin'){
         const selected=dockerOverview?.deployments.find(row=>row.containerId===$('container').value);if(!selected)throw new Error('target');
@@ -448,7 +454,7 @@
       const id=dmSaved.operationId,args=['--operation',id];
       if(stage==='begin')args.push('--deployment',dmSaved.deploymentId);
       if(stage==='upgrade')args.push('--image',$('dockerImage').value);
-      if(stage!=='observe')rememberDm(id,dmSaved.deploymentId,stage==='begin'?'BEGIN_REQUESTED':stage==='stop'?'STOP_REQUESTED':stage==='resume'?'RESUME_REQUESTED':stage==='verify-start'?'VERIFY_START_REQUESTED':'UPGRADE_REQUESTED');
+      if(stage!=='observe')rememberDm(id,dmSaved.deploymentId,stage==='begin'?'BEGIN_REQUESTED':stage==='stop'?'STOP_REQUESTED':stage==='resume'?'RESUME_REQUESTED':stage==='verify-start'?'VERIFY_START_REQUESTED':stage==='verify-stop'?'VERIFY_STOP_REQUESTED':'UPGRADE_REQUESTED');
       renderDm();
       const record=await invoke(stage==='observe'?'docker-operation':'docker-maintenance-'+stage,args);showDm(record);$('message').textContent='';
       if(['PENDING','ACCEPTED'].includes(record.phase))pollDm(++dmGeneration);

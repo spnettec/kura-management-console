@@ -222,7 +222,7 @@ def main():
         'agent-legacy-observe','agent-legacy-stop','agent-legacy-finish','agent-legacy-start',
         'native-overview','native-operation','native-upload-prepare','native-install','native-retire','native-verify','native-finalize',
         'docker-overview','docker-operation','docker-upload-prepare','docker-import','docker-verify-import','docker-deploy','docker-status',
-        'docker-maintenance-begin','docker-maintenance-stop','docker-maintenance-resume','docker-maintenance-upgrade','docker-maintenance-verify-start',
+        'docker-maintenance-begin','docker-maintenance-stop','docker-maintenance-resume','docker-maintenance-upgrade','docker-maintenance-verify-start','docker-maintenance-verify-stop',
         'maintenance-status','maintenance-begin','maintenance-stop','maintenance-complete','maintenance-cancel','maintenance-cancel-finalize',
         'maintenance-adopt-offline','maintenance-adopt-live-v0'])
     parser.add_argument('--instance')
@@ -341,6 +341,7 @@ def main():
                  'docker-deploy':{'operation','image','name','http_port','grpc_port'},
                  'docker-maintenance-begin':{'operation','deployment'},'docker-maintenance-stop':{'operation'},
                  'docker-maintenance-verify-start':{'operation'},
+                 'docker-maintenance-verify-stop':{'operation'},
                  'docker-maintenance-resume':{'operation'},'docker-maintenance-upgrade':{'operation','image'}}[args.action]
         if supplied!=allowed:raise RuntimeError('Fixed Docker action arguments required')
         control=DockerControl()

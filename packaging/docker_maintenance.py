@@ -19,7 +19,7 @@ from docker_control import DockerControl,DOCKER,ENV,LABEL,OWNER,ROLE,atomic,iden
 
 PROGRAM='/usr/lib/kura-management-console/docker_maintenance.py'
 BINARY='/usr/local/bin/yofc-management-console'
-STAGES={'freeze','stop','resume','upgrade','verify-start'}
+STAGES={'freeze','stop','resume','upgrade','verify-start','verify-stop'}
 
 
 class MaintenanceControl(DockerControl):
@@ -50,6 +50,15 @@ class MaintenanceControl(DockerControl):
         with self.lock():
             record=self.record(operation);self.no_other_job(operation)
             if record['kind']!='MAINTENANCE':raise RuntimeError('Select original maintenance')
+            if stage=='verify-stop':
+                if stage in record['stageIntents']:return self.status(operation)
+                self.reviewable_stop(record)
+                record['priorStopReview']={
+                    'previousPhase':record['phase'],'failureType':record.get('failureType'),
+                    'reason':record.get('reason'),'originalSignalReceiptRequired':True,
+                    'newSignalIssued':False,
+                }
+                return self.launch_stage(record,stage)
             if stage=='verify-start':
                 if stage in record['stageIntents']:return self.status(operation)
                 self.reviewable_start(record)
@@ -107,6 +116,7 @@ class MaintenanceControl(DockerControl):
             elif stage=='stop':self.stop(record)
             elif stage in ['resume','upgrade']:self.transition(record)
             elif stage=='verify-start':self.finish_transition(record,record['newGeneration'])
+            elif stage=='verify-stop':self.verify_stop(record)
             else:raise RuntimeError('Unsupported stage')
         except Exception as error:
             record['phase']='UNKNOWN' if record['intents'] else 'REFUSED'
@@ -135,7 +145,13 @@ class MaintenanceControl(DockerControl):
         if not container['State']['Running'] or container['HostConfig']['RestartPolicy']['Name']!='no':raise RuntimeError('Original process or restart policy differs')
         # The server handles SIGINT. PID 1 must not be left to Docker's default
         # SIGTERM timeout followed by SIGKILL. Send once, observe, never escalate.
-        process=self.runtime_process(old);self.signal_once(record,process)
+        process=self.runtime_process(old)
+        record['stopTarget']={
+            'containerId':old['containerId'],
+            'containerStartedAt':container['State']['StartedAt'],
+            'process':process,
+        }
+        self.signal_once(record,process)
         for _ in range(60):
             container=self.managed_container(old)
             if not container['State']['Running'] and not container['State'].get('Restarting') and container['State'].get('Pid',0)==0:break
@@ -156,14 +172,13 @@ class MaintenanceControl(DockerControl):
             record['receipts']['stop']={'signalDelivered':True,'signal':'SIGINT','process':process};self.save(record)
         finally:os.close(descriptor)
 
-    def payload_file(self,container,filename,maximum):
-        # Docker cp streams one root-owned regular file from the immutable
-        # container, without starting it or extracting a path on the host.
+    def payload_file(self,container,filename,maximum,owner=0,forbidden_mode=0o022):
+        # Stream one protected regular file from this exact container.
         process=subprocess.Popen([*DOCKER,'cp',container+':'+filename,'-'],env=ENV,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
         try:
             with tarfile.open(fileobj=process.stdout,mode='r|') as archive:
                 member=archive.next()
-                if not member or not member.isfile() or member.uid!=0 or member.mode&0o022 or member.size>maximum \
+                if not member or not member.isfile() or member.uid!=owner or member.mode&forbidden_mode or member.size>maximum \
                         or member.name.removeprefix('./')!=Path(filename).name:raise RuntimeError('Unprotected image file')
                 stream=archive.extractfile(member);digest=hashlib.sha256();content=[]
                 while block:=stream.read(1024*1024):
@@ -175,6 +190,66 @@ class MaintenanceControl(DockerControl):
             return digest.hexdigest(),b''.join(content)
         finally:
             if process.poll() is None:process.kill();process.wait()
+
+    def stopped_original(self,record):
+        old=record['oldGeneration']
+        target=record.get('stopTarget',{})
+        intent=record.get('intents',{}).get('stop',{})
+        receipt=record.get('receipts',{}).get('stop',{})
+        process=target.get('process',{})
+        expected={'disable-restart','freeze','stop'}
+        stages=set(record.get('stageIntents',{}))
+        if not {'freeze','stop'}.issubset(stages) or stages-{'freeze','stop','verify-stop'} \
+                or not record.get('stageClaims',{}).get('stop'):
+            raise RuntimeError('Original stop stage is required before review')
+        if set(record.get('intents',{}))!=expected or set(record.get('receipts',{}))!=expected \
+                or record.get('newGeneration') or record.get('stopReceipt'):
+            raise RuntimeError('Original signal and acknowledged mutations are required')
+        for action in ['disable-restart','freeze']:
+            if record['receipts'][action]!={'commandReturnedSuccess':True}:
+                raise RuntimeError('Original freeze and restart-policy receipts are required')
+        if intent.get('issued') is not True or intent.get('action')!='pidfd SIGINT' \
+                or receipt.get('signalDelivered') is not True or receipt.get('signal')!='SIGINT' \
+                or not process or process!=intent.get('process') or process!=receipt.get('process'):
+            raise RuntimeError('Original signal process identity differs')
+        if target.get('containerId')!=old['containerId'] or not target.get('containerStartedAt') \
+                or process.get('exeSha256')!=old['image']['binarySha256'] \
+                or type(process.get('uid')) is not int or process['uid']<=0:
+            raise RuntimeError('Original container start and approved process are required')
+        selected=self.generation(record['deploymentId'])
+        if selected['containerId']!=old['containerId']:
+            raise RuntimeError('Selected generation changed before stop review')
+        container=self.managed_container(old)
+        state=container['State']
+        if state['Running'] or state.get('Restarting') or state['Pid']!=0 \
+                or state.get('OOMKilled') or state.get('ExitCode')!=0 \
+                or state.get('StartedAt')!=target['containerStartedAt'] \
+                or container['HostConfig']['RestartPolicy']['Name']!='no':
+            raise RuntimeError('Original container has no matching normal stop')
+        _,data=self.payload_file(old['containerId'],
+            '/var/lib/kura-management-console/.lifecycle/active.json',65536,
+            owner=process['uid'],forbidden_mode=0o077)
+        fence=json.loads(data)
+        if fence!=record.get('freezeReceipt') or fence.get('operationId')!=record['operationId'] \
+                or fence.get('phase')!='FROZEN':
+            raise RuntimeError('Original installation fence differs')
+        return state
+
+    def reviewable_stop(self,record):
+        if record.get('phase')!='UNKNOWN':
+            raise RuntimeError('Observe the original unresolved stop')
+        self.stopped_original(record)
+
+    def verify_stop(self,record):
+        state=self.stopped_original(record)
+        record['stopReceipt']={
+            'containerId':record['oldGeneration']['containerId'],
+            'successfulReturn':True,'running':False,'pid':0,'signal':'SIGINT',
+            'exitCode':0,'forcedSignalIssued':False,'reviewedOriginalStop':True,
+            'containerStartedAt':state['StartedAt'],
+        }
+        record['phase']='STOPPED'
+        self.save(record)
 
     def verify_candidate(self,generation):
         _,data=self.payload_file(generation['containerId'],'/usr/share/kura-management-console/local-command-provenance.json',65536)

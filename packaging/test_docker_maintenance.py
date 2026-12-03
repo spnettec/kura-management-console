@@ -1,5 +1,6 @@
 """Fault contracts for Docker maintenance, separate from real engine acceptance."""
 import json
+import copy
 import os
 from pathlib import Path
 import subprocess
@@ -38,7 +39,7 @@ class MaintenanceTests(unittest.TestCase):
 
     def test_missing_docker_stop_receipt_is_retained_and_never_dispatched_again(self):
         row=self.record;row.update(phase='REQUESTED',liveStage='stop',stageIntents={'stop':{'dispatchIssued':True}});self.control.save(row)
-        container={'State':{'Running':True},'HostConfig':{'RestartPolicy':{'Name':'no'}}}
+        container={'State':{'Running':True,'StartedAt':'2026-12-03T01:00:00Z'},'HostConfig':{'RestartPolicy':{'Name':'no'}}}
         process={'pid':42,'startTime':'123','uid':999,'exeSha256':'a'*64};descriptor=os.open(os.devnull,os.O_RDONLY);self.addCleanup(os.close,descriptor)
         original_read=Path.read_text
         def read(path,*args,**kwargs):return '42 (approved) S '+'0 '*18+'123' if str(path)=='/proc/42/stat' else original_read(path,*args,**kwargs)
@@ -51,7 +52,7 @@ class MaintenanceTests(unittest.TestCase):
 
     def test_signal_observation_timeout_never_escalates_or_invents_a_stop_receipt(self):
         row=self.record;row.update(phase='REQUESTED',liveStage='stop',stageIntents={'stop':{'dispatchIssued':True}});self.control.save(row)
-        running={'State':{'Running':True,'Pid':42,'Restarting':False},'HostConfig':{'RestartPolicy':{'Name':'no'}}}
+        running={'State':{'Running':True,'Pid':42,'Restarting':False,'StartedAt':'2026-12-03T01:00:00Z'},'HostConfig':{'RestartPolicy':{'Name':'no'}}}
         def delivered(record,process):
             record['intents']['stop']={'issued':True};record['receipts']['stop']={'signalDelivered':True};self.control.save(record)
         with patch.object(self.control,'frozen'),patch.object(self.control,'managed_container',return_value=running),patch.object(self.control,'runtime_process',return_value={'pid':42}),patch.object(self.control,'signal_once',side_effect=delivered) as send,patch('docker_maintenance.time.sleep'):
@@ -97,6 +98,133 @@ class MaintenanceTests(unittest.TestCase):
              'intents':{'start-generation':{}},'receipts':{'start-generation':{'commandReturnedSuccess':True}}}
         with patch.object(self.control,'generation',return_value=self.old),patch.object(self.control,'managed_container',return_value={'State':{'Running':False,'Pid':0}}),patch.object(self.control,'frozen') as check,patch.object(self.control,'mutate') as mutate:
             self.control.reviewable_start(row);check.assert_called_once_with(row,row['newGeneration']);mutate.assert_not_called()
+
+    def stopped_review_fixture(self):
+        old={**self.old,'image':{**self.old['image'],'binarySha256':'b'*64}}
+        process={'pid':42,'containerInitPid':42,'startTime':'123','uid':999,'exeSha256':'b'*64}
+        fence={'schemaVersion':1,'operationId':self.operation,'phase':'FROZEN','scope':'installation'}
+        record={
+            **self.record,'oldGeneration':old,'phase':'UNKNOWN','liveStage':'stop',
+            'stageIntents':{'freeze':{'dispatchIssued':True},'stop':{'dispatchIssued':True}},
+            'stageClaims':{'freeze':True,'stop':True},
+            'intents':{'disable-restart':{},'freeze':{},'stop':{'issued':True,'action':'pidfd SIGINT','process':process}},
+            'receipts':{'disable-restart':{'commandReturnedSuccess':True},'freeze':{'commandReturnedSuccess':True},
+                        'stop':{'signalDelivered':True,'signal':'SIGINT','process':process}},
+            'freezeReceipt':fence,
+            'stopTarget':{'containerId':old['containerId'],'containerStartedAt':'2026-12-03T01:00:00Z','process':process},
+        }
+        container={
+            'State':{'Running':False,'Restarting':False,'Pid':0,'ExitCode':0,'OOMKilled':False,'StartedAt':'2026-12-03T01:00:00Z'},
+            'HostConfig':{'RestartPolicy':{'Name':'no'}},
+        }
+        return record,container,fence
+
+    def test_stop_review_rejects_legacy_missing_and_mismatched_original_proofs(self):
+        original,container,fence=self.stopped_review_fixture()
+        for fault in ['legacy','missing-signal','different-process','later-stage','different-target']:
+            with self.subTest(fault=fault):
+                record=copy.deepcopy(original)
+                if fault=='legacy':record.pop('stopTarget')
+                elif fault=='missing-signal':record['receipts'].pop('stop')
+                elif fault=='different-process':record['receipts']['stop']['process']={**record['receipts']['stop']['process'],'pid':43}
+                elif fault=='later-stage':record['stageIntents']['resume']={'dispatchIssued':True}
+                else:record['stopTarget']['containerId']='c'*64
+                with (
+                    patch.object(self.control,'generation',return_value=record['oldGeneration']),
+                    patch.object(self.control,'managed_container',return_value=container),
+                    patch.object(self.control,'payload_file',return_value=('',json.dumps(fence).encode())),
+                    patch.object(self.control,'mutate') as mutate,
+                ):
+                    with self.assertRaises(RuntimeError):self.control.reviewable_stop(record)
+                    mutate.assert_not_called()
+
+    def test_stop_target_is_captured_before_signal_dispatch(self):
+        record,container,_=self.stopped_review_fixture()
+        expected=record.pop('stopTarget')
+        container['State'].update(Running=True,Pid=42)
+        with (
+            patch.object(self.control,'frozen'),
+            patch.object(self.control,'managed_container',return_value=container),
+            patch.object(self.control,'runtime_process',return_value=expected['process']),
+            patch.object(self.control,'signal_once',side_effect=RuntimeError('test signal boundary')),
+        ):
+            with self.assertRaisesRegex(RuntimeError,'test signal boundary'):
+                self.control.stop(record)
+        self.assertEqual(record['stopTarget'],expected)
+
+    def test_stop_review_requires_original_normal_exit_and_restart_policy(self):
+        record,original,fence=self.stopped_review_fixture()
+        changes=[
+            {'Running':True,'Pid':42},{'ExitCode':1},{'OOMKilled':True},
+            {'Restarting':True},{'StartedAt':'2026-12-03T02:00:00Z'},
+        ]
+        for change in changes:
+            with self.subTest(change=change):
+                container={**original,'State':{**original['State'],**change}}
+                with (
+                    patch.object(self.control,'generation',return_value=record['oldGeneration']),
+                    patch.object(self.control,'managed_container',return_value=container),
+                    patch.object(self.control,'payload_file') as payload,
+                ):
+                    with self.assertRaises(RuntimeError):self.control.reviewable_stop(record)
+                    payload.assert_not_called()
+        container={**original,'HostConfig':{'RestartPolicy':{'Name':'unless-stopped'}}}
+        with (
+            patch.object(self.control,'generation',return_value=record['oldGeneration']),
+            patch.object(self.control,'managed_container',return_value=container),
+        ):
+            with self.assertRaises(RuntimeError):self.control.reviewable_stop(record)
+
+    def test_stop_review_rejects_changed_selection_and_fence(self):
+        record,container,fence=self.stopped_review_fixture()
+        with (
+            patch.object(self.control,'generation',return_value={'containerId':'c'*64}),
+            patch.object(self.control,'managed_container') as managed,
+        ):
+            with self.assertRaises(RuntimeError):self.control.reviewable_stop(record)
+            managed.assert_not_called()
+        with (
+            patch.object(self.control,'generation',return_value=record['oldGeneration']),
+            patch.object(self.control,'managed_container',return_value=container),
+            patch.object(self.control,'payload_file',return_value=('',json.dumps({**fence,'operationId':str(uuid.uuid4())}).encode())),
+        ):
+            with self.assertRaises(RuntimeError):self.control.reviewable_stop(record)
+
+    def test_explicit_stop_review_dispatches_once_and_preserves_original_signal(self):
+        record,container,fence=self.stopped_review_fixture()
+        self.control.save(record)
+        with (
+            patch.object(self.control,'generation',return_value=record['oldGeneration']),
+            patch.object(self.control,'managed_container',return_value=container),
+            patch.object(self.control,'payload_file',return_value=('',json.dumps(fence).encode())),
+            patch('docker_maintenance.subprocess.run',return_value=subprocess.CompletedProcess([],0)),
+        ):
+            self.control.request(self.operation,'verify-stop')
+            self.control.worker_stage(self.operation,'verify-stop')
+        observed=self.control.record(self.operation)
+        self.assertEqual(observed['phase'],'STOPPED')
+        self.assertEqual(observed['intents'],record['intents'])
+        self.assertEqual(observed['receipts'],record['receipts'])
+        self.assertEqual(observed['priorStopReview']['previousPhase'],'UNKNOWN')
+        self.assertFalse(observed['priorStopReview']['newSignalIssued'])
+        self.assertTrue(observed['stopReceipt']['reviewedOriginalStop'])
+        with patch.object(self.control,'launch_stage') as dispatch:
+            self.assertEqual(self.control.request(self.operation,'verify-stop')['phase'],'STOPPED')
+            dispatch.assert_not_called()
+        with self.assertRaises(RuntimeError):self.control.worker_stage(self.operation,'verify-stop')
+
+    def test_stop_review_reads_private_original_fence_without_signaling_or_docker_mutation(self):
+        record,container,fence=self.stopped_review_fixture()
+        with (
+            patch.object(self.control,'generation',return_value=record['oldGeneration']),
+            patch.object(self.control,'managed_container',return_value=container),
+            patch.object(self.control,'payload_file',return_value=('',json.dumps(fence).encode())) as payload,
+            patch.object(self.control,'signal_once') as send,patch.object(self.control,'mutate') as mutate,
+        ):
+            self.control.verify_stop(record)
+            send.assert_not_called();mutate.assert_not_called()
+            payload.assert_called_once_with(self.old['containerId'],
+                '/var/lib/kura-management-console/.lifecycle/active.json',65536,owner=999,forbidden_mode=0o077)
 
 
 if __name__=='__main__':unittest.main()

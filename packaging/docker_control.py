@@ -250,7 +250,7 @@ class DockerControl:
     def live(self,operation):
         try:
             record=self.record(operation);stage=record.get('liveStage')
-            if stage is not None and stage not in ['freeze','stop','resume','upgrade','verify-start']:return False
+            if stage is not None and stage not in ['freeze','stop','resume','upgrade','verify-start','verify-stop']:return False
             unit=self.unit(operation) if stage is None else 'yofc-console-docker-maint-'+operation+'-'+stage+'.service'
             result=subprocess.run(['systemctl','show',unit,'-p','ActiveState','-p','MainPID'],env=ENV,capture_output=True,text=True,timeout=3,check=True)
             fields=dict(line.split('=',1) for line in result.stdout.splitlines() if '=' in line)
