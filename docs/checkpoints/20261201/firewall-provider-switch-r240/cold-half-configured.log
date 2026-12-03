@@ -1,0 +1,25 @@
+Failed to connect to system scope bus via local transport: No such file or directory
+{"type":"s","data":["39fe3b2b0aa6667b52ca40686b11c5bd"]}
+{"type":"s","data":["98e1738d6c7c77813bcaae616b11c6f5"]}
+/var/lib/kura-networking/capabilities-removed: OK
+/var/lib/kura-legacy-firewall/firewall-only-capability: OK
+Retained physical paths 17
+Networking deinstall ok config-files
+Firewall-only install ok half-configured
+Registry management-ui,deployment,wires
+The following packages are only half configured, probably due to problems
+configuring them the first time.  The configuration should be retried using
+dpkg --configure <package> or the configure menu option in dselect:
+ kura-firewall-only   Eclipse Kura Firewall add-on
+
+MainPID=0
+ActiveState=activating
+InvocationID=783b699926d74209bcd780299907e986
+
+MainPID=0
+ActiveState=activating
+InvocationID=dbd6304fb4d546c69792cf73d8f25374
+
+MainPID=117
+ActiveState=active
+InvocationID=1111c8589ff045aaa29d16e22ca7a949

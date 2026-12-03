@@ -1,3 +1,7 @@
+## 2026-12-04 R240 firewall-only 冷启动与双向切换
+
+父项 #3/#6/#12。当前 ARM64 独占 Root 在 firewall-only 配置的登记发布前中断，dpkg 退出 1。同 Root 冷启保持 17 件原件与 Agent UDS，正式续配退出 0。旧 firewall-only 遗漏无站点文件时的已确认双栈模型。配对 Networking `64909a7`、Core `3014285b73` 和 native worker `4927ed1` 后，实装启动器产生两笔 APPLIED，原 17 件防火墙历史逐字节相符。换回完整 Networking 后原 Agent 进程、双栈标记 UDP、11 个 VLAN 字段及 265 件载荷通过。Agent 恰逢 Core 冷换版而提前启动时有六次自动重启，该常驻缺口继续内部待验。R240 正常停放并冷读 39 件，R208/R229/R190/R21 保留。完整 3/12。[R240](../20261201/firewall-provider-switch-r240/README.md)
+
 ## 2026-12-04 R239 Networking 维护期间 Agent 冷启动修复
 
 父项 #3/#12，关联 #6。Agent 4a2a099 正式 ARM64 包明确核证 Root 移除回执和当前启动证明。未审查缺失或追加 drop-in 仍拒绝。独占 Root 的真实直接 purge 中断后，同容器 PID 1 冷启 Agent 零自动重启可用，Core 继续受门禁；正式 purge 后 Agent 再启动与独立 Main 均可用。原包重装期间 Agent PID 和 InvocationID 相同，原 VLAN、265 件载荷及 15 件停机记录通过。R238、R229、R190、R21 保留，无新 VM。完整 3/12。[R239](../20261201/networking-agent-retention-r239/README.md)

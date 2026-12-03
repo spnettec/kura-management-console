@@ -1,0 +1,35 @@
+(Reading database ... 11583 files and directories currently installed.)
+Removing kura-networking (3.0.0~git20261203170443.d8c651b-226) ...
+Processing triggers for kura-core (6.0.0+api2~git20261203171603.9351c97-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Retained physical paths 17
+6c94b027931b2e4be7fe0c256b285eb389fd1d5fe03bf1ddd68d4b76f406ffdb  firewall-only.deb
+firewall-only.deb: OK
+Selecting previously unselected package kura-firewall-only.
+(Reading database ... 11528 files and directories currently installed.)
+Preparing to unpack firewall-only.deb ...
+2026-12-03T19:45:43+00:00 [kura-firewall-only preinst] kura-networking was removed seconds ago — apt Conflicts swap.
+Unpacking kura-firewall-only (3.0.0~git20261203194054.d8c651b-240) ...
+Processing triggers for kura-core (6.0.0+api2~git20261203171603.9351c97-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Networking deinstall ok config-files
+Firewall-only install ok unpacked
+Registry management-ui,deployment,wires
+The following packages have been unpacked but not yet configured.
+They must be configured using dpkg --configure or the configure
+menu option in dselect for them to work:
+ kura-firewall-only   Eclipse Kura Firewall add-on
+
+MainPID=0
+ActiveState=inactive
+InvocationID=26da955e87d6458da2bb187d0d28eb60
+
+MainPID=2736
+ActiveState=active
+InvocationID=03ec8b0489ac45d8abe8809210e1bf74
+
+MainPID=3536
+ActiveState=active
+InvocationID=0e3e7d1a7f88456495bd7bd6ec3e4951

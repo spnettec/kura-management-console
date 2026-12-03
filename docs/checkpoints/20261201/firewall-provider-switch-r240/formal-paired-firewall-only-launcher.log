@@ -1,0 +1,35 @@
+-P INPUT ACCEPT
+-P INPUT ACCEPT
+Dec 03 19:42:38 yofc-firewall-provider-switch-r240-20261204 firewall[4024]: 0 0
+Dec 03 19:46:17 yofc-firewall-provider-switch-r240-20261204 firewall[826]: 0 0
+Dec 03 19:53:09 yofc-firewall-provider-switch-r240-20261204 firewall[1977]: 0 0
+/var/lib/kura-legacy-firewall/rules/iptables: OK
+/var/lib/kura-legacy-firewall/rules/ip6tables: OK
+/var/lib/kura-legacy-firewall/publication/000d0625-bd4a-45ba-b941-ca28ce6ea6bd.intent: OK
+/var/lib/kura-legacy-firewall/publication/000d0625-bd4a-45ba-b941-ca28ce6ea6bd.result: OK
+/var/lib/kura-legacy-firewall/publication/0057166a-c03c-4ad9-b686-e6832588d2be.intent: OK
+/var/lib/kura-legacy-firewall/publication/0057166a-c03c-4ad9-b686-e6832588d2be.result: OK
+/var/lib/kura-legacy-firewall/publication/056fd24a-4f65-4446-9399-f5f687d289d5.intent: OK
+/var/lib/kura-legacy-firewall/publication/056fd24a-4f65-4446-9399-f5f687d289d5.result: OK
+/var/lib/kura-legacy-firewall/publication/1a546456-ca81-436b-928c-2a2bff98e67d.intent: OK
+/var/lib/kura-legacy-firewall/publication/1a546456-ca81-436b-928c-2a2bff98e67d.result: OK
+/var/lib/kura-legacy-firewall/publication/26ee65e8-a8ec-423e-b7b8-12893ff0706d.intent: OK
+/var/lib/kura-legacy-firewall/publication/26ee65e8-a8ec-423e-b7b8-12893ff0706d.result: OK
+/var/lib/kura-legacy-firewall/publication/32f79889-7cfc-4ede-afeb-1321d7292303.intent: OK
+/var/lib/kura-legacy-firewall/publication/32f79889-7cfc-4ede-afeb-1321d7292303.result: OK
+/var/lib/kura-legacy-firewall/publication/9c33f489-8e33-405d-acf7-ca5c267e2a3f.intent: OK
+/var/lib/kura-legacy-firewall/publication/9c33f489-8e33-405d-acf7-ca5c267e2a3f.result: OK
+/var/lib/kura-legacy-firewall/publication/d2b75677-6783-4137-bd47-4e4ccf0e6264.intent: OK
+/var/lib/kura-legacy-firewall/publication/d2b75677-6783-4137-bd47-4e4ccf0e6264.result: OK
+/var/lib/kura-legacy-firewall/boot-restore/e13a7b71-fd86-4068-88c8-5ac2f70b368b.json: OK
+ipv4 original confirmed 6921fc1b2432264cf73bff6b49ac133ecef53db8ef8a23784e1def20d23b82e2, boot operation afaac217-2a6b-4339-9e64-399284868628, outcome APPLIED
+ipv6 original confirmed d68498306a972f2b0b594b6214158455ec35842d7165cfaef218f6e7434d4476, boot operation 109e7c29-e9c3-40fa-8cd9-d71d26e0dd2d, outcome APPLIED
+Completed standalone launcher: a513e23e-d849-4cd5-8fa1-bc69d19b0b1d original root scope: 640f4cb25139acaae3e466426baeab05c8900002ebba0845e12008edb055ebd4
+-P INPUT DROP
+-A INPUT -j input-kura
+-P INPUT DROP
+5
+-P INPUT DROP
+-A INPUT -j input-kura
+-P INPUT DROP
+31

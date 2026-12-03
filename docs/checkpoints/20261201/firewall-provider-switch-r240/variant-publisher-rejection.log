@@ -1,0 +1,25 @@
+UNIT FILE                      STATE  PRESET
+kura-firewall-publish@.service static -
+kura-firewall-tables.service   static -
+kura-firewall-publish.socket   static -
+kura-firewall-tables.socket    static -
+
+4 unit files listed.
+  UNIT                                     LOAD      ACTIVE   SUB       DESCRIPTION
+  kura-firewall-tables.service             loaded    inactive dead      Check kernel firewall tables for Kura
+● kura-management-nm-firewall-boot.service not-found inactive dead      kura-management-nm-firewall-boot.service
+  kura-firewall-publish.socket             loaded    active   listening Kura firewall publication socket
+  kura-firewall-tables.socket              loaded    active   listening Kura kernel firewall table status socket
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+4 loaded units listed.
+To show all installed unit files use 'systemctl list-unit-files'.
+Dec 03 19:41:23.710118 yofc-firewall-provider-switch-r240-20261204 setpriv[3245]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 03 19:41:24.218099 yofc-firewall-provider-switch-r240-20261204 setpriv[3287]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 03 19:46:26.532852 yofc-firewall-provider-switch-r240-20261204 setpriv[1408]: Firewall publication failed: CONFLICT: managed rule 1 missing or out of order (ipv4/filter/INPUT)
+Dec 03 19:46:26.533273 yofc-firewall-provider-switch-r240-20261204 setpriv[1387]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 03 19:46:27.441469 yofc-firewall-provider-switch-r240-20261204 setpriv[1455]: Firewall publication failed: CONFLICT: managed rule 1 missing or out of order (ipv6/filter/INPUT)
+Dec 03 19:46:27.442369 yofc-firewall-provider-switch-r240-20261204 setpriv[1437]: Kura firewall publication refused: NO_FIREWALL_RESULT

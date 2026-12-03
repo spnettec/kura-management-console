@@ -1,0 +1,27 @@
+MainPID=2303
+NRestarts=6
+ExecMainStatus=0
+ActiveState=active
+SubState=running
+InvocationID=2c94e47fdc3d45ba8be19e8ff4bc5507
+
+MainPID=2800
+NRestarts=0
+ExecMainStatus=0
+ActiveState=active
+SubState=running
+InvocationID=ff8c9f6cc2db472cab164bd4c8b8365b
+/run/kura-native-peer/networking-removal.json 644 0 0
+/run/kura-management-agent-runtime/control.sock 660 996 995
+Dec 03 19:41:15 yofc-firewall-provider-switch-r240-20261204 yofc-management-agent[2736]: 2026-12-03T19:41:15.977599Z  INFO yofc_management_agent: agent local control ready socket=/run/kura-management-agent-runtime/control.sock
+Dec 03 19:42:36 yofc-firewall-provider-switch-r240-20261204 yofc-management-agent[2736]: 2026-12-03T19:42:36.209500Z  WARN yofc_management_agent::local: local control peer rejected error=unexpected end of file
+Dec 03 19:45:41 yofc-firewall-provider-switch-r240-20261204 yofc-management-agent[2736]: 2026-12-03T19:45:41.103714Z  WARN yofc_management_agent::local: local control peer rejected error=unexpected end of file
+Dec 03 19:45:59 yofc-firewall-provider-switch-r240-20261204 yofc-management-agent[398]: 2026-12-03T19:45:59.230840Z  INFO yofc_management_agent: agent local control ready socket=/run/kura-management-agent-runtime/control.sock
+Dec 03 19:46:00 yofc-firewall-provider-switch-r240-20261204 yofc-management-agent[398]: 2026-12-03T19:46:00.011232Z  WARN yofc_management_agent::local: local control peer rejected error=unexpected end of file
+Dec 03 19:52:50 yofc-firewall-provider-switch-r240-20261204 nsenter[164]: Native agent setup refused: Configured Core required for local peer authorization
+Dec 03 19:52:53 yofc-firewall-provider-switch-r240-20261204 nsenter[942]: Native agent setup refused: Configured Core required for local peer authorization
+Dec 03 19:52:57 yofc-firewall-provider-switch-r240-20261204 nsenter[950]: Native agent setup refused: Configured Core required for local peer authorization
+Dec 03 19:53:00 yofc-firewall-provider-switch-r240-20261204 nsenter[1317]: Native agent setup refused: Configured Core required for local peer authorization
+Dec 03 19:53:03 yofc-firewall-provider-switch-r240-20261204 nsenter[1749]: Native agent setup refused: Configured Core required for local peer authorization
+Dec 03 19:53:06 yofc-firewall-provider-switch-r240-20261204 nsenter[1839]: Native agent setup refused: Configured Core required for local peer authorization
+Dec 03 19:53:10 yofc-firewall-provider-switch-r240-20261204 yofc-management-agent[2303]: 2026-12-03T19:53:10.993852Z  INFO yofc_management_agent: agent local control ready socket=/run/kura-management-agent-runtime/control.sock

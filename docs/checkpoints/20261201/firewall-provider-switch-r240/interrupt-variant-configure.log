@@ -1,0 +1,29 @@
+Terminating only registry mv before syscall 276 dpkg 6101 mv 6194
+Installed dpkg exit 1
+Setting up kura-firewall-only (3.0.0~git20261203194054.d8c651b-240) ...
+/opt/eclipse/kura/libexec/addons/firewall/sibling_registry.sh: line 99:  6194 Killed                  mv -fT -- "${tmp}" "${registry}"
+dpkg: error processing package kura-firewall-only (--configure):
+ installed kura-firewall-only package post-installation script subprocess returned error exit status 137
+Errors were encountered while processing:
+ kura-firewall-only
+
+Retained physical paths 17
+Networking deinstall ok config-files
+Firewall-only install ok half-configured
+Registry management-ui,deployment,wires
+The following packages are only half configured, probably due to problems
+configuring them the first time.  The configuration should be retried using
+dpkg --configure <package> or the configure menu option in dselect:
+ kura-firewall-only   Eclipse Kura Firewall add-on
+
+MainPID=0
+ActiveState=inactive
+InvocationID=26da955e87d6458da2bb187d0d28eb60
+
+MainPID=2736
+ActiveState=active
+InvocationID=03ec8b0489ac45d8abe8809210e1bf74
+
+MainPID=3536
+ActiveState=active
+InvocationID=0e3e7d1a7f88456495bd7bd6ec3e4951
