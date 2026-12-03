@@ -1,0 +1,41 @@
+Job for kura-management-nm-firewall-boot.service failed because the control process exited with error code.
+See "systemctl status kura-management-nm-firewall-boot.service" and "journalctl -xeu kura-management-nm-firewall-boot.service" for details.
+Formal systemctl restore exit 1
+MainPID=0
+Result=exit-code
+ExecMainStartTimestampMonotonic=541106055157
+ExecMainStatus=1
+Id=kura-networking-shared-firewall-boot.service
+ActiveState=failed
+MainPID=0
+Result=exit-code
+ExecMainStartTimestampMonotonic=541106477654
+ExecMainStatus=1
+Id=kura-management-nm-firewall-boot.service
+ActiveState=failed
+MainPID=0
+Result=exec-condition
+ExecMainStartTimestampMonotonic=0
+ExecMainStatus=0
+Id=kura.service
+ActiveState=inactive
+MainPID=0
+Result=success
+ExecMainStartTimestampMonotonic=541071884489
+ExecMainStatus=0
+Id=NetworkManager.service
+ActiveState=inactive
+MainPID=285
+Result=success
+ExecMainStartTimestampMonotonic=541072893147
+ExecMainStatus=0
+Id=kura-management-agent-v2.service
+ActiveState=active
+Error: CONFLICT: Networking publication does not account for the entire original shared baseline
+Error: CONFLICT: independently restored shared firewall declarations differ from the original baseline
+{"state":"NO_RECORD"}
+original-networking-baseline exit 0
+{"schemaVersion":1,"state":"NO_RECORD"}
+original exit 0
+Error: CONFLICT: Core cold boot requires original firewall restore and rebind
+check-core exit 1

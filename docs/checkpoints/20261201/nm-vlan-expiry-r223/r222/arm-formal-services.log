@@ -1,0 +1,26 @@
+Baseline kernel boot 0a772a86-c508-404d-8e6a-5f2abbf021ce, namespace 5:4026532760, peer net:[4026532976]
+{"bootId":"0a772a86-c508-404d-8e6a-5f2abbf021ce","state":"ORIGINAL_EPOCH"}
+Created symlink '/etc/systemd/system/NetworkManager.service.wants/kura-management-nm-firewall-boot.service' → '/usr/lib/systemd/system/kura-management-nm-firewall-boot.service'.
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-management-nm-writer.socket' → '/usr/lib/systemd/system/kura-management-nm-writer.socket'.
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-management-nm-observer.socket' → '/usr/lib/systemd/system/kura-management-nm-observer.socket'.
+kura.service enabled
+NetworkManager.service enabled
+kura-management-agent-v2.service enabled
+kura-management-nm-firewall-boot.service enabled
+kura-management-nm-writer.socket enabled
+kura-management-nm-observer.socket enabled
+/var/lib/kura-management-nm-writer/nm-ownership/aa3a0396-8f5f-4a1e-be4f-e37e8fed8bd0.lease.json: OK
+/etc/kura/network-owner-agent: OK
+/etc/kura/firewall-owner-agent: OK
+/etc/kura-startup/nm-owner.jvm.args: OK
+/var/lib/kura-management-nm-writer/firewall/imported-confirmed.json: OK
+/etc/NetworkManager/system-connections/kura-y222lan-connection.nmconnection: OK
+/var/lib/kura-management-nm-writer/nm/history/a537f116-12c6-4e03-81da-c64dcb6537d3.journal.json: OK
+/var/lib/kura-management-nm-writer/nm/history/a537f116-12c6-4e03-81da-c64dcb6537d3.receipt.json: OK
+/var/lib/kura-management-nm-writer/nm/history/a537f116-12c6-4e03-81da-c64dcb6537d3.intent.json: OK
+/var/lib/kura-management-nm-writer/nm/history/a537f116-12c6-4e03-81da-c64dcb6537d3.checkpoint.intent.json: OK
+/var/lib/kura-management-nm-writer/nm/history/a537f116-12c6-4e03-81da-c64dcb6537d3.profile.intent.json: OK
+/var/lib/kura-management-nm-writer/nm/history/a537f116-12c6-4e03-81da-c64dcb6537d3.firewall.intent.json: OK
+/opt/eclipse/kura/user/snapshots/snapshot_0.xml: OK
+/opt/eclipse/kura/user/snapshots/snapshot_1796315159433.xml: OK
+/opt/eclipse/kura/user/snapshots/snapshot_1796315159955.xml: OK

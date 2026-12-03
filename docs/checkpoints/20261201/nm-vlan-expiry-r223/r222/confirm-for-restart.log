@@ -1,0 +1,50 @@
+source {'sourceDigest': '7a13ad321ea677c153b26e444e5cf59875065e6be7d814f771b240fdabc468b8'}
+prepare {'state': 'PREPARED', 'operationId': 'a537f116-12c6-4e03-81da-c64dcb6537d3', 'candidateDigest': '2ea1f46a3dceca37d75b611cdcea1e06eb5a88a78835f13aaf9686e33c87f0be'}
+apply {'state': 'WAIT_CONFIRM', 'operationId': 'a537f116-12c6-4e03-81da-c64dcb6537d3'}
+Own checkpoint ao 1 "/org/freedesktop/NetworkManager/Checkpoint/1" operation a537f116-12c6-4e03-81da-c64dcb6537d3
+/etc/machine-id: OK
+active
+active
+active
+GENERAL.CON-UUID:                       7b56336c-2e40-4cc3-b701-07a3ef65a643
+IP4.ADDRESS[1]:                         192.0.2.15/24
+IP6.ADDRESS[1]:                         fe80::2c24:55e3:5f7c:7456/64
+IP6.ADDRESS[2]:                         2001:db8:222::15/64
+3: y222lan@y222trunk: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether 72:69:7e:f4:85:eb brd ff:ff:ff:ff:ff:ff promiscuity 0 allmulti 0 minmtu 0 maxmtu 65535
+    vlan protocol 802.1Q id 222 <REORDER_HDR> addrgenmode none numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536
+3: y222lan    inet 192.0.2.15/24 brd 192.0.2.255 scope global noprefixroute y222lan\       valid_lft forever preferred_lft forever
+3: y222lan    inet6 2001:db8:222::15/64 scope global noprefixroute \       valid_lft forever preferred_lft forever
+Parent ifindex 2 VLAN 7b56336c-2e40-4cc3-b701-07a3ef65a643 peer net:[4026532976]
+802.1Q vid=222 IPv4 request src=192.0.2.15 dst=192.0.2.20
+802.1Q vid=222 IPv4 response src=192.0.2.20 dst=192.0.2.15
+server IPv4 source=192.0.2.15 sha256=d5ebba9a6038ce0a7235b7bc8cd3fc932a47e46f72cbe83e8e7941ebb1f20b10
+client IPv4 source=192.0.2.20 sha256=d5ebba9a6038ce0a7235b7bc8cd3fc932a47e46f72cbe83e8e7941ebb1f20b10
+802.1Q vid=222 IPv6 request src=2001:db8:222::15 dst=2001:db8:222::20
+802.1Q vid=222 IPv6 response src=2001:db8:222::20 dst=2001:db8:222::15
+server IPv6 source=2001:db8:222::15 sha256=3114919950018b1f5d66bcaee3d6d1a73ee8ad48a742da64b8784e78d5ee54fb
+client IPv6 source=2001:db8:222::20 sha256=3114919950018b1f5d66bcaee3d6d1a73ee8ad48a742da64b8784e78d5ee54fb
+confirm {'state': 'COMMITTED', 'operationId': 'a537f116-12c6-4e03-81da-c64dcb6537d3', 'action': 'confirmed'}
+/etc/machine-id: OK
+active
+active
+active
+GENERAL.CON-UUID:                       7b56336c-2e40-4cc3-b701-07a3ef65a643
+IP4.ADDRESS[1]:                         192.0.2.15/24
+IP6.ADDRESS[1]:                         fe80::2c24:55e3:5f7c:7456/64
+IP6.ADDRESS[2]:                         2001:db8:222::15/64
+3: y222lan@y222trunk: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether 72:69:7e:f4:85:eb brd ff:ff:ff:ff:ff:ff promiscuity 0 allmulti 0 minmtu 0 maxmtu 65535
+    vlan protocol 802.1Q id 222 <REORDER_HDR> addrgenmode none numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536
+3: y222lan    inet 192.0.2.15/24 brd 192.0.2.255 scope global noprefixroute y222lan\       valid_lft forever preferred_lft forever
+3: y222lan    inet6 2001:db8:222::15/64 scope global noprefixroute \       valid_lft forever preferred_lft forever
+Parent ifindex 2 VLAN 7b56336c-2e40-4cc3-b701-07a3ef65a643 peer net:[4026532976]
+802.1Q vid=222 IPv4 request src=192.0.2.15 dst=192.0.2.20
+802.1Q vid=222 IPv4 response src=192.0.2.20 dst=192.0.2.15
+server IPv4 source=192.0.2.15 sha256=d286935b84240662a03752d79ee68d14d1f787f16a283c5936e12e409be26c87
+client IPv4 source=192.0.2.20 sha256=d286935b84240662a03752d79ee68d14d1f787f16a283c5936e12e409be26c87
+802.1Q vid=222 IPv6 request src=2001:db8:222::15 dst=2001:db8:222::20
+802.1Q vid=222 IPv6 response src=2001:db8:222::20 dst=2001:db8:222::15
+server IPv6 source=2001:db8:222::15 sha256=f88aca0cc956d0caeff7522583df6dedd5df724c8468c97be9e16e73bea1212e
+client IPv6 source=2001:db8:222::20 sha256=f88aca0cc956d0caeff7522583df6dedd5df724c8468c97be9e16e73bea1212e
+archive {}

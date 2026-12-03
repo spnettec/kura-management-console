@@ -1,0 +1,74 @@
+source {'sourceDigest': '9887637660f16d0afda293722f3aee2c2c7dc424f18a160a2fa63588bfa4ee63'}
+prepare {'state': 'PREPARED', 'operationId': '9aa817a2-8b4c-43c4-8862-66551717d744', 'candidateDigest': '8b6b0ef04f5d77c7553a7c770c43910641e4e0b638a9c01666430f7490d1a6ad'}
+apply {'state': 'WAIT_CONFIRM', 'operationId': '9aa817a2-8b4c-43c4-8862-66551717d744'}
+Own checkpoint ao 1 "/org/freedesktop/NetworkManager/Checkpoint/1" operation 9aa817a2-8b4c-43c4-8862-66551717d744
+/etc/machine-id: OK
+active
+active
+active
+GENERAL.CON-UUID:                       c9dffc0a-52bb-4287-a0b1-3ee0f496682d
+IP4.ADDRESS[1]:                         192.0.2.17/24
+IP6.ADDRESS[1]:                         fe80::f44a:ed09:fb30:392/64
+IP6.ADDRESS[2]:                         2001:db8:223::17/64
+3: y223lan@y223trunk: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether e6:f4:f0:00:a1:31 brd ff:ff:ff:ff:ff:ff promiscuity 0 allmulti 0 minmtu 0 maxmtu 65535
+    vlan protocol 802.1Q id 223 <REORDER_HDR> addrgenmode none numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536
+3: y223lan    inet 192.0.2.17/24 brd 192.0.2.255 scope global noprefixroute y223lan\       valid_lft forever preferred_lft forever
+3: y223lan    inet6 2001:db8:223::17/64 scope global noprefixroute \       valid_lft forever preferred_lft forever
+Parent ifindex 2 VLAN c9dffc0a-52bb-4287-a0b1-3ee0f496682d peer net:[4026533078]
+802.1Q vid=223 IPv4 request src=192.0.2.17 dst=192.0.2.20
+802.1Q vid=223 IPv4 response src=192.0.2.20 dst=192.0.2.17
+server IPv4 source=192.0.2.17 sha256=931bcfa558ac2f5caccce908a7759a1f8796ce3aed8188d28f60204854fd96c4
+client IPv4 source=192.0.2.20 sha256=931bcfa558ac2f5caccce908a7759a1f8796ce3aed8188d28f60204854fd96c4
+802.1Q vid=223 IPv6 request src=2001:db8:223::17 dst=2001:db8:223::20
+server IPv6 source=2001:db8:223::17 sha256=6a2363a9703f858282b43df76040ebfb5e8b0d3e58c376555fcd0daf7f4da8bf
+client IPv6 source=2001:db8:223::20 sha256=6a2363a9703f858282b43df76040ebfb5e8b0d3e58c376555fcd0daf7f4da8bf
+802.1Q vid=223 IPv6 response src=2001:db8:223::20 dst=2001:db8:223::17
+Wrong original transaction rejected, same checkpoint retained
+NetworkManager released checkpoint before any recovery call, wait=40.04s
+/etc/machine-id: OK
+active
+active
+active
+GENERAL.CON-UUID:                       c9dffc0a-52bb-4287-a0b1-3ee0f496682d
+IP4.ADDRESS[1]:                         192.0.2.10/24
+IP6.ADDRESS[1]:                         fe80::f44a:ed09:fb30:392/64
+IP6.ADDRESS[2]:                         2001:db8:223::10/64
+3: y223lan@y223trunk: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether e6:f4:f0:00:a1:31 brd ff:ff:ff:ff:ff:ff promiscuity 0 allmulti 0 minmtu 0 maxmtu 65535
+    vlan protocol 802.1Q id 223 <REORDER_HDR> addrgenmode none numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536
+3: y223lan    inet 192.0.2.10/24 brd 192.0.2.255 scope global noprefixroute y223lan\       valid_lft forever preferred_lft forever
+3: y223lan    inet6 2001:db8:223::10/64 scope global noprefixroute \       valid_lft forever preferred_lft forever
+Parent ifindex 2 VLAN c9dffc0a-52bb-4287-a0b1-3ee0f496682d peer net:[4026533078]
+802.1Q vid=223 IPv4 request src=192.0.2.10 dst=192.0.2.20
+802.1Q vid=223 IPv4 response src=192.0.2.20 dst=192.0.2.10
+server IPv4 source=192.0.2.10 sha256=6488c90e37e46d08d7c95e3bde51241f0ec6bdb3c7b4d68c2f0d7e9cc6f76094
+client IPv4 source=192.0.2.20 sha256=6488c90e37e46d08d7c95e3bde51241f0ec6bdb3c7b4d68c2f0d7e9cc6f76094
+802.1Q vid=223 IPv6 request src=2001:db8:223::10 dst=2001:db8:223::20
+802.1Q vid=223 IPv6 response src=2001:db8:223::20 dst=2001:db8:223::10
+server IPv6 source=2001:db8:223::10 sha256=b709f217492e32196c3c9692caeaff247057fbff4d6234df34cf0aa8c4843424
+client IPv6 source=2001:db8:223::20 sha256=b709f217492e32196c3c9692caeaff247057fbff4d6234df34cf0aa8c4843424
+recover {'state': 'ROLLED_BACK', 'action': 'expired-rollback'}
+/etc/machine-id: OK
+active
+active
+active
+GENERAL.CON-UUID:                       c9dffc0a-52bb-4287-a0b1-3ee0f496682d
+IP4.ADDRESS[1]:                         192.0.2.10/24
+IP6.ADDRESS[1]:                         fe80::f44a:ed09:fb30:392/64
+IP6.ADDRESS[2]:                         2001:db8:223::10/64
+3: y223lan@y223trunk: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether e6:f4:f0:00:a1:31 brd ff:ff:ff:ff:ff:ff promiscuity 0 allmulti 0 minmtu 0 maxmtu 65535
+    vlan protocol 802.1Q id 223 <REORDER_HDR> addrgenmode none numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536
+3: y223lan    inet 192.0.2.10/24 brd 192.0.2.255 scope global noprefixroute y223lan\       valid_lft forever preferred_lft forever
+3: y223lan    inet6 2001:db8:223::10/64 scope global noprefixroute \       valid_lft forever preferred_lft forever
+Parent ifindex 2 VLAN c9dffc0a-52bb-4287-a0b1-3ee0f496682d peer net:[4026533078]
+802.1Q vid=223 IPv4 request src=192.0.2.10 dst=192.0.2.20
+server IPv4 source=192.0.2.10 sha256=386a1d111d93503e960f58ff2053d4db0baebd4436ae5c7f8754a97e3c8587c5
+802.1Q vid=223 IPv4 response src=192.0.2.20 dst=192.0.2.10
+client IPv4 source=192.0.2.20 sha256=386a1d111d93503e960f58ff2053d4db0baebd4436ae5c7f8754a97e3c8587c5
+802.1Q vid=223 IPv6 request src=2001:db8:223::10 dst=2001:db8:223::20
+802.1Q vid=223 IPv6 response src=2001:db8:223::20 dst=2001:db8:223::10
+server IPv6 source=2001:db8:223::10 sha256=5770a1785432a0acb3424d6d9e163b67066faed5be3e2f644507d9090ce5b0dd
+client IPv6 source=2001:db8:223::20 sha256=5770a1785432a0acb3424d6d9e163b67066faed5be3e2f644507d9090ce5b0dd
+archive {}

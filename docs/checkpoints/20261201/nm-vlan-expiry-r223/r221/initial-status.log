@@ -1,0 +1,64 @@
+/etc/machine-id: OK
+Root 1048610:13034766, Linux boot 0a772a86-c508-404d-8e6a-5f2abbf021ce, netns net:[4026532760], cgroup 0::/init.scope
+5:4026532760
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP>
+MainPID=0
+Result=exec-condition
+ExecMainStatus=0
+Id=kura.service
+ActiveState=inactive
+SubState=dead
+UnitFileState=enabled
+MainPID=120
+Result=success
+ExecMainStatus=0
+Id=NetworkManager.service
+ActiveState=active
+SubState=running
+UnitFileState=enabled
+MainPID=285
+Result=success
+ExecMainStatus=0
+Id=kura-management-agent-v2.service
+ActiveState=active
+SubState=running
+UnitFileState=enabled
+MainPID=0
+Result=success
+ExecMainStatus=0
+Id=kura-management-nm-firewall-boot.service
+ActiveState=inactive
+SubState=dead
+UnitFileState=disabled
+MainPID=0
+Result=success
+ExecMainStatus=0
+Id=kura-networking-shared-firewall-boot.service
+ActiveState=inactive
+SubState=dead
+UnitFileState=static
+Result=success
+Id=kura-management-nm-observer.socket
+ActiveState=inactive
+SubState=dead
+UnitFileState=disabled
+Result=success
+Id=kura-management-nm-writer.socket
+ActiveState=inactive
+SubState=dead
+UnitFileState=disabled
+Kura su PAM policy check-installed accepted.
+[gen_config_ini] duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+Kura su PAM policy check-installed accepted.
+[gen_config_ini] duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+{"bootId":"0a772a86-c508-404d-8e6a-5f2abbf021ce","state":"ORIGINAL_EPOCH"}
+Kura su PAM policy check-installed accepted.
+[gen_config_ini] duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+{"bootId":"0a772a86-c508-404d-8e6a-5f2abbf021ce","state":"ORIGINAL_EPOCH"}
+Kura su PAM policy check-installed accepted.
+[gen_config_ini] duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+{"bootId":"0a772a86-c508-404d-8e6a-5f2abbf021ce","state":"ORIGINAL_EPOCH"}
+Kura su PAM policy check-installed accepted.
+[gen_config_ini] duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+Error: CONFLICT: Core cold boot requires original firewall restore and rebind
+Core native NM startup refused: Command '['/usr/bin/setpriv', '--regid=kura-management', '--clear-groups', '--bounding-set=-all', '--inh-caps=-all', '--ambient-caps=-all', '--no-new-privs', PosixPath('/usr/bin/yofc-management-agent'), 'native-nm-firewall-boot', 'check-core']' returned non-zero exit status 1.

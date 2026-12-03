@@ -1,0 +1,22 @@
+/etc/machine-id: OK
+active
+active
+active
+GENERAL.CON-UUID:                       c9dffc0a-52bb-4287-a0b1-3ee0f496682d
+IP4.ADDRESS[1]:                         192.0.2.10/24
+IP6.ADDRESS[1]:                         fe80::f44a:ed09:fb30:392/64
+IP6.ADDRESS[2]:                         2001:db8:223::10/64
+3: y223lan@y223trunk: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether e6:f4:f0:00:a1:31 brd ff:ff:ff:ff:ff:ff promiscuity 0 allmulti 0 minmtu 0 maxmtu 65535
+    vlan protocol 802.1Q id 223 <REORDER_HDR> addrgenmode none numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536
+3: y223lan    inet 192.0.2.10/24 brd 192.0.2.255 scope global noprefixroute y223lan\       valid_lft forever preferred_lft forever
+3: y223lan    inet6 2001:db8:223::10/64 scope global noprefixroute \       valid_lft forever preferred_lft forever
+Parent ifindex 2 VLAN c9dffc0a-52bb-4287-a0b1-3ee0f496682d peer net:[4026533078]
+802.1Q vid=223 IPv4 request src=192.0.2.10 dst=192.0.2.20
+802.1Q vid=223 IPv4 response src=192.0.2.20 dst=192.0.2.10
+server IPv4 source=192.0.2.10 sha256=f63a4d311e6d05611572a08f1a7d4ee7d99f9812197e8adab91c5c2c1d12142d
+client IPv4 source=192.0.2.20 sha256=f63a4d311e6d05611572a08f1a7d4ee7d99f9812197e8adab91c5c2c1d12142d
+802.1Q vid=223 IPv6 request src=2001:db8:223::10 dst=2001:db8:223::20
+802.1Q vid=223 IPv6 response src=2001:db8:223::20 dst=2001:db8:223::10
+server IPv6 source=2001:db8:223::10 sha256=1d541250cf225f6ee000b0022e8cfdd1a98c7ce9c4cd416cf5f3e58b7c655dc7
+client IPv6 source=2001:db8:223::20 sha256=1d541250cf225f6ee000b0022e8cfdd1a98c7ce9c4cd416cf5f3e58b7c655dc7

@@ -1,3 +1,7 @@
+## 2026-12-04 R221–R223 受托 VLAN 到期恢复与冷启动门禁缺陷
+
+父项 #5、#6，关联 #3。R221 沿 R220 原 Root 实测正式恢复拒绝缺失的夹具外方回环规则，原 25 份证据保持。独立 R222 的正式 VLAN 确认通过，实际冷启动证实文件物理设备号变化会挡住恢复，也捕获了网络命名空间 inode 被复用时 Core 在空防火墙下接受 `ORIGINAL_EPOCH` 的门禁缺陷。该 Main 已停机，原回执保留。独立 R223 的 NetworkManager 检查点自然到期，先恢复两族地址和实际 VLAN UDP，再按原号 `ROLLED_BACK / expired-rollback` 结算归档，16 件证据停机冷读匹配。R190、R21 保留，未增 VM，完整 3/12。[R221–R223](../20261201/nm-vlan-expiry-r223/README.md)
+
 ## 2026-12-04 R220 非 root Agent 的正式 VLAN 写入、确认和冷恢复
 
 父项 #5、#6，关联 #3。原接管已完成，旧 Agent 候选编译仅准入 Ethernet，导致对原 VLAN 的双栈提案返回 `UNSUPPORTED`，无事务、意图或检查点。Agent `df4e8f3` 增加受管持久 VLAN 的 IP 候选，保持原 VLAN 组和受托约束。同 Root 原材料维护配对换版，两笔真实 broker 操作分别回滚与确认，双栈 UDP 及 VLAN 220 标签通过。冷重建 VLAN 设备后原 profile、确认地址、回执、旧快照和持久在线 Agent 核证，停机冷读 25 件原证据。R190、R21 保留，未增 VM，完整 3/12。[R220](../20261201/nm-broker-vlan-r220/README.md)

@@ -1,0 +1,42 @@
+Root saved 1048610:13060500 current 1048696:13060500
+Writer root 1048696:13062972
+Kernel boot saved 0a772a86-c508-404d-8e6a-5f2abbf021ce current 0a772a86-c508-404d-8e6a-5f2abbf021ce
+Net namespace saved 5:4026532760 current 5:4026532979
+/etc/machine-id: OK
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP>
+MainPID=0
+Result=exit-code
+ExecMainStatus=1
+Id=kura-networking-shared-firewall-boot.service
+ActiveState=failed
+MainPID=0
+Result=exit-code
+ExecMainStatus=1
+Id=kura-management-nm-firewall-boot.service
+ActiveState=failed
+MainPID=0
+Result=exec-condition
+ExecMainStatus=0
+Id=kura.service
+ActiveState=inactive
+MainPID=150
+Result=success
+ExecMainStatus=0
+Id=NetworkManager.service
+ActiveState=active
+MainPID=299
+Result=success
+ExecMainStatus=0
+Id=kura-management-agent-v2.service
+ActiveState=active
+Kura su PAM policy check-installed accepted.
+[gen_config_ini] duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+Kura su PAM policy check-installed accepted.
+[gen_config_ini] duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+{"bootId":"0a772a86-c508-404d-8e6a-5f2abbf021ce","state":"ORIGINAL_EPOCH"}
+Kura su PAM policy check-installed accepted.
+[gen_config_ini] duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+Error: CONFLICT: original initialized policy is missing or changed
+Error: CONFLICT: original initialized policy is missing or changed
+Error: CONFLICT: original initialized policy is missing or changed
+Core native NM startup refused: Command '['/usr/bin/setpriv', '--regid=kura-management', '--clear-groups', '--bounding-set=-all', '--inh-caps=-all', '--ambient-caps=-all', '--no-new-privs', PosixPath('/usr/bin/yofc-management-agent'), 'native-nm-firewall-boot', 'check-core']' returned non-zero exit status 1.
