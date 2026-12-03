@@ -1,0 +1,11 @@
+-A postrouting-kura-ipf -s 192.0.2.10/32 -d 198.51.100.20/32 -o y219wan -p udp -j MASQUERADE
+-N forward-kura-ipf
+-A forward-kura-ipf -s 192.0.2.10/32 -d 198.51.100.20/32 -i y219lan -o y219wan -p udp -m udp -j ACCEPT
+-A forward-kura-ipf -s 198.51.100.20/32 -i y219wan -o y219lan -p udp -m state --state RELATED,ESTABLISHED -j ACCEPT
+-A forward-kura-ipf -j RETURN
+-A postrouting-kura-ipf -s 2001:db8:219:1::10/128 -d 2001:db8:219:2::20/128 -o y219wan -p udp -j MASQUERADE
+-N forward-kura-ipf
+-A forward-kura-ipf -s 2001:db8:219:1::10/128 -d 2001:db8:219:2::20/128 -i y219lan -o y219wan -p udp -m udp -j ACCEPT
+-A forward-kura-ipf -s 2001:db8:219:2::20/128 -i y219wan -o y219lan -p udp -m state --state RELATED,ESTABLISHED -j ACCEPT
+-A forward-kura-ipf -j RETURN
+Error: invalid extra argument 'y219wan'.

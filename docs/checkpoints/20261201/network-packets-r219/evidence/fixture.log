@@ -1,0 +1,13 @@
+Running as unit: r219-udev.service; invocation ID: dc6394cb6d7146bfa4d02b0c875cbc23
+/sys/devices/virtual/net/y219lan
+settle /sys/devices/virtual/net/y219lan
+/sys/devices/virtual/net/y219wan
+settle /sys/devices/virtual/net/y219wan
+r219-lan net:[4026532976]
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+client@if2       UP             192.0.2.10/24 2001:db8:219:1::10/64 fe80::583b:36ff:fead:f14/64
+r219-wan net:[4026533185]
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+server@if3       UP             198.51.100.20/24 2001:db8:219:2::20/64 fe80::78c8:dcff:fe76:3e40/64
+Result=success
+ExecMainStatus=0

@@ -1,0 +1,31 @@
+/etc/machine-id: OK
+# Warning: table ip nat is managed by iptables-nft, do not touch!
+# Warning: table ip6 nat is managed by iptables-nft, do not touch!
+MainPID=4106
+InvocationID=2bc0abde257a4c7cbd4cc50e231fcbc9
+
+MainPID=3510
+InvocationID=c8c1f0c316ca45f096e3e1f534350e2e
+2: client@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1280 qdisc noqueue state UP mode DEFAULT group default qlen 1000\    link/ether 5a:3b:36:ad:0f:14 brd ff:ff:ff:ff:ff:ff link-netnsid 0
+y219lan ifindex 2 -> 4
+2: server@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1280 qdisc noqueue state UP mode DEFAULT group default qlen 1000\    link/ether 7a:c8:dc:76:3e:40 brd ff:ff:ff:ff:ff:ff link-netnsid 0
+y219wan ifindex 3 -> 5
+/sys/devices/virtual/net/y219lan
+settle /sys/devices/virtual/net/y219lan
+/sys/devices/virtual/net/y219wan
+settle /sys/devices/virtual/net/y219wan
+y219lan retained NM UUID c0931415-ac03-4681-aafb-47464ff5d625
+y219wan retained NM UUID 0aa71f0d-1d4e-4177-bfd5-df2258cc842e
+# Warning: table ip nat is managed by iptables-nft, do not touch!
+# Warning: table ip6 nat is managed by iptables-nft, do not touch!
+ip old handle and current handle
+old-ip-nat:		oifname "y219wan" meta l4proto udp ip saddr 192.0.2.10 ip daddr 198.51.100.20 masquerade # handle 26
+cold-ip-nat:		oifname "y219wan" meta l4proto udp ip saddr 192.0.2.10 ip daddr 198.51.100.20 masquerade # handle 26
+ip6 old handle and current handle
+old-ip6-nat:		oifname "y219wan" meta l4proto udp ip6 saddr 2001:db8:219:1::10 ip6 daddr 2001:db8:219:2::20 masquerade # handle 26
+cold-ip6-nat:		oifname "y219wan" meta l4proto udp ip6 saddr 2001:db8:219:1::10 ip6 daddr 2001:db8:219:2::20 masquerade # handle 26
+MainPID=6366
+InvocationID=ff4952d2db314555b54eb8c16f6e0efe
+
+MainPID=5975
+InvocationID=aaa11f9b35f24e5e9e9b8cafcfd889a4

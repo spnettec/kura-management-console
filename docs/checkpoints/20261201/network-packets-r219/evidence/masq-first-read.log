@@ -1,0 +1,8 @@
+Chain postrouting-kura-ipf (1 references)
+    pkts      bytes target     prot opt in     out     source               destination
+       0        0 MASQUERADE  udp  --  *      y219wan  192.0.2.10           198.51.100.20
+       0        0 RETURN     all  --  *      *       0.0.0.0/0            0.0.0.0/0
+Chain postrouting-kura-ipf (1 references)
+    pkts      bytes target     prot opt in     out     source               destination
+       0        0 MASQUERADE  udp  --  *      y219wan  2001:db8:219:1::10   2001:db8:219:2::20
+       0        0 RETURN     all  --  *      *       ::/0                 ::/0

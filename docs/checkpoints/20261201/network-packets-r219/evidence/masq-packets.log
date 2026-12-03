@@ -1,0 +1,27 @@
+/etc/machine-id: OK
+active
+active
+active
+r219-lan net:[4026532976]
+r219-wan net:[4026533185]
+UDP IPv4 return 198.51.100.20 size=96 sha256=8938203b60c095bc5669e17e0124eeae85c2c6ec7095690b0c2d01e0a681d9a3
+UDP IPv4 return 198.51.100.20 size=2440 sha256=ba8e3e366691e6a079c2dd88f14cbf128feb8b9b78c352549434bf6f253e60b3
+UDP IPv6 return 2001:db8:219:2::20 size=96 sha256=6ae570cd6779105db4b256b25809e3418f97c0f4ef905f539992faa58a52f37b
+UDP IPv6 return 2001:db8:219:2::20 size=2440 sha256=15a4392d4cb8280f73ebfc33dd88e9cf64683dcc2a8cdaa5a511c1d20294f353
+UDP IPv4 source 198.51.100.1 size=96 sha256=8938203b60c095bc5669e17e0124eeae85c2c6ec7095690b0c2d01e0a681d9a3
+UDP IPv4 source 198.51.100.1 size=2440 sha256=ba8e3e366691e6a079c2dd88f14cbf128feb8b9b78c352549434bf6f253e60b3
+UDP IPv6 source 2001:db8:219:2::1 size=96 sha256=6ae570cd6779105db4b256b25809e3418f97c0f4ef905f539992faa58a52f37b
+UDP IPv6 source 2001:db8:219:2::1 size=2440 sha256=15a4392d4cb8280f73ebfc33dd88e9cf64683dcc2a8cdaa5a511c1d20294f353
+client IPv4 src=192.0.2.10 dst=198.51.100.20 id=61145 offset=0 more=1 length=1276
+client IPv6 src=2001:db8:219:1::10 dst=2001:db8:219:2::20 id=1403730346 offset=0 more=1 length=1280
+Traceback (most recent call last):
+  File "/srv/yofc-r219/fragment-proof.py", line 64, in <module>
+    assert all(complete(family) for family in (4,6)), (interface,received)
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('client', {(4, '192.0.2.10', '198.51.100.20', 61145): {0: (True, 1276)}, (6, '2001:db8:219:1::10', '2001:db8:219:2::20', 1403730346): {0: (True, 1280)}})
+server IPv4 src=198.51.100.1 dst=198.51.100.20 id=61145 offset=0 more=1 length=1276
+server IPv4 src=198.51.100.1 dst=198.51.100.20 id=61145 offset=1256 more=0 length=1212
+server IPv6 src=2001:db8:219:2::1 dst=2001:db8:219:2::20 id=2685697457 offset=0 more=1 length=1280
+server IPv6 src=2001:db8:219:2::1 dst=2001:db8:219:2::20 id=2685697457 offset=1232 more=0 length=1264
+r219-lan {'IPv4.FragCreates': 2, 'IPv4.FragOKs': 1, 'IPv4.ReasmOKs': 1, 'IPv6.FragCreates': 2, 'IPv6.FragOKs': 1, 'IPv6.ReasmOKs': 1}
+r219-wan {'IPv4.FragCreates': 2, 'IPv4.FragOKs': 1, 'IPv4.ReasmOKs': 1, 'IPv6.FragCreates': 2, 'IPv6.FragOKs': 1, 'IPv6.ReasmOKs': 1}

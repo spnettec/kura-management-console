@@ -1,0 +1,27 @@
+/etc/machine-id: OK
+active
+active
+active
+r219-lan net:[4026532976]
+r219-wan net:[4026533185]
+UDP IPv4 return 198.51.100.20 size=96 sha256=65400e27fafd5fddd002fcf1f39e756ad8805b1fd6077425c56b0509bb53db0d
+UDP IPv4 return 198.51.100.20 size=2440 sha256=e7d9011d76db288c8ebd3c1ac70737615c69b78dab9e389cddadddef232db6a3
+UDP IPv6 return 2001:db8:219:2::20 size=96 sha256=d922b55b0fec570595772dfb97b69357db2a244066a77ae9f913ee320b381e22
+UDP IPv6 return 2001:db8:219:2::20 size=2440 sha256=aa903c6d00cfb85b4e69f22dc7c1908a3616c68f4b6988467df8ecc3de7219ad
+UDP IPv4 source 192.0.2.10 size=96 sha256=65400e27fafd5fddd002fcf1f39e756ad8805b1fd6077425c56b0509bb53db0d
+UDP IPv4 source 192.0.2.10 size=2440 sha256=e7d9011d76db288c8ebd3c1ac70737615c69b78dab9e389cddadddef232db6a3
+UDP IPv6 source 2001:db8:219:1::10 size=96 sha256=d922b55b0fec570595772dfb97b69357db2a244066a77ae9f913ee320b381e22
+UDP IPv6 source 2001:db8:219:1::10 size=2440 sha256=aa903c6d00cfb85b4e69f22dc7c1908a3616c68f4b6988467df8ecc3de7219ad
+client IPv4 src=192.0.2.10 dst=198.51.100.20 id=51671 offset=0 more=1 length=1276
+client IPv4 src=192.0.2.10 dst=198.51.100.20 id=51671 offset=1256 more=0 length=1212
+client IPv6 src=2001:db8:219:1::10 dst=2001:db8:219:2::20 id=1364370279 offset=1232 more=0 length=1264
+client IPv6 src=2001:db8:219:1::10 dst=2001:db8:219:2::20 id=4105443864 offset=0 more=1 length=1280
+Traceback (most recent call last):
+  File "/srv/yofc-r219/fragment-proof.py", line 58, in <module>
+    assert all(complete(family) for family in (4,6)), (interface,received)
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('client', {(4, '192.0.2.10', '198.51.100.20', 51671): {0: (True, 1276), 1256: (False, 1212)}, (6, '2001:db8:219:1::10', '2001:db8:219:2::20', 4105443864): {0: (True, 1280)}, (6, '2001:db8:219:1::10', '2001:db8:219:2::20', 1364370279): {1232: (False, 1264)}})
+server IPv4 src=192.0.2.10 dst=198.51.100.20 id=51671 offset=0 more=1 length=1276
+server IPv4 src=192.0.2.10 dst=198.51.100.20 id=51671 offset=1256 more=0 length=1212
+server IPv6 src=2001:db8:219:1::10 dst=2001:db8:219:2::20 id=1364370279 offset=0 more=1 length=1280
+server IPv6 src=2001:db8:219:1::10 dst=2001:db8:219:2::20 id=1364370279 offset=1232 more=0 length=1264

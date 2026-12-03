@@ -1,0 +1,37 @@
+/etc/machine-id: OK
+active
+active
+active
+r219-lan net:[4026532976]
+r219-wan net:[4026533185]
+UDP IPv4 return 198.51.100.20 size=96 sha256=a48337191a2bf7657b3b37218aa80317d51c67c03e159d2706e5074f50d7d52a
+UDP IPv4 return 198.51.100.20 size=2440 sha256=dce96e931418caafbc217a62ecae73836879cb3671d1a58054aab6fd40ebe5eb
+Traceback (most recent call last):
+  File "/srv/yofc-r219/udp-proof.py", line 37, in <module>
+    reply,peer=client.recvfrom(4096)
+               ~~~~~~~~~~~~~~~^^^^^^
+TimeoutError: timed out
+UDP IPv4 source 198.51.100.1 size=96 sha256=a48337191a2bf7657b3b37218aa80317d51c67c03e159d2706e5074f50d7d52a
+UDP IPv4 source 198.51.100.1 size=2440 sha256=dce96e931418caafbc217a62ecae73836879cb3671d1a58054aab6fd40ebe5eb
+Traceback (most recent call last):
+  File "/srv/yofc-r219/udp-proof.py", line 49, in <module>
+    assert events,pending
+           ^^^^^^
+AssertionError: {(1, 96), (1, 2440)}
+client IPv4 src=192.0.2.10 dst=198.51.100.20 id=57615 offset=0 more=1 length=1276
+Traceback (most recent call last):
+  File "/srv/yofc-r219/fragment-proof.py", line 62, in <module>
+    assert all(complete(family) for family in (4,6)), (interface,received)
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('client', {(4, '192.0.2.10', '198.51.100.20', 57615): {0: (True, 1276)}})
+server IPv4 src=198.51.100.1 dst=198.51.100.20 id=57615 offset=0 more=1 length=1276
+server IPv4 src=198.51.100.1 dst=198.51.100.20 id=57615 offset=1256 more=0 length=1212
+Traceback (most recent call last):
+  File "/srv/yofc-r219/fragment-proof.py", line 62, in <module>
+    assert all(complete(family) for family in (4,6)), (interface,received)
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('server', {(4, '198.51.100.1', '198.51.100.20', 57615): {0: (True, 1276), 1256: (False, 1212)}})
+r219-lan {'IPv4.FragCreates': 2, 'IPv4.FragOKs': 1, 'IPv4.ReasmOKs': 1, 'IPv6.FragCreates': 0, 'IPv6.FragOKs': 0, 'IPv6.ReasmOKs': 0}
+Traceback (most recent call last):
+  File "<stdin>", line 13, in <module>
+AssertionError

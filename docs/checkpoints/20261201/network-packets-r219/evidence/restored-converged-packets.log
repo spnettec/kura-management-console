@@ -1,0 +1,22 @@
+/etc/machine-id: OK
+active
+active
+active
+r219-lan net:[4026532976]
+r219-wan net:[4026533185]
+UDP IPv4 return 198.51.100.20 size=96 sha256=f15bcf6a008d4708dffd82faef326d8d9942dbb76279cc547b85df2571274299
+UDP IPv4 return 198.51.100.20 size=2440 sha256=3c761ac5b0030909e18a3e37ef0dd5ec7a1f45b23687b3a44fc0d8c3439ebfc7
+UDP IPv6 return 2001:db8:219:2::20 size=96 sha256=378397ebd8b94ea87e0b9bb8b572f428204df82592a1fb9863a68cf9ad3f6011
+UDP IPv6 return 2001:db8:219:2::20 size=2440 sha256=353417a1051e5426d3bb57a58d9726a840b6bd34326e3924180a2e75e6e33bbb
+UDP IPv4 source 198.51.100.1 size=96 sha256=f15bcf6a008d4708dffd82faef326d8d9942dbb76279cc547b85df2571274299
+UDP IPv4 source 198.51.100.1 size=2440 sha256=3c761ac5b0030909e18a3e37ef0dd5ec7a1f45b23687b3a44fc0d8c3439ebfc7
+UDP IPv6 source 2001:db8:219:2::1 size=96 sha256=378397ebd8b94ea87e0b9bb8b572f428204df82592a1fb9863a68cf9ad3f6011
+UDP IPv6 source 2001:db8:219:2::1 size=2440 sha256=353417a1051e5426d3bb57a58d9726a840b6bd34326e3924180a2e75e6e33bbb
+client IPv4 src=192.0.2.10 dst=198.51.100.20 id=33892 offset=0 more=1 length=1276
+client IPv6 src=2001:db8:219:1::10 dst=2001:db8:219:2::20 id=1283226309 offset=0 more=1 length=1280
+server IPv4 src=198.51.100.1 dst=198.51.100.20 id=33892 offset=0 more=1 length=1276
+server IPv4 src=198.51.100.1 dst=198.51.100.20 id=33892 offset=1256 more=0 length=1212
+server IPv6 src=2001:db8:219:2::1 dst=2001:db8:219:2::20 id=2074155420 offset=0 more=1 length=1280
+server IPv6 src=2001:db8:219:2::1 dst=2001:db8:219:2::20 id=2074155420 offset=1232 more=0 length=1264
+r219-lan {'IPv4.FragCreates': 2, 'IPv4.FragOKs': 1, 'IPv4.ReasmOKs': 1, 'IPv6.FragCreates': 2, 'IPv6.FragOKs': 1, 'IPv6.ReasmOKs': 1}
+r219-wan {'IPv4.FragCreates': 2, 'IPv4.FragOKs': 1, 'IPv4.ReasmOKs': 1, 'IPv6.FragCreates': 2, 'IPv6.FragOKs': 1, 'IPv6.ReasmOKs': 1}

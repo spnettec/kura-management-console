@@ -1,0 +1,11 @@
+-N forward-kura-ipf
+-A forward-kura-ipf -j RETURN
+-N postrouting-kura-ipf
+-A postrouting-kura-ipf -j RETURN
+-N forward-kura-ipf
+-A forward-kura-ipf -j RETURN
+-N postrouting-kura-ipf
+-A postrouting-kura-ipf -j RETURN
+Client submitted a fresh UDP datagram to 198.51.100.20
+Client submitted a fresh UDP datagram to 2001:db8:219:2::20
+Fresh IPv4 and IPv6 UDP flows absent at the listening WAN peer

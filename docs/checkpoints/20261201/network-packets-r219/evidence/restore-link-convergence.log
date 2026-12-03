@@ -1,0 +1,33 @@
+Dec 03 15:39:02 yofc-network-packets-r219-20261203 NetworkManager[3510]: <info>  [1796312342.5171] device (y219lan): Activation: successful, device activated.
+Dec 03 15:39:02 yofc-network-packets-r219-20261203 NetworkManager[3510]: <info>  [1796312342.5696] device (y219wan): Activation: successful, device activated.
+Dec 03 15:42:24 yofc-network-packets-r219-20261203 NetworkManager[5975]: <info>  [1796312544.5929] device (y219wan): Activation: successful, device activated.
+Dec 03 15:42:24 yofc-network-packets-r219-20261203 NetworkManager[5975]: <info>  [1796312544.6072] device (y219lan): Activation: successful, device activated.
+Dec 03 15:42:37 yofc-network-packets-r219-20261203 NetworkManager[5975]: <info>  [1796312557.2218] device (y219lan): state change: activated -> deactivating (reason 'new-activation', managed-type: 'full')
+Dec 03 15:42:37 yofc-network-packets-r219-20261203 NetworkManager[5975]: <info>  [1796312557.2221] audit: op="connection-activate" uuid="c0931415-ac03-4681-aafb-47464ff5d625" name="kura-y219lan-connection" pid=6366 uid=993 result="success"
+Dec 03 15:42:37 yofc-network-packets-r219-20261203 NetworkManager[5975]: <info>  [1796312557.3108] device (y219wan): state change: activated -> deactivating (reason 'new-activation', managed-type: 'full')
+Dec 03 15:42:37 yofc-network-packets-r219-20261203 NetworkManager[5975]: <info>  [1796312557.3110] audit: op="connection-activate" uuid="0aa71f0d-1d4e-4177-bfd5-df2258cc842e" name="kura-y219wan-connection" pid=6366 uid=993 result="success"
+Dec 03 15:42:37 yofc-network-packets-r219-20261203 NetworkManager[5975]: <info>  [1796312557.3624] device (y219lan): Activation: successful, device activated.
+Dec 03 15:42:37 yofc-network-packets-r219-20261203 NetworkManager[5975]: <info>  [1796312557.5210] device (y219wan): Activation: successful, device activated.
+Dec 03 15:43:14 yofc-network-packets-r219-20261203 NetworkManager[5975]: <info>  [1796312594.8094] device (y219lan): state change: activated -> deactivating (reason 'new-activation', managed-type: 'full')
+Dec 03 15:43:14 yofc-network-packets-r219-20261203 NetworkManager[5975]: <info>  [1796312594.8097] audit: op="connection-activate" uuid="c0931415-ac03-4681-aafb-47464ff5d625" name="kura-y219lan-connection" pid=6366 uid=993 result="success"
+Dec 03 15:43:14 yofc-network-packets-r219-20261203 NetworkManager[5975]: <info>  [1796312594.8438] device (y219wan): state change: activated -> deactivating (reason 'new-activation', managed-type: 'full')
+Dec 03 15:43:14 yofc-network-packets-r219-20261203 NetworkManager[5975]: <info>  [1796312594.8441] audit: op="connection-activate" uuid="0aa71f0d-1d4e-4177-bfd5-df2258cc842e" name="kura-y219wan-connection" pid=6366 uid=993 result="success"
+Dec 03 15:43:15 yofc-network-packets-r219-20261203 NetworkManager[5975]: <info>  [1796312595.0061] device (y219wan): Activation: successful, device activated.
+Dec 03 15:43:15 yofc-network-packets-r219-20261203 NetworkManager[5975]: <info>  [1796312595.0103] device (y219lan): Activation: successful, device activated.
+y219lan 100 (connected)
+c0931415-ac03-4681-aafb-47464ff5d625
+y219wan 100 (connected)
+0aa71f0d-1d4e-4177-bfd5-df2258cc842e
+2001:db8:219:1::1 lladdr fe:3e:eb:12:78:cd router STALE
+fe80::7bb:1eb8:18ae:af09 lladdr fe:3e:eb:12:78:cd router STALE
+2001:db8:219:2::1 lladdr 12:07:e0:7f:d3:26 router STALE
+fe80::fc4:a56:c6ac:9f44 lladdr 12:07:e0:7f:d3:26 router STALE
+Chain forward-kura-ipf (1 references)
+    pkts      bytes target     prot opt in     out     source               destination
+       0        0 ACCEPT     udp  --  y219lan y219wan  2001:db8:219:1::10   2001:db8:219:2::20   udp
+       0        0 ACCEPT     udp  --  y219wan y219lan  2001:db8:219:2::20   ::/0                 state RELATED,ESTABLISHED
+       0        0 RETURN     all  --  *      *       ::/0                 ::/0
+Chain postrouting-kura-ipf (1 references)
+    pkts      bytes target     prot opt in     out     source               destination
+       0        0 MASQUERADE  udp  --  *      y219wan  2001:db8:219:1::10   2001:db8:219:2::20
+       0        0 RETURN     all  --  *      *       ::/0                 ::/0

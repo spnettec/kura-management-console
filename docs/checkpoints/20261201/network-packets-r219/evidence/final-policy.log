@@ -1,0 +1,9 @@
+ip Kernels before and after original rollback
+		oifname "y219wan" meta l4proto udp ip saddr 192.0.2.10 ip daddr 198.51.100.20 masquerade # handle 26
+# Warning: table ip nat is managed by iptables-nft, do not touch!
+		oifname "y219wan" meta l4proto udp ip saddr 192.0.2.10 ip daddr 198.51.100.20 masquerade # handle 27
+ip6 Kernels before and after original rollback
+		oifname "y219wan" meta l4proto udp ip6 saddr 2001:db8:219:1::10 ip6 daddr 2001:db8:219:2::20 masquerade # handle 26
+		oifname "y219wan" meta l4proto udp ip6 saddr 2001:db8:219:1::10 ip6 daddr 2001:db8:219:2::20 masquerade # handle 27
+# Warning: table ip6 nat is managed by iptables-nft, do not touch!
+/opt/eclipse/kura/user/snapshots/snapshot_1796312463767.xml: OK

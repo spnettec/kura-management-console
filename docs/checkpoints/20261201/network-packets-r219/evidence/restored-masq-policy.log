@@ -1,0 +1,20 @@
+-A postrouting-kura-ipf -s 192.0.2.10/32 -d 198.51.100.20/32 -o y219wan -p udp -j MASQUERADE
+-N forward-kura-ipf
+-A forward-kura-ipf -s 192.0.2.10/32 -d 198.51.100.20/32 -i y219lan -o y219wan -p udp -m udp -j ACCEPT
+-A forward-kura-ipf -s 198.51.100.20/32 -i y219wan -o y219lan -p udp -m state --state RELATED,ESTABLISHED -j ACCEPT
+-A forward-kura-ipf -j RETURN
+-A postrouting-kura-ipf -s 2001:db8:219:1::10/128 -d 2001:db8:219:2::20/128 -o y219wan -p udp -j MASQUERADE
+-N forward-kura-ipf
+-A forward-kura-ipf -s 2001:db8:219:1::10/128 -d 2001:db8:219:2::20/128 -i y219lan -o y219wan -p udp -m udp -j ACCEPT
+-A forward-kura-ipf -s 2001:db8:219:2::20/128 -i y219wan -o y219lan -p udp -m state --state RELATED,ESTABLISHED -j ACCEPT
+-A forward-kura-ipf -j RETURN
+GENERAL.CONNECTION:                     kura-y219lan-connection
+GENERAL.CON-UUID:                       c0931415-ac03-4681-aafb-47464ff5d625
+IP4.ADDRESS[1]:                         192.0.2.1/24
+IP6.ADDRESS[1]:                         fe80::7bb:1eb8:18ae:af09/64
+IP6.ADDRESS[2]:                         2001:db8:219:1::1/64
+GENERAL.CONNECTION:                     kura-y219wan-connection
+GENERAL.CON-UUID:                       0aa71f0d-1d4e-4177-bfd5-df2258cc842e
+IP4.ADDRESS[1]:                         198.51.100.1/24
+IP6.ADDRESS[1]:                         fe80::fc4:a56:c6ac:9f44/64
+IP6.ADDRESS[2]:                         2001:db8:219:2::1/64
