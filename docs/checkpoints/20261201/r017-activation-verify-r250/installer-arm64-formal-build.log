@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/source/packaging/build.py", line 474, in <module>
+    result=installer_deb(args.version,args.destination,args.source_manifest,args.native_package_receipt,
+                         not args.without_cockpit,args.docker_image_receipt)
+  File "/source/packaging/build.py", line 351, in installer_deb
+    if destination.exists():raise RuntimeError('Keep prior package output; select a new destination')
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Keep prior package output; select a new destination

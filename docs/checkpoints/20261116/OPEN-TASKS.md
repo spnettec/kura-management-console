@@ -1,3 +1,7 @@
+## 2026-12-04 R250 R017 原启服回执丢失后的界面核定
+
+父项 #9，关联 #3/#12。正式安装器 `dbcc070` 在实际正常启服后先保留原服务代际和原审查证据，支持对同 Root、boot 和原号补写最终回执。40 项 ARM64 回归通过。R250 实装 Cockpit 确认停机，唯一启服在终态原子落盘前真实截断。新管理员会话从 UNKNOWN 按 Enter 核定原号 ACTIVATED，普通用户无入口，原 Core/Agent 及两个 socket 代际、OFF 和执行记录不变。R250 正常停放并冷读终态。R190/R21/R229 保留，无新 VM。旧防火墙 v1 原 Root、其他 launcher、跨平台及四网关待验，完整 3/12。[R250](../20261201/r017-activation-verify-r250/README.md)
+
 ## 2026-12-04 R249 围栏释放前完成 broker 恢复及原号直接续配
 
 父项 #3/#12，关联 #6。Core `195823bc22` 在正式围栏内恢复 clock/reboot broker 并写入签名回执。117 项 ARM64 回归通过。R249 实测释放前 Main PID 0、五个 broker socket 已启用并运行。释放后真实 dpkg 中断退出 1，同 Root 冷启 Main 和非 root Agent 自动上线，随后同一 Main 与 Agent 持续运行，原号 dpkg 直接续配退出 0。11 个 VLAN 字段、双栈、265 件实装及 16+6 件停机原件通过。R190/R21/R229 保留，无新 VM。真实跨 Linux boot、其余正式发行矩阵与四网关待验，完整 3/12。[R249](../20261201/core-broker-before-release-r249/README.md)

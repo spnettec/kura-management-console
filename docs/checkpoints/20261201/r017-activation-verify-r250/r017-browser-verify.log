@@ -1,0 +1,18 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.click: Error: strict mode violation: getByRole('button', { name: 'Observe original maintenance', exact: true }) resolved to 2 elements:
+    1) <button type="button" id="gatewayMaintenanceObserve">Observe original maintenance</button> aka locator('#gatewayMaintenanceObserve')
+    2) <button type="button" id="maintenanceObserve">Observe original maintenance</button> aka locator('#maintenanceObserve')
+
+Call log:
+  - waiting for locator('iframe.container-frame[src*="yofc-console-setup"]').contentFrame().getByRole('button', { name: 'Observe original maintenance', exact: true })
+
+    at /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/r017-activation-verify-r250/control/browser.mjs:65:19 {
+  log: [
+    `  - waiting for locator('iframe.container-frame[src*="yofc-console-setup"]').contentFrame().getByRole('button', { name: 'Observe original maintenance', exact: true })`
+  ]
+}
+
+Node.js v24.15.0

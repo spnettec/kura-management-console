@@ -1,0 +1,68 @@
+{
+  "boot": "0a772a86-c508-404d-8e6a-5f2abbf021ce",
+  "executions": {},
+  "identityEvidence": {
+    "intentSha256": "51cec4522f44c176a47cf4841a0d5f0fdba7c384ac972872eb58df056d1e6791",
+    "returnCode": 0,
+    "reviewSha256": "a19e68b91ebe64a51780c8841619a5147e9aa7657d9265fa3fd405a22b3e922d",
+    "units": {
+      "kura-management-agent-enrollment.socket": {
+        "activeSince": "557696186792",
+        "invocationId": "2ce44dc7ab0b44d4b1ad96c1adcaf164"
+      },
+      "kura-management-agent-v2.service": {
+        "activeSince": "557697107567",
+        "executable": [
+          1048735,
+          13215129
+        ],
+        "invocationId": "6aa0a00805054458b156f5e9d1fa6486",
+        "pid": 7712,
+        "startTicks": "55769710"
+      },
+      "kura-management-enrollment-reader.socket": {
+        "activeSince": "557696180510",
+        "invocationId": "9c238cc507814d2e9866ee9812131705"
+      },
+      "kura.service": {
+        "activeSince": "557697064445",
+        "executable": [
+          1048735,
+          11052591
+        ],
+        "invocationId": "409c81cbbd724868b33ff22ca88322c9",
+        "pid": 7705,
+        "startTicks": "55769706"
+      }
+    }
+  },
+  "journal": {
+    "inode": 13226185,
+    "mode": "0o644",
+    "sha256": "7f1daf351ec6559ada2faca5ccca42719026db8e69580275fab6f4c61b870d26"
+  },
+  "receipt": {
+    "intentSha256": "51cec4522f44c176a47cf4841a0d5f0fdba7c384ac972872eb58df056d1e6791",
+    "returnCode": 0
+  },
+  "records": {
+    "activationEvidence": "9317305b4f24c0e5ffa3120c8220432fa65d3f3b8d7eb8174727767440dea8b7",
+    "activationIntent": "276053170fa60ced88b80a347e3fc68aebad7423eb67b598d139c82030704264",
+    "stopIntent": "df53ebed08d7bee6a3ca0296e9040ff27ab4916b8af15c9e20bc6f37a0b823d8",
+    "stopReceipt": "d5b5e8becbd52f3101bf9dd657b122f3ff80613409736ac993473b251a7f36d6"
+  },
+  "remoteEnabled": false,
+  "root": [
+    1048735,
+    13214922
+  ],
+  "status": {
+    "authorizationId": null,
+    "canVerifyActivation": false,
+    "currentStopped": false,
+    "initializationId": "bea0c92f-1bb5-4128-a1c9-4d1cacc8a29a",
+    "operationId": "a2fccbf2-337b-41a1-95d7-235d44faea05",
+    "state": "ACTIVATED"
+  },
+  "systemd": "Id=kura-management-agent-enrollment.socket\nActiveState=active\nUnitFileState=enabled\nActiveEnterTimestampMonotonic=557696186792\nInvocationID=2ce44dc7ab0b44d4b1ad96c1adcaf164\n\nId=kura-management-enrollment-reader.socket\nActiveState=active\nUnitFileState=enabled\nActiveEnterTimestampMonotonic=557696180510\nInvocationID=9c238cc507814d2e9866ee9812131705\n\nMainPID=7705\nId=kura.service\nActiveState=active\nUnitFileState=enabled\nActiveEnterTimestampMonotonic=557697064445\nInvocationID=409c81cbbd724868b33ff22ca88322c9\n\nMainPID=7712\nId=kura-management-agent-v2.service\nActiveState=active\nUnitFileState=enabled\nActiveEnterTimestampMonotonic=557697107567\nInvocationID=6aa0a00805054458b156f5e9d1fa6486\n"
+}
