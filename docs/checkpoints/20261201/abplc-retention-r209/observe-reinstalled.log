@@ -1,0 +1,43 @@
+MainPID=10000 logicalPid=r209-ab-c53c2e3be8
+cmCount=1
+cmPid=etherip.driver.ABPlcDriver-1796306265700-0 changeCount=1
+property=hostIp type=java.lang.String value=127.0.0.1
+property=port type=java.lang.Integer value=44819
+property=slot type=java.lang.Integer value=0
+property=timeout type=java.lang.Integer value=2000
+property=readSingle type=java.lang.Boolean value=false
+property=writeSingle type=java.lang.Boolean value=false
+property=maxRequestItems type=java.lang.Integer value=30
+descriptionImmediate=false providerBundle=com.yofc.iot.yofc-iot-apps-abplc
+componentId=88 state=8 serviceId=254
+assetCmCount=1
+assetCmPid=org.eclipse.kura.wire.WireAsset-1796306265738-5 factory=org.eclipse.kura.wire.WireAsset
+assetProperty=asset.desc value=
+assetProperty=counter209#+enabled value=true
+assetProperty=counter209#+listen value=false
+assetProperty=counter209#+name value=counter209
+assetProperty=counter209#+type value=READ_WRITE
+assetProperty=counter209#+value.type value=LONG
+assetProperty=counter209#data.tag.name value=Counter
+assetProperty=enabled209#+enabled value=true
+assetProperty=enabled209#+listen value=false
+assetProperty=enabled209#+name value=enabled209
+assetProperty=enabled209#+type value=READ_WRITE
+assetProperty=enabled209#+value.type value=BOOLEAN
+assetProperty=enabled209#data.tag.name value=Enabled
+assetProperty=original209#+enabled value=true
+assetProperty=original209#+listen value=false
+assetProperty=original209#+name value=original209
+assetProperty=original209#+type value=READ
+assetProperty=original209#+value.type value=LONG
+assetProperty=original209#data.tag.name value=Original
+assetProperty=ratio209#+enabled value=true
+assetProperty=ratio209#+listen value=false
+assetProperty=ratio209#+name value=ratio209
+assetProperty=ratio209#+type value=READ_WRITE
+assetProperty=ratio209#+value.type value=FLOAT
+assetProperty=ratio209#data.tag.name value=Ratio
+assetReferenceCount=1
+targetReferenceCount=1
+targetProvider=com.yofc.iot.yofc-iot-apps-abplc location=osgi-dp:com.yofc.iot.yofc-iot-apps-abplc consumers=[org.eclipse.kura.wire.component.provider]
+targetServiceObjectAcquired=false

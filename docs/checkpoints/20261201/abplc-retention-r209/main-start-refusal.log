@@ -1,0 +1,15 @@
+● kura-key-recovery.service - Kura original-key HTTPS recovery and fixed-operation handoff
+     Loaded: loaded (/usr/lib/systemd/system/kura-key-recovery.service; enabled; preset: enabled)
+     Active: active (running) since Thu 2026-12-03 13:54:17 UTC; 1min 21s ago
+ Invocation: c69d6af7733441aa80bec954c8e23d9e
+   Main PID: 1230 (python3)
+      Tasks: 1 (limit: 16)
+     Memory: 17M (max: 96M, available: 78.9M, peak: 17.7M, swap: 212K, swap peak: 216K)
+        CPU: 84ms
+     CGroup: /system.slice/kura-key-recovery.service
+             └─1230 /usr/bin/python3 -I -B /opt/eclipse/kura/bin/kura_key_recovery.py --serve
+-- No entries --
+drwxr-xr-x 3 root root  80 Dec  3 13:54 /run/kura-key-service
+drwx------ 2 root root  80 Dec  3 13:54 /run/kura-key-service/writers
+-rw------- 1 root root 345 Dec  3 13:54 /run/kura-key-service/writers/3090-53216803.json
+-rw------- 1 root root   0 Dec  3 13:54 /run/kura-key-service/writers/lease.lock

@@ -1,0 +1,38 @@
+{
+  "mode": "channels",
+  "requests": [
+    {
+      "operationIds": [],
+      "route": "assetservices",
+      "method": "getDriverAndAssetInfo",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    },
+    {
+      "operationIds": [],
+      "route": "assetservices",
+      "method": "updateDriverOrAssetConfiguration",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    },
+    {
+      "operationIds": [],
+      "route": "assetservices",
+      "method": "getDriverAndAssetInfo",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    }
+  ],
+  "actions": [
+    "upload-channels-original-asset",
+    "save-channels-original-asset"
+  ],
+  "csvUpload": 200,
+  "pass": true
+}

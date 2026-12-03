@@ -1,0 +1,38 @@
+{
+  "mode": "create-asset",
+  "requests": [
+    {
+      "operationIds": [],
+      "route": "assetservices",
+      "method": "getDriverAndAssetInfo",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    },
+    {
+      "operationIds": [
+        "op-43e96a65-7fad-43c9-b629-064d0d7a632d"
+      ],
+      "route": "assetservices",
+      "method": "createDriverOrAssetConfigurationRecorded",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    },
+    {
+      "operationIds": [],
+      "route": "assetservices",
+      "method": "getDriverAndAssetInfo",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    }
+  ],
+  "actions": [
+    "create-asset-r209-ab-c53c2e3be8-asset"
+  ],
+  "pass": true
+}

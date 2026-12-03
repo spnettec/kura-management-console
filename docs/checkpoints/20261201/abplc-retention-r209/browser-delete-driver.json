@@ -1,0 +1,39 @@
+{
+  "mode": "delete-driver",
+  "requests": [
+    {
+      "operationIds": [],
+      "route": "assetservices",
+      "method": "getDriverAndAssetInfo",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    },
+    {
+      "operationIds": [
+        "op-9a196d76-6109-4036-84d3-85df3965a1e4"
+      ],
+      "route": "assetservices",
+      "method": "deleteDriverOrAssetConfigurationRecorded",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    },
+    {
+      "operationIds": [],
+      "route": "assetservices",
+      "method": "getDriverAndAssetInfo",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    }
+  ],
+  "actions": [
+    "delete-driver-r209-ab-c53c2e3be8"
+  ],
+  "confirmation": "Confirm\n\nAre you sure you want to delete the selected Driver instances?\n\nNoYes",
+  "pass": true
+}

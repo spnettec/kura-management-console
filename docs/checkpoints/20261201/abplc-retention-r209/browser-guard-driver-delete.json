@@ -1,0 +1,17 @@
+{
+  "mode": "guard-driver-delete",
+  "requests": [
+    {
+      "operationIds": [],
+      "route": "assetservices",
+      "method": "getDriverAndAssetInfo",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    }
+  ],
+  "actions": [],
+  "confirmation": "×\nWarning\n\nThe selected Driver cannot be removed because there are some Asset instances associated with it. Please delete them first and retry.",
+  "pass": true
+}

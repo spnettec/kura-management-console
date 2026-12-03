@@ -1,3 +1,7 @@
+## 2026-12-03 R209 AB PLC DP 保留重装与正式删除
+
+父项 #4 原第 6、7、8 组，关联 #12。新独占 ARM64 Root 从 GWT 正式卸载 AB PLC DP，包缺席时 Main 冷启恢复原配置，再装同 SHA DP 后原 Asset 实际读回四个 CIP 值。带引用 Driver 删除在派发前被拒，随后按 Asset→Driver 具名删除，冷启后均未复活，原数据与 20 份停机原件可读。265 份实装载荷配对，R209 正常停放，R208/R190/R21 保持，无新 VM。完整 3/12。[R209](../20261201/abplc-retention-r209/README.md)
+
 ## 2026-12-03 R208 AB PLC 正式 DP 热升级通过
 
 父项 #4 第 6 组。原热升级仅升外层 DP，内层 Bundle 版本相同，Felix 跳过载荷更新。YOFC 1d0a3d2 统一两层快照版本，Core e6dd6a93fc 生成秒级 qualifier。同 Root 同一 Main 经 GWT 升序换版，Driver 与 PreparedRead 换代，原 Asset 的无效标签单独失败，其他四个真实 CIP 值及 18 份配置原件保持。46 项通过、6 项跳过，八个 DP 版本配对。R208 正常停放，R190、R21 原现场保持，无新 VM。完整 3/12。[R208](../20261201/abplc-hot-upgrade-r208/README.md)

@@ -1,0 +1,22 @@
+Running as unit: r209-cip-peer.service; invocation ID: 0a6ef14488f9470db0cb27c09e0462fc
+Running as unit: r209-cip-proxy.service; invocation ID: dcd652b839904f52be4968b63eb760fa
+LISTEN 0      100    127.0.0.1:44818 0.0.0.0:* users:(("python3",pid=3387,fd=4))
+LISTEN 0      100    127.0.0.1:44819 0.0.0.0:* users:(("python3",pid=3390,fd=6))
+MainPID=3387
+User=nobody
+Group=nogroup
+InvocationID=0a6ef14488f9470db0cb27c09e0462fc
+
+MainPID=3390
+User=nobody
+Group=nogroup
+InvocationID=dcd652b839904f52be4968b63eb760fa
+            Original              <= [209000]: 'OK'
+             Counter              <= [20901]: 'OK'
+               Ratio              <= [209.25]: 'OK'
+             Enabled              <= [True]: 'OK'
+            Original              == [209000]: 'OK'
+             Counter              == [20901]: 'OK'
+               Ratio              == [209.25]: 'OK'
+             Enabled              == [True]: 'OK'
+PHASE seed FAILURES 0 TRANSACTIONS [[209000], [20901], [209.25], [True], [209000], [20901], [209.25], [True]]

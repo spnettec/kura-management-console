@@ -1,0 +1,69 @@
+{
+  "mode": "baseline-read",
+  "requests": [
+    {
+      "operationIds": [],
+      "route": "assetservices",
+      "method": "getDriverAndAssetInfo",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    },
+    {
+      "operationIds": [],
+      "route": "assetservices",
+      "method": "readAllChannels",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    }
+  ],
+  "actions": [],
+  "rows": [
+    {
+      "text": "Service PIDTypeFactory PID",
+      "values": []
+    },
+    {
+      "text": "R209 AB PLCDriverAB PLC Driver",
+      "values": []
+    },
+    {
+      "text": "-> R209 CIP AssetAssetR209 AB PLC",
+      "values": []
+    },
+    {
+      "text": "namename descriptiontypevalue typestatusValue",
+      "values": []
+    },
+    {
+      "text": "counter209READ_WRITELONGSuccess",
+      "values": [
+        "20901"
+      ]
+    },
+    {
+      "text": "enabled209READ_WRITEBOOLEANSuccess",
+      "values": [
+        "true"
+      ]
+    },
+    {
+      "text": "original209READLONGSuccess209000",
+      "values": []
+    },
+    {
+      "text": "ratio209READ_WRITEFLOATSuccess",
+      "values": [
+        "209.25"
+      ]
+    },
+    {
+      "text": "1-4 of 4",
+      "values": []
+    }
+  ],
+  "pass": true
+}

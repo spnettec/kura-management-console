@@ -1,0 +1,189 @@
+{
+  "mode": "configure-driver",
+  "requests": [
+    {
+      "operationIds": [],
+      "route": "assetservices",
+      "method": "getDriverAndAssetInfo",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    },
+    {
+      "operationIds": [],
+      "route": "assetservices",
+      "method": "updateDriverOrAssetConfiguration",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    },
+    {
+      "operationIds": [],
+      "route": "assetservices",
+      "method": "getDriverAndAssetInfo",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    }
+  ],
+  "actions": [
+    "configure-original-driver"
+  ],
+  "groups": [
+    {
+      "labels": [],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "value": "",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "labels": [
+        {
+          "text": "Host IP",
+          "title": "hostIp"
+        }
+      ],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "value": "127.0.0.1",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "labels": [
+        {
+          "text": "port",
+          "title": "port"
+        }
+      ],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "value": "44819",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "labels": [
+        {
+          "text": "slot",
+          "title": "slot"
+        }
+      ],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "value": "0",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "labels": [
+        {
+          "text": "Timeout",
+          "title": "timeout"
+        }
+      ],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "value": "2000",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "labels": [
+        {
+          "text": "One by One Read",
+          "title": "readSingle"
+        },
+        {
+          "text": "true",
+          "title": ""
+        },
+        {
+          "text": "false",
+          "title": ""
+        }
+      ],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "type": "radio",
+          "value": "true",
+          "checked": false
+        },
+        {
+          "tag": "INPUT",
+          "type": "radio",
+          "value": "false",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "labels": [
+        {
+          "text": "One by One Write",
+          "title": "writeSingle"
+        },
+        {
+          "text": "true",
+          "title": ""
+        },
+        {
+          "text": "false",
+          "title": ""
+        }
+      ],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "type": "radio",
+          "value": "true",
+          "checked": false
+        },
+        {
+          "tag": "INPUT",
+          "type": "radio",
+          "value": "false",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "labels": [
+        {
+          "text": "max Request Items",
+          "title": "maxRequestItems"
+        }
+      ],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "value": "30",
+          "checked": false
+        }
+      ]
+    }
+  ],
+  "pass": true
+}

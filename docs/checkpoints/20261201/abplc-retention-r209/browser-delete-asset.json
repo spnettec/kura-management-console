@@ -1,0 +1,39 @@
+{
+  "mode": "delete-asset",
+  "requests": [
+    {
+      "operationIds": [],
+      "route": "assetservices",
+      "method": "getDriverAndAssetInfo",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    },
+    {
+      "operationIds": [
+        "op-8ae76256-0e03-4c99-877c-c9421d324212"
+      ],
+      "route": "assetservices",
+      "method": "deleteDriverOrAssetConfigurationRecorded",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    },
+    {
+      "operationIds": [],
+      "route": "assetservices",
+      "method": "getDriverAndAssetInfo",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    }
+  ],
+  "actions": [
+    "delete-asset-r209-ab-c53c2e3be8-asset"
+  ],
+  "confirmation": "Confirm\n\nAre you sure you want to delete the selected Asset instance?\n\nNoYes",
+  "pass": true
+}

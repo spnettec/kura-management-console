@@ -1,0 +1,37 @@
+{
+  "mode": "uninstall-dp",
+  "requests": [
+    {
+      "operationIds": [],
+      "route": "package",
+      "method": "findDeviceDeploymentPackages",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    },
+    {
+      "operationIds": [],
+      "route": "package",
+      "method": "uninstallDeploymentPackage",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    },
+    {
+      "operationIds": [],
+      "route": "package",
+      "method": "findDeviceDeploymentPackages",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    }
+  ],
+  "actions": [
+    "uninstall-original-abplc-dp"
+  ],
+  "dispatchStatus": 200,
+  "pass": true
+}
