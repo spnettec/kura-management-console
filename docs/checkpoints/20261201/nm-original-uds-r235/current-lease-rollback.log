@@ -1,0 +1,14 @@
+source {'sourceDigest': '699100c872c7bf4d2ee3e1450a4ad088dd56b6b6ddae7ee7cdcbab23fe5c8760'}
+prepare {'state': 'PREPARED', 'operationId': 'c7c6ac52-c900-430b-9e1d-54fb3abd3602', 'candidateDigest': '6629c5f95708f0d1fc8720a139c1a735c3d4de19d44b9234d11365f9c8e01d97'}
+apply {'state': 'WAIT_CONFIRM', 'operationId': 'c7c6ac52-c900-430b-9e1d-54fb3abd3602'}
+ARPING 203.0.113.4 from 203.0.113.20 edit238
+Unicast reply from 203.0.113.4 [46:e0:43:5a:c6:40] 0.018ms
+Sent 1 probe(s) (0 broadcast(s))
+Received 1 response(s) (0 request(s), 0 broadcast(s))
+rollback {'state': 'ROLLED_BACK', 'operationId': 'c7c6ac52-c900-430b-9e1d-54fb3abd3602'}
+ARPING 203.0.113.3 from 203.0.113.20 edit238
+Unicast reply from 203.0.113.3 [46:e0:43:5a:c6:40] 0.008ms
+Sent 1 probe(s) (0 broadcast(s))
+Received 1 response(s) (0 request(s), 0 broadcast(s))
+archive {}
+New active lease rolled back and archived its transaction c7c6ac52-c900-430b-9e1d-54fb3abd3602 old owner and published snapshot retained

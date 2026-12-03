@@ -1,3 +1,7 @@
+## 2026-12-04 R235 原号 UDS 读回与新租约实际回滚
+
+父项 #5/#6，关联 #3/#12。Agent d958345 正式 ARM64 配对沿 R229 原材料号换版。Core 停机与同 Root 复机后通用 UDS 分别读回旧 NM_OWNER_ARCHIVED 和新 COMMITTED，原路径与内核规则保持。新租约实测 VLAN .3→.4→.3、NM 检查点、对端 ARP、同号回滚和历史归档。实机交还与归档中断、跨 Linux boot 仍待。完整 3/12。[R235](../20261201/nm-original-uds-r235/README.md)
+
 ## 2026-12-04 R234 原代归档并在同 Root 实际再次接管
 
 父项 #5/#6，关联 #3/#12。R229 原代 52 个路径按 inode 和摘要归档，修复空槽启动门禁后普通 Main 复机。新号完成正式模板、双围栏、120 条真实规则迁移、合法 Main 与新租约激活，旧交还回执保持。DHCP 和双栈 DNS 实收。激活后 UDS 通用原号查询仍返回 UNSUPPORTED，旧回执与新 COMMITTED 可由正式 native 入口核定。跨 Linux boot 和实机中断仍待验，完整 3/12。[R234](../20261201/nm-owner-archive-r234/README.md)
