@@ -1,0 +1,14 @@
+/opt/eclipse/.kura-preserve/.capture.json: OK
+/var/lib/kura-key-service/maintenance.json: OK
+/opt/eclipse/kura/bin/gen_config_ini.sh: OK
+Observed stopped postinst ancestry [4224, 4218, 4217, 4214, 4213] dpkg state while active install ok half-configured
+READY and package handoff verified. Original maintenance 6a267461-5468-4396-b10d-17afe1c976cf READY SHA 11e98bef11b002e69534cbd8eaffcb77dd2b025cce1e693517167f6a4e445e81
+Stopped at daemon-reload after original --leave, dpkg/postinst/helper PIDs 4213 4224 4726
+Setting up kura-core (6.0.0+api2~git20261203202926.23d1f55-1) ...
+/var/lib/dpkg/info/kura-core.postinst: line 800:  4224 Killed                  postInstall
+dpkg: error processing package kura-core (--configure):
+ installed kura-core package post-installation script subprocess returned error exit status 1
+Errors were encountered while processing:
+ kura-core
+
+dpkg exit 1 actual package state install ok half-configured

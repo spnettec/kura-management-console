@@ -1,0 +1,22 @@
+/var/lib/kura-package-configure/0a8ed164-1986-4857-8be8-d00e4b20ba31/ready.json: OK
+/var/lib/kura-package-configure/0a8ed164-1986-4857-8be8-d00e4b20ba31/upgrade-capture.json: OK
+/var/lib/kura-key-service/package-history/0a8ed164-1986-4857-8be8-d00e4b20ba31.json: OK
+/var/lib/kura-key-service/package-history/a6443278-7096-4654-bfcb-31b6dc92c8ad.json: OK
+MainPID=0
+Result=success
+NRestarts=4
+User=kura-management-agent
+ActiveState=activating
+
+MainPID=571
+Result=success
+NRestarts=0
+User=kurad
+ActiveState=active
+Dec 03 20:36:40 yofc-core-agent-cold-maintenance-r247-20261204 yofc-management-agent[2745]: 2026-12-03T20:36:40.348713Z  INFO yofc_management_agent: agent local control ready socket=/run/kura-management-agent-runtime/control.sock
+Dec 03 20:37:26 yofc-core-agent-cold-maintenance-r247-20261204 yofc-management-agent[2745]: 2026-12-03T20:37:26.957077Z  WARN yofc_management_agent::local: local control peer rejected error=unexpected end of file
+Dec 03 20:37:27 yofc-core-agent-cold-maintenance-r247-20261204 yofc-management-agent[2745]: 2026-12-03T20:37:27.528636Z  WARN yofc_management_agent::local: local control peer rejected error=unexpected end of file
+Dec 03 20:37:45 yofc-core-agent-cold-maintenance-r247-20261204 nsenter[164]: Native agent setup refused: FileNotFoundError
+Dec 03 20:37:48 yofc-core-agent-cold-maintenance-r247-20261204 nsenter[620]: Native agent setup refused: FileNotFoundError
+Dec 03 20:37:52 yofc-core-agent-cold-maintenance-r247-20261204 nsenter[692]: Native agent setup refused: FileNotFoundError
+Dec 03 20:37:55 yofc-core-agent-cold-maintenance-r247-20261204 nsenter[767]: Native agent setup refused: FileNotFoundError

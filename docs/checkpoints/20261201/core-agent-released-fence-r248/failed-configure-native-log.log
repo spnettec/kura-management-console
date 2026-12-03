@@ -1,0 +1,36 @@
+/var/log/kura_core_install_20261203204114.log
+UPGRADE INSTALL of kura-core (in place); preserving snapshots/dp/keys
+Installing Kura...
+Upgrade detected: preserving user/, data/, packages/ and siblings/ (snapshots, keys, deployment packages, sibling bundles)
+/var/log/kura_core_install_20261203204121.log
+Adding user kurad to group dialout
+Kura su PAM policy install accepted.
+Kura root code and private runtime data ownership accepted.
+Kura credential injection is available; fallback not applied.
+INSTALLER upgrade /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+[customize_snapshot.py] 2026-12-03 20:41:23 INFO /opt/eclipse/kura/user/snapshots/snapshot_0.xml : successfully edited
+[customize_kura_properties.py] 2026-12-03 20:41:23 INFO Found ethernet interfaces: []
+[customize_kura_properties.py] 2026-12-03 20:41:23 INFO Found wireless interfaces: []
+[customize_kura_properties.py] 2026-12-03 20:41:23 INFO /opt/eclipse/kura/framework/kura.properties : starting editing
+[customize_kura_properties.py] 2026-12-03 20:41:23 INFO /opt/eclipse/kura/framework/kura.properties : successfully edited
+Setting kura RAM to -Xms256m -Xmx1024m
+Updating RAM values for start_kura.sh
+Updating RAM values for start_kura_debug.sh
+Updating RAM values for start_kura_background.sh
+INSTALLER upgrade /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Generating 2,048 bit RSA key pair and self-signed certificate (SHA384withRSA) with a validity of 1,000 days
+	for: CN=YOFC, OU=???????????????, O=????????????????????????????????????, L=??????, ST=??????, C=??????
+INSTALLER upgrade /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Kura root code and private runtime data ownership accepted.
+INSTALLER upgrade /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+PREPARED upgrade /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Restoring preserved user/, data/, packages/ and siblings/ from the previous installation
+PREPARED upgrade /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Kura root code and private runtime data ownership accepted.
+Upgrade complete: previous snapshots, deployment packages and keys restored.
+Kura root code and private runtime data ownership accepted.
+READY upgrade /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+READY upgrade /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+/var/log/kura_core_install_20261203204207.log
+READY upgrade /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+UNIT_RUNNING

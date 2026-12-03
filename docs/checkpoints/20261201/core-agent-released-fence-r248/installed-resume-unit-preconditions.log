@@ -1,0 +1,10 @@
+e5d87da0db3b89702f177479683934aabb36e8ece5cb973ee612e873f7698697  /opt/eclipse/kura/bin/kura_clock_setup.py
+136:            require(values.get('Job') == '', 'UNIT_RUNNING')
+138:                and values.get('ActiveState') == 'inactive', 'UNIT_RUNNING')
+150:def inactive(unit):
+151:    require(unit_inactive(properties(unit)), 'UNIT_RUNNING')
+622:def resume():
+c6d66c0ab037492de02ad081ac3b339c0af28fa431151ca8bdb88d81c4085d29  /opt/eclipse/kura/bin/kura_reboot_setup.py
+51:def inactive(unit):
+54:            and value.get('MainPID', '0') == value.get('ControlPID', '0') == '0', 'UNIT_RUNNING')
+188:def resume():

@@ -1,0 +1,105 @@
+def quiesce(*, require_original=False):
+    manifest = Policy().packaged()
+    verify_unit_sources((ACTOR, SOCKET))
+    if not exists(AUTHORITY):
+        # An interrupted first configuration never published an active actor.
+        require(exists(INSTALLATION) or not (exists(STATE) or exists(SENDER)), 'UNPAIRED_INSTALLATION')
+        require(not any(exists(VENDOR / name) for name in (ACTOR, SOCKET)), 'UNPAIRED_UNIT')
+        inactive(SOCKET)
+        inactive(ACTOR)
+        return
+    binding = bound_installation()
+    with RebootJournal(STATE, binding['namespace'], digest(manifest)).locked():
+        current = maintenance(binding)
+        if current is None:
+            require(not require_original, 'UNPAIRED_MAINTENANCE')
+            Policy().check(actor=True, include_main=False)
+            current = fence_value(binding, manifest)
+            durable_publish(STATE / FENCE, current, 0o600)
+        verify_known_units(manifest, current)
+    if any(activity(unit).get('ActiveState') not in ('inactive', 'failed') for unit in (ACTOR, SOCKET)):
+        run('stop', SOCKET, ACTOR)
+    inactive(SOCKET)
+    inactive(ACTOR)
+
+
+def reassert_quiescence():
+    inactive(MAIN_UNIT)
+    if any(activity(unit).get('ActiveState') not in ('inactive', 'failed')
+           for unit in (SOCKET, ACTOR)):
+        quiesce(require_original=True)
+    inactive(SOCKET)
+    inactive(ACTOR)
+
+
+def resume():
+    manifest = Policy().packaged()
+    verify_unit_sources((ACTOR, SOCKET))
+    inactive(MAIN_UNIT)
+    binding = provision(manifest)
+    validate_pending(binding)
+    journal = RebootJournal(STATE, binding['namespace'], digest(manifest))
+    with journal.locked():
+        current = maintenance(binding)
+        if current is None:
+            Policy().check(actor=True, include_main=False)
+            require(activity(SOCKET).get('ActiveState') == 'active', 'SOCKET_INACTIVE')
+            return
+        verify_known_units(manifest, current)
+        # A previous configure may have reached socket activation before exit.
+    staged_policy.check(installed=False)
+    require(staged_policy.cohort == policy.cohort, 'UNPAIRED_CODE')
+    if os.path.lexists(ACTOR_HOME):
+        old = Policy(actor=True); old.check(installed=False, allow_legacy=True)
+        require(maintenance_record is not None and old.cohort == maintenance_record['cohortSha256'], 'UNPAIRED_CODE')
+        archive = archived_actor(maintenance_record)
+        require(not os.path.lexists(archive), 'UNRESOLVED_CODE_PUBLICATION')
+        os.rename(ACTOR_HOME, archive); sync(parent)
+    os.rename(staged, ACTOR_HOME); sync(parent)
+    installed = Policy(actor=True); installed.check(installed=False)
+    require(installed.cohort == policy.cohort, 'UNPAIRED_CODE')
+
+
+def resume():
+    policy = Policy(); policy.check(effective=False); record = account()
+    chrony_policy('verify')
+    actor = Policy(actor=True); actor.check(effective=False)
+    require(actor.cohort == policy.cohort, 'UNPAIRED_CODE')
+    require(not os.path.lexists(SENDER_ARCHIVE), 'UNPAIRED_SENDER_RETENTION')
+    # A newly published fragment is not yet PID1's loaded configuration. Keep
+    # the original maintenance gate through reload, validation and socket start.
+    run('/usr/bin/systemctl', 'daemon-reload')
+    policy.check(); actor.check()
+    run('/usr/bin/systemctl', 'enable', '--now', 'kura-clock-broker.socket')
+    run('/usr/bin/systemctl', 'enable', '--now', STEP_SOCKET_UNIT)
+    run('/usr/bin/systemctl', 'enable', '--now', CONFIG_SOCKET_UNIT)
+    run('/usr/bin/systemctl', 'enable', '--now', RTC_SOCKET_UNIT)
+    policy.check(); actor.check()
+    if os.path.lexists(STATE):
+        journal = Journal(STATE, record['uid'])
+        with journal.lock():
+            value = maintenance(record)
+            if value is not None:
+                (STATE / 'maintenance.json').unlink(); sync(STATE)
+
+
+def restore_retained_sender():
+    if not os.path.lexists(SENDER_ARCHIVE):
+        return
+    core, actor = Policy(), Policy(actor=True)
+    core.check(effective=False); actor.check(effective=False)
+    require(core.cohort == actor.cohort, 'UNPAIRED_CODE')
+    record = account()
+    journal = Journal(STATE, record['uid'])
+    with journal.lock():
+        retained_sender(record, journal, maintenance(record), restoring=True)
+
+
+def remove():
+    quiesce()
+    record = account()
+    journal = Journal(STATE, record['uid'])
+    with journal.lock():
+        retained_sender(record, journal, maintenance(record))
+    chrony_policy('remove')
+    for name in UNITS:

@@ -1,0 +1,7 @@
+Running as unit: r248-udev.service; invocation ID: 57398aaea2ed41b58957f5a89ac576d1
+/sys/devices/virtual/net/y248trunk
+settle /sys/devices/virtual/net/y248trunk
+/sys/devices/virtual/net/y248lan
+settle /sys/devices/virtual/net/y248lan
+Error: Connection activation failed: The base network connection was interrupted
+Hint: use 'journalctl -xe NM_CONNECTION=26c83405-abed-4bef-a276-9312e10285fb + NM_DEVICE=y248lan' to get more details.

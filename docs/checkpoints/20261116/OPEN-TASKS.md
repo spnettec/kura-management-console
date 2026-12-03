@@ -1,3 +1,7 @@
+## 2026-12-04 R247–R248 Core 围栏释放后 Agent 冷启与原号续配
+
+父项 #3/#12，关联 #6。R247 实证 Core 围栏释放后旧 Agent 因原标记缺席冷启失败四次。正式 ARM64 Agent `fe43055` 核对原包历史、签名 READY、postinst 和原 Root/boot 后在 R248 自动启动且零重启。Main 自启时直接续配被 reboot broker 的 UNIT_RUNNING 拒绝，正常停 Main 后按原号 dpkg 续配退出 0，同一 Agent 在 Main 复机后恢复 Core 通道。原 VLAN、265 件实装载荷、16 件停机原件、5 件唯一 phase/history 通过。R190/R21/R229 保留，无新 VM。围栏释放与 broker 恢复的正式顺序、其余发行矩阵和四网关待验，完整 3/12。[R247–R248](../20261201/core-agent-released-fence-r248/README.md)
+
 ## 2026-12-04 R245–R246 Core READY 已发布且暂存退役后的冷续配
 
 父项 #3/#12，关联 #6。R245 捕捉到旧 Agent 冷启动仍依赖已退役的原暂存目录。Core `23d1f55c4a` 在 READY 前耐久保留原签名 capture，Agent `c1f167b` 在受限启动中核对原 READY、dpkg、postinst 与同 Root/boot。R246 正式 ARM64 postinst 深中断退出 1，同 Root 新 PID 1 冷启时 Agent 自动可用且零重启。原号正式续配退出 0，同 Agent 接回合法 Main，原 VLAN 的 11 字段、双栈、265 件实装载荷、16 件原件及 4 件阶段/历史证据通过。两个 Root 正常停放，R190/R21/R229 保留，无新 VM。围栏释放后的中断、其余发行矩阵与四网关待验，完整 3/12。[R245–R246](../20261201/core-agent-ready-retirement-r246/README.md)

@@ -1,0 +1,43 @@
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP>
+y248trunk@if2    UP             5a:76:38:3d:f7:08 <BROADCAST,MULTICAST,UP,LOWER_UP>
+y248lan@y248trunk UP             5a:76:38:3d:f7:08 <BROADCAST,MULTICAST,UP,LOWER_UP>
+NAME                     UUID                                  TYPE  DEVICE
+kura-y248lan-connection  26c83405-abed-4bef-a276-9312e10285fb  vlan  y248lan
+DEVICE     TYPE      STATE         CONNECTION
+y248lan    vlan      connected     kura-y248lan-connection
+y248trunk  ethernet  disconnected  --
+lo         loopback  unmanaged     --
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP>
+y248wire@if2     UP             7e:26:da:1a:2c:a8 <BROADCAST,MULTICAST,UP,LOWER_UP>
+y248peer@y248wire UP             7e:26:da:1a:2c:a8 <BROADCAST,MULTICAST,UP,LOWER_UP>
+Dec 03 20:41:52 yofc-core-agent-cold-maintenance-r248-20261204 NetworkManager[1161]: <info>  [1796330512.8300] audit: op="connection-activate" uuid="26c83405-abed-4bef-a276-9312e10285fb" name="kura-y248lan-connection" pid=1200 uid=0 result="success"
+Dec 03 20:41:52 yofc-core-agent-cold-maintenance-r248-20261204 NetworkManager[1161]: <info>  [1796330512.8310] device (y248lan): state change: deactivating -> disconnected (reason 'new-activation', managed-type: 'full')
+Dec 03 20:41:52 yofc-core-agent-cold-maintenance-r248-20261204 NetworkManager[1161]: <info>  [1796330512.8325] device (y248lan): Activation: starting connection 'kura-y248lan-connection' (26c83405-abed-4bef-a276-9312e10285fb)
+Dec 03 20:41:52 yofc-core-agent-cold-maintenance-r248-20261204 NetworkManager[1161]: <info>  [1796330512.8328] device (y248lan): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+Dec 03 20:41:52 yofc-core-agent-cold-maintenance-r248-20261204 NetworkManager[1161]: <info>  [1796330512.8329] manager: NetworkManager state is now CONNECTING
+Dec 03 20:41:52 yofc-core-agent-cold-maintenance-r248-20261204 NetworkManager[1161]: <info>  [1796330512.8329] device (y248lan): state change: prepare -> config (reason 'none', managed-type: 'full')
+Dec 03 20:41:52 yofc-core-agent-cold-maintenance-r248-20261204 NetworkManager[1161]: <info>  [1796330512.8330] device (y248lan): state change: config -> ip-config (reason 'none', managed-type: 'full')
+Dec 03 20:41:52 yofc-core-agent-cold-maintenance-r248-20261204 NetworkManager[1161]: <info>  [1796330512.8427] audit: op="connection-update" uuid="26c83405-abed-4bef-a276-9312e10285fb" name="kura-y248lan-connection" args="connection.timestamp" pid=678 uid=993 result="success"
+Dec 03 20:41:52 yofc-core-agent-cold-maintenance-r248-20261204 NetworkManager[1161]: <info>  [1796330512.8439] device (y248lan): state change: ip-config -> deactivating (reason 'new-activation', managed-type: 'full')
+Dec 03 20:41:52 yofc-core-agent-cold-maintenance-r248-20261204 NetworkManager[1161]: <info>  [1796330512.8440] manager: NetworkManager state is now DISCONNECTING
+Dec 03 20:41:52 yofc-core-agent-cold-maintenance-r248-20261204 NetworkManager[1161]: <info>  [1796330512.8442] device (y248lan): disconnecting for new activation request.
+Dec 03 20:41:52 yofc-core-agent-cold-maintenance-r248-20261204 NetworkManager[1161]: <info>  [1796330512.8442] audit: op="connection-activate" uuid="26c83405-abed-4bef-a276-9312e10285fb" name="kura-y248lan-connection" pid=678 uid=993 result="success"
+Dec 03 20:41:52 yofc-core-agent-cold-maintenance-r248-20261204 NetworkManager[1161]: <info>  [1796330512.8449] device (y248lan): state change: deactivating -> disconnected (reason 'new-activation', managed-type: 'full')
+Dec 03 20:41:52 yofc-core-agent-cold-maintenance-r248-20261204 NetworkManager[1161]: <info>  [1796330512.8464] manager: NetworkManager state is now DISCONNECTED
+Dec 03 20:41:52 yofc-core-agent-cold-maintenance-r248-20261204 NetworkManager[1161]: <info>  [1796330512.8467] device (y248lan): Activation: starting connection 'kura-y248lan-connection' (26c83405-abed-4bef-a276-9312e10285fb)
+Dec 03 20:41:52 yofc-core-agent-cold-maintenance-r248-20261204 NetworkManager[1161]: <info>  [1796330512.8469] device (y248lan): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+Dec 03 20:41:52 yofc-core-agent-cold-maintenance-r248-20261204 NetworkManager[1161]: <info>  [1796330512.8469] manager: NetworkManager state is now CONNECTING
+Dec 03 20:41:52 yofc-core-agent-cold-maintenance-r248-20261204 NetworkManager[1161]: <info>  [1796330512.8470] device (y248lan): state change: prepare -> config (reason 'none', managed-type: 'full')
+Dec 03 20:41:52 yofc-core-agent-cold-maintenance-r248-20261204 NetworkManager[1161]: <info>  [1796330512.8471] device (y248lan): state change: config -> ip-config (reason 'none', managed-type: 'full')
+Dec 03 20:41:52 yofc-core-agent-cold-maintenance-r248-20261204 NetworkManager[1161]: <info>  [1796330512.9942] device (y248lan): state change: ip-config -> ip-check (reason 'none', managed-type: 'full')
+Dec 03 20:41:52 yofc-core-agent-cold-maintenance-r248-20261204 NetworkManager[1161]: <info>  [1796330512.9952] device (y248lan): state change: ip-check -> secondaries (reason 'none', managed-type: 'full')
+Dec 03 20:41:52 yofc-core-agent-cold-maintenance-r248-20261204 NetworkManager[1161]: <info>  [1796330512.9953] device (y248lan): state change: secondaries -> activated (reason 'none', managed-type: 'full')
+Dec 03 20:41:52 yofc-core-agent-cold-maintenance-r248-20261204 NetworkManager[1161]: <info>  [1796330512.9953] manager: NetworkManager state is now CONNECTED_LOCAL
+Dec 03 20:41:52 yofc-core-agent-cold-maintenance-r248-20261204 NetworkManager[1161]: <info>  [1796330512.9954] device (y248lan): Activation: successful, device activated.
+MainPID=678
+NRestarts=0
+InvocationID=1f131ea513c448818638b3863ea260d8
+
+MainPID=690
+NRestarts=0
+InvocationID=cf3a1d5d14c340cba97c5b8ea23b79b6
