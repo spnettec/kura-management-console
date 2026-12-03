@@ -1,0 +1,46 @@
+Thu Dec  3 20:03:32 UTC 2026
+1048738:13149627
+1048735:13149627
+0a772a86-c508-404d-8e6a-5f2abbf021ce
+0a772a86-c508-404d-8e6a-5f2abbf021ce
+{"type":"s","data":["54b63f50b191f2ae90027b5b6b11caa3"]}
+{"type":"s","data":["b878605bdda6c1acfaa4ac2c6b11cb0a"]}
+install ok unpacked	6.0.0+api2~git20261203195107.3014285-1
+MainPID=0
+ControlPID=0
+NRestarts=0
+ActiveState=inactive
+NeedDaemonReload=no
+InvocationID=
+
+MainPID=0
+ControlPID=0
+NRestarts=3
+ActiveState=activating
+NeedDaemonReload=no
+InvocationID=abf73db4a8d94d00b567fa3cbd6a2fa6
+Dec 03 20:02:03 yofc-core-agent-cold-maintenance-r241-20261204 yofc-management-agent[2740]: 2026-12-03T20:02:03.760702Z  INFO yofc_management_agent: agent local control ready socket=/run/kura-management-agent-runtime/control.sock
+Dec 03 20:03:09 yofc-core-agent-cold-maintenance-r241-20261204 yofc-management-agent[2740]: 2026-12-03T20:03:09.945181Z  WARN yofc_management_agent::local: local control peer rejected error=unexpected end of file
+Dec 03 20:03:22 yofc-core-agent-cold-maintenance-r241-20261204 nsenter[152]: Native agent setup refused: Configured Core required for local peer authorization
+Dec 03 20:03:25 yofc-core-agent-cold-maintenance-r241-20261204 nsenter[212]: Native agent setup refused: Configured Core required for local peer authorization
+Dec 03 20:03:28 yofc-core-agent-cold-maintenance-r241-20261204 nsenter[220]: Native agent setup refused: Configured Core required for local peer authorization
+Dec 03 20:03:32 yofc-core-agent-cold-maintenance-r241-20261204 nsenter[227]: Native agent setup refused: Configured Core required for local peer authorization
+/opt/eclipse/.kura-preserve:
+total 8
+drwx------ 1 root  root             244 Dec  3 20:03 .
+drwxr-xr-x 1 root  root             400 Dec  3 20:03 ..
+-rw------- 1 root  root             731 Dec  3 20:03 .capture.json
+drwxr-x--- 1 root  kura-key-control 150 Dec  3 20:01 .old-home
+-rw------- 1 root  root             220 Dec  3 20:03 .payload-issued.json
+drwx------ 1 kurad kurad             68 Dec  3 20:01 addon-data
+drwx------ 1 root  root              16 Dec  3 20:03 bin
+drwxr-x--- 1 root  root              44 Dec  3 20:03 console
+drwx------ 1 kurad kurad             66 Dec  3 20:02 data
+drwx------ 1 root  root              70 Dec  3 20:03 encryption
+drwxr-xr-x 1 root  root              42 Dec  3 20:03 framework
+drwxr-xr-x 1 root  root              12 Dec  3 20:03 libexec
+drwx------ 1 kurad kurad              0 Dec  3 20:01 log
+drwx------ 1 kurad kurad             28 Dec  3 20:01 packages
+drwxr-x--- 1 root  kura-key-control  76 Dec  3 20:01 siblings
+drwx------ 1 root  root              80 Dec  3 20:03 systemd
+drwx------ 1 kurad kurad             78 Dec  3 20:01 user

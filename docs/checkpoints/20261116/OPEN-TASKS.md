@@ -1,3 +1,7 @@
+## 2026-12-04 R241–R243 Core 换版期间 Agent 冷启动
+
+父项 #3/#12，关联 #6。R241 复现旧 Agent 在 Core unpacked 时的原 peer 拒绝，容器冷启 Root 设备号变化，现场保留。R242 实证 Networking 模板已随 Core 原数据暂存，首次候选仍缺模板。Agent 本地 `2c11ef4`、`7eb8f4a` 将正式启动限定在已核签的 Core 升级与原 peer 上。R243 正式 ARM64 同 Root 解包时原 Agent 保持，重新启动 Agent 后 Main 为 0、UDS 可用、自动重启为 0。正式续配后同一 Agent 接回 Main，原 VLAN UUID、双栈 802.1Q、11 个原字段、265 件实装载荷及 16 件冷读原件通过。三测试容器正常停放，R190/R21/R229 原身份保持。独立 PID 1 冷启与其余中断矩阵待验，完整 3/12。[R241–R243](../20261201/core-agent-cold-maintenance-r243/README.md)
+
 ## 2026-12-04 R240 firewall-only 冷启动与双向切换
 
 父项 #3/#6/#12。当前 ARM64 独占 Root 在 firewall-only 配置的登记发布前中断，dpkg 退出 1。同 Root 冷启保持 17 件原件与 Agent UDS，正式续配退出 0。旧 firewall-only 遗漏无站点文件时的已确认双栈模型。配对 Networking `64909a7`、Core `3014285b73` 和 native worker `4927ed1` 后，实装启动器产生两笔 APPLIED，原 17 件防火墙历史逐字节相符。换回完整 Networking 后原 Agent 进程、双栈标记 UDP、11 个 VLAN 字段及 265 件载荷通过。Agent 恰逢 Core 冷换版而提前启动时有六次自动重启，该常驻缺口继续内部待验。R240 正常停放并冷读 39 件，R208/R229/R190/R21 保留。完整 3/12。[R240](../20261201/firewall-provider-switch-r240/README.md)

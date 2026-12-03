@@ -1,0 +1,39 @@
+sha256 Fingerprint=E1:2D:A5:50:AE:9D:A2:4F:CA:AA:C2:C1:7E:ED:A0:1B:DA:5B:F3:1E:AC:F3:1B:E2:9C:CB:CC:E9:13:AB:56:1B
+LISTEN 0      50                 *:443             *:*    users:(("java",pid=5663,fd=146))
+gwt	302
+password-login	200
+xsrf	200
+get-after	200
+/etc/machine-id: OK
+active
+active
+active
+3800f8d9-f8c9-4976-ba03-8c8ca3e14b0d
+vlan
+y243lan
+y243trunk
+243
+192.0.2.10/24
+2001:db8:243::10/64
+243
+192.0.2.10/24
+2001:db8:243::10/64
+3: y243lan@y243trunk: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether 6a:db:b1:f0:3b:a4 brd ff:ff:ff:ff:ff:ff promiscuity 0 allmulti 0 minmtu 0 maxmtu 65535
+    vlan protocol 802.1Q id 243 <REORDER_HDR> addrgenmode none numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536
+y243lan@y243trunk UP             192.0.2.10/24 2001:db8:243::10/64 fe80::c546:4d3f:7b69:e05a/64
+Peer net:[4026534158]. Gateway net:[4026533397].
+PING 192.0.2.20 (192.0.2.20) from 192.0.2.10 y243lan: 56(84) bytes of data.
+802.1Q vid=243 IPv4 src=192.0.2.10 dst=192.0.2.20 icmp=8
+802.1Q vid=243 IPv4 src=192.0.2.20 dst=192.0.2.10 icmp=0
+
+--- 192.0.2.20 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2073ms
+rtt min/avg/max/mdev = 0.070/0.073/0.076/0.002 ms
+PING 2001:db8:243::20 (2001:db8:243::20) from 2001:db8:243::10 y243lan: 56 data bytes
+802.1Q vid=243 IPv6 src=2001:db8:243::10 dst=2001:db8:243::20 icmp=128
+802.1Q vid=243 IPv6 src=2001:db8:243::20 dst=2001:db8:243::10 icmp=129
+
+--- 2001:db8:243::20 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2044ms
+rtt min/avg/max/mdev = 0.056/0.087/0.124/0.027 ms

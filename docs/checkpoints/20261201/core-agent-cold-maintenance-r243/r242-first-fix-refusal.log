@@ -1,0 +1,7 @@
+Job for kura-management-agent-v2.service failed because the control process exited with error code.
+See "systemctl status kura-management-agent-v2.service" and "journalctl -xeu kura-management-agent-v2.service" for details.
+First candidate start refused as observed (1)
+Dec 03 20:10:17 yofc-core-agent-cold-maintenance-r242-20261204 nsenter[4271]: Native agent setup refused: FileNotFoundError
+MainPID=0
+NRestarts=0
+ActiveState=activating

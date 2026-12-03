@@ -1,0 +1,38 @@
+Final signed template/startup unit regression
+.....................
+----------------------------------------------------------------------
+Ran 21 tests in 0.827s
+
+OK
+
+Registered native source tests
+Ran 20 tests in 0.977s
+OK
+Ran 21 tests in 8.788s
+OK
+
+Official Debian 13 packaging tests from registered checkout
+Python 3.13.5
+Ran 101 tests in 3.375s
+OK
+
+Unchanged Rust and protocol inputs
+Registered Rust and build input names and digests matched 262
+Protocol source SHA 8f917123bc3b40aca824cc4fbace587d6582ad650a384d98dfa3c9f76c2587f9
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 879 filtered out; finished in 0.00s
+
+Final formal ARM64 outputs
+cargo 1.95.0 (f2d3ce0bd 2026-03-21)
+rustc 1.95.0 (59807616e 2026-04-14)
+b64f395ee00eebcbfd0ff3adcc51ef44aafe2fb65e5eb19d5d0193a86db08076  source-manifest.json
+55d18528083ba60bb3e5aaa6030e53c923133e49db1a305004ad2ecc6eb03f6b  /bridge.jar
+}
+Package: kura-management-agent
+Version: 0.1.0~r243.7eb8f4a-1
+Architecture: arm64
+Package: kura-management-nm-observer
+Version: 0.1.0~r243.7eb8f4a-1
+Architecture: all
+Depends: kura-management-agent (= 0.1.0~r243.7eb8f4a-1), systemd, nftables, python3, util-linux
+f71667237e33d062fc8a764c340bd1537c19b79a83a30fc96476bb1aaadc5cf1  /artifacts/agent-deb/kura-management-agent_0.1.0~r243.7eb8f4a-1_arm64.deb
+bef3fff82b4a26efc1c718e91426e6322ac125b4039df807a211b91cb9ee847d  /artifacts/observer-deb/kura-management-nm-observer_0.1.0~r243.7eb8f4a-1_all.deb
