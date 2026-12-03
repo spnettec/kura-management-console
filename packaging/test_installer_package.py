@@ -14,6 +14,41 @@ from setup import Setup
 
 
 class IndependentInstallerPackageTests(unittest.TestCase):
+    def test_docker_release_receipt_adds_a_pinned_image_and_detects_replaced_archive(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary)
+            entries={}
+
+            def blob(document):
+                data=json.dumps(document).encode()
+                digest=hashlib.sha256(data).hexdigest()
+                entries['blobs/sha256/'+digest]=data
+                return 'sha256:'+digest
+
+            revision='a'*40
+            config=blob({'architecture':'arm64','os':'linux',
+                         'config':{'Labels':{'org.opencontainers.image.revision':revision}}})
+            manifest=blob({'config':{'digest':config}})
+            entries['index.json']=json.dumps({'manifests':[{'digest':manifest}]}).encode()
+            archive=root/'release.tar.gz'
+            with tarfile.open(archive,'w:gz') as stream:
+                for name,data in entries.items():
+                    entry=tarfile.TarInfo(name)
+                    entry.size=len(data)
+                    stream.addfile(entry,io.BytesIO(data))
+            image={**build.docker_archive(archive),'key':'test-arm64','title':'Test ARM64',
+                   'binarySha256':'b'*64,'maintenanceProtocolVersion':2,'fencedStartupCommand':'serve-maintenance'}
+            receipt=root/'release.json'
+            receipt.write_text(json.dumps({'schemaVersion':1,'archive':archive.name,'image':image}))
+            legacy=build.docker_image_catalog(())['images']
+            self.assertEqual(build.docker_image_catalog([receipt])['images'],[*legacy,image])
+            with self.assertRaisesRegex(RuntimeError,'Invalid approved image'):
+                build.docker_image_catalog([receipt,receipt])
+            image['sourceRevision']='c'*40
+            receipt.write_text(json.dumps({'schemaVersion':1,'archive':archive.name,'image':image}))
+            with self.assertRaisesRegex(RuntimeError,'differs from its approved archive'):
+                build.docker_image_catalog([receipt])
+
     def test_runtime_pins_retain_assets_but_allow_package_manager_documentation_exclusions(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

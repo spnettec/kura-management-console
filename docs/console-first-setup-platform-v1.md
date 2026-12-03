@@ -50,6 +50,8 @@
 
 ## Docker 冻结启动与代际升级候选
 
+发行时从已登记 Git 提交构建并标注 `org.opencontainers.image.revision`，用 `docker image save --platform linux/arm64 <镜像 ID> | gzip -n > console.tar.gz` 导出单架构离线镜像。运行 `python3 packaging/build.py docker-image-receipt --archive console.tar.gz --revision <完整提交> --key <版本键> --title <版本名> --destination console-image.json`，核对本地镜像中的实际二进制和维护能力，再为 `installer-deb` 传入 `--docker-image-receipt console-image.json`。每份归档对应一份回执。安装器保留现有批准条目，新增条目的归档、OCI manifest、镜像配置、Git 提交和二进制摘要随发行目录核验。分发工具包、原镜像归档与回执供安装者复核。
+
 界面新增所选 Docker 中心的冻结、停服、原编号观察、完成维护并启动、升级所选镜像并启动。先导入支持维护启动的目标镜像，再进入维护。旧镜像缺少此启动能力时只能升级到受支持的新镜像，不能先解冻后启动来替代升级保护。
 
 根维护台账把实际守护进程动作及应用冻结/完成动作的意图、成功回执分别保存。冻结时先禁用旧容器的自动重启；只有原冻结及成功停服回执、实际停止和PID0都匹配，才可创建下一个容器。旧容器、原记录和原数据卷保留，不自动降级或回滚。缺回执不因容器状态变化而补记成功，UNKNOWN不重发、不更换编号绕过。

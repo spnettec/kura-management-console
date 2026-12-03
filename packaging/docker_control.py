@@ -47,6 +47,40 @@ def protected(path,maximum=4*1024*1024):
         return data
 
 
+def read_archive_identity(stream):
+    """Read one bounded OCI image identity from an already opened archive."""
+    with tarfile.open(fileobj=stream,mode='r:gz') as archive:
+        members=archive.getmembers()
+        if len(members)>4096 or sum(member.size for member in members)>512*1024*1024 \
+                or len({member.name for member in members})!=len(members):
+            raise RuntimeError('Invalid archive bounds')
+
+        def metadata(name):
+            member=archive.getmember(name)
+            if not member.isfile() or member.size>65536:
+                raise RuntimeError('Invalid OCI metadata')
+            return archive.extractfile(member).read(65537)
+
+        def descriptor(digest):
+            if not re.fullmatch(r'sha256:[a-f0-9]{64}',digest):
+                raise RuntimeError('Invalid OCI digest')
+            data=metadata('blobs/sha256/'+digest.removeprefix('sha256:'))
+            if 'sha256:'+hashlib.sha256(data).hexdigest()!=digest:
+                raise RuntimeError('OCI metadata digest differs')
+            return json.loads(data)
+
+        manifests=json.loads(metadata('index.json')).get('manifests',[])
+        if len(manifests)!=1:
+            raise RuntimeError('Exactly one OCI image manifest is required')
+        manifest_id=manifests[0]['digest']
+        image_id=descriptor(manifest_id)['config']['digest']
+        config=descriptor(image_id)
+        if config.get('architecture') not in ('arm64','amd64') or config.get('os')!='linux':
+            raise RuntimeError('Archive must contain an ARM64 or AMD64 Linux image')
+        return {'manifestId':manifest_id,'imageId':image_id,'architecture':config['architecture'],
+                'sourceRevision':(config.get('config',{}).get('Labels') or {}).get('org.opencontainers.image.revision')}
+
+
 def atomic(path,value):
     data=(json.dumps(value,sort_keys=True,indent=2)+'\n').encode()
     descriptor,name=tempfile.mkstemp(prefix='.pending-',dir=path.parent)
@@ -92,7 +126,10 @@ class DockerControl:
     def save(self,record):atomic(self.path(record['operationId']),record)
 
     def catalog(self):
-        catalog=json.loads(protected(self.setup.path(CATALOG)))
+        return self.validate_catalog(json.loads(protected(self.setup.path(CATALOG))))
+
+    @staticmethod
+    def validate_catalog(catalog):
         if catalog.get('schemaVersion')!=1 or not isinstance(catalog.get('images'),list) or len(catalog['images'])>64:
             raise RuntimeError('Invalid approved image catalog')
         keys=set()
@@ -103,6 +140,7 @@ class DockerControl:
                     or any(not re.fullmatch(r'[a-f0-9]{64}',image.get(field,'')) for field in ['archiveSha256','binarySha256']) \
                     or type(image.get('archiveSize')) is not int or not 0<image['archiveSize']<=MAX_ARCHIVE \
                     or image.get('architecture') not in ['arm64','amd64'] \
+                    or 'sourceRevision' in image and not re.fullmatch(r'[a-f0-9]{40}',image['sourceRevision']) \
                     or type(image.get('maintenanceProtocolVersion')) is not int or image.get('maintenanceProtocolVersion') not in [1,2] \
                     or image.get('maintenanceProtocolVersion')==2 and image.get('fencedStartupCommand')!='serve-maintenance' \
                     or not isinstance(image.get('title'),str) or not 0<len(image['title'])<=128:
@@ -151,23 +189,10 @@ class DockerControl:
             if not stat.S_ISREG(info.st_mode) or info.st_uid!=0 or info.st_mode&0o022 or info.st_size!=image['archiveSize'] \
                     or hashlib.file_digest(stream,'sha256').hexdigest()!=image['archiveSha256']:raise RuntimeError('Original archive differs')
             stream.seek(0)
-            with tarfile.open(fileobj=stream,mode='r:gz') as archive:
-                members=archive.getmembers()
-                if len(members)>4096 or sum(member.size for member in members)>512*1024*1024 \
-                        or len({member.name for member in members})!=len(members):raise RuntimeError('Invalid archive bounds')
-                def metadata(name):
-                    member=archive.getmember(name)
-                    if not member.isfile() or member.size>65536:raise RuntimeError('Invalid OCI metadata')
-                    return archive.extractfile(member).read(65537)
-                index=json.loads(metadata('index.json'))
-                if len(index.get('manifests',[]))!=1 or index['manifests'][0]['digest']!=image['manifestId']:raise RuntimeError('Archive manifest differs')
-                manifest=metadata('blobs/sha256/'+image['manifestId'].removeprefix('sha256:'))
-                if 'sha256:'+hashlib.sha256(manifest).hexdigest()!=image['manifestId'] \
-                        or json.loads(manifest)['config']['digest']!=image['imageId']:raise RuntimeError('Manifest configuration differs')
-                config=metadata('blobs/sha256/'+image['imageId'].removeprefix('sha256:'))
-                if 'sha256:'+hashlib.sha256(config).hexdigest()!=image['imageId']:raise RuntimeError('Configuration digest differs')
-                parsed=json.loads(config)
-                if parsed.get('architecture')!=image['architecture'] or parsed.get('os')!='linux':raise RuntimeError('Configuration architecture differs')
+            actual=read_archive_identity(stream)
+            if any(actual[field]!=image[field] for field in ('manifestId','imageId','architecture')) \
+                    or 'sourceRevision' in image and actual['sourceRevision']!=image['sourceRevision']:
+                raise RuntimeError('Approved OCI image identity differs')
 
     def verify_import(self,operation):
         with self.lock():

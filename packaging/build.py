@@ -10,6 +10,7 @@ import struct
 import subprocess
 import tarfile
 import tempfile
+from docker_control import DockerControl, MAX_ARCHIVE, read_archive_identity
 from native_packages import NativePackages
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,7 +18,84 @@ PACKAGING = ROOT / 'packaging'
 
 
 def sha(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    with path.open('rb') as stream:
+        return hashlib.file_digest(stream,'sha256').hexdigest()
+
+
+def docker_archive(archive):
+    if archive.is_symlink() or not archive.is_file() or not 0<archive.stat().st_size<=MAX_ARCHIVE:
+        raise RuntimeError('A bounded regular Docker image archive is required')
+    with archive.open('rb') as stream:
+        digest=hashlib.file_digest(stream,'sha256').hexdigest()
+        stream.seek(0)
+        return {**read_archive_identity(stream),'archiveSha256':digest,'archiveSize':archive.stat().st_size}
+
+
+def docker_image_receipt(archive,revision,key,title,destination):
+    if destination.exists():
+        raise RuntimeError('Keep the prior receipt; select a new destination')
+    if not re.fullmatch(r'[a-f0-9]{40}',revision):
+        raise RuntimeError('An exact console Git commit is required')
+    identity=docker_archive(archive)
+    if identity['sourceRevision']!=revision:
+        raise RuntimeError('Archive revision differs from the selected console commit')
+    ref=identity['imageId']
+    result=subprocess.run(['docker','image','inspect',ref],capture_output=True)
+    if result.returncode:
+        ref=identity['manifestId']
+        result=subprocess.run(['docker','image','inspect',ref],capture_output=True,check=True)
+    (local,)=json.loads(result.stdout)
+    if local['Id']!=ref or local.get('Architecture')!=identity['architecture'] \
+            or local.get('Os')!='linux' or local['Config']['Labels'].get('org.opencontainers.image.revision')!=revision:
+        raise RuntimeError('The exact released image must be present in the local Docker engine')
+    with tempfile.TemporaryDirectory(prefix='yofc-release-payload-') as directory:
+        binary=Path(directory)/'console'
+        provenance=Path(directory)/'provenance.json'
+        container=subprocess.check_output(['docker','create','--pull=never','--network=none','--read-only',
+            '--tmpfs','/var/lib/kura-management-console',ref],text=True).strip()
+        if not re.fullmatch(r'[a-f0-9]{64}',container):
+            raise RuntimeError('The image inspection container has no exact ID')
+        try:
+            subprocess.run(['docker','cp',container+':/usr/local/bin/yofc-management-console',str(binary)],check=True)
+            subprocess.run(['docker','cp',container+':/usr/share/kura-management-console/local-command-provenance.json',
+                            str(provenance)],check=True)
+            if binary.is_symlink() or not binary.is_file() or provenance.is_symlink() or not provenance.is_file():
+                raise RuntimeError('The release image lacks regular console payload files')
+            binary_digest=sha(binary)
+            command_provenance=json.loads(provenance.read_text())
+        finally:
+            subprocess.run(['docker','rm','--volumes',container],check=True,stdout=subprocess.DEVNULL)
+    if command_provenance.get('binarySha256')!=binary_digest \
+            or command_provenance.get('maintenanceProtocolVersion')!=2 \
+            or command_provenance.get('fencedStartupCommand')!='serve-maintenance' \
+            or set(command_provenance.get('maintenanceCommands',[]))!={'maintenance-status','maintenance-begin','maintenance-complete'}:
+        raise RuntimeError('The released image lacks matching fenced maintenance provenance')
+    image={**identity,'key':key,'title':title,'binarySha256':binary_digest,
+           'maintenanceProtocolVersion':2,'fencedStartupCommand':'serve-maintenance'}
+    DockerControl.validate_catalog({'schemaVersion':1,'images':[image]})
+    receipt={'schemaVersion':1,'archive':str(archive.absolute()),'image':image}
+    with destination.open('x') as output:
+        output.write(json.dumps(receipt,indent=2)+'\n')
+    return receipt
+
+
+def docker_image_catalog(receipts):
+    catalog=json.loads((PACKAGING/'images.json').read_text())
+    for file in receipts:
+        receipt=json.loads(file.read_text())
+        if receipt.get('schemaVersion')!=1:
+            raise RuntimeError('A versioned Docker image release receipt is required')
+        image=receipt['image']
+        artifact=Path(receipt['archive'])
+        if not artifact.is_absolute():
+            artifact=file.parent/artifact
+        if not re.fullmatch(r'[a-f0-9]{40}',image.get('sourceRevision','')) \
+                or image.get('maintenanceProtocolVersion')!=2 \
+                or any(image.get(field)!=value for field,value in docker_archive(artifact).items()):
+            raise RuntimeError('Docker image receipt differs from its approved archive')
+        catalog['images'].append(image)
+    DockerControl.validate_catalog(catalog)
+    return catalog
 
 
 def source_files(root):
@@ -262,7 +340,7 @@ def installed_payload_pins(payload):
     return required, documentation
 
 
-def installer_deb(version,destination,source_manifest,native_receipts=(),with_cockpit=True):
+def installer_deb(version,destination,source_manifest,native_receipts=(),with_cockpit=True,docker_receipts=()):
     """Host tools can be repaired while a server remains durably frozen.
 
     No server binaries, units, state, migrations or maintainer scripts belong to
@@ -282,6 +360,7 @@ def installer_deb(version,destination,source_manifest,native_receipts=(),with_co
     for source in sources:
         if source.is_symlink() or not source.is_file() or staged.get(str(source.relative_to(ROOT)))!=sha(source):
             raise RuntimeError('Host installer source differs from its staged provenance')
+    images=docker_image_catalog(docker_receipts)
     destination.mkdir(parents=True);payload=destination/'root';critical=[]
     for source in sources:
         relative=Path('usr/share/polkit-1/actions')/source.name if source.suffix=='.policy' else \
@@ -289,6 +368,8 @@ def installer_deb(version,destination,source_manifest,native_receipts=(),with_co
             Path('usr/share/cockpit/yofc-console-setup')/source.name if source.parent.name=='cockpit' else \
             Path('usr/share/kura-management-console-installer/images.json') if source.name=='images.json' else Path('usr/lib/kura-management-console')/source.name
         target=payload/relative;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,target);target.chmod(0o644)
+        if source.name=='images.json' and docker_receipts:
+            target.write_text(json.dumps(images,indent=2)+'\n')
         critical.append({'path':'/'+str(relative),'sha256':sha(target)})
     wrapper=payload/'usr/sbin/kura-console-setup';wrapper.parent.mkdir(parents=True)
     wrapper.write_text('#!/bin/sh\nexec /usr/bin/python3 /usr/lib/kura-management-console/setup.py "$@"\n');wrapper.chmod(0o755)
@@ -349,7 +430,9 @@ Description: Authenticated YOFC console host installation and maintenance tools
                'maintainerScripts':[],'criticalFiles':critical,'guiEntrypointDependency':with_cockpit,
                'desktopEntrypoint':'com.yofc.KuraConsoleSetup.desktop' if with_cockpit else None,
                  'hostUiBootstrapProtocolVersion':1 if with_cockpit else 0,
-               'approvedNativePackages':len(packages),'nativePackageCatalogSha256':sha(catalog)}
+               'approvedNativePackages':len(packages),'nativePackageCatalogSha256':sha(catalog),
+               'approvedDockerImages':len(images['images']),
+               'dockerImageCatalogSha256':sha(share/'images.json')}
     (destination/'package.json').write_text(json.dumps(receipt,indent=2)+'\n');return receipt
 
 
@@ -374,14 +457,24 @@ if __name__ == '__main__':
     installer.add_argument('--destination',type=Path,required=True)
     installer.add_argument('--source-manifest',type=Path,required=True)
     installer.add_argument('--native-package-receipt',type=Path,action='append',default=[])
+    installer.add_argument('--docker-image-receipt',type=Path,action='append',default=[])
     installer.add_argument('--without-cockpit',action='store_true',help='Explicit headless tools/repair package; default delivery includes Cockpit')
+    image = sub.add_parser('docker-image-receipt')
+    image.add_argument('--archive',type=Path,required=True)
+    image.add_argument('--revision',required=True)
+    image.add_argument('--key',required=True)
+    image.add_argument('--title',required=True)
+    image.add_argument('--destination',type=Path,required=True)
     args = parser.parse_args()
     if args.action == 'source':
         result = stage(args.destination)
     elif args.action == 'protocol-release':
         result = protocol_release(args.revision, args.destination)
     elif args.action=='installer-deb':
-        result=installer_deb(args.version,args.destination,args.source_manifest,args.native_package_receipt,not args.without_cockpit)
+        result=installer_deb(args.version,args.destination,args.source_manifest,args.native_package_receipt,
+                             not args.without_cockpit,args.docker_image_receipt)
+    elif args.action=='docker-image-receipt':
+        result=docker_image_receipt(args.archive,args.revision,args.key,args.title,args.destination)
     else:
         result = deb(args.binary, args.sha256, args.architecture, args.version, args.destination, args.source_manifest, args.web_dist)
     print(json.dumps(result, indent=2))
