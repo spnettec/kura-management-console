@@ -6,8 +6,8 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use std::{
     collections::HashSet,
-    fs::File,
-    io::Read,
+    fs::{self, File},
+    io::{ErrorKind, Read},
     path::{Path, PathBuf},
     sync::{
         Arc, RwLock,
@@ -16,6 +16,8 @@ use std::{
 };
 use tokio_util::sync::CancellationToken;
 use uuid::Uuid;
+
+const ACTIVE_SELECTOR: &str = "tls-runtime-active.json";
 
 #[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
@@ -177,15 +179,39 @@ fn resolve(base: &Config, manifest: &Manifest) -> Result<Active> {
     })
 }
 
+fn load_selected_manifest(root: &Path) -> Result<Option<Manifest>> {
+    let pointer = root.join(ACTIVE_SELECTOR);
+    match fs::symlink_metadata(&pointer) {
+        Ok(_) => return Ok(Some(serde_json::from_slice(&files::read_private(&pointer)?)?)),
+        Err(error) if error.kind() == ErrorKind::NotFound => {}
+        Err(error) => return Err(error.into()),
+    }
+    let entries = match fs::read_dir(root.join("tls-operations")) {
+        Ok(entries) => entries,
+        Err(error) if error.kind() == ErrorKind::NotFound => return Ok(None),
+        Err(error) => return Err(error.into()),
+    };
+    for entry in entries {
+        let name = entry?.file_name();
+        let name = name.to_str().context("invalid TLS journal name")?;
+        // A published intent or receipt proves the selector previously existed.
+        // A rejection alone does not establish a change of generation.
+        ensure!(
+            !name.ends_with(".intent.json") && !name.ends_with(".receipt.json"),
+            "active TLS selector missing after activation was recorded; restore the original selector"
+        );
+    }
+    Ok(None)
+}
+
 /// Observe only the selected immutable generation. No lease, directories,
 /// pending selection, operation replay, or pointer publication is performed.
 fn observe_selected(base: &Config) -> Result<Active> {
     rustls::crypto::ring::default_provider().install_default().ok();
     tls_store::reject_legacy(base)?;
     client_ca_store::reject_legacy(base)?;
-    let pointer=Path::new(&base.state_dir).join("tls-runtime-active.json");
-    let manifest=if pointer.try_exists()? {
-        serde_json::from_slice(&files::read_private(&pointer)?)?
+    let manifest=if let Some(manifest) = load_selected_manifest(Path::new(&base.state_dir))? {
+        manifest
     } else {
         Manifest{schema_version:1,id:Uuid::nil(),tls:tls_store::selection(base,false)?,
             client_ca:client_ca_store::selection(base,false)?,material_digest:String::new(),
@@ -221,22 +247,22 @@ impl TlsRuntime {
         // staged; starting a process is never approval to activate them.
         tls_store::reject_legacy(&base)?;
         client_ca_store::reject_legacy(&base)?;
-        let pointer = root.join("tls-runtime-active.json");
-        let manifest = if pointer.try_exists()? {
-            serde_json::from_slice(&files::read_private(&pointer)?)?
-        } else {
-            Manifest {
+        let selected = load_selected_manifest(root)?;
+        let needs_publication = selected.is_none();
+        let manifest = match selected {
+            Some(manifest) => manifest,
+            None => Manifest {
                 schema_version: 1,
                 id: Uuid::new_v4(),
                 tls: tls_store::selection(&base, false)?,
                 client_ca: client_ca_store::selection(&base, false)?,
                 material_digest: String::new(),
                 published_origin: None,
-            }
+            },
         };
         let active = resolve(&base, &manifest)?;
-        if !pointer.try_exists()? {
-            files::publish_new(&pointer, &serde_json::to_vec(&active.manifest)?)?;
+        if needs_publication {
+            files::publish_new(&root.join(ACTIVE_SELECTOR), &serde_json::to_vec(&active.manifest)?)?;
         }
         Ok(Arc::new(Self {
             base,
@@ -487,7 +513,7 @@ impl TlsRuntime {
                 .operation(request.operation_id)?
                 .context("activation intent publication is uncertain");
         }
-        let pointer = Path::new(&self.base.state_dir).join("tls-runtime-active.json");
+        let pointer = Path::new(&self.base.state_dir).join(ACTIVE_SELECTOR);
         if files::publish_replace(&pointer, &serde_json::to_vec(&candidate.manifest)?).is_err() {
             // Publication may have happened. Keep the original intent UNKNOWN,
             // stop gateway dispatch and retain HTTPS for authenticated review.
@@ -579,8 +605,10 @@ impl TlsRuntime {
     }
 }
 
-pub(crate) fn maintenance_records(directory: &Path) -> Result<()> {
-    for entry in std::fs::read_dir(directory)? {
+pub(crate) fn maintenance_records(root: &Path) -> Result<()> {
+    load_selected_manifest(root)?;
+    let directory = root.join("tls-operations");
+    for entry in fs::read_dir(&directory)? {
         let name = entry?
             .file_name()
             .into_string()
@@ -605,7 +633,9 @@ pub(crate) fn maintenance_records(directory: &Path) -> Result<()> {
 #[test]
 fn platform_maintenance_requires_the_exact_tls_receipt_not_just_a_file() {
     for outcome in ["missing", "different", "matching"] {
-        let directory = tempfile::tempdir().unwrap();
+        let root = tempfile::tempdir().unwrap();
+        let directory = root.path().join("tls-operations");
+        files::directory(&directory).unwrap();
         let id = Uuid::new_v4();
         let request = ActivationRequest {
             operation_id: id,
@@ -628,7 +658,12 @@ fn platform_maintenance_requires_the_exact_tls_receipt_not_just_a_file() {
             ca_approval: None,
         };
         files::publish_new(
-            &directory.path().join(format!("{id}.intent.json")),
+            &root.path().join(ACTIVE_SELECTOR),
+            &serde_json::to_vec(&intent.target).unwrap(),
+        )
+        .unwrap();
+        files::publish_new(
+            &directory.join(format!("{id}.intent.json")),
             &serde_json::to_vec(&intent).unwrap(),
         )
         .unwrap();
@@ -638,13 +673,13 @@ fn platform_maintenance_requires_the_exact_tls_receipt_not_just_a_file() {
                 receipt.pending_revision = "other-revision".into();
             }
             files::publish_new(
-                &directory.path().join(format!("{id}.receipt.json")),
+                &directory.join(format!("{id}.receipt.json")),
                 &serde_json::to_vec(&receipt).unwrap(),
             )
             .unwrap();
         }
         assert_eq!(
-            maintenance_records(directory.path()).is_ok(),
+            maintenance_records(root.path()).is_ok(),
             outcome == "matching"
         );
     }

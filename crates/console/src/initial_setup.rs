@@ -922,7 +922,7 @@ pub(crate) fn maintenance_records(root: &FsPath) -> Result<()> {
     let tls = root.join("tls-operations");
     if tls.try_exists()? {
         private_directory(&tls)?;
-        crate::tls_runtime::maintenance_records(&tls)?;
+        crate::tls_runtime::maintenance_records(root)?;
     }
     Ok(())
 }

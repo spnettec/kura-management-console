@@ -69,6 +69,68 @@ fn request(runtime: &TlsRuntime) -> ActivationRequest {
 }
 
 #[test]
+fn tls_runtime_missing_selector_preserves_published_activation() {
+    for missing_record in [None, Some("receipt"), Some("intent")] {
+        let (_dir, config) = fixture();
+        let runtime = TlsRuntime::open(config.clone()).unwrap();
+        let request = stage(&runtime);
+        let id = request.operation_id;
+        assert_eq!(
+            runtime.activate(request, "selector-test-admin").unwrap()["state"],
+            "APPLIED"
+        );
+        let state = Path::new(&config.state_dir);
+        let pointer = state.join("tls-runtime-active.json");
+        let saved = state.join("saved-selector.json");
+        let bytes = fs::read(&pointer).unwrap();
+        let journal_paths: Vec<_> = ["intent", "receipt"]
+            .into_iter()
+            .filter(|kind| Some(*kind) != missing_record)
+            .map(|kind| {
+                let path = runtime.operation_path(id, kind);
+                let bytes = fs::read(&path).unwrap();
+                (path, bytes)
+            })
+            .collect();
+        if let Some(kind) = missing_record {
+            fs::remove_file(runtime.operation_path(id, kind)).unwrap();
+        }
+        drop(runtime);
+        fs::rename(&pointer, &saved).unwrap();
+
+        let observe = readiness_fingerprint(&config);
+        let maintenance_listener = maintenance_web_config(&config);
+        let maintenance = maintenance_records(state);
+        let serve = TlsRuntime::open(config.clone());
+        assert!(observe.is_err(), "readiness fell back for {missing_record:?}");
+        assert!(
+            maintenance_listener.is_err(),
+            "maintenance HTTPS fell back for {missing_record:?}"
+        );
+        assert!(maintenance.is_err(), "maintenance accepted {missing_record:?}");
+        assert!(serve.is_err(), "startup fell back for {missing_record:?}");
+        assert!(!pointer.exists());
+        for (path, contents) in journal_paths {
+            assert_eq!(fs::read(path).unwrap(), contents);
+        }
+
+        fs::rename(saved, &pointer).unwrap();
+        assert_eq!(fs::read(&pointer).unwrap(), bytes);
+        let recovered = TlsRuntime::open(config).unwrap();
+        let status = recovered.status().unwrap();
+        assert_eq!(status["generation"], json!(id));
+        assert_eq!(
+            status["certificateFingerprint"],
+            crate::settings::certificate_fingerprint(CERT2).unwrap()
+        );
+        assert_eq!(
+            status["caFingerprint"],
+            client_ca_store::validate(CA2).unwrap()
+        );
+    }
+}
+
+#[test]
 fn published_origin_is_bound_to_the_original_generation_and_receipt() {
     let (_dir, config) = fixture();
     let runtime = TlsRuntime::open(config.clone()).unwrap();
