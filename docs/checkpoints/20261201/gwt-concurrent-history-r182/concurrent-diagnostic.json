@@ -1,0 +1,67 @@
+{
+  "phase": "diagnostic",
+  "reads": [
+    {
+      "role": "pagination",
+      "method": "listArchives",
+      "start": 7667.805458,
+      "http": 200,
+      "end": 8683.826375
+    },
+    {
+      "role": "archive",
+      "method": "getArchive",
+      "start": 7676.745167,
+      "http": 200,
+      "end": 8683.812208
+    },
+    {
+      "role": "operation",
+      "method": "getOperation",
+      "start": 7684.75675,
+      "http": 200,
+      "end": 8692.817458
+    }
+  ],
+  "pages": [],
+  "originalQueries": [
+    {
+      "index": 0,
+      "id": "f8542661-7fe2-44f3-9067-dc3247caf80f",
+      "http": 200,
+      "correct": false
+    }
+  ],
+  "archiveQueries": [
+    {
+      "index": 0,
+      "id": "f8542661-7fe2-44f3-9067-dc3247caf80f",
+      "archiveId": "772f22fd-71f9-4cf3-a8ee-7f80b437c546",
+      "http": 200,
+      "correct": false
+    }
+  ],
+  "mutations": [],
+  "activity": [
+    {
+      "role": "pagination",
+      "method": "listAdmissions",
+      "start": 1303.984417
+    },
+    {
+      "role": "archive",
+      "method": "listAdmissions",
+      "start": 3675.425292,
+      "http": 200,
+      "end": 4680.185167
+    },
+    {
+      "role": "operation",
+      "method": "listAdmissions",
+      "start": 6122.264,
+      "http": 200,
+      "end": 7133.571667
+    }
+  ],
+  "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok((await result.text()).startsWith('//OK'))\n\n    at listPage (file:///Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/gwt-concurrent-history-r182/control/concurrent-diagnose.mjs:91:12)\n    at runNextTicks (node:internal/process/task_queues:65:5)\n    at process.processImmediate (node:internal/timers:472:9)\n    at async Promise.allSettled (index 0)\n    at async file:///Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/gwt-concurrent-history-r182/control/concurrent-diagnose.mjs:131:24"
+}

@@ -1,3 +1,7 @@
+## 2026-12-03 R182 GWT 128 条长历史并发读取
+
+父项 #7，关联 #1、#4、#12。隔离 Debian 13 ARM64 正式 GWT 创建 64 份备份并归档首份。真实三会话在旧版复现后台预约列表导致的目标读失败。GWT 本地提交 `da26626`、`69c518f` 分段持锁和延长本地只读等待。JDK 21 正式 reactor 550 项通过，同 Root 原制品升序安装。运行态与系统容器冷启各 21 次目标读取和 3 份同时进行的后台列表通过，128 条历史无重漏，64 份原件及原归档保持，零写入与 273 件载荷核对通过。完整 3/12。[R182](../20261201/gwt-concurrent-history-r182/README.md)
+
 ## 2026-12-03 R181 修复 Deployment 门禁期间的 Agent 冷启动
 
 父项 #3、#12，关联 #9。Agent 本地提交 `30d02f5`，Linux ARM64 99 项回归通过。采用正式 `native-nonroot-v1` 后继包在独立 Root 重现 Deployment 直接 purge 的半安装状态。同 Root 冷启时原门禁继续拒绝 Main，非 root Agent 已 active，真实本机 socket 可用。沿原 dpkg 状态完成 purge 和重装后合法 Main 恢复，Agent 保持冷启调用，原授权和 273 件实装载荷通过。完整仍 3/12。[R181](../20261201/deployment-agent-fence-r181/README.md)
