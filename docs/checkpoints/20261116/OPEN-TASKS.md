@@ -1,3 +1,7 @@
+## 2026-12-03 R199 双侧历史同时满额与原号围栏
+
+父项 #7，关联 #1、#12。现行正式 Core/GWT 在独立 ARM64 场景核证 GWT 独立未派发历史 64 条和实际 Root 签名预约 256 条同时耗尽。新备份的原号为 UNKNOWN，无 Root 预约和业务。签名归档一条 Root 预约后，独立生成代新号得到 NOT_ADMITTED，GWT 历史仍 64 条，Root 活动预约 256→255→256。Main 同 Root 重启后原备份仍 UNKNOWN、独立号和原归档可读。R199 正常关机，旧场景均保留。完整 3/12。[R199 实装回执](../20261201/dual-history-capacity-r199/README.md)
+
 ## 2026-12-03 R198 生成代业务历史 64 条容量与同 Root 正式补位
 
 父项 #7，关联 #1、#12。现行 Core e15d27c 与 GWT e03c807 在独占 ARM64 正式实装中产生 64 份真实生成代准备和对应取消。满额第 65 号初始 UNKNOWN，Root 原预约 RESERVED、无业务原件，GWT 管理员按原号显式关闭为 NOT_ADMITTED。原首份签名归档后活动容量由 64 降到 63，正式新号补回 64。65 组物理原件、原号和同 Root Main 冷读相符。原有现场保持，R198 正常关机，完整 3/12。[R198 验收回执](../20261201/generation-history-capacity-r198/README.md)
