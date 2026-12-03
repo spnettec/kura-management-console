@@ -1,3 +1,7 @@
+## 2026-12-04 R233 交还后再次接管来源审查
+
+父项 #5，关联 #6/#12。Agent `47b3473` 的正式 ARM64 配对沿 R229 原材料号换版，普通 Main 回到原网关。正式审查绑定 R232 交还回执和当前 JVM、NM、Netfilter 来源，实查 120 条规则及 58 条链。新号准备在派发前拒绝，旧号仍可读，64 个状态路径及内核原件保持。接下来核证旧代状态归档、新代真正接管与中断。完整 3/12。[R233](../20261201/nm-recommission-r233/README.md)
+
 ## 2026-12-04 R232 原号交还与普通 Main 复机
 
 父项 #5/#6，关联 #3/#12。Agent `b284e86` 的正式 ARM64 配对沿原材料号换版。在同 Root 同 Linux boot 下，错误摘要被拒，原 R231 计划完成正式交还。内核 83→84，拆除已归档 Agent NAT，Kura 原 NAT、表外 229 条记录及四道围栏原件保全。普通 Main、写租约、NetworkManager 实际 provider、原 VLAN profile、发布快照、DHCP 与双栈 UDP/TCP DNS 均通过。继续核证保留旧记录的新接管、实机中断和真实跨 Linux boot。完整 3/12。[R232](../20261201/nm-handback-release-r232/README.md)
