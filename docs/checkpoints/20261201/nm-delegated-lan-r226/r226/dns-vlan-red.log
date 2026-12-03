@@ -1,0 +1,337 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO]
+[INFO] Parent POM for kura-networking                                     [pom]
+[INFO] org.eclipse.kura.net.configuration                              [bundle]
+[INFO] org.eclipse.kura.core.net                                       [bundle]
+[INFO] org.eclipse.kura.linux.net                                      [bundle]
+[INFO] org.eclipse.kura.nm                                             [bundle]
+[INFO]
+[INFO] --------------< org.eclipse.kura:kura-networking.parent >---------------
+[INFO] Building Parent POM for kura-networking 3.0.0-SNAPSHOT             [1/5]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO]
+[INFO] --------< org.eclipse.kura:org.eclipse.kura.net.configuration >---------
+[INFO] Building org.eclipse.kura.net.configuration 3.0.0-SNAPSHOT         [2/5]
+[INFO]   from org.eclipse.kura.net.configuration/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO]
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.net.configuration ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-delegated-lan-r226/networking-build/bundles/org.eclipse.kura.net.configuration/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-delegated-lan-r226/networking-build/bundles/org.eclipse.kura.net.configuration/target/osgi
+[INFO] Executed tasks
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.net.configuration ---
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 2 resources from  to target/classes
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.net.configuration ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 4 source files with javac [debug parameters release 21] to target/classes
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.net.configuration ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-delegated-lan-r226/networking-build/bundles/org.eclipse.kura.net.configuration/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.net.configuration ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 21] to target/test-classes
+[INFO]
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.net.configuration ---
+[INFO]
+[INFO] -------------< org.eclipse.kura:org.eclipse.kura.core.net >-------------
+[INFO] Building org.eclipse.kura.core.net 3.0.0-SNAPSHOT                  [3/5]
+[INFO]   from org.eclipse.kura.core.net/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO]
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.core.net ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-delegated-lan-r226/networking-build/bundles/org.eclipse.kura.core.net/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-delegated-lan-r226/networking-build/bundles/org.eclipse.kura.core.net/target/osgi
+[INFO] Executed tasks
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.core.net ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-delegated-lan-r226/networking-build/bundles/org.eclipse.kura.core.net/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 2 resources from  to target/classes
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.core.net ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 25 source files with javac [debug parameters release 21] to target/classes
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.core.net ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-delegated-lan-r226/networking-build/bundles/org.eclipse.kura.core.net/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.core.net ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 17 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-delegated-lan-r226/networking-build/bundles/org.eclipse.kura.core.net/src/test/java/org/eclipse/kura/core/net/NetworkConfigurationTest.java: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-delegated-lan-r226/networking-build/bundles/org.eclipse.kura.core.net/src/test/java/org/eclipse/kura/core/net/NetworkConfigurationTest.java uses or overrides a deprecated API.
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-delegated-lan-r226/networking-build/bundles/org.eclipse.kura.core.net/src/test/java/org/eclipse/kura/core/net/NetworkConfigurationTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-delegated-lan-r226/networking-build/bundles/org.eclipse.kura.core.net/src/test/java/org/eclipse/kura/core/net/NetworkConfigurationTest.java: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-delegated-lan-r226/networking-build/bundles/org.eclipse.kura.core.net/src/test/java/org/eclipse/kura/core/net/NetworkConfigurationTest.java uses unchecked or unsafe operations.
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-delegated-lan-r226/networking-build/bundles/org.eclipse.kura.core.net/src/test/java/org/eclipse/kura/core/net/NetworkConfigurationTest.java: Recompile with -Xlint:unchecked for details.
+[INFO]
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.core.net ---
+[INFO]
+[INFO] ------------< org.eclipse.kura:org.eclipse.kura.linux.net >-------------
+[INFO] Building org.eclipse.kura.linux.net 3.0.0-SNAPSHOT                 [4/5]
+[INFO]   from org.eclipse.kura.linux.net/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO]
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.linux.net ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-delegated-lan-r226/networking-build/bundles/org.eclipse.kura.linux.net/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-delegated-lan-r226/networking-build/bundles/org.eclipse.kura.linux.net/target/osgi
+[INFO] Executed tasks
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.linux.net ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-delegated-lan-r226/networking-build/bundles/org.eclipse.kura.linux.net/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 4 resources from  to target/classes
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.linux.net ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 91 source files with javac [debug parameters release 21] to target/classes
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-delegated-lan-r226/networking-build/bundles/org.eclipse.kura.linux.net/src/main/java/org/eclipse/kura/linux/net/NetworkServiceImpl.java: Some input files use or override a deprecated API.
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-delegated-lan-r226/networking-build/bundles/org.eclipse.kura.linux.net/src/main/java/org/eclipse/kura/linux/net/NetworkServiceImpl.java: Recompile with -Xlint:deprecation for details.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.linux.net ---
+[INFO] Copying 3 resources from src/test/resources to target/test-classes
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.linux.net ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 35 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-delegated-lan-r226/networking-build/bundles/org.eclipse.kura.linux.net/src/test/java/org/eclipse/kura/internal/linux/net/firewall/FirewallProfileSelectionTest.java: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-delegated-lan-r226/networking-build/bundles/org.eclipse.kura.linux.net/src/test/java/org/eclipse/kura/internal/linux/net/firewall/FirewallProfileSelectionTest.java uses unchecked or unsafe operations.
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-delegated-lan-r226/networking-build/bundles/org.eclipse.kura.linux.net/src/test/java/org/eclipse/kura/internal/linux/net/firewall/FirewallProfileSelectionTest.java: Recompile with -Xlint:unchecked for details.
+[INFO]
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.linux.net ---
+[INFO]
+[INFO] ----------------< org.eclipse.kura:org.eclipse.kura.nm >----------------
+[INFO] Building org.eclipse.kura.nm 2.0.0-SNAPSHOT                        [5/5]
+[INFO]   from org.eclipse.kura.nm/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO]
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.nm ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-delegated-lan-r226/networking-build/bundles/org.eclipse.kura.nm/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-delegated-lan-r226/networking-build/bundles/org.eclipse.kura.nm/target/osgi
+[INFO] Executed tasks
+[INFO]
+[INFO] --- dependency:3.8.1:copy (copy-private-embedded-jars) @ org.eclipse.kura.nm ---
+[INFO] Configured Artifact: com.github.hypfvieh:dbus-java-core:5.2.0:jar
+[INFO] Configured Artifact: com.github.hypfvieh:dbus-java-transport-jnr-unixsocket:5.2.0:jar
+[INFO] Configured Artifact: com.github.jnr:jffi:1.3.15:jar
+[INFO] Configured Artifact: com.github.jnr:jffi:native:1.3.15:jar
+[INFO] Configured Artifact: com.github.jnr:jnr-a64asm:1.0.0:jar
+[INFO] Configured Artifact: com.github.jnr:jnr-constants:0.10.4:jar
+[INFO] Configured Artifact: com.github.jnr:jnr-enxio:0.32.20:jar
+[INFO] Configured Artifact: com.github.jnr:jnr-ffi:2.2.19:jar
+[INFO] Configured Artifact: com.github.jnr:jnr-posix:3.1.22:jar
+[INFO] Configured Artifact: com.github.jnr:jnr-unixsocket:0.38.24:jar
+[INFO] Configured Artifact: com.github.jnr:jnr-x86asm:1.0.2:jar
+[INFO] Configured Artifact: com.github.hypfvieh:dbus-java-core:5.2.0:jar
+[INFO] Configured Artifact: com.github.hypfvieh:dbus-java-transport-jnr-unixsocket:5.2.0:jar
+[INFO] Configured Artifact: com.github.jnr:jffi:1.3.15:jar
+[INFO] Configured Artifact: com.github.jnr:jffi:native:1.3.15:jar
+[INFO] Configured Artifact: com.github.jnr:jnr-a64asm:1.0.0:jar
+[INFO] Configured Artifact: com.github.jnr:jnr-constants:0.10.4:jar
+[INFO] Configured Artifact: com.github.jnr:jnr-enxio:0.32.20:jar
+[INFO] Configured Artifact: com.github.jnr:jnr-ffi:2.2.19:jar
+[INFO] Configured Artifact: com.github.jnr:jnr-posix:3.1.22:jar
+[INFO] Configured Artifact: com.github.jnr:jnr-unixsocket:0.38.24:jar
+[INFO] Configured Artifact: com.github.jnr:jnr-x86asm:1.0.2:jar
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.nm ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-delegated-lan-r226/networking-build/bundles/org.eclipse.kura.nm/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 4 resources from  to target/classes
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.nm ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 165 source files with javac [debug parameters release 21] to target/classes
+[WARNING] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-delegated-lan-r226/networking-build/bundles/org.eclipse.kura.nm/src/main/java/org/eclipse/kura/nm/NetworkManagerWirelessScan.java:[103,40] getType() in org.freedesktop.dbus.exceptions.DBusExecutionException has been deprecated and marked for removal
+[WARNING] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-delegated-lan-r226/networking-build/bundles/org.eclipse.kura.nm/src/main/java/org/eclipse/kura/nm/NetworkManagerWirelessScan.java:[103,87] getType() in org.freedesktop.dbus.exceptions.DBusExecutionException has been deprecated and marked for removal
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-delegated-lan-r226/networking-build/bundles/org.eclipse.kura.nm/src/main/java/org/eclipse/kura/nm/position/MMLocationParser.java: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-delegated-lan-r226/networking-build/bundles/org.eclipse.kura.nm/src/main/java/org/eclipse/kura/nm/position/MMLocationParser.java uses unchecked or unsafe operations.
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-delegated-lan-r226/networking-build/bundles/org.eclipse.kura.nm/src/main/java/org/eclipse/kura/nm/position/MMLocationParser.java: Recompile with -Xlint:unchecked for details.
+[INFO]
+[INFO] --- bundle:6.0.0:manifest (generate-existing-condition-descriptor) @ org.eclipse.kura.nm ---
+[INFO] No MANIFEST.MF file found, generating manifest.
+[WARNING] Include-Resource: overriding OSGI-INF/networkConfigurationService.xml=OSGI-INF/networkConfigurationService.xml,OSGI-INF/networkStatusService.xml=OSGI-INF/networkStatusService.xml,about.html=about.html,about_files/epl-v20.html=about_files/epl-v20.html with /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-delegated-lan-r226/networking-build/bundles/org.eclipse.kura.nm/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-delegated-lan-r226/networking-build/bundles/org.eclipse.kura.nm/target/osgi/ds-generation/MANIFEST.MF
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.nm ---
+[INFO] Copying 2 resources from src/test/resources to target/test-classes
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.nm ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 46 source files with javac [debug parameters release 21] to target/test-classes
+[WARNING] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-delegated-lan-r226/networking-build/bundles/org.eclipse.kura.nm/src/test/java/org/eclipse/kura/nm/NetworkManagerWirelessScanTest.java:[92,16] setType(java.lang.String) in org.freedesktop.dbus.exceptions.DBusExecutionException has been deprecated and marked for removal
+[WARNING] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-delegated-lan-r226/networking-build/bundles/org.eclipse.kura.nm/src/test/java/org/eclipse/kura/nm/NetworkPropertiesTest.java:[132,40] Float(double) in java.lang.Float has been deprecated and marked for removal
+[WARNING] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-delegated-lan-r226/networking-build/bundles/org.eclipse.kura.nm/src/test/java/org/eclipse/kura/nm/NetworkPropertiesTest.java:[257,40] Float(double) in java.lang.Float has been deprecated and marked for removal
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-delegated-lan-r226/networking-build/bundles/org.eclipse.kura.nm/src/test/java/org/eclipse/kura/nm/NMDbusConnectorTest.java: Some input files use unchecked or unsafe operations.
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-delegated-lan-r226/networking-build/bundles/org.eclipse.kura.nm/src/test/java/org/eclipse/kura/nm/NMDbusConnectorTest.java: Recompile with -Xlint:unchecked for details.
+[INFO]
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.nm ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO]
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.eclipse.kura.nm.configuration.monitor.DnsServerMonitorTest
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-native-handback-r137/maven/net/bytebuddy/byte-buddy-agent/1.18.10/byte-buddy-agent-1.18.10.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+[ERROR] Tests run: 17, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 1.343 s <<< FAILURE! -- in org.eclipse.kura.nm.configuration.monitor.DnsServerMonitorTest
+[ERROR] org.eclipse.kura.nm.configuration.monitor.DnsServerMonitorTest.dualStackListenerSeparatesExplicitLanFamiliesFromUpstreamTransport(String)[2] -- Time elapsed: 0.013 s <<< FAILURE!
+Argument(s) are different! Wanted:
+dnsServerService.applyDualStackLanConfiguration(
+    DualStackDnsConfiguration[forwarders=[DnsResolver[address=org.eclipse.kura.net.IP6Address@f489964a, interfaceName=, interfaceIndex=0]], allowedNetworks=[NetworkPrefix[address=org.eclipse.kura.net.IP6Address@4621f6c6, length=64], NetworkPrefix[address=172.16.1.0, length=24]]]
+);
+-> at org.eclipse.kura.linux.net.dns.DnsServerConfigurationApplier.applyDualStackLanConfiguration(DnsServerConfigurationApplier.java:48)
+Actual invocations have different arguments:
+dnsServerService.hasUnresolvedWrite(
+
+);
+-> at org.eclipse.kura.nm.configuration.monitor.DnsServerMonitor.monitorDnsServerStatusLegacy(DnsServerMonitor.java:164)
+dnsServerService.supportsDualStackLan(
+
+);
+-> at org.eclipse.kura.nm.configuration.monitor.DnsServerMonitor.monitorDnsServerStatusLegacy(DnsServerMonitor.java:173)
+dnsServerService.supportsScopedResolvers(
+
+);
+-> at org.eclipse.kura.nm.configuration.monitor.DnsServerMonitor.manageDualStackDnsProxy(DnsServerMonitor.java:201)
+dnsServerService.supportsLanListener(
+
+);
+-> at org.eclipse.kura.nm.configuration.monitor.DnsServerMonitor.manageDualStackDnsProxy(DnsServerMonitor.java:202)
+dnsServerService.getDualStackLanConfiguration(
+
+);
+-> at org.eclipse.kura.nm.configuration.monitor.DnsServerMonitor.manageDualStackDnsProxy(DnsServerMonitor.java:209)
+dnsServerService.restoreDualStackLanConfiguration(
+    DualStackDnsConfiguration[forwarders=[DnsResolver[address=org.eclipse.kura.net.IP6Address@f489964a, interfaceName=, interfaceIndex=0]], allowedNetworks=[NetworkPrefix[address=org.eclipse.kura.net.IP6Address@4621f6c6, length=64]]]
+);
+-> at org.eclipse.kura.nm.configuration.monitor.DnsServerMonitor.manageDualStackDnsProxy(DnsServerMonitor.java:210)
+dnsServerService.applyDualStackLanConfiguration(
+    DualStackDnsConfiguration[forwarders=[DnsResolver[address=org.eclipse.kura.net.IP6Address@f489964a, interfaceName=, interfaceIndex=0]], allowedNetworks=[NetworkPrefix[address=org.eclipse.kura.net.IP6Address@4621f6c6, length=64]]]
+);
+-> at org.eclipse.kura.nm.configuration.monitor.DnsServerMonitor.manageDualStackDnsProxy(DnsServerMonitor.java:211)
+
+	at org.eclipse.kura.linux.net.dns.DnsServerConfigurationApplier.applyDualStackLanConfiguration(DnsServerConfigurationApplier.java:48)
+	at org.eclipse.kura.nm.configuration.monitor.DnsServerMonitorTest.dualStackListenerSeparatesExplicitLanFamiliesFromUpstreamTransport(DnsServerMonitorTest.java:242)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.Optional.ifPresent(Optional.java:178)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:1024)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at java.base/java.util.stream.ReferencePipeline$7$1.accept(ReferencePipeline.java:276)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at java.base/java.util.stream.ReferencePipeline$7$1.accept(ReferencePipeline.java:276)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO]
+[INFO] Results:
+[INFO]
+[ERROR] Failures:
+[ERROR]   DnsServerMonitorTest.dualStackListenerSeparatesExplicitLanFamiliesFromUpstreamTransport:242
+Argument(s) are different! Wanted:
+dnsServerService.applyDualStackLanConfiguration(
+    DualStackDnsConfiguration[forwarders=[DnsResolver[address=org.eclipse.kura.net.IP6Address@f489964a, interfaceName=, interfaceIndex=0]], allowedNetworks=[NetworkPrefix[address=org.eclipse.kura.net.IP6Address@4621f6c6, length=64], NetworkPrefix[address=172.16.1.0, length=24]]]
+);
+-> at org.eclipse.kura.linux.net.dns.DnsServerConfigurationApplier.applyDualStackLanConfiguration(DnsServerConfigurationApplier.java:48)
+Actual invocations have different arguments:
+dnsServerService.hasUnresolvedWrite(
+
+);
+-> at org.eclipse.kura.nm.configuration.monitor.DnsServerMonitor.monitorDnsServerStatusLegacy(DnsServerMonitor.java:164)
+dnsServerService.supportsDualStackLan(
+
+);
+-> at org.eclipse.kura.nm.configuration.monitor.DnsServerMonitor.monitorDnsServerStatusLegacy(DnsServerMonitor.java:173)
+dnsServerService.supportsScopedResolvers(
+
+);
+-> at org.eclipse.kura.nm.configuration.monitor.DnsServerMonitor.manageDualStackDnsProxy(DnsServerMonitor.java:201)
+dnsServerService.supportsLanListener(
+
+);
+-> at org.eclipse.kura.nm.configuration.monitor.DnsServerMonitor.manageDualStackDnsProxy(DnsServerMonitor.java:202)
+dnsServerService.getDualStackLanConfiguration(
+
+);
+-> at org.eclipse.kura.nm.configuration.monitor.DnsServerMonitor.manageDualStackDnsProxy(DnsServerMonitor.java:209)
+dnsServerService.restoreDualStackLanConfiguration(
+    DualStackDnsConfiguration[forwarders=[DnsResolver[address=org.eclipse.kura.net.IP6Address@f489964a, interfaceName=, interfaceIndex=0]], allowedNetworks=[NetworkPrefix[address=org.eclipse.kura.net.IP6Address@4621f6c6, length=64]]]
+);
+-> at org.eclipse.kura.nm.configuration.monitor.DnsServerMonitor.manageDualStackDnsProxy(DnsServerMonitor.java:210)
+dnsServerService.applyDualStackLanConfiguration(
+    DualStackDnsConfiguration[forwarders=[DnsResolver[address=org.eclipse.kura.net.IP6Address@f489964a, interfaceName=, interfaceIndex=0]], allowedNetworks=[NetworkPrefix[address=org.eclipse.kura.net.IP6Address@4621f6c6, length=64]]]
+);
+-> at org.eclipse.kura.nm.configuration.monitor.DnsServerMonitor.manageDualStackDnsProxy(DnsServerMonitor.java:211)
+
+[INFO]
+[ERROR] Tests run: 17, Failures: 1, Errors: 0, Skipped: 0
+[INFO]
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary:
+[INFO]
+[INFO] Parent POM for kura-networking 3.0.0-SNAPSHOT ...... SUCCESS [  0.001 s]
+[INFO] org.eclipse.kura.net.configuration 3.0.0-SNAPSHOT .. SUCCESS [  0.938 s]
+[INFO] org.eclipse.kura.core.net 3.0.0-SNAPSHOT ........... SUCCESS [  0.642 s]
+[INFO] org.eclipse.kura.linux.net 3.0.0-SNAPSHOT .......... SUCCESS [  0.977 s]
+[ERROR] org.eclipse.kura.nm 2.0.0-SNAPSHOT ................. FAILURE [  3.691 s]
+[INFO] ------------------------------------------------------------------------
+[ERROR] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  6.627 s
+[INFO] Finished at: 2026-12-04T01:04:21+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.6.0:test (default-test) on project org.eclipse.kura.nm: There are test failures.
+[ERROR]
+[ERROR] See /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-delegated-lan-r226/networking-build/bundles/org.eclipse.kura.nm/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR]
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR]
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+[ERROR]
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :org.eclipse.kura.nm

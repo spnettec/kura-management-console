@@ -1,0 +1,18 @@
+net.interface.y225lan4.config.ip4.status netIPv4StatusEnabledLAN
+net.interface.y225lan4.type ETHERNET
+net.interface.y225vlan.config.ip4.status netIPv4StatusDisabled
+net.interface.y225vlan.type VLAN
+net.interface.y225wan.config.ip4.status netIPv4StatusEnabledWAN
+net.interface.y225wan.type ETHERNET
+y225lan4 /org/freedesktop/NetworkManager/Devices/2
+b true
+u 20
+    veth addrgenmode none numtxqueues 12 numrxqueues 12 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536
+y225vlan /org/freedesktop/NetworkManager/Devices/5
+b true
+u 11
+    vlan protocol 802.1Q id 225 <REORDER_HDR> addrgenmode none numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536
+y225wan /org/freedesktop/NetworkManager/Devices/4
+b true
+u 20
+    veth addrgenmode none numtxqueues 12 numrxqueues 12 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536

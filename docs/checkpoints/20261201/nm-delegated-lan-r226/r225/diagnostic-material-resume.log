@@ -1,0 +1,50 @@
+/srv/yofc-r225/successor/agent.deb: OK
+/srv/yofc-r225/successor/observer.deb: OK
+/etc/machine-id: OK
+/opt/eclipse/kura/user/snapshots/snapshot_0.xml: OK
+/opt/eclipse/kura/user/snapshots/snapshot_1796316873665.xml: OK
+/opt/eclipse/kura/user/snapshots/snapshot_1796316873899.xml: OK
+Source update prepared 7e0088eb-aba8-474b-abc2-2beac5848a8b UNKNOWN
+(Reading database ... 11596 files and directories currently installed.)
+Preparing to unpack agent.deb ...
+Unpacking kura-management-agent (0.1.0~r225.f248c3c-1) over (0.1.0~r224.b5a989b-1) ...
+Preparing to unpack observer.deb ...
+Unpacking kura-management-nm-observer (0.1.0~r225.f248c3c-1) over (0.1.0~r224.b5a989b-1) ...
+Setting up kura-management-agent (0.1.0~r225.f248c3c-1) ...
+Original native source pair published; state and initialization retained, units remain stopped.
+Setting up kura-management-nm-observer (0.1.0~r225.f248c3c-1) ...
+Source update settled 7e0088eb-aba8-474b-abc2-2beac5848a8b APPLIED unitStarted False
+c9cddc4b9cedcc93266c0d6fc8f53675d8abe0375ae283178401013cc262dccd  /usr/bin/yofc-management-agent
+MainPID=7799
+Id=kura.service
+ActiveState=active
+
+MainPID=7426
+Id=kura-management-agent-v2.service
+ActiveState=active
+
+MainPID=3634
+Id=NetworkManager.service
+ActiveState=active
+
+MainPID=5331
+Id=kura-dhcp.service
+ActiveState=active
+
+MainPID=5213
+Id=named.service
+ActiveState=active
+/opt/eclipse/kura/user/snapshots/snapshot_0.xml: OK
+/opt/eclipse/kura/user/snapshots/snapshot_1796316873665.xml: OK
+/opt/eclipse/kura/user/snapshots/snapshot_1796316873899.xml: OK
+/var/lib/kura-dhcp-service/7b4770e9-5511-4dc7-b399-c11b4ae03da4.intent: OK
+/var/lib/kura-dhcp-service/7b4770e9-5511-4dc7-b399-c11b4ae03da4.result: OK
+/var/lib/kura-dhcp-service/7b4770e9-5511-4dc7-b399-c11b4ae03da4.delivered: OK
+/var/lib/kura-dhcp-service/root.json: OK
+/var/lib/kura-bind-service/88e4002c-de80-4140-aa47-b476725d1102.intent: OK
+/var/lib/kura-bind-service/88e4002c-de80-4140-aa47-b476725d1102.result: OK
+/var/lib/kura-bind-service/88e4002c-de80-4140-aa47-b476725d1102.delivered: OK
+/var/lib/kura-bind-service/9cea73bb-256c-4753-b969-ae1e2c146e55.intent: OK
+/var/lib/kura-bind-service/9cea73bb-256c-4753-b969-ae1e2c146e55.result: OK
+/var/lib/kura-bind-service/9cea73bb-256c-4753-b969-ae1e2c146e55.delivered: OK
+/var/lib/kura-bind-service/root.json: OK

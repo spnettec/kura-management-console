@@ -1,0 +1,30 @@
+/etc/machine-id: OK
+networking-successor.deb: OK
+Networking 3.0.0~git20261203151340.8d84635-216 -> 3.0.0~git20261203170443.d8c651b-226
+Architecture: all
+Depends: kura-core (>= 6.0.0~), kura-core (<< 7.0.0~), kura-core-firewall-forwarding-v1, kura-core-firewall-boot-step-v1, kura-core-firewall-boot-forwarding-v1, kura-core-networking-unit-v2, util-linux, python3, network-manager | networkmanager, bind9 | bind, dnsmasq, isc-dhcp-client | dhcpcd, iw, iptables, modemmanager
+(Reading database ... 11596 files and directories currently installed.)
+Preparing to unpack networking-successor.deb ...
+Unpacking kura-networking (3.0.0~git20261203170443.d8c651b-226) over (3.0.0~git20261203151340.8d84635-216) ...
+Processing triggers for kura-core (6.0.0+api2~git20261203153035.fb984b7-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Setting up kura-networking (3.0.0~git20261203170443.d8c651b-226) ...
+Installing Kura networking...
+Configuring Kura networking...
+Kura networking installation completed.
+f3932203f399b6edb301028249e9028c899ec4d05d861e1f5a2b9670962ac1f5 /opt/eclipse/kura/siblings/networking/4/org.eclipse.kura.linux.net-3.0.0-SNAPSHOT.jar
+b2f957c436498e28a494f0206d30756455b2df2c88f7b73a23a9e42399e36ec0 /opt/eclipse/kura/siblings/networking/5s/org.eclipse.kura.net.admin.firewall-3.0.0-SNAPSHOT.jar
+724af6f2e5271842eadf76a9318e39690e70fc6771c15285ca273954d5a341ce /opt/eclipse/kura/siblings/networking/5s/org.eclipse.kura.firewall.agent-1.0.0-SNAPSHOT.jar
+adb8af6d776171d986ceb205e4a0635f1ccfd9ceb0808848ec962de3433afa4e /opt/eclipse/kura/siblings/networking/5s/org.eclipse.kura.nm-2.0.0-SNAPSHOT.jar
+cb922cc11bebe3524ffd48dcda5242f3b26c9d658098fde35923d86bd4e62782 org/eclipse/kura/nm/configuration/monitor/DnsServerMonitor.class
+3b931011675dfb297824f4b4dde8d4a876bb6ea5e2c3b2759f208607ff9c75bb /opt/eclipse/kura/siblings/networking/4s/org.eclipse.kura.rest.network.configuration.provider-3.0.0-SNAPSHOT.jar
+71d9f2f22fcd5151b2f9b6d9558f8c0de6047bf447579a244a94705acfd66f7e /opt/eclipse/kura/siblings/networking/5s/org.eclipse.kura.rest.network.status.provider-3.0.0-SNAPSHOT.jar
+746abbe864c22247499f189cf7991ea9b41971ea46039b3752851cef39c1d219 /opt/eclipse/kura/siblings/networking/4/org.eclipse.kura.linux.systemd.provider-3.0.0-SNAPSHOT.jar
+844f83cb14493ba7c1c7afd797e469af3dc0aab98411e8a031963c54224f5f00 /opt/eclipse/kura/siblings/networking/4s/org.eclipse.kura.network.threat.manager-3.0.0-SNAPSHOT.jar
+a9abe791e67392bc95a03c8ff9bfe5a4d2c3f8f739cdefd34f1c40ac49b3df3a /opt/eclipse/kura/siblings/networking/4s/org.eclipse.kura.core.net-3.0.0-SNAPSHOT.jar
+1a613ed941daff88d5ae01d29cf5a33cbf04eba0d993cccc70912af890b07542 /opt/eclipse/kura/siblings/networking/4s/org.eclipse.kura.net.configuration-3.0.0-SNAPSHOT.jar
+/opt/eclipse/kura/user/snapshots/snapshot_0.xml: OK
+/opt/eclipse/kura/user/snapshots/snapshot_1796317330737.xml: OK
+/opt/eclipse/kura/user/snapshots/snapshot_1796317330909.xml: OK
+Same Root networking successor Main 4341 -> 6921, HTTP 302

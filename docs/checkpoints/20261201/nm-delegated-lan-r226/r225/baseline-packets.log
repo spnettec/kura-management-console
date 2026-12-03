@@ -1,0 +1,29 @@
+/etc/machine-id: OK
+active
+active
+active
+active
+MainPID=5331
+InvocationID=4a2cf87bbd3e4ddc9ec581b5b98cf8de
+
+MainPID=5213
+InvocationID=eace4fd4a2e44ee9a006f15830ea0d8a
+udhcpc: started, v1.37.0
+udhcpc: broadcasting discover
+udhcpc: broadcasting discover
+udhcpc: broadcasting discover
+udhcpc: broadcasting discover
+udhcpc: broadcasting select for 192.0.2.110, server 192.0.2.1
+udhcpc: lease of 192.0.2.110 obtained from 192.0.2.1, lease time 3600
+DHCPACK IP=192.0.2.110 DNS=192.0.2.1 Router=192.0.2.1 NetworkMask=255.255.255.0 Lease=3600 Server=192.0.2.1
+DHCPACK IP=192.0.2.110 DNS=192.0.2.1 Router=192.0.2.1 NetworkMask=255.255.255.0 Lease=3600 Server=192.0.2.1
+DNS UDP server=192.0.2.1 label=original-v4-udp.r225.test family=IPv4 value=203.0.113.225
+DNS UDP server=2001:db8:225::1 label=original-v6-udp.r225.test family=IPv6 value=2001:db8:ffff::225
+DNS TCP server=192.0.2.1 label=original-v4-tcp.r225.test family=IPv4 value=203.0.113.225
+DNS TCP server=2001:db8:225::1 label=original-v6-tcp.r225.test family=IPv6 value=2001:db8:ffff::225
+Dec 03 16:54:39 yofc-nm-delegated-lan-r225-20261204 ip[4821]: dnsmasq[4821]: query[A] original-v4-udp.r225.test from 198.51.100.1
+Dec 03 16:54:39 yofc-nm-delegated-lan-r225-20261204 ip[4821]: dnsmasq[4821]: query[AAAA] original-v6-udp.r225.test from 198.51.100.1
+Dec 03 16:54:39 yofc-nm-delegated-lan-r225-20261204 ip[4821]: dnsmasq[4821]: query[A] original-v4-tcp.r225.test from 198.51.100.1
+Dec 03 16:54:39 yofc-nm-delegated-lan-r225-20261204 ip[4821]: dnsmasq[4821]: query[AAAA] original-v6-tcp.r225.test from 198.51.100.1
+    vlan protocol 802.1Q id 225 <REORDER_HDR> addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536
+nameserver 198.51.100.2

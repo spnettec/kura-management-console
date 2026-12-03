@@ -1,3 +1,7 @@
+## 2026-12-04 R225–R226 正式接管期间 DHCP 与双栈 DNS
+
+父项 #5/#6/#12。R225 以实际 D-Bus 类型核证 veth 与配置声明的 Ethernet 不符，原场景停放及 17 件冷读。R226 使用三条实际 VLAN，正式 Networking `d8c651b` 修复 IPv4 VLAN DHCP 下发 DNS 但 BIND 不监听的缺口。2,276 项 JDK 21 回归、同 Root 正式换版和实际载荷配对通过。原号接管时 Main 为 0，DHCP 及双栈 DNS 仍有报文，提交后 Main 合法、原 provider、进程与回执保持。25 件停机原件匹配，保留 R190/R21，完整 3/12。[R225–R226](../20261201/nm-delegated-lan-r226/README.md)
+
 ## 2026-12-04 R224 Core 原代启动门禁正式复验
 
 父项 #3/#5/#12。Agent `b5a989b` 要求 `ORIGINAL_EPOCH` 与 `REBOUND` 都核对实际 Netfilter。Debian 13.7 ARM64 实装正式配对包，55 项回归及 265 件执行载荷与两项 observer 单元匹配。观察不可用时 Core 条件退出 1、Main 为 0。恢复后同 Root 合法 Main、原 provider、READY、157 条内核规则及三份快照通过，11 件证据停机冷读。R190、R21 原身份保持，真实跨 Linux boot 待验，完整 3/12。[R224](../20261201/nm-core-boot-r224/README.md)

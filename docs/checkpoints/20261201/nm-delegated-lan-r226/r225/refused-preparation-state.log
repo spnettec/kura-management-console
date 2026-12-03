@@ -1,0 +1,47 @@
+{"error": "CONFLICT"}
+root 1048610:13072286
+No plan, dispatch, or fence created
+MainPID=4282
+Id=kura.service
+ActiveState=active
+InvocationID=793068e6af9e4fa89288db8656df6fd1
+
+MainPID=3634
+Id=NetworkManager.service
+ActiveState=active
+InvocationID=d47080740c244528acff5cac97195dbe
+
+MainPID=5331
+Id=kura-dhcp.service
+ActiveState=active
+InvocationID=4a2cf87bbd3e4ddc9ec581b5b98cf8de
+
+MainPID=5213
+Id=named.service
+ActiveState=active
+InvocationID=eace4fd4a2e44ee9a006f15830ea0d8a
+DEVICE     TYPE      STATE         CONNECTION
+y225vlan   vlan      connected     kura-y225vlan-connection
+y225lan4   ethernet  connected     kura-y225lan4-connection
+y225wan    ethernet  connected     kura-y225wan-connection
+y225trunk  ethernet  disconnected  --
+lo         loopback  unmanaged     --
+NAME                      UUID                                  TYPE      DEVICE
+kura-y225vlan-connection  7eee496c-9e96-406a-a135-73084ce7150e  vlan      y225vlan
+kura-y225lan4-connection  c25b876d-2c9e-4339-b8b6-3be33d4d2443  ethernet  y225lan4
+kura-y225wan-connection   a9736af6-6841-4cc1-9f9e-88836e058ac3  ethernet  y225wan
+net.ipv4.ip_forward = 1
+table ip filter
+table ip nat
+table ip mangle
+table ip6 filter
+table ip6 nat
+table ip6 mangle
+-A forward-kura -i y225lan4 -o y225wan -j ACCEPT
+-A forward-kura -i y225wan -o y225lan4 -m state --state RELATED,ESTABLISHED -j ACCEPT
+-A input-kura -i y225lan4 -p udp -m udp --dport 67 -j ACCEPT
+-A input-kura -s 192.0.2.0/24 -i y225lan4 -p udp -m udp --dport 53 -j ACCEPT
+-A input-kura -s 192.0.2.0/24 -i y225lan4 -p tcp -m tcp --dport 53 -j ACCEPT
+-A postrouting-kura -o y225wan -j MASQUERADE
+-A input-kura -s 2001:db8:225::/64 -i y225vlan -p udp -m udp --dport 53 -j ACCEPT
+-A input-kura -s 2001:db8:225::/64 -i y225vlan -p tcp -m tcp --dport 53 -j ACCEPT

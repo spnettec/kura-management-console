@@ -1,0 +1,23 @@
+600 501:20 1 successor/agent.deb
+600 501:20 1 successor/observer.deb
+kura-management-agent	0.1.0~r224.b5a989b-1
+kura-management-nm-observer	0.1.0~r224.b5a989b-1
+MainPID=0
+Id=kura.service
+ActiveState=inactive
+
+MainPID=0
+Id=kura-management-agent-v2.service
+ActiveState=inactive
+
+MainPID=5331
+Id=kura-dhcp.service
+ActiveState=active
+
+MainPID=5213
+Id=named.service
+ActiveState=active
+
+MainPID=3634
+Id=NetworkManager.service
+ActiveState=active

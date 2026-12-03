@@ -1,0 +1,28 @@
+/etc/machine-id: OK
+active
+active
+active
+active
+MainPID=5668
+InvocationID=15beac443e564288a4fee68e115c0ef7
+
+MainPID=7580
+InvocationID=b6d6d163e2084b9398d5eb67a0265c44
+udhcpc: started, v1.37.0
+udhcpc: broadcasting discover
+udhcpc: broadcasting select for 192.0.2.111, server 192.0.2.1
+udhcpc: lease of 192.0.2.111 obtained from 192.0.2.1, lease time 3600
+DHCPACK IP=192.0.2.111 DNS=192.0.2.1 Router=192.0.2.1 NetworkMask=255.255.255.0 Lease=3600 Server=192.0.2.1
+DHCPACK IP=192.0.2.111 DNS=192.0.2.1 Router=192.0.2.1 NetworkMask=255.255.255.0 Lease=3600 Server=192.0.2.1
+DNS UDP server=192.0.2.1 label=approved-v4-udp.r226.test family=IPv4 value=203.0.113.226
+DNS UDP server=2001:db8:226::1 label=approved-v6-udp.r226.test family=IPv6 value=2001:db8:ffff::226
+DNS TCP server=192.0.2.1 label=approved-v4-tcp.r226.test family=IPv4 value=203.0.113.226
+DNS TCP server=2001:db8:226::1 label=approved-v6-tcp.r226.test family=IPv6 value=2001:db8:ffff::226
+Dec 03 17:08:16 yofc-nm-delegated-lan-r226-20261204 ip[4934]: dnsmasq[4934]: query[A] approved-v4-udp.r226.test from 198.51.100.1
+Dec 03 17:08:16 yofc-nm-delegated-lan-r226-20261204 ip[4934]: dnsmasq[4934]: query[AAAA] approved-v6-udp.r226.test from 198.51.100.1
+Dec 03 17:08:16 yofc-nm-delegated-lan-r226-20261204 ip[4934]: dnsmasq[4934]: query[A] approved-v4-tcp.r226.test from 198.51.100.1
+Dec 03 17:08:16 yofc-nm-delegated-lan-r226-20261204 ip[4934]: dnsmasq[4934]: query[AAAA] approved-v6-tcp.r226.test from 198.51.100.1
+    vlan protocol 802.1Q id 226 <REORDER_HDR> addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536
+    vlan protocol 802.1Q id 227 <REORDER_HDR> addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536
+    vlan protocol 802.1Q id 228 <REORDER_HDR> addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536
+nameserver 198.51.100.2
