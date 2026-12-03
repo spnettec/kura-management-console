@@ -218,6 +218,7 @@ def main():
     parser.add_argument('action', choices=['status','start','credential','containers',
         'agent-transport-inspect','agent-transport-configure','agent-transport-complete','agent-bundle-finish','agent-bundle-inspect','agent-bundle-review','agent-bundle-import','agent-legacy-csr','agent-legacy-installed','agent-legacy-review','agent-legacy-activate','agent-overview','agent-maintenance-review','agent-authorize','agent-complete','agent-status',
         'agent-maintenance-state','agent-maintenance-active','agent-maintenance-status','agent-maintenance-stop','agent-maintenance-activate',
+        'agent-maintenance-verify-activation',
         'agent-bundle-maintenance','agent-bundle-maintenance-stop','agent-bundle-maintenance-finish','agent-bundle-maintenance-activate',
         'agent-legacy-observe','agent-legacy-stop','agent-legacy-finish','agent-legacy-start',
         'native-overview','native-operation','native-upload-prepare','native-install','native-retire','native-verify','native-finalize',
@@ -279,6 +280,7 @@ def main():
             elif args.action=='agent-maintenance-status':value=maintenance.status(args.operation,args.initialization)
             elif args.action=='agent-maintenance-stop':value=maintenance.stop(args.operation,args.initialization,args.review)
             elif args.action=='agent-maintenance-activate':value=maintenance.activate(args.operation,args.initialization)
+            elif args.action=='agent-maintenance-verify-activation':value=maintenance.verify_activation(args.operation,args.initialization)
             else:value=maintenance.authorize(args.action.removeprefix('agent-'),args.operation,args.initialization,args.maintenance)
             print(json.dumps(value));return
         if args.action=='agent-transport-inspect':

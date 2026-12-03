@@ -127,6 +127,8 @@ class AgentMaintenance:
         state = 'ACTIVATED' if activated else 'UNKNOWN' if start or not stop else 'STOPPED'
         return {'operationId': record['operationId'], 'initializationId': original['initializationId'],
                 'state': state, 'currentStopped': scope == original and AgentMaintenance.stopped(services),
+                'canVerifyActivation': state == 'UNKNOWN' and scope == original and stop is not None
+                and start is not None and record.get('activationEvidence') is not None,
                 'authorizationId': record.get('authorizationId')}
 
     def review(self):
@@ -293,6 +295,80 @@ class AgentMaintenance:
                     return self.status(operation, initialization)
                 checked, _, after_scope = self.observe(after)
                 if after['readiness'] == 'READY' and checked == review and after_scope == scope:
+                    identities = self.activation_units(after['services'], units)
+                    if identities is not None:
+                        record['activationEvidence'] = {'intentSha256': digest(intent), 'returnCode': 0,
+                                                        'reviewSha256': digest(review), 'units': identities}
+                        self.store.save(record)
                     record['activationReceipt'] = {'intentSha256': digest(intent), 'returnCode': 0}
                     self.store.save(record)
+            return self.status(operation, initialization)
+
+    def activation_units(self, services, units):
+        """Bind the verified start to actual systemd and process generations."""
+        expected = {row['unit']: row['pid'] for row in services if row['unit'] in units}
+        identities = {}
+        try:
+            result = self.agent.setup.systemctl(
+                'show', *units, '--property=Id,ActiveState,Job,MainPID,InvocationID,ActiveEnterTimestampMonotonic')
+            if result is None:
+                return None
+            for block in result.stdout.strip().split('\n\n'):
+                fields = dict(line.split('=', 1) for line in block.splitlines() if '=' in line)
+                name = fields.get('Id')
+                if name not in expected or name in identities or fields.get('ActiveState') != 'active' or fields.get('Job') != '':
+                    return None
+                timestamp = fields.get('ActiveEnterTimestampMonotonic', '')
+                invocation = fields.get('InvocationID', '')
+                pid = expected[name]
+                if not re.fullmatch('[1-9][0-9]*', timestamp):
+                    return None
+                if invocation and (not re.fullmatch('[a-f0-9]{32}', invocation) or int(invocation, 16) == 0):
+                    return None
+                entry = {'activeSince': timestamp, 'invocationId': invocation}
+                if pid is not None:
+                    if pid <= 1 or not invocation or fields.get('MainPID') != str(pid):
+                        return None
+                    process = self.agent.setup.path('/proc/' + str(pid))
+                    _, separator, process_fields = (process / 'stat').read_text().rpartition(') ')
+                    ticks = process_fields.split()[19] if separator and len(process_fields.split()) > 19 else ''
+                    if not re.fullmatch('[1-9][0-9]*', ticks):
+                        return None
+                    binary = (process / 'exe').stat()
+                    if name == 'kura-management-agent-v2.service':
+                        installed = self.agent.setup.path('/usr/bin/yofc-management-agent').stat()
+                        if not os.path.samestat(binary, installed):
+                            return None
+                    entry.update(pid=pid, startTicks=ticks, executable=[binary.st_dev, binary.st_ino])
+                identities[name] = entry
+        except (OSError, RuntimeError, subprocess.SubprocessError):
+            return None
+        return identities if identities.keys() == expected.keys() else None
+
+    def verify_activation(self, operation, initialization):
+        with self.store.locked():
+            observed = self.status(operation, initialization)
+            if observed['state'] == 'ACTIVATED':
+                return observed
+            if not observed['canVerifyActivation']:
+                raise RuntimeError('Original verified activation evidence is required')
+            record = self.store.journal(operation)
+            current = self.agent.overview()
+            review, _, scope = self.observe(current)
+            intent = record['activationIntent']
+            units = record['stopIntent']['units']
+            if (scope != record['stopIntent']['scope'] or current['readiness'] != 'READY'
+                    or intent != {'bootId': scope['bootId'], 'units': units,
+                                  'stopReceiptSha256': digest(record['stopReceipt'])}
+                    or not self.settled(review) or self.running_cohort(current['services']) != units
+                    or not self.legal_main(current['services'])):
+                raise RuntimeError('The original activation is no longer observable')
+            identities = self.activation_units(current['services'], units)
+            receipt = {'intentSha256': digest(intent), 'returnCode': 0}
+            if (identities is None or record['activationEvidence'] != {
+                    **receipt, 'reviewSha256': digest(review), 'units': identities
+                    } or current != self.agent.overview()):
+                raise RuntimeError('The running services differ from the original verified activation')
+            record['activationReceipt'] = receipt
+            self.store.save(record)
             return self.status(operation, initialization)
