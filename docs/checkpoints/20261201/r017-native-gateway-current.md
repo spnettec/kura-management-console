@@ -34,3 +34,5 @@ Ubuntu 平台的历史 CSR 签回已在实装 Cockpit 360 的 Ubuntu 26.04.1 ARM
 R176 新增了实际 `linked-runtime` 与 H2 文件组合。正式入口拒绝活动 Main 及存在 Networking drop-in 的迁移。经 Cockpit 正常停机、Networking 正式移除重装与配对链接迁移后，实际界面按原号停妥并显式激活 Core 后继。原文件型 H2 provider 和原业务行读回通过。[R176 证据和边界](r017-linked-migration-r176/README.md)
 
 R250 新增原生 Agent 已成功启服且最终回执未落盘时的产品核定。在 Cockpit 的本机网关维护区先观察原号；出现「核定原启动结果」时可核验同一代实际服务，仅补写原启服终态。原号缺证或当前进程已更换时保留 UNKNOWN。[R250 实机中断、截图与终态冷读](r017-activation-verify-r250/README.md)
+
+R251 新增原生 R017 停机命令成功但最终回执缺失的产品核定。在 Cockpit 本机维护区读取原号后，出现「核定原停机结果」时可验证仍处于原停机代际的服务及 socket。核定后由管理员单独激活原号。历史缺证或单元已经再次启停时继续保留 UNKNOWN。[R251 实机中断、截图、原号激活和冷读](r017-stop-verify-r251/README.md)

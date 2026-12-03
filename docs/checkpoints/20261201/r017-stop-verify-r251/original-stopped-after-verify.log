@@ -1,0 +1,55 @@
+{
+  "boot": "0a772a86-c508-404d-8e6a-5f2abbf021ce",
+  "executions": {},
+  "identityEvidence": {
+    "intentSha256": "38f0e2d4e590b4ef85e209fa082c894ae005cfa17dc949be9ef506ac72ad2ba7",
+    "returnCode": 0,
+    "reviewSha256": "eb824c0da582bc8f8cda29cc54f023dc99058dd56bb12b600fbd647289f5ef14",
+    "units": {
+      "kura-management-agent-enrollment.socket": {
+        "enablement": "enabled",
+        "inactiveSince": "558157567877"
+      },
+      "kura-management-agent-v2.service": {
+        "enablement": "enabled",
+        "inactiveSince": "558157572612"
+      },
+      "kura-management-enrollment-reader.socket": {
+        "enablement": "enabled",
+        "inactiveSince": "558157568352"
+      },
+      "kura.service": {
+        "enablement": "enabled",
+        "inactiveSince": "558159223546"
+      }
+    }
+  },
+  "journal": {
+    "inode": 13238616,
+    "mode": "0o644",
+    "sha256": "be2f884184ed319d86286a0064e95867c6b800e073a1d08d62b34019d6b6d931"
+  },
+  "receipt": {
+    "intentSha256": "38f0e2d4e590b4ef85e209fa082c894ae005cfa17dc949be9ef506ac72ad2ba7",
+    "returnCode": 0
+  },
+  "records": {
+    "stopEvidence": "92b6f5904d04c659698ddbfb738205d665d322133e77e53bafa891448f9e187e",
+    "stopIntent": "8565877c094dc9b15e88d9454aaca31851e83ad57561e3a341dd8413d531935b"
+  },
+  "remoteEnabled": false,
+  "root": [
+    1048735,
+    13227667
+  ],
+  "status": {
+    "authorizationId": null,
+    "canVerifyActivation": false,
+    "canVerifyStop": false,
+    "currentStopped": true,
+    "initializationId": "0fa090da-ce77-4bca-8e5f-66e6005c07e0",
+    "operationId": "f9681460-ec9f-4d1f-b987-9f98546fd628",
+    "state": "STOPPED"
+  },
+  "systemd": "Id=kura-management-agent-enrollment.socket\nActiveState=inactive\nUnitFileState=enabled\nInactiveEnterTimestampMonotonic=558157567877\nInvocationID=c5a0d6884f4c4bd991947a453965a065\n\nId=kura-management-enrollment-reader.socket\nActiveState=inactive\nUnitFileState=enabled\nInactiveEnterTimestampMonotonic=558157568352\nInvocationID=01f95137f9b64d2c9745a6c626f788d4\n\nMainPID=0\nId=kura.service\nActiveState=inactive\nUnitFileState=enabled\nInactiveEnterTimestampMonotonic=558159223546\nInvocationID=885feccd9a844cbca8e8d28bf97cc26a\n\nMainPID=0\nId=kura-management-agent-v2.service\nActiveState=inactive\nUnitFileState=enabled\nInactiveEnterTimestampMonotonic=558157572612\nInvocationID=097555117a2b466086468519eb5a2e65\n"
+}
