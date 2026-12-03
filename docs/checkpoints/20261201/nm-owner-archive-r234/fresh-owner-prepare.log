@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/srv/yofc-r229/r234-gate-fix/fresh-plan.py", line 22, in <module>
+    assert result.get('result', {}).get('state') == 'UNMANAGED', result.get('error', 'unexpected state')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: INTERNAL
