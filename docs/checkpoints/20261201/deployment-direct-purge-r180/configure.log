@@ -1,0 +1,17 @@
+stage=configure boot=0a772a86-c508-404d-8e6a-5f2abbf021ce Root=240:12169689 job=1801796257400
+Setting up kura-deployment (2.0.0+api2~git20261201150354.411256d-1) ...
+Installing Kura Deployment addon...
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-filemove.socket' -> '/usr/lib/systemd/system/kura-filemove.socket'.
+Kura Deployment addon installation completed.
+/opt/eclipse/kura/siblings/deployment/5s/org.eclipse.kura.hook.file.move.provider-2.0.0-SNAPSHOT.jar: OK
+/usr/libexec/kura-filemove/broker.py: OK
+/var/lib/dpkg/info/kura-deployment.postrm: OK
+Original FileMove 1801796257400 ALREADY_APPLIED
+active
+active
+Uid:	996	996	996	996
+CapEff:	0000000000000000
+NoNewPrivs:	1
+c3ae529434ef4ee49a2758dcbbad1d0c
+Debian status=install ok installed version=2.0.0+api2~git20261201150354.411256d-1
+Registry=networking,management-ui,wires,cloud,deployment

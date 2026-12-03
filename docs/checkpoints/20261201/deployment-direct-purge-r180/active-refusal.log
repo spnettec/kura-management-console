@@ -1,0 +1,23 @@
+stage=active-refusal boot=0a772a86-c508-404d-8e6a-5f2abbf021ce Root=240:12169689 job=1801796257400
+(Reading database ... 11600 files and directories currently installed.)
+Removing kura-deployment (2.0.0+api2~git20261201150354.411256d-1) ...
+Deployment Main maintenance: the installed Main must be inactive before changing Deployment code
+dpkg: error processing package kura-deployment (--purge):
+ installed kura-deployment package pre-removal script subprocess returned error exit status 1
+Errors were encountered while processing:
+ kura-deployment
+ACTIVE-PURGE 1
+/opt/eclipse/kura/siblings/deployment/5s/org.eclipse.kura.hook.file.move.provider-2.0.0-SNAPSHOT.jar: OK
+/usr/libexec/kura-filemove/broker.py: OK
+/var/lib/dpkg/info/kura-deployment.postrm: OK
+networking
+management-ui
+deployment
+wires
+cloud
+active
+active
+Uid:	996	996	996	996
+CapEff:	0000000000000000
+NoNewPrivs:	1
+93027e0181c9465b8b0d97e33c8dccf1

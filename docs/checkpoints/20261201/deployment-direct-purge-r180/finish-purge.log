@@ -1,0 +1,21 @@
+stage=finish-purge boot=0a772a86-c508-404d-8e6a-5f2abbf021ce Root=240:12169689 job=1801796257400
+/opt/eclipse/kura-deployment-main-gate/transition.json: OK
+/etc/systemd/system-generators/kura-deployment-main-transition: OK
+/opt/eclipse/kura/framework/sibling-install-order: OK
+[Unit]
+AssertPathExists=!/
+LoadState=loaded
+DropInPaths=/run/systemd/generator.early/kura.service.d/90-kura-deployment-maintenance.conf /usr/lib/systemd/system/kura.service.d/kura-networking.conf
+AssertResult=no
+(Reading database ... 11584 files and directories currently installed.)
+Removing kura-deployment (2.0.0+api2~git20261201150354.411256d-1) ...
+Purging configuration files for kura-deployment (2.0.0+api2~git20261201150354.411256d-1) ...
+DIRECT-PURGE-RESUME 0
+active
+active
+Uid:	996	996	996	996
+CapEff:	0000000000000000
+NoNewPrivs:	1
+c3ae529434ef4ee49a2758dcbbad1d0c
+Debian status=unknown ok not-installed version=
+Registry=networking,management-ui,wires,cloud

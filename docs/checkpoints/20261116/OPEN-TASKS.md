@@ -1,3 +1,7 @@
+## 2026-12-03 R180 Deployment 直接 purge、冷续接与 Agent 启动缺陷
+
+父项 #3、#12，关联 #9。真实 FileMove 作业完成后从已装态直接 purge，登记锁导致 postrm 退出 1，包半安装。原 Root 冷启保持正式 Main 断言，旧 Agent 冷启因该断言退出。按同 Root 原 Debian 状态续接，完成 purge 并保留重装，实际 Main、FileMove provider 和 15 份原件回读通过，旧 Agent 在完成 purge 后恢复。完整仍 3/12。[实装](../20261201/deployment-direct-purge-r180/README.md)
+
 ## 2026-12-03 R179 已绑定网关的正式配套与原任务连续性
 
 父项 #3、#9、#12，关联 #4、#7、#8。独立 Debian 13 ARM64 已绑定网关通过原 R017 同号停启和 Core 与 Networking 正式配套换版。只配置 Core 拒绝原号完成，两包配置后原号 APPLIED，原三项授权 READY。签名交接验证原数据目录 inode，原证书与执行库和 WAL 保持。显式恢复远程后同绑定代复连，三笔原任务逐行不变，两笔后继任务通过。实装七包 273 件载荷和实际 Core 脚本 provider 核验通过。完整仍为 3/12。[R179 证据](../20261201/enrolled-companion-r179/README.md)

@@ -1,0 +1,29 @@
+stage=unpack boot=0a772a86-c508-404d-8e6a-5f2abbf021ce Root=240:12169689 job=1801796257400
+deployment.deb: OK
+Selecting previously unselected package kura-deployment.
+(Reading database ... 11586 files and directories currently installed.)
+Preparing to unpack deployment.deb ...
+Unpacking kura-deployment (2.0.0+api2~git20261201150354.411256d-1) ...
+Processing triggers for kura-core (6.0.0+api2~git20261202230028.c9f6513-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+[Unit]
+AssertPathExists=!/
+LoadState=loaded
+DropInPaths=/run/systemd/generator.early/kura.service.d/90-kura-deployment-maintenance.conf /usr/lib/systemd/system/kura.service.d/kura-networking.conf
+AssertResult=yes
+Assertion failed on job for kura.service.
+MAIN-BLOCKED 1
+[Unit]
+AssertPathExists=!/
+LoadState=loaded
+DropInPaths=/run/systemd/generator.early/kura.service.d/90-kura-deployment-maintenance.conf /usr/lib/systemd/system/kura.service.d/kura-networking.conf
+AssertResult=no
+active
+active
+Uid:	996	996	996	996
+CapEff:	0000000000000000
+NoNewPrivs:	1
+c3ae529434ef4ee49a2758dcbbad1d0c
+Debian status=install ok unpacked version=2.0.0+api2~git20261201150354.411256d-1
+Registry=networking,management-ui,wires,cloud

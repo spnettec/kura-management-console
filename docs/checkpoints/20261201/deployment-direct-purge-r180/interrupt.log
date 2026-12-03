@@ -1,0 +1,39 @@
+stage=interrupt boot=0a772a86-c508-404d-8e6a-5f2abbf021ce Root=240:12169689 job=1801796257400
+Running as unit: r180-registry-holder.service; invocation ID: 9db0b20bf1844cf394807c543d078d6e
+(Reading database ... 11600 files and directories currently installed.)
+Removing kura-deployment (2.0.0+api2~git20261201150354.411256d-1) ...
+Removed '/etc/systemd/system/sockets.target.wants/kura-filemove.socket'.
+Kura deployment registry removal failed.
+dpkg: error processing package kura-deployment (--purge):
+ installed kura-deployment package post-removal script subprocess returned error exit status 1
+Processing triggers for kura-core (6.0.0+api2~git20261202230028.c9f6513-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Errors were encountered while processing:
+ kura-deployment
+DIRECT-PURGE-WITH-LOCK 1
+Debian status=purge ok half-installed version=2.0.0+api2~git20261201150354.411256d-1
+Registry=networking,management-ui,deployment,wires,cloud
+[Unit]
+AssertPathExists=!/
+LoadState=loaded
+DropInPaths=/run/systemd/generator.early/kura.service.d/90-kura-deployment-maintenance.conf /usr/lib/systemd/system/kura.service.d/kura-networking.conf
+AssertResult=yes
+{"action": "remove", "anchor": ".kura-deployment-fa8511338d9e4171b26b207eb01900a2", "device": 240, "inode": 12172294, "root": "240:12169689:0e1eaac6cd0bb6bab5dae34f73a1c96bcabb2d5af7d6f126554438452a234f79", "schema": 3, "sha256": "86db93ebc10868fede4b986f545c3326c7db18f162ba93b92f2a509d191b4b9b"}
+Assertion failed on job for kura.service.
+MAIN-BLOCKED 1
+[Unit]
+AssertPathExists=!/
+LoadState=loaded
+DropInPaths=/run/systemd/generator.early/kura.service.d/90-kura-deployment-maintenance.conf /usr/lib/systemd/system/kura.service.d/kura-networking.conf
+AssertResult=no
+active
+active
+Uid:	996	996	996	996
+CapEff:	0000000000000000
+NoNewPrivs:	1
+93027e0181c9465b8b0d97e33c8dccf1
+The following packages are only half installed, due to problems during
+installation.  The installation can probably be completed by retrying it;
+the packages can be removed using dselect or dpkg --remove:
+ kura-deployment      Kura addon for Deployment package

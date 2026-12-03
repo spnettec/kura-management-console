@@ -1,0 +1,21 @@
+stage=cold-inspect boot=0a772a86-c508-404d-8e6a-5f2abbf021ce Root=240:12169689 job=1801796257400
+Previous D-Bus {"type":"s","data":["e8ef404f57506346bca476106b10b660"]}
+Current D-Bus {"type":"s","data":["4cb6b464afb96732f6cf8d306b10b6e0"]}
+/opt/eclipse/kura-deployment-main-gate/transition.json: OK
+/etc/systemd/system-generators/kura-deployment-main-transition: OK
+/opt/eclipse/kura/framework/sibling-install-order: OK
+[Unit]
+AssertPathExists=!/
+LoadState=loaded
+DropInPaths=/run/systemd/generator.early/kura.service.d/90-kura-deployment-maintenance.conf /usr/lib/systemd/system/kura.service.d/kura-networking.conf
+AssertResult=no
+Assertion failed on job for kura.service.
+MAIN-BLOCKED 1
+[Unit]
+AssertPathExists=!/
+LoadState=loaded
+DropInPaths=/run/systemd/generator.early/kura.service.d/90-kura-deployment-maintenance.conf /usr/lib/systemd/system/kura.service.d/kura-networking.conf
+AssertResult=no
+active
+Result=exit-code
+ActiveState=activating
