@@ -1,0 +1,19 @@
+{
+  "phase": "complete",
+  "installationId": "a5154e81-4e9f-4c26-8a80-a85e335bfc38",
+  "bootstrapFingerprint": "9ca129b10b24a1b95c704be41e0496499d2f4d99c7f9edc37135f2aa693fc83c",
+  "actions": [
+    {
+      "kind": "pair",
+      "id": "a5154e81-4e9f-4c26-8a80-a85e335bfc38"
+    },
+    {
+      "kind": "initialize",
+      "id": "e5c95251-21ac-4575-946e-bdf28c4dfb71",
+      "requestId": "7c1f08f5-23cd-4ebf-af40-9588215321ce",
+      "privateKeySent": false
+    }
+  ],
+  "pass": false,
+  "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('heading', { name: 'Sign in to your workspace', exact: true })\nExpected: visible\nTimeout: 45000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('heading', { name: 'Sign in to your workspace', exact: true }) with timeout 45000ms\n  - waiting for getByRole('heading', { name: 'Sign in to your workspace', exact: true })\n\n    at captureRawStack (/Users/heyoulin/iot-kura-develop/git/kura-management-console/frontend/react/node_modules/playwright-core/lib/coreBundle.js:9282:17)\n    at callMatcherAsStep (/Users/heyoulin/iot-kura-develop/git/kura-management-console/frontend/react/node_modules/playwright/lib/matchers/expect.js:13316:57)\n    at Object.toBeVisible (/Users/heyoulin/iot-kura-develop/git/kura-management-console/frontend/react/node_modules/playwright/lib/matchers/expect.js:13308:23)\n    at /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/console-published-identity-r193/control/setup-browser.mjs:132:95"
+}
