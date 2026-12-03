@@ -26,6 +26,10 @@
 
 原逻辑 PID 为 `r208-ab-ea25d5854d` 和 `r208-ab-ea25d5854d-asset`。两个浏览器创建号经正式 GWT 的 DriverAsset 域映射分别对应 Core 原号 `ef86c9cf-d9c3-82f8-bb7f-b78626256f4c`、`783afe5c-b74b-8a46-97be-e221083b53b1`。离线逐字节核证原 request、dispatch、intent、complete 以及全部 18 份配置记录。停放后回读结果与原暂停原件一致。[原件](journal-cold/) · [只读核证](verify.py)
 
+## 2026-12-04 停放原 Root 只读续查
+
+按原容器 ID 核对现场仍为 `exited`、PID 0、退出 130、无 OOM。直接冷读原安装目录中的两份 DP 和 Felix Bundle 246 revision 2 的实际缓存 JAR。三份摘要与热升级记录相符，从缓存 JAR 读取 Driver 和 PreparedRead 两个 class 的摘要，与热升级时同一 Main 里实际对象的摘要逐字节匹配。Driver 新服务 ID 259，PreparedRead 的外部实例为原 Asset 当前使用的 Driver，两者归属同一 Bundle revision 和类加载器。离线核证器退出 0，原 18 份配置回执和 CIP 值匹配。原现场持续停放，未重跑热升级或业务写入。[实装载荷冷读](stopped-installed-cold-read-20261204.log) · [离线核证](offline-readback-20261204.log)
+
 ## 制品、现场和缺口
 
 | AB PLC 出品 | SHA-256 |

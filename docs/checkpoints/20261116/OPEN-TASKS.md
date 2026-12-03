@@ -1,3 +1,7 @@
+## 2026-12-04 R245–R246 Core READY 已发布且暂存退役后的冷续配
+
+父项 #3/#12，关联 #6。R245 捕捉到旧 Agent 冷启动仍依赖已退役的原暂存目录。Core `23d1f55c4a` 在 READY 前耐久保留原签名 capture，Agent `c1f167b` 在受限启动中核对原 READY、dpkg、postinst 与同 Root/boot。R246 正式 ARM64 postinst 深中断退出 1，同 Root 新 PID 1 冷启时 Agent 自动可用且零重启。原号正式续配退出 0，同 Agent 接回合法 Main，原 VLAN 的 11 字段、双栈、265 件实装载荷、16 件原件及 4 件阶段/历史证据通过。两个 Root 正常停放，R190/R21/R229 保留，无新 VM。围栏释放后的中断、其余发行矩阵与四网关待验，完整 3/12。[R245–R246](../20261201/core-agent-ready-retirement-r246/README.md)
+
 ## 2026-12-04 R244 Core 解包后独立 PID 1 冷启与正式续配
 
 父项 #3/#12，关联 #6。当前 ARM64 配对在新 Root 正式解包后正常停机，19 件冷读相符。重启同容器得到新 PID 1 和 D-Bus，原 Root、Linux boot、签名记录保持，Main 为 0，Agent 自动启动且零重启。正式 postinst 在第一条用户态指令前被终止，dpkg 退出 1 进入 half-configured，原签名和 Agent 调用保持。同 Root 续配退出 0，原 Agent 接回合法 Main，VLAN 244 的 11 个字段、双栈报文、265 件安装载荷、16 件停机文件和两件正式历史通过。R244 正常停放，R190/R21/R229 保留。half-configured 独立冷启、较深中断、其余发行矩阵和四网关终验待验，完整 3/12。[R244](../20261201/core-agent-pid1-cold-r244/README.md)

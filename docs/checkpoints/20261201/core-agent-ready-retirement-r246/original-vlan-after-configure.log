@@ -1,0 +1,35 @@
+/etc/machine-id: OK
+active
+active
+active
+a92c8584-0027-4168-83b1-6ff0bae0d3dc
+vlan
+y246lan
+y246trunk
+246
+192.0.2.10/24
+2001:db8:246::10/64
+246
+192.0.2.10/24
+2001:db8:246::10/64
+3: y246lan@y246trunk: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether 6a:a7:6c:5a:ab:30 brd ff:ff:ff:ff:ff:ff promiscuity 0 allmulti 0 minmtu 0 maxmtu 65535
+    vlan protocol 802.1Q id 246 <REORDER_HDR> addrgenmode none numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536
+y246lan@y246trunk UP             192.0.2.10/24 2001:db8:246::10/64 fe80::3f4e:ff5a:d8ea:45fb/64
+Peer net:[4026534036]. Gateway net:[4026533397].
+PING 192.0.2.20 (192.0.2.20) from 192.0.2.10 y246lan: 56(84) bytes of data.
+802.1Q vid=246 IPv4 src=192.0.2.10 dst=192.0.2.20 icmp=8
+802.1Q vid=246 IPv4 src=192.0.2.20 dst=192.0.2.10 icmp=0
+
+--- 192.0.2.20 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2032ms
+rtt min/avg/max/mdev = 0.059/0.068/0.073/0.006 ms
+PING 2001:db8:246::20 (2001:db8:246::20) from 2001:db8:246::10 y246lan: 56 data bytes
+802.1Q vid=246 IPv6 src=2001:db8:246::10 dst=2001:db8:246::20 icmp=128
+802.1Q vid=246 IPv6 src=2001:db8:246::20 dst=2001:db8:246::10 icmp=129
+
+--- 2001:db8:246::20 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2046ms
+rtt min/avg/max/mdev = 0.065/0.090/0.109/0.018 ms
+All original VLAN configuration fields matched: 11
+Original NetworkManager connection UUID: a92c8584-0027-4168-83b1-6ff0bae0d3dc

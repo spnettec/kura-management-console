@@ -1,0 +1,8 @@
+/opt/eclipse/.kura-preserve/.capture.json: OK
+/var/lib/kura-key-service/maintenance.json: OK
+/opt/eclipse/kura/bin/gen_config_ini.sh: OK
+Traceback (most recent call last):
+  File "/srv/yofc-r245/./interrupt-after-restore.py", line 99, in <module>
+    assert parent_pid(controller) == parent and dpkg_status() == 'install ok half-configured'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

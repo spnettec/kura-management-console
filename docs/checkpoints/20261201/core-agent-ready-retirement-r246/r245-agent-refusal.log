@@ -1,0 +1,29 @@
+/var/lib/kura-package-configure/d6d699f8-9030-423a-86cc-55ee2ee1cac3/ready.json: OK
+/opt/eclipse/kura/user/snapshots/snapshot_0.xml: OK
+/opt/eclipse/kura/user/snapshots/snapshot_1796329464272.xml: OK
+/opt/eclipse/kura/user/snapshots/snapshot_1796329464682.xml: OK
+/etc/kura-management-runtime/agent.json: OK
+/etc/kura-management-runtime/kura-peer.json: OK
+/etc/kura-management-runtime/enrollment-reader.json: OK
+/etc/kura-management-runtime/kura-remote-switch.json: OK
+/etc/kura-management-runtime/continuity.json: OK
+/var/lib/kura-management-agent-admin/initialization.json: OK
+/var/lib/kura-management-agent-admin/kura-peer-current.json: OK
+/var/lib/kura-management-agent-admin/material-current.json: OK
+/var/lib/kura-management-agent-admin/kura-remote-switch-current.json: OK
+/etc/NetworkManager/conf.d/90-r245-fixture.conf: OK
+/etc/kura/credentials/kura_encryption_key: OK
+/etc/kura/credentials/provisioned.json: OK
+/var/lib/kura-management-agent-runtime/remote-management.json: OK
+Dec 03 20:24:09 yofc-core-agent-cold-maintenance-r245-20261204 yofc-management-agent[2740]: 2026-12-03T20:24:09.742161Z  INFO yofc_management_agent: agent local control ready socket=/run/kura-management-agent-runtime/control.sock
+Dec 03 20:24:30 yofc-core-agent-cold-maintenance-r245-20261204 yofc-management-agent[2740]: 2026-12-03T20:24:30.674158Z  WARN yofc_management_agent::local: local control peer rejected error=unexpected end of file
+Dec 03 20:24:31 yofc-core-agent-cold-maintenance-r245-20261204 yofc-management-agent[2740]: 2026-12-03T20:24:31.394161Z  WARN yofc_management_agent::local: local control peer rejected error=unexpected end of file
+Dec 03 20:26:47 yofc-core-agent-cold-maintenance-r245-20261204 nsenter[149]: Native agent setup refused: FileNotFoundError
+Dec 03 20:26:50 yofc-core-agent-cold-maintenance-r245-20261204 nsenter[230]: Native agent setup refused: FileNotFoundError
+Dec 03 20:26:53 yofc-core-agent-cold-maintenance-r245-20261204 nsenter[240]: Native agent setup refused: FileNotFoundError
+Dec 03 20:26:56 yofc-core-agent-cold-maintenance-r245-20261204 nsenter[249]: Native agent setup refused: FileNotFoundError
+Dec 03 20:27:00 yofc-core-agent-cold-maintenance-r245-20261204 nsenter[259]: Native agent setup refused: FileNotFoundError
+MainPID=0
+Result=exit-code
+NRestarts=4
+ActiveState=activating
