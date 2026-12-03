@@ -1,3 +1,7 @@
+## 2026-12-03 R207 ContainerInstance 正式产品启动及禁用冷启
+
+父项 #4 第 6 组，关联 #12。真实 GWT 只创建一次并启用，旧包在同 Root 冷启后仍 SATISFIED、无消费者、无业务。Container f5e7571 将该配置工厂改为 immediate，137 项正式回归和 DEB/DP 打包通过。同 Root 升序换版不重发原号，实际 HTTP 20701 在浏览器和只读观察前自行恢复；禁用、禁用冷启不复活及再启用通过。267 份载荷配对，12 份原记录和三份数据关机冷读相符，原卷 inode 与内容连续。Container 普通产品启动条件结算，AB PLC 与其他原条件继续。R193 等已通过场景不重跑，R190/R21 保持，无新 VM，本轮系统容器正常停放。完整 3/12。[R207 证据与正式 SHA](../20261201/container-startup-r207/README.md)
+
 ## 2026-12-03 R206 ContainerInstance 首次消费及实际业务生命周期
 
 父项 #4 原第 6、7、8 组，关联 #12。旧正式 provider 在真实 Docker 29.1.3 上无法连接；原引擎配置已 CORE_COMMITTED，先留证。Container f611b69 增加共同 API 协商，d4935dc 单独补齐旧测试夹具。137 项全量回归及正式 DEB/DP 打包通过，267 份实装载荷逐件配对。同 Root 正式升序换版后不重发原配置号，原四份记录和快照保持。实际 SATISFIED 无消费者经首次消费成为 ACTIVE，真实容器 HTTP 返回 20601；冷启后原卷数据连续，具名更新至 20602、正式删除及删除后冷启均通过。原三个具名业务项已新增两项原件；ContainerInstance 无额外测试消费者时的产品启动/冷启、AB PLC、其他模式与历史原件继续验收。R190/R21 保持，无新增 VM，新场景按 systemd 正常关机，完整 3/12。[R206 原件与制品 SHA](../20261201/container-factory-r206/README.md)

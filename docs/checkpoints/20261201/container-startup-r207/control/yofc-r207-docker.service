@@ -1,0 +1,9 @@
+[Unit]
+Description=R207 isolated ContainerInstance Docker daemon
+After=local-fs.target
+[Service]
+Type=notify
+ExecStart=/usr/bin/dockerd --data-root=/var/lib/yofc-r207-docker --exec-root=/run/yofc-r207-docker --host=unix:///run/docker.sock --group=kurad --storage-driver=vfs --bridge=none --iptables=false --ip6tables=false --ip-masq=false --userland-proxy=false
+Delegate=yes
+KillMode=process
+TimeoutStartSec=40

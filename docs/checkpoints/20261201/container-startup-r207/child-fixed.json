@@ -1,0 +1,37 @@
+{
+  "Id": "12bb150d36016249627da3136dc47d8759e39b49e949aad402db2e2f49a9d771",
+  "Name": "/r207-prod-248c4ed945",
+  "Image": "sha256:a101dcfca2abedad8c94fff68f34cbf2933424a1b68ccf8b6ebe066f3b29ee99",
+  "State": {
+    "Status": "running",
+    "Running": true,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 8562,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-12-03T11:32:51.149315461Z",
+    "FinishedAt": "0001-01-01T00:00:00Z"
+  },
+  "Mounts": [
+    {
+      "Type": "volume",
+      "Name": "r207-business",
+      "Source": "/var/lib/yofc-r207-docker/volumes/r207-business/_data",
+      "Destination": "/data",
+      "Driver": "local",
+      "Mode": "rw",
+      "RW": true,
+      "Propagation": ""
+    }
+  ],
+  "resources": {
+    "Privileged": false,
+    "NetworkMode": "host",
+    "Memory": 33554432,
+    "CpuPeriod": 100000,
+    "CpuQuota": 25000
+  }
+}

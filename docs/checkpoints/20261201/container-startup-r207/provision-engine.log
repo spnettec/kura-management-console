@@ -1,0 +1,49 @@
+Loaded image ID: sha256:abbc135a7d3909a5eb6a56aac4c769cf15be025e3c9e226b8660f2b2b378158b
+sha256:a101dcfca2abedad8c94fff68f34cbf2933424a1b68ccf8b6ebe066f3b29ee99
+dcbbb372a1fad482d61157b246801498c39ea4ddfaaf09f14c4f225ee8a52641
+r207-business
+sha256:a101dcfca2abedad8c94fff68f34cbf2933424a1b68ccf8b6ebe066f3b29ee99 arm64 ["/usr/local/bin/r207-workload.sh"]
+[
+    {
+        "CreatedAt": "2026-12-03T11:14:24Z",
+        "Driver": "local",
+        "Labels": {
+            "org.yofc.kura.fixture": "r207-business"
+        },
+        "Mountpoint": "/var/lib/yofc-r207-docker/volumes/r207-business/_data",
+        "Name": "r207-business",
+        "Options": null,
+        "Scope": "local"
+    }
+]
+Client:
+ Version:           29.1.3
+ API version:       1.52
+ Go version:        go1.25.5
+ Git commit:        f52814d
+ Built:             Fri Dec 12 14:49:43 2025
+ OS/Arch:           linux/arm64
+ Context:           default
+
+Server: Docker Engine - Community
+ Engine:
+  Version:          29.1.3
+  API version:      1.52 (minimum version 1.44)
+  Go version:       go1.25.5
+  Git commit:       fbf3ed25
+  Built:            Fri Dec 12 14:50:58 2025
+  OS/Arch:          linux/arm64
+  Experimental:     false
+ containerd:
+  Version:          v2.2.0
+  GitCommit:        1c4457e00facac03ce1d75f7b6777a7a851e5c41
+ runc:
+  Version:          1.3.4
+  GitCommit:        v1.3.4-0-gd6d73eb
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+engine socket 660 root:kurad
+MainPID=3101
+ActiveState=active
+InvocationID=88548fb56b5448349a79c6bf13622d39

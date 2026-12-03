@@ -1,0 +1,22 @@
+commit f5e7571909a134ccccd4a4531e207114ec8b20eb
+Author:     heyoulin <heyoulin@gmail.com>
+AuthorDate: Thu Dec 3 19:31:36 2026 +0800
+Commit:     heyoulin <heyoulin@gmail.com>
+CommitDate: Thu Dec 3 19:31:36 2026 +0800
+
+    fix: activate configured container instances without service consumers
+
+diff --git a/bundles/org.eclipse.kura.container.provider/OSGI-INF/containerinstance.xml b/bundles/org.eclipse.kura.container.provider/OSGI-INF/containerinstance.xml
+index 3d95c5a..593ac67 100644
+--- a/bundles/org.eclipse.kura.container.provider/OSGI-INF/containerinstance.xml
++++ b/bundles/org.eclipse.kura.container.provider/OSGI-INF/containerinstance.xml
+@@ -10,7 +10,8 @@
+  	Contributors:
+  	 Eurotech
+  -->
+-<scr:component xmlns:scr="http://www.osgi.org/xmlns/scr/v1.1.0" enabled="true" activate="activate" configuration-policy="require" deactivate="deactivate" modified="updated" name="org.eclipse.kura.container.provider.ContainerInstance">
++<!-- Workload lifecycle follows configuration, without requiring a consumer of its marker service. -->
++<scr:component immediate="true" xmlns:scr="http://www.osgi.org/xmlns/scr/v1.1.0" enabled="true" activate="activate" configuration-policy="require" deactivate="deactivate" modified="updated" name="org.eclipse.kura.container.provider.ContainerInstance">
+    <implementation class="org.eclipse.kura.container.provider.ContainerInstance"/>
+    <service>
+       <provide interface="org.eclipse.kura.configuration.ConfigurableComponent"/>

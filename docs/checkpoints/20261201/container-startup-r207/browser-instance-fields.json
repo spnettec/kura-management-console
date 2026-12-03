@@ -1,0 +1,962 @@
+{
+  "mode": "instance-fields",
+  "requests": [],
+  "actions": [],
+  "serviceRows": [
+    " R207 Product Container"
+  ],
+  "controls": [
+    {
+      "tag": "A",
+      "title": "",
+      "txt": "Status",
+      "id": "",
+      "type": ""
+    },
+    {
+      "tag": "A",
+      "title": "",
+      "txt": "Device",
+      "id": "",
+      "type": ""
+    },
+    {
+      "tag": "A",
+      "title": "",
+      "txt": "Network",
+      "id": "",
+      "type": ""
+    },
+    {
+      "tag": "A",
+      "title": "",
+      "txt": "Firewall",
+      "id": "",
+      "type": ""
+    },
+    {
+      "tag": "A",
+      "title": "",
+      "txt": "Drivers and Assets",
+      "id": "",
+      "type": ""
+    },
+    {
+      "tag": "A",
+      "title": "",
+      "txt": "Wire Graph",
+      "id": "",
+      "type": ""
+    },
+    {
+      "tag": "A",
+      "title": "",
+      "txt": "Packages",
+      "id": "",
+      "type": ""
+    },
+    {
+      "tag": "A",
+      "title": "",
+      "txt": "Security",
+      "id": "",
+      "type": ""
+    },
+    {
+      "tag": "A",
+      "title": "",
+      "txt": "Identities",
+      "id": "",
+      "type": ""
+    },
+    {
+      "tag": "A",
+      "title": "",
+      "txt": "Settings",
+      "id": "",
+      "type": ""
+    },
+    {
+      "tag": "INPUT",
+      "title": "",
+      "txt": "",
+      "id": "servicesSearchField",
+      "type": "text",
+      "value": "R207 Product Container",
+      "disabled": false
+    },
+    {
+      "tag": "BUTTON",
+      "title": "",
+      "txt": "",
+      "id": "servicesSearchButton",
+      "type": "button",
+      "value": "",
+      "disabled": false
+    },
+    {
+      "tag": "A",
+      "title": "",
+      "txt": "R207 Product Container",
+      "id": "",
+      "type": ""
+    },
+    {
+      "tag": "BUTTON",
+      "title": "",
+      "txt": "Apply",
+      "id": "",
+      "type": "button",
+      "value": "",
+      "disabled": true
+    },
+    {
+      "tag": "BUTTON",
+      "title": "",
+      "txt": "Apply & watch logs",
+      "id": "",
+      "type": "button",
+      "value": "",
+      "disabled": true
+    },
+    {
+      "tag": "BUTTON",
+      "title": "",
+      "txt": "Reset",
+      "id": "",
+      "type": "button",
+      "value": "",
+      "disabled": true
+    },
+    {
+      "tag": "BUTTON",
+      "title": "",
+      "txt": "Delete",
+      "id": "",
+      "type": "button",
+      "value": "",
+      "disabled": false
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.enabled",
+      "txt": "Enabled",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "",
+      "txt": "true",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "",
+      "txt": "false",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.image",
+      "txt": "Image name",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.image.tag",
+      "txt": "Image tag",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "registry.hostname",
+      "txt": "Authentication Registry URL",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "registry.username",
+      "txt": "Authentication Username",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "registry.password",
+      "txt": "Password",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "INPUT",
+      "title": "",
+      "txt": "",
+      "id": "password",
+      "type": "password",
+      "value": "<redacted>",
+      "disabled": false
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.signature.trust.anchor",
+      "txt": "Trust anchor",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.signature.verify.transparency.log",
+      "txt": "Verify in transparency log",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "",
+      "txt": "true",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "",
+      "txt": "false",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.signature.enforcement.digest",
+      "txt": "Container Image Enforcement Digest",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.image.download.retries",
+      "txt": "Image Download Retries",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.image.download.interval",
+      "txt": "Image Download Retry Interval",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.image.download.timeout",
+      "txt": "Image Download Timeout",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.ports.internal",
+      "txt": "Internal ports",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.ports.external",
+      "txt": "External ports",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.privileged",
+      "txt": "Privileged Mode",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "",
+      "txt": "true",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "",
+      "txt": "false",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.env",
+      "txt": "Environment Variables",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.entrypoint",
+      "txt": "Entrypoint Override",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.memory",
+      "txt": "Memory",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.cpus",
+      "txt": "CPUs",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.gpus",
+      "txt": "GPUs",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.volume",
+      "txt": "Volume Mount",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.device",
+      "txt": "Peripheral Device",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.runtime",
+      "txt": "Runtime",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.networkMode",
+      "txt": "Networking Mode",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.loggingType",
+      "txt": "Logger Type",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "SELECT",
+      "title": "",
+      "txt": "",
+      "id": "",
+      "type": "select-one",
+      "value": "DEFAULT",
+      "disabled": false,
+      "options": [
+        [
+          "AWSLOGS",
+          "AWSLOGS"
+        ],
+        [
+          "DB",
+          "DB"
+        ],
+        [
+          "DEFAULT",
+          "DEFAULT"
+        ],
+        [
+          "ETWLOGS",
+          "ETWLOGS"
+        ],
+        [
+          "FLUENTD",
+          "FLUENTD"
+        ],
+        [
+          "GCPLOGS",
+          "GCPLOGS"
+        ],
+        [
+          "GELF",
+          "GELF"
+        ],
+        [
+          "JOURNALD",
+          "JOURNALD"
+        ],
+        [
+          "JSON_FILE",
+          "JSON_FILE"
+        ],
+        [
+          "LOCAL",
+          "LOCAL"
+        ],
+        [
+          "LOKI",
+          "LOKI"
+        ],
+        [
+          "NONE",
+          "NONE"
+        ],
+        [
+          "SPLUNK",
+          "SPLUNK"
+        ],
+        [
+          "SYSLOG",
+          "SYSLOG"
+        ]
+      ]
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.loggerParameters",
+      "txt": "Logger Parameters",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.restart.onfailure",
+      "txt": "Restart Container On Failure",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "",
+      "txt": "true",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "",
+      "txt": "false",
+      "id": "",
+      "for": ""
+    }
+  ],
+  "groups": [
+    {
+      "labels": [],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "value": "R207 Product Container",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "labels": [
+        {
+          "text": "Enabled",
+          "title": "container.enabled"
+        },
+        {
+          "text": "true",
+          "title": ""
+        },
+        {
+          "text": "false",
+          "title": ""
+        }
+      ],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "type": "radio",
+          "value": "true",
+          "checked": false
+        },
+        {
+          "tag": "INPUT",
+          "type": "radio",
+          "value": "false",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "labels": [
+        {
+          "text": "Image name",
+          "title": "container.image"
+        }
+      ],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "value": "nginx",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "labels": [
+        {
+          "text": "Image tag",
+          "title": "container.image.tag"
+        }
+      ],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "value": "latest",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "labels": [
+        {
+          "text": "Authentication Registry URL",
+          "title": "registry.hostname"
+        }
+      ],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "value": "",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "labels": [
+        {
+          "text": "Authentication Username",
+          "title": "registry.username"
+        }
+      ],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "value": "",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "labels": [
+        {
+          "text": "Password",
+          "title": "registry.password"
+        }
+      ],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "type": "password",
+          "value": "<redacted>",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "labels": [
+        {
+          "text": "Trust anchor",
+          "title": "container.signature.trust.anchor"
+        }
+      ],
+      "fields": [
+        {
+          "tag": "TEXTAREA",
+          "type": "textarea",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "labels": [
+        {
+          "text": "Verify in transparency log",
+          "title": "container.signature.verify.transparency.log"
+        },
+        {
+          "text": "true",
+          "title": ""
+        },
+        {
+          "text": "false",
+          "title": ""
+        }
+      ],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "type": "radio",
+          "value": "true",
+          "checked": true
+        },
+        {
+          "tag": "INPUT",
+          "type": "radio",
+          "value": "false",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "labels": [
+        {
+          "text": "Container Image Enforcement Digest",
+          "title": "container.signature.enforcement.digest"
+        }
+      ],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "value": "",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "labels": [
+        {
+          "text": "Image Download Retries",
+          "title": "container.image.download.retries"
+        }
+      ],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "value": "5",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "labels": [
+        {
+          "text": "Image Download Retry Interval",
+          "title": "container.image.download.interval"
+        }
+      ],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "value": "30000",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "labels": [
+        {
+          "text": "Image Download Timeout",
+          "title": "container.image.download.timeout"
+        }
+      ],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "value": "500",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "labels": [
+        {
+          "text": "Internal ports",
+          "title": "container.ports.internal"
+        }
+      ],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "value": "80:tcp",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "labels": [
+        {
+          "text": "External ports",
+          "title": "container.ports.external"
+        }
+      ],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "value": "8080",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "labels": [
+        {
+          "text": "Privileged Mode",
+          "title": "container.privileged"
+        },
+        {
+          "text": "true",
+          "title": ""
+        },
+        {
+          "text": "false",
+          "title": ""
+        }
+      ],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "type": "radio",
+          "value": "true",
+          "checked": false
+        },
+        {
+          "tag": "INPUT",
+          "type": "radio",
+          "value": "false",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "labels": [
+        {
+          "text": "Environment Variables",
+          "title": "container.env"
+        }
+      ],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "value": "",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "labels": [
+        {
+          "text": "Entrypoint Override",
+          "title": "container.entrypoint"
+        }
+      ],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "value": "",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "labels": [
+        {
+          "text": "Memory",
+          "title": "container.memory"
+        }
+      ],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "value": "",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "labels": [
+        {
+          "text": "CPUs",
+          "title": "container.cpus"
+        }
+      ],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "value": "",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "labels": [
+        {
+          "text": "GPUs",
+          "title": "container.gpus"
+        }
+      ],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "value": "",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "labels": [
+        {
+          "text": "Volume Mount",
+          "title": "container.volume"
+        }
+      ],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "value": "",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "labels": [
+        {
+          "text": "Peripheral Device",
+          "title": "container.device"
+        }
+      ],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "value": "",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "labels": [
+        {
+          "text": "Runtime",
+          "title": "container.runtime"
+        }
+      ],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "value": "",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "labels": [
+        {
+          "text": "Networking Mode",
+          "title": "container.networkMode"
+        }
+      ],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "value": "",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "labels": [
+        {
+          "text": "Logger Type",
+          "title": "container.loggingType"
+        }
+      ],
+      "fields": [
+        {
+          "tag": "SELECT",
+          "type": "select-one",
+          "value": "DEFAULT"
+        }
+      ]
+    },
+    {
+      "labels": [
+        {
+          "text": "Logger Parameters",
+          "title": "container.loggerParameters"
+        }
+      ],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "value": "max-size=10m",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "labels": [
+        {
+          "text": "Restart Container On Failure",
+          "title": "container.restart.onfailure"
+        },
+        {
+          "text": "true",
+          "title": ""
+        },
+        {
+          "text": "false",
+          "title": ""
+        }
+      ],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "type": "radio",
+          "value": "true",
+          "checked": false
+        },
+        {
+          "tag": "INPUT",
+          "type": "radio",
+          "value": "false",
+          "checked": true
+        }
+      ]
+    }
+  ],
+  "pass": true
+}

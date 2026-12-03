@@ -1,0 +1,42 @@
+{
+  "mode": "create-instance",
+  "requests": [
+    {
+      "operationIds": [
+        "op-08fdeccf-813b-4c0b-ad31-5108fee82067"
+      ],
+      "route": "component",
+      "method": "createFactoryComponentRecorded",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    }
+  ],
+  "actions": [
+    "create-native-container-r207-prod-248c4ed945"
+  ],
+  "factories": [
+    [
+      "--- Select Component Factory---",
+      "--- Select Component Factory---"
+    ],
+    [
+      "org.eclipse.kura.log.filesystem.provider.FilesystemLogProvider",
+      "FilesystemLogProvider"
+    ],
+    [
+      "org.eclipse.kura.configuration.change.manager.ConfigurationChangeManager",
+      "Configuration Change Manager"
+    ],
+    [
+      "org.eclipse.kura.asset",
+      "Asset"
+    ],
+    [
+      "org.eclipse.kura.container.provider.ContainerInstance",
+      "Container Instance"
+    ]
+  ],
+  "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: locator('.form-group:visible').filter({ has: locator('label').filter({ hasText: /^Image name$/ }) }).locator('input[type=text]').first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" locator('.form-group:visible').filter({ has: locator('label').filter({ hasText: /^Image name$/ }) }).locator('input[type=text]').first() with timeout 5000ms\n  - waiting for locator('.form-group:visible').filter({ has: locator('label').filter({ hasText: /^Image name$/ }) }).locator('input[type=text]').first()\n\n    at captureRawStack (/Users/heyoulin/iot-kura-develop/git/kura-management-console/frontend/react/node_modules/playwright-core/lib/coreBundle.js:9282:17)\n    at callMatcherAsStep (/Users/heyoulin/iot-kura-develop/git/kura-management-console/frontend/react/node_modules/playwright/lib/matchers/expect.js:13316:57)\n    at Object.toBeVisible (/Users/heyoulin/iot-kura-develop/git/kura-management-console/frontend/react/node_modules/playwright/lib/matchers/expect.js:13308:23)\n    at /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/container-startup-r207/control/browser.mjs:159:39"
+}

@@ -1,0 +1,22 @@
+{
+  "historical_input": "kura-management-console/docs/checkpoints/20261201/api2-and-r017-r192/artifact-factories.tsv",
+  "historical_sha256": "bcb1735a81002c1949c702468d5febeafa96a9cadc6fb9285ab8ae5dbfbd26bd",
+  "historical_count": 11,
+  "replaced_pid": "org.eclipse.kura.container.provider.ContainerInstance",
+  "new_descriptor_sha256": "9c2c89b2ba310f6f82df9d263bebe1090c0e0937b48f42b94c63f10fda38fcbf",
+  "remaining_in_same_historical_set": [
+    "etherip.driver.ABPlcDriver",
+    "org.eclipse.kura.data.DataService",
+    "org.eclipse.kura.core.data.transport.mqtt.MqttDataTransport",
+    "org.eclipse.kura.cloud.CloudService",
+    "org.eclipse.kura.cloudconnection.raw.mqtt.cloud.RawMqttCloudEndpoint",
+    "org.eclipse.kura.cloudconnection.sparkplug.mqtt.endpoint.SparkplugCloudEndpoint",
+    "org.eclipse.kura.core.keystore.FilesystemKeystoreServiceImpl",
+    "org.eclipse.kura.core.keystore.PKCS11KeystoreServiceImpl",
+    "org.eclipse.kura.core.db.H2DbService",
+    "org.eclipse.kura.db.SQLiteDbService"
+  ],
+  "count_after_this_descriptor_replacement": 10,
+  "installed_seven_packages_delayed_count": 3,
+  "scope": "Conditional census with only R207 Container replacement; historical R192 receipt is unchanged. Not a new full candidate execution."
+}

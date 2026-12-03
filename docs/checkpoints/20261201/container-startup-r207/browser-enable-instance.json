@@ -1,0 +1,490 @@
+{
+  "mode": "enable-instance",
+  "requests": [
+    {
+      "operationIds": [],
+      "route": "component",
+      "method": "updateComponentConfiguration",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    }
+  ],
+  "actions": [
+    "enable-original-native-container-r207-prod-248c4ed945"
+  ],
+  "controls": [
+    {
+      "tag": "A",
+      "title": "",
+      "txt": "Status",
+      "id": "",
+      "type": ""
+    },
+    {
+      "tag": "A",
+      "title": "",
+      "txt": "Device",
+      "id": "",
+      "type": ""
+    },
+    {
+      "tag": "A",
+      "title": "",
+      "txt": "Network",
+      "id": "",
+      "type": ""
+    },
+    {
+      "tag": "A",
+      "title": "",
+      "txt": "Firewall",
+      "id": "",
+      "type": ""
+    },
+    {
+      "tag": "A",
+      "title": "",
+      "txt": "Drivers and Assets",
+      "id": "",
+      "type": ""
+    },
+    {
+      "tag": "A",
+      "title": "",
+      "txt": "Wire Graph",
+      "id": "",
+      "type": ""
+    },
+    {
+      "tag": "A",
+      "title": "",
+      "txt": "Packages",
+      "id": "",
+      "type": ""
+    },
+    {
+      "tag": "A",
+      "title": "",
+      "txt": "Security",
+      "id": "",
+      "type": ""
+    },
+    {
+      "tag": "A",
+      "title": "",
+      "txt": "Identities",
+      "id": "",
+      "type": ""
+    },
+    {
+      "tag": "A",
+      "title": "",
+      "txt": "Settings",
+      "id": "",
+      "type": ""
+    },
+    {
+      "tag": "INPUT",
+      "title": "",
+      "txt": "",
+      "id": "servicesSearchField",
+      "type": "text",
+      "value": "R207 Product Container",
+      "disabled": false
+    },
+    {
+      "tag": "BUTTON",
+      "title": "",
+      "txt": "",
+      "id": "servicesSearchButton",
+      "type": "button",
+      "value": "",
+      "disabled": false
+    },
+    {
+      "tag": "A",
+      "title": "",
+      "txt": "R207 Product Container",
+      "id": "",
+      "type": ""
+    },
+    {
+      "tag": "BUTTON",
+      "title": "",
+      "txt": "Apply",
+      "id": "",
+      "type": "button",
+      "value": "",
+      "disabled": true
+    },
+    {
+      "tag": "BUTTON",
+      "title": "",
+      "txt": "Apply & watch logs",
+      "id": "",
+      "type": "button",
+      "value": "",
+      "disabled": true
+    },
+    {
+      "tag": "BUTTON",
+      "title": "",
+      "txt": "Reset",
+      "id": "",
+      "type": "button",
+      "value": "",
+      "disabled": true
+    },
+    {
+      "tag": "BUTTON",
+      "title": "",
+      "txt": "Delete",
+      "id": "",
+      "type": "button",
+      "value": "",
+      "disabled": false
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.enabled",
+      "txt": "Enabled",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "",
+      "txt": "true",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "",
+      "txt": "false",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.image",
+      "txt": "Image name",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.image.tag",
+      "txt": "Image tag",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "registry.hostname",
+      "txt": "Authentication Registry URL",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "registry.username",
+      "txt": "Authentication Username",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "registry.password",
+      "txt": "Password",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "INPUT",
+      "title": "",
+      "txt": "",
+      "id": "password",
+      "type": "password",
+      "value": "<redacted>",
+      "disabled": false
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.signature.trust.anchor",
+      "txt": "Trust anchor",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.signature.verify.transparency.log",
+      "txt": "Verify in transparency log",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "",
+      "txt": "true",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "",
+      "txt": "false",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.signature.enforcement.digest",
+      "txt": "Container Image Enforcement Digest",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.image.download.retries",
+      "txt": "Image Download Retries",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.image.download.interval",
+      "txt": "Image Download Retry Interval",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.image.download.timeout",
+      "txt": "Image Download Timeout",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.ports.internal",
+      "txt": "Internal ports",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.ports.external",
+      "txt": "External ports",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.privileged",
+      "txt": "Privileged Mode",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "",
+      "txt": "true",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "",
+      "txt": "false",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.env",
+      "txt": "Environment Variables",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.entrypoint",
+      "txt": "Entrypoint Override",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.memory",
+      "txt": "Memory",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.cpus",
+      "txt": "CPUs",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.gpus",
+      "txt": "GPUs",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.volume",
+      "txt": "Volume Mount",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.device",
+      "txt": "Peripheral Device",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.runtime",
+      "txt": "Runtime",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.networkMode",
+      "txt": "Networking Mode",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.loggingType",
+      "txt": "Logger Type",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "SELECT",
+      "title": "",
+      "txt": "",
+      "id": "",
+      "type": "select-one",
+      "value": "DEFAULT",
+      "disabled": false,
+      "options": [
+        [
+          "AWSLOGS",
+          "AWSLOGS"
+        ],
+        [
+          "DB",
+          "DB"
+        ],
+        [
+          "DEFAULT",
+          "DEFAULT"
+        ],
+        [
+          "ETWLOGS",
+          "ETWLOGS"
+        ],
+        [
+          "FLUENTD",
+          "FLUENTD"
+        ],
+        [
+          "GCPLOGS",
+          "GCPLOGS"
+        ],
+        [
+          "GELF",
+          "GELF"
+        ],
+        [
+          "JOURNALD",
+          "JOURNALD"
+        ],
+        [
+          "JSON_FILE",
+          "JSON_FILE"
+        ],
+        [
+          "LOCAL",
+          "LOCAL"
+        ],
+        [
+          "LOKI",
+          "LOKI"
+        ],
+        [
+          "NONE",
+          "NONE"
+        ],
+        [
+          "SPLUNK",
+          "SPLUNK"
+        ],
+        [
+          "SYSLOG",
+          "SYSLOG"
+        ]
+      ]
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.loggerParameters",
+      "txt": "Logger Parameters",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "container.restart.onfailure",
+      "txt": "Restart Container On Failure",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "",
+      "txt": "true",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "LABEL",
+      "title": "",
+      "txt": "false",
+      "id": "",
+      "for": ""
+    },
+    {
+      "tag": "BUTTON",
+      "title": "",
+      "txt": "No",
+      "id": "",
+      "type": "button",
+      "value": "",
+      "disabled": false
+    },
+    {
+      "tag": "BUTTON",
+      "title": "",
+      "txt": "Yes",
+      "id": "",
+      "type": "button",
+      "value": "",
+      "disabled": false
+    }
+  ],
+  "pass": true
+}

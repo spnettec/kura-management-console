@@ -1,0 +1,6 @@
+{
+  "mode": "inspect-engine",
+  "requests": [],
+  "actions": [],
+  "error": "Error: expect(locator).not.toHaveCount(expected) failed\n\nLocator:  locator('#servicesMenu a:visible')\nExpected: not 0\nReceived: 0\nTimeout:  15000ms\n\nCall log:\n  - Expect \"not toHaveCount\" locator('#servicesMenu a:visible') with timeout 15000ms\n  - waiting for locator('#servicesMenu a:visible')\n    34 × locator resolved to 0 elements\n       - unexpected value \"0\"\n\n    at captureRawStack (/Users/heyoulin/iot-kura-develop/git/kura-management-console/frontend/react/node_modules/playwright-core/lib/coreBundle.js:9282:17)\n    at callMatcherAsStep (/Users/heyoulin/iot-kura-develop/git/kura-management-console/frontend/react/node_modules/playwright/lib/matchers/expect.js:13316:57)\n    at Object.toHaveCount (/Users/heyoulin/iot-kura-develop/git/kura-management-console/frontend/react/node_modules/playwright/lib/matchers/expect.js:13308:23)\n    at service (/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/container-startup-r207/control/browser.mjs:98:28)\n    at async selectEngine (/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/container-startup-r207/control/browser.mjs:102:16)\n    at async file:///Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/container-startup-r207/control/browser.mjs:113:5"
+}

@@ -1,0 +1,16 @@
+MainPID=8384 logicalPid=r207-prod-248c4ed945
+cmCount=1
+cmPid=org.eclipse.kura.container.provider.ContainerInstance-1796297567458-1 changeCount=1
+property=container.enabled type=java.lang.Boolean value=true
+property=container.image type=java.lang.String value=yofc-r207-workload
+property=container.image.tag type=java.lang.String value=2
+property=container.env type=java.lang.String value=R207_ID=3c06ea30-edae-40b2-9197-b43ed96cd07c,R207_VALUE=20701
+property=container.volume type=java.lang.String value=r207-business:/data
+property=container.networkMode type=java.lang.String value=host
+property=container.memory type=java.lang.String value=32m
+property=container.cpus type=java.lang.Float value=0.25
+descriptionImmediate=true providerBundle=org.eclipse.kura.container.provider
+componentId=68 state=8 serviceId=152
+targetReferenceCount=1
+targetProvider=org.eclipse.kura.container.provider location=initial@reference:file:../kura/siblings/container/4s/org.eclipse.kura.container.provider-3.0.0-SNAPSHOT.jar consumers=[]
+targetServiceObjectAcquired=false

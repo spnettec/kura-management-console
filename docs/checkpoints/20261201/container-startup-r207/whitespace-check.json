@@ -1,0 +1,21 @@
+{
+  "raw_exit": 2,
+  "raw_affected_paths": [
+    "docs/checkpoints/20261201/container-startup-r207/build-bom.log",
+    "docs/checkpoints/20261201/container-startup-r207/build-parent.log",
+    "docs/checkpoints/20261201/container-startup-r207/containerinstance.xml",
+    "docs/checkpoints/20261201/container-startup-r207/control/observer.mf",
+    "docs/checkpoints/20261201/container-startup-r207/formal-container-build.log",
+    "docs/checkpoints/20261201/container-startup-r207/install.log",
+    "docs/checkpoints/20261201/container-startup-r207/pid1-shutdown.txt",
+    "docs/checkpoints/20261201/container-startup-r207/source-fix.patch"
+  ],
+  "authored_exit": 0,
+  "authored_scope": [
+    "*.md",
+    "*.py",
+    "*.sh",
+    "*.mjs"
+  ],
+  "reason": "Preserve exact raw Maven/PID1 logs, source descriptor/patch bytes, and the manifest final blank line. Authored prose and executable controls pass."
+}
