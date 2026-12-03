@@ -1,3 +1,7 @@
+## 2026-12-04 R253 原生 sibling 启动准入修复
+
+父项 #3/#4/#12。Core `fda2db7580` 按原生 Debian 状态推迟未配置 sibling，ARM64 80 项回归通过。正式 Core 与重新绑定 loader 的 Agent 同 Root 实装，Position 经 unpacked 冷启和真实 postinst 锁超时进入 half-configured，两段合法 Main 均未加载 Position；其他组件和原 Agent 保持。正式续配退出 0 后新 Main 恢复原 GPSD 数据，两份原快照、269 件载荷和最终停机回读通过。期间一次原 Main OSGi 停机超时已留证。R190/R21/R229/R252 保留，无新 VM。既有安装的跨 loader 配对换版与剩余发行矩阵待验，完整 3/12。[R253](../20261201/native-sibling-admission-r253/README.md)
+
 ## 2026-12-04 R252 Position 正式换版、保留重装与冷启门禁缺口
 
 父项 #3/#4/#12。当前六基础包配对下，Position 正式升序解包、同 Root 冷配、独立 purge 和同包保留重装通过，GPSD 三组实际定位及失锁、两份原快照、Agent 常驻和 269 件实装载荷可核。82 项构建测试通过。发现冷启 Main 在 Position 仍为 unpacked 时已加载后继 provider；停 Main 后正式续配退出 0，启动门禁继续待修。R252 已停放，R190/R21/R229 保留，无新增 VM。完整 3/12。[R252](../20261201/position-native-r252/README.md)

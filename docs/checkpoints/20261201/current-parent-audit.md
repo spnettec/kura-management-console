@@ -241,3 +241,5 @@ R211/R212 补父项 #3/#7/#12。正式 SystemUpdate 跨 Deployment purge、同 R
 R213/R214 验证当前 Core/Agent 的本机发布拒绝、两次正式发布与多 provider、加密快照双侧重包。R213 原 sender INTAKE 保留，R214 关机核对 24 份现用及归档记录。完整 3/12。[原件](cohort-rewrap-r214/README.md)
 
 R252 核定 Position 在当前 Core/Agent 配对下跨同 Root 冷配、独立 purge 和保留重装，实际 GPSD 三组定位及失锁、两份原快照和常驻 Agent 通过。发现 dpkg 仍为 unpacked 时 Main 冷启加载后继 Position，作为 #3/#12 当前发行门禁待修。完整 3/12。[R252](position-native-r252/README.md)
+
+R253 修复 R252 的原生启动提前加载。Position 实测 unpacked 冷启与 half-configured 重启均无服务，合法 Main 和已配置组件可用，原 Agent 持续运行。正式续配和原数据 GPSD 恢复通过。暂存原 OSGi 停机超时证据；其余组件中断组合、已装 Core/Agent 跨 loader 换版与发行终验待验。完整 3/12。[R253](native-sibling-admission-r253/README.md)

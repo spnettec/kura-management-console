@@ -1,0 +1,11 @@
+/etc/machine-id: OK
+Running as unit: r253-registry-holder.service; invocation ID: 0cefcf02cf7d45bc87b6e98f5e848c92
+Setting up kura-position (2.0.0+api2~git20261203211353.9a6c0ea-1) ...
+Installing Kura Position addon...
+Kura position addon installation failed.
+dpkg: error processing package kura-position (--configure):
+ installed kura-position package post-installation script subprocess returned error exit status 1
+Errors were encountered while processing:
+ kura-position
+postinst_dpkg_rc=1
+2026-12-03 21:30:37 status half-configured kura-position:all 2.0.0+api2~git20261203211353.9a6c0ea-1

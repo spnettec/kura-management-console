@@ -1,0 +1,61 @@
+MainPID=2400
+ControlPID=0
+Result=success
+ActiveState=active
+SubState=running
+InvocationID=6bf30c9b2ff74716a3847b3fcd28836b
+
+MainPID=646
+ControlPID=0
+Result=success
+ActiveState=active
+SubState=running
+InvocationID=8843888673df48cda6c317ce87b4f574
+Dec 03 21:29:38 yofc-native-sibling-admission-r253-20261204 python3[4412]: Kura su PAM policy check-installed accepted.
+Dec 03 21:29:38 yofc-native-sibling-admission-r253-20261204 sh[4454]: [gen_config_ini] duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+Dec 03 21:29:47 yofc-native-sibling-admission-r253-20261204 python3[4956]: Kura su PAM policy check-installed accepted.
+Dec 03 21:29:48 yofc-native-sibling-admission-r253-20261204 sh[4998]: [gen_config_ini] duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+Dec 03 21:30:22 yofc-native-sibling-admission-r253-20261204 python3[234]: Kura su PAM policy check-installed accepted.
+Dec 03 21:30:22 yofc-native-sibling-admission-r253-20261204 sh[317]: [gen_config_ini] duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+Dec 03 21:30:22 yofc-native-sibling-admission-r253-20261204 sh[317]: [gen_config_ini] Debian sibling 'position' is not configured; deferring its bundles
+Dec 03 21:31:09 yofc-native-sibling-admission-r253-20261204 python3[1260]: Kura su PAM policy check-installed accepted.
+Dec 03 21:31:09 yofc-native-sibling-admission-r253-20261204 sh[1302]: [gen_config_ini] duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+Dec 03 21:31:09 yofc-native-sibling-admission-r253-20261204 sh[1302]: [gen_config_ini] Debian sibling 'position' is not configured; deferring its bundles
+Dec 03 21:32:00 yofc-native-sibling-admission-r253-20261204 python3[1947]: Kura Main graceful stop failed: Kura OSGi shutdown timed out
+Dec 03 21:32:10 yofc-native-sibling-admission-r253-20261204 python3[2046]: Kura su PAM policy check-installed accepted.
+Dec 03 21:32:11 yofc-native-sibling-admission-r253-20261204 sh[2089]: [gen_config_ini] duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+	at org.apache.felix.scr.impl.Activator$ScrExtension.start(Activator.java:477)
+	at org.apache.felix.scr.impl.AbstractExtender.createExtension(AbstractExtender.java:196)
+	at org.apache.felix.scr.impl.AbstractExtender.modifiedBundle(AbstractExtender.java:169)
+	at org.apache.felix.scr.impl.AbstractExtender.modifiedBundle(AbstractExtender.java:49)
+	at org.osgi.util.tracker.BundleTracker$Tracked.customizerModified(BundleTracker.java:490)
+	at org.osgi.util.tracker.BundleTracker$Tracked.customizerModified(BundleTracker.java:1)
+	at org.osgi.util.tracker.AbstractTracked.track(AbstractTracked.java:233)
+	at org.osgi.util.tracker.BundleTracker$Tracked.bundleChanged(BundleTracker.java:452)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl.dispatchEvent(BundleContextImpl.java:987)
+	at org.eclipse.osgi.framework.eventmgr.EventManager.dispatchEvent(EventManager.java:230)
+	at org.eclipse.osgi.framework.eventmgr.ListenerQueue.dispatchEventSynchronous(ListenerQueue.java:151)
+	at org.eclipse.osgi.internal.framework.EquinoxEventPublisher.publishBundleEventPrivileged(EquinoxEventPublisher.java:237)
+	at org.eclipse.osgi.internal.framework.EquinoxEventPublisher.publishBundleEvent(EquinoxEventPublisher.java:136)
+	at org.eclipse.osgi.internal.framework.EquinoxEventPublisher.publishBundleEvent(EquinoxEventPublisher.java:128)
+	at org.eclipse.osgi.internal.framework.EquinoxContainerAdaptor.publishModuleEvent(EquinoxContainerAdaptor.java:232)
+	at org.eclipse.osgi.container.Module.publishEvent(Module.java:534)
+	at org.eclipse.osgi.container.Module.start(Module.java:518)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel$2.run(ModuleContainer.java:2110)
+	at org.eclipse.osgi.internal.framework.EquinoxContainerAdaptor$1$1.execute(EquinoxContainerAdaptor.java:146)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.incStartLevel(ModuleContainer.java:2101)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.incStartLevel(ModuleContainer.java:2043)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.doContainerStartLevel(ModuleContainer.java:2003)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.dispatchEvent(ModuleContainer.java:1915)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.dispatchEvent(ModuleContainer.java:1)
+	at org.eclipse.osgi.framework.eventmgr.EventManager.dispatchEvent(EventManager.java:230)
+	at org.eclipse.osgi.framework.eventmgr.EventManager$EventThread.run(EventManager.java:341)
+Caused by: java.io.IOException: System reader timed out or was interrupted
+	at org.eclipse.kura.linux.net.iptables.SystemReaderSocket.await(SystemReaderSocket.java:70)
+	at org.eclipse.kura.linux.net.iptables.SystemReaderSocket.query(SystemReaderSocket.java:56)
+	at org.eclipse.kura.linux.net.iptables.SystemOwnerMarker.queryReader(SystemOwnerMarker.java:38)
+	at org.eclipse.kura.linux.net.iptables.SystemOwnerMarker.present(SystemOwnerMarker.java:33)
+	at org.eclipse.kura.linux.net.iptables.FirewallOwnership.systemMarkerPresent(FirewallOwnership.java:112)
+	... 67 more
+Kura OSGi shutdown did not complete, event 512
+Kura Started (pid=2400) ...

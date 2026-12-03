@@ -1,0 +1,68 @@
+/etc/machine-id: OK
+active
+active
+active
+MainPID=1607
+InvocationID=f1c24be17794490b98f523814a0e911c
+MainPID=646
+NRestarts=0
+InvocationID=8843888673df48cda6c317ce87b4f574
+    PID                  STARTED COMMAND
+      1 Thu Dec  3 21:30:19 2026 systemd
+Uid:	993	993	993	993
+CapEff:	0000000000000400
+NoNewPrivs:	1
+Main=1607 lease=/run/kura-key-service/writers/lease.lock
+Recovery HTTPS 200
+{"agentAvailable": true, "kuraAvailable": false, "uptimeSeconds": 47, "version": "0.1.0"}
+Traceback (most recent call last):
+  File "/usr/local/lib/yofc-r253/socket-status.py", line 24, in <module>
+    assert status["kuraAvailable"] is (sys.argv[1] == "on"), status
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'agentAvailable': True, 'kuraAvailable': False, 'uptimeSeconds': 47, 'version': '0.1.0'}
+{"agentAvailable": true, "kuraAvailable": false, "uptimeSeconds": 48, "version": "0.1.0"}
+Traceback (most recent call last):
+  File "/usr/local/lib/yofc-r253/socket-status.py", line 24, in <module>
+    assert status["kuraAvailable"] is (sys.argv[1] == "on"), status
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'agentAvailable': True, 'kuraAvailable': False, 'uptimeSeconds': 48, 'version': '0.1.0'}
+{"agentAvailable": true, "kuraAvailable": false, "uptimeSeconds": 49, "version": "0.1.0"}
+Traceback (most recent call last):
+  File "/usr/local/lib/yofc-r253/socket-status.py", line 24, in <module>
+    assert status["kuraAvailable"] is (sys.argv[1] == "on"), status
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'agentAvailable': True, 'kuraAvailable': False, 'uptimeSeconds': 49, 'version': '0.1.0'}
+{"agentAvailable": true, "kuraAvailable": false, "uptimeSeconds": 50, "version": "0.1.0"}
+Traceback (most recent call last):
+  File "/usr/local/lib/yofc-r253/socket-status.py", line 24, in <module>
+    assert status["kuraAvailable"] is (sys.argv[1] == "on"), status
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'agentAvailable': True, 'kuraAvailable': False, 'uptimeSeconds': 50, 'version': '0.1.0'}
+{"agentAvailable": true, "kuraAvailable": false, "uptimeSeconds": 51, "version": "0.1.0"}
+Traceback (most recent call last):
+  File "/usr/local/lib/yofc-r253/socket-status.py", line 24, in <module>
+    assert status["kuraAvailable"] is (sys.argv[1] == "on"), status
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'agentAvailable': True, 'kuraAvailable': False, 'uptimeSeconds': 51, 'version': '0.1.0'}
+{"agentAvailable": true, "kuraAvailable": false, "uptimeSeconds": 52, "version": "0.1.0"}
+Traceback (most recent call last):
+  File "/usr/local/lib/yofc-r253/socket-status.py", line 24, in <module>
+    assert status["kuraAvailable"] is (sys.argv[1] == "on"), status
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'agentAvailable': True, 'kuraAvailable': False, 'uptimeSeconds': 52, 'version': '0.1.0'}
+{"agentAvailable": true, "kuraAvailable": false, "uptimeSeconds": 54, "version": "0.1.0"}
+Traceback (most recent call last):
+  File "/usr/local/lib/yofc-r253/socket-status.py", line 24, in <module>
+    assert status["kuraAvailable"] is (sys.argv[1] == "on"), status
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'agentAvailable': True, 'kuraAvailable': False, 'uptimeSeconds': 54, 'version': '0.1.0'}
+{"agentAvailable": true, "kuraAvailable": true, "uptimeSeconds": 55, "version": "0.1.0"}
+generated companion networking present
+generated companion management-ui present
+generated companion deployment present
+generated companion wires present
+2026-12-03 21:31:09 Debian sibling 'position' is not configured; deferring its bundles
+main=1607
+bundle=org.osgi.util.position state=4 version=1.0.1.201505202026 location=initial@reference:file:../kura/plugins/2/org.osgi.util.position-1.0.1.jar
+position=absent
+complete=true
