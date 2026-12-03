@@ -1,0 +1,18 @@
+{
+  "phase": "limit-read",
+  "attempt": "limit-read",
+  "mutations": [
+    {
+      "method": "listArchives"
+    },
+    {
+      "method": "getOperation"
+    }
+  ],
+  "keyFingerprint": "cf398d312bcf51c6f68ce6a231164e1df4ea2ab00e52447fe36fed9ea021b97a",
+  "blocked": "0c299df2-1aa1-4f20-982c-2c66dceedc7d",
+  "blockedRead": [
+    "UNKNOWN"
+  ],
+  "pass": true
+}
