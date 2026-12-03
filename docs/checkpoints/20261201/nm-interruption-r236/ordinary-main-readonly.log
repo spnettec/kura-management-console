@@ -1,0 +1,77 @@
++ set -euo pipefail
++ cd /srv/yofc-r236
+++ stat -c %d:%i /
+++ cat root
++ test 1048735:13103031 = 1048735:13103031
++ cmp boot.id /proc/sys/kernel/random/boot_id
+++ systemctl show -P MainPID kura.service
++ main=35967
++ test 35967 = 35967
+++ systemctl show -P InvocationID kura.service
++ test e321429e81ec48a88030038ecc79a918 = e321429e81ec48a88030038ecc79a918
+++ systemctl show -P NRestarts kura.service
++ test 0 = 0
++ ss -H -ltnp '( sport = :443 )'
++ grep -F pid=35967,
+LISTEN 0      50     *:443 *:* users:(("java",pid=35967,fd=146))
++ test -s ordinary-listener.log
++ test -s ordinary-nm.log
+++ systemctl show -P MainPID kura.service
++ test 35967 = 35967
+++ awk '/^Uid:/{print $2}' /proc/35967/status
+++ id -u kurad
++ test 993 = 993
++++ readlink /proc/35967/exe
+++ basename /usr/lib/jvm/java-21-openjdk-arm64/bin/java
++ test java = java
+++ readlink /proc/35967/fd/9
++ test /run/kura-key-service/writers/lease.lock = /run/kura-key-service/writers/lease.lock
+++ cat /proc/35967/cgroup
+++ systemctl show -P ControlGroup kura.service
++ test 0::/system.slice/kura.service = 0::/system.slice/kura.service
++ grep -Eq '^NoNewPrivs:[[:space:]]+1$' /proc/35967/status
++ grep -Eq '^CapEff:[[:space:]]+0000000000000400$' /proc/35967/status
+++ systemctl show -P MainPID NetworkManager.service
+++ cat nm.pid
++ test 3699 = 3699
+++ nmcli -g GENERAL.CON-UUID device show y236edit
+++ cat edit.uuid
++ test 48e508dc-09f7-441e-9117-1e8e3d1798c7 = 48e508dc-09f7-441e-9117-1e8e3d1798c7
++ nmcli -g IP4.ADDRESS device show y236edit
++ grep -Fx 203.0.113.3/24
+203.0.113.3/24
++ nft list table inet yofc_nm
+Error: No such file or directory
+list table inet yofc_nm
+                ^^^^^^^
++ nft list chain ip nat postrouting-kura
+table ip nat {
+	chain postrouting-kura {
+		counter packets 16 bytes 898 jump postrouting-kura-ipf
+		counter packets 16 bytes 898 jump postrouting-kura-pf
+		oifname "y236wan" # Warning: table ip nat is managed by iptables-nft, do not touch!
+masquerade
+		return
+	}
+}
+++ curl -ksS --max-time 5 https://127.0.0.1/ -o /dev/null -w '%{http_code}'
++ status=302
++ [[ 302 == 200 ]]
++ [[ 302 == 302 ]]
++ printf 'Ordinary Main %s HTTPS %s\n' 35967 302
++ cat ordinary-listener.log ordinary-nm.log
+Ordinary Main 35967 HTTPS 302
+LISTEN 0      50     *:443 *:* users:(("java",pid=35967,fd=146))
+2026-12-03T19:09:18,090 [] INFO  o.e.k.n.NMDbusConnector - Applying configuration using NetworkManager Dbus connector
++ systemctl show -p MainPID -p InvocationID -p ActiveState kura.service NetworkManager.service kura-management-agent-v2.service
+MainPID=35967
+ActiveState=active
+InvocationID=e321429e81ec48a88030038ecc79a918
+
+MainPID=3699
+ActiveState=active
+InvocationID=a9b5f0e031a4449da6e5727f1686bb27
+
+MainPID=2747
+ActiveState=active
+InvocationID=61d4c931f0824804a6fcf5188e1ee8cb

@@ -1,0 +1,15 @@
+ARPING 203.0.113.1 from 203.0.113.20 edit238
+Unicast reply from 203.0.113.1 [36:65:1c:3f:bc:13] 0.013ms
+Sent 1 probe(s) (0 broadcast(s))
+Received 1 response(s) (0 request(s), 0 broadcast(s))
+source {'sourceDigest': '4a3ce58f6ea1b66daf16a440ce0d805a43c13ba410e49359ee7d107562428588'}
+Authoritative NAT pair y236lan4 y236wan
+prepare {'state': 'PREPARED', 'operationId': 'd8e4fc8f-64f5-4c6f-9058-7b271996c3cf', 'candidateDigest': '821bdbe53d2274b56dfbdfc73a28d7b9e780e6a3f62e4dcb2178bbd3c1dfcec3'}
+apply {'state': 'WAIT_CONFIRM', 'operationId': 'd8e4fc8f-64f5-4c6f-9058-7b271996c3cf'}
+ARPING 203.0.113.3 from 203.0.113.20 edit238
+Unicast reply from 203.0.113.3 [36:65:1c:3f:bc:13] 0.006ms
+Sent 1 probe(s) (0 broadcast(s))
+Received 1 response(s) (0 request(s), 0 broadcast(s))
+confirm {'state': 'COMMITTED', 'operationId': 'd8e4fc8f-64f5-4c6f-9058-7b271996c3cf'}
+archive {}
+Original profile 48e508dc-09f7-441e-9117-1e8e3d1798c7 confirmed address 203.0.113.3/24 matrix d8e4fc8f-64f5-4c6f-9058-7b271996c3cf

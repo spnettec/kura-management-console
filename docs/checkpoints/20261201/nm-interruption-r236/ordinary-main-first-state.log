@@ -1,0 +1,32 @@
+MainPID=35967
+Result=success
+NRestarts=0
+ExecMainStartTimestamp=Thu 2026-12-03 19:09:07 UTC
+ActiveState=active
+InvocationID=e321429e81ec48a88030038ecc79a918
+-rw-rw-rw- 1 root root  65 Dec  3 19:09 ordinary-listener.log
+-rw-rw-rw- 1 root root 118 Dec  3 19:09 ordinary-nm.log
+/usr/lib/jvm/java-21-openjdk-arm64/bin/java
+/run/kura-key-service/writers/lease.lock
+Uid:	993	993	993	993
+CapEff:	0000000000000400
+NoNewPrivs:	1
+48e508dc-09f7-441e-9117-1e8e3d1798c7
+203.0.113.3/24
+3699
+2026-12-03T19:09:15,346 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_122 to application .default class org.eclipse.kura.internal.rest.provider.RestExceptionMapper
+2026-12-03T19:09:18,090 [] INFO  o.e.k.n.NMDbusConnector - Applying configuration using NetworkManager Dbus connector
+2026-12-03T19:09:18,539 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_122 to application .default class org.eclipse.kura.internal.rest.provider.RestExceptionMapper
+2026-12-03T19:09:18,864 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_122 to application .default class org.eclipse.kura.internal.rest.provider.RestExceptionMapper
+2026-12-03T19:09:19,158 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_122 to application .default class org.eclipse.kura.internal.rest.provider.RestExceptionMapper
+LISTEN 0      50     *:443 *:* users:(("java",pid=35967,fd=146))
+Dec 03 19:02:12 yofc-nm-interruption-r236-20261204 python3[2779]: Kura su PAM policy check-installed accepted.
+Dec 03 19:02:13 yofc-nm-interruption-r236-20261204 sh[2823]: [gen_config_ini] duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+Dec 03 19:02:28 yofc-nm-interruption-r236-20261204 python3[4058]: Kura su PAM policy check-installed accepted.
+Dec 03 19:02:29 yofc-nm-interruption-r236-20261204 sh[4101]: [gen_config_ini] duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+Dec 03 19:04:57 yofc-nm-interruption-r236-20261204 setpriv[12079]: {"bootId":"0a772a86-c508-404d-8e6a-5f2abbf021ce","state":"ORIGINAL_EPOCH"}
+Dec 03 19:04:58 yofc-nm-interruption-r236-20261204 python3[12103]: Kura su PAM policy check-installed accepted.
+Dec 03 19:04:58 yofc-nm-interruption-r236-20261204 sh[12147]: [gen_config_ini] duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+Dec 03 19:09:06 yofc-nm-interruption-r236-20261204 setpriv[35602]: {"bootId":"0a772a86-c508-404d-8e6a-5f2abbf021ce","state":"HANDBACK_RELEASED"}
+Dec 03 19:09:06 yofc-nm-interruption-r236-20261204 python3[35622]: Kura su PAM policy check-installed accepted.
+Dec 03 19:09:07 yofc-nm-interruption-r236-20261204 sh[35666]: [gen_config_ini] duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
