@@ -1,3 +1,7 @@
+## 2026-12-04 R232 原号交还与普通 Main 复机
+
+父项 #5/#6，关联 #3/#12。Agent `b284e86` 的正式 ARM64 配对沿原材料号换版。在同 Root 同 Linux boot 下，错误摘要被拒，原 R231 计划完成正式交还。内核 83→84，拆除已归档 Agent NAT，Kura 原 NAT、表外 229 条记录及四道围栏原件保全。普通 Main、写租约、NetworkManager 实际 provider、原 VLAN profile、发布快照、DHCP 与双栈 UDP/TCP DNS 均通过。继续核证保留旧记录的新接管、实机中断和真实跨 Linux boot。完整 3/12。[R232](../20261201/nm-handback-release-r232/README.md)
+
 ## 2026-12-04 R231 原号写入权交还计划
 
 父项 #5/#12，关联 #3/#6。正式 ARM64 Agent `b75dc63` 沿 R229 原 Root 和启动代保留换版，已确认的普通 Main 关联可参与审查。原 Core 快照发布回执、新旧快照目录、原普通启动参数与四道围栏经正式入口核定。拒绝错误恢复号和错误审查摘要，同号登记并读回 `NM_HANDBACK_RELEASE_PREPARED`，40 件原静态材料保持。准备后的实际门禁继续按退役拒绝普通 Main，写入权切换、合法 Main、再次接管及跨 Linux boot 待验。R190/R21 保留，无新 VM，完整 3/12。[R231](../20261201/nm-handback-release-r231/README.md)

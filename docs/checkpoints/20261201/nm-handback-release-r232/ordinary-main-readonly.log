@@ -1,0 +1,50 @@
+active
+active
+active
+active
+active
+Java Main 43585 holds the Core writer lease
+LISTEN 0      50     *:443 *:* users:(("java",pid=43585,fd=146))
+2026-12-03T18:20:39,291 [] INFO  o.e.k.n.NMDbusConnector - Applying configuration using NetworkManager Dbus connector
+Main HTTPS responded 302
+f50f892a-78c7-477f-bdcd-9f54e0dae7c4
+203.0.113.3/24
+203.0.113.3/24
+Uid:	993	993	993	993
+CapEff:	0000000000000400
+NoNewPrivs:	1
+Uid:	996	996	996	996
+CapEff:	0000000000000000
+NoNewPrivs:	1
+/opt/eclipse/kura/user/snapshots/snapshot_1796320286122.xml: OK
+Error: No such file or directory
+list table inet yofc_nm
+                ^^^^^^^
+# Warning: table ip nat is managed by iptables-nft, do not touch!
+table ip nat {
+	chain postrouting-kura {
+		counter packets 23 bytes 1756 jump postrouting-kura-ipf
+		counter packets 23 bytes 1756 jump postrouting-kura-pf
+		oifname "y229wan" masquerade
+		return
+	}
+}
+MainPID=43585
+Result=success
+InvocationID=b8e887944c8f4db4906eb29d7366e8e4
+
+MainPID=42012
+Result=success
+InvocationID=624e31a3f4404ee3b1cc1580910943d0
+
+MainPID=3695
+Result=success
+InvocationID=cb582409620a4f8b8c163b406eadf3f2
+
+MainPID=5914
+Result=success
+InvocationID=99c3304c52194290aaecd6720bbc9ea3
+
+MainPID=5628
+Result=success
+InvocationID=4ba4fbe385524a92bc0c705fe693f24c
