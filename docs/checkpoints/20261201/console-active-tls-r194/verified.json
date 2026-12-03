@@ -1,0 +1,51 @@
+{
+  "writes": [
+    {
+      "method": "POST",
+      "path": "/api/v1/settings/server-csr",
+      "at": 1796283590858
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/settings/server-csr/e47dc2b7-ae1e-48f4-87c0-64a40d345ca8/certificate",
+      "at": 1796283591040,
+      "operationId": "91ab1207-6182-45e3-aed6-8a04cf26500d"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/settings/server-csr/e47dc2b7-ae1e-48f4-87c0-64a40d345ca8/stage",
+      "at": 1796283591204
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/settings/tls-activation",
+      "at": 1796283591556,
+      "operationId": "264d8d12-db96-4758-917d-98a3706b7016"
+    }
+  ],
+  "before": [
+    "5a5b9a1e8c10aebd83f6dac9f39e41a5e0c4b553c8b7fed625b079d298d5f9c7",
+    "5a5b9a1e8c10aebd83f6dac9f39e41a5e0c4b553c8b7fed625b079d298d5f9c7"
+  ],
+  "initialization": {
+    "operationId": "30db7c98-8a8a-48e8-b8d4-59a8450e1ca3",
+    "state": "APPLIED",
+    "observedConfiguration": true
+  },
+  "generationBefore": "9ad761ad-ffdc-4099-b090-21e2674271e0",
+  "caBefore": "aa2133b701b89dd2b43e3075b4aa41119f5873e374a268f708f0ce0c2319fab3",
+  "csr": "e47dc2b7-ae1e-48f4-87c0-64a40d345ca8",
+  "newFingerprint": "73aa901dc4dd0b22c8c82cda51f4b14bad77a3379c0c3b92803b23da6b5db132",
+  "stagedServesOld": true,
+  "after": [
+    "73aa901dc4dd0b22c8c82cda51f4b14bad77a3379c0c3b92803b23da6b5db132",
+    "73aa901dc4dd0b22c8c82cda51f4b14bad77a3379c0c3b92803b23da6b5db132"
+  ],
+  "operation": "264d8d12-db96-4758-917d-98a3706b7016",
+  "state": "APPLIED",
+  "importOperation": "91ab1207-6182-45e3-aed6-8a04cf26500d",
+  "originalCsrState": "STAGED",
+  "generationAfter": "264d8d12-db96-4758-917d-98a3706b7016",
+  "caAfter": "aa2133b701b89dd2b43e3075b4aa41119f5873e374a268f708f0ce0c2319fab3",
+  "csrSha256": "14b42cb38a939e01d9761f8ca4b6c6e4ca92826bbfe05a39146de4148bdd51d6"
+}

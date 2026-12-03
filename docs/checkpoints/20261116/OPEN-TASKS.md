@@ -1,3 +1,7 @@
+## 2026-12-03 R194 已配置中心的活跃后继 TLS 缺件与同 Root 恢复
+
+父项 #7，关联 #8、#12。现行 ARM64 镜像通过真实 React 生成并激活外签后继 CSR。在独占 Root 有完整首装证书时，活跃后继叶证书缺失使正式进程退出 1。原叶按原 inode 归位后同 Root READY，HTTPS 与 gRPC 恢复原后继证书，PostgreSQL 和原初始化、上传、激活及 CSR 原号只读连续。R190 和 R21 保留原现场，R194 正常关机，完整 3/12。[R194 正式回执](../20261201/console-active-tls-r194/README.md)
+
 ## 2026-12-03 R193 已发布引导半凭据拒绝与原 CSR 续接
 
 父项 #7，关联 #8、#12。现行 ARM64 中心镜像在独立 Docker 状态卷已发布引导证书缺失或同钥异指纹时拒绝启动及安装凭据读取。原证书按同 Root 原 inode 归位后，真实新浏览器读回原 CSR 与原上传，首次配置只派发一次。实际原外签 TLS、独立 PostgreSQL 单笔安装与单管理员经同 Root 重启保持，原 CSR `INSTALLED`、原初始化 `APPLIED`。R193 正常关机，R190 与 R21 原现场保留，完整 3/12。[R193 正式回执](../20261201/console-published-identity-r193/README.md)
