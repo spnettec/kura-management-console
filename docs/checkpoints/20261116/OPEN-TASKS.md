@@ -1,3 +1,7 @@
+## 2026-12-04 R238 Networking 直接 purge 冷续与 Agent 常驻缺口
+
+父项 #3/#6/#12。当前正式 Networking 在独占 ARM64 Root 直接 purge，于登记表发布前中断，正式 dpkg 退出 1，半安装态和 12 份原件冷读保持。同 Root 正式续接和原包重装成功，原 VLAN UUID、11 个配置字段、双栈报文和 265 件载荷通过。正式 Agent 在 Networking 半安装和完全缺席时冷启拒绝原 peer，重装后自行恢复；常驻缺口保留。R238 已停放，R229、R190、R21 原现场保持，无新 VM。完整 3/12。[R238](../20261201/networking-direct-purge-r238/README.md)
+
 ## 2026-12-04 R237 先换 Agent 的协议联合代际
 
 父项 #8，关联 #3/#7/#12。独立 ARM64 正式实装先换 Agent 7c049a5→d958345，旧中心和 PostgreSQL 进程保持。同绑定和证书由旧中心读回原任务并完成状态与快照列表。随后中心 f4ad90a→fd1f906 按同卷和原围栏换版，Agent、Main、PG 原进程保持。四笔加密任务、三个连接纪元、原 CSR 和前序业务回读通过。R237 四容器已停放，R229/R190/R21 保留，无新 VM。真实旧客户库、外部 crate 发行和其余组合待验，完整 3/12。[R237](../20261201/protocol-agent-first-r237/README.md)

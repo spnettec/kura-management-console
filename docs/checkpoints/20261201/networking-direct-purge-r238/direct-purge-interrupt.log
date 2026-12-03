@@ -1,0 +1,50 @@
+Terminating only registry mv before syscall 276 dpkg 4403 mv 4541
+Installed dpkg exit 1
+(Reading database ... 11583 files and directories currently installed.)
+Removing kura-networking (3.0.0~git20261203170443.d8c651b-226) ...
+/var/lib/dpkg/info/kura-networking.postrm: line 555:  4541 Killed                  mv -fT -- "${tmp}" "${registry}"
+dpkg: error processing package kura-networking (--purge):
+ installed kura-networking package post-removal script subprocess returned error exit status 137
+Processing triggers for kura-core (6.0.0+api2~git20261203171603.9351c97-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Errors were encountered while processing:
+ kura-networking
+
+Networking purge ok half-installed
+Registry networking,management-ui,deployment,wires
+The following packages are only half installed, due to problems during
+installation.  The installation can probably be completed by retrying it;
+the packages can be removed using dselect or dpkg --remove:
+ kura-networking      Eclipse Kura Networking UI add-on
+
+MainPID=0
+ActiveState=inactive
+InvocationID=52f7319956ce4823aae9aaec4c1c7c88
+
+MainPID=3500
+ActiveState=active
+InvocationID=d45519756e254bee9c4affb319084c86
+Original files 12; NetworkManager connection 63b5f233-d360-4095-8d8c-9d4ad34db614
+PING 192.0.2.20 (192.0.2.20) from 192.0.2.10 y238lan: 56(84) bytes of data.
+
+--- 192.0.2.20 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1062ms
+rtt min/avg/max/mdev = 0.026/0.026/0.027/0.000 ms
+PING 2001:db8:238::20 (2001:db8:238::20) from 2001:db8:238::10 y238lan: 56 data bytes
+
+--- 2001:db8:238::20 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1024ms
+rtt min/avg/max/mdev = 0.015/0.036/0.057/0.021 ms
+active
+active
+MainPID=2737
+InvocationID=0f40cbc256864f7c97fb872c384c70bc
+Uid:	996	996	996	996
+CapEff:	0000000000000000
+NoNewPrivs:	1
+Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+    assert s["state"]=="APPLIED" and s["currentReadiness"]=="READY"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

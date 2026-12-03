@@ -1,0 +1,15 @@
+    vlan protocol 802.1Q id 238 <REORDER_HDR> addrgenmode none numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536
+/sys/devices/virtual/net/y238lan
+settle /sys/devices/virtual/net/y238lan
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/2)
+y238lan@y238trunk UP             192.0.2.10/24 2001:db8:238::10/64 fe80::d8:66ba:da89:49c7/64
+PING 192.0.2.20 (192.0.2.20) from 192.0.2.10 y238lan: 56(84) bytes of data.
+
+--- 192.0.2.20 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1039ms
+rtt min/avg/max/mdev = 0.049/0.088/0.128/0.039 ms
+PING 2001:db8:238::20 (2001:db8:238::20) from 2001:db8:238::10 y238lan: 56 data bytes
+
+--- 2001:db8:238::20 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1022ms
+rtt min/avg/max/mdev = 0.079/0.088/0.098/0.009 ms

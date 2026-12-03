@@ -1,0 +1,26 @@
+Failed to connect to system scope bus via local transport: No such file or directory
+Failed to connect to system scope bus via local transport: No such file or directory
+{"type":"s","data":["39ed1e94e54858529cf752026b11c18d"]}
+Dec 03 19:22:54 yofc-networking-direct-purge-r238-20261204 nsenter[163]: Native agent setup refused: Kura peer authority differs from its original Root proof
+purge ok half-installed
+MainPID=0
+Result=exit-code
+NRestarts=0
+ActiveState=activating
+InvocationID=33343b89fe0c47f1ad9ec66b1c4512fa
+
+MainPID=0
+Result=exit-code
+NRestarts=0
+ActiveState=activating
+InvocationID=7ca72e61880446308dc4d75c7fa5fb47
+
+MainPID=123
+Result=success
+NRestarts=0
+ActiveState=active
+InvocationID=9061f3d24e5f4aed87239e834cff70d8
+Dec 03 19:20:05 yofc-networking-direct-purge-r238-20261204 yofc-management-agent[2737]: 2026-12-03T19:20:05.831442Z  INFO yofc_management_agent: agent local control ready socket=/run/kura-management-agent-runtime/control.sock
+Dec 03 19:21:41 yofc-networking-direct-purge-r238-20261204 yofc-management-agent[2737]: 2026-12-03T19:21:41.930468Z  WARN yofc_management_agent::local: local control peer rejected error=unexpected end of file
+Dec 03 19:22:20 yofc-networking-direct-purge-r238-20261204 yofc-management-agent[2737]: 2026-12-03T19:22:20.459995Z  WARN yofc_management_agent::local: local control peer rejected error=unexpected end of file
+Dec 03 19:22:54 yofc-networking-direct-purge-r238-20261204 nsenter[163]: Native agent setup refused: Kura peer authority differs from its original Root proof
