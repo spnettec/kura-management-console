@@ -1,3 +1,7 @@
+## 2026-12-04 R260 混合 provider 口令库原子替换后冷续接
+
+父项 #1，关联 #3/#4/#12。当前 Core `78cd3f2` 与正式配对 Agent 在新隔离 Root 安装 PKCS12 与 PKCS#11 软件令牌工厂，正式第二代发布前后原签名公钥保持。口令库原子替换后真实中断，原号 UNKNOWN；同 Root 同 Linux boot 换 PID 1 后原待决挡住普通启动。正式原号继续至 SUCCEEDED，替换 inode、原密文和原业务保持，两种 provider 恢复签名，令牌私钥不可导出，六包 265 件载荷匹配。原快照重包因缺现行 ELF 配对在派发前拒绝，原号 NOT_FOUND，原快照字节保留。现场正常停放并冷读，R190/R21 保持，无新 VM。完整 3/12。[R260](../20261201/provider-mix-rewrap-r260/README.md)
+
 ## 2026-12-04 R258–R259 第二代绑定网关跨 Core loader 摘要冷续配
 
 父项 #3/#4/#8/#12，关联 #7。R258 的正式 Agent 续配因旧公开 peer 与已解包的新适配器不匹配而拒绝，原号 UNKNOWN、mask 和 70 份原件停放保留。Agent `45cedea` 按经原检查器核证并落盘的续期历史逐件校验，ARM64 151 项回归通过。R259 在新 Root 实际第二代绑定，Core 解包后同 Root 换 PID 1 冷续配，Agent 正式同号两次 APPLIED。两代 CSR、第二代证书、原 SQLite/WAL、四件签名 Core 证明与 265 件实装载荷核证。中心及 PostgreSQL 原进程保持，原两笔任务和两笔新任务成功。四个隔离容器正常停放，R258/R208/R190/R21/R229 原现场保留，无新 VM。真实 Linux 跨 boot 和四网关当前候选仍待验，完整 3/12。[R258](../20261201/renewed-loader-transition-r258/README.md) · [R259](../20261201/renewed-loader-transition-r259/README.md)

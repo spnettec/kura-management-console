@@ -1,0 +1,20 @@
+f: /etc/softhsm/softhsm2.conf
+drwxr-xr-x root root    /
+drwxr-xr-x root root    etc
+drwxr-x--- root softhsm softhsm
+-rw-r--r-- root softhsm softhsm2.conf
+f: /opt/eclipse/kura/data/pkcs11-r260/tokens
+drwxr-xr-x root  root             /
+drwxr-xr-x root  root             opt
+drwxr-xr-x root  root             eclipse
+lrwxrwxrwx root  root             kura -> /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+drwxr-xr-x root  root               /
+drwxr-xr-x root  root               opt
+drwxr-xr-x root  root               eclipse
+drwxr-x--- root  kura-key-control   kura_6.0.0-SNAPSHOT_linux
+drwx------ kurad kurad            data
+drwx------ kurad kurad            pkcs11-r260
+drwx------ kurad kurad            tokens
+0
+uid=993(kurad) gid=990(kurad) groups=990(kurad),20(dialout),995(kura-management),988(kura-key-control)
+openat(AT_FDCWD, "/etc/softhsm/softhsm2.conf", O_RDONLY) = -1 EACCES (Permission denied)
