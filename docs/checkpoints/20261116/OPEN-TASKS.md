@@ -1,3 +1,7 @@
+## 2026-12-03 R197 生成代准备派发前拒绝与正式取消后准入
+
+父项 #7，关联 #1、#3、#12。当前旧 Core 在第一份准备未关闭时，把第二份新号写成 INTAKE 后拒绝业务，GWT 返回 UNKNOWN。旧 Root 与原号留存。Core e15d27c 改为在预约和 INTAKE 前确认没有未关闭的准备。ARM64/JDK 21 回归 71 项通过，正式 Core 包与当前 GWT 在新 Root 实装。真实第二号为 NOT_DISPATCHED，Root NOT_ADMITTED。正式取消原第一份后第三号准备成功，GWT 归档与同 Root 冷读通过。64 条生成代活动历史容量尚待正式填充。原场景和后继容器均正常关机，完整 3/12。[R197 实装回执](../20261201/generation-preflight-r197/README.md)
+
 ## 2026-12-03 R196 满额未派发历史的原号终态与正式 GWT 换版
 
 父项 #7，关联 #1、#12。GWT e03c807 复用 Root 预约/关闭证据，为本地独立未派发簿已满的新请求保存明确终态。旧版三条回归复现，修复后 50 项相关回归、正式 reactor 561 项通过。新 ARM64 独占容器正式换版后，实际 GWT 首次响应 NOT_ADMITTED，原号通过 Root 回执和归档确认，64 条旧回执与同 Root 冷读连续。R195 原 UNKNOWN、R190 原 Root 和 R21 原 boot 保留，R196 正常关机。完整 3/12。[R196 实装回执](../20261201/no-dispatch-terminal-r196/README.md)

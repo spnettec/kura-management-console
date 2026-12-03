@@ -1,0 +1,140 @@
+........................EEEEEEEEEEEEEEE................................
+======================================================================
+ERROR: test_cancel_intent_cannot_be_retargeted_after_an_unknown_result (test_key_preparation_history.PreparationHistoryTest.test_cancel_intent_cannot_be_retargeted_after_an_unknown_result)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/fixture/test/test_key_service.py", line 49, in setUp
+    self.command = [CONFIG.java, "-Xms16m", "-Xmx96m", "-XX:ActiveProcessorCount=1",
+                    ^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'java'
+
+======================================================================
+ERROR: test_cancel_recovery_cannot_ignore_any_other_original_unknown (test_key_preparation_history.PreparationHistoryTest.test_cancel_recovery_cannot_ignore_any_other_original_unknown)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/fixture/test/test_key_service.py", line 49, in setUp
+    self.command = [CONFIG.java, "-Xms16m", "-Xmx96m", "-XX:ActiveProcessorCount=1",
+                    ^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'java'
+
+======================================================================
+ERROR: test_cancel_refuses_a_foreign_canonical_source_without_replacing_any_files (test_key_preparation_history.PreparationHistoryTest.test_cancel_refuses_a_foreign_canonical_source_without_replacing_any_files)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/fixture/test/test_key_service.py", line 49, in setUp
+    self.command = [CONFIG.java, "-Xms16m", "-Xmx96m", "-XX:ActiveProcessorCount=1",
+                    ^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'java'
+
+======================================================================
+ERROR: test_cancel_requires_original_fingerprints_and_strict_fields_before_intent (test_key_preparation_history.PreparationHistoryTest.test_cancel_requires_original_fingerprints_and_strict_fields_before_intent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/fixture/test/test_key_service.py", line 49, in setUp
+    self.command = [CONFIG.java, "-Xms16m", "-Xmx96m", "-XX:ActiveProcessorCount=1",
+                    ^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'java'
+
+======================================================================
+ERROR: test_cancel_retains_every_original_file_and_same_request_never_writes_again (test_key_preparation_history.PreparationHistoryTest.test_cancel_retains_every_original_file_and_same_request_never_writes_again)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/fixture/test/test_key_service.py", line 49, in setUp
+    self.command = [CONFIG.java, "-Xms16m", "-Xmx96m", "-XX:ActiveProcessorCount=1",
+                    ^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'java'
+
+======================================================================
+ERROR: test_cancel_verified_preparation_allows_next_round_without_removing_history_or_switching_keys (test_key_preparation_history.PreparationHistoryTest.test_cancel_verified_preparation_allows_next_round_without_removing_history_or_switching_keys)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/fixture/test/test_key_service.py", line 49, in setUp
+    self.command = [CONFIG.java, "-Xms16m", "-Xmx96m", "-XX:ActiveProcessorCount=1",
+                    ^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'java'
+
+======================================================================
+ERROR: test_history_pages_original_events_and_preserves_every_file (test_key_preparation_history.PreparationHistoryTest.test_history_pages_original_events_and_preserves_every_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/fixture/test/test_key_service.py", line 49, in setUp
+    self.command = [CONFIG.java, "-Xms16m", "-Xmx96m", "-XX:ActiveProcessorCount=1",
+                    ^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'java'
+
+======================================================================
+ERROR: test_lost_cancel_reply_remains_unknown_and_blocks_start_new_ids_and_preparation (test_key_preparation_history.PreparationHistoryTest.test_lost_cancel_reply_remains_unknown_and_blocks_start_new_ids_and_preparation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/fixture/test/test_key_service.py", line 49, in setUp
+    self.command = [CONFIG.java, "-Xms16m", "-Xmx96m", "-XX:ActiveProcessorCount=1",
+                    ^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'java'
+
+======================================================================
+ERROR: test_missing_completed_cancel_receipt_or_its_operation_never_reopens_a_preparation (test_key_preparation_history.PreparationHistoryTest.test_missing_completed_cancel_receipt_or_its_operation_never_reopens_a_preparation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/fixture/test/test_key_service.py", line 49, in setUp
+    self.command = [CONFIG.java, "-Xms16m", "-Xmx96m", "-XX:ActiveProcessorCount=1",
+                    ^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'java'
+
+======================================================================
+ERROR: test_missing_original_cancel_marker_is_never_fabricated_or_reaccepted (test_key_preparation_history.PreparationHistoryTest.test_missing_original_cancel_marker_is_never_fabricated_or_reaccepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/fixture/test/test_key_service.py", line 49, in setUp
+    self.command = [CONFIG.java, "-Xms16m", "-Xmx96m", "-XX:ActiveProcessorCount=1",
+                    ^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'java'
+
+======================================================================
+ERROR: test_open_prepared_and_verified_rounds_block_new_keys_before_any_intent (test_key_preparation_history.PreparationHistoryTest.test_open_prepared_and_verified_rounds_block_new_keys_before_any_intent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/fixture/test/test_key_service.py", line 49, in setUp
+    self.command = [CONFIG.java, "-Xms16m", "-Xmx96m", "-XX:ActiveProcessorCount=1",
+                    ^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'java'
+
+======================================================================
+ERROR: test_orphaned_original_history_blocks_new_preparation_and_is_not_removed (test_key_preparation_history.PreparationHistoryTest.test_orphaned_original_history_blocks_new_preparation_and_is_not_removed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/fixture/test/test_key_service.py", line 49, in setUp
+    self.command = [CONFIG.java, "-Xms16m", "-Xmx96m", "-XX:ActiveProcessorCount=1",
+                    ^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'java'
+
+======================================================================
+ERROR: test_recovery_and_agent_peers_cannot_dispatch_cancel_or_history (test_key_preparation_history.PreparationHistoryTest.test_recovery_and_agent_peers_cannot_dispatch_cancel_or_history)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/fixture/test/test_key_service.py", line 49, in setUp
+    self.command = [CONFIG.java, "-Xms16m", "-Xmx96m", "-XX:ActiveProcessorCount=1",
+                    ^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'java'
+
+======================================================================
+ERROR: test_recovery_finishes_only_the_existing_original_marker_and_keeps_its_inode (test_key_preparation_history.PreparationHistoryTest.test_recovery_finishes_only_the_existing_original_marker_and_keeps_its_inode)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/fixture/test/test_key_service.py", line 49, in setUp
+    self.command = [CONFIG.java, "-Xms16m", "-Xmx96m", "-XX:ActiveProcessorCount=1",
+                    ^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'java'
+
+======================================================================
+ERROR: test_tampered_cancel_marker_and_wrong_recovery_hash_cannot_settle_the_original_record (test_key_preparation_history.PreparationHistoryTest.test_tampered_cancel_marker_and_wrong_recovery_hash_cannot_settle_the_original_record)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/fixture/test/test_key_service.py", line 49, in setUp
+    self.command = [CONFIG.java, "-Xms16m", "-Xmx96m", "-XX:ActiveProcessorCount=1",
+                    ^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'java'
+
+----------------------------------------------------------------------
+Ran 71 tests in 21.966s
+
+FAILED (errors=15)

@@ -1,0 +1,12 @@
+{
+  "phase": "fill",
+  "calls": [
+    "listAdmissions",
+    "listArchives",
+    "getGenerationSource",
+    "prepareGeneration"
+  ],
+  "prepared": [],
+  "pass": false,
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'UNKNOWN'\n-   'SUCCEEDED',\n-   'ROOT_ORIGINAL'\n  ]\n\n    at prepare (file:///Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/generation-history-r197/control/browser.mjs:126:12)\n    at async file:///Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/generation-history-r197/control/browser.mjs:232:13"
+}
