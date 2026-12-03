@@ -1,3 +1,7 @@
+## 2026-12-03 R198 生成代业务历史 64 条容量与同 Root 正式补位
+
+父项 #7，关联 #1、#12。现行 Core e15d27c 与 GWT e03c807 在独占 ARM64 正式实装中产生 64 份真实生成代准备和对应取消。满额第 65 号初始 UNKNOWN，Root 原预约 RESERVED、无业务原件，GWT 管理员按原号显式关闭为 NOT_ADMITTED。原首份签名归档后活动容量由 64 降到 63，正式新号补回 64。65 组物理原件、原号和同 Root Main 冷读相符。原有现场保持，R198 正常关机，完整 3/12。[R198 验收回执](../20261201/generation-history-capacity-r198/README.md)
+
 ## 2026-12-03 R197 生成代准备派发前拒绝与正式取消后准入
 
 父项 #7，关联 #1、#3、#12。当前旧 Core 在第一份准备未关闭时，把第二份新号写成 INTAKE 后拒绝业务，GWT 返回 UNKNOWN。旧 Root 与原号留存。Core e15d27c 改为在预约和 INTAKE 前确认没有未关闭的准备。ARM64/JDK 21 回归 71 项通过，正式 Core 包与当前 GWT 在新 Root 实装。真实第二号为 NOT_DISPATCHED，Root NOT_ADMITTED。正式取消原第一份后第三号准备成功，GWT 归档与同 Root 冷读通过。64 条生成代活动历史容量尚待正式填充。原场景和后继容器均正常关机，完整 3/12。[R197 实装回执](../20261201/generation-preflight-r197/README.md)
