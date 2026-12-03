@@ -1,0 +1,28 @@
+UNKNOWN:dialout 501:20 600 1 agent.deb
+UNKNOWN:dialout 501:20 600 1 observer.deb
+root:root 0:0 700 1 .
+root:root 0:0 700 1 ..
+root:root 0:0 755 1 /srv
+root:root 0:0 755 1 /usr/bin/yofc-management-agent
+root:root 0:0 600 1 /etc/kura-management-agent-runtime/enrollment-relay-grant.json
+installed 0.1.0~r225.f248c3c-1
+installed 0.1.0~r225.f248c3c-1
+MainPID=0
+Id=kura-management-agent-v2.service
+ActiveState=inactive
+
+MainPID=3695
+Id=NetworkManager.service
+ActiveState=active
+
+MainPID=0
+Id=kura.service
+ActiveState=inactive
+
+MainPID=5628
+Id=kura-dhcp.service
+ActiveState=active
+
+MainPID=5914
+Id=named.service
+ActiveState=active

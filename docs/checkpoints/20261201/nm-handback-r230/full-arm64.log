@@ -1,0 +1,108 @@
+rustc 1.95.0 (59807616e 2026-04-14)
+   Compiling kura-firewall-policy v0.1.17 (/source/crates/firewall-policy)
+   Compiling yofc-management-agent v0.1.0 (/source)
+    Finished `release` profile [optimized] target(s) in 1m 50s
+     Running unittests src/main.rs (/target/release/deps/yofc_management_agent-4c1e5d9cfc48e42f)
+
+running 99 tests
+test nm::handover::initialization::journal::producer::authority::tests::live_authority_keeps_historical_core_owner_bytes_and_strict_firewall_checks ... ok
+test nm::handover::initialization::journal::producer::authority::tests::stopped_audit_binds_confirmed_firewall_without_fabricating_a_current_core_projection ... ok
+test nm::handover::initialization::journal::producer::authority::tests::stopped_audit_rejects_ambiguous_scope_unknown_fields_and_incomplete_original_identity ... ok
+test nm::handover::initialization::journal::producer::authority::tests::stopped_audit_requires_new_record_version_and_never_turns_observations_into_dispatch ... ok
+test nm::handover::initialization::journal::producer::execution::tests::ambiguous_send_only_observes_the_original_receipt_and_never_infers_no_effect_from_old_source ... ok
+test nm::handover::initialization::journal::producer::execution::tests::complete_forward_nack_is_an_immutable_no_effect_outcome_and_inverse_nack_stays_unresolved ... ok
+test nm::handover::initialization::journal::producer::execution::tests::expiry_cases::imported_expiry_ambiguous_inverse_keeps_original_intent_and_never_schedules_or_observes_again ... ok
+test nm::handover::initialization::journal::producer::execution::tests::expiry_cases::imported_expiry_cancels_only_due_unissued_original_without_owner_key_or_private_backend ... ok
+test nm::handover::initialization::journal::producer::execution::tests::expiry_cases::imported_expiry_does_not_convert_an_unknown_forward_or_confirmed_decision_into_inverse_work ... ok
+test nm::handover::initialization::journal::producer::execution::tests::expiry_cases::imported_expiry_original_ticket_rejects_changed_identity_deadline_or_identical_replacement_inode ... ok
+test nm::handover::initialization::journal::producer::execution::tests::expiry_cases::imported_expiry_rolls_back_the_original_acknowledged_forward_once_and_preserves_logical_revision ... ok
+test nm::handover::initialization::journal::producer::execution::tests::inverse_is_once_only_and_keeps_logical_revision_with_a_new_physical_source ... ok
+test nm::handover::initialization::journal::producer::execution::tests::once_only_intent_precedes_transport_and_confirm_advances_current_without_sending_again ... ok
+test nm::handover::initialization::journal::producer::execution::tests::missing_capture_or_attempted_settlement_is_unknown_and_never_republished ... ok
+test nm::handover::initialization::journal::producer::execution::tests::remote_service_pre_dispatch_expiry_preserves_schema5_and_its_origin_without_native_effect ... ok
+test nm::handover::initialization::journal::producer::principal::tests::remote_service_local_records_keep_their_serialization_and_reject_remote_origin_or_zero_uid ... ok
+test nm::handover::initialization::journal::producer::principal::tests::remote_service_origin_uses_actual_service_uid_and_cannot_downgrade_or_relabel_a_record ... ok
+test nm::handover::initialization::projection::tests::explicit_family_policies_are_read_from_original_chains_and_never_defaulted ... ok
+test nm::handover::initialization::projection::tests::imported_view_enforces_the_existing_java_depth_and_value_budget ... ok
+test nm::handover::initialization::tests::epoch_cases::a_different_epoch_cannot_start_an_inverse_or_adjudicate_a_retained_original_even_with_identical_kernel_bytes ... ok
+test nm::handover::initialization::tests::epoch_cases::epoch_change_after_a_send_keeps_the_original_intent_unknown_despite_matching_forward_bytes ... ok
+test nm::handover::initialization::tests::epoch_cases::epoch_drift_during_initialization_inspection_refuses_the_first_publication ... ok
+test nm::handover::initialization::tests::epoch_cases::initialization_inherits_the_first_native_intent_epoch_without_replacing_the_original_baseline ... ok
+test nm::handover::initialization::tests::epoch_cases::legacy_evidence_remains_queryable_but_cannot_be_backfilled_into_a_new_initialization_or_inverse_grant ... ok
+test nm::handover::initialization::journal::producer::execution::tests::remote_service_principal_retains_schema5_through_once_only_forward_and_inverse_history ... ok
+test nm::handover::initialization::tests::epoch_cases::legacy_unresolved_intents_without_an_epoch_never_adopt_matching_current_kernel_bytes ... ok
+test nm::handover::initialization::tests::epoch_cases::original_query_never_stamps_an_old_intent_with_a_new_physical_epoch ... ok
+test nm::handover::initialization::tests::epoch_cases::physical_epoch_is_checked_before_intent_and_again_before_the_first_native_send ... ok
+test nm::handover::initialization::tests::imported_core_keeps_old_runtime_type_gap_visible_without_rebinding_the_original_evidence ... ok
+test nm::handover::initialization::tests::imported_core_policies_are_the_acknowledged_kernel_values_even_when_model_defaults_differ ... ok
+test nm::handover::initialization::tests::imported_core_view_reads_the_original_projection_and_never_runs_the_private_backend ... ok
+test nm::handover::initialization::tests::imported_initialization_commits_in_the_original_journal_and_keeps_digest_zero_immutable ... ok
+test nm::handover::initialization::tests::imported_core_view_refuses_uncommitted_replaced_and_overlapping_authority_without_repair ... ok
+test nm::handover::initialization::tests::imported_initialization_lost_reply_is_resolved_only_from_the_original_existing_file ... ok
+test nm::handover::initialization::tests::imported_initialization_wrong_actor_model_or_generation_fails_before_any_new_intent ... ok
+test nm::handover::initialization::tests::journal_cases::active_record_anchor_and_unknown_history_backend_cannot_be_relabelled_as_current_authority ... ok
+test nm::handover::initialization::tests::imported_initialization_missing_or_replaced_publication_never_republishes_or_grants_startup ... ok
+test nm::handover::initialization::tests::journal_cases::caller_revision_and_rehashed_plan_metadata_cannot_manufacture_a_new_history_revision ... ok
+test nm::handover::initialization::tests::journal_cases::an_older_valid_pointer_cannot_hide_a_later_orphan_plan_or_unreachable_physical_outcome ... ok
+test nm::handover::initialization::tests::journal_cases::cancellation_before_dispatch_preserves_the_original_source_without_creating_a_current_pointer ... ok
+test nm::handover::initialization::tests::journal_cases::current_pointer_fields_cannot_override_the_revision_and_source_derived_from_valid_history ... ok
+test nm::handover::initialization::tests::journal_cases::committed_pointer_final_marker_is_completed_without_reapplying_or_republishing ... ok
+test nm::handover::initialization::tests::journal_cases::identical_plan_bytes_at_a_new_inode_never_replace_a_bound_history_artifact ... ok
+test nm::handover::initialization::tests::journal_cases::current_view_derives_revision_policy_prefixes_and_native_source_from_same_domain_history ... ok
+test nm::handover::initialization::tests::journal_cases::inverse_final_marker_is_completed_only_from_its_existing_acknowledged_pointer ... ok
+test nm::handover::initialization::tests::journal_cases::losing_both_mutable_markers_never_hides_acknowledged_current_history ... ok
+test nm::handover::initialization::tests::journal_cases::inverse_history_keeps_logical_revision_and_policy_but_publishes_a_new_physical_receipt ... ok
+test nm::handover::initialization::tests::journal_cases::metadata_completion_never_recreates_a_missing_current_pointer_or_history_file ... ok
+test nm::handover::initialization::tests::journal_cases::missing_or_foreign_ack_never_falls_back_to_revision_one ... ok
+test nm::handover::initialization::tests::journal_cases::orphan_plan_artifacts_block_new_ids_other_writers_and_boot_without_recreating_a_journal ... ok
+test nm::handover::initialization::tests::journal_cases::retained_apply_intent_blocks_new_ids_and_boot_recovery_never_calls_a_private_backend ... ok
+test nm::handover::initialization::tests::journal_cases::retained_settled_history_from_another_initialization_is_audit_only_and_never_adopted ... ok
+test nm::handover::initialization::tests::native_core_boot_preserves_first_start_and_refuses_unsettled_or_changed_epoch ... ok
+test nm::handover::initialization::tests::journal_cases::symlinked_artifact_directories_and_private_confirmed_formats_are_not_imported_history ... ok
+test nm::handover::initialization::tests::observation_cases::attempted_missing_observation_history_is_unknown_and_cannot_be_recreated_or_replaced_by_new_ids ... ok
+test nm::handover::initialization::tests::observation_cases::first_unattempted_original_observation_may_publish_once_and_pending_work_blocks_every_new_id ... ok
+test nm::handover::initialization::tests::observation_cases::lost_final_pointer_repairs_from_exact_existing_history_without_recreating_the_history ... ok
+test nm::handover::initialization::tests::observation_cases::interrupted_observation_repairs_only_existing_original_history_and_never_republishes_it ... ok
+test nm::handover::initialization::tests::observation_cases::remote_service_source_observation_keeps_schema5_audit_and_has_no_dispatch_or_confirmation_bits ... ok
+test nm::handover::initialization::tests::observation_cases::source_observation_controller_refuses_disabled_grant_and_foreign_installation_before_any_effect ... ok
+test nm::handover::initialization::tests::observation_cases::observed_parent_supports_strict_updates_but_cancellation_never_advances_its_physical_head ... ok
+test nm::handover::initialization::tests::observation_cases::source_observation_rejects_wrong_owner_context_and_schema_dispatch_bits_without_publishing ... ok
+test nm::handover::initialization::tests::observation_cases::source_observation_uses_same_history_advances_physical_head_without_revision_or_native_effect ... ok
+test nm::handover::initialization::tests::old_forwarding_models_without_runtime_prefixes_remain_unprojectable_and_immutable ... ok
+test nm::handover::initialization::tests::observation_cases::unreachable_observation_is_not_a_no_effect_cancellation_or_a_fresh_owner_grant ... ok
+test nm::handover::initialization::tests::original_layout_preview_uses_original_receipt_and_explicit_intent_without_writing_a_transaction ... ok
+test nm::handover::initialization::tests::original_preview_binds_explicit_native_update_identity_without_creating_or_dispatching_a_transaction ... ok
+test nm::handover::initialization::tests::producer_cases::an_expired_synthetic_proof_cannot_publish_a_proposal ... ok
+test nm::handover::initialization::tests::producer_cases::a_replaced_plan_or_downgraded_metadata_cannot_become_a_proposal_grant_or_cancel_source ... ok
+test nm::handover::initialization::tests::producer_cases::current_history_and_a_new_registration_do_not_rewrite_the_original_owner_or_accept_a_stale_firewall_proof ... ok
+test nm::handover::initialization::tests::producer_cases::pending_or_lost_proposals_block_every_new_id_and_never_recreate_a_missing_active_record ... ok
+test nm::handover::initialization::tests::producer_cases::no_effect_cancellation_recovery_only_finishes_an_existing_archive_and_never_republishes_a_missing_one ... ok
+test nm::handover::initialization::tests::producer_cases::proposal_files_queries_and_revoked_grant_cancellation_preserve_the_original_anchor_without_a_backend_call ... ok
+test nm::handover::initialization::tests::producer_cases::remote_decision_evidence_reads_exact_original_record_and_cannot_invent_an_ack ... ok
+test nm::handover::native::lineage::boot::tests::confirmed_automatic_nat_uses_create_only_commands_in_the_imported_boot_generation ... ok
+test nm::handover::native::lineage::boot::tests::imported_boot_image_constructs_original_policies_and_jumps_without_historical_receipts ... ok
+test nm::handover::native::lineage::boot::tests::imported_boot_image_kernel_output_drop_roundtrip ... ignored, requires a fresh disposable Linux namespace and distinct output-drop policy fixture
+test nm::handover::native::lineage::boot::tests::imported_boot_requires_the_independent_shared_baseline_and_keeps_typed_declarations ... ok
+test nm::handover::native::lineage::boot::tests::imported_shared_plan_requires_the_raw_foreign_witness_and_uses_only_new_anchors ... ok
+test nm::handover::native::lineage::boot::tests::independent_publication_must_account_for_the_original_raw_rules_and_layout ... ok
+test nm::handover::native::lineage::kernel_tests::original_layout_update_inverse_kernel_v42 ... ignored, V42 fresh original-layout native update/inverse namespace;NET_ADMIN;never replay retained fixture
+test nm::handover::native::lineage::retired::kernel::retired_inverse_kernel_readback ... ignored, requires a new isolated Linux network namespace with a private captured source and reviewed batch
+test nm::handover::native::lineage::retired::tests::inverse_readback_requires_next_generation_original_policy_and_all_foreign_slots ... ok
+test nm::handover::native::lineage::retired::tests::retired_inverse_remaps_foreign_anchor_and_checks_opaque_parameters_before_insertion ... ok
+test nm::handover::native::lineage::retired::tests::retired_inverse_targets_only_current_owned_handles_and_restores_original_raw_rules ... ok
+test nm::handover::native::lineage::tests::actual_wire_outcomes_advance_physical_source_after_confirm_and_rollback_without_resetting_the_anchor ... ok
+test nm::handover::initialization::tests::producer_cases::stale_cohort_version_source_owner_or_invalid_plan_refuses_before_any_publication ... ok
+test nm::handover::native::lineage::tests::current_source_rejects_named_lookalikes_raw_gaps_changed_policy_and_wrong_original_outcome ... ok
+test nm::handover::native::lineage::tests::original_update_plan_is_provenance_handle_generation_and_full_layout_bound ... ok
+test nm::handover::native::lineage::tests::prefix_intent_automatic_ownership_and_revision_are_bound_without_modifying_the_initial_source ... ok
+test nm::handover::native::lineage::tests::source_observation::confirmed_initial_nat_observation_requires_exact_successor_and_complete_raw_policy ... ok
+test nm::handover::native::lineage::tests::source_observation::epoch_mismatch_legacy_provenance_noop_and_reused_native_identity_cannot_observe ... ok
+test nm::handover::native::lineage::tests::source_observation::foreign_base_chain_rules_are_never_claimed_or_deleted_by_the_next_strict_delta ... ok
+test nm::handover::native::lineage::tests::source_observation::foreign_observation_advances_only_physical_source_and_preserves_strict_update_fence ... ok
+test nm::handover::native::lineage::tests::source_observation::owned_rule_order_raw_payload_and_loss_are_not_foreign_drift ... ok
+test nm::handover::native::lineage::tests::source_observation::protected_declarations_handles_and_receipts_cannot_be_recreated_or_modified ... ok
+test nm::handover::native::lineage::tests::source_observation::persisted_observation_cannot_change_parent_revision_anchor_or_add_fields ... ok
+test nm::handover::native::lineage::tests::source_observation::traffic_counters_remain_normalized_and_missing_raw_or_generation_never_passes ... ok
+test nm::handover::native::lineage::tests::source_observation::receipt_registry_is_derived_from_ack_history_and_never_claims_a_foreign_lookalike ... ok
+
+test result: ok. 96 passed; 0 failed; 3 ignored; 0 measured; 793 filtered out; finished in 83.80s

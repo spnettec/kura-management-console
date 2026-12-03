@@ -1,0 +1,28 @@
+/etc/machine-id: OK
+active
+active
+active
+active
+MainPID=5628
+InvocationID=4ba4fbe385524a92bc0c705fe693f24c
+
+MainPID=5914
+InvocationID=99c3304c52194290aaecd6720bbc9ea3
+udhcpc: started, v1.37.0
+udhcpc: broadcasting discover
+udhcpc: broadcasting select for 192.0.2.110, server 192.0.2.1
+udhcpc: lease of 192.0.2.110 obtained from 192.0.2.1, lease time 3600
+DHCPACK IP=192.0.2.110 DNS=192.0.2.1 Router=192.0.2.1 NetworkMask=255.255.255.0 Lease=3600 Server=192.0.2.1
+DHCPACK IP=192.0.2.110 DNS=192.0.2.1 Router=192.0.2.1 NetworkMask=255.255.255.0 Lease=3600 Server=192.0.2.1
+DNS UDP server=192.0.2.1 label=after-publish-r230-v4-udp.r229.test family=IPv4 value=203.0.113.235
+DNS UDP server=2001:db8:235::1 label=after-publish-r230-v6-udp.r229.test family=IPv6 value=2001:db8:ffff::235
+DNS TCP server=192.0.2.1 label=after-publish-r230-v4-tcp.r229.test family=IPv4 value=203.0.113.235
+DNS TCP server=2001:db8:235::1 label=after-publish-r230-v6-tcp.r229.test family=IPv6 value=2001:db8:ffff::235
+Dec 03 17:51:56 yofc-nm-handback-publication-r229-20261204 ip[4997]: dnsmasq[4997]: query[A] after-publish-r230-v4-udp.r229.test from 198.51.100.1
+Dec 03 17:51:56 yofc-nm-handback-publication-r229-20261204 ip[4997]: dnsmasq[4997]: query[AAAA] after-publish-r230-v6-udp.r229.test from 198.51.100.1
+Dec 03 17:51:56 yofc-nm-handback-publication-r229-20261204 ip[4997]: dnsmasq[4997]: query[A] after-publish-r230-v4-tcp.r229.test from 198.51.100.1
+Dec 03 17:51:56 yofc-nm-handback-publication-r229-20261204 ip[4997]: dnsmasq[4997]: query[AAAA] after-publish-r230-v6-tcp.r229.test from 198.51.100.1
+    vlan protocol 802.1Q id 235 <REORDER_HDR> addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536
+    vlan protocol 802.1Q id 236 <REORDER_HDR> addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536
+    vlan protocol 802.1Q id 237 <REORDER_HDR> addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536
+nameserver 198.51.100.2

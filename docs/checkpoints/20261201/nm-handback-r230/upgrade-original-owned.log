@@ -1,0 +1,76 @@
+agent.deb: OK
+observer.deb: OK
+/etc/kura/network-owner-agent: OK
+/etc/kura/firewall-owner-agent: OK
+/var/lib/kura-management-nm-writer/nm-ownership/transaction.json: OK
+/var/lib/kura-management-nm-writer/nm-ownership/041a7638-1cc5-4549-a45e-a2bdd69fd662.lease.json: OK
+/var/lib/kura-management-nm-writer/firewall/imported-confirmed.json: OK
+/var/lib/kura-management-nm-writer/nm/nat-confirmed.json: OK
+/var/lib/kura-management-nm-writer/nm/history/a55b5ad7-5a3f-467a-b2cc-6fc0bef6b8c6.intent.json: OK
+/var/lib/kura-management-nm-writer/nm/history/a55b5ad7-5a3f-467a-b2cc-6fc0bef6b8c6.profile.intent.json: OK
+/var/lib/kura-management-nm-writer/nm/history/a55b5ad7-5a3f-467a-b2cc-6fc0bef6b8c6.receipt.json: OK
+/var/lib/kura-management-nm-writer/nm/history/a55b5ad7-5a3f-467a-b2cc-6fc0bef6b8c6.journal.json: OK
+/opt/eclipse/kura/user/snapshots/snapshot_0.xml: OK
+/opt/eclipse/kura/user/snapshots/snapshot_1796318687139.xml: OK
+/opt/eclipse/kura/user/snapshots/snapshot_1796318687354.xml: OK
+/var/lib/kura-recovery-input/rec-7679553b-064a-4c82-b2fc-27ded642e41a/receipt.json: OK
+/var/lib/kura-recovery-input/rec-7679553b-064a-4c82-b2fc-27ded642e41a/snapshot: OK
+/var/lib/kura-recovery-launch/rec-7679553b-064a-4c82-b2fc-27ded642e41a/plan.json: OK
+/var/lib/kura-recovery-launch/rec-7679553b-064a-4c82-b2fc-27ded642e41a/snapshot_0.xml: OK
+/var/lib/kura-dhcp-leases/dnsmasq.leases: OK
+/var/lib/kura-dhcp-service/6adcb77b-9015-4928-bfea-0a4e2cad684f.intent: OK
+/var/lib/kura-dhcp-service/6adcb77b-9015-4928-bfea-0a4e2cad684f.result: OK
+/var/lib/kura-dhcp-service/6adcb77b-9015-4928-bfea-0a4e2cad684f.delivered: OK
+/var/lib/kura-dhcp-service/root.json: OK
+/var/lib/kura-bind-service/d74bf720-cfed-4ddf-8639-212479eda49d.intent: OK
+/var/lib/kura-bind-service/d74bf720-cfed-4ddf-8639-212479eda49d.result: OK
+/var/lib/kura-bind-service/d74bf720-cfed-4ddf-8639-212479eda49d.delivered: OK
+/var/lib/kura-bind-service/e5947242-1287-48b9-86f9-abd1a19e3fac.intent: OK
+/var/lib/kura-bind-service/e5947242-1287-48b9-86f9-abd1a19e3fac.result: OK
+/var/lib/kura-bind-service/e5947242-1287-48b9-86f9-abd1a19e3fac.delivered: OK
+/var/lib/kura-bind-service/root.json: OK
+Original initialization a03454c4-c1f6-4c39-b4e0-858801bb2994, maintenance 518cf595-8735-47fd-968e-5db837258432, approved version 0.1.0~r230.a71e2b6-1
+Maintenance prepared 518cf595-8735-47fd-968e-5db837258432
+(Reading database ... 11596 files and directories currently installed.)
+Preparing to unpack ./agent.deb ...
+Unpacking kura-management-agent (0.1.0~r230.a71e2b6-1) over (0.1.0~r225.f248c3c-1) ...
+Preparing to unpack ./observer.deb ...
+Unpacking kura-management-nm-observer (0.1.0~r230.a71e2b6-1) over (0.1.0~r225.f248c3c-1) ...
+Setting up kura-management-agent (0.1.0~r230.a71e2b6-1) ...
+Original native source pair published; state and initialization retained, units remain stopped.
+Setting up kura-management-nm-observer (0.1.0~r230.a71e2b6-1) ...
+Maintenance APPLIED unitStarted False
+active
+active
+active
+active
+/etc/kura/network-owner-agent: OK
+/etc/kura/firewall-owner-agent: OK
+/var/lib/kura-management-nm-writer/nm-ownership/transaction.json: OK
+/var/lib/kura-management-nm-writer/nm-ownership/041a7638-1cc5-4549-a45e-a2bdd69fd662.lease.json: OK
+/var/lib/kura-management-nm-writer/firewall/imported-confirmed.json: OK
+/var/lib/kura-management-nm-writer/nm/nat-confirmed.json: OK
+/var/lib/kura-management-nm-writer/nm/history/a55b5ad7-5a3f-467a-b2cc-6fc0bef6b8c6.intent.json: OK
+/var/lib/kura-management-nm-writer/nm/history/a55b5ad7-5a3f-467a-b2cc-6fc0bef6b8c6.profile.intent.json: OK
+/var/lib/kura-management-nm-writer/nm/history/a55b5ad7-5a3f-467a-b2cc-6fc0bef6b8c6.receipt.json: OK
+/var/lib/kura-management-nm-writer/nm/history/a55b5ad7-5a3f-467a-b2cc-6fc0bef6b8c6.journal.json: OK
+/opt/eclipse/kura/user/snapshots/snapshot_0.xml: OK
+/opt/eclipse/kura/user/snapshots/snapshot_1796318687139.xml: OK
+/opt/eclipse/kura/user/snapshots/snapshot_1796318687354.xml: OK
+/var/lib/kura-recovery-input/rec-7679553b-064a-4c82-b2fc-27ded642e41a/receipt.json: OK
+/var/lib/kura-recovery-input/rec-7679553b-064a-4c82-b2fc-27ded642e41a/snapshot: OK
+/var/lib/kura-recovery-launch/rec-7679553b-064a-4c82-b2fc-27ded642e41a/plan.json: OK
+/var/lib/kura-recovery-launch/rec-7679553b-064a-4c82-b2fc-27ded642e41a/snapshot_0.xml: OK
+/var/lib/kura-dhcp-leases/dnsmasq.leases: OK
+/var/lib/kura-dhcp-service/6adcb77b-9015-4928-bfea-0a4e2cad684f.intent: OK
+/var/lib/kura-dhcp-service/6adcb77b-9015-4928-bfea-0a4e2cad684f.result: OK
+/var/lib/kura-dhcp-service/6adcb77b-9015-4928-bfea-0a4e2cad684f.delivered: OK
+/var/lib/kura-dhcp-service/root.json: OK
+/var/lib/kura-bind-service/d74bf720-cfed-4ddf-8639-212479eda49d.intent: OK
+/var/lib/kura-bind-service/d74bf720-cfed-4ddf-8639-212479eda49d.result: OK
+/var/lib/kura-bind-service/d74bf720-cfed-4ddf-8639-212479eda49d.delivered: OK
+/var/lib/kura-bind-service/e5947242-1287-48b9-86f9-abd1a19e3fac.intent: OK
+/var/lib/kura-bind-service/e5947242-1287-48b9-86f9-abd1a19e3fac.result: OK
+/var/lib/kura-bind-service/e5947242-1287-48b9-86f9-abd1a19e3fac.delivered: OK
+/var/lib/kura-bind-service/root.json: OK
+1c98b5324ec535a340d8a81d3baf0af889c4892537cd06593e1b4f615f7aa296  /usr/bin/yofc-management-agent

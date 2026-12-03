@@ -1,0 +1,25 @@
+retire exit 0
+{'state': 'RETIRED', 'operationId': '041a7638-1cc5-4549-a45e-a2bdd69fd662', 'retirementSha256': 'd409cd04749da346e17e22a1773155034a9f5882516138a417826bd32933b8e1'}
+retirement-original exit 0
+{'state': 'RETIRED', 'operationId': '041a7638-1cc5-4549-a45e-a2bdd69fd662', 'retirementSha256': 'd409cd04749da346e17e22a1773155034a9f5882516138a417826bd32933b8e1'}
+retired-inverse-review exit 0
+{'state': 'RETIRED_INVERSE_REVIEWED', 'operationId': '041a7638-1cc5-4549-a45e-a2bdd69fd662', 'retirementSha256': 'd409cd04749da346e17e22a1773155034a9f5882516138a417826bd32933b8e1', 'reviewSha256': 'abfa449783ecf9f03fc3c2d939d1bd79ee6e84ba9de16ee51ff0f703baf7b4dc'}
+retired-inverse-prepare exit 0
+{'state': 'RETIRED_INVERSE_PREPARED', 'operationId': '041a7638-1cc5-4549-a45e-a2bdd69fd662', 'reviewSha256': 'abfa449783ecf9f03fc3c2d939d1bd79ee6e84ba9de16ee51ff0f703baf7b4dc'}
+retired-inverse-apply exit 0
+{'state': 'RETIRED_INVERSE_APPLIED', 'operationId': '041a7638-1cc5-4549-a45e-a2bdd69fd662', 'reviewSha256': 'abfa449783ecf9f03fc3c2d939d1bd79ee6e84ba9de16ee51ff0f703baf7b4dc', 'readback': {'generation': 83, 'kernelSha256': '6bf6d89aa3f434bc6b66f1c50fdd4b5318a42ba3b5e445af6972c79d6b20ef55', 'restoredOriginalRules': 120, 'retainedRules': 44}}
+retired-inverse-original exit 0
+{'state': 'RETIRED_INVERSE_APPLIED', 'operationId': '041a7638-1cc5-4549-a45e-a2bdd69fd662', 'reviewSha256': 'abfa449783ecf9f03fc3c2d939d1bd79ee6e84ba9de16ee51ff0f703baf7b4dc', 'readback': {'generation': 83, 'kernelSha256': '6bf6d89aa3f434bc6b66f1c50fdd4b5318a42ba3b5e445af6972c79d6b20ef55', 'restoredOriginalRules': 120, 'retainedRules': 44}}
+retired-handback-source exit 0
+{'state': 'RETIRED_HANDBACK_SOURCE_VERIFIED', 'operationId': '041a7638-1cc5-4549-a45e-a2bdd69fd662', 'matrixOperationId': 'a55b5ad7-5a3f-467a-b2cc-6fc0bef6b8c6', 'retirementSha256': 'd409cd04749da346e17e22a1773155034a9f5882516138a417826bd32933b8e1', 'sourceProofSha256': 'b3cd1cd7fa72ae740c8a9dbb9e68b674d3c2ea9043ed5eaeda298da3d53001d8', 'ownerGrant': False}
+publication-status-before exit 0
+{'state': 'NM_HANDBACK_ABSENT'}
+publication-review exit 0
+{'operationId': '041a7638-1cc5-4549-a45e-a2bdd69fd662', 'reviewSha256': '5b6e3cd66bfed750d98132babd52485ea613e6e9f1b953c050018b8564300b73', 'changes': ['net.interface.y229edit.config.ip4.address']}
+publication-review-repeat exit 0
+{'operationId': '041a7638-1cc5-4549-a45e-a2bdd69fd662', 'reviewSha256': '5b6e3cd66bfed750d98132babd52485ea613e6e9f1b953c050018b8564300b73', 'changes': ['net.interface.y229edit.config.ip4.address']}
+publication-publish exit 0
+{'state': 'NM_HANDBACK_PUBLISHED', 'operationId': '041a7638-1cc5-4549-a45e-a2bdd69fd662', 'approvalSha256': '5b6e3cd66bfed750d98132babd52485ea613e6e9f1b953c050018b8564300b73', 'snapshotId': '1796320286122', 'publishedSha256': '2c303f45c5ff09e4f063ccdb3e72314f66d89b803a69b40f23854dca3a402468', 'file': {'device': '1048610', 'inode': '13094463'}}
+publication-status-after exit 0
+{'state': 'NM_HANDBACK_PUBLISHED', 'operationId': '041a7638-1cc5-4549-a45e-a2bdd69fd662', 'approvalSha256': '5b6e3cd66bfed750d98132babd52485ea613e6e9f1b953c050018b8564300b73', 'snapshotId': '1796320286122', 'publishedSha256': '2c303f45c5ff09e4f063ccdb3e72314f66d89b803a69b40f23854dca3a402468', 'file': {'device': '1048610', 'inode': '13094463'}}
+Published snapshot_1796320286122.xml 2c303f45c5ff09e4f063ccdb3e72314f66d89b803a69b40f23854dca3a402468 with original snapshots and live providers {'NetworkManager.service': '3695', 'kura-management-agent-v2.service': '19643', 'kura-dhcp.service': '5628', 'named.service': '5914'}
