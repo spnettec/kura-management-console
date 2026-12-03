@@ -1,0 +1,51 @@
+{
+  "mode": "ssl-conflict",
+  "requests": [
+    {
+      "route": "ssl",
+      "method": "getConfiguration",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    },
+    {
+      "route": "ssl",
+      "method": "getConfiguration",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    },
+    {
+      "route": "ssl",
+      "method": "updateConfiguration",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    },
+    {
+      "route": "ssl",
+      "method": "getConfiguration",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    },
+    {
+      "route": "ssl",
+      "method": "updateConfiguration",
+      "status": 200,
+      "outcome": "EX",
+      "conflict": true,
+      "unknown": false
+    }
+  ],
+  "actions": [
+    "save-ssl-crl",
+    "stale-ssl-rejected"
+  ],
+  "original": "PREFER_OCSP",
+  "pass": true
+}

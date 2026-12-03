@@ -1,0 +1,34 @@
+{
+  "mode": "ssl-recover-zh",
+  "requests": [
+    {
+      "route": "ssl",
+      "method": "getConfiguration",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    },
+    {
+      "route": "ssl",
+      "method": "updateConfiguration",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    },
+    {
+      "route": "ssl",
+      "method": "getConfiguration",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    }
+  ],
+  "actions": [
+    "save-ssl-reloaded"
+  ],
+  "revocationMode": "CRL_ONLY",
+  "pass": true
+}

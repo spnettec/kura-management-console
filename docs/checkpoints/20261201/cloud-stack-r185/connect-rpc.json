@@ -1,0 +1,40 @@
+{
+  "mode": "cloud-connect",
+  "actions": [
+    "connect-r185-fixture"
+  ],
+  "requests": [
+    {
+      "route": "cloudservices",
+      "method": "getCloudComponentFactories",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    },
+    {
+      "route": "cloudservices",
+      "method": "getCloudStackForEditing",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    },
+    {
+      "route": "cloudservices",
+      "method": "getCloudStackForEditing",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    },
+    {
+      "route": "cloudservices",
+      "method": "connectDataService",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    }
+  ]
+}

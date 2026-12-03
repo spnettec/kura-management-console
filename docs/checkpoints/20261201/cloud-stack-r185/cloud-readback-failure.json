@@ -1,0 +1,42 @@
+{
+  "mode": "cloud-readback-failure",
+  "requests": [
+    {
+      "route": "cloudservices",
+      "method": "getCloudComponentFactories",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    },
+    {
+      "route": "cloudservices",
+      "method": "getCloudStackForEditing",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    },
+    {
+      "route": "cloudservices",
+      "method": "getCloudStackForEditing",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    },
+    {
+      "route": "cloudservices",
+      "method": "updateStackComponentConfiguration",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    }
+  ],
+  "actions": [
+    "save-retry-62-once"
+  ],
+  "blockedReadbacks": 5,
+  "pass": true
+}

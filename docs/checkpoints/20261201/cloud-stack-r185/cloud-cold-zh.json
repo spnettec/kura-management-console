@@ -1,0 +1,37 @@
+{
+  "mode": "cloud-cold-zh",
+  "requests": [
+    {
+      "route": "cloudservices",
+      "method": "getCloudComponentFactories",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    },
+    {
+      "route": "cloudservices",
+      "method": "getCloudStackForEditing",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    },
+    {
+      "route": "cloudservices",
+      "method": "getCloudStackForEditing",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    }
+  ],
+  "actions": [],
+  "readback": {
+    "retry": 62,
+    "keepAlive": 31,
+    "broker": "mqtt://127.0.0.1:28185/",
+    "members": 3
+  },
+  "pass": true
+}
