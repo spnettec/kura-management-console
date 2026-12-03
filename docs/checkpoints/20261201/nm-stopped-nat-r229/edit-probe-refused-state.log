@@ -1,0 +1,11 @@
+y229edit@y229trunk4 UP             203.0.113.1/24
+edit238@raw4     UP             203.0.113.20/24 fe80::81b:15ff:fe70:e1f5/64
+    vlan protocol 802.1Q id 238 <REORDER_HDR> addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536
+203.0.113.1 lladdr 46:e0:43:5a:c6:40 REACHABLE
+203.0.113.20 dev y229edit src 203.0.113.1 uid 0
+    cache
+arping
+ARPING 203.0.113.1 from 203.0.113.20 edit238
+Unicast reply from 203.0.113.1 [46:e0:43:5a:c6:40] 0.005ms
+Sent 1 probe(s) (0 broadcast(s))
+Received 1 response(s) (0 request(s), 0 broadcast(s))
