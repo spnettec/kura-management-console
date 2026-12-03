@@ -1,0 +1,27 @@
+sha256 Fingerprint=9A:CE:D2:A5:99:0A:B4:DB:1D:79:A1:65:D3:75:C0:DC:17:88:FF:65:77:CB:D7:D5:23:90:70:D3:CB:78:AB:DB
+LISTEN 0      50                 *:443             *:*    users:(("java",pid=4001,fd=146))
+gwt	302
+password-login	200
+xsrf	200
+first-password-change	204
+xsrf	200
+provider-create-a	200
+provider-keypair-a	204
+provider-csr-before-a	200
+Certificate request self-signature verify OK
+subject=CN=yofc-r213-provider-before
+ec6526c9fc63df4e3165fc1c044e7c82b7780f693ff64042b6aacf5f2d697d07
+962a5b4fa6ff4a2de593324e106877f66bfe1d032b0f7e4e8e8b53c049d764e1  /opt/eclipse/kura/data/provider-r213-a.p12
+aa93c52c539ca8387b0315ab9048ca148df2276d71b0d71d7fa4588ab5923309  /opt/eclipse/kura/data/store.save
+1048610:13002983 kurad:kurad 600 2630 /opt/eclipse/kura/data/provider-r213-a.p12
+1048610:13002979 kurad:kurad 600 216 /opt/eclipse/kura/data/store.save
+provider-create-b	200
+provider-keypair-b	204
+provider-csr-before-b	200
+Certificate request self-signature verify OK
+subject=CN=yofc-r213-provider-before
+eea7b3ef134c6a09e440afe2db64ee0c448234bbe8cc6ac5b74e88b6be4fc8f4
+718c60e1895223fd862eda92f24b442461377a1647b3284219ccddde5500f60f  /opt/eclipse/kura/data/provider-r213-b.p12
+271109049b0755f74f5b6f1c1bef32c71a29d2d0eed37f4d171793bebef03004  /opt/eclipse/kura/data/store.save
+1048610:13003002 kurad:kurad 600 2630 /opt/eclipse/kura/data/provider-r213-b.p12
+1048610:13002999 kurad:kurad 600 341 /opt/eclipse/kura/data/store.save
