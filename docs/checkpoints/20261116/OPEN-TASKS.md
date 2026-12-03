@@ -1,3 +1,7 @@
+## 2026-12-03 R205 Filesystem Keystore 实际工厂与保留删除
+
+父项 #4 原第 6、7、8 组，关联 #12。复用当前六仓登记的正式包，265 份实装载荷逐件相符，JDK 21 从实际安装 JAR 编译探针。已装 GWT 具名入口完成创建、真实私钥签名和 CSR、同 Root Main 冷读、具名删除及删除后冷启，原八份配置记录和密钥库摘要与 inode 连续。服务在测试前已由 Core 消费，首次激活未冒签。ContainerInstance、AB PLC 等剩余条件保持。R017 与 R193 沿已有原件不重跑；R190 原进程和 R21 原 boot 保持，无新 VM。新现场正常退出 0，清理编译副本 2304 KiB。完整 3/12。[R205 原件](../20261201/filesystem-factory-r205/README.md)
+
 ## 2026-12-03 R204 原停机核定与同号正式续启
 
 父项 #7，关联 #3、#8、#12。console 336d52d 增加有完整原进程、StartedAt、原信号和冻结文件证明时的固定 verify-stop 阶段，接通正式 CLI 与 Cockpit 双语入口。ARM64 正式安装器 33 项回归通过。新独占 Root 中先实测运行中核定拒绝且原记录不变，再在原进程正常退出后由新会话显式核定 UNKNOWN→STOPPED，同号正式续启 COMPLETE。原配置、证书、任务数据钥和 PostgreSQL 连续。R204 正常关机并冷读完成原件，旧 R203 UNKNOWN、R190 与 R21 原现场保持，完整 3/12。[R204 正式链](../20261201/docker-stop-review-r204/README.md)

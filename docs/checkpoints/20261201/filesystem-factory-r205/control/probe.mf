@@ -1,0 +1,11 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-SymbolicName: test.r205.filesystem-factory
+Bundle-Version: 1.0.0
+Bundle-Activator: test.r205.FilesystemFactoryProbe
+Import-Package: org.eclipse.kura.configuration;version="[1.9,2)",
+ org.eclipse.kura.security.keystore,javax.security.auth.x500,
+ org.osgi.framework,org.osgi.framework.dto,org.osgi.framework.wiring,
+ org.osgi.service.cm,org.osgi.service.component.runtime,
+ org.osgi.service.component.runtime.dto
+

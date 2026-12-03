@@ -1,0 +1,12 @@
+phase=cold MainPID=4902
+create=op-406ad2fd-fc24-47f1-b0ee-b92a3ce4cd94 delete=op-8b1d5dff-4a2f-4034-9b3a-03a079248b28 logicalPid=r205-f93dde098db3
+gwt=initial@reference:file:../kura/siblings/management-ui/6s/org.eclipse.kura.web2_3.0.0-SNAPSHOT.jar
+wire=org.eclipse.kura.configuration exporter=org.eclipse.kura.api version=1.9.0
+wire=org.eclipse.kura.security.keystore exporter=org.eclipse.kura.api version=1.2.0
+beforeState=8 consumers=[org.eclipse.kura.core.certificates, org.eclipse.kura.nm, org.eclipse.kura.rest.keystore.provider]
+provider=org.eclipse.kura.core.keystore location=initial@reference:file:../kura/plugins/4s/org.eclipse.kura.core.keystore-2.0.0-SNAPSHOT.jar
+certificateSha256=c9f0c681b92afeaf409d9c10cab05491115df6c51c1d286d591818e328ed10f5 storeSha256=26a468087fdd56d0b2090062e184226bc92af0404d921e8dff938756a786ea30 storeFileKey=(dev=100022,ino=12955458)
+privateKeySignatureVerified=true
+createReceipt=CORE_COMMITTED afterState=ACTIVE serviceId=105 componentId=33
+cmPid=org.eclipse.kura.core.keystore.FilesystemKeystoreServiceImpl-1796293081253-9 changeCount=1 businessReadWriteVerified=true
+snapshotClearPasswordAbsent=true
