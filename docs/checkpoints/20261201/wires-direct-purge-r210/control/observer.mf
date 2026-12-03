@@ -1,0 +1,8 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-SymbolicName: test.r210.script-observer
+Bundle-Version: 1.0.2
+Bundle-Activator: test.r210.ScriptObserver
+Import-Package: org.eclipse.kura.configuration;version="[1.9,2)",
+ org.eclipse.kura.type,org.eclipse.kura.wire,
+ org.osgi.framework,org.osgi.framework.wiring,org.osgi.service.wireadmin

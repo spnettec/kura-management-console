@@ -1,0 +1,7 @@
+phase=seed java.main=3999
+validator=accept-valid/reject-invalid location=initial@reference:file:../kura/plugins/4s/org.eclipse.kura.script.provider-1.0.0-SNAPSHOT.jar
+java.lang.AssertionError: service missing or ambiguous: org.eclipse.kura.wire.WireReceiver r210-script-conditional
+	at test.r210.ScriptObserver.await(ScriptObserver.java:182)
+	at test.r210.ScriptObserver.exercise(ScriptObserver.java:95)
+	at test.r210.ScriptObserver.lambda$start$0(ScriptObserver.java:57)
+	at java.base/java.lang.Thread.run(Thread.java:1583)

@@ -1,0 +1,21 @@
+6f192fc82a5e0e2d2b3491816111bb7f5f240c0638bd1f9acd3b84447a475e49  /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/wires-direct-purge-r210/private/testing.yofc.r210.observer.jar
+Trying 127.0.0.1...
+Connected to 127.0.0.1.
+Escape character is '^]'.
+____________________________
+Welcome to Apache Felix Gogo
+
+g! ss test.r210
+"Framework is launched."
+
+
+id	State       Bundle
+245	ACTIVE      test.r210.script-observer_1.0.0
+g! update 245 file:/opt/eclipse/kura/siblings/testing-r210/observer-corrected.jar
+g! ss test.r210
+"Framework is launched."
+
+
+id	State       Bundle
+245	ACTIVE      test.r210.script-observer_1.0.1
+g! Connection closed by foreign host.

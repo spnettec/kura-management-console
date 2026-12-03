@@ -1,0 +1,23 @@
+Trying 127.0.0.1...
+Connected to 127.0.0.1.
+Escape character is '^]'.
+____________________________
+Welcome to Apache Felix Gogo
+
+g! ss test.r210
+"Framework is launched."
+
+
+id	State       Bundle
+245	ACTIVE      test.r210.script-observer_1.0.0
+g! services "(kura.service.pid=r210-script-filter)"
+{org.eclipse.kura.configuration.ConfigurableComponent, org.eclipse.kura.wire.WireComponent, org.eclipse.kura.wire.WireEmitter, org.eclipse.kura.wire.WireReceiver, org.osgi.service.wireadmin.Producer, org.osgi.service.wireadmin.Consumer}={script=var output = [newWireRecord({READING:newIntegerValue(input.getRecords()[0].getProperties().READING.getValue()+1)})];, script.context.drop=false, kura.service.pid=r210-script-filter, service.id=246, service.bundleid=242, service.scope=bundle, osgi.ds.satisfying.condition.target=(osgi.condition.id=true), component.name=org.eclipse.kura.wire.script.tools.FilterComponent, language=js, component.id=87, service.factoryPid=org.eclipse.kura.wire.script.tools.FilterComponent, service.pid=org.eclipse.kura.wire.script.tools.FilterComponent-1796306799249-10}
+  "Registered by bundle:" org.eclipse.kura.wire.script.tools_3.0.0.202612021910 [242]
+  "Bundles using service"
+    org.eclipse.equinox.wireadmin_1.0.800.v20180827-1235 [114]
+    org.eclipse.kura.wire.provider_3.0.0.202612021910 [241]
+g! services "(kura.service.pid=r210-script-conditional)"
+{org.eclipse.kura.configuration.ConfigurableComponent, org.eclipse.kura.wire.WireComponent, org.osgi.service.wireadmin.Consumer, org.eclipse.kura.wire.WireEmitter, org.osgi.service.wireadmin.Producer}={kura.service.pid=r210-script-conditional, service.id=247, input.cardinality.minimum=1, service.bundleid=242, service.scope=bundle, output.cardinality.maximum=2, input.port.names=0=if, osgi.ds.satisfying.condition.target=(osgi.condition.id=true), condition=input.getRecords()[0].getProperties().READING.getValue()===42, input.cardinality.maximum=1, output.cardinality.minimum=2, component.name=org.eclipse.kura.wire.script.tools.ConditionalComponent, language=js, kura.ui.service.hide=true, component.id=88, input.cardinality.default=1, output.port.names=[0=then,1=else], output.cardinality.default=2, service.factoryPid=org.eclipse.kura.wire.script.tools.ConditionalComponent, service.pid=org.eclipse.kura.wire.script.tools.ConditionalComponent-1796306799525-11}
+  "Registered by bundle:" org.eclipse.kura.wire.script.tools_3.0.0.202612021910 [242]
+  "No bundles using service."
+g! Connection closed by foreign host.

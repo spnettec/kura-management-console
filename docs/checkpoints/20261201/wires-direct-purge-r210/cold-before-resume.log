@@ -1,0 +1,25 @@
+phase=restart-before-resume Root=1048610:12990691
+{"type":"s","data":["abd61e2ae73e0523c3ed093d6b1176eb"]}
+{"type":"s","data":["5e13fd1c7cd0b3b2386343966b11789b"]}
+10 original records unchanged
+kura-core: /opt/eclipse/kura_6.0.0-SNAPSHOT_linux/plugins/4s/org.eclipse.kura.script.provider-1.0.0-SNAPSHOT.jar
+Wires=purge ok half-installed 3.0.0+api2~git20261202191014.36b6aff-1
+Registry=networking,management-ui,deployment,wires,testing-r210
+Audit:
+The following packages are only half installed, due to problems during
+installation.  The installation can probably be completed by retrying it;
+the packages can be removed using dselect or dpkg --remove:
+ kura-wires           YOFC SMART IOT EDGE GATEWAY - Kura Wires and Assets addon
+
+MainPID=625
+ActiveState=active
+InvocationID=ef3e0eb93a1c478591173f4db45f6f92
+active
+active
+active
+MainPID=623
+InvocationID=9ffd4dfd3bb9464aa81eb2a73b81446c
+Uid:	996	996	996	996
+CapEff:	0000000000000000
+NoNewPrivs:	1
+{"currentReadiness": "READY", "requestId": "527ec057-8742-4427-9b5d-de36a1273e41", "state": "APPLIED"}

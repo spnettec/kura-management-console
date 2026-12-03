@@ -1,3 +1,7 @@
+## 2026-12-03 R210 Wires 直接 purge 中断、冷续接与原脚本恢复
+
+父项 #3/#12，关联 #4。Debian 13.7 ARM64 R210 原 Root 内，正式 Wires 从 installed 直接 purge 在 postrm 登记锁超时退出 1，冷启保持 half-installed 和原 Agent READY。正式 purge 续接及相同摘要的 deb 重装成功。包缺席时原快照留存、Core 仍提供脚本校验；恢复合法 Main 后原 Filter、Conditional PID 执行通过，实装 class 和 JAR 配对。两次正常关机各冷读十份原件，R190 与 R21 保留。完整 3/12。[证据](../20261201/wires-direct-purge-r210/README.md)
+
 ## 2026-12-03 R209 AB PLC DP 保留重装与正式删除
 
 父项 #4 原第 6、7、8 组，关联 #12。新独占 ARM64 Root 从 GWT 正式卸载 AB PLC DP，包缺席时 Main 冷启恢复原配置，再装同 SHA DP 后原 Asset 实际读回四个 CIP 值。带引用 Driver 删除在派发前被拒，随后按 Asset→Driver 具名删除，冷启后均未复活，原数据与 20 份停机原件可读。265 份实装载荷配对，R209 正常停放，R208/R190/R21 保持，无新 VM。完整 3/12。[R209](../20261201/abplc-retention-r209/README.md)

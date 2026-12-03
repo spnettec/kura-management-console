@@ -1,0 +1,35 @@
+phase=interrupt Root=1048610:12990691
+Running as unit: r210-wires-registry-lock.service; invocation ID: 32faa011c2a8461eb52d50748b4395d1
+(Reading database ... 11583 files and directories currently installed.)
+Removing kura-wires (3.0.0+api2~git20261202191014.36b6aff-1) ...
+Kura wires registry removal failed.
+dpkg: error processing package kura-wires (--purge):
+ installed kura-wires package post-removal script subprocess returned error exit status 1
+Processing triggers for kura-core (6.0.0+api2~git20261203080604.e15d27c-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Errors were encountered while processing:
+ kura-wires
+installed-direct-purge-held-lock=1
+Wires=purge ok half-installed 3.0.0+api2~git20261202191014.36b6aff-1
+Registry=networking,management-ui,deployment,wires,testing-r210
+Audit:
+The following packages are only half installed, due to problems during
+installation.  The installation can probably be completed by retrying it;
+the packages can be removed using dselect or dpkg --remove:
+ kura-wires           YOFC SMART IOT EDGE GATEWAY - Kura Wires and Assets addon
+
+MainPID=0
+ActiveState=inactive
+InvocationID=5aef4d07254a46ceb9befdf003fc9a11
+10 original records unchanged
+kura-core: /opt/eclipse/kura_6.0.0-SNAPSHOT_linux/plugins/4s/org.eclipse.kura.script.provider-1.0.0-SNAPSHOT.jar
+active
+active
+active
+MainPID=2720
+InvocationID=db463e66d9654978a82bf984feeb9bf4
+Uid:	996	996	996	996
+CapEff:	0000000000000000
+NoNewPrivs:	1
+{"currentReadiness": "READY", "requestId": "527ec057-8742-4427-9b5d-de36a1273e41", "state": "APPLIED"}

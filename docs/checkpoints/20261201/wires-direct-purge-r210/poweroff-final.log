@@ -1,0 +1,7 @@
+Failed to stop r210-packages.service: Unit r210-packages.service not loaded.
+Traceback (most recent call last):
+  File "/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/wires-direct-purge-r210/control/poweroff.py", line 30, in <module>
+    subprocess.run(c + ['bash', '-ec', command], check=True)
+  File "/Users/heyoulin/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['docker', '--context', 'orbstack', 'exec', '9f8bbfaf2664860c66b1c5898b0bf33016725596695649f0318b781c55770bd9', 'bash', '-ec', '\ntest "$(stat -c %d:%i /)" = "$(cat /srv/yofc-r210/root)"\nsha256sum --status -c /srv/yofc-r210/machine.sha256\nsystemctl stop kura kura-management-agent-v2 kura-key-recovery r210-packages\nfor unit in kura kura-management-agent-v2 kura-key-recovery r210-packages; do\n    systemctl show -p MainPID -p InvocationID -p ActiveState "$unit"\n    test "$(systemctl show -p MainPID --value "$unit")" = 0\ndone\n']' returned non-zero exit status 5.

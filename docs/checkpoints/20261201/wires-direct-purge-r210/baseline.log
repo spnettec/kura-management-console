@@ -1,0 +1,46 @@
+phase=baseline Root=1048610:12990691
+/opt/eclipse/kura/plugins/4s/org.eclipse.kura.script.provider-1.0.0-SNAPSHOT.jar 1048610:12991618 1 0:988 640 119221403 1980-02-01 00:00:00.000000000 +0000
+3e3c8fef6ec4cd3bd94a354f15576adadfb508526a7c0e7176f6a1b6d5f8d1a4  /opt/eclipse/kura/plugins/4s/org.eclipse.kura.script.provider-1.0.0-SNAPSHOT.jar
+/opt/eclipse/kura/data/r210-observer/snapshot-id-qualified 1048610:12993111 1 993:990 600 14 2026-12-03 14:10:56.149847981 +0000
+52146b9958a268703cea0078f618a90a419ca5c5805eebe46d66c7fe13f6b760  /opt/eclipse/kura/data/r210-observer/snapshot-id-qualified
+/opt/eclipse/kura/data/r210-observer/qualified.receipt 1048610:12993108 1 993:990 600 1522 2026-12-03 14:10:56.242845005 +0000
+74b0731cf139568bb2cbbd9cc0ec6682fe34afd64aeed1676cc91ce3ed9086a4  /opt/eclipse/kura/data/r210-observer/qualified.receipt
+/opt/eclipse/kura/user/snapshots/snapshot_1796307056136.xml 1048610:12993110 1 993:990 600 46577 2026-12-03 14:10:56.142848205 +0000
+648f9c2c9dec557aad44455a5b80ba83d7318a22168abcef2da52486c9f760bc  /opt/eclipse/kura/user/snapshots/snapshot_1796307056136.xml
+/etc/kura/credentials/kura_encryption_key 1048610:12990974 1 0:0 400 32 2026-12-03 14:04:31.062479763 +0000
+edb832e65a10f9ceca1bcd2386088af671873e1d2afc23fb82665aa6973b4df6  /etc/kura/credentials/kura_encryption_key
+/var/lib/kura-management-agent-admin/initialization.json 1048610:12992264 1 0:0 600 698 2026-12-03 14:04:51.550884080 +0000
+5a0b5656737ddcabab4c556b9db1ada9efe8ba2da69d20491844a4c0be954c8b  /var/lib/kura-management-agent-admin/initialization.json
+/var/lib/kura-management-agent-admin/kura-peer-current.json 1048610:12992279 1 0:0 600 147 2026-12-03 14:04:51.933809270 +0000
+3570048d2d60d12314d5b4366e35f13bddeeb1ab162aa116930cd58cda682f56  /var/lib/kura-management-agent-admin/kura-peer-current.json
+/var/lib/kura-management-agent-admin/material-current.json 1048610:12992289 1 0:0 600 147 2026-12-03 14:04:52.721153216 +0000
+a072b74d3eb410176a4028d9fadd511a862cc0b07933fb9aec790be038fc2fbf  /var/lib/kura-management-agent-admin/material-current.json
+/var/lib/kura-management-agent-admin/kura-remote-switch-current.json 1048610:12992301 1 0:0 600 147 2026-12-03 14:04:54.040746367 +0000
+045890ed26a7242b0d00228333399fcb58602a6f3ac1a27418b0679bfae91ac5  /var/lib/kura-management-agent-admin/kura-remote-switch-current.json
+/var/lib/kura-management-agent-runtime/remote-management.json 1048610:12992314 1 996:995 600 102 2026-12-03 14:04:56.450151045 +0000
+facc98e10af5ca10b6cac1c8d4a26c65fd07cc0f0774d9bc2e3758331cd1058c  /var/lib/kura-management-agent-runtime/remote-management.json
+38b2f482d657f659fd07d603608166ec852eccf57208137c2b9cb8b708c452ec  /opt/eclipse/kura/siblings/wires/4s/org.eclipse.kura.wire.script.tools-3.0.0-SNAPSHOT.jar
+2939faba24dd95e51013d7ca52098d09325035ee48e13fd297b4f76935d3c710  /var/lib/dpkg/info/kura-wires.postrm
+Package: kura-core
+Version: 6.0.0+api2~git20261203080604.e15d27c-1
+Architecture: arm64
+Provides: kura-core-osgi-api2, kura-core-wire-script-engine-v1, kura-core-networking-unit-v2, kura-core-firewall-readback-v1, kura-core-firewall-forwarding-v1, kura-core-firewall-boot-model-v1, kura-core-firewall-boot-step-v1, kura-core-firewall-boot-forwarding-v1, kura-core-firewall-initialize-v1
+Package: kura-wires
+Version: 3.0.0+api2~git20261202191014.36b6aff-1
+Architecture: all
+Pre-Depends: kura-core-osgi-api2, kura-core-wire-script-engine-v1
+Wires=install ok installed 3.0.0+api2~git20261202191014.36b6aff-1
+Registry=networking,management-ui,deployment,wires,testing-r210
+Audit:
+MainPID=3999
+ActiveState=active
+InvocationID=5aef4d07254a46ceb9befdf003fc9a11
+active
+active
+active
+MainPID=2720
+InvocationID=db463e66d9654978a82bf984feeb9bf4
+Uid:	996	996	996	996
+CapEff:	0000000000000000
+NoNewPrivs:	1
+{"currentReadiness": "READY", "requestId": "527ec057-8742-4427-9b5d-de36a1273e41", "state": "APPLIED"}

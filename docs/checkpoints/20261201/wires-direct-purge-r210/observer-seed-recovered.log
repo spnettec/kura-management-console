@@ -1,0 +1,13 @@
+phase=seed-recovered java.main=3999
+validator=accept-valid/reject-invalid location=initial@reference:file:../kura/plugins/4s/org.eclipse.kura.script.provider-1.0.0-SNAPSHOT.jar
+snapshot=1796306992852 provider=org.eclipse.kura.core.configuration
+saved=r210-script-filter script-sha256=de1e4e12879c73586de7cf6c399ce80e6f7a7bfce086818e6fd5b11fca584652
+receiver=r210-script-filter location=initial@reference:file:../kura/siblings/wires/4s/org.eclipse.kura.wire.script.tools-3.0.0-SNAPSHOT.jar component-class=org.eclipse.kura.wire.script.tools.filter.component.FilterComponent sha256=e602ebb0b90f07407296fca00838d01eb4dd88e43016ee195ec8d78c7f56bce7 engine-class=org.eclipse.kura.script.wire.WireScriptEngine sha256=68657d3c4bc9e0176a450d229dff346c1b0f1206cb48a58793428f220c14f74b wire-version=1.0.0
+filter-input=41 output=42
+saved=r210-script-conditional script-sha256=5566f295f5acb3b3023a797e42883c2dc57e01d6e213a9dd8d3bcf9b7c9c8936
+java.lang.NullPointerException
+	at java.base/java.util.Objects.requireNonNull(Objects.java:233)
+	at test.r210.ScriptObserver.verifyRuntime(ScriptObserver.java:138)
+	at test.r210.ScriptObserver.exercise(ScriptObserver.java:111)
+	at test.r210.ScriptObserver.lambda$start$0(ScriptObserver.java:57)
+	at java.base/java.lang.Thread.run(Thread.java:1583)

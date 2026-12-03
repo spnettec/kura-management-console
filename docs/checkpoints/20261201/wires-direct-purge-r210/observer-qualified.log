@@ -1,0 +1,11 @@
+phase=qualified java.main=3999
+validator=accept-valid/reject-invalid location=initial@reference:file:../kura/plugins/4s/org.eclipse.kura.script.provider-1.0.0-SNAPSHOT.jar
+confirmed fixture contribution emitter.port.count=2 for original PID
+snapshot=1796307056136 provider=org.eclipse.kura.core.configuration
+saved=r210-script-filter script-sha256=de1e4e12879c73586de7cf6c399ce80e6f7a7bfce086818e6fd5b11fca584652
+receiver=r210-script-filter location=initial@reference:file:../kura/siblings/wires/4s/org.eclipse.kura.wire.script.tools-3.0.0-SNAPSHOT.jar component-class=org.eclipse.kura.wire.script.tools.filter.component.FilterComponent sha256=e602ebb0b90f07407296fca00838d01eb4dd88e43016ee195ec8d78c7f56bce7 engine-class=org.eclipse.kura.script.wire.WireScriptEngine sha256=68657d3c4bc9e0176a450d229dff346c1b0f1206cb48a58793428f220c14f74b wire-version=1.0.0
+filter-input=41 output=42
+saved=r210-script-conditional script-sha256=5566f295f5acb3b3023a797e42883c2dc57e01d6e213a9dd8d3bcf9b7c9c8936
+receiver=r210-script-conditional location=initial@reference:file:../kura/siblings/wires/4s/org.eclipse.kura.wire.script.tools-3.0.0-SNAPSHOT.jar component-class=org.eclipse.kura.wire.script.tools.conditional.component.ConditionalComponent sha256=be87573891f383b111ae58aa8445d677e56f0a7370fec9913566e51ad6342b52 engine-class=org.eclipse.kura.script.wire.WireScriptEngine sha256=68657d3c4bc9e0176a450d229dff346c1b0f1206cb48a58793428f220c14f74b wire-version=1.0.0
+conditional-input=41 result=false
+conditional-input=42 result=true

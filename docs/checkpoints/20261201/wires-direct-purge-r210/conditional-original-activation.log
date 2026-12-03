@@ -1,0 +1,15 @@
+
+!ENTRY org.eclipse.kura.wire.script.tools 4 0 2026-12-03 14:09:53.348
+!MESSAGE bundle org.eclipse.kura.wire.script.tools:3.0.0.202612021910 (242)[org.eclipse.kura.wire.script.tools.conditional.component.ConditionalComponent(88)] : The activate method has thrown an exception
+!STACK 0
+java.lang.IndexOutOfBoundsException: Index 1 out of bounds for length 1
+	at java.base/jdk.internal.util.Preconditions.outOfBounds(Preconditions.java:100)
+	at java.base/jdk.internal.util.Preconditions.outOfBoundsCheckIndex(Preconditions.java:106)
+	at java.base/jdk.internal.util.Preconditions.checkIndex(Preconditions.java:302)
+	at java.base/java.util.Objects.checkIndex(Objects.java:385)
+	at java.base/java.util.ArrayList.get(ArrayList.java:427)
+	at java.base/java.util.Collections$UnmodifiableList.get(Collections.java:1502)
+	at org.eclipse.kura.wire.script.tools.conditional.component.ConditionalComponent.activate(ConditionalComponent.java:75)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.apache.felix.scr.impl.inject.methods.BaseMethod.invokeMethod(BaseMethod.java:257)
