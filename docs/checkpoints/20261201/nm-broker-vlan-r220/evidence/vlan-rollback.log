@@ -1,0 +1,12 @@
+source {'sourceDigest': '25f88afea91431b9f276dad79d0103120bb5c0d570f7901967d20b366c66187c', 'writeEnabled': False}
+Traceback (most recent call last):
+  File "/srv/yofc-r220/vlan-transaction.py", line 53, in <module>
+    prepared = action("prepare", proposal={"sourceDigest": digest, "confirmSeconds": 110, "changes": [{
+        "interface": "y220lan",
+        "ipv4": ip(f"192.0.2.{proposed}", 24),
+        "ipv6": ip(f"2001:db8:220::{proposed}", 64),
+    }]})
+  File "/srv/yofc-r220/vlan-transaction.py", line 27, in action
+    assert "result" in result, (name, result.get("error"))
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: ('prepare', 'UNSUPPORTED')

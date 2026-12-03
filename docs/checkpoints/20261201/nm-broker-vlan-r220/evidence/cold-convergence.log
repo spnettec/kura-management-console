@@ -1,0 +1,23 @@
+Writer 1048610:13037847
+MainPID=17405
+Id=kura.service
+ActiveState=active
+
+MainPID=13479
+Id=kura-management-agent-v2.service
+ActiveState=active
+
+MainPID=16998
+Id=NetworkManager.service
+ActiveState=active
+Uid:	993	993	993	993
+CapEff:	0000000000000400
+NoNewPrivs:	1
+Uid:	996	996	996	996
+CapEff:	0000000000000000
+NoNewPrivs:	1
+/etc/NetworkManager/system-connections/kura-y220lan-connection.nmconnection: OK
+/var/lib/kura-management-nm-writer/nm-ownership/1e842d60-693f-4bc7-a097-5c067dd406b6.lease.json: OK
+/etc/kura/network-owner-agent: OK
+/etc/kura/firewall-owner-agent: OK
+Recovery HTTPS 200

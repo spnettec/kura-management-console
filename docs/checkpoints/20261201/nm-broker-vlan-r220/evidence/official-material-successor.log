@@ -1,0 +1,39 @@
+/etc/machine-id: OK
+/etc/NetworkManager/system-connections/kura-y220lan-connection.nmconnection: OK
+/var/lib/kura-management-nm-writer/nm-ownership/1e842d60-693f-4bc7-a097-5c067dd406b6.lease.json: OK
+/etc/kura/network-owner-agent: OK
+/etc/kura/firewall-owner-agent: OK
+agent.deb: OK
+observer.deb: OK
+Source maintenance prepared 708bf2cb-427d-400b-929a-9b71ebd7ec37 UNKNOWN
+(Reading database ... 11594 files and directories currently installed.)
+Preparing to unpack ./agent.deb ...
+Unpacking kura-management-agent (0.1.0~r220.df4e8f3-1) over (0.1.0~r181.30d02f5-1) ...
+Preparing to unpack ./observer.deb ...
+Unpacking kura-management-nm-observer (0.1.0~r220.df4e8f3-1) over (0.1.0~r181.30d02f5-1) ...
+Setting up kura-management-agent (0.1.0~r220.df4e8f3-1) ...
+Original native source pair published; state and initialization retained, units remain stopped.
+Setting up kura-management-nm-observer (0.1.0~r220.df4e8f3-1) ...
+Source maintenance settled 708bf2cb-427d-400b-929a-9b71ebd7ec37 APPLIED unitStarted False
+/etc/NetworkManager/system-connections/kura-y220lan-connection.nmconnection: OK
+/var/lib/kura-management-nm-writer/nm-ownership/1e842d60-693f-4bc7-a097-5c067dd406b6.lease.json: OK
+/etc/kura/network-owner-agent: OK
+/etc/kura/firewall-owner-agent: OK
+6a945402e379e7a14a2d90e6487e9633f7364ed032d24c0af6e32c526d7be7ff  /usr/bin/yofc-management-agent
+55d18528083ba60bb3e5aaa6030e53c923133e49db1a305004ad2ecc6eb03f6b  /usr/share/kura-management-agent/java/org.eclipse.kura.management.bridge.jar
+547a54ef690cb38f4895bfd659883c32a0003addb53bd633a236daffc706b033  /opt/eclipse/kura/bin/gen_config_ini.sh
+MainPID=13856
+Id=kura.service
+ActiveState=active
+
+MainPID=13479
+Id=kura-management-agent-v2.service
+ActiveState=active
+
+MainPID=3834
+Id=NetworkManager.service
+ActiveState=active
+/etc/NetworkManager/system-connections/kura-y220lan-connection.nmconnection: OK
+/var/lib/kura-management-nm-writer/nm-ownership/1e842d60-693f-4bc7-a097-5c067dd406b6.lease.json: OK
+/etc/kura/network-owner-agent: OK
+/etc/kura/firewall-owner-agent: OK

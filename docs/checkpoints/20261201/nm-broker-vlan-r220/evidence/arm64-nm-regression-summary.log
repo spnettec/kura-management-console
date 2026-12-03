@@ -1,0 +1,10 @@
+aarch64
+cargo 1.95.0 (f2d3ce0bd 2026-03-21)
+rustc 1.95.0 (59807616e 2026-04-14)
+7e1387033e52f3debfbae51bb10f7c3d75f49a227a528a4576944dc31f787101  source-manifest.json
+    Finished `release` profile [optimized] target(s) in 3m 05s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 46s
+running 487 tests
+test nm::tests::vlan_candidate_requires_matching_topology_and_keeps_ethernet_edits_out ... ok
+test nm::tests::vlan_candidate_updates_both_ip_families_and_preserves_topology ... ok
+test result: ok. 460 passed; 0 failed; 27 ignored; 0 measured; 404 filtered out; finished in 799.83s

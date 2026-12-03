@@ -1,0 +1,27 @@
+/etc/machine-id: OK
+active
+active
+active
+GENERAL.CON-UUID:                       8310617d-99c7-4148-bbc0-86776d0ca892
+IP4.ADDRESS[1]:                         192.0.2.10/24
+IP6.ADDRESS[1]:                         fe80::6f4f:19eb:6a5e:63df/64
+IP6.ADDRESS[2]:                         2001:db8:220::10/64
+3: y220lan@y220trunk: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether e6:be:62:bc:8e:e6 brd ff:ff:ff:ff:ff:ff promiscuity 0 allmulti 0 minmtu 0 maxmtu 65535
+    vlan protocol 802.1Q id 220 <REORDER_HDR> addrgenmode none numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536
+3: y220lan    inet 192.0.2.10/24 brd 192.0.2.255 scope global noprefixroute y220lan\       valid_lft forever preferred_lft forever
+3: y220lan    inet6 2001:db8:220::10/64 scope global noprefixroute \       valid_lft forever preferred_lft forever
+Parent ifindex 2 VLAN 8310617d-99c7-4148-bbc0-86776d0ca892 peer net:[4026532977]
+PING 192.0.2.20 (192.0.2.20) from 192.0.2.10 y220lan: 56(84) bytes of data.
+802.1Q vid=220 IPv4 src=192.0.2.10 dst=192.0.2.20 icmp=8
+802.1Q vid=220 IPv4 src=192.0.2.20 dst=192.0.2.10 icmp=0
+
+--- 192.0.2.20 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1004ms
+rtt min/avg/max/mdev = 0.207/0.675/1.144/0.468 ms
+802.1Q vid=220 IPv6 src=2001:db8:220::10 dst=2001:db8:220::20 icmp=128
+802.1Q vid=220 IPv6 src=2001:db8:220::20 dst=2001:db8:220::10 icmp=129
+PING 2001:db8:220::20 (2001:db8:220::20) from 2001:db8:220::10 y220lan: 56 data bytes
+
+--- 2001:db8:220::20 ping statistics ---
+2 packets transmitted, 0 received, 100% packet loss, time 1014ms

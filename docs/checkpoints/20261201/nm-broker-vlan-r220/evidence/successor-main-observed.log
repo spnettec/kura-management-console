@@ -1,0 +1,22 @@
+active
+active
+active
+active
+Process 13856
+/usr/lib/jvm/java-21-openjdk-arm64/bin/java
+0::/system.slice/kura.service
+Uid:	993	993	993	993
+CapEff:	0000000000000400
+NoNewPrivs:	1
+Process 13479
+/usr/bin/yofc-management-agent
+0::/system.slice/kura-management-agent-v2.service
+Uid:	996	996	996	996
+CapEff:	0000000000000000
+NoNewPrivs:	1
+Actual lease 1048714:600 owner=0:0
+/run/kura-key-service/writers/lease.lock
+Main FD 9 1048714:600 owner=0:0
+6a945402e379e7a14a2d90e6487e9633f7364ed032d24c0af6e32c526d7be7ff  /proc/13479/exe
+6a945402e379e7a14a2d90e6487e9633f7364ed032d24c0af6e32c526d7be7ff  /usr/bin/yofc-management-agent
+Recovery HTTPS 200

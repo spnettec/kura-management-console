@@ -1,0 +1,51 @@
+source {'sourceDigest': '25f88afea91431b9f276dad79d0103120bb5c0d570f7901967d20b366c66187c', 'writeEnabled': False}
+prepare {'state': 'PREPARED', 'operationId': '55ffc75a-e9ac-4995-91f6-fb4334a9fa7c', 'candidateDigest': '7ab671181ec3b4c817a91b0505640766742ab48a85be8ceffc9ad89bfb3a305a', 'writeEnabled': True}
+apply {'state': 'WAIT_CONFIRM', 'operationId': '55ffc75a-e9ac-4995-91f6-fb4334a9fa7c'}
+Checkpoint view ao 1 "/org/freedesktop/NetworkManager/Checkpoint/1"
+/etc/machine-id: OK
+active
+active
+active
+GENERAL.CON-UUID:                       8310617d-99c7-4148-bbc0-86776d0ca892
+IP4.ADDRESS[1]:                         192.0.2.12/24
+IP6.ADDRESS[1]:                         fe80::6f4f:19eb:6a5e:63df/64
+IP6.ADDRESS[2]:                         2001:db8:220::12/64
+3: y220lan@y220trunk: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether e6:be:62:bc:8e:e6 brd ff:ff:ff:ff:ff:ff promiscuity 0 allmulti 0 minmtu 0 maxmtu 65535
+    vlan protocol 802.1Q id 220 <REORDER_HDR> addrgenmode none numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536
+3: y220lan    inet 192.0.2.12/24 brd 192.0.2.255 scope global noprefixroute y220lan\       valid_lft forever preferred_lft forever
+3: y220lan    inet6 2001:db8:220::12/64 scope global noprefixroute \       valid_lft forever preferred_lft forever
+Parent ifindex 2 VLAN 8310617d-99c7-4148-bbc0-86776d0ca892 peer net:[4026532977]
+802.1Q vid=220 IPv4 request src=192.0.2.12 dst=192.0.2.20
+802.1Q vid=220 IPv4 response src=192.0.2.20 dst=192.0.2.12
+server IPv4 source=192.0.2.12 sha256=9496ed670aa073f9db499a249d9282bea1cca796ff52586c81b24254d20c39ad
+client IPv4 source=192.0.2.20 sha256=9496ed670aa073f9db499a249d9282bea1cca796ff52586c81b24254d20c39ad
+802.1Q vid=220 IPv6 request src=2001:db8:220::12 dst=2001:db8:220::20
+802.1Q vid=220 IPv6 response src=2001:db8:220::20 dst=2001:db8:220::12
+server IPv6 source=2001:db8:220::12 sha256=65ba034b879bac2a2583bd80f1ec61c116dfebaf6ff4390e9f824f732931ba11
+client IPv6 source=2001:db8:220::20 sha256=65ba034b879bac2a2583bd80f1ec61c116dfebaf6ff4390e9f824f732931ba11
+rollback {'state': 'ROLLED_BACK', 'operationId': '55ffc75a-e9ac-4995-91f6-fb4334a9fa7c'}
+Checkpoint view ao 0
+/etc/machine-id: OK
+active
+active
+active
+GENERAL.CON-UUID:                       8310617d-99c7-4148-bbc0-86776d0ca892
+IP4.ADDRESS[1]:                         192.0.2.10/24
+IP6.ADDRESS[1]:                         fe80::6f4f:19eb:6a5e:63df/64
+IP6.ADDRESS[2]:                         2001:db8:220::10/64
+3: y220lan@y220trunk: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether e6:be:62:bc:8e:e6 brd ff:ff:ff:ff:ff:ff promiscuity 0 allmulti 0 minmtu 0 maxmtu 65535
+    vlan protocol 802.1Q id 220 <REORDER_HDR> addrgenmode none numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536
+3: y220lan    inet 192.0.2.10/24 brd 192.0.2.255 scope global noprefixroute y220lan\       valid_lft forever preferred_lft forever
+3: y220lan    inet6 2001:db8:220::10/64 scope global noprefixroute \       valid_lft forever preferred_lft forever
+Parent ifindex 2 VLAN 8310617d-99c7-4148-bbc0-86776d0ca892 peer net:[4026532977]
+802.1Q vid=220 IPv4 request src=192.0.2.10 dst=192.0.2.20
+server IPv4 source=192.0.2.10 sha256=05ec0ec895b1ce82e21809e2caf126641325aad74c94ee0a76ba6ce5549582d8
+client IPv4 source=192.0.2.20 sha256=05ec0ec895b1ce82e21809e2caf126641325aad74c94ee0a76ba6ce5549582d8
+802.1Q vid=220 IPv4 response src=192.0.2.20 dst=192.0.2.10
+802.1Q vid=220 IPv6 request src=2001:db8:220::10 dst=2001:db8:220::20
+server IPv6 source=2001:db8:220::10 sha256=b333ba84594e7f7505301461aca7886cab4593493d57f681da8fbec9d01f28ba
+client IPv6 source=2001:db8:220::20 sha256=b333ba84594e7f7505301461aca7886cab4593493d57f681da8fbec9d01f28ba
+802.1Q vid=220 IPv6 response src=2001:db8:220::20 dst=2001:db8:220::10
+archive {}

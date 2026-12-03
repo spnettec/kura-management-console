@@ -1,0 +1,94 @@
+fe80::6091:d2ff:fe7b:414d lladdr 62:91:d2:7b:41:4d REACHABLE
+2001:db8:220::20 lladdr 62:91:d2:7b:41:4d REACHABLE
+fe80::6f4f:19eb:6a5e:63df lladdr e6:be:62:bc:8e:e6 REACHABLE
+2001:db8:220::10 lladdr e6:be:62:bc:8e:e6 REACHABLE
+2001:db8:220::20 dev y220lan proto kernel src 2001:db8:220::10 metric 400 pref medium
+3: y220lan@y220trunk: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether e6:be:62:bc:8e:e6 brd ff:ff:ff:ff:ff:ff
+    RX:  bytes packets errors dropped  missed   mcast
+           824      12      0       0       0       2
+    TX:  bytes packets errors dropped carrier collsns
+          1818      23      0       0       0       0
+net.ipv6.conf.y220lan.disable_ipv6 = 0
+Ip6InReceives                   	8
+Ip6InHdrErrors                  	0
+Ip6InNoRoutes                   	0
+Ip6InAddrErrors                 	0
+Ip6InDiscards                   	0
+Icmp6InErrors                   	0
+Icmp6InEchoReplies              	0
+[0:0] -A output-kura -m rt --rt-type 0 -j DROP
+[0:0] -A prerouting-kura -m conntrack --ctstate INVALID -j DROP
+[0:0] -A prerouting-kura -p tcp -m conntrack --ctstate NEW -m tcp ! --tcp-flags FIN,SYN,RST,ACK SYN -j DROP
+[0:0] -A prerouting-kura -p tcp -m conntrack --ctstate NEW -m tcpmss ! --mss 536:65535 -j DROP
+[0:0] -A prerouting-kura -p tcp -m tcp --tcp-flags FIN,SYN FIN,SYN -j DROP
+[0:0] -A prerouting-kura -p tcp -m tcp --tcp-flags SYN,RST SYN,RST -j DROP
+[0:0] -A prerouting-kura -p tcp -m tcp --tcp-flags FIN,RST FIN,RST -j DROP
+[0:0] -A prerouting-kura -p tcp -m tcp --tcp-flags FIN,ACK FIN -j DROP
+[0:0] -A prerouting-kura -p tcp -m tcp --tcp-flags ACK,URG URG -j DROP
+[0:0] -A prerouting-kura -p tcp -m tcp --tcp-flags FIN,ACK FIN -j DROP
+[0:0] -A prerouting-kura -p tcp -m tcp --tcp-flags PSH,ACK PSH -j DROP
+[0:0] -A prerouting-kura -p tcp -m tcp --tcp-flags FIN,SYN,RST,PSH,ACK,URG FIN,SYN,RST,PSH,ACK,URG -j DROP
+[0:0] -A prerouting-kura -p tcp -m tcp --tcp-flags FIN,SYN,RST,PSH,ACK,URG NONE -j DROP
+[0:0] -A prerouting-kura -p tcp -m tcp --tcp-flags FIN,SYN,RST,PSH,ACK,URG FIN,PSH,URG -j DROP
+[0:0] -A prerouting-kura -p tcp -m tcp --tcp-flags FIN,SYN,RST,PSH,ACK,URG FIN,SYN,PSH,URG -j DROP
+[0:0] -A prerouting-kura -p tcp -m tcp --tcp-flags FIN,SYN,RST,PSH,ACK,URG FIN,SYN,RST,ACK,URG -j DROP
+[0:0] -A prerouting-kura -p ipv6-icmp -m icmp6 --icmpv6-type 128 -j DROP
+[0:0] -A prerouting-kura -p ipv6-icmp -m icmp6 --icmpv6-type 129 -j DROP
+[0:0] -A prerouting-kura -m ipv6header --header ipv6-opts --soft -j DROP
+[0:0] -A prerouting-kura -m ipv6header --header hop-by-hop --soft -j DROP
+[0:0] -A prerouting-kura -m ipv6header --header ipv6-route --soft -j DROP
+[0:0] -A prerouting-kura -m ipv6header --header ipv6-frag --soft -j DROP
+[0:0] -A prerouting-kura -m ipv6header --header ah --soft -j DROP
+[0:0] -A prerouting-kura -m ipv6header --header esp --soft -j DROP
+[0:0] -A prerouting-kura -m ipv6header --header ipv6-nonxt --soft -j DROP
+[0:0] -A prerouting-kura -m rt --rt-type 0 -j DROP
+:INPUT DROP [0:0]
+:FORWARD DROP [0:0]
+[36:3600] -A INPUT -i lo -m comment --comment r220-test-local -j ACCEPT
+[0:0] -A input-kura -i lo -j ACCEPT
+[0:0] -A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 129 -j ACCEPT
+PING 2001:db8:220::20 (2001:db8:220::20) from 2001:db8:220::10 : 56 data bytes
+
+--- 2001:db8:220::20 ping statistics ---
+2 packets transmitted, 0 received, 100% packet loss, time 1055ms
+
+IPv6 at source address exit 1
+Ip6InReceives                   	10
+Ip6InHdrErrors                  	0
+Ip6InNoRoutes                   	0
+Ip6InAddrErrors                 	0
+Ip6InDiscards                   	0
+Icmp6InErrors                   	0
+Icmp6InEchoReplies              	0
+[0:0] -A output-kura -m rt --rt-type 0 -j DROP
+[0:0] -A prerouting-kura -m conntrack --ctstate INVALID -j DROP
+[0:0] -A prerouting-kura -p tcp -m conntrack --ctstate NEW -m tcp ! --tcp-flags FIN,SYN,RST,ACK SYN -j DROP
+[0:0] -A prerouting-kura -p tcp -m conntrack --ctstate NEW -m tcpmss ! --mss 536:65535 -j DROP
+[0:0] -A prerouting-kura -p tcp -m tcp --tcp-flags FIN,SYN FIN,SYN -j DROP
+[0:0] -A prerouting-kura -p tcp -m tcp --tcp-flags SYN,RST SYN,RST -j DROP
+[0:0] -A prerouting-kura -p tcp -m tcp --tcp-flags FIN,RST FIN,RST -j DROP
+[0:0] -A prerouting-kura -p tcp -m tcp --tcp-flags FIN,ACK FIN -j DROP
+[0:0] -A prerouting-kura -p tcp -m tcp --tcp-flags ACK,URG URG -j DROP
+[0:0] -A prerouting-kura -p tcp -m tcp --tcp-flags FIN,ACK FIN -j DROP
+[0:0] -A prerouting-kura -p tcp -m tcp --tcp-flags PSH,ACK PSH -j DROP
+[0:0] -A prerouting-kura -p tcp -m tcp --tcp-flags FIN,SYN,RST,PSH,ACK,URG FIN,SYN,RST,PSH,ACK,URG -j DROP
+[0:0] -A prerouting-kura -p tcp -m tcp --tcp-flags FIN,SYN,RST,PSH,ACK,URG NONE -j DROP
+[0:0] -A prerouting-kura -p tcp -m tcp --tcp-flags FIN,SYN,RST,PSH,ACK,URG FIN,PSH,URG -j DROP
+[0:0] -A prerouting-kura -p tcp -m tcp --tcp-flags FIN,SYN,RST,PSH,ACK,URG FIN,SYN,PSH,URG -j DROP
+[0:0] -A prerouting-kura -p tcp -m tcp --tcp-flags FIN,SYN,RST,PSH,ACK,URG FIN,SYN,RST,ACK,URG -j DROP
+[0:0] -A prerouting-kura -p ipv6-icmp -m icmp6 --icmpv6-type 128 -j DROP
+[0:0] -A prerouting-kura -p ipv6-icmp -m icmp6 --icmpv6-type 129 -j DROP
+[0:0] -A prerouting-kura -m ipv6header --header ipv6-opts --soft -j DROP
+[0:0] -A prerouting-kura -m ipv6header --header hop-by-hop --soft -j DROP
+[0:0] -A prerouting-kura -m ipv6header --header ipv6-route --soft -j DROP
+[0:0] -A prerouting-kura -m ipv6header --header ipv6-frag --soft -j DROP
+[0:0] -A prerouting-kura -m ipv6header --header ah --soft -j DROP
+[0:0] -A prerouting-kura -m ipv6header --header esp --soft -j DROP
+[0:0] -A prerouting-kura -m ipv6header --header ipv6-nonxt --soft -j DROP
+[0:0] -A prerouting-kura -m rt --rt-type 0 -j DROP
+:INPUT DROP [0:0]
+:FORWARD DROP [0:0]
+[36:3600] -A INPUT -i lo -m comment --comment r220-test-local -j ACCEPT
+[0:0] -A input-kura -i lo -j ACCEPT
+[0:0] -A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 129 -j ACCEPT
