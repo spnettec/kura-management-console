@@ -1,3 +1,7 @@
+## 2026-12-03 R200 已配置中心的 TLS 激活回执门禁与同 Root 原号恢复
+
+父项 #7，关联 #8、#12。当前正式 ARM64 镜像在独占 Root 验证活跃后继证书完好时，两类激活回执故障均保留 READY。首次打开的 Chrome 读回同一个 UNKNOWN 原号，正式维护检查退出 1。原回执按同 Root 原 inode 归位并冷启后，原号 APPLIED 且解除维护门禁，HTTPS、gRPC、PostgreSQL 和原 CSR 连续。R190/R21 原现场保持，R200 正常关机。完整 3/12。[R200 正式回执](../20261201/console-tls-receipt-r200/README.md)
+
 ## 2026-12-03 R199 双侧历史同时满额与原号围栏
 
 父项 #7，关联 #1、#12。现行正式 Core/GWT 在独立 ARM64 场景核证 GWT 独立未派发历史 64 条和实际 Root 签名预约 256 条同时耗尽。新备份的原号为 UNKNOWN，无 Root 预约和业务。签名归档一条 Root 预约后，独立生成代新号得到 NOT_ADMITTED，GWT 历史仍 64 条，Root 活动预约 256→255→256。Main 同 Root 重启后原备份仍 UNKNOWN、独立号和原归档可读。R199 正常关机，旧场景均保留。完整 3/12。[R199 实装回执](../20261201/dual-history-capacity-r199/README.md)
