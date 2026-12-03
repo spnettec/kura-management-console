@@ -1,0 +1,99 @@
+2026-12-03T12:03:06,132 [pool-14-thread-1] ERROR e.d.ABPlcDriver - AB PLC read error
+etherip.util.CodedcException: Received status 0x00000008 (<unknown>)
+
+	at etherip.protocol.Encapsulation.decode(Encapsulation.java:112)
+	at etherip.protocol.TcpConnection.read(TcpConnection.java:99)
+	at etherip.protocol.Connection.execute(Connection.java:135)
+	at etherip.EtherNetIP.readTag(EtherNetIP.java:470)
+	at etherip.EtherNetIP.readTag(EtherNetIP.java:443)
+	at etherip.driver.ABPlcDriver.readSingle(ABPlcDriver.java:244)
+	at etherip.driver.ABPlcDriver.read(ABPlcDriver.java:193)
+	at etherip.driver.ABPlcDriver$ABPlcPreparedRead.execute(ABPlcDriver.java:430)
+	at org.eclipse.kura.asset.provider.BaseAsset.lambda$readAllChannels$3(BaseAsset.java:390)
+	at org.eclipse.kura.asset.provider.BaseAssetExecutor.lambda$runIO$0(BaseAssetExecutor.java:53)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-12-03T12:03:06,132 [pool-14-thread-1] INFO  e.d.ABPlcDriver - configuration changed, disconnecting...
+2026-12-03T12:03:06,132 [pool-14-thread-1] INFO  e.d.ABPlcDriver - configuration changed, disconnecting...Done
+2026-12-03T12:03:06,132 [pool-14-thread-1] INFO  e.p.Connection - Connecting to 127.0.0.1:44819
+2026-12-03T12:03:06,196 [pool-14-thread-1] ERROR e.d.ABPlcDriver - AB PLC read error
+etherip.util.CodedcException: Received status 0x00000008 (<unknown>)
+
+	at etherip.protocol.Encapsulation.decode(Encapsulation.java:112)
+	at etherip.protocol.TcpConnection.read(TcpConnection.java:99)
+	at etherip.protocol.Connection.execute(Connection.java:135)
+	at etherip.EtherNetIP.readTag(EtherNetIP.java:470)
+	at etherip.EtherNetIP.readTag(EtherNetIP.java:443)
+	at etherip.driver.ABPlcDriver.readSingle(ABPlcDriver.java:244)
+	at etherip.driver.ABPlcDriver.read(ABPlcDriver.java:193)
+	at etherip.driver.ABPlcDriver$ABPlcPreparedRead.execute(ABPlcDriver.java:430)
+	at org.eclipse.kura.asset.provider.BaseAsset.lambda$readAllChannels$3(BaseAsset.java:390)
+	at org.eclipse.kura.asset.provider.BaseAssetExecutor.lambda$runIO$0(BaseAssetExecutor.java:53)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-12-03T12:03:06,197 [pool-14-thread-1] INFO  e.d.ABPlcDriver - configuration changed, disconnecting...
+2026-12-03T12:03:06,197 [pool-14-thread-1] INFO  e.d.ABPlcDriver - configuration changed, disconnecting...Done
+2026-12-03T12:03:06,197 [pool-14-thread-1] INFO  e.p.Connection - Connecting to 127.0.0.1:44819
+2026-12-03T12:03:47,368 [qtp1068884983-178] INFO  o.a.f.http - gwtLoginInfoService: Trying /www/login/67002D9D7AE6F572022FFD243F4FF64A.gwt.rpc
+2026-12-03T12:03:47,520 [qtp1068884983-143] INFO  o.a.f.http - gwtPasswordAuthenticationService: Trying /www/login/3BFF7CCD6576D03CD461B083FA66C6F3.gwt.rpc
+2026-12-03T12:03:47,710 [qtp1068884983-210] INFO  o.a.f.http - xsrfDenaliServlet: Trying /www/denali/C4B854B7238B3EA217FC8866316BBBE0.gwt.rpc
+2026-12-03T12:03:47,723 [qtp1068884983-183] INFO  o.a.f.http - denaliSessionService: Trying /www/denali/E4349E8C380C20071FC7E33340C77DE0.gwt.rpc
+2026-12-03T12:03:47,731 [qtp1068884983-139] INFO  o.a.f.http - deviceService: Trying /www/denali/0CF5FDFC44E089C971EAA6B056F70E6C.gwt.rpc
+2026-12-03T12:03:47,735 [qtp1068884983-141] INFO  o.a.f.http - securityService: Trying /www/denali/7C9E050568CC11B8470379AE1DED139B.gwt.rpc
+2026-12-03T12:03:47,743 [qtp1068884983-180] INFO  o.a.f.http - eventService: Trying /www/denali/4441F1D8E6F0BF356378969A22D4A213.gwt.rpc
+--
+2026-12-03T12:04:08,421 [pool-14-thread-1] ERROR e.d.ABPlcDriver - AB PLC read error
+etherip.data.CipException: Status: 0x05 [Path destination unknown, The path is referencing an object class, instance or structure element that is not known or is not contained in the processing node. Path processing shall stop when a path destination unknown error is encountered.] - Extended: 0x00 
+	at etherip.protocol.MessageRouterProtocol.decode(MessageRouterProtocol.java:108)
+	at etherip.protocol.CIPMultiRequestProtocol.decode(CIPMultiRequestProtocol.java:83)
+	at etherip.protocol.MessageRouterProtocol.decode(MessageRouterProtocol.java:120)
+	at etherip.protocol.UnconnectedSendProtocol.decode(UnconnectedSendProtocol.java:88)
+	at etherip.protocol.SendRRDataProtocol.decode(SendRRDataProtocol.java:92)
+	at etherip.protocol.Encapsulation.decode(Encapsulation.java:118)
+	at etherip.protocol.TcpConnection.read(TcpConnection.java:99)
+	at etherip.protocol.Connection.execute(Connection.java:135)
+	at etherip.EtherNetIP.executeMultiMessages(EtherNetIP.java:631)
+	at etherip.EtherNetIP.sendMultiMessages(EtherNetIP.java:608)
+	at etherip.EtherNetIP.readTags(EtherNetIP.java:569)
+	at etherip.driver.ABPlcDriver.readMuti(ABPlcDriver.java:288)
+	at etherip.driver.ABPlcDriver.read(ABPlcDriver.java:195)
+	at etherip.driver.ABPlcDriver$ABPlcPreparedRead.execute(ABPlcDriver.java:430)
+	at org.eclipse.kura.asset.provider.BaseAsset.lambda$readAllChannels$3(BaseAsset.java:390)
+	at org.eclipse.kura.asset.provider.BaseAssetExecutor.lambda$runIO$0(BaseAssetExecutor.java:53)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-12-03T12:04:19,332 [qtp1068884983-210] INFO  o.a.f.http - gwtLoginInfoService: Trying /www/login/67002D9D7AE6F572022FFD243F4FF64A.gwt.rpc
+2026-12-03T12:04:19,425 [qtp1068884983-184] INFO  o.a.f.http - gwtPasswordAuthenticationService: Trying /www/login/3BFF7CCD6576D03CD461B083FA66C6F3.gwt.rpc
+2026-12-03T12:04:19,634 [qtp1068884983-180] INFO  o.a.f.http - xsrfDenaliServlet: Trying /www/denali/C4B854B7238B3EA217FC8866316BBBE0.gwt.rpc
+2026-12-03T12:04:19,637 [qtp1068884983-210] INFO  o.a.f.http - denaliSessionService: Trying /www/denali/E4349E8C380C20071FC7E33340C77DE0.gwt.rpc
+2026-12-03T12:04:19,642 [qtp1068884983-178] INFO  o.a.f.http - deviceService: Trying /www/denali/0CF5FDFC44E089C971EAA6B056F70E6C.gwt.rpc
+--
+2026-12-03T12:10:57,734 [pool-14-thread-1] ERROR e.d.ABPlcDriver - AB PLC read error
+etherip.data.CipException: Status: 0x05 [Path destination unknown, The path is referencing an object class, instance or structure element that is not known or is not contained in the processing node. Path processing shall stop when a path destination unknown error is encountered.] - Extended: 0x00 
+	at etherip.protocol.MessageRouterProtocol.decode(MessageRouterProtocol.java:108)
+	at etherip.protocol.CIPMultiRequestProtocol.decode(CIPMultiRequestProtocol.java:83)
+	at etherip.protocol.MessageRouterProtocol.decode(MessageRouterProtocol.java:120)
+	at etherip.protocol.UnconnectedSendProtocol.decode(UnconnectedSendProtocol.java:88)
+	at etherip.protocol.SendRRDataProtocol.decode(SendRRDataProtocol.java:92)
+	at etherip.protocol.Encapsulation.decode(Encapsulation.java:118)
+	at etherip.protocol.TcpConnection.read(TcpConnection.java:99)
+	at etherip.protocol.Connection.execute(Connection.java:135)
+	at etherip.EtherNetIP.executeMultiMessages(EtherNetIP.java:631)
+	at etherip.EtherNetIP.sendMultiMessages(EtherNetIP.java:608)
+	at etherip.EtherNetIP.readTags(EtherNetIP.java:569)
+	at etherip.driver.ABPlcDriver.readMuti(ABPlcDriver.java:288)
+	at etherip.driver.ABPlcDriver.read(ABPlcDriver.java:195)
+	at etherip.driver.ABPlcDriver$ABPlcPreparedRead.execute(ABPlcDriver.java:430)
+	at org.eclipse.kura.asset.provider.BaseAsset.lambda$readAllChannels$3(BaseAsset.java:390)
+	at org.eclipse.kura.asset.provider.BaseAssetExecutor.lambda$runIO$0(BaseAssetExecutor.java:53)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-12-03T12:13:12,110 [Framework stop - Equinox Container: a28b3e86-e03b-43be-b0e5-3dc3cbc22d8d] INFO  o.e.k.w.Console - deactivate...
+2026-12-03T12:13:12,110 [Framework stop - Equinox Container: a28b3e86-e03b-43be-b0e5-3dc3cbc22d8d] INFO  o.e.k.w.s.s.WiresBlinkServlet - stopping WiresBlinkServlet...
+2026-12-03T12:13:12,110 [Framework stop - Equinox Container: a28b3e86-e03b-43be-b0e5-3dc3cbc22d8d] INFO  o.e.k.w.s.s.WiresBlinkServlet - stopping WiresBlinkServlet...done
+2026-12-03T12:13:12,110 [Framework stop - Equinox Container: a28b3e86-e03b-43be-b0e5-3dc3cbc22d8d] INFO  o.e.k.w.s.GwtEventServiceImpl - stopping GwtEventService...
+2026-12-03T12:13:12,110 [Framework stop - Equinox Container: a28b3e86-e03b-43be-b0e5-3dc3cbc22d8d] INFO  o.e.k.w.s.GwtEventServiceImpl - stopping GwtEventService...done

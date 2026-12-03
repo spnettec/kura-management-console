@@ -1,0 +1,70 @@
+kura-clock-broker.socket: Deactivated successfully.
+[[0;32m  OK  [0m] Closed [0;1;39mkura-clock-broker.socket[0m - YOFC Kura typed wall-clock socket.
+kura-clock-chrony-config.socket: Deactivated successfully.
+[[0;32m  OK  [0m] Closed [0;1;39mkura-clock-chrony-config.so…[0mpaired Chrony configuration socket.
+kura-clock-chrony-step.socket: Deactivated successfully.
+[[0;32m  OK  [0m] Closed [0;1;39mkura-clock-chrony-step.sock…[0mYOFC Kura typed Chrony step socket.
+kura-clock-rtc-devices.socket: Deactivated successfully.
+[[0;32m  OK  [0m] Closed [0;1;39mkura-clock-rtc-devices.sock…[0mC Kura RTC device admission socket.
+kura-filemove.socket: Deactivated successfully.
+[[0;32m  OK  [0m] Closed [0;1;39mkura-filemove.socket[0m - YOFC Kura protected FileMove socket.
+kura-key-service.socket: Deactivated successfully.
+[[0;32m  OK  [0m] Closed [0;1;39mkura-key-service.socket[0m - Kura gateway key management socket.
+kura-management-agent-enrollment.socket: Deactivated successfully.
+[[0;32m  OK  [0m] Closed [0;1;39mkura-management-agent-enrol…[0m relay for the non-Root Kura agent.
+kura-management-enrollment-reader.socket: Deactivated successfully.
+[[0;32m  OK  [0m] Closed [0;1;39mkura-management-enrollment-…[0midentity stage descriptor endpoint.
+kura-reboot-broker.socket: Deactivated successfully.
+[[0;32m  OK  [0m] Closed [0;1;39mkura-reboot-broker.socket[0m - YOFC Kura typed host reboot socket.
+sshd-unix-local.socket: Deactivated successfully.
+[[0;32m  OK  [0m] Closed [0;1;39msshd-unix-local.socket[0m - Op…temd-ssh-generator, AF_UNIX Local).
+systemd-hostnamed.socket: Deactivated successfully.
+[[0;32m  OK  [0m] Closed [0;1;39msystemd-hostnamed.socket[0m - Hostname Service Socket.
+[[0;32m  OK  [0m] Stopped target [0;1;39msysinit.target[0m - System Initialization.
+         Stopping [0;1;39msystemd-binfmt.service[0m - Set Up Additional Binary Formats...
+systemd-sysctl.service: Deactivated successfully.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
+systemd-modules-load.service: Deactivated successfully.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules.
+systemd-tmpfiles-setup.service: Deactivated successfully.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tmpfiles-setup.ser…[0mreate System Files and Directories.
+systemd-binfmt.service: Deactivated successfully.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-binfmt.service[0m - Set Up Additional Binary Formats.
+proc-sys-fs-binfmt_misc.automount: Deactivated successfully.
+[[0;32m  OK  [0m] Unset automount [0;1;39mproc-sys-fs-binfmt…[0mormats File System Automount Point.
+[[0;32m  OK  [0m] Stopped target [0;1;39mlocal-fs.target[0m - Local File Systems.
+         Unmounting [0;1;39metc-hostname.mount[0m - /etc/hostname...
+         Unmounting [0;1;39metc-hosts.mount[0m - /etc/hosts...
+         Unmounting [0;1;39metc-resolv.conf.mount[0m - /etc/resolv.conf...
+         Unmounting [0;1;39mrun-lock.mount[0m - Legacy Locks Directory /run/lock...
+         Unmounting [0;1;39mtmp.mount[0m - Temporary Directory /tmp...
+proc-sys-fs-binfmt_misc.mount: Deactivated successfully.
+etc-hostname.mount: Deactivated successfully.
+[[0;32m  OK  [0m] Unmounted [0;1;39metc-hostname.mount[0m - /etc/hostname.
+etc-hosts.mount: Deactivated successfully.
+[[0;32m  OK  [0m] Unmounted [0;1;39metc-hosts.mount[0m - /etc/hosts.
+etc-resolv.conf.mount: Deactivated successfully.
+[[0;32m  OK  [0m] Unmounted [0;1;39metc-resolv.conf.mount[0m - /etc/resolv.conf.
+run-lock.mount: Deactivated successfully.
+[[0;32m  OK  [0m] Unmounted [0;1;39mrun-lock.mount[0m - Legacy Locks Directory /run/lock.
+[[0;32m  OK  [0m] Stopped target [0;1;39mlocal-fs-pre.target[0m…Preparation for Local File Systems.
+systemd-remount-fs.service: Deactivated successfully.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-remount-fs.service[0m…mount Root and Kernel File Systems.
+systemd-tmpfiles-setup-dev.service: Deactivated successfully.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tmpfiles-setup-dev…[0mCreate Static Device Nodes in /dev.
+systemd-tmpfiles-setup-dev-early.service: Deactivated successfully.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tmpfiles-setup-dev…[0mic Device Nodes in /dev gracefully.
+tmp.mount: Deactivated successfully.
+[[0;32m  OK  [0m] Unmounted [0;1;39mtmp.mount[0m - Temporary Directory /tmp.
+[[0;32m  OK  [0m] Stopped target [0;1;39mswap.target[0m - Swaps.
+[[0;32m  OK  [0m] Reached target [0;1;39mshutdown.target[0m - System Shutdown.
+[[0;32m  OK  [0m] Reached target [0;1;39mumount.target[0m - Unmount All Filesystems.
+[[0;32m  OK  [0m] Reached target [0;1;39mfinal.target[0m - Late Shutdown Services.
+systemd-poweroff.service: Deactivated successfully.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-poweroff.service[0m - System Power Off.
+[[0;32m  OK  [0m] Reached target [0;1;39mpoweroff.target[0m - System Power Off.
+[0;1;39mShutting down.[0m
+Sending SIGTERM to remaining processes...
+Sending SIGKILL to remaining processes...
+All filesystems, swaps, loop devices, MD devices and DM devices detached.
+Powering off.

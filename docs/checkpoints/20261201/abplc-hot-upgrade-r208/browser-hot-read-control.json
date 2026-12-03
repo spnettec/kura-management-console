@@ -1,0 +1,27 @@
+{
+  "mode": "hot-read-control",
+  "requests": [
+    {
+      "operationIds": [],
+      "route": "assetservices",
+      "method": "getDriverAndAssetInfo",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    },
+    {
+      "operationIds": [],
+      "route": "assetservices",
+      "method": "readAllChannels",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    }
+  ],
+  "actions": [],
+  "readStatus": 200,
+  "errorModal": "×\nChannel operation failed\norg.eclipse.kura.driver.Driver$ConnectionException: etherip.data.CipException: Status: 0x05 [Path destination unknown, The path is referencing an object class, instance or structure element that is not known or is not contained in the processing node. Path processing shall stop when a path destination unknown error is encountered.] - Extended: 0x00",
+  "pass": true
+}

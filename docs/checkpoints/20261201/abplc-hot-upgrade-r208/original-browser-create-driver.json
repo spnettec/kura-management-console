@@ -1,0 +1,201 @@
+{
+  "mode": "create-driver",
+  "requests": [
+    {
+      "operationIds": [],
+      "route": "assetservices",
+      "method": "getDriverAndAssetInfo",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    },
+    {
+      "operationIds": [
+        "op-58e45312-5a83-48c1-8dd7-45e3105f1108"
+      ],
+      "route": "assetservices",
+      "method": "createDriverOrAssetConfigurationRecorded",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    },
+    {
+      "operationIds": [],
+      "route": "assetservices",
+      "method": "getDriverAndAssetInfo",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    }
+  ],
+  "actions": [
+    "create-driver-r208-ab-ea25d5854d"
+  ],
+  "driverFactories": [
+    [
+      "--- Select Component Factory---",
+      "--- Select Component Factory---"
+    ],
+    [
+      "etherip.driver.ABPlcDriver",
+      "AB PLC Driver"
+    ]
+  ],
+  "groups": [
+    {
+      "labels": [],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "value": "",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "labels": [
+        {
+          "text": "Host IP",
+          "title": "hostIp"
+        }
+      ],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "value": "localhost",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "labels": [
+        {
+          "text": "port",
+          "title": "port"
+        }
+      ],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "value": "44818",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "labels": [
+        {
+          "text": "slot",
+          "title": "slot"
+        }
+      ],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "value": "0",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "labels": [
+        {
+          "text": "Timeout",
+          "title": "timeout"
+        }
+      ],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "value": "2000",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "labels": [
+        {
+          "text": "One by One Read",
+          "title": "readSingle"
+        },
+        {
+          "text": "true",
+          "title": ""
+        },
+        {
+          "text": "false",
+          "title": ""
+        }
+      ],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "type": "radio",
+          "value": "true",
+          "checked": false
+        },
+        {
+          "tag": "INPUT",
+          "type": "radio",
+          "value": "false",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "labels": [
+        {
+          "text": "One by One Write",
+          "title": "writeSingle"
+        },
+        {
+          "text": "true",
+          "title": ""
+        },
+        {
+          "text": "false",
+          "title": ""
+        }
+      ],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "type": "radio",
+          "value": "true",
+          "checked": false
+        },
+        {
+          "tag": "INPUT",
+          "type": "radio",
+          "value": "false",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "labels": [
+        {
+          "text": "max Request Items",
+          "title": "maxRequestItems"
+        }
+      ],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "value": "30",
+          "checked": false
+        }
+      ]
+    }
+  ],
+  "pass": true
+}

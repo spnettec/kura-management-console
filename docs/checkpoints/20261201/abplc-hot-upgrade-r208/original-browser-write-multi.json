@@ -1,0 +1,83 @@
+{
+  "mode": "write-multi",
+  "requests": [
+    {
+      "operationIds": [],
+      "route": "assetservices",
+      "method": "getDriverAndAssetInfo",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    },
+    {
+      "operationIds": [],
+      "route": "assetservices",
+      "method": "write",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    }
+  ],
+  "actions": [
+    "write-multi-original-asset"
+  ],
+  "rows": [
+    {
+      "text": "Service PIDTypeFactory PID",
+      "fields": []
+    },
+    {
+      "text": "R208 AB PLCDriverAB PLC Driver",
+      "fields": []
+    },
+    {
+      "text": "-> R208 CIP AssetAssetR208 AB PLC",
+      "fields": []
+    },
+    {
+      "text": "namename descriptiontypevalue typestatusValue",
+      "fields": []
+    },
+    {
+      "text": "counter208READ_WRITELONGSuccess",
+      "fields": [
+        {
+          "type": "text",
+          "value": "20811",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "text": "enabled208READ_WRITEBOOLEANSuccess",
+      "fields": [
+        {
+          "type": "text",
+          "value": "false",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "text": "original208READLONGSuccess208000",
+      "fields": []
+    },
+    {
+      "text": "ratio208READ_WRITEFLOATSuccess",
+      "fields": [
+        {
+          "type": "text",
+          "value": "208.5",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "text": "1-4 of 4",
+      "fields": []
+    }
+  ],
+  "pass": true
+}

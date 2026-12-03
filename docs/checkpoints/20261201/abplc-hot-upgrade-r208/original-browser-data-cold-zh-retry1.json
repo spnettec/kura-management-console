@@ -1,0 +1,72 @@
+{
+  "mode": "data-cold-zh",
+  "requests": [
+    {
+      "operationIds": [],
+      "route": "assetservices",
+      "method": "getDriverAndAssetInfo",
+      "status": 200,
+      "outcome": "OK",
+      "conflict": false,
+      "unknown": false
+    }
+  ],
+  "actions": [],
+  "rows": [
+    {
+      "text": "服务 PID类型工厂 PID",
+      "fields": []
+    },
+    {
+      "text": "R208 AB PLC驱动AB PLC 驱动",
+      "fields": []
+    },
+    {
+      "text": "-> R208 CIP Asset设备R208 AB PLC",
+      "fields": []
+    },
+    {
+      "text": "名称描述类型值类型状态值",
+      "fields": []
+    },
+    {
+      "text": "counter208READ_WRITELONGSuccess",
+      "fields": [
+        {
+          "type": "text",
+          "value": "20811",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "text": "enabled208READ_WRITEBOOLEANSuccess",
+      "fields": [
+        {
+          "type": "text",
+          "value": "false",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "text": "original208READLONGSuccess208000",
+      "fields": []
+    },
+    {
+      "text": "ratio208READ_WRITEFLOATSuccess",
+      "fields": [
+        {
+          "type": "text",
+          "value": "208.5",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "text": "1-4 of 4",
+      "fields": []
+    }
+  ],
+  "pass": true
+}

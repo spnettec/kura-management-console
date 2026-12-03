@@ -1,0 +1,117 @@
+[
+  {
+    "path": "/var/cache/kura-main-framework/configuration/org.eclipse.osgi/246/0/bundleFile",
+    "sha256": "20f63fe860182f36f31a9e9ff9546127549a20dbe819d073725cac1dfa010710",
+    "classes": {
+      "etherip/driver/ABPlcDriver.class": "7f2c104aa7096772acf121f3312f14565b312401e5e0f5080a0449e8717ccdb9",
+      "etherip/driver/ABPlcDriver$ABPlcPreparedRead.class": "5a383ab8147a1b20be24f1d02b0cb23c73cd1b901520ab5d5813cf3cf50535e6"
+    },
+    "manifest": [
+      "Manifest-Version: 1.0",
+      "Automatic-Module-Name: com.yofc.iot.yofc-iot-apps-abplc",
+      "Build-Jdk-Spec: 21",
+      "Bundle-ActivationPolicy: lazy",
+      "Bundle-Description: YOFC Applications for AB PLC",
+      "Bundle-ManifestVersion: 2",
+      "Bundle-Name: YOFC-Applications::ABPLC",
+      "Bundle-SymbolicName: com.yofc.iot.yofc-iot-apps-abplc;singleton:=true",
+      "Bundle-Version: 0.0.1.SNAPSHOT",
+      "Created-By: Apache Maven Bundle Plugin 6.0.0",
+      "Embed-Directory: lib",
+      "Embed-StripGroup: true",
+      "Embed-StripVersion: false",
+      "Export-Package: etherip;version=\"0.0.1\";uses:=\"etherip.data,etherip.protocol,etherip.types,org.slf4j\",etherip.data;version=\"0.0.1\";uses:=\"etherip.types\",etherip.driver;version=\"0.0.1\";uses:=\"etherip.types,org.eclipse.kura.channel,org.eclipse.kura.channel.listener,org.eclipse.kura.configuration,org.eclipse.kura.driver\",etherip.driver.request;version=\"0.0.1\";uses:=\"etherip.types,org.eclipse.kura.channel\",etherip.protocol;version=\"0.0.1\";uses:=\"etherip.data,etherip.types,io.netty.buffer,org.slf4j\",etherip.scan;version=\"0.0.1\",etherip.types;version=\"0.0.1\";uses:=\"etherip.protocol,io.netty.buffer\",etherip.util;version=\"0.0.1\"",
+      "Import-Package: etherip;version=\"[0.0,1)\",etherip.data;version=\"[0.0,1)\",etherip.driver;version=\"[0.0,1)\",etherip.driver.request;version=\"[0.0,1)\",etherip.protocol;version=\"[0.0,1)\",etherip.types;version=\"[0.0,1)\",etherip.util;version=\"[0.0,1)\",io.netty.buffer;version=\"[4.2,5)\",io.netty.util;version=\"[4.2,5)\",java.io,java.lang,java.lang.annotation,java.lang.invoke,java.net,java.nio,java.nio.channels,java.util,java.util.concurrent,java.util.concurrent.atomic,java.util.function,org.eclipse.kura;version=\"[1.8,2)\",org.eclipse.kura.channel;version=\"[2.0,3)\",org.eclipse.kura.channel.listener;version=\"[1.0,2)\",org.eclipse.kura.configuration;version=\"[1.9,2)\",org.eclipse.kura.core.configuration.metatype;version=\"[1.0,2)\",org.eclipse.kura.driver;version=\"[2.0,2.1)\",org.eclipse.kura.type;version=\"[1.1,2)\",org.slf4j;version=\"[2.0,3)\"",
+      "Include-Resource: OSGI-INF/l10n==target/classes/OSGI-INF/l10n,",
+      "Private-Package: etherip,etherip.data,etherip.driver,etherip.driver.request,etherip.protocol,etherip.scan,etherip.types,etherip.util",
+      "Provide-Capability: osgi.service;objectClass:List<String>=\"org.eclipse.kura.configuration.ConfigurableComponent,org.eclipse.kura.driver.Driver\";uses:=\"org.eclipse.kura.configuration,org.eclipse.kura.driver\"",
+      "Service-Component: OSGI-INF/etherip.driver.ABPlcDriver.xml",
+      "Tool: Bnd-7.0.0.202310060912",
+      ""
+    ]
+  },
+  {
+    "path": "/opt/eclipse/kura/packages/yofc-iot-apps-abplc_0.0.1.202612031147.dp",
+    "sha256": "3f6f22c3409287cfae1e5b8810fdabb5443543b788fa61483997d4aff4393ff1",
+    "classes": {
+      "etherip/driver/ABPlcDriver.class": "101052173e074c52e7b04c3f5bef3284491e64e4eecc9a827cd3a5345cc6e47f",
+      "etherip/driver/ABPlcDriver$ABPlcPreparedRead.class": "21d448a5330dc78a5955cebc63aa1d93bff503e7a20076025e855fe4ffe475bc"
+    },
+    "manifest": [
+      "Manifest-Version: 1.0",
+      "Automatic-Module-Name: com.yofc.iot.yofc-iot-apps-abplc",
+      "Build-Jdk-Spec: 21",
+      "Bundle-ActivationPolicy: lazy",
+      "Bundle-Description: YOFC Applications for AB PLC",
+      "Bundle-ManifestVersion: 2",
+      "Bundle-Name: YOFC-Applications::ABPLC",
+      "Bundle-SymbolicName: com.yofc.iot.yofc-iot-apps-abplc;singleton:=true",
+      "Bundle-Version: 0.0.1.SNAPSHOT",
+      "Created-By: Apache Maven Bundle Plugin 6.0.0",
+      "Embed-Directory: lib",
+      "Embed-StripGroup: true",
+      "Embed-StripVersion: false",
+      "Export-Package: etherip;version=\"0.0.1\";uses:=\"etherip.data,etherip.protocol,etherip.types,org.slf4j\",etherip.data;version=\"0.0.1\";uses:=\"etherip.types\",etherip.driver;version=\"0.0.1\";uses:=\"etherip.types,org.eclipse.kura.channel,org.eclipse.kura.channel.listener,org.eclipse.kura.configuration,org.eclipse.kura.driver\",etherip.driver.request;version=\"0.0.1\";uses:=\"etherip.types,org.eclipse.kura.channel\",etherip.protocol;version=\"0.0.1\";uses:=\"etherip.data,etherip.types,io.netty.buffer,org.slf4j\",etherip.scan;version=\"0.0.1\",etherip.types;version=\"0.0.1\";uses:=\"etherip.protocol,io.netty.buffer\",etherip.util;version=\"0.0.1\"",
+      "Import-Package: etherip;version=\"[0.0,1)\",etherip.data;version=\"[0.0,1)\",etherip.driver;version=\"[0.0,1)\",etherip.driver.request;version=\"[0.0,1)\",etherip.protocol;version=\"[0.0,1)\",etherip.types;version=\"[0.0,1)\",etherip.util;version=\"[0.0,1)\",io.netty.buffer;version=\"[4.2,5)\",io.netty.util;version=\"[4.2,5)\",java.io,java.lang,java.lang.annotation,java.lang.invoke,java.net,java.nio,java.nio.channels,java.util,java.util.concurrent,java.util.concurrent.atomic,java.util.function,org.eclipse.kura;version=\"[1.8,2)\",org.eclipse.kura.channel;version=\"[2.0,3)\",org.eclipse.kura.channel.listener;version=\"[1.0,2)\",org.eclipse.kura.configuration;version=\"[1.9,2)\",org.eclipse.kura.core.configuration.metatype;version=\"[1.0,2)\",org.eclipse.kura.driver;version=\"[2.0,2.1)\",org.eclipse.kura.type;version=\"[1.1,2)\",org.slf4j;version=\"[2.0,3)\"",
+      "Include-Resource: OSGI-INF/l10n==target/classes/OSGI-INF/l10n,",
+      "Private-Package: etherip,etherip.data,etherip.driver,etherip.driver.request,etherip.protocol,etherip.scan,etherip.types,etherip.util",
+      "Provide-Capability: osgi.service;objectClass:List<String>=\"org.eclipse.kura.configuration.ConfigurableComponent,org.eclipse.kura.driver.Driver\";uses:=\"org.eclipse.kura.configuration,org.eclipse.kura.driver\"",
+      "Service-Component: OSGI-INF/etherip.driver.ABPlcDriver.xml",
+      "Tool: Bnd-7.0.0.202310060912",
+      ""
+    ],
+    "dp_sha256": "7163e205538407368f0a19bfc15f1cd5fc8b05bb7b31a45503e1c7e24621862d",
+    "dp_manifest": [
+      "Manifest-Version: 1",
+      "DeploymentPackage-SymbolicName: yofc-iot-apps-abplc",
+      "DeploymentPackage-Version: 0.0.1.202612031147",
+      "",
+      "Name: com.yofc.iot.yofc-iot-apps-abplc_0.0.1.SNAPSHOT.jar",
+      "Bundle-SymbolicName: com.yofc.iot.yofc-iot-apps-abplc",
+      "Bundle-Version: 0.0.1.SNAPSHOT",
+      ""
+    ]
+  },
+  {
+    "path": "/opt/eclipse/kura/packages/yofc-iot-apps-abplc_0.0.1.202612031209.dp",
+    "sha256": "20f63fe860182f36f31a9e9ff9546127549a20dbe819d073725cac1dfa010710",
+    "classes": {
+      "etherip/driver/ABPlcDriver.class": "7f2c104aa7096772acf121f3312f14565b312401e5e0f5080a0449e8717ccdb9",
+      "etherip/driver/ABPlcDriver$ABPlcPreparedRead.class": "5a383ab8147a1b20be24f1d02b0cb23c73cd1b901520ab5d5813cf3cf50535e6"
+    },
+    "manifest": [
+      "Manifest-Version: 1.0",
+      "Automatic-Module-Name: com.yofc.iot.yofc-iot-apps-abplc",
+      "Build-Jdk-Spec: 21",
+      "Bundle-ActivationPolicy: lazy",
+      "Bundle-Description: YOFC Applications for AB PLC",
+      "Bundle-ManifestVersion: 2",
+      "Bundle-Name: YOFC-Applications::ABPLC",
+      "Bundle-SymbolicName: com.yofc.iot.yofc-iot-apps-abplc;singleton:=true",
+      "Bundle-Version: 0.0.1.SNAPSHOT",
+      "Created-By: Apache Maven Bundle Plugin 6.0.0",
+      "Embed-Directory: lib",
+      "Embed-StripGroup: true",
+      "Embed-StripVersion: false",
+      "Export-Package: etherip;version=\"0.0.1\";uses:=\"etherip.data,etherip.protocol,etherip.types,org.slf4j\",etherip.data;version=\"0.0.1\";uses:=\"etherip.types\",etherip.driver;version=\"0.0.1\";uses:=\"etherip.types,org.eclipse.kura.channel,org.eclipse.kura.channel.listener,org.eclipse.kura.configuration,org.eclipse.kura.driver\",etherip.driver.request;version=\"0.0.1\";uses:=\"etherip.types,org.eclipse.kura.channel\",etherip.protocol;version=\"0.0.1\";uses:=\"etherip.data,etherip.types,io.netty.buffer,org.slf4j\",etherip.scan;version=\"0.0.1\",etherip.types;version=\"0.0.1\";uses:=\"etherip.protocol,io.netty.buffer\",etherip.util;version=\"0.0.1\"",
+      "Import-Package: etherip;version=\"[0.0,1)\",etherip.data;version=\"[0.0,1)\",etherip.driver;version=\"[0.0,1)\",etherip.driver.request;version=\"[0.0,1)\",etherip.protocol;version=\"[0.0,1)\",etherip.types;version=\"[0.0,1)\",etherip.util;version=\"[0.0,1)\",io.netty.buffer;version=\"[4.2,5)\",io.netty.util;version=\"[4.2,5)\",java.io,java.lang,java.lang.annotation,java.lang.invoke,java.net,java.nio,java.nio.channels,java.util,java.util.concurrent,java.util.concurrent.atomic,java.util.function,org.eclipse.kura;version=\"[1.8,2)\",org.eclipse.kura.channel;version=\"[2.0,3)\",org.eclipse.kura.channel.listener;version=\"[1.0,2)\",org.eclipse.kura.configuration;version=\"[1.9,2)\",org.eclipse.kura.core.configuration.metatype;version=\"[1.0,2)\",org.eclipse.kura.driver;version=\"[2.0,2.1)\",org.eclipse.kura.type;version=\"[1.1,2)\",org.slf4j;version=\"[2.0,3)\"",
+      "Include-Resource: OSGI-INF/l10n==target/classes/OSGI-INF/l10n,",
+      "Private-Package: etherip,etherip.data,etherip.driver,etherip.driver.request,etherip.protocol,etherip.scan,etherip.types,etherip.util",
+      "Provide-Capability: osgi.service;objectClass:List<String>=\"org.eclipse.kura.configuration.ConfigurableComponent,org.eclipse.kura.driver.Driver\";uses:=\"org.eclipse.kura.configuration,org.eclipse.kura.driver\"",
+      "Service-Component: OSGI-INF/etherip.driver.ABPlcDriver.xml",
+      "Tool: Bnd-7.0.0.202310060912",
+      ""
+    ],
+    "dp_sha256": "b579c4b2488aafd4bf58944e251aa71fc36eca0f605dd86f524ffa99b84167bf",
+    "dp_manifest": [
+      "Manifest-Version: 1",
+      "DeploymentPackage-SymbolicName: yofc-iot-apps-abplc",
+      "DeploymentPackage-Version: 0.0.1.202612031209",
+      "",
+      "Name: com.yofc.iot.yofc-iot-apps-abplc_0.0.1.SNAPSHOT.jar",
+      "Bundle-SymbolicName: com.yofc.iot.yofc-iot-apps-abplc",
+      "Bundle-Version: 0.0.1.SNAPSHOT",
+      ""
+    ]
+  }
+]

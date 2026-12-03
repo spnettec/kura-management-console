@@ -1,3 +1,7 @@
+## 2026-12-03 R208 AB PLC 正式 DP 热升级通过
+
+父项 #4 第 6 组。原热升级仅升外层 DP，内层 Bundle 版本相同，Felix 跳过载荷更新。YOFC 1d0a3d2 统一两层快照版本，Core e6dd6a93fc 生成秒级 qualifier。同 Root 同一 Main 经 GWT 升序换版，Driver 与 PreparedRead 换代，原 Asset 的无效标签单独失败，其他四个真实 CIP 值及 18 份配置原件保持。46 项通过、6 项跳过，八个 DP 版本配对。R208 正常停放，R190、R21 原现场保持，无新 VM。完整 3/12。[R208](../20261201/abplc-hot-upgrade-r208/README.md)
+
 ## 2026-12-03 R207 ContainerInstance 正式产品启动及禁用冷启
 
 父项 #4 第 6 组，关联 #12。真实 GWT 只创建一次并启用，旧包在同 Root 冷启后仍 SATISFIED、无消费者、无业务。Container f5e7571 将该配置工厂改为 immediate，137 项正式回归和 DEB/DP 打包通过。同 Root 升序换版不重发原号，实际 HTTP 20701 在浏览器和只读观察前自行恢复；禁用、禁用冷启不复活及再启用通过。267 份载荷配对，12 份原记录和三份数据关机冷读相符，原卷 inode 与内容连续。Container 普通产品启动条件结算，AB PLC 与其他原条件继续。R193 等已通过场景不重跑，R190/R21 保持，无新 VM，本轮系统容器正常停放。完整 3/12。[R207 证据与正式 SHA](../20261201/container-startup-r207/README.md)

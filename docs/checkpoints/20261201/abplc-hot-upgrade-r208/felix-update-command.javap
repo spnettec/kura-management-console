@@ -1,0 +1,279 @@
+Compiled from "UpdateCommand.java"
+public class org.apache.felix.deploymentadmin.spi.UpdateCommand extends org.apache.felix.deploymentadmin.spi.Command {
+  public org.apache.felix.deploymentadmin.spi.UpdateCommand();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method org/apache/felix/deploymentadmin/spi/Command."<init>":()V
+       4: return
+
+  protected void doExecute(org.apache.felix.deploymentadmin.spi.DeploymentSessionImpl) throws java.lang.Exception;
+    Code:
+       0: aload_1
+       1: invokevirtual #2                  // Method org/apache/felix/deploymentadmin/spi/DeploymentSessionImpl.getSourceAbstractDeploymentPackage:()Lorg/apache/felix/deploymentadmin/AbstractDeploymentPackage;
+       4: astore_2
+       5: aload_1
+       6: invokevirtual #3                  // Method org/apache/felix/deploymentadmin/spi/DeploymentSessionImpl.getTargetAbstractDeploymentPackage:()Lorg/apache/felix/deploymentadmin/AbstractDeploymentPackage;
+       9: astore_3
+      10: aload_1
+      11: invokevirtual #4                  // Method org/apache/felix/deploymentadmin/spi/DeploymentSessionImpl.getBundleContext:()Lorg/osgi/framework/BundleContext;
+      14: astore        4
+      16: aload_1
+      17: invokevirtual #5                  // Method org/apache/felix/deploymentadmin/spi/DeploymentSessionImpl.getLog:()Lorg/osgi/service/log/LogService;
+      20: astore        5
+      22: new           #6                  // class java/util/HashMap
+      25: dup
+      26: invokespecial #7                  // Method java/util/HashMap."<init>":()V
+      29: astore        6
+      31: aload_2
+      32: invokevirtual #8                  // Method org/apache/felix/deploymentadmin/AbstractDeploymentPackage.getBundleInfos:()[Lorg/osgi/service/deploymentadmin/BundleInfo;
+      35: checkcast     #9                  // class "[Lorg/apache/felix/deploymentadmin/AbstractInfo;"
+      38: checkcast     #9                  // class "[Lorg/apache/felix/deploymentadmin/AbstractInfo;"
+      41: astore        7
+      43: iconst_0
+      44: istore        8
+      46: iload         8
+      48: aload         7
+      50: arraylength
+      51: if_icmpge     90
+      54: aload         7
+      56: iload         8
+      58: aaload
+      59: astore        9
+      61: aload         9
+      63: invokevirtual #10                 // Method org/apache/felix/deploymentadmin/AbstractInfo.isMissing:()Z
+      66: ifne          84
+      69: aload         6
+      71: aload         9
+      73: invokevirtual #11                 // Method org/apache/felix/deploymentadmin/AbstractInfo.getPath:()Ljava/lang/String;
+      76: aload         9
+      78: invokeinterface #12,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      83: pop
+      84: iinc          8, 1
+      87: goto          46
+      90: aload         6
+      92: invokeinterface #13,  1           // InterfaceMethod java/util/Map.isEmpty:()Z
+      97: ifne          556
+     100: aload_2
+     101: invokevirtual #14                 // Method org/apache/felix/deploymentadmin/AbstractDeploymentPackage.getNextEntry:()Lorg/apache/felix/deploymentadmin/AbstractInfo;
+     104: astore        8
+     106: aload         8
+     108: ifnonnull     147
+     111: new           #15                 // class org/osgi/service/deploymentadmin/DeploymentException
+     114: dup
+     115: sipush        463
+     118: new           #17                 // class java/lang/StringBuilder
+     121: dup
+     122: invokespecial #18                 // Method java/lang/StringBuilder."<init>":()V
+     125: ldc           #19                 // String Expected more bundles in the stream:
+     127: invokevirtual #20                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     130: aload         6
+     132: invokeinterface #21,  1           // InterfaceMethod java/util/Map.keySet:()Ljava/util/Set;
+     137: invokevirtual #22                 // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+     140: invokevirtual #23                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     143: invokespecial #24                 // Method org/osgi/service/deploymentadmin/DeploymentException."<init>":(ILjava/lang/String;)V
+     146: athrow
+     147: aload         8
+     149: invokevirtual #11                 // Method org/apache/felix/deploymentadmin/AbstractInfo.getPath:()Ljava/lang/String;
+     152: astore        9
+     154: aload         6
+     156: aload         9
+     158: invokeinterface #25,  2           // InterfaceMethod java/util/Map.remove:(Ljava/lang/Object;)Ljava/lang/Object;
+     163: checkcast     #26                 // class org/apache/felix/deploymentadmin/BundleInfoImpl
+     166: astore        10
+     168: aload         10
+     170: ifnonnull     221
+     173: aload_0
+     174: aload         9
+     176: invokespecial #27                 // Method isLocalizationFile:(Ljava/lang/String;)Z
+     179: ifeq          185
+     182: goto          90
+     185: new           #15                 // class org/osgi/service/deploymentadmin/DeploymentException
+     188: dup
+     189: sipush        463
+     192: new           #17                 // class java/lang/StringBuilder
+     195: dup
+     196: invokespecial #18                 // Method java/lang/StringBuilder."<init>":()V
+     199: ldc           #28                 // String Resource \'
+     201: invokevirtual #20                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     204: aload         9
+     206: invokevirtual #20                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     209: ldc           #29                 // String \' is not described in the manifest.
+     211: invokevirtual #20                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     214: invokevirtual #23                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     217: invokespecial #24                 // Method org/osgi/service/deploymentadmin/DeploymentException."<init>":(ILjava/lang/String;)V
+     220: athrow
+     221: aload         10
+     223: invokevirtual #30                 // Method org/apache/felix/deploymentadmin/BundleInfoImpl.getSymbolicName:()Ljava/lang/String;
+     226: astore        11
+     228: aload         10
+     230: invokevirtual #31                 // Method org/apache/felix/deploymentadmin/BundleInfoImpl.getVersion:()Lorg/osgi/framework/Version;
+     233: astore        12
+     235: aload_3
+     236: aload         11
+     238: invokevirtual #32                 // Method org/apache/felix/deploymentadmin/AbstractDeploymentPackage.getBundle:(Ljava/lang/String;)Lorg/osgi/framework/Bundle;
+     241: astore        13
+     243: aload         13
+     245: ifnonnull     308
+     248: aload         4
+     250: new           #17                 // class java/lang/StringBuilder
+     253: dup
+     254: invokespecial #18                 // Method java/lang/StringBuilder."<init>":()V
+     257: ldc           #33                 // String osgi-dp:
+     259: invokevirtual #20                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     262: aload         11
+     264: invokevirtual #20                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     267: invokevirtual #23                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     270: new           #34                 // class org/apache/felix/deploymentadmin/spi/UpdateCommand$BundleInputStream
+     273: dup
+     274: aload_0
+     275: aload_2
+     276: invokevirtual #35                 // Method org/apache/felix/deploymentadmin/AbstractDeploymentPackage.getCurrentEntryStream:()Ljava/io/InputStream;
+     279: aconst_null
+     280: invokespecial #36                 // Method org/apache/felix/deploymentadmin/spi/UpdateCommand$BundleInputStream."<init>":(Lorg/apache/felix/deploymentadmin/spi/UpdateCommand;Ljava/io/InputStream;Lorg/apache/felix/deploymentadmin/spi/UpdateCommand$1;)V
+     283: invokeinterface #37,  3           // InterfaceMethod org/osgi/framework/BundleContext.installBundle:(Ljava/lang/String;Ljava/io/InputStream;)Lorg/osgi/framework/Bundle;
+     288: astore        13
+     290: aload_0
+     291: new           #38                 // class org/apache/felix/deploymentadmin/spi/UpdateCommand$UninstallBundleRunnable
+     294: dup
+     295: aload         13
+     297: aload         5
+     299: invokespecial #39                 // Method org/apache/felix/deploymentadmin/spi/UpdateCommand$UninstallBundleRunnable."<init>":(Lorg/osgi/framework/Bundle;Lorg/osgi/service/log/LogService;)V
+     302: invokevirtual #40                 // Method addRollback:(Lorg/apache/felix/deploymentadmin/spi/AbstractAction;)V
+     305: goto          362
+     308: aload_0
+     309: aload         13
+     311: invokespecial #41                 // Method getVersion:(Lorg/osgi/framework/Bundle;)Lorg/osgi/framework/Version;
+     314: astore        14
+     316: aload         12
+     318: aload         14
+     320: invokevirtual #42                 // Method org/osgi/framework/Version.equals:(Ljava/lang/Object;)Z
+     323: ifne          362
+     326: aload         13
+     328: new           #34                 // class org/apache/felix/deploymentadmin/spi/UpdateCommand$BundleInputStream
+     331: dup
+     332: aload_0
+     333: aload_2
+     334: invokevirtual #35                 // Method org/apache/felix/deploymentadmin/AbstractDeploymentPackage.getCurrentEntryStream:()Ljava/io/InputStream;
+     337: aconst_null
+     338: invokespecial #36                 // Method org/apache/felix/deploymentadmin/spi/UpdateCommand$BundleInputStream."<init>":(Lorg/apache/felix/deploymentadmin/spi/UpdateCommand;Ljava/io/InputStream;Lorg/apache/felix/deploymentadmin/spi/UpdateCommand$1;)V
+     341: invokeinterface #43,  2           // InterfaceMethod org/osgi/framework/Bundle.update:(Ljava/io/InputStream;)V
+     346: aload_0
+     347: new           #44                 // class org/apache/felix/deploymentadmin/spi/UpdateCommand$UpdateBundleRunnable
+     350: dup
+     351: aload         13
+     353: aload_3
+     354: aload         5
+     356: invokespecial #45                 // Method org/apache/felix/deploymentadmin/spi/UpdateCommand$UpdateBundleRunnable."<init>":(Lorg/osgi/framework/Bundle;Lorg/apache/felix/deploymentadmin/AbstractDeploymentPackage;Lorg/osgi/service/log/LogService;)V
+     359: invokevirtual #40                 // Method addRollback:(Lorg/apache/felix/deploymentadmin/spi/AbstractAction;)V
+     362: goto          423
+     365: astore        14
+     367: aload_0
+     368: invokevirtual #47                 // Method isCancelled:()Z
+     371: ifeq          375
+     374: return
+     375: new           #15                 // class org/osgi/service/deploymentadmin/DeploymentException
+     378: dup
+     379: sipush        463
+     382: new           #17                 // class java/lang/StringBuilder
+     385: dup
+     386: invokespecial #18                 // Method java/lang/StringBuilder."<init>":()V
+     389: ldc           #48                 // String Could not install new bundle \'
+     391: invokevirtual #20                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     394: aload         9
+     396: invokevirtual #20                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     399: ldc           #49                 // String \' (
+     401: invokevirtual #20                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     404: aload         11
+     406: invokevirtual #20                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     409: ldc           #50                 // String )
+     411: invokevirtual #20                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     414: invokevirtual #23                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     417: aload         14
+     419: invokespecial #51                 // Method org/osgi/service/deploymentadmin/DeploymentException."<init>":(ILjava/lang/String;Ljava/lang/Throwable;)V
+     422: athrow
+     423: aload         13
+     425: invokeinterface #52,  1           // InterfaceMethod org/osgi/framework/Bundle.getSymbolicName:()Ljava/lang/String;
+     430: aload         11
+     432: invokevirtual #53                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     435: ifne          484
+     438: new           #15                 // class org/osgi/service/deploymentadmin/DeploymentException
+     441: dup
+     442: sipush        457
+     445: new           #17                 // class java/lang/StringBuilder
+     448: dup
+     449: invokespecial #18                 // Method java/lang/StringBuilder."<init>":()V
+     452: ldc           #54                 // String Installed/updated bundle symbolicname (
+     454: invokevirtual #20                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     457: aload         13
+     459: invokeinterface #52,  1           // InterfaceMethod org/osgi/framework/Bundle.getSymbolicName:()Ljava/lang/String;
+     464: invokevirtual #20                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     467: ldc           #55                 // String ) do not match what was installed/updated:
+     469: invokevirtual #20                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     472: aload         11
+     474: invokevirtual #20                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     477: invokevirtual #23                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     480: invokespecial #24                 // Method org/osgi/service/deploymentadmin/DeploymentException."<init>":(ILjava/lang/String;)V
+     483: athrow
+     484: aload_0
+     485: aload         13
+     487: invokespecial #41                 // Method getVersion:(Lorg/osgi/framework/Bundle;)Lorg/osgi/framework/Version;
+     490: astore        14
+     492: aload         12
+     494: aload         14
+     496: invokevirtual #42                 // Method org/osgi/framework/Version.equals:(Ljava/lang/Object;)Z
+     499: ifne          553
+     502: new           #15                 // class org/osgi/service/deploymentadmin/DeploymentException
+     505: dup
+     506: sipush        463
+     509: new           #17                 // class java/lang/StringBuilder
+     512: dup
+     513: invokespecial #18                 // Method java/lang/StringBuilder."<init>":()V
+     516: ldc           #56                 // String Installed/updated bundle version (
+     518: invokevirtual #20                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     521: aload         14
+     523: invokevirtual #22                 // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+     526: ldc           #55                 // String ) do not match what was installed/updated:
+     528: invokevirtual #20                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     531: aload         12
+     533: invokevirtual #22                 // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+     536: ldc           #57                 // String , offending bundle =
+     538: invokevirtual #20                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     541: aload         11
+     543: invokevirtual #20                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     546: invokevirtual #23                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     549: invokespecial #24                 // Method org/osgi/service/deploymentadmin/DeploymentException."<init>":(ILjava/lang/String;)V
+     552: athrow
+     553: goto          90
+     556: goto          576
+     559: astore        8
+     561: new           #15                 // class org/osgi/service/deploymentadmin/DeploymentException
+     564: dup
+     565: sipush        463
+     568: ldc           #59                 // String Problem while reading stream
+     570: aload         8
+     572: invokespecial #51                 // Method org/osgi/service/deploymentadmin/DeploymentException."<init>":(ILjava/lang/String;Ljava/lang/Throwable;)V
+     575: athrow
+     576: return
+    Exception table:
+       from    to  target type
+         243   362   365   Class java/lang/Exception
+          90   374   559   Class java/io/IOException
+         375   556   559   Class java/io/IOException
+
+  private org.osgi.framework.Version getVersion(org.osgi.framework.Bundle);
+    Code:
+       0: aload_1
+       1: invokeinterface #60,  1           // InterfaceMethod org/osgi/framework/Bundle.getHeaders:()Ljava/util/Dictionary;
+       6: ldc           #61                 // String Bundle-Version
+       8: invokevirtual #62                 // Method java/util/Dictionary.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      11: checkcast     #63                 // class java/lang/String
+      14: invokestatic  #64                 // Method org/osgi/framework/Version.parseVersion:(Ljava/lang/String;)Lorg/osgi/framework/Version;
+      17: areturn
+
+  private boolean isLocalizationFile(java.lang.String);
+    Code:
+       0: aload_1
+       1: ldc           #65                 // String OSGI-INF/l10n/
+       3: invokevirtual #66                 // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+       6: ireturn
+}

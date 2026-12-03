@@ -1,0 +1,18 @@
+2026-12-03T13:49:09,215 [pool-14-thread-1] WARN  e.d.ABPlcDriver - Batch read returned a CIP service error, reading channels individually
+etherip.data.CipException: Status: 0x05 [Path destination unknown, The path is referencing an object class, instance or structure element that is not known or is not contained in the processing node. Path processing shall stop when a path destination unknown error is encountered.] - Extended: 0x00 
+	at etherip.protocol.MessageRouterProtocol.decode(MessageRouterProtocol.java:108)
+	at etherip.protocol.CIPMultiRequestProtocol.decode(CIPMultiRequestProtocol.java:83)
+	at etherip.protocol.MessageRouterProtocol.decode(MessageRouterProtocol.java:120)
+	at etherip.protocol.UnconnectedSendProtocol.decode(UnconnectedSendProtocol.java:88)
+	at etherip.protocol.SendRRDataProtocol.decode(SendRRDataProtocol.java:92)
+	at etherip.protocol.Encapsulation.decode(Encapsulation.java:118)
+	at etherip.protocol.TcpConnection.read(TcpConnection.java:99)
+	at etherip.protocol.Connection.execute(Connection.java:135)
+	at etherip.EtherNetIP.executeMultiMessages(EtherNetIP.java:631)
+	at etherip.EtherNetIP.sendMultiMessages(EtherNetIP.java:608)
+	at etherip.EtherNetIP.readTags(EtherNetIP.java:569)
+	at etherip.driver.ABPlcDriver.readMuti(ABPlcDriver.java:289)
+	at etherip.driver.ABPlcDriver.read(ABPlcDriver.java:196)
+	at etherip.driver.ABPlcDriver$ABPlcPreparedRead.execute(ABPlcDriver.java:436)
+	at org.eclipse.kura.asset.provider.BaseAsset.lambda$readAllChannels$3(BaseAsset.java:390)
+	at org.eclipse.kura.asset.provider.BaseAssetExecutor.lambda$runIO$0(BaseAssetExecutor.java:53)
