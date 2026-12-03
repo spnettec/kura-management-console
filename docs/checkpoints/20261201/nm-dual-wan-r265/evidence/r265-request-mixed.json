@@ -1,0 +1,23 @@
+{
+  "configs": [
+    {
+      "pid": "org.eclipse.kura.net.admin.FirewallConfigurationService",
+      "properties": {
+        "firewall.nat": {
+          "type": "STRING",
+          "value": "y265lan,y265wan1,udp,192.0.2.10/32,203.0.113.77/32,true,#;y265lan,y265wan2,udp,192.0.2.10/32,203.0.113.77/32,false,#"
+        }
+      }
+    },
+    {
+      "pid": "org.eclipse.kura.net.admin.ipv6.FirewallConfigurationServiceIPv6",
+      "properties": {
+        "firewall.ipv6.nat": {
+          "type": "STRING",
+          "value": "y265lan,y265wan1,udp,2001:db8:265:1::10/128,2001:db8:265:ff::77/128,false,#;y265lan,y265wan2,udp,2001:db8:265:1::10/128,2001:db8:265:ff::77/128,true,#"
+        }
+      }
+    }
+  ],
+  "takeSnapshot": true
+}

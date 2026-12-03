@@ -1,0 +1,8 @@
+write-before.json 0
+read-before.json 29179
+pid org.eclipse.kura.net.admin.NetworkConfigurationService
+pid org.eclipse.kura.net.admin.FirewallConfigurationService
+firewall.nat {'value': '', 'type': 'STRING'}
+pid org.eclipse.kura.net.admin.ipv6.FirewallConfigurationServiceIPv6
+firewall.ipv6.nat {'value': '', 'type': 'STRING'}
+/var/lib/kura-legacy-firewall

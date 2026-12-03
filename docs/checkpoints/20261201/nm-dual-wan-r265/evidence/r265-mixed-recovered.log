@@ -1,0 +1,7 @@
+{"family": 4, "route": {"cache": [], "dev": "y265wan1", "dst": "203.0.113.77", "flags": [], "from": "192.0.2.10", "gateway": "198.51.100.2", "iif": "y265lan"}}
+{"family": 6, "route": {"dev": "y265wan1", "dst": "2001:db8:265:ff::77", "flags": [], "gateway": "2001:db8:265:2::2", "iif": "y265lan", "metric": 100, "pref": "medium", "protocol": "static"}}
+{"wan": "wan1", "family": 4, "source": "198.51.100.1", "sourcePort": 56552, "sha256": "9c093a207e5db6b4785ab71e7238e96d5ab90e27b536ad99cc8e662c795b3137", "echoed": true}
+{"family": 4, "wan": "wan1", "port": 42656, "sha256": "9c093a207e5db6b4785ab71e7238e96d5ab90e27b536ad99cc8e662c795b3137", "echoVerified": true}
+{"wan": "wan1", "family": 6, "source": "2001:db8:265:1::10", "sourcePort": 37018, "sha256": "ba02f84a39db6f4982febc374456dc02907cdf5309e9801df3092c57b96431dc", "echoed": true}
+{"family": 6, "wan": "wan1", "port": 42656, "sha256": "ba02f84a39db6f4982febc374456dc02907cdf5309e9801df3092c57b96431dc", "echoVerified": true}
+{"wan": "wan2", "packets": 0}

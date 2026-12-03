@@ -1,0 +1,30 @@
+Connection successfully reapplied to device 'y265wan1'.
+Fixture destination routes restored on original primary profile ab5a0b69-5fd4-47c2-8a52-35faae8a3eac
+203.0.113.77 from 192.0.2.10 via 198.51.100.2 dev y265wan1
+    cache iif y265lan
+2001:db8:265:ff::77 via 2001:db8:265:2::2 dev y265wan1 proto static metric 100 iif y265lan pref medium
+203.0.113.77 via 198.51.100.2 dev y265wan1 src 198.51.100.1 uid 0
+    cache
+2001:db8:265:ff::77 via 2001:db8:265:2::2 dev y265wan1 proto static src 2001:db8:265:2::1 metric 100 pref medium
+3: y265wan1@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1280 qdisc noqueue state UP group default qlen 1000 link-netns r265-wan1
+    inet6 2001:db8:265:2::1/64 scope global noprefixroute
+       valid_lft forever preferred_lft forever
+Chain postrouting-kura-ipf (1 references)
+    pkts      bytes target     prot opt in     out     source               destination
+       0        0 MASQUERADE  udp  --  *      y265wan1  192.0.2.10           203.0.113.77
+       0        0 MASQUERADE  udp  --  *      y265wan2  192.0.2.10           203.0.113.77
+       0        0 RETURN     all  --  *      *       0.0.0.0/0            0.0.0.0/0
+Chain postrouting-kura-ipf (1 references)
+    pkts      bytes target     prot opt in     out     source               destination
+       0        0 MASQUERADE  udp  --  *      y265wan1  2001:db8:265:1::10   2001:db8:265:ff::77
+       0        0 MASQUERADE  udp  --  *      y265wan2  2001:db8:265:1::10   2001:db8:265:ff::77
+       0        0 RETURN     all  --  *      *       ::/0                 ::/0
+y265lan
+fa5e1693-8215-4c6c-b5cb-620d6487fdcd
+100 (connected)
+y265wan1
+ab5a0b69-5fd4-47c2-8a52-35faae8a3eac
+100 (connected)
+y265wan2
+e4e162c7-fc6a-4c74-87c7-2d0f0982f5e2
+100 (connected)

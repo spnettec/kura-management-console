@@ -1,0 +1,21 @@
+GENERAL.CONNECTION:                     kura-y265lan-connection
+GENERAL.CON-UUID:                       fa5e1693-8215-4c6c-b5cb-620d6487fdcd
+IP4.ADDRESS[1]:                         192.0.2.1/24
+IP6.ADDRESS[1]:                         fe80::ac62:f07c:3a84:e942/64
+IP6.ADDRESS[2]:                         2001:db8:265:1::1/64
+GENERAL.CONNECTION:                     kura-y265wan1-connection
+GENERAL.CON-UUID:                       ab5a0b69-5fd4-47c2-8a52-35faae8a3eac
+IP4.ADDRESS[1]:                         198.51.100.1/27
+IP6.ADDRESS[1]:                         fe80::170:fbd4:bb2a:5a3e/64
+IP6.ADDRESS[2]:                         2001:db8:265:2::1/64
+GENERAL.CONNECTION:                     kura-y265wan2-connection
+GENERAL.CON-UUID:                       e4e162c7-fc6a-4c74-87c7-2d0f0982f5e2
+IP4.ADDRESS[1]:                         198.51.100.65/27
+IP6.ADDRESS[1]:                         fe80::f4f9:297c:21f:ca97/64
+IP6.ADDRESS[2]:                         2001:db8:265:3::1/64
+Connection successfully reapplied to device 'y265wan1'.
+Connection successfully reapplied to device 'y265wan2'.
+203.0.113.77 via 198.51.100.2 dev y265wan1 proto static metric 100
+203.0.113.77 via 198.51.100.66 dev y265wan2 proto static metric 200
+2001:db8:265:ff::77 via 2001:db8:265:2::2 dev y265wan1 proto static metric 100 pref medium
+2001:db8:265:ff::77 via 2001:db8:265:3::2 dev y265wan2 proto static metric 200 pref medium

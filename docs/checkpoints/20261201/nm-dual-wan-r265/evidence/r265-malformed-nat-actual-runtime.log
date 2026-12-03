@@ -1,0 +1,24 @@
+2026-12-03T23:04:07,979 [pool-16-thread-1] INFO  J.serviceRuntime - Added content sid_144 to application .default class org.eclipse.kura.internal.rest.network.configuration.NetworkConfigurationRestService
+2026-12-03T23:04:20,668 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_136 to application .default class org.eclipse.kura.internal.rest.network.configuration.NetworkConfigurationRestService
+2026-12-03T23:04:23,704 [Start Level: Equinox Container: 15e4fd9f-6bc9-4573-9f3c-3f45d1cbcb7f] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering SelfConfiguringComponent - org.eclipse.kura.net.admin.NetworkConfigurationService....
+2026-12-03T23:04:23,704 [Start Level: Equinox Container: 15e4fd9f-6bc9-4573-9f3c-3f45d1cbcb7f] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering SelfConfiguringComponent - org.eclipse.kura.net.admin.NetworkConfigurationService....Done
+2026-12-03T23:04:23,808 [Start Level: Equinox Container: 15e4fd9f-6bc9-4573-9f3c-3f45d1cbcb7f] INFO  o.e.k.n.c.NMConfigurationServiceImpl - Activate NetworkConfigurationService...
+2026-12-03T23:04:23,825 [Start Level: Equinox Container: 15e4fd9f-6bc9-4573-9f3c-3f45d1cbcb7f] INFO  o.e.k.n.c.NMConfigurationServiceImpl - Update NetworkConfigurationService...
+2026-12-03T23:04:24,087 [Start Level: Equinox Container: 15e4fd9f-6bc9-4573-9f3c-3f45d1cbcb7f] INFO  o.e.k.n.c.NMConfigurationServiceImpl - Update NetworkConfigurationService... Done.
+2026-12-03T23:04:24,087 [Start Level: Equinox Container: 15e4fd9f-6bc9-4573-9f3c-3f45d1cbcb7f] INFO  o.e.k.n.c.NMConfigurationServiceImpl - Activate NetworkConfigurationService... Done.
+2026-12-03T23:04:24,102 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_136 to application .default class org.eclipse.kura.internal.rest.network.configuration.NetworkConfigurationRestService
+2026-12-03T23:04:24,580 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_136 to application .default class org.eclipse.kura.internal.rest.network.configuration.NetworkConfigurationRestService
+2026-12-03T23:04:24,967 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_136 to application .default class org.eclipse.kura.internal.rest.network.configuration.NetworkConfigurationRestService
+2026-12-03T23:04:25,719 [qtp1130936297-140] INFO  o.e.k.c.c.ConfigurationServiceImpl - Updating Configuration of ConfigurableComponent org.eclipse.kura.net.admin.NetworkConfigurationService ... Done.
+2026-12-03T23:04:25,783 [ConfigurationListener Event Queue] INFO  o.e.k.n.c.NMConfigurationServiceImpl - Update NetworkConfigurationService...
+2026-12-03T23:04:26,831 [ConfigurationListener Event Queue] INFO  o.e.k.n.c.NMConfigurationServiceImpl - Update NetworkConfigurationService... Done.
+-N postrouting-kura-ipf
+-A postrouting-kura-ipf -j RETURN
+-N forward-kura-ipf
+-A forward-kura-ipf -j RETURN
+-N postrouting-kura-ipf
+-A postrouting-kura-ipf -j RETURN
+-N forward-kura-ipf
+-A forward-kura-ipf -j RETURN
+0
+0

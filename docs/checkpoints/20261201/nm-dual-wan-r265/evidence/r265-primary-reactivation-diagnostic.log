@@ -1,0 +1,49 @@
+DEVICE    TYPE      STATE                   CONNECTION
+y265lan   ethernet  connected               kura-y265lan-connection
+y265wan1  ethernet  connected               kura-y265wan1-connection
+y265wan2  ethernet  connected               kura-y265wan2-connection
+lo        loopback  connected (externally)  lo
+y265wan1
+100 (connected)
+0 (No reason given)
+yes
+on
+kura-y265wan1-connection
+y265wan1
+yes
+
+
+y265wan1@if2     UP             ca:91:ca:78:3c:71 <BROADCAST,MULTICAST,UP,LOWER_UP>
+server@if3       UP             ee:3e:5c:a2:7d:c0 <BROADCAST,MULTICAST,UP,LOWER_UP>
+MainPID=3343
+InvocationID=7c723cc0b09b4f2db3330afd90d7cfd2
+
+MainPID=3948
+InvocationID=f23c7b03066248b6b24ab6b804f87a40
+
+MainPID=2699
+InvocationID=7a6ac76a9c5b41a59aec32597bd05efe
+Dec 03 23:05:28 yofc-nm-dual-wan-r265-20261204 NetworkManager[3343]: <info>  [1796339128.3495] device (y265wan1): state change: ip-check -> secondaries (reason 'none', managed-type: 'full')
+Dec 03 23:05:28 yofc-nm-dual-wan-r265-20261204 NetworkManager[3343]: <info>  [1796339128.3496] device (y265wan1): state change: secondaries -> activated (reason 'none', managed-type: 'full')
+Dec 03 23:05:28 yofc-nm-dual-wan-r265-20261204 NetworkManager[3343]: <info>  [1796339128.3502] device (y265wan1): Activation: successful, device activated.
+Dec 03 23:05:30 yofc-nm-dual-wan-r265-20261204 NetworkManager[3343]: <info>  [1796339130.9267] device (y265wan1): state change: activated -> deactivating (reason 'new-activation', managed-type: 'full')
+Dec 03 23:05:30 yofc-nm-dual-wan-r265-20261204 NetworkManager[3343]: <info>  [1796339130.9269] device (y265wan1): disconnecting for new activation request.
+Dec 03 23:05:30 yofc-nm-dual-wan-r265-20261204 NetworkManager[3343]: <info>  [1796339130.9269] audit: op="connection-activate" uuid="ab5a0b69-5fd4-47c2-8a52-35faae8a3eac" name="kura-y265wan1-connection" pid=5565 uid=0 result="success"
+Dec 03 23:05:30 yofc-nm-dual-wan-r265-20261204 NetworkManager[3343]: <info>  [1796339130.9351] device (y265wan1): state change: deactivating -> disconnected (reason 'new-activation', managed-type: 'full')
+Dec 03 23:05:30 yofc-nm-dual-wan-r265-20261204 NetworkManager[3343]: <info>  [1796339130.9363] device (y265wan1): Activation: starting connection 'kura-y265wan1-connection' (ab5a0b69-5fd4-47c2-8a52-35faae8a3eac)
+Dec 03 23:05:30 yofc-nm-dual-wan-r265-20261204 NetworkManager[3343]: <info>  [1796339130.9371] device (y265wan1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+Dec 03 23:05:30 yofc-nm-dual-wan-r265-20261204 NetworkManager[3343]: <info>  [1796339130.9372] device (y265wan1): state change: prepare -> config (reason 'none', managed-type: 'full')
+Dec 03 23:05:30 yofc-nm-dual-wan-r265-20261204 NetworkManager[3343]: <info>  [1796339130.9373] device (y265wan1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+Dec 03 23:05:30 yofc-nm-dual-wan-r265-20261204 NetworkManager[3343]: <info>  [1796339130.9621] audit: op="connection-update" uuid="ab5a0b69-5fd4-47c2-8a52-35faae8a3eac" name="kura-y265wan1-connection" args="connection.timestamp" pid=3948 uid=993 result="success"
+Dec 03 23:05:30 yofc-nm-dual-wan-r265-20261204 NetworkManager[3343]: <info>  [1796339130.9635] device (y265wan1): state change: ip-config -> deactivating (reason 'new-activation', managed-type: 'full')
+Dec 03 23:05:30 yofc-nm-dual-wan-r265-20261204 NetworkManager[3343]: <info>  [1796339130.9637] device (y265wan1): disconnecting for new activation request.
+Dec 03 23:05:30 yofc-nm-dual-wan-r265-20261204 NetworkManager[3343]: <info>  [1796339130.9638] audit: op="connection-activate" uuid="ab5a0b69-5fd4-47c2-8a52-35faae8a3eac" name="kura-y265wan1-connection" pid=3948 uid=993 result="success"
+Dec 03 23:05:30 yofc-nm-dual-wan-r265-20261204 NetworkManager[3343]: <info>  [1796339130.9643] device (y265wan1): state change: deactivating -> disconnected (reason 'new-activation', managed-type: 'full')
+Dec 03 23:05:30 yofc-nm-dual-wan-r265-20261204 NetworkManager[3343]: <info>  [1796339130.9657] device (y265wan1): Activation: starting connection 'kura-y265wan1-connection' (ab5a0b69-5fd4-47c2-8a52-35faae8a3eac)
+Dec 03 23:05:30 yofc-nm-dual-wan-r265-20261204 NetworkManager[3343]: <info>  [1796339130.9658] device (y265wan1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+Dec 03 23:05:30 yofc-nm-dual-wan-r265-20261204 NetworkManager[3343]: <info>  [1796339130.9659] device (y265wan1): state change: prepare -> config (reason 'none', managed-type: 'full')
+Dec 03 23:05:30 yofc-nm-dual-wan-r265-20261204 NetworkManager[3343]: <info>  [1796339130.9660] device (y265wan1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+Dec 03 23:05:31 yofc-nm-dual-wan-r265-20261204 NetworkManager[3343]: <info>  [1796339131.1383] device (y265wan1): state change: ip-config -> ip-check (reason 'none', managed-type: 'full')
+Dec 03 23:05:31 yofc-nm-dual-wan-r265-20261204 NetworkManager[3343]: <info>  [1796339131.1402] device (y265wan1): state change: ip-check -> secondaries (reason 'none', managed-type: 'full')
+Dec 03 23:05:31 yofc-nm-dual-wan-r265-20261204 NetworkManager[3343]: <info>  [1796339131.1404] device (y265wan1): state change: secondaries -> activated (reason 'none', managed-type: 'full')
+Dec 03 23:05:31 yofc-nm-dual-wan-r265-20261204 NetworkManager[3343]: <info>  [1796339131.1412] device (y265wan1): Activation: successful, device activated.
