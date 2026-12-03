@@ -1,0 +1,9 @@
+[Unit]
+Description=R203 isolated Docker daemon
+After=local-fs.target
+[Service]
+Type=notify
+ExecStart=/usr/bin/dockerd --data-root=/var/lib/yofc-r203-docker --exec-root=/run/yofc-r203-docker --host=unix:///run/docker.sock --storage-driver=vfs --iptables=false --ip6tables=false --ip-masq=false --bip=172.29.203.1/24 --userland-proxy=true
+Delegate=yes
+KillMode=process
+TimeoutStartSec=40

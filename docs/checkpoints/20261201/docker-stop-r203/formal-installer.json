@@ -1,0 +1,106 @@
+{
+  "package": "installer-release/kura-management-console-installer_0.1.0~r203-1_all.deb",
+  "sha256": "14ba00b9bb922dd6b93bcd95819cbefab1d35652ee870dc71a2bc34ccb9f7aed",
+  "version": "0.1.0~r203-1",
+  "architecture": "all",
+  "sourceManifestSha256": "780aa3c3778f80dbe236b7dbe9c92545eb6ce509f77e4b85dbc6199bc1e34c3f",
+  "serverStopOrStartRequired": false,
+  "maintainerScripts": [],
+  "criticalFiles": [
+    {
+      "path": "/usr/lib/kura-management-console/setup.py",
+      "sha256": "5fca0c396b05869b7cdd40ec2ee2d010ecef17ab65539476b76a535f54a0c64d"
+    },
+    {
+      "path": "/usr/lib/kura-management-console/installer.py",
+      "sha256": "77bbe06d2f350c3c0a79cd2fdd418ef2c96d403a5624458572107b747c52a39c"
+    },
+    {
+      "path": "/usr/lib/kura-management-console/host_control.py",
+      "sha256": "188098ad752a0f6dfbc10384d066b5e55c985cd9e58a1eca25b4c4470811f5b2"
+    },
+    {
+      "path": "/usr/lib/kura-management-console/docker_control.py",
+      "sha256": "8b6777621d898cc77274c50bbc1e776cd13cccf596b1d99f393939057c04c175"
+    },
+    {
+      "path": "/usr/lib/kura-management-console/docker_maintenance.py",
+      "sha256": "6ac358fc25a76b3bc8a389e0aa95bbd70aee68b040cd3a1625d5c97f9c2d3d36"
+    },
+    {
+      "path": "/usr/lib/kura-management-console/native_packages.py",
+      "sha256": "be7928554f8edddebebfd2d62a6b28b793102df80a5a5137e473fbe982a37230"
+    },
+    {
+      "path": "/usr/lib/kura-management-console/agent_control.py",
+      "sha256": "688fd959d2899c0aaba93c9787c4715b1b37a365463d29605ea2805fb2523bdd"
+    },
+    {
+      "path": "/usr/lib/kura-management-console/agent_maintenance.py",
+      "sha256": "3a1c6722f083a9806f97e6a3472216cf284a1ff8a46007524af057520c0beabc"
+    },
+    {
+      "path": "/usr/lib/kura-management-console/legacy_bundle_maintenance.py",
+      "sha256": "02b978e2a5fb1553a43129f66b255cf9591efc4f98b5571a02e60cb1752daee1"
+    },
+    {
+      "path": "/usr/share/kura-management-console-installer/images.json",
+      "sha256": "d1d3098ba907625ff0e8f22bc772a17a579cfa541be723f85858107197bf6fae"
+    },
+    {
+      "path": "/usr/share/cockpit/yofc-console-setup/agent-control.js",
+      "sha256": "95205e96432d0dca0b85156b3a1d22868d04a763df8e8d79e472386cd3f18627"
+    },
+    {
+      "path": "/usr/share/cockpit/yofc-console-setup/index.html",
+      "sha256": "b187ae653fcda982bfb6f35b60e3bbf69e1fe4368d5a97a2bc2232a0ce15be61"
+    },
+    {
+      "path": "/usr/share/cockpit/yofc-console-setup/installer.css",
+      "sha256": "8f36b35ad0e2cd76d53c57718f468e326ee59f66a5c1c864ca58453e40bd77ee"
+    },
+    {
+      "path": "/usr/share/cockpit/yofc-console-setup/installer.js",
+      "sha256": "208bcb32b6637f6d2b180bc53357b920e4f7ed91ce4112eafd9d501b19e9d402"
+    },
+    {
+      "path": "/usr/share/cockpit/yofc-console-setup/manifest.json",
+      "sha256": "9d2c7de630c81139429b44340c7e1a50b3022aebd7f87c213b74fe62d941f396"
+    },
+    {
+      "path": "/usr/share/cockpit/yofc-console-setup/native-packages.js",
+      "sha256": "23c6569bc8263bea934e0fca7e2be154ffa53cb0e21a9bca8ef686be722fe664"
+    },
+    {
+      "path": "/usr/share/applications/com.yofc.KuraConsoleSetup.desktop",
+      "sha256": "d404ea2333907f4749e73ec3dd4b34395f58028a656e99d43d1c5f65c88e6277"
+    },
+    {
+      "path": "/usr/share/polkit-1/actions/com.yofc.console.host-ui.policy",
+      "sha256": "583f47cdf10e03c24a5830b8de8902dfc955cf739c27cf6bea27816c8f4a5a2b"
+    },
+    {
+      "path": "/usr/lib/kura-management-console/host_ui.py",
+      "sha256": "a7b8866a4a8c298522910c17221950c895f848284d5b03996f14ec9522cbc3bf"
+    },
+    {
+      "path": "/usr/sbin/kura-console-setup",
+      "sha256": "0c863d9fc3c751bed2e1173143af621998cf6baf697d7e2875ac91d000ad4b1a"
+    },
+    {
+      "path": "/usr/sbin/kura-console-host-ui",
+      "sha256": "b6a709fd309bc670ead1ebec71e9bbd20809c7ec848e0adb751d12c9971b810e"
+    },
+    {
+      "path": "/usr/share/kura-management-console-installer/packages.json",
+      "sha256": "b9200584d618aaed7cb9a01d2f7a36c73f8562af6733cddb93f5ca791410901b"
+    }
+  ],
+  "guiEntrypointDependency": true,
+  "desktopEntrypoint": "com.yofc.KuraConsoleSetup.desktop",
+  "hostUiBootstrapProtocolVersion": 1,
+  "approvedNativePackages": 0,
+  "nativePackageCatalogSha256": "b9200584d618aaed7cb9a01d2f7a36c73f8562af6733cddb93f5ca791410901b",
+  "approvedDockerImages": 4,
+  "dockerImageCatalogSha256": "d1d3098ba907625ff0e8f22bc772a17a579cfa541be723f85858107197bf6fae"
+}

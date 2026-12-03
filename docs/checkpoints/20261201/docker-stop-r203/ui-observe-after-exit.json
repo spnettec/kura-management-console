@@ -1,0 +1,14 @@
+{
+  "phase": "observe-after-exit",
+  "maintenanceOperationId": "3a8b2c61-fa1e-4154-9b91-0cc0d251b5e8",
+  "deploymentId": "5bc19c41-f1cb-4e36-befd-51309b87afbf",
+  "savedStep": "BEGIN_REQUESTED",
+  "disabled": [
+    "dockerFreeze",
+    "dockerStop",
+    "dockerResume",
+    "dockerUpgrade",
+    "dockerVerifyStarted"
+  ],
+  "pass": true
+}

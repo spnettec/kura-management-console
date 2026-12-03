@@ -1,0 +1,89 @@
+{
+  "deploymentId": "5bc19c41-f1cb-4e36-befd-51309b87afbf",
+  "freezeReceipt": {
+    "operationId": "3a8b2c61-fa1e-4154-9b91-0cc0d251b5e8",
+    "phase": "FROZEN",
+    "schemaVersion": 1,
+    "scope": "installation"
+  },
+  "intents": {
+    "disable-restart": {
+      "issued": true
+    },
+    "freeze": {
+      "issued": true
+    }
+  },
+  "kind": "MAINTENANCE",
+  "liveStage": "freeze",
+  "oldGeneration": {
+    "containerId": "7ebad3bf8a9efe83efd87830c86937e1c5474212ca85b8cadaf3a5cde4a09743",
+    "containerName": "yofc-console-r203center",
+    "engineImageId": "sha256:1263304717f839d1c402990bc950ca9774fa90820117e81c587b1c3456ca1c1e",
+    "grpcPort": 19444,
+    "httpPort": 19443,
+    "image": {
+      "architecture": "arm64",
+      "archiveSha256": "69162715e180ad788f78b44fe9bc58a08df58dce121ee1d6c28f4e8dd5177b7e",
+      "archiveSize": 61632430,
+      "binarySha256": "2f0d37f79cafb00e0000c509c7ccaf4f598c73536518b082afba516291675ed2",
+      "fencedStartupCommand": "serve-maintenance",
+      "imageId": "sha256:1263304717f839d1c402990bc950ca9774fa90820117e81c587b1c3456ca1c1e",
+      "key": "r203-current-arm64",
+      "maintenanceProtocolVersion": 2,
+      "manifestId": "sha256:b70e68aef429fc420e0b817b3bcd68a20c18a37c31ba9a63cdcbe6332b1236c7",
+      "sourceRevision": "fd1f9063b59f96f3baedf08ea8475eaa8f3db881",
+      "title": "R203 current ARM64"
+    },
+    "intents": {
+      "create": {
+        "issued": true
+      },
+      "start": {
+        "issued": true
+      },
+      "volume": {
+        "issued": true
+      }
+    },
+    "kind": "DEPLOY",
+    "launchIntent": true,
+    "name": "r203center",
+    "operationId": "5bc19c41-f1cb-4e36-befd-51309b87afbf",
+    "phase": "APPLIED",
+    "receipts": {
+      "create": {
+        "commandReturnedSuccess": true
+      },
+      "start": {
+        "commandReturnedSuccess": true
+      },
+      "volume": {
+        "commandReturnedSuccess": true
+      }
+    },
+    "schemaVersion": 1,
+    "stopSignal": "SIGINT",
+    "volume": "yofc-console-data-r203center",
+    "workerClaimed": true
+  },
+  "operationId": "3a8b2c61-fa1e-4154-9b91-0cc0d251b5e8",
+  "phase": "FROZEN",
+  "receipts": {
+    "disable-restart": {
+      "commandReturnedSuccess": true
+    },
+    "freeze": {
+      "commandReturnedSuccess": true
+    }
+  },
+  "schemaVersion": 1,
+  "stageClaims": {
+    "freeze": true
+  },
+  "stageIntents": {
+    "freeze": {
+      "dispatchIssued": true
+    }
+  }
+}
