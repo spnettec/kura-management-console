@@ -1,3 +1,7 @@
+## 2026-12-04 R249 围栏释放前完成 broker 恢复及原号直接续配
+
+父项 #3/#12，关联 #6。Core `195823bc22` 在正式围栏内恢复 clock/reboot broker 并写入签名回执。117 项 ARM64 回归通过。R249 实测释放前 Main PID 0、五个 broker socket 已启用并运行。释放后真实 dpkg 中断退出 1，同 Root 冷启 Main 和非 root Agent 自动上线，随后同一 Main 与 Agent 持续运行，原号 dpkg 直接续配退出 0。11 个 VLAN 字段、双栈、265 件实装及 16+6 件停机原件通过。R190/R21/R229 保留，无新 VM。真实跨 Linux boot、其余正式发行矩阵与四网关待验，完整 3/12。[R249](../20261201/core-broker-before-release-r249/README.md)
+
 ## 2026-12-04 R247–R248 Core 围栏释放后 Agent 冷启与原号续配
 
 父项 #3/#12，关联 #6。R247 实证 Core 围栏释放后旧 Agent 因原标记缺席冷启失败四次。正式 ARM64 Agent `fe43055` 核对原包历史、签名 READY、postinst 和原 Root/boot 后在 R248 自动启动且零重启。Main 自启时直接续配被 reboot broker 的 UNIT_RUNNING 拒绝，正常停 Main 后按原号 dpkg 续配退出 0，同一 Agent 在 Main 复机后恢复 Core 通道。原 VLAN、265 件实装载荷、16 件停机原件、5 件唯一 phase/history 通过。R190/R21/R229 保留，无新 VM。围栏释放与 broker 恢复的正式顺序、其余发行矩阵和四网关待验，完整 3/12。[R247–R248](../20261201/core-agent-released-fence-r248/README.md)

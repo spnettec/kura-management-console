@@ -1,0 +1,70 @@
+/var/lib/kura-package-configure/9d72826e-fe13-492f-9b13-83219f3d689a/ready.json: OK
+/var/lib/kura-package-configure/9d72826e-fe13-492f-9b13-83219f3d689a/upgrade-capture.json: OK
+/var/lib/kura-key-service/package-history/9d72826e-fe13-492f-9b13-83219f3d689a.json: OK
+/var/lib/kura-key-service/package-history/0dd1e5fc-8646-428a-a383-44dfb71d68bc.json: OK
+/var/lib/kura-package-configure/9d72826e-fe13-492f-9b13-83219f3d689a/brokers-resumed.json: OK
+Setting up kura-core (6.0.0+api2~git20261203204759.195823b-1) ...
+
+Finished. KURA has been UPGRADED in place at /opt/eclipse/kura; existing service enablement is preserved.
+Snapshots, deployment packages and security keys were preserved.
+Other Kura package versions and dpkg states during Core configuration
+    kura-artemis not-installed
+    kura-camel not-installed
+    kura-cloud not-installed
+    kura-core-firewall-boot-forwarding-v1 not-installed
+    kura-core-firewall-boot-model-v1 not-installed
+    kura-core-firewall-boot-step-v1 not-installed
+    kura-core-firewall-forwarding-v1 not-installed
+    kura-core-firewall-initialize-v1 not-installed
+    kura-core-firewall-readback-v1 not-installed
+    kura-core-networking-unit-v2 not-installed
+    kura-core-osgi-api2 not-installed
+    kura-core-wire-script-engine-v1 not-installed
+    kura-deployment 2.0.0+api2~git20261203142658.a893fa5-1 installed
+    kura-firewall-only not-installed
+    kura-management-agent 0.1.0~r248.fe43055-1 installed
+    kura-management-ui 3.0.0+api2~git20261203075433.e03c807-1 installed
+    kura-networking 3.0.0~git20261203170443.d8c651b-226 installed
+    kura-opcua not-installed
+    kura-position not-installed
+    kura-triton not-installed
+    kura-wires 3.0.0+api2~git20261202191014.36b6aff-1 installed
+
+Kura encryption key is provisioned privately; existing encrypted data was not reencrypted.
+CONFIGURED upgrade /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+{"agentAvailable": true, "kuraAvailable": true, "uptimeSeconds": 38, "version": "0.1.0"}
+/opt/eclipse/kura/user/snapshots/snapshot_0.xml: OK
+/opt/eclipse/kura/user/snapshots/snapshot_1796330960074.xml: OK
+/opt/eclipse/kura/user/snapshots/snapshot_1796330960395.xml: OK
+/etc/kura-management-runtime/agent.json: OK
+/etc/kura-management-runtime/kura-peer.json: OK
+/etc/kura-management-runtime/enrollment-reader.json: OK
+/etc/kura-management-runtime/kura-remote-switch.json: OK
+/etc/kura-management-runtime/continuity.json: OK
+/var/lib/kura-management-agent-admin/initialization.json: OK
+/var/lib/kura-management-agent-admin/kura-peer-current.json: OK
+/var/lib/kura-management-agent-admin/material-current.json: OK
+/var/lib/kura-management-agent-admin/kura-remote-switch-current.json: OK
+/etc/NetworkManager/conf.d/90-r249-fixture.conf: OK
+/etc/kura/credentials/kura_encryption_key: OK
+/etc/kura/credentials/provisioned.json: OK
+/var/lib/kura-management-agent-runtime/remote-management.json: OK
+/var/lib/kura-package-configure/9d72826e-fe13-492f-9b13-83219f3d689a/ready.json: OK
+/var/lib/kura-package-configure/9d72826e-fe13-492f-9b13-83219f3d689a/upgrade-capture.json: OK
+/var/lib/kura-key-service/package-history/9d72826e-fe13-492f-9b13-83219f3d689a.json: OK
+/var/lib/kura-key-service/package-history/0dd1e5fc-8646-428a-a383-44dfb71d68bc.json: OK
+/var/lib/kura-package-configure/9d72826e-fe13-492f-9b13-83219f3d689a/brokers-resumed.json: OK
+8545b31776ba2ca7f6a6e689fd04d2a9fc5f9f819460c4266556f538fedb476a  /var/lib/kura-key-service/package-history/9d72826e-fe13-492f-9b13-83219f3d689a.json
+0ad76dcce5c0e4bb35721118ab4ea64545dd066772a206b9663320ba1af492f6  /var/lib/kura-package-configure/9d72826e-fe13-492f-9b13-83219f3d689a/configured.json
+MainPID=679
+AmbientCapabilities=cap_net_bind_service
+User=kurad
+NoNewPrivileges=yes
+
+MainPID=695
+AmbientCapabilities=
+User=kura-management-agent
+NoNewPrivileges=yes
+MainPID=695
+NRestarts=0
+InvocationID=14d9d1f1d17f475abf0bed8c9da667be
