@@ -1,3 +1,7 @@
+## 2026-12-05 本地提交推送与备用口探针补做状态
+
+四仓（kura、kura-networking、kura-management-agent、kura-management-console）本地提交已快进推送到各 fork heyoulin-kura，推送后 0 ahead/0 behind。R277 VM 三次真实 boot 均 0 次归属拒绝；备用口跨 boot 探针两次补做未通，原因是夹具写在旧 profile UUID 上的探测路由在 Kura 重建 profile 后丢失（夹具持久化待办，策略正常），不作产品判定。完整 3/12。
+
 ## 2026-12-05 R277 三个修复包全新首装后跨真实 boot 无干预恢复
 
 Core cc8b30d + Networking 9ef768b + agent 9f54d9e 在新 Debian VM 经正式 vm-install.sh 首装；真实 reboot 后启动器先于 Kura（06:15:30 → 06:15:31），链路重建前内核已有 25 条 kura 链与转发，三个 NM profile 以原名重新激活，12/12 发布实例成功、归属拒绝 0，策略 4 条 MASQUERADE，主 WAN 两族回显通过。备用口探针因夹具地址改名疏漏未复验（非产品）。agent 打包测试在 ARM64 Linux 由 4 项失败对齐后 40/40 通过（kura-management-agent 8e71fd3）。四台 VM 停放保留，完整 3/12。[R277](../20261201/nm-vm-boot-fresh-r277/README.md)
