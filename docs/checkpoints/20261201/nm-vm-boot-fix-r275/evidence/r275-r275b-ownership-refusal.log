@@ -1,0 +1,24 @@
+2026-12-05T05:49:58,249 [Start Level: Equinox Container: eafb24e5-0b29-410f-ba70-8d8ff3013e90] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.event.publisher.EventPublisher ...
+2026-12-05T05:49:59,036 [Start Level: Equinox Container: eafb24e5-0b29-410f-ba70-8d8ff3013e90] WARN  o.e.k.n.c.NMConfigurationServiceImpl - Network update refused: NM_OWNERSHIP_UNREADABLE: preserve installation
+2026-12-05T05:51:25,047 [Start Level: Equinox Container: bf7868e4-215c-4b19-8e40-ec680e2f4752] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.event.publisher.EventPublisher ...
+2026-12-05T05:51:25,803 [Start Level: Equinox Container: bf7868e4-215c-4b19-8e40-ec680e2f4752] WARN  o.e.k.n.c.NMConfigurationServiceImpl - Network update refused: NM_OWNERSHIP_UNREADABLE: preserve installation
+2026-12-05T05:51:35,118 [ConfigurationListener Event Queue] WARN  o.e.k.n.c.NMConfigurationServiceImpl - Network update refused: NM_OWNERSHIP_UNREADABLE: preserve installation
+--- ownership marker files ---
+(no marker files)
+--- legacy firewall state ---
+/var/lib/kura-legacy-firewall/:
+total 0
+drwxr-xr-x 1 root  root   56 Dec  5 05:49 .
+drwxr-xr-x 1 root  root  920 Dec  5 05:49 ..
+drwx------ 1 root  root  328 Dec  5 05:53 boot-restore
+drwx------ 1 root  root    0 Dec  5 05:49 publication
+drwx------ 1 kurad kurad   0 Dec  5 05:49 rules
+
+/var/lib/kura-legacy-firewall/boot-restore/:
+total 16
+drwx------ 1 root root  328 Dec  5 05:53 .
+drwxr-xr-x 1 root root   56 Dec  5 05:49 ..
+-rw------- 1 root root 2010 Dec  5 05:49 20970983-b08d-47b8-acfb-3b06e0f75440.json
+-rw------- 1 root root 2010 Dec  5 05:51 7e027a34-ae4f-4baf-aad1-7199e60e0e5d.json
+-rw------- 1 root root 2010 Dec  5 05:53 9b8d3a74-4e47-4ea3-b575-d2c78cb615fe.json
+-rw------- 1 root root 2010 Dec  5 05:51 af9baa22-1e23-4f63-8b21-cd009137f716.json

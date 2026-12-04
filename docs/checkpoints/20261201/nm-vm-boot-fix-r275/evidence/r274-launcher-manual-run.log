@@ -1,0 +1,21 @@
+--- before: kura chains in kernel ---
+0
+0
+--- run launcher (ordinary mode) ---
+launcher rc=0
+Dec 05 05:41:44.112884 yofc-nm-vm-boot-r274-20261205 firewall[1612]: 1 1
+Dec 05 05:41:44.116086 yofc-nm-vm-boot-r274-20261205 systemd[1]: firewall.service: Deactivated successfully.
+Dec 05 05:41:44.116342 yofc-nm-vm-boot-r274-20261205 systemd[1]: Finished firewall.service - Firewall configuration.
+--- after launcher: links + chains ---
+-P INPUT DROP
+-A INPUT -j input-kura
+23
+23
+5
+59
+1
+1
+--- boot-restore records ---
+drwxr-xr-x 1 root root   56 Dec  5 05:27 ..
+-rw------- 1 root root 2010 Dec  5 05:28 96756c9d-1445-40c0-8836-d45f7610fe31.json
+-rw------- 1 root root 2697 Dec  5 05:41 f5b229e7-8299-48a2-919a-e7a72d4b60b2.json

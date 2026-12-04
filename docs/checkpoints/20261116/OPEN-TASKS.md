@@ -1,3 +1,7 @@
+## 2026-12-05 R275 普通模式跨 boot 策略恢复的修复尝试（未完成）
+
+承接 R274。启动器路径在 R274 VM 手工证实可恢复基线且其后发布全部成功。kura-networking 9ef768b（drop-in 拉起并排序 firewall.service，前代 drop-in 可升级，38 项脚本测试，正式回归 2,292 项）与 agent 9f54d9e（配对门禁要求的审阅模板更新，登记 ELF 重打）在新 VM 正式安装通过、开机序列正确；但 agent 归属读取器对 NM 归属回答 NM_OWNERSHIP_UNREADABLE，NM provider 拒绝全部更新。下一步：让读取器把遗留启动器的 boot-restore 产物识别为遗留归属，重打配对包后以同一 VM 流程复验。三台 VM 停放保留，完整 3/12。[R275](../20261201/nm-vm-boot-fix-r275/README.md)
+
 ## 2026-12-05 R274 普通模式双栈多 WAN 跨真实 Linux boot：链路与配置恢复，内核策略未恢复（缺陷候选）
 
 父项 #6，关联 #3/#12。解除 VM 禁令，新 Debian 13 ARM64 VM 经正式 vm-install.sh 装当前六包，双栈双 WAN 主用/切备/恢复 6 次回显通过。真实重启后 Kura/Agent/NM/合法 Main、快照、NM profile 与探测路由恢复，但内核 NAT/转发策略未恢复：发布 helper 以 CONFLICT（managed rule 1 missing or out of order, ipv4/filter/INPUT）拒绝全部发布，普通模式无任何单元开机重放基线，REST 重新应用同样被拒，IPv6 转发 0、INPUT 默认 ACCEPT。记为缺陷候选，修复方向（开机重放基线或 helper 视空内核为恢复 + 操作员恢复入口）待定。VM 停放保留，R190/R21 保持，完整 3/12。[R274](../20261201/nm-vm-boot-r274/README.md)

@@ -1,0 +1,87 @@
+--- tables unit ---
+[Unit]
+Description=Check kernel firewall tables for Kura
+Requires=kura-firewall-tables.socket
+After=kura-firewall-tables.socket
+PartOf=kura.service
+[Service]
+Type=exec
+User=root
+Group=root
+UMask=0077
+ExecStart=/usr/bin/setpriv --no-new-privs /usr/bin/python3 -I -B /usr/libexec/kura-firewall-tables/kura_firewall_tables.py
+Sockets=kura-firewall-tables.socket
+NoNewPrivileges=yes
+CapabilityBoundingSet=CAP_NET_ADMIN
+AmbientCapabilities=CAP_NET_ADMIN
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+enabled: static
+--- journal this boot ---
+-- No entries --
+--- launcher files ---
+ls: cannot access '/etc/init.d/firewall': No such file or directory
+ls: cannot access '/etc/init.d/firewall_cust': No such file or directory
+ls: cannot access '/opt/eclipse/kura/.data/iptables': No such file or directory
+ls: cannot access '/opt/eclipse/kura/.data/ip6tables': No such file or directory
+-rwx------ 1 root root 4646 Feb  1  1980 /opt/eclipse/kura/bin/firewall
+--- who references the launcher ---
+/lib/systemd/system/firewall.service
+--- launcher head ---
+set -eo pipefail
+if ! KURA_FIREWALL_HOME=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd); then
+    echo "Cannot determine the Kura firewall ownership location" >&2
+    exit 1
+fi
+if [ -e /etc/kura/firewall-owner-agent ] || [ -L /etc/kura/firewall-owner-agent ] ||
+        [ -e "${KURA_FIREWALL_HOME}/framework/firewall-owner-agent" ] ||
+        [ -L "${KURA_FIREWALL_HOME}/framework/firewall-owner-agent" ]; then
+    echo "Agent owns the firewall; preserving rules and legacy backups"
+    [ "$#" -eq 0 ]
+--- kernel now (fresh boot) ---
+-P INPUT ACCEPT
+-P FORWARD ACCEPT
+-P OUTPUT ACCEPT
+0
+--- firewall.service ---
+[Unit]
+Description=Firewall configuration
+Before=network-pre.target docker.service
+Wants=network-pre.target
+[Service]
+Type=oneshot
+ExecStart=/opt/eclipse/kura/bin/firewall
+[Install]
+WantedBy=multi-user.target
+[Service]
+ProcSubset=all
+ProtectProc=default
+ProtectControlGroups=no
+ProtectKernelTunables=no
+NoNewPrivileges=no
+LoadCredential=
+PrivateNetwork=no
+ImportCredential=
+ProtectHome=no
+ProtectSystem=no
+PrivateDevices=no
+PrivateTmp=no
+ProtectKernelLogs=no
+ProtectKernelModules=no
+ReadWritePaths=
+ReadOnlyPaths=
+enabled: disabled  active: inactive
+--- journal this boot ---
+-- No entries --
+--- wants ---
+kura-key-recovery.service kura-management-agent-v2.service kura.service
+--- kura.service wants/requires firewall? ---
+Wants=NetworkManager.service kura-journal-export.socket kura-ownership-markers.socket kura-dhcp-service.socket kura-modem-driver.socket kura-icmp-probe.socket dbus.service kura-firewall-publish.socket kura-modem-reset.socket kura-firewall-tables.socket ModemManager.service kura-bind-service.socket
+After=kura-icmp-probe.socket sysinit.target kura-modem-driver.socket kura-modem-reset.socket ModemManager.service NetworkManager.service kura-firewall-publish.socket kura-bind-service.socket kura-management-nm-firewall-boot.service basic.target dbus.service system.slice kura-key-service.socket kura-command-executor.socket kura-firewall-tables.socket kura-clock-broker.service systemd-journald.socket systemd-remount-fs.service kura-dhcp-service.socket kura-clock-broker.socket -.mount kura-journal-export.socket kura-ownership-markers.socket
+--- launcher body (restore part) ---
+16:# iptables-restore script

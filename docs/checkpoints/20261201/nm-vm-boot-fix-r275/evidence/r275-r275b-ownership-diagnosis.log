@@ -1,0 +1,29 @@
+● kura-ownership-markers.service - Read system network ownership markers for Kura
+     Loaded: loaded (/usr/lib/systemd/system/kura-ownership-markers.service; static)
+    Drop-In: /run/systemd/system/service.d
+             └─zzz-lxc-service.conf
+     Active: active (running) since Sat 2026-12-05 05:51:22 CST; 1min 24s ago
+Dec 05 05:49:55.044876 yofc-nm-vm-boot-restore-r275bb-20261205 systemd[1]: Started kura-ownership-markers.service - Read system network ownership markers for Kura.
+Dec 05 05:50:02.998223 yofc-nm-vm-boot-restore-r275bb-20261205 systemd[1]: Stopping kura-ownership-markers.service - Read system network ownership markers for Kura...
+Dec 05 05:50:02.999327 yofc-nm-vm-boot-restore-r275bb-20261205 systemd[1]: kura-ownership-markers.service: Deactivated successfully.
+Dec 05 05:50:02.999563 yofc-nm-vm-boot-restore-r275bb-20261205 systemd[1]: Stopped kura-ownership-markers.service - Read system network ownership markers for Kura.
+Dec 05 05:51:22.000347 yofc-nm-vm-boot-restore-r275bb-20261205 systemd[1]: Starting kura-ownership-markers.service - Read system network ownership markers for Kura...
+Dec 05 05:51:22.044918 yofc-nm-vm-boot-restore-r275bb-20261205 systemd[1]: Started kura-ownership-markers.service - Read system network ownership markers for Kura.
+--- markers ---
+Dec 05 05:49:50.537434 yofc-nm-vm-boot-restore-r275bb-20261205 systemd[1]: Starting kura-management-agent-v2.service - Independent Kura management agent with a dedicated non-Root identity...
+Dec 05 05:49:51.232719 yofc-nm-vm-boot-restore-r275bb-20261205 systemd[1]: Started kura-management-agent-v2.service - Independent Kura management agent with a dedicated non-Root identity.
+Dec 05 05:49:51.379128 yofc-nm-vm-boot-restore-r275bb-20261205 yofc-management-agent[13734]: 2026-12-04T21:49:51.379107Z  INFO yofc_management_agent: agent local control ready socket=/run/kura-management-agent-runtime/control.sock
+Dec 05 05:50:03.048443 yofc-nm-vm-boot-restore-r275bb-20261205 yofc-management-agent[13734]: 2026-12-04T21:50:03.048399Z  WARN yofc_management_agent::local: local control peer rejected error=unexpected end of file
+--- reader socket + any reader logs ---
+Dec 05 05:49:51.253600 yofc-nm-vm-boot-restore-r275bb-20261205 systemd[1]: Listening on kura-ownership-markers.socket - Kura network ownership marker socket.
+Dec 05 05:50:04.716818 yofc-nm-vm-boot-restore-r275bb-20261205 systemd[1]: Closed kura-ownership-markers.socket - Kura network ownership marker socket.
+Dec 05 05:51:18.216829 yofc-nm-vm-boot-restore-r275bb-20261205 systemd[1]: Listening on kura-ownership-markers.socket - Kura network ownership marker socket.
+--- agent readiness ---
+MainPID=13734
+InvocationID=24ba522af68442eeaaed6726a6f7e51e
+/run/kura-management-agent-enrollment.sock
+/run/kura-management-enrollment-reader.sock
+/run/kura-ownership-markers.sock
+
+/run/kura-management-agent-runtime:
+control.sock
