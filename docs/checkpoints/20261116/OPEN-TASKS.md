@@ -1,3 +1,7 @@
+## 2026-12-05 R281 Container 包实装、直接 purge、包缺席冷启与保留重装
+
+kura-container f5e7571 正式包在新 Debian 容器实装于当前六包组合，正式 REST 读回 ContainerInstance 工厂；已装态直接 purge、包缺席 PID 1 冷启、原包保留重装通过，5 文件载荷逐一相同。无容器引擎，不主张容器激活。全部退出码 0，容器停放，R21 仍唯一运行 VM，完整 3/12。R278–R281 补齐 R270/R271 登记的 Camel/OPC UA/Cloud/Container 四个包级格子，业务层沿各自原件。[R281](../20261201/container-retention-r281/README.md)
+
 ## 2026-12-05 R280 Cloud 包实装、直接 purge、包缺席冷启与保留重装
 
 kura-cloud 6344527 正式包在新 Debian 容器实装于当前六包组合，正式 REST 读回 7 个 Cloud 组件工厂；已装态直接 purge、包缺席 PID 1 冷启、原包保留重装通过，12 文件载荷逐一相同，工厂随包去留。未创建 CloudService 三成员栈，不主张 broker 连接。全部退出码 0，容器停放，R21 仍唯一运行 VM，完整 3/12。Container 格子仍空白。[R280](../20261201/cloud-retention-r280/README.md)
