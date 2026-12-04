@@ -1,3 +1,7 @@
+## 2026-12-05 R282 OPC UA Asset 接线图（未通过，原因待定）
+
+正式 REST 接线图入口与格式已核实并记录；Timer→Asset→Logger 创建成功但无报文流。下一步先开 DEBUG 看 Timer 激活与 SimpleTimerExecutor。完整 3/12。[R282](../20261201/opcua-asset-r282/README.md)
+
 ## 2026-12-05 续接入口（供下一会话直接执行）
 
 现场：18 仓 0 ahead/0 behind，四台 VM（R274/R275/R275b/R277）停放，R21 唯一运行 VM，所有场景容器停放。R278–R281 的容器路线模板在 `.management-restart-20261201/camel-retention-r278/control/`（scene/run/payload/final-material/cold-exact/cleanup），换包只需替换 build-/stage-/purge- 与一个 REST 读回脚本。

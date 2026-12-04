@@ -1,6 +1,6 @@
 # 2026-12-01 原 12 个父项当前核证
 
-截至 2026-12-05 R281，完整通过 **3/12**，为用户确认范围的父项 #2、G021/G022 的 #10 和已核证冻结范围的上游逻辑同步 #11。其余九项已有分段实证，按下表核对尚需的证据。R37 和 R86 各以当时登记的制品通过四网关同时在线、Kura 可用的部署验收。R86 之后，最新安装链已核到单网关的合法 Main、正式绑定、三笔中心任务及原绑定下的两代证书、端口迁移以及中心与网关两端的跨主机名迁移。R179 又实证已绑定网关的 Core 与 Networking 配套换版、R017 原号激活和同证书恢复五笔中心任务。后续按 [原 12 个父项](../20261116/OPEN-TASKS.md#冻结完整台账) 验收。[R37](current-release-e2e-r37.md) · [R86](candidate-r86/README.md) · [R158](main-cold-r158/README.md) · [R159](gateway-bind-r159/README.md) · [R167](transport-renewed-r167/README.md) · [R171](transport-host-r171/README.md) · [R172](center-origin-r172/README.md) · [R179](enrolled-companion-r179/README.md)
+截至 2026-12-05 R282，完整通过 **3/12**，为用户确认范围的父项 #2、G021/G022 的 #10 和已核证冻结范围的上游逻辑同步 #11。其余九项已有分段实证，按下表核对尚需的证据。R37 和 R86 各以当时登记的制品通过四网关同时在线、Kura 可用的部署验收。R86 之后，最新安装链已核到单网关的合法 Main、正式绑定、三笔中心任务及原绑定下的两代证书、端口迁移以及中心与网关两端的跨主机名迁移。R179 又实证已绑定网关的 Core 与 Networking 配套换版、R017 原号激活和同证书恢复五笔中心任务。后续按 [原 12 个父项](../20261116/OPEN-TASKS.md#冻结完整台账) 验收。[R37](current-release-e2e-r37.md) · [R86](candidate-r86/README.md) · [R158](main-cold-r158/README.md) · [R159](gateway-bind-r159/README.md) · [R167](transport-renewed-r167/README.md) · [R171](transport-host-r171/README.md) · [R172](center-origin-r172/README.md) · [R179](enrolled-companion-r179/README.md)
 
 ## 后续联验顺序
 
@@ -291,3 +291,5 @@ R281 补 #3/#12 的 Container 包格子，关联 #4。从登记提交正式构�
 2026-12-05 全仓推送：按仓库约定把此前会话遗留的本地提交快进推送到各 fork `heyoulin-kura`（先 fetch 确认 0 behind）：kura-camel 3（至 9ec44ad）、kura-cloud 5（至 6344527）、kura-container 4（至 f5e7571）、kura-deployment 7（至 a893fa5）、kura-management-ui 21（至 e03c807）、kura-opcua 1（至 31c6363）、kura-position 1（至 9a6c0ea）、kura-wires 4（至 36b6aff）、plc4x-yofc 13（至 657e1de4af）；连同本日早先的 kura、kura-networking、kura-management-agent、kura-management-console，18 仓本地分支与 fork 全部 0 ahead/0 behind。
 
 2026-12-05 冷读复核：从已提交树对 R277–R281 五个检查点重新执行 `shasum -a 256 -c SHA256SUMS` 与 `python3 -B verify.py`，全部通过；R278–R281 的正式 deb 与登记摘要一致。
+
+R282 尝试 #4 的 OPC UA Asset 实际读取：核实并走通正式 REST `PUT /services/wire/v1/graph/snapshot` 的接线图格式（`WireGraph` 字符串 + 各组件 `service.factoryPid`，不可预建实例），Timer→Asset→Logger 与两条连线被产品创建；但观察窗口内无 WireEnvelope、无 OPC UA 连接、无样本值，原因未定位，**不作通过**。容器停放，R190/R21 保持，完整 3/12。[R282](opcua-asset-r282/README.md)

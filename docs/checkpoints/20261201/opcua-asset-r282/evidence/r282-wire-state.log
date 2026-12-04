@@ -1,0 +1,4 @@
+{"components":[{"pid":"r282-timer","inputPortCount":0,"outputPortCount":1,"renderingProperties":{"position":{"x":0,"y":0},"inputPortNames":{},"outputPortNames":{}}},{"pid":"r282-asset","inputPortCount":1,"outputPortCount":1,"renderingProperties":{"position":{"x":0,"y":0},"inputPortNames":{},"outputPortNames":{}}},{"pid":"r282-logger","inputPortCount":1,"outputPortCount":0,"renderingProperties":{"position":{"x":0,"y":0},"inputPortNames":{},"outputPortNames":{}}}],"wires":[{"emitter":"r282-timer","emitterPort":0,"receiver":"r282-asset","receiverPort":0},{"emitter":"r282-asset","emitterPort":0,"receiver":"r282-logger","receiverPort":0}]}
+['r282-asset', 'r282-logger', 'r282-opcua-driver', 'r282-timer']
+envelopes=0 opcua-connect=0 wires=2
+7

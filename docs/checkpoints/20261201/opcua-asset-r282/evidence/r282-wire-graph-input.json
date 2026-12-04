@@ -1,0 +1,72 @@
+{
+ "configs": [
+  {
+   "pid": "org.eclipse.kura.wire.graph.WireGraphService",
+   "properties": {
+    "WireGraph": {
+     "type": "STRING",
+     "value": "{\"components\": [{\"pid\": \"r282-timer\", \"outputPortCount\": 1}, {\"pid\": \"r282-asset\", \"inputPortCount\": 1, \"outputPortCount\": 1}, {\"pid\": \"r282-logger\", \"inputPortCount\": 1}], \"wires\": [{\"emitter\": \"r282-timer\", \"receiver\": \"r282-asset\", \"emitterPort\": 0, \"receiverPort\": 0}, {\"emitter\": \"r282-asset\", \"receiver\": \"r282-logger\", \"emitterPort\": 0, \"receiverPort\": 0}]}"
+    }
+   }
+  },
+  {
+   "pid": "r282-timer",
+   "factoryPid": "org.eclipse.kura.wire.Timer",
+   "properties": {
+    "type": {
+     "type": "STRING",
+     "value": "SIMPLE"
+    },
+    "simple.interval": {
+     "type": "INTEGER",
+     "value": 2
+    },
+    "simple.time.unit": {
+     "type": "STRING",
+     "value": "SECONDS"
+    },
+    "simple.first.tick.policy": {
+     "type": "STRING",
+     "value": "DEFAULT"
+    }
+   }
+  },
+  {
+   "pid": "r282-asset",
+   "factoryPid": "org.eclipse.kura.wire.WireAsset",
+   "properties": {
+    "asset.desc": {
+     "type": "STRING",
+     "value": "R282 OPC UA asset"
+    },
+    "driver.pid": {
+     "type": "STRING",
+     "value": "r282-opcua-driver"
+    },
+    "+sample#enabled": {
+     "type": "BOOLEAN",
+     "value": true
+    },
+    "+sample#type": {
+     "type": "STRING",
+     "value": "READ"
+    },
+    "+sample#value.type": {
+     "type": "STRING",
+     "value": "INTEGER"
+    },
+    "+sample#node.id": {
+     "type": "STRING",
+     "value": "ns=2;s=sample"
+    }
+   }
+  },
+  {
+   "pid": "r282-logger",
+   "factoryPid": "org.eclipse.kura.wire.Logger",
+   "properties": {
+    "log.verbosity": "VERBOSE"
+   }
+  }
+ ]
+}
