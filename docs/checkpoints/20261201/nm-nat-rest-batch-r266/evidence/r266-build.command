@@ -1,0 +1,1 @@
+bash /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-nat-rest-batch-r266/control/maven.sh -Dkura.build.qualifier=20261203231233 -Dpackage.revision=266 -pl distrib\,distrib-firewall -am package

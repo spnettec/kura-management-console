@@ -1,0 +1,7 @@
+-A postrouting-kura-ipf -s 192.0.2.10/32 -d 203.0.113.77/32 -o y266wan1 -p udp -j MASQUERADE
+-A postrouting-kura-ipf -s 2001:db8:266:1::10/128 -d 2001:db8:266:ff::77/128 -o y266wan1 -p udp -j MASQUERADE
+-A postrouting-kura-ipf -s 2001:db8:266:1::10/128 -d 2001:db8:266:ff::77/128 -o y266wan2 -p udp -j MASQUERADE
+-A forward-kura-ipf -s 192.0.2.10/32 -d 203.0.113.77/32 -i y266lan -o y266wan2 -p udp -m udp -j ACCEPT
+/opt/eclipse/kura/user/snapshots/snapshot_0.xml: OK
+/opt/eclipse/kura/user/snapshots/snapshot_1796339599096.xml: OK
+/opt/eclipse/kura/user/snapshots/snapshot_1796339599360.xml: OK
