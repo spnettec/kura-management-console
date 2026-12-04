@@ -1,3 +1,12 @@
+## 2026-12-05 续接入口（供下一会话直接执行）
+
+现场：18 仓 0 ahead/0 behind，四台 VM（R274/R275/R275b/R277）停放，R21 唯一运行 VM，所有场景容器停放。R278–R281 的容器路线模板在 `.management-restart-20261201/camel-retention-r278/control/`（scene/run/payload/final-material/cold-exact/cleanup），换包只需替换 build-/stage-/purge- 与一个 REST 读回脚本。
+
+1. **#5 跨 boot 链**：沿 R230–R236（`nm-handback-r230`…`nm-interruption-r236`）的 agent companion 包与夹具，在 VM 上贯通交还→真实 reboot→合法恢复→原号再接管；VM 路线与 `nm-vm-boot-fresh-r277/control/`（vm-install/network-fixture/route-state）同构，夹具注意：Kura 的 `NMConfigurationEnforcementHandler` 会回滚外部对 NM profile 的修改并重新激活被断开的 WAN，备用口测试须在对端命名空间做二层 down。
+2. **OPC UA 业务层**：REST 入口 `PUT /services/wire/v1/graph/snapshot`（`ComponentConfigurationList`，`WireGraphService` 的 `WireGraph` 字符串属性内含组件与连线 JSON），Timer 工厂 `org.eclipse.kura.wire.Timer`，Asset 工厂 `org.eclipse.kura.wire.WireAsset`（`driver.pid`、`asset.desc`、通道属性格式待从 Core 的 wires 实现核对），Driver 实例沿 R279（`endpoint.port` INTEGER）；回环端点用 `asset-ui-r175/control/opc-peer.py` + `peer-lib` 以 `--network container:` 挂入。
+3. **Cloud 三成员**：GWT `createCloudServiceFromFactory` RPC 成组创建（R185 `cloud-browser.mjs`），broker 用 `eclipse-mosquitto:2` 以 `--network container:` 监听回环 28185。
+4. **Container 业务层**：R206 `provision-engine.sh`（引擎 tar `docker-console-host-r188/artifacts/docker-engine-bins.tar`、镜像 `alpine:latest abbc135a…`、`yofc-r206-docker.service`、`workload.sh`）可复用；产品路径需先经 agent 具名计划把引擎配置提交为 `CORE_COMMITTED` 再派发工厂创建号，沿 R206 的 plan/admission 原件。
+
 ## 2026-12-05 全仓推送完成
 
 遗留本地提交已按仓库约定快进推送到各 fork heyoulin-kura（camel 3、cloud 5、container 4、deployment 7、management-ui 21、opcua 1、position 1、wires 4、plc4x 13，均 0 behind）。至此 18 仓本地与 fork 全部 0 ahead/0 behind。
