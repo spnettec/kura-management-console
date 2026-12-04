@@ -1,0 +1,10 @@
+-A input-kura -p tcp -m tcp --dport 22 -j ACCEPT
+-A input-kura -p tcp -m tcp --dport 443 -j ACCEPT
+-A input-kura -p tcp -m tcp --dport 8080 -j ACCEPT
+-N forward-kura-pf
+-A forward-kura-pf -d 2001:db8:267:1::10/128 -i y267lan -o y267wan1 -p tcp -m tcp -j ACCEPT
+-A forward-kura-pf -s 2001:db8:267:1::10/128 -i y267wan1 -o y267lan -p tcp -m state --state RELATED,ESTABLISHED -j ACCEPT
+-A forward-kura-pf -j RETURN
+/opt/eclipse/kura/user/snapshots/snapshot_0.xml: OK
+/opt/eclipse/kura/user/snapshots/snapshot_1796390863609.xml: OK
+/opt/eclipse/kura/user/snapshots/snapshot_1796390863896.xml: OK

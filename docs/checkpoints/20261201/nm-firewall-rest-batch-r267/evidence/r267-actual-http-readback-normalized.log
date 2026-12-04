@@ -1,0 +1,6 @@
+-N forward-kura-pf
+-A forward-kura-pf -d 2001:db8:267:1::10/128 -i y267lan -o y267wan1 -p tcp -m tcp -j ACCEPT
+-A forward-kura-pf -s 2001:db8:267:1::10/128 -i y267wan1 -o y267lan -p tcp -m state --state RELATED,ESTABLISHED -j ACCEPT
+-A forward-kura-pf -j RETURN
+{"address": "192.0.2.9", "ipv6PortForwarding": "y267lan,y267wan1,2001:db8:267:1:0:0:0:10,tcp,8443,80,true,0:0:0:0:0:0:0:0/0,,,#", "kernelMatchesReadback": true, "natUnchanged": true, "openPorts": "22,tcp,0.0.0.0/0,,,,,#;443,tcp,0.0.0.0/0,,,,,#;8080,tcp,0.0.0.0/0,,,,,#", "phase": "corrected-batch", "readbackAttempts": 1}
+{"attempt": 1, "epoch": 1796391163.9207237, "openPorts": "22,tcp,0.0.0.0/0,,,,,#;443,tcp,0.0.0.0/0,,,,,#;8080,tcp,0.0.0.0/0,,,,,#"}
