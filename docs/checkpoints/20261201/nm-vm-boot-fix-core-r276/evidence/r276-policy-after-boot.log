@@ -1,0 +1,5 @@
+iptables
+-N forward-kura-ipf
+-A forward-kura-ipf -j RETURN
+-N postrouting-kura-ipf
+-A postrouting-kura-ipf -j RETURN

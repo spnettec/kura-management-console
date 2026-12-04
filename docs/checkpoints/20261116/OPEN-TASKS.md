@@ -1,3 +1,7 @@
+## 2026-12-05 R276 跨 boot 策略恢复修复收尾（R274 缺陷三层闭合）
+
+R275b VM 的 NM_OWNERSHIP_UNREADABLE 定位到 Core 读取器 NETWORKING_SHAS 未含新 drop-in；kura cc8b30d1 加入该哈希并正式重打 Core（ dhcp/bind 回归先行），R275b VM 升序换版。两次真实 boot：启动器先于 Kura 完成，归属拒绝 0，22 个发布实例全部成功，NAT 策略恢复，经 wan2 两族 UDP 回显通过。三层提交：kura-networking 9ef768b、kura-management-agent 9f54d9e、kura cc8b30d1（均本地未推送）。跨 boot 后 NM 连接重选（wan1 未自动激活）与探测路由持久化为既有现象另行核定。三台 VM 停放保留，完整 3/12。[R276](../20261201/nm-vm-boot-fix-core-r276/README.md)
+
 ## 2026-12-05 R275 普通模式跨 boot 策略恢复的修复尝试（未完成）
 
 承接 R274。启动器路径在 R274 VM 手工证实可恢复基线且其后发布全部成功。kura-networking 9ef768b（drop-in 拉起并排序 firewall.service，前代 drop-in 可升级，38 项脚本测试，正式回归 2,292 项）与 agent 9f54d9e（配对门禁要求的审阅模板更新，登记 ELF 重打）在新 VM 正式安装通过、开机序列正确；但 agent 归属读取器对 NM 归属回答 NM_OWNERSHIP_UNREADABLE，NM provider 拒绝全部更新。下一步：让读取器把遗留启动器的 boot-restore 产物识别为遗留归属，重打配对包后以同一 VM 流程复验。三台 VM 停放保留，完整 3/12。[R275](../20261201/nm-vm-boot-fix-r275/README.md)
