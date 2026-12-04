@@ -1,0 +1,11 @@
+configs-put http=200
+
+--- channels
+[{"name":"sample","type":"READ","valueType":"INTEGER","scaleOffsetType":"DEFINED_BY_VALUE_TYPE","valueScale":1.0,"valueOffset":0.0,"isEnabled":true}] http=200
+
+--- read
+[{"channelStatus":{"channelFlag":"FAILURE","exceptionMessage":"Got bad status: 2150891520"},"name":"sample","valueType":"INTEGER","timestamp":1796428520281}] http=200
+
+--- log
+2026-12-04T23:55:06,956 [pool-59-thread-1] INFO  o.e.k.i.d.o.ConnectionManager - Connecting to OPC-UA...
+2026-12-04T23:55:07,631 [milo-shared-thread-pool-0] INFO  o.e.k.i.d.o.ConnectionManager - Connecting to OPC-UA...done

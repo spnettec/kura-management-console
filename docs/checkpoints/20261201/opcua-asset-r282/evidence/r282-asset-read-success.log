@@ -1,0 +1,18 @@
+configs-put http=200
+
+--- channels
+[{"name":"sample","type":"READ","valueType":"INTEGER","scaleOffsetType":"DEFINED_BY_VALUE_TYPE","valueScale":1.0,"valueOffset":0.0,"isEnabled":true}] http=200
+
+--- read
+[{"channelStatus":{"channelFlag":"SUCCESS"},"name":"sample","valueType":"INTEGER","value":17511,"timestamp":1796428419540}] http=200
+
+--- peer readback
+--- log
+2026-12-04T23:55:42,953 [WiresTimer_r282-timer_1617699601] INFO  o.e.k.i.w.l.Logger - Received WireEnvelope from org.eclipse.kura.wire.WireAsset-1796428533401-22
+2026-12-04T23:55:42,954 [WiresTimer_r282-timer_1617699601] INFO  o.e.k.i.w.l.Logger -     sample : 17511
+2026-12-04T23:55:44,950 [WiresTimer_r282-timer_1617699601] INFO  o.e.k.i.w.l.Logger - Received WireEnvelope from org.eclipse.kura.wire.WireAsset-1796428533401-22
+2026-12-04T23:55:44,951 [WiresTimer_r282-timer_1617699601] INFO  o.e.k.i.w.l.Logger -     sample : 17511
+2026-12-04T23:55:46,955 [WiresTimer_r282-timer_1617699601] INFO  o.e.k.i.w.l.Logger - Received WireEnvelope from org.eclipse.kura.wire.WireAsset-1796428533401-22
+2026-12-04T23:55:46,956 [WiresTimer_r282-timer_1617699601] INFO  o.e.k.i.w.l.Logger -     sample : 17511
+2026-12-04T23:55:48,952 [WiresTimer_r282-timer_1617699601] INFO  o.e.k.i.w.l.Logger - Received WireEnvelope from org.eclipse.kura.wire.WireAsset-1796428533401-22
+2026-12-04T23:55:48,952 [WiresTimer_r282-timer_1617699601] INFO  o.e.k.i.w.l.Logger -     sample : 17511

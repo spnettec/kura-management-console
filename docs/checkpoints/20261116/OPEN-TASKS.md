@@ -1,3 +1,7 @@
+## 2026-12-05 R282 OPC UA Asset 实际读取通过（REST 接线图）
+
+通道键格式修正后，Timer→OPC UA Asset→Logger 每 2 秒读到 `sample=17511`（独立客户端一致）；直接 purge/包缺席冷启时配置保留、读值失败，保留重装后原 Asset 自动恢复。夹具教训与 REST 做法已固化在 R282 README。完整 3/12。[R282](../20261201/opcua-asset-r282/README.md)
+
 ## 2026-12-05 R282 OPC UA Asset 接线图（未通过，原因待定）
 
 正式 REST 接线图入口与格式已核实并记录；Timer→Asset→Logger 创建成功但无报文流。下一步先开 DEBUG 看 Timer 激活与 SimpleTimerExecutor。完整 3/12。[R282](../20261201/opcua-asset-r282/README.md)

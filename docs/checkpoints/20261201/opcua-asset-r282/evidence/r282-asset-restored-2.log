@@ -1,0 +1,9 @@
+login=200
+[{"name":"sample","type":"READ","valueType":"INTEGER","scaleOffsetType":"DEFINED_BY_VALUE_TYPE","valueScale":1.0,"valueOffset":0.0,"isEnabled":true}] http=200
+
+[{"channelStatus":{"channelFlag":"SUCCESS"},"name":"sample","valueType":"INTEGER","value":17511,"timestamp":1796428693721}] http=200
+
+since-main: envelopes=7 sample-values=7 opcua-connect-done=1 driver-not-attached=5
+2026-12-04T23:58:24,672 [WiresTimer_r282-timer_932307137] INFO  o.e.k.i.w.l.Logger -     sample : 17511
+2026-12-04T23:58:26,671 [WiresTimer_r282-timer_932307137] INFO  o.e.k.i.w.l.Logger -     sample : 17511
+opcua-connect-lines-total=44
