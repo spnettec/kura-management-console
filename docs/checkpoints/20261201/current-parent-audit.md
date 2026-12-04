@@ -289,3 +289,5 @@ R280 补 #3/#12 的 Cloud 包格子，关联 #4。从登记提交正式构建并
 R281 补 #3/#12 的 Container 包格子，关联 #4。从登记提交正式构建并在新 Debian 现场实装，正式 REST 读回 `ContainerInstance` 工厂；已装态直接 purge 后工厂消失，包缺席 PID 1 冷启保持合法 Main，原包保留重装后 5 文件逐一相同、工厂回来。无容器引擎，不主张容器激活。全部记录退出码 0。R190/R21 保持，无新 VM，容器正常退出 0，完整 3/12。[R281](container-retention-r281/README.md)
 
 2026-12-05 全仓推送：按仓库约定把此前会话遗留的本地提交快进推送到各 fork `heyoulin-kura`（先 fetch 确认 0 behind）：kura-camel 3（至 9ec44ad）、kura-cloud 5（至 6344527）、kura-container 4（至 f5e7571）、kura-deployment 7（至 a893fa5）、kura-management-ui 21（至 e03c807）、kura-opcua 1（至 31c6363）、kura-position 1（至 9a6c0ea）、kura-wires 4（至 36b6aff）、plc4x-yofc 13（至 657e1de4af）；连同本日早先的 kura、kura-networking、kura-management-agent、kura-management-console，18 仓本地分支与 fork 全部 0 ahead/0 behind。
+
+2026-12-05 冷读复核：从已提交树对 R277–R281 五个检查点重新执行 `shasum -a 256 -c SHA256SUMS` 与 `python3 -B verify.py`，全部通过；R278–R281 的正式 deb 与登记摘要一致。
