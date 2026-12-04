@@ -1,0 +1,167 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO]
+[INFO] Parent POM for kura-opcua                                          [pom]
+[INFO] Milo runtime bundles with relocated Guava package wiring           [pom]
+[INFO] OPC UA DigitalPetri OSGi runtime                                [bundle]
+[INFO] org.eclipse.kura.driver.opcua.provider                          [bundle]
+[INFO] kura-opcua.distrib                                                 [pom]
+[INFO] Kura OPC UA Deployment Package                                     [pom]
+[INFO] Kura OPC-UA PDE Deps                                               [pom]
+[INFO] kura-opcua                                                         [pom]
+[INFO]
+[INFO] -----------------< org.eclipse.kura:kura-opcua.parent >-----------------
+[INFO] Building Parent POM for kura-opcua 2.0.0-SNAPSHOT                  [1/8]
+[INFO]   from bundles/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO]
+[INFO] --------< org.eclipse.kura:org.eclipse.kura.opcua.milo.runtime >--------
+[INFO] Building Milo runtime bundles with relocated Guava package wiring 2.0.0-SNAPSHOT [2/8]
+[INFO]   from bundles/org.eclipse.kura.opcua.milo.runtime/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO]
+[INFO] --- dependency:3.8.1:copy-dependencies (stage-upstream) @ org.eclipse.kura.opcua.milo.runtime ---
+[INFO]
+[INFO] --- antrun:3.1.0:run (wire-milo) @ org.eclipse.kura.opcua.milo.runtime ---
+[INFO] Executing tasks
+[INFO] Executed tasks
+[INFO]
+[INFO] --- build-helper:3.6.0:attach-artifact (attach-wired-bundles) @ org.eclipse.kura.opcua.milo.runtime ---
+[INFO]
+[INFO] ------------< org.eclipse.kura:org.eclipse.kura.opcua.fsm >-------------
+[INFO] Building OPC UA DigitalPetri OSGi runtime 2.0.0-SNAPSHOT           [3/8]
+[INFO]   from bundles/org.eclipse.kura.opcua.fsm/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.opcua.fsm ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/opcua-retention-r279/source/bundles/org.eclipse.kura.opcua.fsm/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.opcua.fsm ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.opcua.fsm ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/opcua-retention-r279/source/bundles/org.eclipse.kura.opcua.fsm/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.opcua.fsm ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.opcua.fsm ---
+[INFO] Tests are skipped.
+[INFO]
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.opcua.fsm ---
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/opcua-retention-r279/source/bundles/org.eclipse.kura.opcua.fsm/target/org.eclipse.kura.opcua.fsm-2.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/opcua-retention-r279/source/bundles/org.eclipse.kura.opcua.fsm/target/osgi/generated/MANIFEST.MF
+[INFO]
+[INFO] ------< org.eclipse.kura:org.eclipse.kura.driver.opcua.provider >-------
+[INFO] Building org.eclipse.kura.driver.opcua.provider 2.0.0-SNAPSHOT     [4/8]
+[INFO]   from bundles/org.eclipse.kura.driver.opcua.provider/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO]
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.driver.opcua.provider ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/opcua-retention-r279/source/bundles/org.eclipse.kura.driver.opcua.provider/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/opcua-retention-r279/source/bundles/org.eclipse.kura.driver.opcua.provider/target/osgi
+[INFO] Executed tasks
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.driver.opcua.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/opcua-retention-r279/source/bundles/org.eclipse.kura.driver.opcua.provider/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 4 resources from  to target/classes
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.driver.opcua.provider ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 25 source files with javac [debug parameters release 21] to target/classes
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/opcua-retention-r279/source/bundles/org.eclipse.kura.driver.opcua.provider/src/main/java/org/eclipse/kura/internal/driver/opcua/SubscriptionManager.java: Some input files use or override a deprecated API.
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/opcua-retention-r279/source/bundles/org.eclipse.kura.driver.opcua.provider/src/main/java/org/eclipse/kura/internal/driver/opcua/SubscriptionManager.java: Recompile with -Xlint:deprecation for details.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.driver.opcua.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/opcua-retention-r279/source/bundles/org.eclipse.kura.driver.opcua.provider/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.driver.opcua.provider ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 3 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/opcua-retention-r279/source/bundles/org.eclipse.kura.driver.opcua.provider/src/test/java/org/eclipse/kura/internal/driver/opcua/OpcUaChannelDescriptorTest.java: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/opcua-retention-r279/source/bundles/org.eclipse.kura.driver.opcua.provider/src/test/java/org/eclipse/kura/internal/driver/opcua/OpcUaChannelDescriptorTest.java uses unchecked or unsafe operations.
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/opcua-retention-r279/source/bundles/org.eclipse.kura.driver.opcua.provider/src/test/java/org/eclipse/kura/internal/driver/opcua/OpcUaChannelDescriptorTest.java: Recompile with -Xlint:unchecked for details.
+[INFO]
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.driver.opcua.provider ---
+[INFO] Tests are skipped.
+[INFO]
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.driver.opcua.provider ---
+[WARNING] Include-Resource: overriding OSGI-INF/OpcUaDriverComponent.xml=OSGI-INF/OpcUaDriverComponent.xml,OSGI-INF/l10n/OpcUaDriver_en.properties=OSGI-INF/l10n/OpcUaDriver_en.properties,OSGI-INF/l10n/OpcUaDriver_zh.properties=OSGI-INF/l10n/OpcUaDriver_zh.properties,OSGI-INF/metatype/org.eclipse.kura.driver.opcua.xml=OSGI-INF/metatype/org.eclipse.kura.driver.opcua.xml with /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/opcua-retention-r279/source/bundles/org.eclipse.kura.driver.opcua.provider/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/opcua-retention-r279/source/bundles/org.eclipse.kura.driver.opcua.provider/target/org.eclipse.kura.driver.opcua.provider-2.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/opcua-retention-r279/source/bundles/org.eclipse.kura.driver.opcua.provider/target/osgi/generated/MANIFEST.MF
+[INFO]
+[INFO] ----------------< org.eclipse.kura:kura-opcua.distrib >-----------------
+[INFO] Building kura-opcua.distrib 2.0.0-SNAPSHOT                         [5/8]
+[INFO]   from distrib/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO]
+[INFO] --- build-helper:3.6.0:regex-property (regex-property) @ kura-opcua.distrib ---
+[INFO]
+[INFO] --- antrun:3.1.0:run (read-package-git-head) @ kura-opcua.distrib ---
+[INFO] Executing tasks
+[INFO] Executed tasks
+[INFO]
+[INFO] --- dependency:3.8.1:copy-dependencies (fetch-driver-bundle) @ kura-opcua.distrib ---
+[INFO]
+[INFO] --- dependency:3.8.1:copy-dependencies (fetch-runtime-libs) @ kura-opcua.distrib ---
+[INFO]
+[INFO] --- jdeb:1.14:jdeb (generate-deb) @ kura-opcua.distrib ---
+[INFO] Accepted outputTimestamp parameter: 1980-02-01T00:00:00Z
+[INFO] Creating debian package: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/opcua-retention-r279/source/distrib/target/deb/kura-opcua_2.0.0+api2~git20261204231521.31c6363-279_all.deb
+[INFO] Building data
+[INFO] file:./opt/eclipse/kura/siblings/opcua/6s/org.eclipse.kura.driver.opcua.provider-2.0.0-SNAPSHOT.jar size:101873 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 01b1f492cc90a29200d63d426ed48170
+[INFO] file:./opt/eclipse/kura/siblings/opcua/6/org.eclipse.kura.opcua.fsm-2.0.0-SNAPSHOT.jar size:63951 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: f538f629e1a2cf0e3396a4b66987c033
+[INFO] file:./opt/eclipse/kura/siblings/opcua/6/org.eclipse.kura.opcua.milo.runtime-2.0.0-SNAPSHOT-sdk-client.jar size:1774255 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: bca3b98628f4c5874914ea51d54d517d
+[INFO] file:./opt/eclipse/kura/siblings/opcua/6/org.eclipse.kura.opcua.milo.runtime-2.0.0-SNAPSHOT-sdk-core.jar size:199940 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: c583d727499336770c4868b00697a892
+[INFO] file:./opt/eclipse/kura/siblings/opcua/6/org.eclipse.kura.opcua.milo.runtime-2.0.0-SNAPSHOT-stack-core.jar size:4324609 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 7a6b9b5caf5b9a1c568d3f8a46b1a10f
+[INFO] file:./opt/eclipse/kura/siblings/opcua/6/org.eclipse.kura.opcua.milo.runtime-2.0.0-SNAPSHOT-transport.jar size:102061 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: a4bf219447e31511aef5361d08658b31
+[INFO] file:./opt/eclipse/kura/libexec/addons/opcua/kura_opcua_install.sh size:583 mode:493 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 334de91515fe6a62dd78bb09c6c0676f
+[INFO] file:./opt/eclipse/kura/libexec/addons/opcua/sibling_registry.sh size:4389 mode:493 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: fc0c33333f0457eff2243631a276cd54
+[INFO] file:./opt/eclipse/kura/libexec/addons/opcua/kura_opcua_uninstall.sh size:583 mode:493 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: e21d7329f66e26771cb5754bb9aef117
+[INFO] Total size: 6572244
+[INFO] Building conffiles
+[INFO] Building control
+[INFO] Adding control: postinst
+[INFO] Adding control: postrm
+[INFO] Skipping 'conffiles' generation. No entries defined in maven/pom or ant/build.xml.
+[INFO] Adding control: control
+[INFO] Adding control: md5sums
+[INFO] Creating changes file: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/opcua-retention-r279/source/distrib/target/kura-opcua.distrib_2.0.0~git20261204231521.31c6363_all.changes
+[INFO] Attaching created debian package /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/opcua-retention-r279/source/distrib/target/deb/kura-opcua_2.0.0+api2~git20261204231521.31c6363-279_all.deb
+[INFO]
+[INFO] -------------------< org.eclipse.kura:kura-opcua.dp >-------------------
+[INFO] Building Kura OPC UA Deployment Package 2.0.0-SNAPSHOT             [6/8]
+[INFO]   from dp/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO]
+[INFO] --- kura-dp:6.0.0-SNAPSHOT:package (default) @ kura-opcua.dp ---
+[INFO] Attached /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/opcua-retention-r279/source/dp/target/kura-opcua.dp_2.0.0-SNAPSHOT.dp (2.0.0.20261204231520)
+[INFO]
+[INFO] ----------------< org.eclipse.kura:kura-opcua-pde-deps >----------------
+[INFO] Building Kura OPC-UA PDE Deps 2.0.0-SNAPSHOT                       [7/8]
+[INFO]   from kura-opcua-pde-deps/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO]
+[INFO] --------------------< org.eclipse.kura:kura-opcua >---------------------
+[INFO] Building kura-opcua 2.0.0-SNAPSHOT                                 [8/8]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for kura-opcua 2.0.0-SNAPSHOT:
+[INFO]
+[INFO] Parent POM for kura-opcua .......................... SUCCESS [  0.001 s]
+[INFO] Milo runtime bundles with relocated Guava package wiring SUCCESS [  1.799 s]
+[INFO] OPC UA DigitalPetri OSGi runtime ................... SUCCESS [  0.453 s]
+[INFO] org.eclipse.kura.driver.opcua.provider ............. SUCCESS [  1.247 s]
+[INFO] kura-opcua.distrib ................................. SUCCESS [  0.431 s]
+[INFO] Kura OPC UA Deployment Package ..................... SUCCESS [  0.176 s]
+[INFO] Kura OPC-UA PDE Deps ............................... SUCCESS [  0.000 s]
+[INFO] kura-opcua ......................................... SUCCESS [  0.000 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.507 s
+[INFO] Finished at: 2026-12-05T07:15:25+08:00
+[INFO] ------------------------------------------------------------------------
