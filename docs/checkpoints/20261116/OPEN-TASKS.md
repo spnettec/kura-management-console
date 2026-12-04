@@ -1,3 +1,7 @@
+## 2026-12-05 R280 Cloud 包实装、直接 purge、包缺席冷启与保留重装
+
+kura-cloud 6344527 正式包在新 Debian 容器实装于当前六包组合，正式 REST 读回 7 个 Cloud 组件工厂；已装态直接 purge、包缺席 PID 1 冷启、原包保留重装通过，12 文件载荷逐一相同，工厂随包去留。未创建 CloudService 三成员栈，不主张 broker 连接。全部退出码 0，容器停放，R21 仍唯一运行 VM，完整 3/12。Container 格子仍空白。[R280](../20261201/cloud-retention-r280/README.md)
+
 ## 2026-12-05 R279 OPC UA 包实装、直接 purge、包缺席冷启与保留重装
 
 kura-opcua 31c6363 正式包在新 Debian 容器实装于当前六包组合，正式 REST 建立指向独立回环端点（asyncua，127.0.0.1:17500）的 Driver 工厂实例；已装态直接 purge、包缺席 PID 1 冷启、原包保留重装通过，9 文件载荷逐一相同，工厂 OCD 随包去留而 Driver 配置保留。Driver 懒连接，未驱动 Asset 读取，不主张连接通过。全部退出码 0，容器停放，R21 仍唯一运行 VM，完整 3/12。Cloud、Container 格子仍空白。[R279](../20261201/opcua-retention-r279/README.md)

@@ -1,0 +1,1 @@
+bash /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/cloud-retention-r280/control/maven.sh -Dkura.build.qualifier=20261204232132 -Dpackage.revision=280 -DskipTests package

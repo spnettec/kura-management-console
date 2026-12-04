@@ -1,0 +1,18 @@
+r280-lan net:[4026534042]
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+client@if2       UP             192.0.2.10/24 2001:db8:280:1::10/64 fe80::3819:94ff:fe63:85db/64
+r280-wan1 net:[4026534155]
+lo               UNKNOWN        127.0.0.1/8 203.0.113.77/32 2001:db8:280:ff::77/128 ::1/128
+server@if3       UP             198.51.100.2/27 2001:db8:280:2::2/64 fe80::7462:20ff:fe88:14f4/64
+r280-wan2 net:[4026534255]
+lo               UNKNOWN        127.0.0.1/8 203.0.113.77/32 2001:db8:280:ff::77/128 ::1/128
+server@if4       UP             198.51.100.66/27 2001:db8:280:3::2/64 fe80::9c85:cfff:fe65:7cc6/64
+table ip filter
+table ip nat
+table ip mangle
+table ip6 filter
+table ip6 nat
+table ip6 mangle
+10
+Result=success
+ExecMainStatus=0
