@@ -1,0 +1,11 @@
+r274-lan net:[4026533403]
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+client@if3       UP             192.0.2.10/24 2001:db8:274:1::10/64 fe80::f8f4:75ff:fe73:81af/64
+r274-wan1 net:[4026534051]
+lo               UNKNOWN        127.0.0.1/8 203.0.113.77/32 2001:db8:274:ff::77/128 ::1/128
+server@if4       UP             198.51.100.2/27 2001:db8:274:2::2/64 fe80::f407:afff:fe4d:d4ef/64
+r274-wan2 net:[4026534152]
+lo               UNKNOWN        127.0.0.1/8 203.0.113.77/32 2001:db8:274:ff::77/128 ::1/128
+server@if5       UP             198.51.100.66/27 2001:db8:274:3::2/64 fe80::44c9:caff:fecf:c427/64
+Result=success
+ExecMainStatus=0

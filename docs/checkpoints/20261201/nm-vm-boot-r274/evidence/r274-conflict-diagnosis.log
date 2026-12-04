@@ -1,0 +1,39 @@
+--- units running kura_firewall_boot.py ---
+(no unit runs kura_firewall_boot.py)
+--- kura-firewall-tables check ---
+/run/kura-firewall-tables.sock
+--- recorded baseline vs kernel ---
+/var/lib/kura-legacy-firewall/boot-restore/:
+total 4
+drwx------ 1 root root   82 Dec  5 05:28 .
+drwxr-xr-x 1 root root   56 Dec  5 05:27 ..
+-rw------- 1 root root 2010 Dec  5 05:28 96756c9d-1445-40c0-8836-d45f7610fe31.json
+
+/var/lib/kura-legacy-firewall/rules/:
+total 12
+drwx------ 1 kurad kurad   70 Dec  5 05:33 .
+drwxr-xr-x 1 root  root    56 Dec  5 05:27 ..
+-rw------- 1 kurad kurad 6772 Dec  5 05:29 ip6tables
+-rw------- 1 kurad kurad 3693 Dec  5 05:29 iptables
+drwx------ 1 kurad kurad    8 Dec  5 05:29 publication-sender
+*filter
+:INPUT DROP [0:0]
+:FORWARD DROP [0:0]
+:OUTPUT ACCEPT [0:0]
+:input-kura - [0:0]
+:output-kura - [0:0]
+:forward-kura - [0:0]
+:forward-kura-pf - [0:0]
+:forward-kura-ipf - [0:0]
+-I INPUT -j input-kura
+-I OUTPUT -j output-kura
+-I FORWARD -j forward-kura
+-I forward-kura -j forward-kura-pf
+-I forward-kura -j forward-kura-ipf
+-A input-kura -i lo -j ACCEPT
+-A input-kura -m state --state RELATED,ESTA
+--- kernel INPUT now ---
+-P INPUT ACCEPT
+--- boot-restore json head ---
+{"binding": {"bootId": "9262fa2c-11c1-47bd-8113-855aea577fba", "helperSha256": "cecdac92a77eb81bce62b0fb5eb7b1a92e154718f62bb3d8a71fd073ee4a9ad8", "inputs": [null, null], "namespace": [5, 4026533404], "nativeReader": ["/
+--- helper CONFLICT site ---

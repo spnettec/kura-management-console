@@ -1,0 +1,39 @@
+{"family": 4, "route": {"cache": [], "dev": "y274wan2", "dst": "203.0.113.77", "flags": [], "from": "192.0.2.10", "gateway": "198.51.100.66", "iif": "y274lan"}}
+{"family": 6, "route": {"dev": "y274wan2", "dst": "2001:db8:274:ff::77", "flags": [], "gateway": "2001:db8:274:3::2", "iif": "y274lan", "metric": 200, "pref": "medium", "protocol": "static"}}
+Traceback (most recent call last):
+  File "/srv/yofc-r274/packets.py", line 124, in <module>
+    main(sys.argv[1:])
+    ~~~~^^^^^^^^^^^^^^
+  File "/srv/yofc-r274/packets.py", line 117, in main
+    serve(label, port, wan, json.loads(expected), Path(marker))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/yofc-r274/packets.py", line 42, in serve
+    assert peer[0] == expected[family], (wan, family, peer[0], expected[family])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('wan2', 0, '192.0.2.10', '198.51.100.65')
+{"wan": "wan1", "packets": 0}
+Traceback (most recent call last):
+  File "/srv/yofc-r274/packets.py", line 124, in <module>
+    main(sys.argv[1:])
+    ~~~~^^^^^^^^^^^^^^
+  File "/srv/yofc-r274/packets.py", line 119, in main
+    client(label, port, wan)
+    ~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/srv/yofc-r274/packets.py", line 64, in client
+    reply, addr = sock.recvfrom(2048)
+                  ~~~~~~~~~~~~~^^^^^^
+TimeoutError: timed out
+Traceback (most recent call last):
+  File "/srv/yofc-r274/packets.py", line 124, in <module>
+    main(sys.argv[1:])
+    ~~~~^^^^^^^^^^^^^^
+  File "/srv/yofc-r274/packets.py", line 122, in main
+    check(label, port, wan, *map(int, rest))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/yofc-r274/packets.py", line 103, in check
+    subprocess.run(process('lan', 'client', label, str(port), target), check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['ip', 'netns', 'exec', 'r274-lan', 'python3', '/srv/yofc-r274/packets.py', 'client', 'boot-backup', '42668', 'wan2']' returned non-zero exit status 1.

@@ -1,3 +1,7 @@
+## 2026-12-05 R274 普通模式双栈多 WAN 跨真实 Linux boot：链路与配置恢复，内核策略未恢复（缺陷候选）
+
+父项 #6，关联 #3/#12。解除 VM 禁令，新 Debian 13 ARM64 VM 经正式 vm-install.sh 装当前六包，双栈双 WAN 主用/切备/恢复 6 次回显通过。真实重启后 Kura/Agent/NM/合法 Main、快照、NM profile 与探测路由恢复，但内核 NAT/转发策略未恢复：发布 helper 以 CONFLICT（managed rule 1 missing or out of order, ipv4/filter/INPUT）拒绝全部发布，普通模式无任何单元开机重放基线，REST 重新应用同样被拒，IPv6 转发 0、INPUT 默认 ACCEPT。记为缺陷候选，修复方向（开机重放基线或 helper 视空内核为恢复 + 操作员恢复入口）待定。VM 停放保留，R190/R21 保持，完整 3/12。[R274](../20261201/nm-vm-boot-r274/README.md)
+
 ## 2026-12-04 R273 中心状态卷丢失后对已初始化数据库的重新首设被写库前拒绝
 
 父项 #7，关联 #8/#12。空状态卷的第二中心接同一 PostgreSQL：全新安装标识、首设态、ready 503；真实浏览器以相同数据库凭据重新首设，产品在写库前拒绝并提示原记录保留，configured 保持 false、22 张业务表不变，主中心就绪体与基线逐字节相同。卷权限、镜像换版中断、卷丢失后以备份恢复接续为其余待验格。R190/R21 保持，无新 VM，完整 3/12。[R273](../20261201/console-volume-loss-r273/README.md)

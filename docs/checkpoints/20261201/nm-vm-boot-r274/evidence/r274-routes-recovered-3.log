@@ -1,0 +1,30 @@
+Connection successfully reapplied to device 'y274wan1'.
+Fixture destination routes restored on original primary profile 06242f42-dc36-4843-a3bf-39c2ed73ad3e
+203.0.113.77 from 192.0.2.10 via 198.51.100.2 dev y274wan1
+    cache iif y274lan
+2001:db8:274:ff::77 via 2001:db8:274:2::2 dev y274wan1 proto static metric 100 iif y274lan pref medium
+203.0.113.77 via 198.51.100.2 dev y274wan1 src 198.51.100.1 uid 0
+    cache
+2001:db8:274:ff::77 via 2001:db8:274:2::2 dev y274wan1 proto static src 2001:db8:274:2::1 metric 100 pref medium
+4: y274wan1@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1280 qdisc noqueue state UP group default qlen 1000 link-netns r274-wan1
+    inet6 2001:db8:274:2::1/64 scope global noprefixroute
+       valid_lft forever preferred_lft forever
+Chain postrouting-kura-ipf (1 references)
+    pkts      bytes target     prot opt in     out     source               destination
+       0        0 MASQUERADE  udp  --  *      y274wan1  192.0.2.10           203.0.113.77
+       0        0 MASQUERADE  udp  --  *      y274wan2  192.0.2.10           203.0.113.77
+       0        0 RETURN     all  --  *      *       0.0.0.0/0            0.0.0.0/0
+Chain postrouting-kura-ipf (1 references)
+    pkts      bytes target     prot opt in     out     source               destination
+       0        0 MASQUERADE  udp  --  *      y274wan1  2001:db8:274:1::10   2001:db8:274:ff::77
+       0        0 MASQUERADE  udp  --  *      y274wan2  2001:db8:274:1::10   2001:db8:274:ff::77
+       0        0 RETURN     all  --  *      *       ::/0                 ::/0
+y274lan
+6f0d8eba-f52a-4c22-860f-125c74ca20b2
+100 (connected)
+y274wan1
+06242f42-dc36-4843-a3bf-39c2ed73ad3e
+100 (connected)
+y274wan2
+66cf2ed4-dc96-4795-b9e8-c3575b56b923
+100 (connected)
