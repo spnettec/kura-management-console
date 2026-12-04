@@ -293,3 +293,4 @@ R281 补 #3/#12 的 Container 包格子，关联 #4。从登记提交正式构�
 2026-12-05 冷读复核：从已提交树对 R277–R281 五个检查点重新执行 `shasum -a 256 -c SHA256SUMS` 与 `python3 -B verify.py`，全部通过；R278–R281 的正式 deb 与登记摘要一致。
 
 R282 尝试 #4 的 OPC UA Asset 实际读取：核实并走通正式 REST `PUT /services/wire/v1/graph/snapshot` 的接线图格式（`WireGraph` 字符串 + 各组件 `service.factoryPid`，不可预建实例），Timer→Asset→Logger 与两条连线被产品创建；但观察窗口内无 WireEnvelope、无 OPC UA 连接、无样本值，原因未定位，**不作通过**。容器停放，R190/R21 保持，完整 3/12。[R282](opcua-asset-r282/README.md)
+R282 续查：DEBUG 证实 Timer 正常触发、Driver 在启动后附着；通道属性键应为 `<通道>#<属性>`（无 `+` 前缀），修正后 200 并读回正确键，但重启后仍无 OPC UA 连接/报文/样本值。假设收窄到 `hasReadChannels` 计算或 Driver `read()` 未被调用，仍未归因。[R282](opcua-asset-r282/README.md)

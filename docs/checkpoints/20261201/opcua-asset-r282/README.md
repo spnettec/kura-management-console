@@ -18,7 +18,13 @@
 | 报文流 | 约 40 秒观察内 `Received WireEnvelope` 0 条、`Connecting to OPC-UA` 0 条、样本值 0 条 |
 | 其他 | 无 `failed to start timer`、无 Wire 相关 ERROR；两条 WARN 来自预建实例的删除阶段 |
 
-未定位的可能方向：Timer 组件是否因 `WireHelperService` 引用未满足而未激活、Timer 发射是否依赖服务追踪完成、Logger 所在层级。按现有证据不能归因产品或夹具。
+## 续查（DEBUG 开启后）
+
+- 把 `log4j.xml` 中 `org.eclipse.kura.internal.wire` 调到 DEBUG 后重启：`Timer` 正常 `Activating...Done`，`WireAsset` 激活，Timer 线程 `WiresTimer_r282-timer_*` 每 2 秒触发；Driver 在 Kura 启动后才 `Activating OPC-UA Driver... Done`，期间 Asset 记录 `Driver:r282-opcua-driver not attached`，随后不再出现。[DEBUG](evidence/r282-debug-after-restart.log)
+- 发现并修正通道属性键：`ChannelProperty.parse` 要求 `<通道名>#<属性>`（**无 `+` 前缀**，`+` 只是 metatype 模板前缀）。以正确键 `sample#enabled/type/value.type/node.id` 再 PUT 接线图返回 200，Asset 重新加载配置，`pidsWithFactory` 读回的属性键已是 `sample#…`。[修正请求](evidence/r282-wire-apply-7.log)
+- 再次重启 Main 后：Timer 持续触发、Driver 随后激活并附着，但**仍然没有 OPC UA 连接、没有 `Received WireEnvelope`、没有样本值**。[重启后读回](evidence/r282-asset-read-7.log)
+
+剩余假设收窄到：`BaseAssetConfiguration.hasReadChannels` 的计算时机/通道属性解析（`emitAllReadChannels` 在 `hasReadChannels()` 为假时直接跳过读取，与"无连接日志"一致），或 OPC UA Driver 的 `read()` 未被调用。仍不能归因产品或夹具，需在 DEBUG 下核对 `getAllReadRecords()` 为空的原因。log4j 改动已还原（`log4j.xml` 摘要与原件一致），容器再次正常退出 0 停放。
 
 ## 现场与登记
 
