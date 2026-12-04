@@ -1,0 +1,1 @@
+bash /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/camel-retention-r278/control/maven.sh -Dkura.build.qualifier=20261204225251 -Dpackage.revision=278 -DskipTests package

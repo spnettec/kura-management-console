@@ -1,3 +1,7 @@
+## 2026-12-05 R278 Camel 包实装、直接 purge、包缺席冷启与保留重装
+
+kura-camel 9ec44ad 正式包在新 Debian 容器实装于当前六包组合（Core cc8b30d/Networking 9ef768b/Agent 9f54d9e），正式 REST 建立 Camel XML 路由器实例并实际运行；已装态直接 purge、包缺席 PID 1 冷启、原包保留重装通过，9 文件载荷逐一相同，原路由器配置按原 PID 自动恢复心跳，策略与合法 Main 全程保持。八条 rc≠0 为脚本错误。容器停放，R21 仍唯一运行 VM，完整 3/12。OPC UA、Cloud、Container 格子仍空白。[R278](../20261201/camel-retention-r278/README.md)
+
 ## 2026-12-05 本地提交推送与备用口探针补做状态
 
 四仓（kura、kura-networking、kura-management-agent、kura-management-console）本地提交已快进推送到各 fork heyoulin-kura，推送后 0 ahead/0 behind。R277 VM 四次真实 boot 均 0 次归属拒绝；备用口跨 boot 探针前两次补做未通（原因更正：Kura 的 NMConfigurationEnforcementHandler 回滚外部 profile 修改并重新激活被断开的主口，非地址改名），第四次 boot 以夹具修正（主口二层撤销、路由只写入内核）补证通过：备用口两族回显、主口恢复后两族回显，策略全程正常。登记产品行为供 #6 核定：普通模式下被断开的 WAN 会被按缓存配置重新激活。完整 3/12。

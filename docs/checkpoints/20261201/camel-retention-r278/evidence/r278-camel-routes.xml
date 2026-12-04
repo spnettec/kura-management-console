@@ -1,0 +1,7 @@
+<routes xmlns="http://camel.apache.org/schema/spring">
+  <route id="r278-camel-heartbeat">
+    <from uri="timer://r278?period=1000"/>
+    <setBody><constant>R278-CAMEL-HEARTBEAT</constant></setBody>
+    <to uri="log:r278-heartbeat"/>
+  </route>
+</routes>
