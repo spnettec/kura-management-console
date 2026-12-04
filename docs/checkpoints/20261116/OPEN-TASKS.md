@@ -1,3 +1,7 @@
+## 2026-12-05 全仓推送完成
+
+遗留本地提交已按仓库约定快进推送到各 fork heyoulin-kura（camel 3、cloud 5、container 4、deployment 7、management-ui 21、opcua 1、position 1、wires 4、plc4x 13，均 0 behind）。至此 18 仓本地与 fork 全部 0 ahead/0 behind。
+
 ## 2026-12-05 R281 Container 包实装、直接 purge、包缺席冷启与保留重装
 
 kura-container f5e7571 正式包在新 Debian 容器实装于当前六包组合，正式 REST 读回 ContainerInstance 工厂；已装态直接 purge、包缺席 PID 1 冷启、原包保留重装通过，5 文件载荷逐一相同。无容器引擎，不主张容器激活。全部退出码 0，容器停放，R21 仍唯一运行 VM，完整 3/12。R278–R281 补齐 R270/R271 登记的 Camel/OPC UA/Cloud/Container 四个包级格子，业务层沿各自原件。[R281](../20261201/container-retention-r281/README.md)
