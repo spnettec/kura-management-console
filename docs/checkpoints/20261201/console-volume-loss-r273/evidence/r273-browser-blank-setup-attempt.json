@@ -1,0 +1,40 @@
+{
+  "installationId": "c26f998d-8530-41e3-a0ad-1a226f3f39ed",
+  "bootstrapFingerprint": "b43ab67f093501f39a235c6423f6d95c212c23fad0e0e3a72dc09e18a96e4c5c",
+  "dispatched": [
+    {
+      "kind": "pair",
+      "installationId": "c26f998d-8530-41e3-a0ad-1a226f3f39ed"
+    },
+    {
+      "kind": "operations",
+      "operationId": "1c3385aa-fe76-4255-a209-b512d4a353ba"
+    }
+  ],
+  "initializeHttp": 200,
+  "initializeBody": "{\"observedConfiguration\":false,\"operationId\":\"1c3385aa-fe76-4255-a209-b512d4a353ba\",\"origin\":\"https://localhost:53208\",\"state\":\"PENDING\"}",
+  "dispatchedKinds": [
+    "pair",
+    "operations"
+  ],
+  "dispatchedIds": [
+    "c26f998d-8530-41e3-a0ad-1a226f3f39ed",
+    "1c3385aa-fe76-4255-a209-b512d4a353ba"
+  ],
+  "visibleRejection": [
+    "This configuration was rejected before database writes. The original record is retained. Review the database, certificates and account before editing."
+  ],
+  "statusAfter": {
+    "authenticated": true,
+    "blockingOperationId": null,
+    "certificateFingerprint": "b43ab67f093501f39a235c6423f6d95c212c23fad0e0e3a72dc09e18a96e4c5c",
+    "configured": false,
+    "csrf": "92dc3caad04c9260f659b01ce9d7e3c199cdfeb31fb271cd39d97680e8f6f9e3",
+    "installationId": "c26f998d-8530-41e3-a0ad-1a226f3f39ed",
+    "listenAddress": "[::]:18443",
+    "maintenance": false
+  },
+  "readyAfter": 503,
+  "success": false,
+  "error": "TypeError: fetch failed"
+}
