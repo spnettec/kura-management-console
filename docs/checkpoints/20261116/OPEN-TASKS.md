@@ -1,3 +1,7 @@
+## 2026-12-04 R270 yofc-runtime 库包正式实装、直接 purge、包缺席冷启与保留重装
+
+父项 #3/#12，关联 #4。本轮台账首次实装 kura-yofc-runtime（`b48f7ea` 正式构建，限定符 20261204141751）。13 条目、4 文件逐一 SHA；已装态直接 purge、同 Root 换 PID 1 冷启（包缺席）、原包保留重装后载荷逐一相同，每步 dpkg --audit 为空、Main 合法、原快照不变；9 份停机冷读，R208/R190/R21/R229 保持，无新 VM。未做 unpacked 门禁与 dpkg 中断注入。Camel、OPC UA、Cloud、Container 的同类矩阵仍待补，完整 3/12。[R270](../20261201/yofc-runtime-retention-r270/README.md)
+
 ## 2026-12-04 R269 正式网络 REST 拒绝 NetworkManager 无法应用的接口状态、地址方式与 VLAN 值
 
 父项 #6，关联 #4/#12。Config Admin 写入路径的 metatype 校验对受管组件取不到 OCD（FIXME），状态名、地址方式、VLAN 此前无任何写入校验。kura-networking `9a5aa22` 按 NM 转换器接受面校验：两族各五个状态名、四个 IPv6 地址方式、VLAN id 0–4094、非空父接口。正式 ARM64 包同 Root 保留升级后，未知 IPv4 状态名与非法 IPv6 地址方式均 400 且整批零写入；合法地址方式 200，NM `ipv6.method` 变为 auto。正式回归 2,292 项，52 份停机冷读，R208/R190/R21/R229 保持，无新 VM。R266–R269 闭合正式网络 REST 对 NM 转换器严格解析的全部属性的入口准入；Wi-Fi/modem/802.1X 因夹具无硬件留待原矩阵。完整 3/12。[R269](../20261201/nm-status-rest-batch-r269/README.md)

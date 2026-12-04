@@ -1,0 +1,1 @@
+bash /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/yofc-runtime-retention-r270/control/maven.sh -Dkura.build.qualifier=20261204141750 -Dpackage.revision=270 -pl distrib -am -DskipTests package
