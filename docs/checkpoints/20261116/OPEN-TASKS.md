@@ -1,3 +1,7 @@
+## 2026-12-04 R268 正式网络 REST 拒绝 NetworkManager 无法应用的接口值
+
+父项 #6，关联 #4/#12。NM provider 把地址原样交 NetworkManager 异步应用，畸形值被拒而组件已持有。kura-networking `52e164b` 在写入前按键名校验地址/网关为严格 IP 字面量、前缀/MTU 为范围内整数。正式 ARM64 包同 Root 保留升级后，`999.1.2.3` 地址与 IPv6 前缀 129 均 400 且整批零写入；合法地址 200 并在 NM 生效。正式回归 2,284 项，52 份停机冷读，R208/R190/R21/R229 保持，无新 VM。状态枚举、VLAN、Wi-Fi、modem 等其余接口属性的准入待核。受托双栈和其余矩阵继续，完整 3/12。[R268](../20261201/nm-interface-rest-batch-r268/README.md)
+
 ## 2026-12-04 R267 正式网络 REST 拒绝旧解析器会丢弃的防火墙规则行
 
 父项 #6，关联 #4/#12。R266 只校验 NAT；本轮以探针核定旧解析器对开放端口与端口转发同样静默丢行、未识别伪装开关读成 false，kura-networking `9aea735` 改为对两族六项属性做行数守恒与开关字面量校验。正式 ARM64 包在同一 Root 保留升级后，实机截断的开放端口行与 `enabled` 开关的 IPv6 端口转发行均 400 且整批零写入；正确批次 200，`input-kura` 开放 8080，`ip6tables forward-kura-pf` 出现转发规则，读回规范化后与内核一致。正式回归 2,270 项，52 份停机冷读，R208/R190/R21/R229 保持，无新 VM。`NetworkConfigurationService` 自身属性的畸形值准入待核。受托双栈和其余矩阵继续，完整 3/12。[R267](../20261201/nm-firewall-rest-batch-r267/README.md)
