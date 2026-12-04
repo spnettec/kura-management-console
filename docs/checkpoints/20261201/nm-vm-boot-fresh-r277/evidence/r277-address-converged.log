@@ -1,0 +1,9 @@
+4: y277wan1@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1280 qdisc noqueue state UP group default qlen 1000 link-netns r277-wan1
+    inet6 2001:db8:275:2::1/64 scope global noprefixroute
+       valid_lft forever preferred_lft forever
+2001:db8:275:ff::77 via 2001:db8:275:2::2 dev y277wan1 src 2001:db8:275:2::1 metric 50 pref medium
+2001:db8:275:2::2 FAILED
+fe80::ccb9:24ff:fe55:1d3e lladdr ce:b9:24:55:1d:3e STALE
+net.ipv6.conf.y277wan1.ndisc_notify = 0
+2001:db8:275:ff::77 via 2001:db8:275:2::2 dev y277wan1 metric 50 pref medium
+2001:db8:275:ff::77 via 2001:db8:275:3::2 dev y277wan2 metric 100 pref medium

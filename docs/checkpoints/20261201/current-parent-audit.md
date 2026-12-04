@@ -276,6 +276,6 @@ R275 修复 R274 缺陷：启动器路径手工证实，配对的 Networking `9e
 
 R276 收尾 R274 缺陷修复：Core 读取器 `NETWORKING_SHAS` 加入新 drop-in 哈希并正式重打，R275b VM 升序换版后两次真实 boot 启动器均先于 Kura、归属拒绝 0、22 个发布实例成功、策略恢复、两族回显通过。三处提交（kura-networking 9ef768b、kura-management-agent 9f54d9e、kura cc8b30d1）本地未推送；VM 停放保留，完整 3/12。[R276](nm-vm-boot-fix-core-r276/README.md)
 
-R277 以三个修复包全新首装复验：真实 reboot 后无干预，启动器先于 Kura、基线先于链路、profile 原名激活、12/12 发布、策略与主 WAN 流量恢复；备用口探针因夹具地址疏漏未复验。agent 打包测试在 Linux 40/40。四台 VM 停放保留，完整 3/12。[R277](nm-vm-boot-fresh-r277/README.md)
+R277 以三个修复包全新首装复验：真实 reboot 后无干预，启动器先于 Kura、基线先于链路、profile 原名激活、12/12 发布、策略与主 WAN 流量恢复；备用口探针首轮未复验，同日第四次 boot 补证通过（主用→备用→主用恢复）。agent 打包测试在 Linux 40/40。四台 VM 停放保留，完整 3/12。[R277](nm-vm-boot-fresh-r277/README.md)
 
-2026-12-05 推送：按仓库约定把本地提交快进推送到各 fork 的 `heyoulin-kura`（kura 50、kura-networking 10、kura-management-agent 97、kura-management-console 318 个提交，均 0 behind，推送后 0 ahead）。R277 备用口跨 boot 探针两次补做均因夹具探测路由未在 Kura 重建 profile 后保留而未通（IPv4/IPv6 路由缺失，策略本身 4 条 MASQUERADE 正常），记为夹具持久化待办，不作产品判定；R277 VM 经三次真实 boot 均 0 次归属拒绝。
+2026-12-05 推送：按仓库约定把本地提交快进推送到各 fork 的 `heyoulin-kura`（kura 50、kura-networking 10、kura-management-agent 97、kura-management-console 318 个提交，均 0 behind，推送后 0 ahead）。R277 备用口跨 boot 探针的前两次补做未通，当时记为“夹具探测路由在 Kura 重建 profile 后丢失”，该判断不准确：VM 内地址段统一为 db8:275，两次补做把夹具改成了 db8:277；真正阻断是 Kura 的 NMConfigurationEnforcementHandler 回滚外部对 profile 的修改并重新激活被断开的主口。2026-12-05 第四次真实 boot 改用夹具修正（主口二层撤销、探测路由只写入内核）后，备用口两族回显通过、主口零包，主用口随后在原 profile 恢复并两族回显通过、备用口零包，策略全程 4 条 MASQUERADE、归属拒绝 0；R277 VM 四次真实 boot 均 0 次归属拒绝。同时登记产品行为供 #6 核定：普通模式下被断开的 WAN 会被按缓存配置重新激活。[R277 补证](nm-vm-boot-fresh-r277/README.md)

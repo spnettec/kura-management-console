@@ -1,0 +1,29 @@
+primary withdrawn: 20 (unavailable)
+203.0.113.77 from 192.0.2.10 via 198.51.100.66 dev y277wan2
+    cache iif y277lan
+2001:db8:275:ff::77 via 2001:db8:275:3::2 dev y277wan2 metric 100 iif y277lan pref medium
+203.0.113.77 via 198.51.100.66 dev y277wan2 src 198.51.100.65 uid 0
+    cache
+2001:db8:275:ff::77 via 2001:db8:275:3::2 dev y277wan2 src 2001:db8:275:3::1 metric 100 pref medium
+5: y277wan2@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1280 qdisc noqueue state UP group default qlen 1000 link-netns r277-wan2
+    inet6 2001:db8:275:3::1/64 scope global noprefixroute
+       valid_lft forever preferred_lft forever
+Chain postrouting-kura-ipf (1 references)
+    pkts      bytes target     prot opt in     out     source               destination
+       0        0 MASQUERADE  udp  --  *      y277wan1  192.0.2.10           203.0.113.77
+       0        0 MASQUERADE  udp  --  *      y277wan2  192.0.2.10           203.0.113.77
+       0        0 RETURN     all  --  *      *       0.0.0.0/0            0.0.0.0/0
+Chain postrouting-kura-ipf (1 references)
+    pkts      bytes target     prot opt in     out     source               destination
+       0        0 MASQUERADE  udp  --  *      y277wan1  2001:db8:275:1::10   2001:db8:275:ff::77
+       0        0 MASQUERADE  udp  --  *      y277wan2  2001:db8:275:1::10   2001:db8:275:ff::77
+       0        0 RETURN     all  --  *      *       ::/0                 ::/0
+y277lan
+42b6971f-cebd-4c66-9e7d-d81ba286ae2b
+100 (connected)
+y277wan1
+
+20 (unavailable)
+y277wan2
+7d0861eb-cc5c-4462-a671-13a22ebaaedb
+100 (connected)

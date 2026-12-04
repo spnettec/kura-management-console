@@ -1,0 +1,18 @@
+[ws] vault=f9b864007dcd8a44
+---
+title: "R277 三个修复包全新首装后跨真实 boot 无干预恢复策略与流量；agent 测试 Linux 40/40"
+type: "experience"
+scope: "ws"
+project: "/Users/heyoulin/iot-kura-develop/git"
+created: "2026-12-05T06:20:51+08:00"
+status: "current"
+source: "shared-official-obsidian-cli"
+tags: []
+---
+
+# R277 三个修复包全新首装后跨真实 boot 无干预恢复策略与流量；agent 测试 Linux 40/40
+
+父项 #6/#12，关联 #3，完整签收仍为 3/12。R275 留下的缺口：agent 打包测试在 macOS 全 skip；在 ARM64 Linux 容器（7cf1e580 镜像，挂载仓库到 /src/packaging）运行 test_runtime_setup/test_native_kura_peer，初跑 4 项失败（夹具写入旧 drop-in 内容而常量已指向新哈希），对齐夹具（legacy 基于旧内容、当前基于新内容）后 40/40 通过，kura-management-agent 8e71fd3。
+R277：Core cc8b30d（R276 正式包 4aa98e44…）+ Networking 9ef768b（dc1b022a…）+ agent 9f54d9e（b1d7f688…）在新 Debian 13 ARM64 VM 走正式 vm-install.sh 全新首装（主机名因 sed 叠加改名成 …r277bb…，断言一致）。夹具完成时内核已有启动器的 10 条 kura 链、firewall.service Result=success；REST 200、策略 4 条 MASQUERADE、合法 Main、主 WAN 两族回显通过。真实 reboot（f705a455… → 2da92ff9…）：Finished firewall.service 06:15:30.6 → Started kura 06:15:31.6；链路重建前拒绝 0、25 条链、2 条 MASQUERADE、两族 forwarding=1；重建 veth 并 managed yes 后三个 profile 以原名激活（无 UUID 重建），策略 4 条 MASQUERADE，12/12 发布成功、拒绝 0；主 WAN 两族回显通过。备用口探针失败为夹具疏漏：route-state.sh 备用分支 IPv6 目的地址仍是 db8:275，与探针 db8:277 不一致（非产品）。
+四台 VM（R274/R275/R275b/R277）均 orbctl stop 保留；R21 仍唯一运行 VM。本地提交未推送：kura cc8b30d1、kura-networking 9ef768b、kura-management-agent 9f54d9e/8e71fd3、console fd85733c。完整记录位于 kura-management-console/docs/checkpoints/20261201/nm-vm-boot-fresh-r277/README.md。
+教训：对已含替换后缀的名字再做 sed 替换会叠加（r277→r277b→r277bb）；夹具脚本里所有地址段（db8:2xx）都要与轮次一并改；agent 打包测试必须在 Linux 容器跑，macOS 全 skip 会掩盖回归。

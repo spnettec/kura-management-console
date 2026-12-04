@@ -1,6 +1,6 @@
 ## 2026-12-05 本地提交推送与备用口探针补做状态
 
-四仓（kura、kura-networking、kura-management-agent、kura-management-console）本地提交已快进推送到各 fork heyoulin-kura，推送后 0 ahead/0 behind。R277 VM 三次真实 boot 均 0 次归属拒绝；备用口跨 boot 探针两次补做未通，原因是夹具写在旧 profile UUID 上的探测路由在 Kura 重建 profile 后丢失（夹具持久化待办，策略正常），不作产品判定。完整 3/12。
+四仓（kura、kura-networking、kura-management-agent、kura-management-console）本地提交已快进推送到各 fork heyoulin-kura，推送后 0 ahead/0 behind。R277 VM 四次真实 boot 均 0 次归属拒绝；备用口跨 boot 探针前两次补做未通（原因更正：Kura 的 NMConfigurationEnforcementHandler 回滚外部 profile 修改并重新激活被断开的主口，非地址改名），第四次 boot 以夹具修正（主口二层撤销、路由只写入内核）补证通过：备用口两族回显、主口恢复后两族回显，策略全程正常。登记产品行为供 #6 核定：普通模式下被断开的 WAN 会被按缓存配置重新激活。完整 3/12。
 
 ## 2026-12-05 R277 三个修复包全新首装后跨真实 boot 无干预恢复
 

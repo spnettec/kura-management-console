@@ -1,0 +1,16 @@
+y277wan1 state=100 (connected)
+y277wan2 state=100 (connected)
+uuid=b56ae650-7b02-4366-82ff-d796ec70e8c7 v4=[] v6=[]
+uuid=7d0861eb-cc5c-4462-a671-13a22ebaaedb v4=[] v6=[]
+Dec 05 06:46:56 yofc-nm-vm-boot-fresh-r277b-20261205 NetworkManager[443]: <info>  [1796424416.4825] audit: op="connection-update" uuid="7d0861eb-cc5c-4462-a671-13a22ebaaedb" name="kura-y277wan2-connection" args="connection.timestamp,ipv4.routes,ipv6.routes" pi
+Dec 05 06:46:56 yofc-nm-vm-boot-fresh-r277b-20261205 NetworkManager[443]: <info>  [1796424416.4899] audit: op="device-reapply" interface="y277wan2" ifindex=5 args="ipv4.routes,ipv6.routes" pid=2320 uid=0 result="success"
+Dec 05 06:46:56 yofc-nm-vm-boot-fresh-r277b-20261205 NetworkManager[443]: <info>  [1796424416.5156] audit: op="connection-update" uuid="b56ae650-7b02-4366-82ff-d796ec70e8c7" name="kura-y277wan1-connection" args="connection.timestamp,ipv4.routes,ipv6.routes" pi
+Dec 05 06:46:56 yofc-nm-vm-boot-fresh-r277b-20261205 NetworkManager[443]: <info>  [1796424416.5271] audit: op="device-reapply" interface="y277wan1" ifindex=4 args="ipv4.routes,ipv6.routes" pid=2344 uid=0 result="success"
+Dec 05 06:46:56 yofc-nm-vm-boot-fresh-r277b-20261205 NetworkManager[443]: <info>  [1796424416.5357] audit: op="device-disconnect" interface="y277wan1" ifindex=4 pid=2353 uid=0 result="success"
+Dec 05 06:47:00 yofc-nm-vm-boot-fresh-r277b-20261205 NetworkManager[443]: <info>  [1796424420.2794] audit: op="connection-update" uuid="7d0861eb-cc5c-4462-a671-13a22ebaaedb" name="kura-y277wan2-connection" args="ipv4.routes,ipv6.routes" pid=1237 uid=999 result
+Dec 05 06:47:00 yofc-nm-vm-boot-fresh-r277b-20261205 NetworkManager[443]: <info>  [1796424420.2811] audit: op="connection-activate" uuid="7d0861eb-cc5c-4462-a671-13a22ebaaedb" name="kura-y277wan2-connection" pid=1237 uid=999 result="success"
+Dec 05 06:47:00 yofc-nm-vm-boot-fresh-r277b-20261205 NetworkManager[443]: <info>  [1796424420.3289] audit: op="connection-update" uuid="42b6971f-cebd-4c66-9e7d-d81ba286ae2b" name="kura-y277lan-connection" args="connection.timestamp" pid=1237 uid=999 result="su
+Dec 05 06:47:00 yofc-nm-vm-boot-fresh-r277b-20261205 NetworkManager[443]: <info>  [1796424420.3306] audit: op="connection-activate" uuid="42b6971f-cebd-4c66-9e7d-d81ba286ae2b" name="kura-y277lan-connection" pid=1237 uid=999 result="success"
+Dec 05 06:47:00 yofc-nm-vm-boot-fresh-r277b-20261205 NetworkManager[443]: <info>  [1796424420.3753] audit: op="connection-update" uuid="b56ae650-7b02-4366-82ff-d796ec70e8c7" name="kura-y277wan1-connection" args="connection.timestamp,ipv4.routes,ipv6.routes" pi
+Dec 05 06:47:00 yofc-nm-vm-boot-fresh-r277b-20261205 NetworkManager[443]: <info>  [1796424420.3765] audit: op="connection-activate" uuid="b56ae650-7b02-4366-82ff-d796ec70e8c7" name="kura-y277wan1-connection" pid=1237 uid=999 result="success"
+9

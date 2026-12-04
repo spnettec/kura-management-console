@@ -1,0 +1,10 @@
+203.0.113.77 from 192.0.2.10 via 198.51.100.2 dev y277wan1
+    cache iif y277lan
+2001:db8:275:ff::77 via 2001:db8:275:2::2 dev y277wan1 metric 50 iif y277lan pref medium
+203.0.113.77 via 198.51.100.2 dev y277wan1 src 198.51.100.1 uid 0
+    cache
+2001:db8:275:ff::77 via 2001:db8:275:2::2 dev y277wan1 src 2001:db8:275:2::1 metric 50 pref medium
+203.0.113.77 via 198.51.100.2 dev y277wan1 metric 50
+203.0.113.77 via 198.51.100.66 dev y277wan2 metric 100
+2001:db8:275:ff::77 via 2001:db8:275:2::2 dev y277wan1 metric 50 pref medium
+2001:db8:275:ff::77 via 2001:db8:275:3::2 dev y277wan2 metric 100 pref medium
