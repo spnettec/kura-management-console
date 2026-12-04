@@ -1,3 +1,7 @@
+## 2026-12-05 R277 三个修复包全新首装后跨真实 boot 无干预恢复
+
+Core cc8b30d + Networking 9ef768b + agent 9f54d9e 在新 Debian VM 经正式 vm-install.sh 首装；真实 reboot 后启动器先于 Kura（06:15:30 → 06:15:31），链路重建前内核已有 25 条 kura 链与转发，三个 NM profile 以原名重新激活，12/12 发布实例成功、归属拒绝 0，策略 4 条 MASQUERADE，主 WAN 两族回显通过。备用口探针因夹具地址改名疏漏未复验（非产品）。agent 打包测试在 ARM64 Linux 由 4 项失败对齐后 40/40 通过（kura-management-agent 8e71fd3）。四台 VM 停放保留，完整 3/12。[R277](../20261201/nm-vm-boot-fresh-r277/README.md)
+
 ## 2026-12-05 R276 跨 boot 策略恢复修复收尾（R274 缺陷三层闭合）
 
 R275b VM 的 NM_OWNERSHIP_UNREADABLE 定位到 Core 读取器 NETWORKING_SHAS 未含新 drop-in；kura cc8b30d1 加入该哈希并正式重打 Core（ dhcp/bind 回归先行），R275b VM 升序换版。两次真实 boot：启动器先于 Kura 完成，归属拒绝 0，22 个发布实例全部成功，NAT 策略恢复，经 wan2 两族 UDP 回显通过。三层提交：kura-networking 9ef768b、kura-management-agent 9f54d9e、kura cc8b30d1（均本地未推送）。跨 boot 后 NM 连接重选（wan1 未自动激活）与探测路由持久化为既有现象另行核定。三台 VM 停放保留，完整 3/12。[R276](../20261201/nm-vm-boot-fix-core-r276/README.md)

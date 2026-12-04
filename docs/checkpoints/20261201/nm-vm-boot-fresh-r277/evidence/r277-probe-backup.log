@@ -1,0 +1,23 @@
+{"family": 4, "route": {"cache": [], "dev": "y277wan2", "dst": "203.0.113.77", "flags": [], "from": "192.0.2.10", "gateway": "198.51.100.66", "iif": "y277lan"}}
+RTNETLINK answers: Network is unreachable
+Traceback (most recent call last):
+  File "/srv/yofc-r277/packets.py", line 124, in <module>
+    main(sys.argv[1:])
+    ~~~~^^^^^^^^^^^^^^
+  File "/srv/yofc-r277/packets.py", line 122, in main
+    check(label, port, wan, *map(int, rest))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/yofc-r277/packets.py", line 82, in check
+    result = ip_route(family, interface)
+  File "/srv/yofc-r277/packets.py", line 73, in ip_route
+    data = subprocess.check_output(['ip', '-j', *flags, 'route', 'get', ENDPOINTS[family],
+                                   'from', LAN[family], 'iif', 'y277lan'])
+  File "/usr/lib/python3.13/subprocess.py", line 472, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['ip', '-j', '-6', 'route', 'get', '2001:db8:275:ff::77', 'from', '2001:db8:275:1::10', 'iif', 'y277lan']' returned non-zero exit status 2.
