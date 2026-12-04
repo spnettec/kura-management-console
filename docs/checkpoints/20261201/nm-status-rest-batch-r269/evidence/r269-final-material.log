@@ -1,0 +1,126 @@
+Root 1048745:13390491 boot 0a772a86-c508-404d-8e6a-5f2abbf021ce
+MainPID=3214
+InvocationID=23777f306f7348f880f430c3ee01726a
+
+MainPID=2692
+InvocationID=574244cd929742f0afb654972af59270
+
+MainPID=5401
+InvocationID=0b14ee8c8cdd471b8c6f0e49e426a801
+baa5a480-83c6-41f5-b237-d09fd2c8e7e7
+192.0.2.1/24
+fe80::16a4:36d5:8cf8:1357/64
+-N forward-kura-ipf
+-A forward-kura-ipf -s 192.0.2.10/32 -d 203.0.113.77/32 -i y269lan -o y269wan1 -p udp -m udp -j ACCEPT
+-A forward-kura-ipf -s 203.0.113.77/32 -i y269wan1 -o y269lan -p udp -m state --state RELATED,ESTABLISHED -j ACCEPT
+-A forward-kura-ipf -s 192.0.2.10/32 -d 203.0.113.77/32 -i y269lan -o y269wan2 -p udp -m udp -j ACCEPT
+-A forward-kura-ipf -s 203.0.113.77/32 -i y269wan2 -o y269lan -p udp -m state --state RELATED,ESTABLISHED -j ACCEPT
+-A forward-kura-ipf -j RETURN
+-N forward-kura-pf
+-A forward-kura-pf -j RETURN
+-N input-kura
+-A input-kura -i lo -j ACCEPT
+-A input-kura -m state --state RELATED,ESTABLISHED -j ACCEPT
+-A input-kura -p icmp -m icmp --icmp-type 8 -m state --state NEW,RELATED,ESTABLISHED -j ACCEPT
+-A input-kura -p tcp -m tcp --dport 22 -j ACCEPT
+-A input-kura -p tcp -m tcp --dport 443 -j ACCEPT
+-A input-kura -j RETURN
+-N postrouting-kura-ipf
+-A postrouting-kura-ipf -s 192.0.2.10/32 -d 203.0.113.77/32 -o y269wan1 -p udp -j MASQUERADE
+-A postrouting-kura-ipf -s 192.0.2.10/32 -d 203.0.113.77/32 -o y269wan2 -p udp -j MASQUERADE
+-A postrouting-kura-ipf -j RETURN
+-N forward-kura-ipf
+-A forward-kura-ipf -s 2001:db8:269:1::10/128 -d 2001:db8:269:ff::77/128 -i y269lan -o y269wan1 -p udp -m udp -j ACCEPT
+-A forward-kura-ipf -s 2001:db8:269:ff::77/128 -i y269wan1 -o y269lan -p udp -m state --state RELATED,ESTABLISHED -j ACCEPT
+-A forward-kura-ipf -s 2001:db8:269:1::10/128 -d 2001:db8:269:ff::77/128 -i y269lan -o y269wan2 -p udp -m udp -j ACCEPT
+-A forward-kura-ipf -s 2001:db8:269:ff::77/128 -i y269wan2 -o y269lan -p udp -m state --state RELATED,ESTABLISHED -j ACCEPT
+-A forward-kura-ipf -j RETURN
+-N forward-kura-pf
+-A forward-kura-pf -j RETURN
+-N input-kura
+-A input-kura -i lo -j ACCEPT
+-A input-kura -m state --state RELATED,ESTABLISHED -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 1 -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 2 -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 3/0 -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 3/1 -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 4/0 -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 4/1 -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 4/2 -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 128 -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 129 -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 144 -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 145 -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 146 -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 147 -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 130 -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 131 -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 132 -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 133 -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 134 -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 135 -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 136 -j ACCEPT
+-A input-kura -s fe80::/10 -p ipv6-icmp -m icmp6 --icmpv6-type 141 -j ACCEPT
+-A input-kura -s fe80::/10 -p ipv6-icmp -m icmp6 --icmpv6-type 142 -j ACCEPT
+-A input-kura -s fe80::/10 -p ipv6-icmp -m icmp6 --icmpv6-type 148 -j ACCEPT
+-A input-kura -s fe80::/10 -p ipv6-icmp -m icmp6 --icmpv6-type 149 -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 151 -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 152 -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 153 -j ACCEPT
+-A input-kura -j RETURN
+-N postrouting-kura-ipf
+-A postrouting-kura-ipf -s 2001:db8:269:1::10/128 -d 2001:db8:269:ff::77/128 -o y269wan1 -p udp -j MASQUERADE
+-A postrouting-kura-ipf -s 2001:db8:269:1::10/128 -d 2001:db8:269:ff::77/128 -o y269wan2 -p udp -j MASQUERADE
+-A postrouting-kura-ipf -j RETURN
+SHA 7147528f264c90bcb07bcbb2626dac566a90534d4ba292ff9b9aec24bcd0a103  /etc/machine-id
+SHA 19dd96430bf2d5b577c38c9babb94bb78c26eb5eb7f3f3180fa744c5077708c4  /opt/eclipse/kura/user/snapshots/snapshot_0.xml
+SHA bd1224ee53336caa6988edd67c4cbc5b6c484cd62bbdf9dc136bca9a1cbac5ad  /opt/eclipse/kura/user/snapshots/snapshot_1796393612946.xml
+SHA 55791e16ae1ccb524a7c90dcfd2d4154f7e4d7cd513560b737ecb877cade330c  /opt/eclipse/kura/user/snapshots/snapshot_1796393613221.xml
+SHA 48a2a07860f9056faa555e74fbec89d159d563252fce63953758826b146b324d  /opt/eclipse/kura/user/snapshots/snapshot_1796393654293.xml
+SHA 4f5ddd21dee02e5407d0cd67c6a5598f34915097d1da8aa276726ae0e0e6639b  /var/lib/kura-legacy-firewall/boot-restore/87b42b47-a95c-4f15-934c-0a5e8a6a1386.json
+SHA 26c2d9425772aa8ece1c1396b05e26ac02eb2663f3b472d950130df5abcd9b37  /var/lib/kura-legacy-firewall/publication/02a57245-d81f-4915-9ab0-bde9b91aaa8b.intent
+SHA a86fbd38b0f82706a2449e6f942e4b945f3f45445e9f445d5c79d5f845e015e6  /var/lib/kura-legacy-firewall/publication/02a57245-d81f-4915-9ab0-bde9b91aaa8b.result
+SHA 663b596e9ca408f21e91b5015382b4c8bfaac831bf3d23fbcdb8990436d9baf7  /var/lib/kura-legacy-firewall/publication/10f21aed-e8b4-4ac3-a10b-301f57d3715e.intent
+SHA 4cdd823c1f27f1ba972b9dc2a8d3e733a2847fa152791b11a1ac61e241d1f4b8  /var/lib/kura-legacy-firewall/publication/10f21aed-e8b4-4ac3-a10b-301f57d3715e.result
+SHA 3f8e0240d3153573080641eb53b5c4fcdc8ab24c8f607614319f941c99234e5b  /var/lib/kura-legacy-firewall/publication/2e1b333f-0bb6-4f4e-94bf-226139398e97.intent
+SHA 306f51ff88bd629cc933da9620432379a69bf2256b17a57f870f024c3d02ba06  /var/lib/kura-legacy-firewall/publication/2e1b333f-0bb6-4f4e-94bf-226139398e97.result
+SHA f21d13d87a466f505540334e847134c1918512b675c1a845c289c5a315cbbd8a  /var/lib/kura-legacy-firewall/publication/41251f9b-4e06-4277-8847-b600929b5f96.intent
+SHA fa3265e0b7d7ff55a1c0952ddb346e0424ca2d0b0f0cd97d22ca5a75658ca5de  /var/lib/kura-legacy-firewall/publication/41251f9b-4e06-4277-8847-b600929b5f96.result
+SHA ce83498ab801cae2c7a67fbb8bc970c50a0d3f9f0e1bbfa12eb200342cb9c8cd  /var/lib/kura-legacy-firewall/publication/4ab09a06-4ae5-4f22-9f9b-6fc558c1022a.intent
+SHA 73a342342a1f4d8622319d90e2222356abcaf6b22714825331959af36d380b40  /var/lib/kura-legacy-firewall/publication/4ab09a06-4ae5-4f22-9f9b-6fc558c1022a.result
+SHA 113067d7d35cb35fd6d0a9f3a5e625dec62d3d40c8a55f540f9222b58c6659e2  /var/lib/kura-legacy-firewall/publication/535185f8-629b-436e-b1b9-88c8d6d79593.intent
+SHA 34b758b75333c6dd2ed9e07ec5c7eba3ec5d354ecd74d801af69c9d0404cac3e  /var/lib/kura-legacy-firewall/publication/535185f8-629b-436e-b1b9-88c8d6d79593.result
+SHA 9d16586aa702e951f6c11011c28e0fd5dd5bf4406212825588fba01b1118c9af  /var/lib/kura-legacy-firewall/publication/643dbb74-3aca-45d2-8de3-ca2f51388f96.intent
+SHA d1b5c16defa4ec254943a77025c3effdc7951fafc1fcb9f81891ba5f15f0afa2  /var/lib/kura-legacy-firewall/publication/643dbb74-3aca-45d2-8de3-ca2f51388f96.result
+SHA 733658085e9cf2b7c80193c78fdf7bc9357269169481695f4c472592c3d6059f  /var/lib/kura-legacy-firewall/publication/6624cff6-3576-495d-8dc6-40e70d8bf390.intent
+SHA a0af74b6b9a234e974de2461dacc7dfc367a72d9c9c7de4a161a2cef063085db  /var/lib/kura-legacy-firewall/publication/6624cff6-3576-495d-8dc6-40e70d8bf390.result
+SHA 38fb27f18c94197ddedd96337dd9a5897a679a699afc8f40e406bfa31bf589c5  /var/lib/kura-legacy-firewall/publication/692c9715-f07d-4d42-898c-3dede8c8abc2.intent
+SHA 931752bc60921408ce65853847c43d1d709aa8b88ff2b31de5426857d7c62b96  /var/lib/kura-legacy-firewall/publication/692c9715-f07d-4d42-898c-3dede8c8abc2.result
+SHA cabfedd52a526124ae34d750d35dabbeafd6e04216c4ec0afe86292925507a43  /var/lib/kura-legacy-firewall/publication/7c48480a-1d93-4089-86aa-dabd63fcd468.intent
+SHA 6e9fbdc304dea2933e6efa6fd4cee9cc47b885741707daf4421e4bf8db7681c5  /var/lib/kura-legacy-firewall/publication/7c48480a-1d93-4089-86aa-dabd63fcd468.result
+SHA 22416f137c9b8ab9d27c0601060dae1df32f4129df2485c2858057c04bc5c36f  /var/lib/kura-legacy-firewall/publication/89e2c38f-9a96-4a37-a5ed-143df874db92.intent
+SHA 7ea7c7d5ad0a11474e467bc4e3c34aa609796433e1fdc0e281b2ad440dbe65c9  /var/lib/kura-legacy-firewall/publication/89e2c38f-9a96-4a37-a5ed-143df874db92.result
+SHA aec915a16ca4a499ed11a6015893c646bea3d794099c291fe32afce4db235d07  /var/lib/kura-legacy-firewall/publication/8d8a9257-136c-410b-8094-4b8257702ba2.intent
+SHA 10a3c222386d9b48b6737d5ae138930e395961f8b70e5140c7d5ff0081c0d669  /var/lib/kura-legacy-firewall/publication/8d8a9257-136c-410b-8094-4b8257702ba2.result
+SHA 578a6f507e86da6a2796a9476d90a0dd1b7adaf005e6f149e279de092969fe02  /var/lib/kura-legacy-firewall/publication/8dbc0f4c-207b-4c17-b78b-21e8efd1f729.intent
+SHA 7f6505dff57fd7607cc1416d619f5887b78c14b62de4f304895fe776f9385f20  /var/lib/kura-legacy-firewall/publication/8dbc0f4c-207b-4c17-b78b-21e8efd1f729.result
+SHA 9d0433875ec55e93df60908a43092bd1924bcd20189db40203ba1ad8b1167667  /var/lib/kura-legacy-firewall/publication/aa98e215-2ad0-450a-8d51-a474391a8621.intent
+SHA 72531c36e4d7290c25f69fced6e19e475130fe7c4494b77527f7c47c87bfcf3c  /var/lib/kura-legacy-firewall/publication/aa98e215-2ad0-450a-8d51-a474391a8621.result
+SHA fd0cdd891482d84e9731dcca11ab0dd5ef3af5d08f6dbf5ab34763f6b7ada266  /var/lib/kura-legacy-firewall/publication/c6a2d057-2cd7-43e4-a380-413f9ffa63ae.intent
+SHA 6214df4b74b7b7c5546f4d986489065c1eccd5decf41e99da681e8f7da2692de  /var/lib/kura-legacy-firewall/publication/c6a2d057-2cd7-43e4-a380-413f9ffa63ae.result
+SHA a912d9febaa816eb37275e9ce7b9a72f0a86a90355ab6e1b6174647ef2a847a5  /var/lib/kura-legacy-firewall/publication/c8d5d313-1425-407d-bf9e-27630c7c666c.intent
+SHA 31d4be77a92c2209ee1febe1de26e073457f1459cb15f4822159cc25bfca1bd5  /var/lib/kura-legacy-firewall/publication/c8d5d313-1425-407d-bf9e-27630c7c666c.result
+SHA 3716399fe3846318c0b512a381db15e0516408b7a6a93c69affa9dadbf5e8760  /var/lib/kura-legacy-firewall/publication/ca7777eb-4802-4c1d-82c2-4bdb0c28abc0.intent
+SHA 6b29259a6ecb9f47914ef8b70ae4e5380ea86c5ee55d20a41d324b157b7b28a3  /var/lib/kura-legacy-firewall/publication/ca7777eb-4802-4c1d-82c2-4bdb0c28abc0.result
+SHA 5776074510f3fb80dad6fe6a3d208959281ac35115a614a2c6792ca110b3b31d  /var/lib/kura-legacy-firewall/publication/cb13ca22-680a-424d-b74a-2a35bdc1a77c.intent
+SHA cc57069ae489f2722f885e6f2b5ffa3d192d9f65a137eec26592126b4094d454  /var/lib/kura-legacy-firewall/publication/cb13ca22-680a-424d-b74a-2a35bdc1a77c.result
+SHA b0e4a4445eb8998617b87c9a830800c0863124c80ffde669886a8cf84347b637  /var/lib/kura-legacy-firewall/publication/d6290794-afc5-48b4-8b58-436cd25baa13.intent
+SHA 9e78240a173fb784dd14a5b5cad92c4f5e06a46df9bcefcc280181ff5a29fd4d  /var/lib/kura-legacy-firewall/publication/d6290794-afc5-48b4-8b58-436cd25baa13.result
+SHA 6192be81a7b809d0f3f0952588d001b1563d8325dae0e29ed8832c8f095e1973  /var/lib/kura-legacy-firewall/publication/f71dc4e4-ed9e-4a37-8b49-1a807a4df2a3.intent
+SHA 6a1154a300b4bd79866d193e0e06678ab5f06472bfb7a1eacfb3a583eeb83fcf  /var/lib/kura-legacy-firewall/publication/f71dc4e4-ed9e-4a37-8b49-1a807a4df2a3.result
+SHA 49ca97e3b2a509eaf2816f09bffe34ece653a4b9b91b8238b96671eb56f7ee47  /var/lib/kura-legacy-firewall/rules/ip6tables
+SHA aecf4cb67f0b0d8f4289418a239402657d476e83902d1240318986cf2a7504bd  /var/lib/kura-legacy-firewall/rules/iptables
+SHA e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /var/lib/kura-legacy-firewall/rules/publication-sender/lock
+SHA 7ba81c539e3d4ea0bccb7ed88622fd6569534e962ab23a7349efbf13b571f8fb  /etc/NetworkManager/system-connections/kura-y269lan-connection.nmconnection
+SHA cb3efe51c6edec01947c64fac2c8e2c33a0052506f69874eaa380d56a9bc65f8  /etc/NetworkManager/system-connections/kura-y269wan1-connection.nmconnection
+SHA 8ebee91d3500db5e01b5d44a42b32d3135b6a6f99e5b3fa9dd15070d88d24d98  /etc/NetworkManager/system-connections/kura-y269wan2-connection.nmconnection

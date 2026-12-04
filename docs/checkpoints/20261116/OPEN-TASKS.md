@@ -1,3 +1,7 @@
+## 2026-12-04 R269 正式网络 REST 拒绝 NetworkManager 无法应用的接口状态、地址方式与 VLAN 值
+
+父项 #6，关联 #4/#12。Config Admin 写入路径的 metatype 校验对受管组件取不到 OCD（FIXME），状态名、地址方式、VLAN 此前无任何写入校验。kura-networking `9a5aa22` 按 NM 转换器接受面校验：两族各五个状态名、四个 IPv6 地址方式、VLAN id 0–4094、非空父接口。正式 ARM64 包同 Root 保留升级后，未知 IPv4 状态名与非法 IPv6 地址方式均 400 且整批零写入；合法地址方式 200，NM `ipv6.method` 变为 auto。正式回归 2,292 项，52 份停机冷读，R208/R190/R21/R229 保持，无新 VM。R266–R269 闭合正式网络 REST 对 NM 转换器严格解析的全部属性的入口准入；Wi-Fi/modem/802.1X 因夹具无硬件留待原矩阵。完整 3/12。[R269](../20261201/nm-status-rest-batch-r269/README.md)
+
 ## 2026-12-04 R268 正式网络 REST 拒绝 NetworkManager 无法应用的接口值
 
 父项 #6，关联 #4/#12。NM provider 把地址原样交 NetworkManager 异步应用，畸形值被拒而组件已持有。kura-networking `52e164b` 在写入前按键名校验地址/网关为严格 IP 字面量、前缀/MTU 为范围内整数。正式 ARM64 包同 Root 保留升级后，`999.1.2.3` 地址与 IPv6 前缀 129 均 400 且整批零写入；合法地址 200 并在 NM 生效。正式回归 2,284 项，52 份停机冷读，R208/R190/R21/R229 保持，无新 VM。状态枚举、VLAN、Wi-Fi、modem 等其余接口属性的准入待核。受托双栈和其余矩阵继续，完整 3/12。[R268](../20261201/nm-interface-rest-batch-r268/README.md)
