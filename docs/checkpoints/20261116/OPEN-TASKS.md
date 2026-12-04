@@ -1,3 +1,7 @@
+## 2026-12-04 R271 Triton 包正式实装、直接 purge、包缺席冷启与保留重装
+
+父项 #3/#12，关联 #4。本轮台账首次实装 kura-triton（`7642e95` 正式构建，限定符 20261204142426）。4 文件逐一 SHA；已装态直接 purge、同 Root 换 PID 1 冷启（包缺席）、原包保留重装后载荷逐一相同，每步 dpkg --audit 为空、Main 合法、原快照不变，全部记录退出码 0；9 份停机冷读，R208/R190/R21/R229 保持，无新 VM。Camel、OPC UA、Cloud、Container 同类矩阵仍待补，完整 3/12。[R271](../20261201/triton-retention-r271/README.md)。剩余矩阵按容器可执行/需 VM/需授权三类汇总于[当前父项台账](../20261201/current-parent-audit.md#截至-r271-的剩余矩阵按可执行条件分类)。
+
 ## 2026-12-04 R270 yofc-runtime 库包正式实装、直接 purge、包缺席冷启与保留重装
 
 父项 #3/#12，关联 #4。本轮台账首次实装 kura-yofc-runtime（`b48f7ea` 正式构建，限定符 20261204141751）。13 条目、4 文件逐一 SHA；已装态直接 purge、同 Root 换 PID 1 冷启（包缺席）、原包保留重装后载荷逐一相同，每步 dpkg --audit 为空、Main 合法、原快照不变；9 份停机冷读，R208/R190/R21/R229 保持，无新 VM。未做 unpacked 门禁与 dpkg 中断注入。Camel、OPC UA、Cloud、Container 的同类矩阵仍待补，完整 3/12。[R270](../20261201/yofc-runtime-retention-r270/README.md)

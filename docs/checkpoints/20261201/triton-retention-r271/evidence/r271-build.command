@@ -1,0 +1,1 @@
+bash /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/triton-retention-r271/control/maven.sh -Dkura.build.qualifier=20261204142424 -Dpackage.revision=271 -pl distrib -am -DskipTests package
