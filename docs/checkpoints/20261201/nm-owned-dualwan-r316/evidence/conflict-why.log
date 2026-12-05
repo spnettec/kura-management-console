@@ -1,0 +1,7 @@
+2026-12-06 01:38:08
+Dec 06 01:38:01 yofc-nm-vm-boot-fresh-r277b-20261205 yofc-management-agent[1286]: Native NM handover request refused: CONFLICT: native writer broker review
+Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+    exec(compile(Path("commissioning-probe.py").read_text().split("from time import sleep")[0], "exec"))
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: compile() missing required argument 'mode' (pos 3)
