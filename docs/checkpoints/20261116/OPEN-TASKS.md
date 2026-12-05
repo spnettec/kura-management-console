@@ -28,18 +28,15 @@
 
 受托网关（R292 现场，第四次受托 boot REBOUND）经 `network.nm.writer.execute`：NAT 矩阵不符、未知接口 → `FORBIDDEN`；未审阅确认窗口、畸形地址 → `INVALID_ARGUMENT`；过期来源摘要、对未知事务 confirm/apply → `CONFLICT`。前后 NM 检查点 `ao 0`、nft 代次 3、`203.0.113.3/24`、无事务槽。VM 停放，完整 4/12。[R295](../20261201/nm-refusal-matrix-r295/README.md)
 
-## 2026-12-05 续接入口（截至 R294 续，完整 4/12：#2、#5、#10、#11）
+## 2026-12-05 续接入口（截至 R298 续，完整 4/12：#2、#5、#10、#11）
 
-**已闭合**：#5 完整实际接管链（[签收核对](../20261201/parent5-signoff-r292.md)，OrbStack 整链 R292）；#12 的四机终验条件（R294：当前候选 4/4 online + kuraAvailable）与全盘检查点冷读（R293）。Core `a04b2f5`（Networking drop-in 配对修复）与 E2E 脚本修正已推送。
+**本日闭合**：#5 完整接管链（R291 Core 修复 → R292 OrbStack 整链 → 签收）；#6 的 DHCP/DNS 受托组合与受托报文（R297，用户方案 A，kura-networking `12194cb→729c661`，冷启后约 10 s 恢复）、拒绝矩阵（R295）、受托分片与策略等价（R298）；#12 的四机终验（R294，OrbStack ×4）与全盘冷读（R293）；#3 Artemis 现代生命周期（R296）。全部已提交并推送（kura `a04b2f5`、kura-networking `729c661`、kura-management-agent `757e120`、console `2d540d08`）。
 
-**待用户核定后即可执行**：
-1. 受托模式 DHCP/DNS 归属（R292 续二缺陷候选：受托冷启后 `kura-dhcp` inactive、`named` 为发行版默认配置致 SERVFAIL；根因 `NMConfigurationServiceImpl.update()` 与 DHCP/DNS 监视器随 `runLegacy` 一并抑制）。确认“守护进程归 Core、受托模式照常恢复、不恢复 NM/防火墙写入”后：改 kura-networking → 重打 deb → R292 VM（`yofc-nm-handback-r292-20261205`，停放，受托 COMMITTED `e4817249…`）升级 → 受托 boot 后 `service-packets.sh` 验证租约与双栈 DNS。解锁 #6 的 DHCP/DNS 接管组合与受托报文格子。
-2. #12 的正式发布标签与整套发行合同验收（冻结原文要求“正式发布标签与制品校验”）：需要版本号/标签命名决定；候选包与镜像已在 R294 清单。
-3. 四机终验若要求 Parallels 第四台：需要一台“干净且装 Parallels Tools”的基线（R285 克隆无 Tools；`Ubuntu 26.04 ARM64` 的快照已装 Kura）。
+**待用户核定**：#12 的正式发布标签命名与整套发行合同验收（候选包与中心镜像见 R294 清单）。
 
-**无需核定可继续的格子**：#3 其余包生命周期格（Artemis 已有 R40 的 remove/purge/unpack/冷读，缺 R278 式的“已装态直接 purge / 包缺席冷启 / 保留重装”现代复验，R40 与 R281 夹具可复用）；#1 其余 provider 重包；#7 其余 GUI 故障恢复；#8 旧实例形态；#9 旧防火墙 v1 原 Root 连续性。外部延期不变：Wi-Fi/modem/物理硬件、amd64、磁盘满/硬断电。
+**无需核定可继续**：#6 多 WAN 受托组合（把 R277 双 WAN 夹具并入 R297 受托链，含 NAT 矩阵两对与切备）；#6 IPv6 受托分片（本现场 WAN 无 IPv6，需加 IPv6 WAN）；#3 其余 provider/launcher；#1 其余 provider 重包；#7 GUI 故障恢复；#8 旧实例；#9 旧防火墙 v1 原 Root。外部延期不变。
 
-**现场**：R21 唯一运行 VM；停放：R290（已退役、Core a04b2f5、无原位续接）、R292（受托 COMMITTED，可直接续接第 1 项）、四机终验的 4 台 OrbStack 网关 + 中心 `yofc-r294` 容器/卷（`E2E_ROOT=…/four-gateway-r294/root-run4`，含私密 pki/凭据不入库）、Parallels `Ubuntu 26.04 ARM64` 的新 APFS 克隆 `YOFC E2E ARM64 R294 20261205`（快照不干净，未改）。宿主注意：企业路由 `192.168.0.0/16 → 172.20.1.1` 覆盖 OrbStack 网段，宿主直达来宾需用 `ssh <gw>@orb -L` 转发或管理员加路由。
+**现场**：R21 唯一运行 VM。停放：R290（退役现场）、R292（受托 COMMITTED `e4817249…`，Core `a04b2f5`）、R297（受托 COMMITTED `d5499e1f…`，含 R297/R298 修复后的 Networking `729c661`；开机后须 relink + 重 pin resolv.conf）、R296 Artemis、四机终验的 4 台 OrbStack 网关 + 中心 `yofc-r294` 容器/卷、Parallels 克隆 `YOFC E2E ARM64 R294 20261205`。宿主注意：企业路由覆盖 OrbStack 网段，宿主直达来宾需 `ssh <gw>@orb -L` 转发或管理员加路由；OrbStack 的 resolv.conf 每次 boot 重建软链。
 
 ## 2026-12-05 R294 续：当前候选四机终验通过（4/4 online + kuraAvailable）
 
