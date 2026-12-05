@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/srv/yofc-r292/dns-client.py", line 52, in <module>
+    assert (flags & 0x000f) == 0 and questions == 1, (hex(flags), questions, answers)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('0x8182', 1, 0)

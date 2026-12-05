@@ -49,6 +49,12 @@
 
 终态（boot `abb47b11…`）：Main 1070 持写租约、uid 999、NNP 1，Agent/NM/DHCP/named active，拒绝 0，`203.0.113.3/24`，HTTPS 302，审计干净。[终态](evidence/final-state.log)（boot 4 的终态见 [此处](evidence/final-state-boot4.log)）VM 已停放。
 
+## 续二：受托 boot 后的 LAN 服务缺口（缺陷候选，boot `d1ae92e4…`）
+
+第三次受托冷启同样 REBOUND、拒绝 0，但受托网关的 LAN 服务没有恢复：`kura-dhcp.service` inactive，客户端 udhcpc 四次 discover 后 `no lease`；`wire4` 只有链路本地地址，IPv4 DNS 因无地址不可达；`named` 以发行版默认 `named.conf.options`（43 字节，无 Kura 转发配置）运行，IPv6 UDP/TCP 查询均 `SERVFAIL`。原因是 `NMConfigurationServiceImpl.update()` 在受托模式整体被 `NetworkOwnership.enterLegacy` 拒绝，`DhcpServerMonitor`/`DnsServerMonitor` 也随 `runLegacy` 一并抑制，而 Agent 不管理 DHCP/DNS——受管服务在受托模式下没有 boot 所有者。接管时保留的监听者（R292 `handover.log` 的 listener PID）只能在同一 boot 内存续。[探针](evidence/owned-packets.log) · [静态地址补测](evidence/owned-packets-static.log) · [服务状态](evidence/owned-services-state.log) · [boot 观察](evidence/boot6-observe.log) · [终态](evidence/final-state-boot6.log)
+
+对照：普通模式交还后的 boot `899e53e6…` 中 `kura-dhcp.service` active（[终态](evidence/final-state-boot4.log)）。该缺口把 #6 的“DHCP/DNS 的接管组合、受托报文”格子整体阻断，升级为 **#3/#6 缺陷候选**；修复方向是让受托模式的 Core 仍按已登记（冻结）配置恢复 DHCP/DNS 守护进程，而不恢复 NM/防火墙写入——需先核定“受托范围内 DHCP/DNS 的归属”。VM 已停放。
+
 ## 清理计量
 
 移除 R291 场景的 Core 源码 worktree（1,702,588 KiB，可由提交 `a04b2f5` 重建）与空的 Maven 缓存目录；R291 正式 deb、构建日志与两处 VM 证据保留。本轮新建 VM 磁盘使宿主可用空间从 41,053,304 KiB 降至 39,202,772 KiB（来宾磁盘，停放保留）；清理后为 40,295,000 KiB（+1,092,228 KiB）。[清理前](evidence/space-after.tsv) · [清理后](evidence/space-after-cleanup.tsv)

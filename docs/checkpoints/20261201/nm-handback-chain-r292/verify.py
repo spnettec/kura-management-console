@@ -6,7 +6,7 @@ for name in ('create', 'deps', 'stage', 'companion-install', 'lan-fixture', 'con
              'unprepared-boot', 'stop', 'start', 'boot-owned-id', 'relink', 'cold-observe', 'confirmed-edit', 'original-main-stop', 'original-candidate', 'original-main-stop-2',
              'original-stop-nat', 'original-publish', 'release-plan', 'release-apply', 'release-stop', 'release-start', 'release-gate', 'relink-release', 'ordinary-after-release',
              'retakeover-prepare', 'retakeover-archive', 'retakeover-fresh-plan', 'retakeover-fence', 'retakeover-startup', 'retakeover-final', 'final-state', 'park',
-             'boot5-start', 'boot5-observe', 'boot5-relink', 'expiry'):
+             'boot5-start', 'boot5-observe', 'boot5-relink', 'expiry', 'boot6-start', 'boot6-observe', 'boot6-relink', 'final-state-boot6'):
     assert exits[name] == '0', name
 assert exits['install'] == '1' and exits['prepare-cold'] == '1'  # documented script tails; the product steps succeeded
 assert 'git20261205025458.a04b2f5-1' in text('control/input-pins.tsv')
@@ -89,5 +89,13 @@ assert 'rules 163 marked 120' in text('retakeover-policy.log')
 protected = text('protected-after.log'); assert '01M8RG4NQQ4MX3X2VCGE9BRFWF running yofc-publication-r21-20261201' in protected and 'park rc=0' in protected
 assert text('vm-raw/release/boot-proof.json').strip() == '{"bootId":"899e53e6-42c4-44b9-825a-bdf3e3e3efc6","state":"HANDBACK_RELEASED"}'
 assert int(text('space-after-cleanup.tsv').split()[1]) > int(text('space-after.tsv').split()[1])
+boot6 = text('boot6-observe.log')
+assert 'now d1ae92e4-c9e9-4110-b752-1052d81a214a' in boot6 and '"state":"REBOUND"' in boot6 and 'refused=0 handover-refused=0' in boot6
+packets = text('owned-packets.log')
+for needle in ('Id=kura-dhcp.service ActiveState=inactive', '192.0.2.1:53 [2001:db8:235::1]:53', 'udhcpc: no lease, failing', 'dhcp-probe rc=1 leases=0', 'Network is unreachable'):
+    assert needle in packets, needle
+assert "AssertionError: ('0x8182', 1, 0)" in text('owned-packets-static.log')  # SERVFAIL from the distro-default named
+assert 'named.conf.options' in text('owned-services-state.log') and '-rw-r--r-- 1 root bind 43 ' in text('owned-services-state.log')
+assert 'MainPID=1816' not in text('final-state-boot6.log') and 'Id=kura-dhcp.service ActiveState=inactive' in text('final-state-boot6.log')
 print('R292 (continued): the re-taken-over gateway crossed another real boot and settled a naturally expired checkpoint via expired-rollback; R292: on an OrbStack guest with Core a04b2f5 the owned gateway crossed a real boot, published the handback, released, '
       'recovered an ordinary legal Main after a real reboot, and was re-taken over under a new operation with the old owner archived')

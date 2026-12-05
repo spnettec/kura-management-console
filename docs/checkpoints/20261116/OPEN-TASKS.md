@@ -1,3 +1,9 @@
+## 2026-12-05 R292 续二：受托冷启后 LAN 服务不恢复（缺陷候选，#3/#6）
+
+- 第三次受托 boot（`d1ae92e4…`）REBOUND、拒绝 0，但 `kura-dhcp.service` inactive、客户端 udhcpc 无租约、`wire4` 无 IPv4、`named` 以发行版默认 `named.conf.options` 运行致 IPv6 DNS SERVFAIL；普通模式 boot 对照 DHCP active。
+- 根因：`NMConfigurationServiceImpl.update()` 在受托模式整体被 `NetworkOwnership.enterLegacy` 拒绝，`DhcpServerMonitor`/`DnsServerMonitor` 随 `runLegacy` 抑制，而 Agent 不管理 DHCP/DNS——受管服务在受托模式没有 boot 所有者。接管时保留的监听者只能同 boot 存续。
+- 影响：#6 的 DHCP/DNS 接管组合、受托报文格子被阻断。修复方向：受托模式 Core 仍按冻结配置恢复 DHCP/DNS 守护进程、不恢复 NM/防火墙写入；需先核定受托范围内 DHCP/DNS 归属。完整 4/12。[R292](../20261201/nm-handback-chain-r292/README.md)
+
 ## 2026-12-05 R292 续 + #5 签收：再接管后受托 boot 与检查点到期，父项 #5 按原冻结范围通过
 
 - R292 续：再接管 COMMITTED 的网关再经真实 boot（`abb47b11…`）REBOUND 合法恢复、拒绝 0；沿新号授权 prepare/apply 到 WAIT_CONFIRM，NM 检查点 39.63 s 自然释放并自动回滚到 `203.0.113.3/24`，原号 `recover` → `ROLLED_BACK / expired-rollback` → 归档。

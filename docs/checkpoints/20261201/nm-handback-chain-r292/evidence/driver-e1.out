@@ -1,0 +1,18 @@
+boot d1ae92e4-c9e9-4110-b752-1052d81a214a same-root
+MainPID=0 
+Id=kura-dhcp.service ActiveState=inactive  MainPID=290 
+Id=named.service ActiveState=active  MainPID=1433 
+Id=r292-upstream.service ActiveState=active  MainPID=272 
+Id=NetworkManager.service ActiveState=active  MainPID=1068 
+Id=kura.service ActiveState=active
+192.0.2.1:53 [2001:db8:235::1]:53
+ <- :53 listeners
+udhcpc: broadcasting discover
+udhcpc: broadcasting discover
+udhcpc: no lease, failing
+dhcp-probe rc=1 leases=0
+Traceback (most recent call last):
+  File "/srv/yofc-r292/dns-client.py", line 35, in <module>
+    dns.connect((server, 53))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+OSError: [Errno 101] Network is unreachable

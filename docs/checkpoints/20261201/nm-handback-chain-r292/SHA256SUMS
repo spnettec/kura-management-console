@@ -6,6 +6,8 @@ d5007c7cdae087dd0ebbc355b2d18bfb10b0ca76959b74c9e7bc7dde65d67d5c  ./evidence/bef
 40936eba19816c28ef23f6f1cad4db70a4e3c4a89778041e03d596218739ce08  ./evidence/boot-owned-id.log
 181236ad6e843485b90e0568947bd84e62638d1ace5aabe2d7458f9d36930666  ./evidence/boot5-observe.log
 c6584cca64df744b4b69c132fe68d179a0a9e7edfcc65c4163aaa024cb08d3bd  ./evidence/boot5-relink.log
+4b460d0010325ba6d84b68ad585d867b16dd918b00bc79a4e62db8d3af5e93d7  ./evidence/boot6-observe.log
+1c35b72bb0479f74432f5512bf7854dee7599b2d79295d43bd4e73837f5b603d  ./evidence/boot6-relink.log
 053cae057da0a8de9e939650e16740e16a7fd1d2271a1c72b7e82c68e9605294  ./evidence/cold-observe.log
 3cb197ba2e789392b3f85a7459c393a13a48655f95556a4adff0bc7ed48840ab  ./evidence/commission.log
 882088c42b44dc6615f0f70ef280e74b2d2004413993924212d2a8fd5698583c  ./evidence/companion-install.log
@@ -19,6 +21,7 @@ ef9778ef606f4a3bfe0323d4135b4eb49fabb12c1511877d0b3670e9cf1f1a0a  ./evidence/con
 d0a70fe28853a4e20ba1fa2b8cd533897c68098c77bb05911f3c3bc75320ce3a  ./evidence/control/confirmed-edit.py
 d0ddb1d518c143ab2554e8938c742a5827a0e7f55434efa4e0bf906ebcbde3a5  ./evidence/control/create.sh
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./evidence/control/dhcp-client.py
+7bb07ae2a9b7202c09fa0ab7c0ded63ebbf6fafffa5d9a7213cf9308b3d714a4  ./evidence/control/dhcp-client.sh
 3d1a91ec61a46ebe84f1c05f8bf2c8e8b23c718d73cf66e12a61ab481d8fe221  ./evidence/control/dns-client.py
 81a6a5cead53d68acfbf24cd51c1071c6734e10978eefb85632e1578f768628c  ./evidence/control/expiry-transaction.py
 679ae123b6a52a63597c37d91bba75f6146a8b624424b5457cfe9b435d742121  ./evidence/control/final-state.sh
@@ -31,6 +34,7 @@ c182052a6e942df21d0e22565f008319cd1d05c505e522071789d5bc6b25bf6e  ./evidence/con
 7bb6780f917ac60e081192f0f5f57ecd041ae9939feb7742c01359ecd126f668  ./evidence/control/native-fence-probe.py
 5e4f4edd536c18a3289585dcda3afd372c432caa0d01e277fe76f40da5f0329d  ./evidence/control/native-startup-probe.py
 e800046d7123ade75a2c3035ac072259414fb264f0b848540ba34baf0ab29d29  ./evidence/control/ordinary-after-release.sh
+353cff4490d9d71a1f280fd09be1caf6d6212822388d33924af8b70723ebe42a  ./evidence/control/owned-packets.sh
 b43f534afc9fc1f641048d65467fe45cb308803cab926dc3e14f35179540c843  ./evidence/control/prepare-cold.sh
 bb6805c797c2579773f3d39d8086306151fe4eaad59932a102aba405fd78d1c2  ./evidence/control/probe-owner.py
 a8941e2d1a93e6082aba3984e20db2c15c2fddbb4a4fac7df6afc77daedee354  ./evidence/control/probe-roles.py
@@ -93,7 +97,8 @@ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./evidence/dri
 dcf1ec59720534971abca4e72f3268fb6ae472fc5c4ff9679cbfc5d441028fb7  ./evidence/driver-d2d.out
 f5835e02d34cee5d31afef79139ec87d9cdcdfbdfeb668d67ecb6f394d0f3b09  ./evidence/driver-d2e.out
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./evidence/driver-d2f.out
-ee4095a8483dd33d7d931ea3ae18c792dab41079e08e81cc5e8decb8414d2a3c  ./evidence/exit-codes.tsv
+f6315a6120e397595ac388df23e6118f61f9ee2d00d352a6f8ca0188f24ee778  ./evidence/driver-e1.out
+90e1e674ef3a27877cfee85d6f7a52b95dd44de3e1cb8ed7cf9fc3d85bbb83fd  ./evidence/exit-codes.tsv
 f5835e02d34cee5d31afef79139ec87d9cdcdfbdfeb668d67ecb6f394d0f3b09  ./evidence/expiry-fifth-attempt-outcome-unknown.log
 6e81e1013300686611cd462fc42a7b5e6ab6604a5fad5d5e85ba727aa8bbe2e5  ./evidence/expiry-first-attempt-no-nat-matrix.log
 dcf1ec59720534971abca4e72f3268fb6ae472fc5c4ff9679cbfc5d441028fb7  ./evidence/expiry-fourth-attempt-stale-prepare-raw.log
@@ -101,6 +106,7 @@ dcf1ec59720534971abca4e72f3268fb6ae472fc5c4ff9679cbfc5d441028fb7  ./evidence/exp
 9ed7e95a4a197b878d34162b70489e774c5f54d527ee4e99a72316e7267080f9  ./evidence/expiry-third-attempt-stale-source-raw.log
 e7488dcb2558633f6f8cb96a8e8f9c740f6901bdd43024a648adbb0c4d68fe2c  ./evidence/expiry.log
 c796fac6e8e915d770ede47c409e6ebd981b9661cbbae37c316c2c4158c56be7  ./evidence/final-state-boot4.log
+c80af191b22baf8273571bcd62856ccc709b255db48161bf798959a1ae5ed479  ./evidence/final-state-boot6.log
 3b67de95dbc57ceb617d9d623c3cbb3efdc085befcfe5dea384bdfeae317c03e  ./evidence/final-state-first-run-quoting.log
 7ade79ffa70121457262cbbb4282d1bab5a2f3ea0ba21429ef9d7395004371cf  ./evidence/final-state.log
 1f2d8ae9aa5f1b1d33dd3cc938d56808faf46c5fccad42fa2f0dbbd0eea7b9b8  ./evidence/gateway-id.txt
@@ -122,6 +128,9 @@ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./evidence/orp
 0cae18187927bdbb861c304fa6939710b0433cd827f72b87ebf7febdd3b2a520  ./evidence/orphan-prepared-archive.log
 f2c38d8a0c9ce277b17075d6904236b86795c9c2631c4748dd2c4d063ab47cc0  ./evidence/orphan-prepared-settlement-first-syntax-error.log
 2e93141000466c66c2da22ba6ea945c0766fe61436827963a4047ebe1f5d2dec  ./evidence/orphan-prepared-settlement-recover-ok-log-collision.log
+7bc64b41b750519275ff8c1158fa5f86c1f2fb141fbb6e6f3429a14d98b0f245  ./evidence/owned-packets-static.log
+f6315a6120e397595ac388df23e6118f61f9ee2d00d352a6f8ca0188f24ee778  ./evidence/owned-packets.log
+afbedd5302b6551e7fde871f7147a28721b9175d0fec9a94c7faa61560336661  ./evidence/owned-services-state.log
 f247a76b2893208aae7751dbf51f4c495efacfb6d9e743802870300f31ac45c8  ./evidence/park-kura.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./evidence/prepare-cold-same-boot-refused.log
 f7db6803f0c73903ff0b6b529fd66ec882c8874d0cae31f3fc0e422d9ca59245  ./evidence/prepare-cold.log
@@ -274,5 +283,5 @@ dcbc88f50efd4a264c5875ec931f2727f38a0b926eb03c8c24f8f4a35bbc3fce  ./evidence/vm-
 6170c39d11568b40df60224a847591779332a7cf0ff21b385845b638a07e0a7a  ./evidence/vm-raw/startup-stop.raw
 707d9d3ee6a9393fcceeab3175d2ba295be5f033ddfc7117fbcc1f2dc3ee5b90  ./evidence/vm-raw/startup-verify.raw
 cd514fc32420566750de6bfafdf7b15b93ff8d3f5951ea5d195fa8c628ba9226  ./evidence/vm-raw/vlan.uuid
-4f566138cf16f0091d503e44f38870c5c38c580fa22573ecb863d011a2080051  ./README.md
-29ca3402fafe10a7ac00c8588fd1803e1eb7536d8c788f6ab51d9652684bee57  ./verify.py
+05bfdfddd97855b9e85a0c2a2e1e3656c713a9a113cc0ff4491c11deddb4ac70  ./README.md
+fb76cad9ddc627965b7479366a6286b766b81ec84b4891c3a71a59202d0a8b91  ./verify.py
