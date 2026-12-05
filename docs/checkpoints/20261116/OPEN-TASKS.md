@@ -1,3 +1,9 @@
+## 2026-12-06 R320 #6 签收就绪核对（只读盘点）
+
+- 按冻结第 6 条逐格映射当前证据：ordinary/recovery、NM/CM/runtime、双族、NAT true/false、多 WAN、DHCP/DNS、VLAN 跨 boot、packet/fragment（v4/v6）、unsupported（拒绝矩阵）、boot/netns 重建后 restore、退役/历史/再接管——均已有发行集实证；Wi-Fi/modem 外部延期。[核对表](../20261201/parent6-readiness-r320.md)
+- 签收前尚缺：R318（IPv6 forwarding 未持久化，方向 (a) 已验证、[代码位置与改动清单](../20261201/nm-owned-ipv6nat-boot-r318/fix-plan.md)）、R315（设备晚于 Kura 启动时评审被拒且不可诊断）、接管时启用 companion 单元缺口。三项修复并复验后预计 6/12。
+- R318 修复涉及产品有意设计的边界（forwarding 归系统所有者，`require_forwarding` 的 FORBIDDEN 是刻意的），需用户选向后实施。完整 5/12。
+
 ## 2026-12-06 R319 R318 修复方向 (a) 实机成立；受托 IPv6 分片经 NAT 转发通过
 
 - R318 现场第二次开机自动复现失败（forwarding v6=0、v4=1）；写入 `/etc/sysctl.d/90-yofc-r319-ipv6-forwarding.conf` 并 `sysctl -p` 后重跑 `kura-management-nm-firewall-boot` → Core 冷启 REBOUND、Kura 启动：forwarding 未持久化是唯一缺口。[R319](../20261201/nm-owned-ipv6nat-recovery-r319/README.md)
@@ -156,11 +162,11 @@
 
 受托网关（R292 现场，第四次受托 boot REBOUND）经 `network.nm.writer.execute`：NAT 矩阵不符、未知接口 → `FORBIDDEN`；未审阅确认窗口、畸形地址 → `INVALID_ARGUMENT`；过期来源摘要、对未知事务 confirm/apply → `CONFLICT`。前后 NM 检查点 `ao 0`、nft 代次 3、`203.0.113.3/24`、无事务槽。VM 停放，完整 4/12。[R295](../20261201/nm-refusal-matrix-r295/README.md)
 
-## 2026-12-06 续接入口（截至 R319，完整 5/12：#2、#5、#10、#11、#12）
+## 2026-12-06 续接入口（截至 R320，完整 5/12：#2、#5、#10、#11、#12）
 
 **本日闭合**：R304 定位 review UNSUPPORTED（前置必要、升级假设撤回）；R303 接管前置落地但评审被拒（见下）；#12 发行集在双 WAN 双栈网关同 Root 升级与跨 boot（R302，接管前置）；#6 受托 IPv6 WAN（writer 事务）与受托 IPv6 分片 INPUT 路径（R301）；#12 本版签收（R300 四机复验 + 正式标签 `v2026.12.0-yofc`）；#5 完整接管链（R291 Core 修复 → R292 OrbStack 整链 → 签收）；#6 的 DHCP/DNS 受托组合与受托报文（R297，用户方案 A，kura-networking `12194cb→729c661`，冷启后约 10 s 恢复）、拒绝矩阵（R295）、受托分片与策略等价（R298）；#12 的四机终验（R294，OrbStack ×4）与全盘冷读（R293）；#3 Artemis 现代生命周期（R296）。全部已提交并推送（kura `a04b2f5`、kura-networking `729c661`、kura-management-agent `757e120`、console `2d540d08`）。
 
-**待用户核定**：(1) R315 产品缺口“Kura 先于其 NM 设备启动则受托评审被拒且不可诊断”；(2) **R318 产品缺口“含 IPv6 NAT 的受托网关冷启失败（IPv6 forwarding 未持久化）”及修复方向 (a)/(b)**；(3) 七个 sibling 是否补打 `v2026.12.0-yofc`；(4) Agent `757e120` 何时出下一版包。
+**待用户核定**：(1) **R318 修复方向**（(a) 接管提交时持久化 forwarding 族并启用 companion 单元——已实机验证、代码位置见 fix-plan；(b) 仅提前拒绝；(a)+(b) 为建议）→ 选定后实施 agent 侧修复、出 deb、新 VM 复验；(2) R315 是否登记缺口；(3) 七个 sibling 是否补打 `v2026.12.0-yofc`；(4) Agent `757e120` 何时出下一版包。#6 的可执行矩阵已基本闭合（[R320 核对表](../20261201/parent6-readiness-r320.md)），上述两项缺陷处置后可签收（预计 6/12）。
 
 **无需核定可继续**：#6 多 WAN 受托组合（把 R277 双 WAN 夹具并入 R297 受托链，含 NAT 矩阵两对与切备）；#6 受托 IPv6 转发与多 WAN：#6 受托接管：#6 受托接管：R309 已证发行集链可用；#6 其余矩阵：Wi-Fi/modem/unsupported 组合（无硬件，留待原矩阵）；受托 VLAN 跨 boot/命名空间重建；DHCP/DNS 其他恢复组合；#3 其余 provider/launcher；#1 其余 provider 重包；#7 GUI 故障恢复；#8 旧实例；#9 旧防火墙 v1 原 Root。夹具规则：每次 reboot/relink 后先重启 Kura 再评审，定位后回到受托双 WAN（R277b）；同时核对“网络 PUT 接受但未应用”的写路径语义（#3/#4）；R277b 开机后 `relinks.sh`（DHCP/named 随 y277lan 回来）+ `r302-fixture-routes.sh`，接管后验双 WAN 主用/切备与 IPv6 分片过受托转发（R301 已证本 R297 场景的冻结策略无 v6 转发，不能在此补）；#3 其余 provider/launcher；#1 其余 provider 重包；#7 GUI 故障恢复；#8 旧实例；#9 旧防火墙 v1 原 Root。外部延期不变。
 
