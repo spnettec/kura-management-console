@@ -26,7 +26,7 @@ assert facts['restored']['boot'] != facts['seed']['boot']
 assert 'Artemis provider and loopback MQTT listener are absent' in text('mqtt-absent.log') and 'Artemis provider and loopback MQTT listener are absent' in text('mqtt-absent-cold.log')
 assert 'kura-artemis\t' in text('cold-absent-check.log') and 'PID1 started' in text('cold-absent-check.log')
 assert 'Main uid 999: repaired stores readable, not writable; original path unreadable' in text('store-path-repair.log')
-assert text('snapshots-installed.log').split('\n', 1)[1].strip() == text('snapshots-reinstalled.log').strip()
+assert text('snapshots-installed.log').strip() == text('snapshots-reinstalled.log').strip() and len(text('snapshots-installed.log').strip().splitlines()) == 4
 assert 'payload identical after reinstall' in text('driver-reinstall.out') if (ev/'driver-reinstall.out').exists() else True
 print('R296: kura-artemis 29af8b9 installed with the current candidate served mutual-TLS MQTT, survived direct purge and a package-absent cold boot as absent, '
       'and came back from the retained deb with identical payload, configuration, leaf certificate and retained message')
