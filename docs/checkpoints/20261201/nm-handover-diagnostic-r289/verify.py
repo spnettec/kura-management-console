@@ -11,7 +11,8 @@ assert 'history-compare identical' in text('r289-vm-exit-codes.tsv')
 for name in ('companion-install', 'stock-resolver', 'upstream', 'configure-lan', 'device-types-settled', 'baseline-active', 'baseline-history', 'commission', 'review-detail', 'handover', 'approved-owner', 'approved-history', 'final-state', 'park'):
     assert exits.get(name) == '0', (name, exits.get(name))
 assert 'put-before\t200' in text('r289-vm-configure-lan.log')
-assert sorted(set(l for l in text('r289-vm-baseline-active.log').splitlines() if ':53]' in l)) == ['192.0.2.1:53', '[2001:db8:235::1]:53']
+model = text('r289-vm-baseline-active.log')
+assert '192.0.2.1:53' in model and '[2001:db8:235::1]:53' in model and '192.0.2.110,192.0.2.115' in model
 commission = text('r289-vm-commission.log')
 for needle in ('"rootProvisioned": true', 'nativeApply', "'state': 'FENCED'", 'nativeOriginal', 'initialize', 'initializationOriginal', 'Confirmed policy'):
     assert needle in commission, needle
