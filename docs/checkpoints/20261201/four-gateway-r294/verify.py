@@ -7,7 +7,7 @@ assert m['core']['sha256'].startswith('563cf2f1') and m['core']['revision'].star
 assert m['console']['image'].startswith('sha256:1263304717f8') and m['console']['revision'].startswith('fd1f9063')
 steps = text('run4-steps.tsv')
 import re
-for needle in ('OK\s+wipe', 'OK\s+ca', 'OK\s+console', 'OK\s+install-yofc-gw-1', 'FAIL\s+enroll-yofc-gw-1'):
+for needle in (r'OK\s+wipe', r'OK\s+ca', r'OK\s+console', r'OK\s+install-yofc-gw-1', r'FAIL\s+enroll-yofc-gw-1'):
     assert re.search(needle, steps), needle
 assert 'consoleImage=sha256:1263304717f8' in steps and 'coreSha256=563cf2f18912957faceb17f72f34d0ea7d94d70c1d3dd563ab3eb4c80598afaa' in steps
 install = text('run4-logs/install-yofc-gw-1.log')
