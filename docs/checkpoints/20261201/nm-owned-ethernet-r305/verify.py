@@ -5,7 +5,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 def text(p): return open(os.path.join(here, 'evidence', p), encoding='utf-8', errors='replace').read()
 l = text('lan-services7.log')
 assert 'put-r305lan\t200' in l and "'dhcpServer4.enabled': True" in l and 'kura-y304lan-connection:y304lan:activated' in l and '192.0.2.1/24 2001:db8:304:1::1/64' in l
-c = text('commission4.log'); assert 'UNSUPPORTED' in c and '"enabled": True' in c
+c = text('commission4.log'); assert 'UNSUPPORTED' in c and 'remote switch' in c
 o = text('obs-flip.log'); assert o.count('{"error": "UNSUPPORTED"}') == 3
 b = text('bisect3.log')
 for label in ('0-eth0-wan-only', 'a-lan-v4', 'b-dhcp', 'c-v6-lan', 'd-open-ports'):
