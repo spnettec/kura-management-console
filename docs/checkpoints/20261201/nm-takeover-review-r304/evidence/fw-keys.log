@@ -1,0 +1,5 @@
+2026-12-05 23:25:57
+org.eclipse.kura.net.admin.FirewallConfigurationService ['firewall.nat', 'firewall.open.ports', 'firewall.port.forwarding', 'kura.service.pid', 'service.pid']
+   firewall.nat y277lan,y277wan1,udp,192.0.2.10/32,203.0.113.77/32,true,#;y277lan,y277wan2,udp,192.0.2.10/32,203.0.113.77/32,true,#
+org.eclipse.kura.net.admin.ipv6.FirewallConfigurationServiceIPv6 ['firewall.ipv6.nat', 'firewall.ipv6.open.ports', 'firewall.ipv6.port.forwarding', 'kura.service.pid', 'service.pid']
+   firewall.ipv6.nat y277lan,y277wan1,udp,2001:db8:275:1::10/128,2001:db8:275:ff::77/128,true,#;y277lan,y277wan2,udp,2001:db8:275:1::10/128,2001:db8:275:ff::77/128,true,#

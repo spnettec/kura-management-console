@@ -1,0 +1,11 @@
+2026-12-05 23:27:59
+yofc-gw-1
+active active active
+dpkg-query: no packages found matching kura-management-nm-observer
+kura-core=6.0.0+api2~git20261205025458.a04b2f5-1
+kura-management-agent=0.1.0~r289.017f799-1
+kura-networking=3.0.0~git20261205102111.729c661-297
+ls: cannot access '/var/lib/kura-management-nm-writer': No such file or directory
+ls: cannot access '/etc/kura/network-owner-agent': No such file or directory
+agent.status {"result": {"agentAvailable": true, "kuraAvailable": true, "uptimeSeconds": 37, "version": "0.1.0"}}
+network.nm.writer.handover {"error": "UNSUPPORTED"}

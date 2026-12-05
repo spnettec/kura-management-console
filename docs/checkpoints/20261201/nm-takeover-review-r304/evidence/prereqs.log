@@ -1,0 +1,12 @@
+2026-12-05 23:29:26
+mv: cannot stat '/home/*/r304-observer.deb': No such file or directory
+sha256 f4cf113ed8c2c33f240c5be32873ed5a2b830b5bbcbf4bf04b1aafa3b8a1e500
+initialization cb6215ed-76cc-4b6b-884e-86d5107f11ce
+kura interfaces ["eth0"]
+kura restarted with ordinary profile: gwt https 302
+Setting up kura-management-nm-observer (0.1.0~r289.017f799-1) ...
+{"schemaVersion":1,"interfaces":["eth0"]}
+{"schemaVersion": 1, "initializationId": "cb6215ed-76cc-4b6b-884e-86d5107f11ce", "rootProvisioned": true}
+writer-root-empty
+agent.status {"result": {"agentAvailable": true, "kuraAvailable": true, "uptimeSeconds": 144, "version": "0.1.0"}}
+network.nm.writer.handover {"result": {"preparationSource": {"firewallFence": {"kind": "ABSENT"}, "firewallKernel": {"kernelGeneration": 75, "nftables": [{"metainfo": {"json_schema_version": 1, "release_name": "Commodore Bullmoose #4", "version": "1.1.3"}}, {"table": {"family": "ip", "handle": 1, "name": "filter"}}, {"chain": {"family": "ip", "handle": 1, "name": "input-kura", "table": "filter"}}, {"chain": {"family": "ip", "handle": 2, "hook": "input", "name": "INPUT", "policy": "drop", "prio": 0, "table": "filter", "type": "filter"}}, {"chain": {"family": "ip", "handle": 4, "name": "output-kura", "table": "filter"}}, {"chain": {"family": "ip", "handle": 5, "hook": "output", "name": "OUTPUT", "policy": "accept", "pri
