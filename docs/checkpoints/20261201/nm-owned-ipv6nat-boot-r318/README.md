@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | commission | 评审 `UNMANAGED` → FENCED → nativeApply APPLIED（175 条规则、132 条替换）→ initialize COMMITTED（`cc686627…`） | [日志](evidence/commission.log) |
 | handover | … → STARTUP_VERIFIED → **activate COMMITTED** | [日志](evidence/handover.log) |
-| 未准备 boot | 门禁拒绝 1 次（预期） | [日志](evidence/unprepared-boot.log) |
+| 未准备 boot | 按 R309/R317 同链预期被门禁拒绝；本轮未单独归档该次观察（cp 发生在 observe 之前），以 journal 为准 | — |
 | prepare-cold | 四个单元 enabled，Staged next boot | [日志](evidence/prepare-cold-2.log) |
 | 受托冷启 `b672865b…` | **失败**：`kura-networking-shared-firewall-boot.service` → `FORBIDDEN: requested address family forwarding is not enabled by the system owner`；随后 `kura-management-nm-firewall-boot` → `CONFLICT: independently restored shared firewall declarations differ from the original baseline`；Core 启动 `CONFLICT: Core cold boot requires original firewall restore and rebind`；Kura inactive，`startup refused` 1 | [观察](evidence/cold-observe.log) · [日志](evidence/refuse-why.log) · [细节](evidence/conflict-detail.log) |
 
