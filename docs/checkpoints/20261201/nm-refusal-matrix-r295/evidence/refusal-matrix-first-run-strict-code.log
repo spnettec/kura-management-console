@@ -1,0 +1,11 @@
+{"checkpoints": "ao 0", "edit": "203.0.113.3/24", "generation": 3, "label": "baseline", "transaction": false}
+nat-matrix-differs -> FORBIDDEN
+confirmation-window-unreviewed -> INVALID_ARGUMENT
+Traceback (most recent call last):
+  File "/srv/yofc-r292/r234/refusal-matrix.py", line 68, in <module>
+    refused("unknown-interface", request("prepare", proposal={"sourceDigest": digest, "confirmSeconds": 90, "nat": nat(lan, wan), "changes": [{"interface": "y289nosuch", "ipv4": ip("203.0.113.4")}]}), "INVALID_ARGUMENT")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/yofc-r292/r234/refusal-matrix.py", line 61, in refused
+    assert response.get("error", "").startswith(code), (label, response); cases.append({"case": label, "error": response["error"]}); print(label, "->", response["error"], flush=True)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+AssertionError: ('unknown-interface', {'error': 'FORBIDDEN'})

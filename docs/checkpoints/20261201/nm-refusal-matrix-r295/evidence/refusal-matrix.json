@@ -1,0 +1,46 @@
+{
+  "after": {
+    "checkpoints": "ao 0",
+    "edit": "203.0.113.3/24",
+    "generation": 3,
+    "label": "after-refusals",
+    "transaction": false
+  },
+  "baseline": {
+    "checkpoints": "ao 0",
+    "edit": "203.0.113.3/24",
+    "generation": 3,
+    "label": "baseline",
+    "transaction": false
+  },
+  "cases": [
+    {
+      "case": "nat-matrix-differs",
+      "error": "FORBIDDEN"
+    },
+    {
+      "case": "confirmation-window-unreviewed",
+      "error": "INVALID_ARGUMENT"
+    },
+    {
+      "case": "unknown-interface",
+      "error": "FORBIDDEN"
+    },
+    {
+      "case": "malformed-address",
+      "error": "INVALID_ARGUMENT"
+    },
+    {
+      "case": "stale-source-digest",
+      "error": "CONFLICT"
+    },
+    {
+      "case": "confirm-unknown-transaction",
+      "error": "CONFLICT"
+    },
+    {
+      "case": "apply-unknown-transaction",
+      "error": "CONFLICT"
+    }
+  ]
+}

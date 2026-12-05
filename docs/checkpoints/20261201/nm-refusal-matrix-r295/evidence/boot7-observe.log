@@ -1,0 +1,42 @@
+boot before ce6ac663-e012-4823-8d36-27b58ec9e4f4 now d69bb7f8-0333-4a29-9e64-bd4500e1d141
+new-boot
+same-root
+MainPID=0 Result=success ExecMainStatus=0 
+Id=kura-management-nm-firewall-boot.service ActiveState=active SubState=exited  Result=success 
+Id=kura-management-nm-core-boot.socket ActiveState=active SubState=listening  MainPID=271 Result=success ExecMainStatus=0 
+Id=NetworkManager.service ActiveState=active SubState=running  MainPID=705 Result=success ExecMainStatus=0 
+Id=kura-management-agent-v2.service ActiveState=active SubState=running  MainPID=1063 Result=success ExecMainStatus=0 
+Id=kura.service ActiveState=active SubState=running
+Dec 05 17:06:31 yofc-nm-handback-r292-20261205 firewall[190]: Agent owns the firewall; preserving rules and legacy backups
+Dec 05 17:06:31 yofc-nm-handback-r292-20261205 systemd[1]: Finished firewall.service - Firewall configuration.
+Dec 05 17:06:33 yofc-nm-handback-r292-20261205 yofc-management-agent[255]: {"bootId":"d69bb7f8-0333-4a29-9e64-bd4500e1d141","bootReceiptSha256":"a8c825539c9bfa041a10dbc1bc2de62fd9acf99aacaede64c8cf0e45db099085","revision":1,"sourceDigest":"166d49afaae5e0be81a5
+Dec 05 17:06:33 yofc-nm-handback-r292-20261205 systemd[1]: Finished kura-management-nm-firewall-boot.service - Restore the original commissioned Kura NetworkManager firewall.
+Dec 05 17:06:34 yofc-nm-handback-r292-20261205 setpriv[337]: {"bootId":"d69bb7f8-0333-4a29-9e64-bd4500e1d141","state":"REBOUND"}
+Dec 05 17:06:34 yofc-nm-handback-r292-20261205 python3[718]: Kura su PAM policy check-installed accepted.
+Dec 05 17:06:35 yofc-nm-handback-r292-20261205 sh[761]: [gen_config_ini] duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+refused=0 handover-refused=0
+table ip filter
+table ip nat
+table ip mangle
+table ip6 filter
+table ip6 nat
+table ip6 mangle
+iptables v1.8.11 (nf_tables): table `filter' is incompatible, use 'nft' tool.
+0
+iptables v1.8.11 (nf_tables): table `nat' is incompatible, use 'nft' tool.
+0
+1
+/var/lib/kura-management-nm-writer/firewall/:
+boot-restore
+confirmed.json
+imported-confirmed.json
+networking-baseline
+
+/var/lib/kura-management-nm-writer/firewall/boot-restore:
+abb47b11-9196-4ae5-8f6d-9b9d101ee93a.rebind.json
+abb47b11-9196-4ae5-8f6d-9b9d101ee93a.receipt.json
+d1ae92e4-c9e9-4110-b752-1052d81a214a.rebind.json
+kura-y289edit-connection::
+kura-y289lan4-connection::
+kura-y289vlan-connection::
+kura-y289wan-connection::

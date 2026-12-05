@@ -1,3 +1,7 @@
+## 2026-12-05 R295 #6 拒绝矩阵：7 类提案零副作用
+
+受托网关（R292 现场，第四次受托 boot REBOUND）经 `network.nm.writer.execute`：NAT 矩阵不符、未知接口 → `FORBIDDEN`；未审阅确认窗口、畸形地址 → `INVALID_ARGUMENT`；过期来源摘要、对未知事务 confirm/apply → `CONFLICT`。前后 NM 检查点 `ao 0`、nft 代次 3、`203.0.113.3/24`、无事务槽。VM 停放，完整 4/12。[R295](../20261201/nm-refusal-matrix-r295/README.md)
+
 ## 2026-12-05 续接入口（截至 R294 续，完整 4/12：#2、#5、#10、#11）
 
 **已闭合**：#5 完整实际接管链（[签收核对](../20261201/parent5-signoff-r292.md)，OrbStack 整链 R292）；#12 的四机终验条件（R294：当前候选 4/4 online + kuraAvailable）与全盘检查点冷读（R293）。Core `a04b2f5`（Networking drop-in 配对修复）与 E2E 脚本修正已推送。
