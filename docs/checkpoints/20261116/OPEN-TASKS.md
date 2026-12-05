@@ -1,3 +1,10 @@
+## 2026-12-05 R294 续：当前候选四机终验通过（4/4 online + kuraAvailable）
+
+- 以当前候选（Core `a04b2f5`、Networking `9ef768b`、Agent `017f799`、GWT `e03c807`、Deployment `a893fa5`、Wires `36b6aff`、中心镜像 `fd1f9063`）完成四网关部署与终验：12 步 12 OK，4/4 `online=True` 且 `kuraAvailable=True`；四个独立 CSR/证书/绑定回执、六组件安装回执、中心运行镜像与源码均核对一致。
+- 环境说明：第四台改 OrbStack 来宾（用户已核定可接受；Parallels 无“干净且带 Tools”的基线：R285 克隆无 Tools，新 APFS 克隆的快照已装 Kura）；宿主到 OrbStack 网段被企业路由覆盖，登记经 `ssh <gw>@orb` 转发。
+- 观察（#7）：安装后约 40 s 内 GWT 登录表单未渲染（三台首次超时），数分钟后重试通过；脚本改为等待表单最多 180 s。
+- 四台 VM、中心与 PostgreSQL 容器停放保留；R21 运行。完整 4/12。[R294](../20261201/four-gateway-r294/README.md)
+
 ## 2026-12-05 R294 四机终验开跑：中心与首台网关安装通过，登记被宿主路由阻断
 
 - 以当前候选（Core `a04b2f5`、Networking `9ef768b`、Agent `017f799`、GWT `e03c807`、Deployment `a893fa5`、Wires `36b6aff`、中心镜像 `fd1f9063`）跑 `00-run-all.sh`：01 核对、02 证书、03 中心、04 `yofc-gw-1` 六组件安装均 OK；05 登记 `GWT TLS connection timed out`。
