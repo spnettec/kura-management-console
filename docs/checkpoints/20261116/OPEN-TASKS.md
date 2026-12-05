@@ -1,3 +1,7 @@
+## 2026-12-05 R283 Raw MQTT 三成员经产品 REST 连上独立 Mosquitto
+
+`/services/cloudconnection/v1` 建栈（`cloudEndpoint`）、`PUT configurations`（字段名 `configs`）、`connect`/`isConnected`/`instances` 全部核实；Mosquitto 实见 `r283-raw-fixture (k31)`；purge kura-cloud 时连接由 Core DataService 保持，包缺席冷启端点 404，保留重装后重连成功。手工逐个建三成员时 DataService 不自动连、同 client-id 互踢，已记录。完整 3/12。[R283](../20261201/cloud-stack-r283/README.md)
+
 ## 2026-12-05 R282 OPC UA Asset 实际读取通过（REST 接线图）
 
 通道键格式修正后，Timer→OPC UA Asset→Logger 每 2 秒读到 `sample=17511`（独立客户端一致）；直接 purge/包缺席冷启时配置保留、读值失败，保留重装后原 Asset 自动恢复。夹具教训与 REST 做法已固化在 R282 README。完整 3/12。[R282](../20261201/opcua-asset-r282/README.md)
