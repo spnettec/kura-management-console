@@ -1,3 +1,7 @@
+## 2026-12-05 R293 全部检查点冷读复核
+
+190 个检查点目录 `shasum -c` 全通过、86 个 `verify.py` 冷读全通过、0 失败；仅复核既有证据完整性，不替代未执行的验收条件。完整 4/12。[R293](../20261201/cold-recheck-r293/README.md)
+
 ## 2026-12-05 R292 续二：受托冷启后 LAN 服务不恢复（缺陷候选，#3/#6）
 
 - 第三次受托 boot（`d1ae92e4…`）REBOUND、拒绝 0，但 `kura-dhcp.service` inactive、客户端 udhcpc 无租约、`wire4` 无 IPv4、`named` 以发行版默认 `named.conf.options` 运行致 IPv6 DNS SERVFAIL；普通模式 boot 对照 DHCP active。
