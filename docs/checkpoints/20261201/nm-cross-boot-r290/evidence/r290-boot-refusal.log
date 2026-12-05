@@ -1,0 +1,16 @@
+Dec 05 10:04:23 yofc-nm-btrfs-lock-r289-20261205 setpriv[263]: Core native NM startup refused: Command '['/usr/bin/setpriv', '--regid=kura-management', '--clear-groups', '--bounding-set=-all', '--inh-caps=-all', '--ambient-caps=-all', '--no-new-privs', PosixPath('/usr/bin/yofc-management-agent'), 'native-nm-firewall-boot', 'check-core']' returned non-zero exit status 1.
+---
+Dec 05 10:04:22 yofc-nm-btrfs-lock-r289-20261205 systemd[1]: Starting kura-management-nm-core-boot@0-384-0.service - Verify the original commissioned firewall for Kura startup (PID 384/UID 0)...
+Dec 05 10:04:22 yofc-nm-btrfs-lock-r289-20261205 systemd[1]: Started kura-management-nm-core-boot@0-384-0.service - Verify the original commissioned firewall for Kura startup (PID 384/UID 0).
+Dec 05 10:04:23 yofc-nm-btrfs-lock-r289-20261205 yofc-management-agent[496]: Error: CONFLICT: Core cold boot requires original firewall restore and rebind
+Dec 05 10:04:23 yofc-nm-btrfs-lock-r289-20261205 systemd[1]: kura-management-nm-core-boot@0-384-0.service: Main process exited, code=exited, status=1/FAILURE
+Dec 05 10:04:23 yofc-nm-btrfs-lock-r289-20261205 systemd[1]: kura-management-nm-core-boot@0-384-0.service: Failed with result 'exit-code'.
+---
+32:ExecCondition=+/usr/bin/setpriv --bounding-set=-all,+setgid,+setpcap --inh-caps=-all --ambient-caps=-all --no-new-privs /usr/bin/python3 -I -B /opt/eclipse/kura/bin/kura_nm_boot_condition.py
+33:ExecCondition=/usr/bin/python3 -I -B /opt/eclipse/kura/bin/kura_recovery_launch.py condition
+34:ExecStartPre=/usr/bin/python3 -I /opt/eclipse/kura/bin/kura_key_store.py check-loaded-managed
+35:ExecStartPre=/usr/bin/python3 -I /opt/eclipse/kura/bin/kura_su_pam.py check-installed
+36:ExecStartPre=/usr/bin/python3 -I -B /opt/eclipse/kura/bin/kura_modem_cohort.py
+38:ExecStartPre=+/usr/bin/setpriv --bounding-set=-all,+chown --inh-caps=-all --ambient-caps=-all --no-new-privs /usr/bin/python3 -I -B /opt/eclipse/kura/bin/kura_framework_pid.py
+kura-management-nm-core-boot@.service
+kura-management-nm-core-boot.socket

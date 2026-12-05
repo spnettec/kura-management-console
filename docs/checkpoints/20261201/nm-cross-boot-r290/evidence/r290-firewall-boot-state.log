@@ -1,0 +1,17 @@
+Result=success ExecMainStatus=0 Id=kura-management-firewall-boot.service WantedBy= After= LoadState=not-found ActiveState=inactive
+Result=success ExecMainStatus=0 Id=kura-management-nm-firewall-boot.service WantedBy= After=systemd-journald.socket system.slice systemd-sysctl.service -.mount nftables.service local-fs.target kura-networking-shared-firewall-boot.service LoadState=loaded ActiveState=inactive
+Result=success ExecMainStatus=0 Id=kura-management-nm-fence.service WantedBy= After= LoadState=not-found ActiveState=inactive
+Result=success ExecMainStatus=0 Id=kura-management-nm-fence-reader.service WantedBy= After= LoadState=not-found ActiveState=inactive
+Result=success ExecMainStatus=0 Id=firewall.service WantedBy=kura.service After=systemd-journald.socket system.slice basic.target sysinit.target LoadState=loaded ActiveState=inactive
+---
+Dec 05 10:04:22 yofc-nm-btrfs-lock-r289-20261205 systemd-tmpfiles[157]: /usr/lib/tmpfiles.d/legacy.conf:14: Duplicate line for path "/run/lock", ignoring.
+Dec 05 10:04:22 yofc-nm-btrfs-lock-r289-20261205 systemd[1]: Starting firewall.service - Firewall configuration...
+Dec 05 10:04:22 yofc-nm-btrfs-lock-r289-20261205 systemd[1]: firewall.service: Deactivated successfully.
+Dec 05 10:04:22 yofc-nm-btrfs-lock-r289-20261205 firewall[184]: Agent owns the firewall; preserving rules and legacy backups
+Dec 05 10:04:22 yofc-nm-btrfs-lock-r289-20261205 systemd[1]: Finished firewall.service - Firewall configuration.
+Dec 05 10:04:23 yofc-nm-btrfs-lock-r289-20261205 yofc-management-agent[496]: Error: CONFLICT: Core cold boot requires original firewall restore and rebind
+Dec 05 10:04:23 yofc-nm-btrfs-lock-r289-20261205 setpriv[263]: Core native NM startup refused: Command '['/usr/bin/setpriv', '--regid=kura-management', '--clear-groups', '--bounding-set=-all', '--inh-caps=-all', '--ambient-caps=-all', '--no-new-privs', PosixPa
+---
+ls: cannot access '/var/lib/kura-management-nm-writer/network/': No such file or directory
+/var/lib/kura-management-nm-writer/firewall/:
+imported-confirmed.json

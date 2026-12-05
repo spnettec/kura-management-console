@@ -1,0 +1,21 @@
+Dec 05 10:09:30.977234 yofc-nm-btrfs-lock-r289-20261205 systemd[1]: Finished firewall.service - Firewall configuration.
+Dec 05 10:09:31.078061 yofc-nm-btrfs-lock-r289-20261205 systemd[239]: Startup finished in 45ms.
+Dec 05 10:09:32.349687 yofc-nm-btrfs-lock-r289-20261205 yofc-management-agent[263]: {"bootId":"6314ac3f-2620-48d2-83d9-32ccc5983a26","bootReceiptSha256":"69565ff8f7d93872ae63285b9a746d532a34ea5894fc2a
+Dec 05 10:09:32.351310 yofc-nm-btrfs-lock-r289-20261205 systemd[1]: Finished kura-management-nm-firewall-boot.service - Restore the original commissioned Kura NetworkManager firewall.
+Dec 05 10:09:33.059603 yofc-nm-btrfs-lock-r289-20261205 setpriv[389]: {"bootId":"6314ac3f-2620-48d2-83d9-32ccc5983a26","state":"REBOUND"}
+Dec 05 10:09:33.275426 yofc-nm-btrfs-lock-r289-20261205 systemd[1]: Started kura-management-agent-v2.service - Independent Kura management agent with a dedicated non-Root identity.
+Dec 05 10:09:33.853793 yofc-nm-btrfs-lock-r289-20261205 systemd[1]: Started kura.service - Kura.
+Dec 05 10:09:42.626591 yofc-nm-btrfs-lock-r289-20261205 systemd[1]: Startup finished in 11.780s.
+---
+kura-management-nm-firewall-boot.service enabled active
+kura-management-nm-writer.socket enabled active
+kura-management-nm-observer.socket enabled active
+kura-management-agent-v2.service enabled active
+kura.service enabled active
+---
+{"intent":{"schemaVersion":3,"bootId":"6314ac3f-2620-48d2-83d9-32ccc5983a26","scope":{"rootDevice":1048772,"rootInode":30763,"netDevice":5,"netInode":4026533404,"ownerLeaseSha256":"9ef7cfc94a4974edd9a11d2c22c5e25206268c1bbe1373441ec4d10be257df80","confirmedSha256":"00155d94840c176bdfacbf0402edd15852fdb275453ebb0b44c1d58da929d784","revision":1},"imported":{"initializationReceiptSha256":"940b0575d27280604949994f611ddc4967c7f81c99476107825edd99d271564e","imageSha256":"8b217fdf10370dd80b3ca8b87dae7f
+
+194 .
+136 ..
+322 6314ac3f-2620-48d2-83d9-32ccc5983a26.rebind.json
+149624 6314ac3f-2620-48d2-83d9-32ccc5983a26.receipt.json

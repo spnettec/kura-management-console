@@ -1,3 +1,7 @@
+## 2026-12-05 R290 受托网关跨真实 boot 合法恢复
+
+R289 接管现场两次真实 boot：未准备 → 门禁正确拒绝；启用 `kura-management-nm-firewall-boot.service` 等 companion 单元后 → 防火墙恢复、REBOUND、Kura 受托合法启动、拒绝 0。登记：接管时产品未启用开机 companion 单元（需核定纳入发行步骤）；OrbStack 来宾默认无 udevd（`udevadm --settle` 挂起）。下一步：交还链（confirmed-edit → publish-original → release-plan）→ 跨 boot → 普通恢复 → 再接管。完整 3/12。[R290](../20261201/nm-cross-boot-r290/README.md)
+
 ## 2026-12-05 用户核定：OrbStack 来宾为可接受环境 → R286 修复 DHCP 单元 NNP 覆盖
 
 kura `265e788`：为 `kura-dhcp.service` 与 `kura-dhcp-service@.service` 打包 `zzzz-kura-dhcp-no-new-privileges.conf`（同 clock broker 既有做法），`kura_clock_broker.py` 泛化为 `PRIVILEGES_DROPINS` 并支持模板实例；新增回归含 broker ≤ `MAX_BYTES`。新 OrbStack VM 首装 + 原位升级：有效 `NoNewPrivileges=yes`，DHCP apply 不再拒绝，守护进程 `NoNewPrivs=1`。剩余：handover review 仍 CONFLICT（需 agent 侧诊断途径）、`await-model` 的 DNS 监听未满足（Kura dnsmasq `port=0`，运行时配置 0 字节）。R284 VM fenced half-configured 停放。#12 四机终验的 OrbStack 环境适用性已由用户核定。完整 3/12。[R286](../20261201/nm-dhcp-container-adapter-r286/README.md)

@@ -1,0 +1,10 @@
+no-yofc_nm-table
+# Warning: table ip filter is managed by iptables-nft, do not touch!
+# Warning: table ip mangle is managed by iptables-nft, do not touch!
+# Warning: table ip6 filter is managed by iptables-nft, do not touch!
+# Warning: table ip6 mangle is managed by iptables-nft, do not touch!
+1
+203.0.113.1/24
+192.0.2.1/24
+refused=0 fw-fail=0
+{"schemaVersion":1,"bootId":"6314ac3f-2620-48d2-83d9-32ccc5983a26","base":{"kind":"INITIALIZATION","receiptSha256":"940b0575d27280604949994f611ddc4967c7f81c99476107825edd99d271564e"},"receipt":{"device":1048772,"inode":31085,"sha256":"69565ff8f7d93872ae63285b9a746d532a34ea5894fc2aa6da50c87c268d3b2b"

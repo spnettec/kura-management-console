@@ -1,0 +1,30 @@
+Failed to retrieve unit state: Unit name kura-management-nm-core-boot@.service is neither a valid invocation ID nor unit name. inactive active active active
+○ kura.service - Kura
+     Loaded: loaded (/usr/lib/systemd/system/kura.service; enabled; preset: enabled)
+    Drop-In: /usr/lib/systemd/system/kura.service.d
+             └─kura-networking.conf
+             /run/systemd/system/service.d
+Dec 05 10:04:22 yofc-nm-btrfs-lock-r289-20261205 systemd-networkd[212]: eth0: DHCPv4 address 192.168.139.44/24, gateway 192.168.139.1 acquired from 192.168.139.1
+Dec 05 10:04:22 yofc-nm-btrfs-lock-r289-20261205 systemd[1]: Starting kura.service - Kura...
+Dec 05 10:04:22 yofc-nm-btrfs-lock-r289-20261205 systemd[237]: Startup finished in 73ms.
+Dec 05 10:04:22 yofc-nm-btrfs-lock-r289-20261205 NetworkManager[220]: <info>  [1796436262.6775] manager: startup complete
+Dec 05 10:04:22 yofc-nm-btrfs-lock-r289-20261205 systemd[1]: Starting kura-management-nm-core-boot.socket - Observe the commissioned firewall for Kura startup...
+Dec 05 10:04:22 yofc-nm-btrfs-lock-r289-20261205 systemd[1]: Listening on kura-management-nm-core-boot.socket - Observe the commissioned firewall for Kura startup.
+Dec 05 10:04:22 yofc-nm-btrfs-lock-r289-20261205 systemd[1]: Starting kura-management-nm-core-boot@0-384-0.service - Verify the original commissioned firewall for Kura startup (PID 384/UID 0)...
+Dec 05 10:04:22 yofc-nm-btrfs-lock-r289-20261205 systemd[1]: Started kura-management-nm-core-boot@0-384-0.service - Verify the original commissioned firewall for Kura startup (PID 384/UID 0).
+Dec 05 10:04:23 yofc-nm-btrfs-lock-r289-20261205 setpriv[263]: Core native NM startup refused: Command '['/usr/bin/setpriv', '--regid=kura-management', '--clear-groups', '--bounding-set=-all', '--inh-caps=-all', '--ambient-caps=-all', '--no
+Dec 05 10:04:23 yofc-nm-btrfs-lock-r289-20261205 systemd[1]: kura.service: Skipped due to 'exec-condition'.
+Dec 05 10:04:23 yofc-nm-btrfs-lock-r289-20261205 systemd[1]: Condition check resulted in kura.service - Kura being skipped.
+Dec 05 10:04:32 yofc-nm-btrfs-lock-r289-20261205 systemd[1]: Startup finished in 10.543s.
+{"schemaVersion":1,"operationId":"126d233b-cde8-4abe-8052-5cadbba026c1","planSha256":"bcd975f64b7e18088d8400b4c69b8a410d63b44fe820e19ae7b856f1c63f6d01"}
+126d233b-cde8-4abe-8052-5cadbba026c1.intent.json
+126d233b-cde8-4abe-8052-5cadbba026c1.lease.json
+126d233b-cde8-4abe-8052-5cadbba026c1.receipt.json
+126d233b-cde8-4abe-8052-5cadbba026c1.root-fence-arm.json
+126d233b-cde8-4abe-8052-5cadbba026c1.root-fence-dispatch.json
+126d233b-cde8-4abe-8052-5cadbba026c1.startup-completion.json
+126d233b-cde8-4abe-8052-5cadbba026c1.startup-execution-identity.json
+126d233b-cde8-4abe-8052-5cadbba026c1.startup-execution.lock
+126d233b-cde8-4abe-8052-5cadbba026c1.startup-files-intent.json
+126d233b-cde8-4abe-8052-5cadbba026c1.startup-files-receipt.json
+{"schemaVersion":1,"operationId":"126d233b-cde8-4abe-8052-5cadbba026c1","planSha256":"bcd975f64b7e18088d8400b4c69b8a410d63b44fe820e19ae7b856f1c63f6d01","token":"b1835052bb2749e0af1438763a574812","state":"COMMITTED","receiptSha256":"d78f7b40ca97ae9988722ad56df3473c048142add0a6c08680df2f0a2b7f6142","marker":{"device":1048772,"inode":30786,"sha256":"6ca8b6eaf52c9ae5e1c2e02ead8f722f3521d877c7b45cf901c
