@@ -1,0 +1,14 @@
+source {'sourceDigest': '134e67436b4287505012a5e058b0090a85946b98cd6daf11ebd7037e933433b4'}
+Unicast reply from 203.0.113.3 [d6:b3:60:fa:a7:1c] 0.018ms
+Authoritative NAT pair y289lan4 y289wan
+Traceback (most recent call last):
+  File "/srv/yofc-r292/r234/expiry-transaction.py", line 66, in <module>
+    prepared = execute("prepare", proposal={
+        "sourceDigest": source["sourceDigest"], "confirmSeconds": 45, "nat": matrix,
+        "changes": [{"interface": interface, "ipv4": {"method": "manual", "addresses": [{"address": "203.0.113.4", "prefix": 24}], "gateway": None, "dns": [],
+                    "ignoreAutoDns": flag("ignore-auto-dns"), "ignoreAutoRoutes": flag("ignore-auto-routes"), "wanPriority": None}}],
+    })
+  File "/srv/yofc-r292/r234/expiry-transaction.py", line 31, in execute
+    assert "result" in result, (action, result.get("error"))
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: ('prepare', 'OUTCOME_UNKNOWN')

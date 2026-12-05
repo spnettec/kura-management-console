@@ -1,3 +1,9 @@
+## 2026-12-05 R292 续 + #5 签收：再接管后受托 boot 与检查点到期，父项 #5 按原冻结范围通过
+
+- R292 续：再接管 COMMITTED 的网关再经真实 boot（`abb47b11…`）REBOUND 合法恢复、拒绝 0；沿新号授权 prepare/apply 到 WAIT_CONFIRM，NM 检查点 39.63 s 自然释放并自动回滚到 `203.0.113.3/24`，原号 `recover` → `ROLLED_BACK / expired-rollback` → 归档。
+- **#5 完整实际接管链按原冻结范围签收**（[逐阶段核对](../20261201/parent5-signoff-r292.md)）：同一 OrbStack 现场覆盖导出、成对围栏、Java drain、native 初始化、startup/Core owner、受托与普通 boot 恢复、forward/confirm、inverse、source observation、stopped、expiry、交还与再接管；R21 原 UNKNOWN 未绕过。累计 **4/12**（#2、#5、#10、#11）。
+- 登记：不带权威 NAT 矩阵的提案 `FORBIDDEN`；本地套接字只回错误类别；夹具丢失 PREPARED 回执时按 `status→recover(CANCELLED)→archive` 正式结算。VM 停放。[R292](../20261201/nm-handback-chain-r292/README.md)
+
 ## 2026-12-05 R292 OrbStack 来宾：受托 → 交还 → 跨 boot → 普通恢复 → 再接管整链闭合
 
 - 通过（4 次真实 boot，Core `a04b2f5` + Networking `9ef768b` + Agent `017f799`）：首装与受托接管 COMMITTED `d589fb77…`；未准备开机被门禁正确拒绝；准备后受托冷启 REBOUND、Main 合法、拒绝 0；受托改址 COMMITTED、停机 NAT 源、退役、逆向、**Core 发布评审/发布通过**（单字段快照）；交还释放 `NM_HANDBACK_RELEASED`；真实 reboot 后门禁 `HANDBACK_RELEASED`、普通 Main 合法恢复且发布地址生效；原代归档、新号 `e4817249…` 再接管 COMMITTED。

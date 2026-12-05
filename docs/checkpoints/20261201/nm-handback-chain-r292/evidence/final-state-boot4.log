@@ -1,0 +1,36 @@
+899e53e6-42c4-44b9-825a-bdf3e3e3efc6
+kura-core installed 6.0.0+api2~git20261205025458.a04b2f5-1
+kura-management-agent installed 0.1.0~r289.017f799-1
+kura-management-nm-observer installed 0.1.0~r289.017f799-1
+kura-networking installed 3.0.0~git20261204214306.9ef768b-275
+audit-clean
+fee0804981f6a223fa9ac8c3012adce784dbcba9c2023ffe1756428654791ead  /etc/machine-id
+Root 1048750:257
+Writer Root 1048750:30756
+Main 9864 uid 999 nnp 1 lease /run/kura-key-service/writers/lease.lock
+MainPID=9864 
+Id=kura.service ActiveState=active InvocationID=174d079370224032a4f6bf74e2c991eb  MainPID=1225 
+Id=kura-management-agent-v2.service ActiveState=active InvocationID=88935953ee09453ebf1b12aad292c47c  MainPID=446 
+Id=NetworkManager.service ActiveState=active InvocationID=0ed1c886b40545a1a10781efd324d515  MainPID=2524 
+Id=kura-dhcp.service ActiveState=active InvocationID=21d71889e7314450800850d89cb67ac9  MainPID=1816 
+Id=named.service ActiveState=active InvocationID=b6659a519774444aa839d8d65d1ed113  MainPID=0 
+Id=kura-management-nm-firewall-boot.service ActiveState=inactive InvocationID=
+refused=0 handover-refused=1 dhcp-refused=0
+Dec 05 11:17:04 yofc-nm-handback-r292-20261205 yofc-management-agent[1225]: Native NM handover request refused: CONFLICT: native writer broker review
+yofc_nm tables: 0
+6e640d9e-770b-4ddc-a0a1-3834c5ec5752
+203.0.113.3/24
+activated profiles: 5
+https=302
+/etc/kura/firewall-owner-agent
+/etc/kura/network-owner-agent
+{"schemaVersion":1,"operationId":"e4817249-bab8-40b4-baa7-885b996069c3","planSha256":"c65819a24f0c7b22d89674f8ceeb6f9deecbe7af400cf9a7b7ef39355951ccef"}
+/var/lib/kura-management-nm-writer/nm-owner-history/d589fb77-fb82-4be3-8ff8-06f9688eed60/complete.json
+snapshot_0.xml
+snapshot_1796439767776.xml
+snapshot_1796439768046.xml
+snapshot_1796440393819.xml
+d151750c3cacc240ac97db251e2f234ea97b6a71fbf7089b0a3f84fd1a9070b5  /opt/eclipse/kura/user/snapshots/snapshot_1796440393819.xml
+/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/kura_key_store.py:1
+/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/kura_reboot_broker.py:1
+1

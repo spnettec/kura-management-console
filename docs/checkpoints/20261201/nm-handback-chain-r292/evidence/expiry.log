@@ -1,0 +1,13 @@
+source {'sourceDigest': '134e67436b4287505012a5e058b0090a85946b98cd6daf11ebd7037e933433b4'}
+Unicast reply from 203.0.113.3 [d6:b3:60:fa:a7:1c] 0.007ms
+Authoritative NAT pair y289lan4 y289wan
+prepare {'state': 'PREPARED', 'operationId': '0089d0a6-4abf-4840-9e3e-9e49d953a469', 'candidateDigest': 'afc59a93aea44068d4f471e02e3964357b4ea23e5854be7c6b724a001d105f2f'}
+apply {'state': 'WAIT_CONFIRM', 'operationId': '0089d0a6-4abf-4840-9e3e-9e49d953a469'}
+Own checkpoint ao 1 "/org/freedesktop/NetworkManager/Checkpoint/1" operation 0089d0a6-4abf-4840-9e3e-9e49d953a469
+Unicast reply from 203.0.113.4 [d6:b3:60:fa:a7:1c] 0.007ms
+Wrong original transaction rejected, same checkpoint retained
+NetworkManager released checkpoint before any recovery call, wait=39.63s
+Unicast reply from 203.0.113.3 [d6:b3:60:fa:a7:1c] 0.007ms
+recover {'state': 'ROLLED_BACK', 'action': 'expired-rollback'}
+archive {}
+Expired original transaction settled and archived; confirmed address and profile retained 0089d0a6-4abf-4840-9e3e-9e49d953a469

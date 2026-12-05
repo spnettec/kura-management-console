@@ -1,4 +1,4 @@
-899e53e6-42c4-44b9-825a-bdf3e3e3efc6
+abb47b11-9196-4ae5-8f6d-9b9d101ee93a
 kura-core installed 6.0.0+api2~git20261205025458.a04b2f5-1
 kura-management-agent installed 0.1.0~r289.017f799-1
 kura-management-nm-observer installed 0.1.0~r289.017f799-1
@@ -7,20 +7,19 @@ audit-clean
 fee0804981f6a223fa9ac8c3012adce784dbcba9c2023ffe1756428654791ead  /etc/machine-id
 Root 1048750:257
 Writer Root 1048750:30756
-Main 9864 uid 999 nnp 1 lease /run/kura-key-service/writers/lease.lock
-MainPID=9864 
-Id=kura.service ActiveState=active InvocationID=174d079370224032a4f6bf74e2c991eb  MainPID=1225 
-Id=kura-management-agent-v2.service ActiveState=active InvocationID=88935953ee09453ebf1b12aad292c47c  MainPID=446 
-Id=NetworkManager.service ActiveState=active InvocationID=0ed1c886b40545a1a10781efd324d515  MainPID=2524 
-Id=kura-dhcp.service ActiveState=active InvocationID=21d71889e7314450800850d89cb67ac9  MainPID=1816 
-Id=named.service ActiveState=active InvocationID=b6659a519774444aa839d8d65d1ed113  MainPID=0 
-Id=kura-management-nm-firewall-boot.service ActiveState=inactive InvocationID=
-refused=0 handover-refused=1 dhcp-refused=0
-Dec 05 11:17:04 yofc-nm-handback-r292-20261205 yofc-management-agent[1225]: Native NM handover request refused: CONFLICT: native writer broker review
+Main 1070 uid 999 nnp 1 lease /run/kura-key-service/writers/lease.lock
+MainPID=1070 
+Id=kura.service ActiveState=active InvocationID=f92bd7284d8446719cb70d9be79fad37  MainPID=723 
+Id=kura-management-agent-v2.service ActiveState=active InvocationID=4f1e4913b4764e5a9036c5f739397615  MainPID=279 
+Id=NetworkManager.service ActiveState=active InvocationID=0eadfcdd80a748388be72e43721809c7  MainPID=0 
+Id=kura-dhcp.service ActiveState=inactive InvocationID=  MainPID=300 
+Id=named.service ActiveState=active InvocationID=7457151777524c53a3d59ba0b798e562  MainPID=0 
+Id=kura-management-nm-firewall-boot.service ActiveState=active InvocationID=eafb28ab2913486a857d2645b343b81a
+refused=0 handover-refused=0 dhcp-refused=0
 yofc_nm tables: 0
 6e640d9e-770b-4ddc-a0a1-3834c5ec5752
 203.0.113.3/24
-activated profiles: 5
+activated profiles: 6
 https=302
 /etc/kura/firewall-owner-agent
 /etc/kura/network-owner-agent

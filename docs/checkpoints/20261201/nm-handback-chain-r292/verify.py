@@ -5,7 +5,8 @@ exits = dict(l.split('\t') for l in text('exit-codes.tsv').splitlines() if '\t' 
 for name in ('create', 'deps', 'stage', 'companion-install', 'lan-fixture', 'configure-lan', 'baseline-active', 'baseline-history', 'commission', 'handover', 'approved-owner',
              'unprepared-boot', 'stop', 'start', 'boot-owned-id', 'relink', 'cold-observe', 'confirmed-edit', 'original-main-stop', 'original-candidate', 'original-main-stop-2',
              'original-stop-nat', 'original-publish', 'release-plan', 'release-apply', 'release-stop', 'release-start', 'release-gate', 'relink-release', 'ordinary-after-release',
-             'retakeover-prepare', 'retakeover-archive', 'retakeover-fresh-plan', 'retakeover-fence', 'retakeover-startup', 'retakeover-final', 'final-state', 'park'):
+             'retakeover-prepare', 'retakeover-archive', 'retakeover-fresh-plan', 'retakeover-fence', 'retakeover-startup', 'retakeover-final', 'final-state', 'park',
+             'boot5-start', 'boot5-observe', 'boot5-relink', 'expiry'):
     assert exits[name] == '0', name
 assert exits['install'] == '1' and exits['prepare-cold'] == '1'  # documented script tails; the product steps succeeded
 assert 'git20261205025458.a04b2f5-1' in text('control/input-pins.tsv')
@@ -65,15 +66,28 @@ for needle in ('New current operation e4817249-bab8-40b4-baa7-885b996069c3 COMMI
                'New active lease SHA-256 9c282d255ea6472e2d1e3ced218bc621005699420e480b5caf084e7be3d1fd3e'):
     assert needle in final, needle
 assert final.count(' OK') >= 57 and 'Traceback' not in final
+state4 = text('final-state-boot4.log')
+for needle in ('899e53e6-42c4-44b9-825a-bdf3e3e3efc6', 'Main 9864 uid 999 nnp 1 lease /run/kura-key-service/writers/lease.lock', 'refused=0 handover-refused=1 dhcp-refused=0'):
+    assert needle in state4, needle
+boot5 = text('boot5-observe.log')
+for needle in ('now abb47b11-9196-4ae5-8f6d-9b9d101ee93a', 'new-boot', 'same-root', '"state":"REBOUND"', 'refused=0 handover-refused=0', 'Id=kura.service ActiveState=active SubState=running'):
+    assert needle in boot5, needle
+expiry = text('expiry.log')
+for needle in ("Authoritative NAT pair y289lan4 y289wan", "prepare {'state': 'PREPARED'", "apply {'state': 'WAIT_CONFIRM'", 'Own checkpoint ao 1', 'Unicast reply from 203.0.113.4',
+               'Wrong original transaction rejected, same checkpoint retained', 'NetworkManager released checkpoint before any recovery call, wait=', 'Unicast reply from 203.0.113.3',
+               "recover {'state': 'ROLLED_BACK', 'action': 'expired-rollback'}", 'archive {}', 'Expired original transaction settled and archived; confirmed address and profile retained 0089d0a6-4abf-4840-9e3e-9e49d953a469'):
+    assert needle in expiry, needle
+assert "FORBIDDEN" in text('expiry-first-attempt-no-nat-matrix.log')
+assert '"archived": "a27cff8a-cb4e-4fcf-b6cd-b6e740d26256"' in text('orphan-prepared-archive.log')
 state = text('final-state.log')
-for needle in ('899e53e6-42c4-44b9-825a-bdf3e3e3efc6', 'kura-core installed 6.0.0+api2~git20261205025458.a04b2f5-1', 'kura-networking installed 3.0.0~git20261204214306.9ef768b-275',
-               'kura-management-agent installed 0.1.0~r289.017f799-1', 'audit-clean', 'Root 1048750:257', 'Writer Root 1048750:30756', 'Main 9864 uid 999 nnp 1 lease /run/kura-key-service/writers/lease.lock',
-               'refused=0 handover-refused=1 dhcp-refused=0', '203.0.113.3/24', 'https=302', '/var/lib/kura-management-nm-writer/nm-owner-history/d589fb77-fb82-4be3-8ff8-06f9688eed60/complete.json',
+for needle in ('abb47b11-9196-4ae5-8f6d-9b9d101ee93a', 'kura-core installed 6.0.0+api2~git20261205025458.a04b2f5-1', 'kura-networking installed 3.0.0~git20261204214306.9ef768b-275',
+               'kura-management-agent installed 0.1.0~r289.017f799-1', 'audit-clean', 'Root 1048750:257', 'Writer Root 1048750:30756', 'Main 1070 uid 999 nnp 1 lease /run/kura-key-service/writers/lease.lock',
+               'refused=0 handover-refused=0 dhcp-refused=0', '203.0.113.3/24', 'https=302', '/var/lib/kura-management-nm-writer/nm-owner-history/d589fb77-fb82-4be3-8ff8-06f9688eed60/complete.json',
                'd151750c3cacc240ac97db251e2f234ea97b6a71fbf7089b0a3f84fd1a9070b5  /opt/eclipse/kura/user/snapshots/snapshot_1796440393819.xml'):
     assert needle in state, needle
 assert 'rules 163 marked 120' in text('retakeover-policy.log')
 protected = text('protected-after.log'); assert '01M8RG4NQQ4MX3X2VCGE9BRFWF running yofc-publication-r21-20261201' in protected and 'park rc=0' in protected
 assert text('vm-raw/release/boot-proof.json').strip() == '{"bootId":"899e53e6-42c4-44b9-825a-bdf3e3e3efc6","state":"HANDBACK_RELEASED"}'
 assert int(text('space-after-cleanup.tsv').split()[1]) > int(text('space-after.tsv').split()[1])
-print('R292: on an OrbStack guest with Core a04b2f5 the owned gateway crossed a real boot, published the handback, released, '
+print('R292 (continued): the re-taken-over gateway crossed another real boot and settled a naturally expired checkpoint via expired-rollback; R292: on an OrbStack guest with Core a04b2f5 the owned gateway crossed a real boot, published the handback, released, '
       'recovered an ordinary legal Main after a real reboot, and was re-taken over under a new operation with the old owner archived')

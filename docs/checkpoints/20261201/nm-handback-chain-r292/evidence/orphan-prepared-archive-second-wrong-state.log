@@ -1,0 +1,6 @@
+status {"result": {"admission": "settled", "backend": "NetworkManager", "schemaVersion": 1, "transaction": {"candidateDigest": "afc59a93aea44068d4f471e02e3964357b4ea23e5854be7c6b724a001d105f2f", "confirmedDecision": false, "deadlineUnixMs": null, "operationId": "a27cff8a-cb4e-4fcf-b6cd-b6e740d26256", "sourceDigest": "134e67436b4287505012a5e058b0090a85946b98cd6daf11ebd7037e933433b4", "state": "CANCELLED"}
+Traceback (most recent call last):
+  File "/srv/yofc-r292/r234/settle-orphan2.py", line 10, in <module>
+    status = execute('status')['result']['transaction']; assert status['state'] == 'PREPARED', status
+                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'candidateDigest': 'afc59a93aea44068d4f471e02e3964357b4ea23e5854be7c6b724a001d105f2f', 'confirmedDecision': False, 'deadlineUnixMs': None, 'operationId': 'a27cff8a-cb4e-4fcf-b6cd-b6e740d26256', 'sourceDigest': '134e67436b4287505012a5e058b0090a85946b98cd6daf11ebd7037e933433b4', 'state': 'CANCELLED'}

@@ -1,0 +1,13 @@
+status {"result": {"admission": "unresolved", "backend": "NetworkManager", "schemaVersion": 1, "transaction": {"candidateDigest": "afc59a93aea44068d4f471e02e3964357b4ea23e5854be7c6b724a001d105f2f", "confirmedDecision": false, "deadlineUnixMs": null, "operationId": "a27cff8a-cb4e-4fcf-b6cd-b6e740d26256", "s
+recover {"result": {"action": "cancelled", "state": "CANCELLED"}}
+Traceback (most recent call last):
+  File "/srv/yofc-r292/r234/settle-orphan.py", line 14, in <module>
+    assert execute('status')['result']['transaction']['state'] == 'CANCELLED'
+           ~~~~~~~^^^^^^^^^^
+  File "/srv/yofc-r292/r234/settle-orphan.py", line 9, in execute
+    with Path(f'orphan-{action}.raw').open('x') as f: f.write(json.dumps(r) + '\n')
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 539, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: 'orphan-status.raw'

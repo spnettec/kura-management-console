@@ -1,6 +1,6 @@
 # R292 · OrbStack 来宾：受托 → 交还 → 跨真实 boot → 普通 Main 合法恢复 → 再接管
 
-父项 #5 的 OrbStack 链闭合，关联 #3/#6/#12。在 [R291](../nm-handback-dropin-r291/README.md) 修复的 Core `a04b2f5` 上全新首装一台 OrbStack Debian 13 ARM64 来宾，经历 4 次真实 boot：受托接管 COMMITTED → 未准备开机被正确拒绝 → 准备后受托合法恢复 → 受托 writer 改址、停机 NAT 源、退役、逆向、**Core 发布评审/发布通过** → 交还释放 → 真实 reboot 后普通 Main 合法恢复 → 原代归档、新号再接管 COMMITTED。完整父项仍为 **3/12**（#2、#10、#11 未动）。
+父项 #5 的 OrbStack 链闭合，关联 #3/#6/#12。在 [R291](../nm-handback-dropin-r291/README.md) 修复的 Core `a04b2f5` 上全新首装一台 OrbStack Debian 13 ARM64 来宾，经历 4 次真实 boot：受托接管 COMMITTED → 未准备开机被正确拒绝 → 准备后受托合法恢复 → 受托 writer 改址、停机 NAT 源、退役、逆向、**Core 发布评审/发布通过** → 交还释放 → 真实 reboot 后普通 Main 合法恢复 → 原代归档、新号再接管 COMMITTED。完整父项仍为 **3/12**（#2、#10、#11 未动）。 父项 #5 随后按原冻结范围签收（[核对](../parent5-signoff-r292.md)），累计 **4/12**。
 
 现场：VM `yofc-nm-handback-r292-20261205`（[id](evidence/id)，isolated，3G/2cpu），系统 Root `1048750:257`，writer Root `1048750:30756`，machine-id `fee08049…`。包：Core `a04b2f5`（`563cf2f1…`）、Networking `9ef768b`、Agent/Observer `017f799`、GWT `e03c807`、Deployment `a893fa5`、Wires `36b6aff`（[pins](evidence/control/input-pins.tsv)）。
 
@@ -36,6 +36,18 @@
 - 保留的失败重跑（stale-*）：`baseline-history` 两次撞上进行中的 DHCP 事务（`.delivered` 尚未落盘），第三次通过；`commission` 重放被首条断言拒绝（标记已存在，无变更），`commission.log` 为首次成功记录；`handover` 前两次分别因 `startup-request.json` 非 0600（`FORBIDDEN: private ordinary installation request required`）和夹具把 `source-profile.id` 覆盖成随机值（`FORBIDDEN: ordinary observer identity not pinned`，应取自 `/etc/kura-startup/nm-owner.jvm.args` 的 `ordinary.profile.id`）被拒，修正后通过；`relink` 前两次分别因误设 boot 守卫与 `grep -c` 在 `set -e` 下退出 1；`final-state`/`release-gate` 首次为 shell 引号问题。
 - OrbStack 来宾无 udevd：`relink-boot.sh` 先起 `systemd-udevd-control.socket`/`-kernel.socket` 与 `Type=notify` 的 udevd；发行版 `dnsmasq.service` 须持久 mask 才能把 `:53` 留给 Kura；`y289wan` 的自动激活可能晚于其余三个 profile，须等待 4 个都 activated。
 - 受托模式冷启后 `kura-dhcp.service` 仍 inactive（R290 登记的缺口，本轮未改）。
+
+## 续：再接管后的受托 boot 与检查点自然到期（boot `abb47b11…`）
+
+再接管 COMMITTED 后真实关机再开机：`firewall.service` 保留规则 → firewall-boot 恢复 → **REBOUND** → Kura 受托合法启动（Main 1070，拒绝 0），同 Root、同 machine-id；relink 后四个 profile 重新激活。[观察](evidence/boot5-observe.log) · [relink](evidence/boot5-relink.log)
+
+沿新号 `e4817249…` 的原授权做检查点到期（R223 序列）：`prepare`（`203.0.113.4/24`，确认窗口 45 s，附权威 NAT 矩阵 `y289lan4→y289wan`）→ `apply` **WAIT_CONFIRM**，系统中恰有一个 NM 检查点，`.4` 实收 ARP；错号 `recover` 被拒且检查点保留；约 39.63 s 后 NetworkManager 自行释放检查点，持久与运行态地址已回到 `203.0.113.3/24`；原号 `recover` 返回 **`ROLLED_BACK / expired-rollback`**，随后归档；profile UUID 与 `CURRENT_CORE_VERIFIED` 保持。[到期](evidence/expiry.log) · [原件](evidence/vm-raw/r234/)
+
+登记（产品行为）：不带 NAT 矩阵的提案在已确认 NAT 的现场返回 `FORBIDDEN: NAT proposal differs from authoritative Kura roles; use a joint role change`——权威 NAT 矩阵必须随提案一并提交；错误码经本地套接字只回 `FORBIDDEN`，完整原因不外露。[首次尝试](evidence/expiry-first-attempt-no-nat-matrix.log)
+
+夹具记录：第二次尝试的 `prepare` 已成功（留下 PREPARED 事务）但脚本因 `open('x')` 重名在保存回执前退出、令牌丢失；按正式入口 `status`→`recover`（PREPARED → CANCELLED）→`archive` 结算，无任何内核效果；其后两次重跑分别因旧回执文件与 `OUTCOME_UNKNOWN` 退出，清理后才得到上面的通过记录。`orphan-prepared-settlement`/`orphan-prepared-archive` 的 rc=1 均为断言/文件名问题（archive 实际返回 `{"archived": …}`）。[结算](evidence/orphan-prepared-archive.log)
+
+终态（boot `abb47b11…`）：Main 1070 持写租约、uid 999、NNP 1，Agent/NM/DHCP/named active，拒绝 0，`203.0.113.3/24`，HTTPS 302，审计干净。[终态](evidence/final-state.log)（boot 4 的终态见 [此处](evidence/final-state-boot4.log)）VM 已停放。
 
 ## 清理计量
 
