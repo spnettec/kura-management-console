@@ -1,3 +1,9 @@
+## 2026-12-05 R297 受托 DHCP/DNS 归 Core（方案 A）修复并实机通过
+
+- 用户核定方案 A。kura-networking `12194cb→c825c8c→39c4b0c`：受托模式 `NMConfigurationServiceImpl.update()` 改走专用路径，按 `ConfigurationRevisionService.readExternalConfirmedConfiguration()` 的 Agent 确认配置只恢复 DHCP/DNS 服务，NM/防火墙写入与网络变更事件保持拒绝；确认配置不可读时不动服务、由监视器 tick 重试。正式回归 2293 项 0 失败。
+- 实机（当前候选 + 修复包，受托冷启 `a9dd4a53…`）：接管跨 LAN 监听者 PID 保持；冷启后 `kura-dhcp` 完整模型恢复、named Kura 配置监听，DHCP 租约 `192.0.2.114`、v4/v6 UDP/TCP DNS 经 named 转发到夹具上游通过。R292 续二缺陷候选关闭；#6 的 DHCP/DNS 受托组合与受托报文格子闭合。
+- 夹具教训：Config Admin 在受托模式只是镜像（第一次尝试读它得到空模型并停掉服务，实机才暴露）；OrbStack 的 `/etc/resolv.conf` 是只读软链，需换成可写文件才能让 NM 提交夹具上游；`udhcpc -s` 脚本须可执行；上游查询按时间戳过滤。服务恢复约 63 s 登记为观察项。完整 4/12。[R297](../20261201/nm-owned-services-r297/README.md)
+
 ## 2026-12-05 R296 Artemis 现代包生命周期通过
 
 - kura-artemis `29af8b9`（HEAD 正式包）+ 当前六组件在新 OrbStack 来宾首装；正式 REST 配置 BrokerInstance 起回环双向 TLS MQTT（28983）：无客户端证书/错口令被拒，QoS 1 RETAIN 发布与订阅读回一致。
