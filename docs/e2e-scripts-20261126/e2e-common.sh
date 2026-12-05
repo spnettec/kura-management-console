@@ -27,6 +27,8 @@ stage_gateway_packages() {
 
 CONSOLE_REPO="${CONSOLE_REPO:-$HOME/iot-kura-develop/git/kura-management-console}"
 CONSOLE_NAME="${CONSOLE_NAME:-localhost}"                    # 浏览器访问中心用的名字
+COMPOSE_PROJECT="${COMPOSE_PROJECT:-docker}"          # compose 项目名；已有同名卷/容器时改用新名字而不是删除原资源
+PG_CONTAINER="${PG_CONTAINER:-yofc-e2e-pg}"                # 独立 PostgreSQL 容器名
 CONSOLE_ORIGIN="https://${CONSOLE_NAME}:18443"
 ADMIN_USER="${ADMIN_USER:-admin}"
 ADMIN_PASSWORD="${ADMIN_PASSWORD:-YofcE2e!2026}"             # E2E 测试口令
@@ -91,8 +93,8 @@ parallels_exec_retry() { local out="" i; for i in 1 2 3 4 5 6 7 8; do out=$(prlc
 require_fresh_legacy_resources() {
     python3 -B "$SCRIPT_DIR/deployment-preflight.py" \
         --orb "${GW_ORB[0]}" --orb "${GW_ORB[1]}" --orb "${GW_ORB[2]}" \
-        --container docker-console-1 --container yofc-e2e-pg --volume docker_console-data \
-        --network docker_default
+        --container "${COMPOSE_PROJECT}-console-1" --container "$PG_CONTAINER" --volume "${COMPOSE_PROJECT}_console-data" \
+        --network "${COMPOSE_PROJECT}_default"
 }
 require_cold_parallels() {
     python3 -B "$SCRIPT_DIR/deployment-preflight.py" --vm-uuid "$PARALLELS_VM" \

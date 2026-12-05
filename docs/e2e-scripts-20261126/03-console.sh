@@ -16,20 +16,20 @@ if [ -n "${GATEWAY_MANIFEST:-}" ]; then
     compose_options=(--no-build --pull never)
     image_detail=" consoleImage=$YOFC_CONSOLE_IMAGE"
 fi
-(cd "$CONSOLE_REPO/docker" && docker --context orbstack compose --project-name docker up -d ${compose_options[@]+"${compose_options[@]}"}) || die "compose up 失败"
-docker --context orbstack run -d --name yofc-e2e-pg --network docker_default \
+(cd "$CONSOLE_REPO/docker" && docker --context orbstack compose --project-name "$COMPOSE_PROJECT" up -d ${compose_options[@]+"${compose_options[@]}"}) || die "compose up 失败"
+docker --context orbstack run -d --name "$PG_CONTAINER" --network "${COMPOSE_PROJECT}_default" \
     -e POSTGRES_USER=console -e POSTGRES_PASSWORD="$PG_PASSWORD" -e POSTGRES_DB=console \
     postgres:16-alpine >/dev/null || die "PostgreSQL 启动失败"
 
 for i in $(seq 1 90); do
-    health=$(docker --context orbstack inspect -f '{{.State.Health.Status}}' docker-console-1 2>/dev/null)
-    docker --context orbstack exec yofc-e2e-pg pg_isready -U console -d console >/dev/null 2>&1 && ready=yes || ready=no
+    health=$(docker --context orbstack inspect -f '{{.State.Health.Status}}' "${COMPOSE_PROJECT}-console-1" 2>/dev/null)
+    docker --context orbstack exec "$PG_CONTAINER" pg_isready -U console -d console >/dev/null 2>&1 && ready=yes || ready=no
     [ "$health" = healthy ] && [ "$ready" = yes ] && break
     sleep 2
 done
 [ "$health" = healthy ] && [ "$ready" = yes ] || die "管理中心未就绪：console=$health postgres=$ready"
 if [ -n "$image_detail" ]; then
-    python3 -B "$SCRIPT_DIR/console_release.py" "$E2E_ROOT" started docker-console-1 || die "中心容器与发行镜像不匹配"
+    python3 -B "$SCRIPT_DIR/console_release.py" "$E2E_ROOT" started "${COMPOSE_PROJECT}-console-1" || die "中心容器与发行镜像不匹配"
 fi
 note "console healthy, postgres ready"
 
@@ -38,11 +38,11 @@ shot 01-console-setup-wizard "$CONSOLE_ORIGIN/setup"
 
 install -d -m 0700 "$E2E_ROOT/console"
 umask 077
-docker --context orbstack exec -u 0 docker-console-1 cat /var/lib/kura-management-console/setup/installation-credential.json \
+docker --context orbstack exec -u 0 "${COMPOSE_PROJECT}-console-1" cat /var/lib/kura-management-console/setup/installation-credential.json \
     > "$E2E_ROOT/console/credential.json" || die "读取安装凭据失败"
 note "installation $(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["installationId"])' "$E2E_ROOT/console/credential.json")"
 python3 -B "$SCRIPT_DIR/e2e-console-setup.py" --root "$E2E_ROOT" \
-    --db-url "postgres://console:${PG_PASSWORD}@yofc-e2e-pg:5432/console" || die "控制台初始化失败"
+    --db-url "postgres://console:${PG_PASSWORD}@${PG_CONTAINER}:5432/console" || die "控制台初始化失败"
 sleep 3
 shot 02-console-login "$CONSOLE_ORIGIN/"
 api login || die "管理员登录失败"

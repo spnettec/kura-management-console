@@ -20,7 +20,7 @@ if python3 -B "$SCRIPT_DIR/gateway_status.py" "$E2E_ROOT/verify.txt"; then
     fi
     image_detail=""
     if [ -n "${GATEWAY_MANIFEST:-}" ] || [ -e "$E2E_ROOT/console-release.json" ]; then
-        image=$(python3 -B "$SCRIPT_DIR/console_release.py" "$E2E_ROOT" final docker-console-1) || { record FAIL verify "中心容器或镜像已变化"; exit 1; }
+        image=$(python3 -B "$SCRIPT_DIR/console_release.py" "$E2E_ROOT" final "${COMPOSE_PROJECT}-console-1") || { record FAIL verify "中心容器或镜像已变化"; exit 1; }
         image_detail=" consoleImage=$image"
     fi
     record OK verify "${#GW_ALL[@]}/${#GW_ALL[@]} online + kuraAvailable$image_detail"
