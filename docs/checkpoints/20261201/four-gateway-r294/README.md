@@ -1,27 +1,31 @@
-# R294 · 四机终验开跑：中心与首台网关六组件安装通过，登记被宿主路由阻断
+# R294 · 当前候选四网关终验：中心 + 4 台网关 4/4 online、kuraAvailable（OrbStack ×4）
 
-父项 #12/#7。按 `docs/e2e-scripts-20261126/00-run-all.sh` 以**当前候选**开跑四网关终验：Core `a04b2f5`、Networking `9ef768b`、Agent `017f799`、GWT `e03c807`、Deployment `a893fa5`、Wires `36b6aff`（均为各仓 HEAD 的正式包）+ 中心镜像 `fd1f9063`（`sha256:1263304717f8…`，服务端代码最新提交，带 revision 标签）。[清单](evidence/gateway-manifest.json)
+父项 #12，关联 #7/#2。按 `docs/e2e-scripts-20261126` 正式流程，以**各仓当前 HEAD 的正式包**完成四网关部署与终验：Core `a04b2f5`、Networking `9ef768b`、Agent `017f799`、GWT `e03c807`、Deployment `a893fa5`、Wires `36b6aff`，中心镜像 `fd1f9063`（服务端代码最新提交，`sha256:1263304717f8…`，带 revision 标签）。[发行清单](evidence/run4/gateway-manifest.json)
 
-## 结果（run4）
+## 结果
 
-| 步骤 | 结果 |
-| --- | --- |
-| 01 只读核对 | OK：资源未占用，Parallels 基线（R285 未配置克隆，关机快照 `52a07925…`）已核验 |
-| 02 证书体系 | OK |
-| 03 管理中心 | OK：compose 项目 `yofc-r294`、PostgreSQL `yofc-r294-pg`，中心容器与发行镜像 ID 匹配，初始化完成、管理员可登录 |
-| 04 `yofc-gw-1` 六组件安装 | OK：六份 deb 摘要与包名逐一校验，`PACKAGE-PAIR core=563cf2f1… agent=8810f872…` |
-| 05 `yofc-gw-1` 方案 A 登记 | **FAIL：`GWT TLS connection timed out`**——宿主到 OrbStack 来宾的 443 不通 |
+`check-run.py` 归档：**12 步 12 OK、0 失败；4/4 台 `online=True` 且 `kuraAvailable=True`；四份网关下载回执、六组件安装回执与本轮摘要一致；中心运行镜像与源码核对一致；四个独立 CSR、证书、绑定回执和在线身份均已核对。** [RESULT](evidence/run4/RESULT.md) · [步骤表](evidence/run4/steps.tsv) · [终验](evidence/run4/verify.txt) · [中心配对](evidence/run4/console-final.json) · [总览截图](evidence/screenshots/gateways-overview.png)
 
-[run4 日志](evidence/run4.log) · [步骤表](evidence/run4-steps.tsv) · [安装](evidence/run4-logs/install-yofc-gw-1.log) · [浏览器](evidence/run4-gw-1-browser.log)
+| 网关 | 安装 | 方案 A 登记 | 原件 |
+| --- | --- | --- | --- |
+| yofc-gw-1 | 六份 deb 摘要/包名校验，`PACKAGE-PAIR core=563cf2f1… agent=8810f872…` | CSR `90d674a9…`，证书 `d96da50f…`，身份本地接受并绑定 | [目录](evidence/gateway-enrollment/yofc-gw-1/) |
+| yofc-gw-2 | 同上 | CSR `610ecec9…`，证书 `c28a8fec…` | [目录](evidence/gateway-enrollment/yofc-gw-2/) |
+| yofc-gw-3 | 同上 | CSR `ebbcb9c0…`，证书 `445335f5…` | [目录](evidence/gateway-enrollment/yofc-gw-3/) |
+| yofc-gw-4 | 同上 | CSR `edd020c9…`，证书 `5d6823fb…` | [目录](evidence/gateway-enrollment/yofc-gw-4/) |
 
-## 阻断归因：宿主路由，不是产品
+登记均为 Kura 后端生成私钥与 CSR、宿主只取公开 CSR、外部 CA 签发、中心登记先于绑定、原请求导入证书并打开中心通道（方案 A）。
 
-宿主路由表把 `192.168.0.0/16` 指向企业网关 `172.20.1.1`（en0），覆盖了 OrbStack 的 `192.168.139.0/24`：宿主 ping/HTTPS 到 `yofc-gw-1` 的 IPv4 超时，其 `orb.local` IPv6（`fd07:…:cafe::3`）同样不通；来宾**自身** `https://192.168.139.13/` 返回 302，`input-kura` 对 443 全源放行，GWT 证书在来宾内可取。`sudo -n` 需要口令，无法在本会话加 `/24` 主机路由。[宿主路由证据](evidence/host-route-evidence.log)
+## 环境与范围说明
 
-解除方式（任一，需管理员/网络侧）：为 `192.168.139.0/24` 添加指向 OrbStack 网桥的主机路由，或调整/断开宣告 `192.168.0.0/16` 的 VPN/网络。解除后从 05 续接：现场保留（`yofc-gw-1` VM 运行中、中心 `yofc-r294` 容器与卷、`E2E_ROOT=…/four-gateway-r294/root-run4`），按脚本“保留原现场及请求”的语义复验原请求后续接。
+- **第四台改用 OrbStack 来宾**（`GATEWAY_4_KIND=orb`）。用户已核定 OrbStack 来宾为可接受环境；原流程的 Parallels 第四台在当前没有“干净且装有 Parallels Tools”的基线：R285 克隆未装 Tools（`prlctl exec` 无法开会话，[尝试](evidence/attempts/run5-gw4-install-r285-no-tools-attempt.log)），从 `Ubuntu 26.04 ARM64` 新建的 APFS 克隆带 Tools 但其当前快照已装 Kura（基线不干净，[尝试](evidence/attempts/run5-gw4-install-parallels-dirty-baseline-attempt.log)）。两个 Parallels VM 已停放；新克隆 `YOFC E2E ARM64 R294 20261205`（[标识](evidence/attempts/parallels-clone-ids.txt)）保留未改。
+- **宿主到 OrbStack 网段被企业路由覆盖**（`192.168.0.0/16 → 172.20.1.1`，[证据](evidence/host-route-evidence.log)），浏览器登记经 `ssh <gw>@orb` 把来宾 443 转发到本机端口（`GWT_LOCAL_PORT`）；来宾内 443 与 `input-kura` 全程正常。
+- 日志扫描唯一“错误”命中是第一次 Parallels 尝试遗留的 `baseline-yofc-gw-4.log`（`E2E-EXIT 1`，见上）；20 条警告为 `update-rc.d`/`dpkg-statoverride` 的 Debian 包脚本常规告警。`RESULT.md` 记“transcript 末尾没有 `ALL STEPS PASSED`”是因为各步在排除环境阻断后逐个续接而非一次 `00-run-all.sh`；12 步回执本身全部 OK。
+- 四台网关登记后的首轮浏览器访问在安装后约 40 s 内遇到 GWT 登录表单未渲染（gw-2/3/4 首次 `locator('#login-user')` 超时，[示例](evidence/attempts/run5-yofc-gw-2-enroll.log)），数分钟后重试均通过；E2E 脚本已改为等待登录表单最多 180 s。登记为 GWT 首屏就绪时序观察（#7），不作产品缺陷判定。
 
-## 本轮对 E2E 脚本的修正（console `5544018e`）
+## E2E 脚本修正（console 仓）
 
-01 的只读预检因 2026-11-27 E2E 遗留的 `docker_console-data` 卷拒绝继续（不得删除原资源）。新增 `COMPOSE_PROJECT`（默认 `docker`）与 `PG_CONTAINER`（默认 `yofc-e2e-pg`），compose 项目名、网络、卷与容器引用统一取自变量；默认值保持历史名称。run1–run3 的失败分别是：Docker 预定义地址池被 42 个悬空网络占满（`docker network prune` 清理后恢复，删除本轮自建的空卷）、PostgreSQL 容器硬编码 `docker_default`、健康检查硬编码 `docker-console-1`。[run1](evidence/run1.log) · [run2](evidence/run2.log) · [run3](evidence/run3.log)
+`COMPOSE_PROJECT`/`PG_CONTAINER`（只读预检遇 2026-11-27 遗留卷时改用新名字，不删除原资源）、`GWT_LOCAL_PORT`（ssh 转发登记）、`GATEWAY_4_KIND`、登记前等待 GWT 登录表单。默认值保持历史行为。[run1–run3 的环境失败](evidence/attempts/)
 
-清理计量：移除 42 个无消费者的悬空 Docker 网络（各停放容器自有的网络保留）；本轮新建 `yofc-gw-1` VM（2G）、中心与 PostgreSQL 容器、卷保持运行供续接。R292/R290 等 VM 停放，R21 运行。完整父项仍 **4/12**。
+## 清理与停放
+
+移除 42 个无消费者的悬空 Docker 网络（停放容器自有网络保留）。四台 OrbStack 网关 VM 与中心/PostgreSQL 容器、`yofc-r294` 卷保留为现场并已停放（停止），`E2E_ROOT` 保留（pki 与安装凭据为私密原件，不入库）。R21 仍运行。完整父项仍 **4/12**；四机终验条件在可接受环境中已满足，#12 其余为后继/组件生命周期原数据与全盘门禁复核。

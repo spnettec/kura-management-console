@@ -19,5 +19,15 @@ tr -d '\r' < "$work/endpoint.log" | sed -n '/^-----BEGIN CERTIFICATE-----$/,/^--
 address=$(tr -d '\r' < "$work/endpoint.log" | sed -n 's/^GWT-ADDRESS //p')
 export GWT_GATEWAY="$gw" GWT_WORK="$work" GWT_ADDRESS="$address" GWT_ENDPOINT="$(gw_endpoint "$gw")"
 export CONSOLE_REPO CHROME E2E_ROOT
+forward=""
+if [ -n "$GWT_LOCAL_PORT" ] && [ "$(gw_kind "$gw")" = orb ]; then
+    # The host may lack a route to the OrbStack subnet; the SSH control channel still reaches the guest.
+    port=$((GWT_LOCAL_PORT + $(gw_index "$gw"))); [ "$port" -gt 1024 ] || die "GWT_LOCAL_PORT 需要非特权端口"
+    ssh -o BatchMode=yes -o ExitOnForwardFailure=yes -f -N -L "$port:127.0.0.1:443" "$gw@orb" || die "GWT 转发失败"
+    forward=$(pgrep -f -- "-L $port:127.0.0.1:443 $gw@orb" | head -1)
+    export GWT_CONNECT="127.0.0.1:$port"
+    note "GWT 经 ssh 转发 127.0.0.1:$port → $address:443"
+fi
 node "$SCRIPT_DIR/enroll-gwt.mjs" > "$work/browser.log" 2>&1
+[ -z "$forward" ] || kill "$forward" 2>/dev/null || true
 record OK "enroll-$gw" "Kura CSR $(cat "$work/request-id") · $(cat "$work/bind.txt")"

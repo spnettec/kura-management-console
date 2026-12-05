@@ -1,0 +1,31 @@
+{
+  "errors": [
+    "logs/baseline-yofc-gw-4.log:7: E2E-EXIT 1"
+  ],
+  "warnings": [
+    "logs/install-yofc-gw-1.log:940: update-rc.d: warning: start and stop actions are no longer supported; falling back to defaults",
+    "logs/install-yofc-gw-1.log:941: update-rc.d: warning: start and stop actions are no longer supported; falling back to defaults",
+    "logs/install-yofc-gw-1.log:942: update-rc.d: warning: start and stop actions are no longer supported; falling back to defaults",
+    "logs/install-yofc-gw-1.log:943: update-rc.d: warning: start and stop actions are no longer supported; falling back to defaults",
+    "logs/install-yofc-gw-1.log:1057: dpkg-statoverride: warning: --update given but /var/log/chrony does not exist",
+    "logs/install-yofc-gw-2.log:940: update-rc.d: warning: start and stop actions are no longer supported; falling back to defaults",
+    "logs/install-yofc-gw-2.log:941: update-rc.d: warning: start and stop actions are no longer supported; falling back to defaults",
+    "logs/install-yofc-gw-2.log:942: update-rc.d: warning: start and stop actions are no longer supported; falling back to defaults",
+    "logs/install-yofc-gw-2.log:943: update-rc.d: warning: start and stop actions are no longer supported; falling back to defaults",
+    "logs/install-yofc-gw-2.log:1057: dpkg-statoverride: warning: --update given but /var/log/chrony does not exist",
+    "logs/install-yofc-gw-3.log:940: update-rc.d: warning: start and stop actions are no longer supported; falling back to defaults",
+    "logs/install-yofc-gw-3.log:941: update-rc.d: warning: start and stop actions are no longer supported; falling back to defaults",
+    "logs/install-yofc-gw-3.log:942: update-rc.d: warning: start and stop actions are no longer supported; falling back to defaults",
+    "logs/install-yofc-gw-3.log:943: update-rc.d: warning: start and stop actions are no longer supported; falling back to defaults",
+    "logs/install-yofc-gw-3.log:1057: dpkg-statoverride: warning: --update given but /var/log/chrony does not exist",
+    "logs/install-yofc-gw-4.log:940: update-rc.d: warning: start and stop actions are no longer supported; falling back to defaults",
+    "logs/install-yofc-gw-4.log:941: update-rc.d: warning: start and stop actions are no longer supported; falling back to defaults",
+    "logs/install-yofc-gw-4.log:942: update-rc.d: warning: start and stop actions are no longer supported; falling back to defaults",
+    "logs/install-yofc-gw-4.log:943: update-rc.d: warning: start and stop actions are no longer supported; falling back to defaults",
+    "logs/install-yofc-gw-4.log:1057: dpkg-statoverride: warning: --update given but /var/log/chrony does not exist"
+  ],
+  "warningKinds": {
+    "update-rc.d: warning: start and stop actions are no longer supported; falling back to defaults": 16,
+    "dpkg-statoverride: warning: --update given but /var/log/chrony does not exist": 4
+  }
+}

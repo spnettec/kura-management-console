@@ -19,7 +19,8 @@ const scripts = fileURLToPath(new URL('./', import.meta.url));
 const evidence = (name, value) => writeFile(join(work, name), value, {flag:'wx', mode:0o600});
 let browser;
 try {
-    const origin = 'https://' + address;
+    // GWT_CONNECT (host:port) is an optional SSH-forwarded path to the same installed Main; the peer certificate must still equal the in-guest certificate.
+    const origin = process.env.GWT_CONNECT ? 'https://' + process.env.GWT_CONNECT : 'https://' + address;
     const target = new URL(origin);
     await new Promise((resolve, reject) => {
         const tls = connect({host:target.hostname, port:Number(target.port || 443), rejectUnauthorized:false}, () => {
@@ -40,6 +41,8 @@ try {
     const label = name => page.getByLabel(name, {exact:true});
     const shot = name => page.screenshot({path:join(work, name+'.png'),fullPage:true});
     await page.goto(origin+'/admin/auth', {waitUntil:'domcontentloaded'});
+    // The GWT application renders after the Main's HTTPS front is already answering; wait for the login form instead of a fixed sleep.
+    await page.locator('#login-user').waitFor({state:'visible', timeout:180000});
     const password = process.env.GWT_ADMIN_PASSWORD_FILE
         ? (await readFile(process.env.GWT_ADMIN_PASSWORD_FILE,'utf8')).trimEnd() : 'admin';
     await page.locator('#login-user').fill('admin');

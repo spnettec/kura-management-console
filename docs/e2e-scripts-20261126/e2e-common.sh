@@ -29,6 +29,7 @@ CONSOLE_REPO="${CONSOLE_REPO:-$HOME/iot-kura-develop/git/kura-management-console
 CONSOLE_NAME="${CONSOLE_NAME:-localhost}"                    # 浏览器访问中心用的名字
 COMPOSE_PROJECT="${COMPOSE_PROJECT:-docker}"          # compose 项目名；已有同名卷/容器时改用新名字而不是删除原资源
 PG_CONTAINER="${PG_CONTAINER:-yofc-e2e-pg}"                # 独立 PostgreSQL 容器名
+GWT_LOCAL_PORT="${GWT_LOCAL_PORT:-}"                  # 宿主无法直达 OrbStack 网段时，经 ssh <gw>@orb 把来宾 443 转发到本机端口的起始端口
 CONSOLE_ORIGIN="https://${CONSOLE_NAME}:18443"
 ADMIN_USER="${ADMIN_USER:-admin}"
 ADMIN_PASSWORD="${ADMIN_PASSWORD:-YofcE2e!2026}"             # E2E 测试口令
@@ -67,7 +68,10 @@ die() { printf '\033[1;31mERROR: %s\033[0m\n' "$*" >&2; exit 1; }
 record() { printf '%s\t%s\t%s\t%s\n' "$(date '+%H:%M:%S')" "$1" "$2" "$3" >> "$E2E_ROOT/steps.tsv"; printf '    [%s] %s  %s\n' "$1" "$2" "$3"; }
 failures() { grep -c "^.*FAIL" "$E2E_ROOT/steps.tsv" 2>/dev/null || echo 0; }
 
-gw_kind() { case "$1" in yofc-gw-[123]) echo orb;; *) echo parallels;; esac; }
+# GATEWAY_4_KIND=orb runs the fourth gateway as an OrbStack guest (accepted environment) when no clean Parallels baseline with Parallels Tools is available.
+GATEWAY_4_KIND="${GATEWAY_4_KIND:-parallels}"
+gw_kind() { case "$1" in yofc-gw-[123]) echo orb;; *) echo "$GATEWAY_4_KIND";; esac; }
+gw_index() { case "$1" in yofc-gw-1) echo 0;; yofc-gw-2) echo 1;; yofc-gw-3) echo 2;; *) echo 3;; esac; }
 gw_endpoint() { if [ "$(gw_kind "$1")" = orb ]; then echo "$ENDPOINT_ORB"; else echo "$ENDPOINT_PARALLELS"; fi; }
 gw_file_url() { if [ "$(gw_kind "$1")" = orb ]; then echo "$FILE_URL_ORB"; else echo "$FILE_URL_PARALLELS"; fi; }
 
