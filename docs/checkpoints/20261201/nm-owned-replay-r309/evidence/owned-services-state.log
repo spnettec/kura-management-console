@@ -1,0 +1,15 @@
+MainPID=2245 
+Id=kura-dhcp.service ActiveState=active  MainPID=1548 
+Id=named.service ActiveState=active  MainPID=1070 
+Id=kura.service ActiveState=active  MainPID=729 
+Id=kura-management-agent-v2.service ActiveState=active
+192.0.2.1:53 [2001:db8:235::1]:53
+3
+dhcp-range=tag:y289lan4,set:y289lan4,192.0.2.110,192.0.2.115,255.255.255.0,3600s
+dhcp-option=tag:y289lan4,1,255.255.255.0
+dhcp-option=tag:y289lan4,3,192.0.2.1
+dhcp-option=tag:y289lan4,6,192.0.2.1
+dhcp-option=tag:y289lan4,27,1
+2026-12-06T00:24:50,155 [Start Level: Equinox Container: 7c3efbd5-5741-473f-9432-3d2cbf9796d3] INFO  o.e.k.n.c.NMConfigurationServiceImpl - Network owned by the Agent: DHCP/DNS services wait for the c
+2026-12-06T00:24:51,915 [pool-16-thread-1] INFO  o.e.k.n.c.NMConfigurationServiceImpl - Update NetworkConfigurationService (network owned by the Agent; DHCP/DNS services only)...
+2026-12-06T00:24:51,966 [pool-16-thread-1] INFO  o.e.k.n.c.NMConfigurationServiceImpl - Update NetworkConfigurationService (services only)... Done.
