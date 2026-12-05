@@ -1,0 +1,6 @@
+2026-12-06 00:02:28
+boot.id commissioning-probe.py fixture-password gw3-prep.sh gw3-rest.py initialization.id machine.sha256 review-only.py root session-gw3.sh session.sh source-profile.id
+put ['put-r305bis\t200']
+kura-y307vlan-connection:y307vlan:activated kura-y307wan-connection:y307wan:activated
+active active active
+observer {"schemaVersion":1,"interfaces":["y307vlan","y307wan","y307trunk"]} -> {"error": "UNSUPPORTED"}

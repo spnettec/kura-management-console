@@ -1,0 +1,6 @@
+2026-12-05 23:58:58
+put ['put-r305bis\t200']
+kura-y306vlan-connection:y306vlan:activated kura-y306eth-connection:y306eth:activated kura-y306wan-connection:y306wan:activated
+net.interfaces= y306wan,y306vlan,y306eth
+active active
+observer {"schemaVersion":1,"interfaces":["y306vlan","y306wan","y306eth","y306trunk"]} -> {"error": "UNSUPPORTED"}
