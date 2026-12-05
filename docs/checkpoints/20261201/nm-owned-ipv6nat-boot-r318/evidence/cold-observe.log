@@ -1,0 +1,35 @@
+boot before acc65161-b713-443a-989d-88727c147d41 now b672865b-d949-408b-be95-7cb2afbcd45c
+new-boot
+same-root
+MainPID=0 Result=exit-code ExecMainStatus=1 
+Id=kura-management-nm-firewall-boot.service ActiveState=failed SubState=failed  Result=success 
+Id=kura-management-nm-core-boot.socket ActiveState=active SubState=listening  MainPID=264 Result=success ExecMainStatus=0 
+Id=NetworkManager.service ActiveState=active SubState=running  MainPID=692 Result=success ExecMainStatus=0 
+Id=kura-management-agent-v2.service ActiveState=active SubState=running  MainPID=0 Result=exec-condition ExecMainStatus=0 
+Id=kura.service ActiveState=inactive SubState=dead
+Dec 06 06:06:14 yofc-gw-2 firewall[191]: Agent owns the firewall; preserving rules and legacy backups
+Dec 06 06:06:14 yofc-gw-2 systemd[1]: Finished firewall.service - Firewall configuration.
+Dec 06 06:06:14 yofc-gw-2 yofc-management-agent[257]: Error: CONFLICT: independently restored shared firewall declarations differ from the original baseline
+Dec 06 06:06:14 yofc-gw-2 systemd[1]: kura-management-nm-firewall-boot.service: Main process exited, code=exited, status=1/FAILURE
+Dec 06 06:06:14 yofc-gw-2 systemd[1]: kura-management-nm-firewall-boot.service: Failed with result 'exit-code'.
+Dec 06 06:06:14 yofc-gw-2 systemd[1]: Failed to start kura-management-nm-firewall-boot.service - Restore the original commissioned Kura NetworkManager firewall.
+Dec 06 06:06:15 yofc-gw-2 yofc-management-agent[577]: Error: CONFLICT: Core cold boot requires original firewall restore and rebind
+Dec 06 06:06:15 yofc-gw-2 systemd[1]: kura-management-nm-core-boot@0-406-0.service: Main process exited, code=exited, status=1/FAILURE
+Dec 06 06:06:15 yofc-gw-2 setpriv[406]: Error: CONFLICT: missing or incomplete Core boot observation
+Dec 06 06:06:15 yofc-gw-2 systemd[1]: kura-management-nm-core-boot@0-406-0.service: Failed with result 'exit-code'.
+Dec 06 06:06:15 yofc-gw-2 setpriv[285]: Core native NM startup refused: Command '['/usr/bin/setpriv', '--regid=kura-management', '--clear-groups', '--bounding-set=-all', '--inh-caps=-all', '--ambient-caps=-all', '--no-new-privs', PosixPath('/usr/bin/yofc-manag
+Dec 06 06:06:15 yofc-gw-2 systemd[1]: kura.service: Skipped due to 'exec-condition'.
+Dec 06 06:06:15 yofc-gw-2 systemd[1]: Condition check resulted in kura.service - Kura being skipped.
+Dec 06 06:11:12 yofc-gw-2 systemd[1]: /usr/lib/systemd/system/kura.service:41: PIDFile= references a path below legacy directory /var/run/, updating /var/run/kura.pid → /run/kura.pid; please update the unit file accordingly.
+refused=1 handover-refused=0
+0
+0
+1
+ls: cannot access '/var/lib/kura-management-nm-writer/firewall/boot-restore': No such file or directory
+/var/lib/kura-management-nm-writer/firewall/:
+imported-confirmed.json
+kura-y289wan-connection:y289wan:activated
+kura-y289vlan-connection:y289vlan:activated
+kura-y289edit-connection:y289edit:activated
+kura-y289lan4-connection:y289lan4:activated
+kura-y289wan2-connection:y289wan2:activated

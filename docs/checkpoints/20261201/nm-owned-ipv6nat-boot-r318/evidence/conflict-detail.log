@@ -1,0 +1,11 @@
+Dec 06 06:06:13 yofc-gw-2 systemd[1]: Starting kura-networking-shared-firewall-boot.service - Publish the original Networking firewall baseline for native boot...
+Dec 06 06:06:14 yofc-gw-2 yofc-management-agent[157]: Error: FORBIDDEN: requested address family forwarding is not enabled by the system owner
+Dec 06 06:06:14 yofc-gw-2 systemd[1]: kura-networking-shared-firewall-boot.service: Main process exited, code=exited, status=1/FAILURE
+Dec 06 06:06:14 yofc-gw-2 systemd[1]: kura-networking-shared-firewall-boot.service: Failed with result 'exit-code'.
+Dec 06 06:06:14 yofc-gw-2 systemd[1]: Failed to start kura-networking-shared-firewall-boot.service - Publish the original Networking firewall baseline for native boot.
+ls: cannot access '/var/lib/kura-management-nm-writer/firewall/boot-restore': No such file or directory
+/var/lib/kura-management-nm-writer/firewall/:
+imported-confirmed.json
+3fd6c1cf1ba4078a57bfb3d078cb1492b45aec741bc84cf715d747cdd0a2db0f  /var/lib/kura-
+
+0

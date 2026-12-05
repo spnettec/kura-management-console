@@ -1,0 +1,11 @@
+Dec 06 06:06:14 yofc-gw-2 systemd[1]: Failed to start kura-networking-shared-firewall-boot.service - Publish the original Networking firewall baseline for native boot.
+Dec 06 06:06:14 yofc-gw-2 systemd[1]: Starting kura-management-nm-firewall-boot.service - Restore the original commissioned Kura NetworkManager firewall...
+Dec 06 06:06:14 yofc-gw-2 yofc-management-agent[257]: Error: CONFLICT: independently restored shared firewall declarations differ from the original baseline
+Dec 06 06:06:14 yofc-gw-2 systemd[1]: kura-management-nm-firewall-boot.service: Main process exited, code=exited, status=1/FAILURE
+Dec 06 06:06:14 yofc-gw-2 systemd[1]: kura-management-nm-firewall-boot.service: Failed with result 'exit-code'.
+Dec 06 06:06:14 yofc-gw-2 systemd[1]: Failed to start kura-management-nm-firewall-boot.service - Restore the original commissioned Kura NetworkManager firewall.
+Dec 06 06:06:15 yofc-gw-2 yofc-management-agent[577]: Error: CONFLICT: Core cold boot requires original firewall restore and rebind
+Dec 06 06:06:15 yofc-gw-2 setpriv[285]: Core native NM startup refused: Command '['/usr/bin/setpriv', '--regid=kura-management', '--clear-groups', '--bounding-set=-all', '--inh-caps=-all', '--ambient-caps=-all', '--no-new-privs', PosixPath('/usr/bin/yofc-management-agent'), 'native-nm-firewall-boot'
+inactive active failed
+
+b672865b-d949-408b-be95-7cb2afbcd45c
