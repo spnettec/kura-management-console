@@ -6,8 +6,9 @@ m = json.loads(text('gateway-manifest.json'))
 assert m['core']['sha256'].startswith('563cf2f1') and m['core']['revision'].startswith('a04b2f5') and m['agent']['revision'].startswith('017f799')
 assert m['console']['image'].startswith('sha256:1263304717f8') and m['console']['revision'].startswith('fd1f9063')
 steps = text('run4-steps.tsv')
-for needle in ('OK    wipe', 'OK    ca', 'OK    console', 'OK    install-yofc-gw-1', 'FAIL  enroll-yofc-gw-1'):
-    assert needle in steps, needle
+import re
+for needle in ('OK\s+wipe', 'OK\s+ca', 'OK\s+console', 'OK\s+install-yofc-gw-1', 'FAIL\s+enroll-yofc-gw-1'):
+    assert re.search(needle, steps), needle
 assert 'consoleImage=sha256:1263304717f8' in steps and 'coreSha256=563cf2f18912957faceb17f72f34d0ea7d94d70c1d3dd563ab3eb4c80598afaa' in steps
 install = text('run4-logs/install-yofc-gw-1.log')
 assert install.count(': OK') >= 6 and 'PACKAGE-PAIR core=563cf2f18912957faceb17f72f34d0ea7d94d70c1d3dd563ab3eb4c80598afaa agent=8810f8721669bab6e3703280d4a7ddc199a170aedaa3de8457d558ecde46350a' in install
