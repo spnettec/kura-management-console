@@ -1,0 +1,24 @@
+# host route evidence 2026-12-05 16:15:49
+   route to: 192.168.139.13
+destination: 192.168.0.0
+       mask: 255.255.0.0
+    gateway: 172.20.1.1
+  interface: en0
+      flags: <UP,GATEWAY,DONE,STATIC,PRCLONING>
+
+192.168.0/16       172.20.1.1         UGSc                  en0       
+198.18.0/15        link#40            UCS                 utun7       
+
+--- 192.168.139.13 ping statistics ---
+2 packets transmitted, 0 packets received, 100.0% packet loss
+gw-1 v4 https 000 Connection timed out after 6005 milliseconds
+gw-1 v6 https 000 Connection timed out after 6006 milliseconds
+gw-1 local https 302
+-N input-kura
+-A input-kura -i lo -j ACCEPT
+-A input-kura -m state --state RELATED,ESTABLISHED -j ACCEPT
+-A input-kura -p icmp -m icmp --icmp-type 8 -m state --state NEW,RELATED,ESTABLISHED -j ACCEPT
+-A input-kura -p tcp -m tcp --dport 22 -j ACCEPT
+-A input-kura -p tcp -m tcp --dport 443 -j ACCEPT
+-A input-kura -j RETURN
+sudo: a password is required

@@ -1,0 +1,50 @@
+sha256:1263304717f839d1c402990bc950ca9774fa90820117e81c587b1c3456ca1c1e
+
+[1;32m==> YOFC Kura E2E 部署开始   2026-12-05 16:07:26[0m
+    E2E_ROOT = /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/four-gateway-r294/root-run3
+
+[1;32m==> 01 核对部署目标和资源归属[0m
+{
+  "parallels": {
+    "id": "{509285e1-6dac-4b17-9877-88e7b48e73f2}",
+    "name": "YOFC NM Native Cold ARM64 R285 20261205",
+    "home": "/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-boot-chain-parallels-r285/parallels/YOFC NM Native Cold ARM64 R285 20261205.pvm",
+    "state": "stopped",
+    "snapshot": "{52a07925-be91-4755-ba19-54d441906814}",
+    "snapshotName": "R285 unconfigured wired test clone (cold)",
+    "snapshotState": "poweroff",
+    "snapshotCurrent": true
+  }
+}
+    [OK] wipe  目标资源未占用，Parallels 关机基线已核验
+
+[1;32m==> 02 生成证书体系[0m
+subject=CN=yofc-e2e-console
+X509v3 Subject Alternative Name: 
+    DNS:localhost, DNS:host.orb.internal, IP Address:127.0.0.1, IP Address:198.18.0.1, IP Address:10.211.55.2
+    subject=CN=yofc-e2e-client-ca notAfter=Dec  2 08:07:27 2036 GMT 
+    subject=CN=yofc-e2e-server-issuer notAfter=Dec  2 08:07:27 2036 GMT 
+    subject=CN=yofc-e2e-console notAfter=Dec  2 08:07:27 2036 GMT 
+    [OK] ca  证书体系已生成
+
+[1;32m==> 03 部署管理中心[0m
+ Network yofc-r294_default Creating 
+ Network yofc-r294_default Creating 
+ Volume yofc-r294_console-data Creating 
+ Volume yofc-r294_console-data Creating 
+ Volume yofc-r294_console-data Created 
+ Volume yofc-r294_console-data Created 
+ Network yofc-r294_default Created 
+ Network yofc-r294_default Created 
+ Container yofc-r294-console-1 Creating 
+ Container yofc-r294-console-1 Created 
+ Container yofc-r294-console-1 Starting 
+ Container yofc-r294-console-1 Started 
+[1;31mERROR: 管理中心未就绪：console= postgres=yes[0m
+
+
+[1;32m==> 结果[0m
+16:07:26  OK  wipe  目标资源未占用，Parallels 关机基线已核验
+16:07:27  OK  ca    证书体系已生成
+FAILED at: 03-console
+run3 rc=1

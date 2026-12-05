@@ -1,3 +1,9 @@
+## 2026-12-05 R294 四机终验开跑：中心与首台网关安装通过，登记被宿主路由阻断
+
+- 以当前候选（Core `a04b2f5`、Networking `9ef768b`、Agent `017f799`、GWT `e03c807`、Deployment `a893fa5`、Wires `36b6aff`、中心镜像 `fd1f9063`）跑 `00-run-all.sh`：01 核对、02 证书、03 中心、04 `yofc-gw-1` 六组件安装均 OK；05 登记 `GWT TLS connection timed out`。
+- 归因：宿主路由把 `192.168.0.0/16` 指向企业网关 `172.20.1.1`，OrbStack 网段 `192.168.139.0/24` 与其 IPv6 均不可达；来宾内 443 返回 302、`input-kura` 全源放行。需管理员加 `/24` 主机路由或调整 VPN 后从 05 续接；现场（VM、中心容器/卷、E2E_ROOT root-run4）保留。
+- E2E 脚本新增 `COMPOSE_PROJECT`/`PG_CONTAINER`（默认值不变），避免删除 2026-11-27 遗留卷；清理 42 个悬空 Docker 网络。完整 4/12。[R294](../20261201/four-gateway-r294/README.md)
+
 ## 2026-12-05 四机终验（#12/#7）前置清单已核对，待开跑
 
 - 六组件候选均来自各仓当前 HEAD 且正式包在位：Core `a04b2f5`（`563cf2f1…`，R291 artifacts）、Networking `9ef768b`（`dc1b022a…`，R275 artifacts）、Agent `017f799`（`8810f872…`，R289 artifacts-r289；observer `f4cf113e…`）、GWT `e03c807`（`6ee7203d…`）、Deployment `a893fa5`（`38a8dc7f…`）、Wires `36b6aff`（`55bf27dd…`）；R292 已以同一组合实装闭合 #5。
