@@ -1,0 +1,11 @@
+MainPID=0
+ActiveState=inactive
+UnitFileState=static
+0
+3
+dhcpServer4.enabled" type="Boolean">
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+    j=[p for p in glob.glob("/opt/eclipse/kura/plugins/*/org.eclipse.kura.nm-*.jar")][0]; print(j)
+      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range

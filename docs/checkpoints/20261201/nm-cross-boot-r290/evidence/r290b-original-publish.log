@@ -1,0 +1,19 @@
+kura-dhcp.service at publication 0
+retire exit 0
+{'state': 'RETIRED', 'operationId': '126d233b-cde8-4abe-8052-5cadbba026c1', 'retirementSha256': '2068d0a4563abb056ad84d1db77f4396c8d543eab5749f57eec8121ec52e64aa'}
+retirement-original exit 0
+{'state': 'RETIRED', 'operationId': '126d233b-cde8-4abe-8052-5cadbba026c1', 'retirementSha256': '2068d0a4563abb056ad84d1db77f4396c8d543eab5749f57eec8121ec52e64aa'}
+retired-inverse-review exit 0
+{'state': 'RETIRED_INVERSE_REVIEWED', 'operationId': '126d233b-cde8-4abe-8052-5cadbba026c1', 'retirementSha256': '2068d0a4563abb056ad84d1db77f4396c8d543eab5749f57eec8121ec52e64aa', 'reviewSha256': '8be858c64071354cf64719e5a07998da9b66bea5dbb7224dfcd3a70af6728912'}
+retired-inverse-prepare exit 0
+{'state': 'RETIRED_INVERSE_PREPARED', 'operationId': '126d233b-cde8-4abe-8052-5cadbba026c1', 'reviewSha256': '8be858c64071354cf64719e5a07998da9b66bea5dbb7224dfcd3a70af6728912'}
+retired-inverse-apply exit 0
+{'state': 'RETIRED_INVERSE_APPLIED', 'operationId': '126d233b-cde8-4abe-8052-5cadbba026c1', 'reviewSha256': '8be858c64071354cf64719e5a07998da9b66bea5dbb7224dfcd3a70af6728912', 'readback': {'generation': 5, 'kernelSha256': 'a31a8e574eef727bef7b777618a3b175e607cab3361a7a431dd31f5dc4cb7b02', 'restoredOriginalRules': 120, 'retainedRules': 44}}
+retired-inverse-original exit 0
+{'state': 'RETIRED_INVERSE_APPLIED', 'operationId': '126d233b-cde8-4abe-8052-5cadbba026c1', 'reviewSha256': '8be858c64071354cf64719e5a07998da9b66bea5dbb7224dfcd3a70af6728912', 'readback': {'generation': 5, 'kernelSha256': 'a31a8e574eef727bef7b777618a3b175e607cab3361a7a431dd31f5dc4cb7b02', 'restoredOriginalRules': 120, 'retainedRules': 44}}
+retired-handback-source exit 0
+{'state': 'RETIRED_HANDBACK_SOURCE_VERIFIED', 'operationId': '126d233b-cde8-4abe-8052-5cadbba026c1', 'matrixOperationId': '284893f1-3c86-4015-85d7-77ea39776a5e', 'retirementSha256': '2068d0a4563abb056ad84d1db77f4396c8d543eab5749f57eec8121ec52e64aa', 'sourceProofSha256': 'c6841404c3ccb1abd636b29d988ebef58bc3579a203223f1b3fcffd0110d4d2d', 'ownerGrant': False}
+publication-status-before exit 0
+{'state': 'NM_HANDBACK_ABSENT'}
+publication-review exit 1
+UNMANAGED_CORE

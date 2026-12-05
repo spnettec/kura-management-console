@@ -1,0 +1,8 @@
+stopped-nat-original-recovered exit 0
+{'state': 'OBSERVED', 'historical': True}
+stopped-source-after-recovered exit 1 Error: RESOURCE_EXHAUSTED: native startup approval bounds
+Traceback (most recent call last):
+  File "/srv/yofc-r289/r230/../recover-original.py", line 15, in <module>
+    assert result.returncode == 0
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

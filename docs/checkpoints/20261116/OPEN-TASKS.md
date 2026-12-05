@@ -1,3 +1,10 @@
+## 2026-12-05 R290 续：交还链到 Core 发布评审阻断（UNMANAGED_CORE）
+
+- 通过：受托 writer 改址 COMMITTED（矩阵号 284893f1…）、stopped NAT 源 REVIEWED/OBSERVED、RETIRED → RETIRED_INVERSE_APPLIED → RETIRED_HANDBACK_SOURCE_VERIFIED。
+- 阻断：`publication-review` 返回 `UNMANAGED_CORE`（kura.service 属性正常、容器适配器摘要一致、无 generation receipt）；下一步用带诊断的 `kura_key_generation.unit()` 定位具体 require。
+- 新缺口：受托模式冷启后 `kura-dhcp.service` inactive、`:53` 由发行版 dnsmasq 监听（`DhcpServerMonitor.monitor()` 在受托模式走 `NetworkOwnership.runLegacy` 不执行）——受管 DHCP 没有 boot 所有者，供 #5/#6 核定。
+- 夹具：nft 代次按 boot 计数（接管 boot 81 vs 本 boot 读回 3）；Agent 审批 token 有使用上限（`RESOURCE_EXHAUSTED: native startup approval bounds`）。完整 3/12。[R290](../20261201/nm-cross-boot-r290/README.md)
+
 ## 2026-12-05 R290 受托网关跨真实 boot 合法恢复
 
 R289 接管现场两次真实 boot：未准备 → 门禁正确拒绝；启用 `kura-management-nm-firewall-boot.service` 等 companion 单元后 → 防火墙恢复、REBOUND、Kura 受托合法启动、拒绝 0。登记：接管时产品未启用开机 companion 单元（需核定纳入发行步骤）；OrbStack 来宾默认无 udevd（`udevadm --settle` 挂起）。下一步：交还链（confirmed-edit → publish-original → release-plan）→ 跨 boot → 普通恢复 → 再接管。完整 3/12。[R290](../20261201/nm-cross-boot-r290/README.md)

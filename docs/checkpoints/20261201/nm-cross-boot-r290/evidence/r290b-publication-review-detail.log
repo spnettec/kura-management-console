@@ -1,0 +1,48 @@
+        return result.stdout
+
+    def unit(self, *, generation_mode, recovery=False):
+        raw = self.command((*SYSTEMCTL, 'show', 'kura.service', *['--property=' + p for p in PROPERTIES]))
+        lines = raw.splitlines()
+        require(len(lines) == len(PROPERTIES) and all('=' in line for line in lines), 'UNMANAGED_CORE')
+        result = dict(line.split('=', 1) for line in lines)
+        require(set(result) == set(PROPERTIES), 'UNMANAGED_CORE')
+        require(all(result[k] == v for k, v in dict(Id='kura.service', LoadState='loaded', User='kurad', Group='kurad',
+                                                  KillMode='control-group').items())
+                and result['NeedDaemonReload'] in (('no', 'yes') if recovery else ('no',)), 'UNMANAGED_CORE')
+        require(result['FragmentPath'] in ('/lib/systemd/system/kura.service', '/usr/lib/systemd/system/kura.service')
+                and self.manager.store.path(result['FragmentPath']).resolve(strict=True)
+                == self.manager.store.path('/lib/systemd/system/kura.service').resolve(strict=True), 'UNMANAGED_CORE')
+        dropins = result['DropInPaths'].split()
+        result['ContainerAdapter'] = CONTAINER_ADAPTER_DROPIN in dropins
+        if result['ContainerAdapter']:
+            try:
+                Lifecycle(self.manager.root, self.manager.owner).check_container_adapter()
+            except (OSError, Refused) as error:
+                raise Failure('UNMANAGED_CORE') from error
+            dropins.remove(CONTAINER_ADAPTER_DROPIN)
+        networking = [path for path in dropins if path in (NETWORKING_DROPIN, NETWORKING_DROPIN.removeprefix('/usr'))]
+        require(len(networking) <= 1, 'UNMANAGED_CORE')
+        if networking:
+            path = networking[0]
+            try:
+                self.manager.store.check_networking_dropin(self.manager.store.path(path))
+            except (OSError, CredentialRefused) as error:
+                raise Failure('UNMANAGED_CORE') from error
+            dropins.remove(path)
+        # Recovery uses this value to decide whether the generation drop-in
+        # still needs to be loaded. The paired dependency and platform drop-ins
+        # are independent of the generation mode.
+        result['DropInPaths'] = ' '.join(dropins)
+        allowed = ('', DROPIN) if recovery else (DROPIN if generation_mode else '',)
+        require(result['DropInPaths'] in allowed, 'UNMANAGED_CORE')
+        require(all(re.fullmatch(r'[0-9]{1,10}', result[k]) is not None for k in ('MainPID', 'ControlPID')), 'UNMANAGED_CORE')
+        require(result['ControlGroup'] in ('', '/system.slice/kura.service')
+                and re.fullmatch(r'(?:[0-9a-f]{32})?', result['InvocationID']) is not None, 'UNMANAGED_CORE')
+        return result
+---
+MainPID=0 ControlPID=0 ControlGroup= ActiveState=inactive SubState=dead NeedDaemonReload=no Transient=no InvocationID=1da1cec4ff194976a8f21369096789a5
+ls: cannot access '/run/systemd/system/kura.service.d/': No such file or directory
+/etc/systemd/system/kura.service.d/:
+
+/usr/lib/systemd/system/kura.service.d/:
+kura-networking.conf

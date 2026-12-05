@@ -1,0 +1,12 @@
+Import generation (takeover boot) 81 boot-restore read-back 3 current 4
+wrong-nm-id exit 1
+Error: CONFLICT: original automatic NAT operation differs
+stopped-nat-review exit 1
+Error: CONFLICT: automatic NAT must be the immediately succeeding native generation
+Traceback (most recent call last):
+  File "/srv/yofc-r289/r230/../stopped-nat.py", line 74, in <module>
+    review = invoke('stopped-nat-review','stopped-nat-review',matrix)
+  File "/srv/yofc-r289/r230/../stopped-nat.py", line 55, in invoke
+    assert not success
+           ^^^^^^^^^^^
+AssertionError

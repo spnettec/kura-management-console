@@ -1,0 +1,8 @@
+/opt/eclipse/kura/bin/kura_key_service.py:656:        unit = core.unit(generation_mode=os.path.lexists(self.store.path(GENERATION_RECEIPT_PATH)))
+/opt/eclipse/kura/bin/kura_key_generation.py:250:        self.dropin(generation_mode=True)
+/opt/eclipse/kura/bin/kura_key_generation.py:281:        template = self.dropin(generation_mode=source['ringSha256'] is not None)
+/opt/eclipse/kura/bin/kura_key_generation.py:287:        unit = self.unit(generation_mode=source['ringSha256'] is not None)
+/opt/eclipse/kura/bin/kura_key_generation.py:308:        unit = self.unit(generation_mode=generation_mode, recovery=recovery)
+/opt/eclipse/kura/bin/kura_key_generation.py:480:            unit = self.unit(generation_mode=True, recovery=True)
+receipt path: /etc/kura/credentials/key-generations.json
+ls: cannot access '/etc/kura/credentials/key-generations.json': No such file or directory

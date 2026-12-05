@@ -1,0 +1,14 @@
+Import generation (takeover boot) 81 boot-restore read-back 3 current 4
+wrong-nm-id exit 1
+Error: CONFLICT: original automatic NAT operation differs
+stopped-nat-review exit 0
+{'state': 'STOPPED_NAT_SOURCE_REVIEWED', 'operationId': '126d233b-cde8-4abe-8052-5cadbba026c1', 'nmOperationId': '284893f1-3c86-4015-85d7-77ea39776a5e', 'revision': 1, 'sourceDigest': '617f64f0ce2f6ebb853b1a620da7c4ca9060af51304e5880c78b4f453652b744', 'nmReceiptSha256': '16298ecb082deba21af094d64940dc06b87bd86ed6c462e89218bcb247bf2f79', 'kernelEffect': False, 'ownerGrant': False, 'nativePlan': {'dispatched': False, 'initializationReceiptSha256': '940b0575d27280604949994f611ddc4967c7f81c99476107825edd99d271564e', 'kernelEffect': False, 'logicalRevisionChanged': False, 'observedNativeSha256': '2f083c21af7e0376b8e015059285194c5198025dd8968f3daae024febe55af77', 'operationId': '284893f1-3c86-4015-85d7-77ea39776a5e', 'ownerGrant': False, 'physicalEpoch': {'bootId': 'ce28c2e6-4ede-4da5-8e3d-9726e92eb2ed', 'namespaceDevice': 5, 'namespaceInode': 4026533404}, 'reviewKind': 'nft.imported.source-observation.v1', 'revision': 1, 'schemaVersion': 1, 'sourceReceiptSha256': '617f64f0ce2f6ebb853b1a620da7c4ca9060af51304e5880c78b4f453652b744'}}
+reject-changed-review exit 1
+Error: CONFLICT: approved stopped automatic NAT review changed
+stopped-nat-apply exit 0
+{'state': 'OBSERVED', 'kernelEffect': False, 'dispatchEnabled': False, 'ownerGrant': False, 'historical': False}
+stopped-nat-original exit 0
+{'state': 'OBSERVED', 'kernelEffect': False, 'dispatchEnabled': False, 'ownerGrant': False, 'historical': True}
+stopped-source-after exit 0
+{'state': 'STOPPED_SOURCE_VERIFIED', 'operationId': '126d233b-cde8-4abe-8052-5cadbba026c1', 'revision': 1, 'sourceDigest': '3111bb95f320e1270c20cefb4844fe747cf8b820c42098198715fe01a874cfc6', 'kernelEffect': False, 'ownerGrant': False}
+Native generation unchanged by metadata settlement 4
