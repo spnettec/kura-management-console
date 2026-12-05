@@ -1,3 +1,12 @@
+## 2026-12-05 R285 开场：#5 跨 boot 链改在 Parallels Ubuntu 26.04 ARM64 VM 上，现场已建
+
+按 R133 路线从 R37 快照（`{b4ab518d…}` / `{e9802f1a…}`）链接克隆出 `YOFC NM Native Cold ARM64 R285 20261205`（id `{509285e1-6dac-4b17-9877-88e7b48e73f2}`，3 GiB，三块 host-only 网卡 + 共享主网卡），克隆前/后 preflight 与源 VM 快照一致；新身份：主机名 `yofc-nm-boot-chain-parallels-r285-20261205`、machine-id `b6b9f9fb…`、Root `2050:2`、boot `aed25462…`、新 ssh ed25519 主机密钥 `SHA256:q1NzWV9I…`，新 pinned 密钥在 `.management-restart-20261201/nm-boot-chain-parallels-r285/private/`，`ssh.sh root` 可用。**环境核对：`/run/systemd/system/service.d/` 不存在、journald `NoNewPrivileges=yes`**——Parallels 来宾没有 OrbStack 那个全局 drop-in，可核证 systemd 级硬化。Kura 尚未安装，NetworkManager 尚未装（R116 的 `install-network-deps.sh` 负责）。
+
+下一步（R285 继续）：
+1. `install-network-deps.sh`（R133 版：主网卡 unmanaged、secondary 由 NM 管、`network-manager` 经 apt），记录 primary/secondary/wan 与 MAC。
+2. 以 R236 的九件 pin（Core `9351c97`、Networking `d8c651b`、Agent `d958345`+observer、GWT/Deployment/Wires）经 `vm-install.sh` 首装（ssh tar 传输 + 本地 http），再用 R236 的 lan/commission 流程但把 y284trunk/trunk4/wanpar 换成物理 NIC 角色（secondary/wan/edit VLAN）。
+3. 交还入口（R230–R232）→ 真实 reboot（`prlctl stop/start`，boot_id 变化）→ 合法恢复普通 Main（R235/R236 `ordinary-after-release`）→ 再接管（R233/R234 recommission/owner-archive）。
+
 ## 2026-12-05 R284 阻断登记：OrbStack 来宾把所有单元的 NoNewPrivileges 中性化
 
 R284 在 OrbStack VM `yofc-nm-boot-chain-r284-20261205` 上推进到 commission：writer Root 已 provision（`0:0:700`）、Agent 非 root、observer 已装、LAN/VLAN/WAN 夹具与 REST 基线 200、await-model 通过；但 `native-fence-probe.py` 的 handover review 返回 **CONFLICT**。根因已定位到环境：`systemd-detect-virt` 为 `lxc`，systemd 生成全局 drop-in `/run/systemd/system/service.d/zzz-lxc-service.conf`（`NoNewPrivileges=no` 等），覆盖了 Core `kura-dhcp.service` 自带的 `NoNewPrivileges=yes`（Docker 容器镜像里没有这个 drop-in，所以 R236 得到 yes）。结果是 Kura 启动即 `DHCP configuration refused (55860af5…)`，随后交还 review CONFLICT。产品门禁的行为是对的；OrbStack 来宾不是核证 systemd 级硬化的可信环境。VM 已停放，现场保留（`.management-restart-20261201/nm-boot-chain-r284/`）。
