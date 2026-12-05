@@ -1,0 +1,33 @@
+boot 0e1814ad-5e97-4a44-9b4d-6707dabef3bd
+--- tables
+table ip filter
+table ip nat
+table ip mangle
+table ip6 filter
+table ip6 nat
+table ip6 mangle
+--- rule/chain counts per table
+ip filter chains 8 rules 19
+ip mangle chains 10 rules 27
+ip nat chains 11 rules 15
+ip6 filter chains 8 rules 52
+ip6 mangle chains 10 rules 36
+ip6 nat chains 11 rules 14
+masquerade rules:
+  ip nat {"family": "ip", "table": "nat", "chain": "postrouting-kura", "handle": 20, "expr": [{"match": {"op": "==", "left": {"meta": {"key": "oifnam
+total rules 163
+--- policy tables at fixture
+table ip filter
+table ip nat
+table ip mangle
+table ip6 filter
+table ip6 nat
+table ip6 mangle
+kura chains at fixture: 10
+0
+kura-named chains 34 ['forward-kura', 'forward-kura', 'forward-kura', 'forward-kura', 'forward-kura-ipf', 'forward-kura-ipf', 'forward-kura-pf', 'forward-kura-pf', 'input-kura', 'input-kura', 'input-kura', 'input-kura', 'input-kura', 'input-kura', 'output-kura', 'output-kura', 'output-kura', 'output-kura', 'output-kura', 'output-kura', 'postrouting-kura', 'postrouting-kura', 'postrouting-kura', 'postrouting-kura', 'postrouting-kura-ipf', 'postrouting-kura-ipf', 'postrouting-kura-pf', 'postrouting-kura-pf', 'prerouting-kura', 'prerouting-kura', 'prerouting-kura', 'prerouting-kura', 'prerouting-kura-pf', 'prerouting-kura-pf']
+rules with takeover marker 0
+{}
+{'kernelGeneration': 3}
+grep: /srv/yofc-r297/prepare-cold.log: No such file or directory
+parked

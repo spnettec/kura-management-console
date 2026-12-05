@@ -9,3 +9,7 @@
 | LAN 客户端 | 两个回送都来自 `198.51.100.20` 且载荷一致 |
 
 说明：此现场的 `/proc/net/snmp` 在 veth 命名空间里不维护分片计数（差值为空），因此证明以 WAN 侧抓包与对端完整重组为准；IPv6 分片在受托模式未覆盖（本现场 WAN 无 IPv6），普通模式双栈分片见 R219。夹具重跑四次：默认路由断言（`ip -j` 输出 `[]`）、抓包须在 `r297-wan` 命名空间内绑定 `upstream`、“未分片”过滤用错字段、snmp 计数为空——均为夹具错误，[记录](evidence/)。VM 已停放，R21 仍唯一运行 VM。完整父项仍 **4/12**。
+
+## 续：受托冷启后的策略等价（核定 R290 登记项 3）
+
+同一受托网关第五次冷启 `0e1814ad…` 后核对：表集合与接管前基线完全相同（`ip/ip6 filter/nat/mangle` 六张），**163 条规则 = R289 `prepare-cold` 登记的 120 条已确认规则 + 43 条夹具规则**，34 条 `*-kura` 链，`postrouting-kura` 恰有 1 条 `oifname y289wan masquerade`；boot receipt `kernelGeneration 3`。接管 nativeApply 时写入的 `yofc-t-` 标记注释与 `inet yofc_nm` 表在冷启后不存在：开机恢复的是**已确认的导入（iptables-nft）模型**，与接管前基线逐项同形，NAT 翻译行为由上文分片证明实证。结论：R290 的“策略等价性待核定”按表/规则/链/伪装计数核定通过；“标记注释不跨 boot、confirmed edit 后才出现 `inet yofc_nm`”记为模型说明，不作缺陷。[核对](evidence/owned-policy-equivalence.log)

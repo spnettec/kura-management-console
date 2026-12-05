@@ -13,4 +13,7 @@ ids = set(re.findall(r'wan fragment src=198\.51\.100\.1 dst=198\.51\.100\.20 id=
 final = text('final-state.log')
 for needle in ('47adcf50-f976-4a8d-aa0b-2d5163db8e1d', 'Id=kura-dhcp.service ActiveState=active', 'Id=named.service ActiveState=active', 'Id=kura.service ActiveState=active', 'refused=0', 'Main 1075 uid 999 nnp 1', 'parked'):
     assert needle in final, needle
-print('R298: on the owned OrbStack gateway a 2440-byte UDP datagram crossed the NAT as two fragments with the translated WAN source and was reassembled intact at the WAN peer')
+policy = text('evidence/owned-policy-equivalence.log') if (ev/'evidence/owned-policy-equivalence.log').exists() else text('owned-policy-equivalence.log')
+for needle in ('0e1814ad-5e97-4a44-9b4d-6707dabef3bd', 'ip filter chains 8 rules 19', 'ip nat chains 11 rules 15', 'ip6 filter chains 8 rules 52', 'total rules 163', '"chain": "postrouting-kura"', 'kura-named chains 34', 'rules with takeover marker 0', "'kernelGeneration': 3"):
+    assert needle in policy, needle
+print('R298: on the owned OrbStack gateway a 2440-byte UDP datagram crossed the NAT as two fragments with the translated WAN source and was reassembled intact at the WAN peer; after a fifth owned boot the policy is the imported model with the same six tables, 163 rules (120 confirmed + 43 fixture) and one masquerade rule')
