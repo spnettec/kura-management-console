@@ -1,0 +1,5 @@
+test local::firewall_dispatch_tests::firewall_v2_uds_preserves_schema_and_rejects_mixed_or_downgraded_payloads ... FAILED
+test native_state::tests::retained_native_database_and_key_are_required_without_recreation ... FAILED
+thread 'local::firewall_dispatch_tests::firewall_v2_uds_preserves_schema_and_rejects_mixed_or_downgraded_payloads' (33410520) panicked at src/local.rs:1976:14:
+test result: FAILED. 819 passed; 2 failed; 30 ignored; 0 measured; 0 filtered out; finished in 435.97s
+exit=0

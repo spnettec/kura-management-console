@@ -1,0 +1,264 @@
+{
+ "configs": [
+  {
+   "pid": "org.eclipse.kura.net.admin.NetworkConfigurationService",
+   "properties": {
+    "net.interface.y289lan4.type": {
+     "type": "STRING",
+     "value": "VLAN"
+    },
+    "net.interface.y289lan4.config.dhcpClient4.enabled": {
+     "type": "BOOLEAN",
+     "value": false
+    },
+    "net.interface.y289lan4.config.ip4.status": {
+     "type": "STRING",
+     "value": "netIPv4StatusEnabledLAN"
+    },
+    "net.interface.y289lan4.config.ip4.address": {
+     "type": "STRING",
+     "value": "192.0.2.1"
+    },
+    "net.interface.y289lan4.config.ip4.prefix": {
+     "type": "SHORT",
+     "value": 24
+    },
+    "net.interface.y289lan4.config.ip6.status": {
+     "type": "STRING",
+     "value": "netIPv6StatusDisabled"
+    },
+    "net.interface.y289lan4.config.dhcpServer4.enabled": {
+     "type": "BOOLEAN",
+     "value": true
+    },
+    "net.interface.y289lan4.config.dhcpServer4.passDns": {
+     "type": "BOOLEAN",
+     "value": true
+    },
+    "net.interface.y289lan4.config.dhcpServer4.rangeStart": {
+     "type": "STRING",
+     "value": "192.0.2.110"
+    },
+    "net.interface.y289lan4.config.dhcpServer4.rangeEnd": {
+     "type": "STRING",
+     "value": "192.0.2.115"
+    },
+    "net.interface.y289lan4.config.dhcpServer4.prefix": {
+     "type": "SHORT",
+     "value": 24
+    },
+    "net.interface.y289lan4.config.dhcpServer4.defaultLeaseTime": {
+     "type": "INTEGER",
+     "value": 3600
+    },
+    "net.interface.y289lan4.config.dhcpServer4.maxLeaseTime": {
+     "type": "INTEGER",
+     "value": 3600
+    },
+    "net.interface.y289vlan.type": {
+     "type": "STRING",
+     "value": "VLAN"
+    },
+    "net.interface.y289vlan.config.dhcpClient4.enabled": {
+     "type": "BOOLEAN",
+     "value": false
+    },
+    "net.interface.y289vlan.config.ip4.status": {
+     "type": "STRING",
+     "value": "netIPv4StatusDisabled"
+    },
+    "net.interface.y289vlan.config.ip6.status": {
+     "type": "STRING",
+     "value": "netIPv6StatusEnabledLAN"
+    },
+    "net.interface.y289vlan.config.ip6.address.method": {
+     "type": "STRING",
+     "value": "netIPv6MethodManual"
+    },
+    "net.interface.y289vlan.config.ip6.address": {
+     "type": "STRING",
+     "value": "2001:db8:235::1"
+    },
+    "net.interface.y289vlan.config.ip6.prefix": {
+     "type": "SHORT",
+     "value": 64
+    },
+    "net.interface.y289vlan.config.ip6.dnsProxy.enabled": {
+     "type": "BOOLEAN",
+     "value": true
+    },
+    "net.interface.y289vlan.config.vlan.parent": {
+     "type": "STRING",
+     "value": "y289trunk"
+    },
+    "net.interface.y289vlan.config.vlan.id": {
+     "type": "INTEGER",
+     "value": 235
+    },
+    "net.interface.y289wan.type": {
+     "type": "STRING",
+     "value": "VLAN"
+    },
+    "net.interface.y289wan.config.dhcpClient4.enabled": {
+     "type": "BOOLEAN",
+     "value": false
+    },
+    "net.interface.y289wan.config.ip4.status": {
+     "type": "STRING",
+     "value": "netIPv4StatusEnabledWAN"
+    },
+    "net.interface.y289wan.config.ip4.address": {
+     "type": "STRING",
+     "value": "198.51.100.1"
+    },
+    "net.interface.y289wan.config.ip4.prefix": {
+     "type": "SHORT",
+     "value": 24
+    },
+    "net.interface.y289wan.config.ip4.dnsServers": {
+     "type": "STRING",
+     "value": "198.51.100.2"
+    },
+    "net.interface.y289wan.config.ip6.status": {
+     "type": "STRING",
+     "value": "netIPv6StatusEnabledWAN"
+    },
+    "net.interface.y289lan4.config.nat.enabled": {
+     "type": "BOOLEAN",
+     "value": true
+    },
+    "net.interface.y289lan4.config.vlan.parent": {
+     "type": "STRING",
+     "value": "y289trunk4"
+    },
+    "net.interface.y289lan4.config.vlan.id": {
+     "type": "INTEGER",
+     "value": 236
+    },
+    "net.interface.y289wan.config.vlan.parent": {
+     "type": "STRING",
+     "value": "y289wanpar"
+    },
+    "net.interface.y289wan.config.vlan.id": {
+     "type": "INTEGER",
+     "value": 237
+    },
+    "net.interface.y289edit.type": {
+     "type": "STRING",
+     "value": "VLAN"
+    },
+    "net.interface.y289edit.config.dhcpClient4.enabled": {
+     "type": "BOOLEAN",
+     "value": false
+    },
+    "net.interface.y289edit.config.ip4.status": {
+     "type": "STRING",
+     "value": "netIPv4StatusEnabledLAN"
+    },
+    "net.interface.y289edit.config.ip4.address": {
+     "type": "STRING",
+     "value": "203.0.113.1"
+    },
+    "net.interface.y289edit.config.ip4.prefix": {
+     "type": "SHORT",
+     "value": 24
+    },
+    "net.interface.y289edit.config.ip6.status": {
+     "type": "STRING",
+     "value": "netIPv6StatusDisabled"
+    },
+    "net.interface.y289edit.config.vlan.parent": {
+     "type": "STRING",
+     "value": "y289trunk4"
+    },
+    "net.interface.y289edit.config.vlan.id": {
+     "type": "INTEGER",
+     "value": 238
+    },
+    "net.interfaces": {
+     "type": "STRING",
+     "value": "y289lan4,y289vlan,y289wan,y289edit,y289wan2"
+    },
+    "net.interface.y289wan2.type": {
+     "type": "STRING",
+     "value": "VLAN"
+    },
+    "net.interface.y289wan2.config.dhcpClient4.enabled": {
+     "type": "BOOLEAN",
+     "value": false
+    },
+    "net.interface.y289wan2.config.ip4.status": {
+     "type": "STRING",
+     "value": "netIPv4StatusEnabledWAN"
+    },
+    "net.interface.y289wan2.config.ip4.address": {
+     "type": "STRING",
+     "value": "198.51.100.65"
+    },
+    "net.interface.y289wan2.config.ip4.prefix": {
+     "type": "SHORT",
+     "value": 24
+    },
+    "net.interface.y289wan2.config.ip4.dnsServers": {
+     "type": "STRING",
+     "value": "198.51.100.2"
+    },
+    "net.interface.y289wan2.config.ip6.status": {
+     "type": "STRING",
+     "value": "netIPv6StatusDisabled"
+    },
+    "net.interface.y289wan2.config.vlan.parent": {
+     "type": "STRING",
+     "value": "y289wanpar"
+    },
+    "net.interface.y289wan2.config.vlan.id": {
+     "type": "INTEGER",
+     "value": 239
+    },
+    "net.interface.y289wan.config.ip6.address": {
+     "type": "STRING",
+     "value": "2001:db8:235:237::1"
+    },
+    "net.interface.y289wan.config.ip6.prefix": {
+     "type": "SHORT",
+     "value": 64
+    },
+    "net.interface.y289wan.config.ip6.address.method": {
+     "type": "STRING",
+     "value": "netIPv6MethodManual"
+    },
+    "net.interface.y289vlan.config.nat.enabled": {
+     "type": "BOOLEAN",
+     "value": true
+    }
+   }
+  },
+  {
+   "pid": "org.eclipse.kura.net.admin.FirewallConfigurationService",
+   "properties": {
+    "firewall.open.ports": {
+     "type": "STRING",
+     "value": "67,udp,0.0.0.0/0,y289lan4,,,,#;53,udp,192.0.2.0/24,y289lan4,,,,#;53,tcp,192.0.2.0/24,y289lan4,,,,#"
+    },
+    "firewall.nat": {
+     "type": "STRING",
+     "value": "y289lan4,y289wan,udp,192.0.2.10/32,203.0.113.77/32,true,#;y289lan4,y289wan2,udp,192.0.2.10/32,203.0.113.77/32,true,#"
+    }
+   }
+  },
+  {
+   "pid": "org.eclipse.kura.net.admin.ipv6.FirewallConfigurationServiceIPv6",
+   "properties": {
+    "firewall.ipv6.open.ports": {
+     "type": "STRING",
+     "value": "53,udp,2001:db8:235::/64,y289vlan,,,,#;53,tcp,2001:db8:235::/64,y289vlan,,,,#"
+    },
+    "firewall.ipv6.nat": {
+     "type": "STRING",
+     "value": "y289vlan,y289wan,udp,2001:db8:235::20/128,2001:db8:235:237::77/128,true,#"
+    }
+   }
+  }
+ ],
+ "takeSnapshot": true
+}

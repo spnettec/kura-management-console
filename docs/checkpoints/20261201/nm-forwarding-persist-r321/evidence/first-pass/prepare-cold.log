@@ -1,0 +1,23 @@
+boot.id boot-owned.id differ: byte 1, line 1
+{"bootPrerequisites":{"forwardingNow":{"ipv4":true,"ipv6":false},"forwardingReadyNow":false,"requiredFamilies":{"ipv4":true,"ipv6":true},"schemaVersion":1,"sysctlFile":"/etc/sysctl.d/90-yofc-nm-owned-forwarding.conf","sysctlFileCoversRequiredFamilies":false,"sysctlFilePresent":false,"unitsAllEnabled":false,"unitsEnabled":{"kura-management-agent-v2.service":true,"kura-management-nm-firewall-boot.service":false,"kura-management-nm-observer.socket":false,"kura-management-nm-writer.socket":false}},"chains":58,"dispatched":false,"foreignRules":43,"initializationReceiptSha256":"4b8ba986449c8d96fa3aae0885ed5e4db025f464b7b29a0f1698cde881456cde","logicalRestoreImageSha256":"60240cf446040a234bab1a69392e5f199c03de7cbf0f33c5b7ba7af5c5e4f0ee","ownerLeaseSha256":"62d374d3f2b4e0af3de0cd3c72fae132406b6f01af1fbafa12febb8564d9ca23","requiresExternalBaseline":true,"revision":1,"rules":132,"schemaVersion":1,"sourceKind":"nft.imported.boot.review.v1","sourceReceiptSha256":"5e3bde04efb6442613f9a2e15e39967464bf691d62a1f814118a1913eaaa7515","tables":6,"wirePreflightBytes":39320}
+{"schemaVersion":1,"state":"NO_RECORD"}
+{"state":"NO_RECORD"}
+
+Original same-epoch restore exit 1
+Error: CONFLICT: independently restored shared firewall declarations differ from the original baseline
+1 0
+{"applied":true,"forwardingNow":{"ipv4":true,"ipv6":true},"forwardingReadyNow":true,"requiredFamilies":{"ipv4":true,"ipv6":true},"schemaVersion":1,"sysctlFile":"/etc/sysctl.d/90-yofc-nm-owned-forwarding.conf","sysctlFileCoversRequiredFamilies":true,"sysctlFilePresent":true,"sysctlFileRewritten":true,"sysctlFileSha256":"6fcb7d848de15d8142bcef158c0ecf0bc5f3110fc81edf3a06ca61054c5e8813","unitsAllEnabled":true,"unitsAllEnabledNow":true,"unitsEnabled":{"kura-management-agent-v2.service":true,"kura-management-nm-firewall-boot.service":true,"kura-management-nm-observer.socket":true,"kura-management-nm-writer.socket":true},"unitsEnabledNow":["kura-management-nm-firewall-boot.service","kura-management-nm-writer.socket","kura-management-nm-observer.socket"]}
+
+idempotent 6fcb7d848de15d81
+644 root:kura-management /etc/sysctl.d/90-yofc-nm-owned-forwarding.conf
+# Written by yofc-management-agent (native-nm-firewall-boot persist-boot-prerequisites).
+# The imported Kura firewall policy requires these forwarding families after a reboot.
+net.ipv4.ip_forward = 1
+net.ipv6.conf.all.forwarding = 1
+6fcb7d848de15d8142bcef158c0ecf0bc5f3110fc81edf3a06ca61054c5e8813  /etc/sysctl.d/90-yofc-nm-owned-forwarding.conf
+enabled enabled enabled enabled 
+Staged next boot with committed operation b860fac3-b09b-41fe-9c61-430c126c934c
+System Root 1048757:257
+Writer Root 1048757:30760
+sha256sum: '/var/lib/kura-management-nm-writer/nm/history/*.receipt.json': No such file or directory
+62d374d3f2b4e0af3de0cd3c72fae132406b6f01af1fbafa12febb8564d9ca23  /var/lib/kura-management-nm-writer/nm-ownership/b860fa

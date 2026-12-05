@@ -1,3 +1,10 @@
+## 2026-12-06 R321 R318 缺陷已在分支修复并全新 VM 复验：Agent 持久化导入策略所需的 forwarding 族并启用受托开机 companion 单元
+
+- 产品改动（`kura-management-agent` 分支 `heyoulin-kura`，HEAD `3e34e7a`；**未入 `v2026.12.0-yofc` 标签**）：新增 root 动作 `native-nm-firewall-boot persist-boot-prerequisites`——按 `Image::forwarding_families()` 幂等写 `/etc/sysctl.d/90-yofc-nm-owned-forwarding.conf`（root:root 0644）、`sysctl -p` 并读回、`systemctl enable` 四个 companion 单元并复核；`review` 增加 `bootPrerequisites` 报告；`require_forwarding` 的 FORBIDDEN 带族名/路径/修复提示。设计边界不变：只持久化导入策略已要求的族，不替系统所有者开新能力。[R321](../20261201/nm-forwarding-persist-r321/README.md)
+- 全新 VM `yofc-gw-6`（发行集 Core `a04b2f5`/Networking `729c661` + Agent `0.1.0~r321.3e34e7a-1`）重做 R318 流程：commission APPLIED（175/132）、initialize/handover COMMITTED（`4db618eb…`）→ 未准备 boot 被拒 1 次 → prepare-cold 的 review 报告“需要 v4+v6、sysctl.d 无文件、v6 forwarding 现为 0”→ persist（文件 `644 root:root`、SHA `6fcb7d84…`、三单元新 enabled；再次执行 0 变更）→ **受托冷启 `b696a3ff…` REBOUND、拒绝 0、Kura 启动，未做任何手工 sysctl**。
+- 同一现场续验：受托 IPv6 分片经 NAT（96/2440 字节、翻译源地址、两片 1448+1000）通过；第二次受托冷启 `3c3f168b…` REBOUND、拒绝 0；DHCP 与 v4/v6 × UDP/TCP 四条 DNS 转发通过（relink 后约 40 s 的首次出查 SERVFAIL 一次，重试通过，原件保留）；双 WAN 回归主用→切备→主用、回滚/拒绝 0。“接管时未启用开机 companion 单元”缺口随之关闭。
+- **#6 签收前剩余**：R315（Kura 先于其 NM 设备启动时受托评审被拒且不可诊断）仍待用户核定是否登记为产品缺口；Wi-Fi/modem 外部延期。Agent 修复是否随下一版包/标签发布待用户核定。VM 停放（`yofc-gw-5`/`yofc-gw-6`），R21 仍常驻，完整 **5/12**。
+
 ## 2026-12-06 R320 #6 签收就绪核对（只读盘点）
 
 - 按冻结第 6 条逐格映射当前证据：ordinary/recovery、NM/CM/runtime、双族、NAT true/false、多 WAN、DHCP/DNS、VLAN 跨 boot、packet/fragment（v4/v6）、unsupported（拒绝矩阵）、boot/netns 重建后 restore、退役/历史/再接管——均已有发行集实证；Wi-Fi/modem 外部延期。[核对表](../20261201/parent6-readiness-r320.md)

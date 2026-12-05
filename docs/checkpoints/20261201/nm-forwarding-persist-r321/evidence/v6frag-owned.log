@@ -1,0 +1,14 @@
+services active,active,active
+forwarding v4/v6: 1 1
+client return size=96 sha256=598dda8691a0f43a
+client return size=2440 sha256=f64ef486f58d3797
+ server received size=96 from 2001:db8:235:237::1 sha256=598dda8691a0f43a
+server received size=2440 from 2001:db8:235:237::1 sha256=f64ef486f58d3797
+ wan fragment src=2001:db8:235:237::1 dst=2001:db8:235:237::77 id=1521309648 offset=0 more=1 length=1448
+wan fragment src=2001:db8:235:237::1 dst=2001:db8:235:237::77 id=1521309648 offset=1448 more=0 length=1000
+wan fragment src=2001:db8:235:237::77 dst=2001:db8:235:237::1 id=2126670601 offset=0 more=1 length=1448
+wan fragment src=2001:db8:235:237::77 dst=2001:db8:235::20 id=2273828129 offset=1448 more=0 length=1000
+outbound fragmented datagrams with translated source: 1; reply fragments also observed: 2
+
+1
+startup refused total: 0  REBOUND: 2

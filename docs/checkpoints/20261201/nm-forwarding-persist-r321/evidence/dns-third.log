@@ -1,0 +1,10 @@
+DHCP third boot: DHCPACK IP=192.0.2.112 DNS=192.0.2.1 Router=192.0.2.1 NetworkMask=255.255.255.0 Lease=3600 Server=192.0.2.1
+DNS UDP server=192.0.2.1 label=third-v4-udp.r297.test family=IPv4 value=203.0.113.235
+DNS UDP server=2001:db8:235::1 label=third-v6-udp.r297.test family=IPv6 value=2001:db8:ffff::235
+DNS TCP server=192.0.2.1 label=third-v4-tcp.r297.test family=IPv4 value=203.0.113.235
+DNS TCP server=2001:db8:235::1 label=third-v6-tcp.r297.test family=IPv6 value=2001:db8:ffff::235
+Dec 06 07:17:29 yofc-gw-6 ip[1697]: dnsmasq[1697]: query[A] third-v4-udp.r297.test from 198.51.100.1
+Dec 06 07:17:29 yofc-gw-6 ip[1697]: dnsmasq[1697]: query[AAAA] third-v6-udp.r297.test from 198.51.100.1
+Dec 06 07:17:29 yofc-gw-6 ip[1697]: dnsmasq[1697]: query[A] third-v4-tcp.r297.test from 198.51.100.1
+Dec 06 07:17:29 yofc-gw-6 ip[1697]: dnsmasq[1697]: query[AAAA] third-v6-tcp.r297.test from 198.51.100.1
+refused=0

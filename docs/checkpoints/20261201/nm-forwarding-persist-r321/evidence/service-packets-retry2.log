@@ -1,0 +1,28 @@
+/etc/machine-id: OK
+active
+active
+active
+active
+MainPID=2278
+InvocationID=e180d661e7b94710a10e20964b83c42b
+
+MainPID=2584
+InvocationID=3c6f7bab88724c9b9196837d626b1a58
+udhcpc: started, v1.37.0
+udhcpc: broadcasting discover
+udhcpc: broadcasting select for 192.0.2.114, server 192.0.2.1
+udhcpc: lease of 192.0.2.114 obtained from 192.0.2.1, lease time 3600
+DHCPACK IP=192.0.2.114 DNS=192.0.2.1 Router=192.0.2.1 NetworkMask=255.255.255.0 Lease=3600 Server=192.0.2.1
+DHCPACK IP=192.0.2.114 DNS=192.0.2.1 Router=192.0.2.1 NetworkMask=255.255.255.0 Lease=3600 Server=192.0.2.1
+DNS UDP server=192.0.2.1 label=owned-retry2-v4-udp.r297.test family=IPv4 value=203.0.113.235
+DNS UDP server=2001:db8:235::1 label=owned-retry2-v6-udp.r297.test family=IPv6 value=2001:db8:ffff::235
+DNS TCP server=192.0.2.1 label=owned-retry2-v4-tcp.r297.test family=IPv4 value=203.0.113.235
+DNS TCP server=2001:db8:235::1 label=owned-retry2-v6-tcp.r297.test family=IPv6 value=2001:db8:ffff::235
+Dec 06 07:15:01 yofc-gw-6 ip[1736]: dnsmasq[1736]: query[A] owned-retry2-v4-udp.r297.test from 198.51.100.1
+Dec 06 07:15:01 yofc-gw-6 ip[1736]: dnsmasq[1736]: query[AAAA] owned-retry2-v6-udp.r297.test from 198.51.100.1
+Dec 06 07:15:01 yofc-gw-6 ip[1736]: dnsmasq[1736]: query[A] owned-retry2-v4-tcp.r297.test from 198.51.100.1
+Dec 06 07:15:01 yofc-gw-6 ip[1736]: dnsmasq[1736]: query[AAAA] owned-retry2-v6-tcp.r297.test from 198.51.100.1
+    vlan protocol 802.1Q id 235 <REORDER_HDR> addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+    vlan protocol 802.1Q id 236 <REORDER_HDR> addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+    vlan protocol 802.1Q id 237 <REORDER_HDR> addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+nameserver 198.51.100.2

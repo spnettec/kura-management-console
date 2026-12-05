@@ -1,0 +1,35 @@
+cat: boot-owned.id: No such file or directory
+boot before  now fb256ca4-a20a-4b7a-a0bc-b30154078bdb
+cat: boot-owned.id: No such file or directory
+new-boot
+same-root
+MainPID=0 Result=success ExecMainStatus=0 
+Id=kura-management-nm-firewall-boot.service ActiveState=inactive SubState=dead  Result=success 
+Id=kura-management-nm-core-boot.socket ActiveState=active SubState=listening  MainPID=215 Result=success ExecMainStatus=0 
+Id=NetworkManager.service ActiveState=active SubState=running  MainPID=694 Result=success ExecMainStatus=0 
+Id=kura-management-agent-v2.service ActiveState=active SubState=running  MainPID=0 Result=exec-condition ExecMainStatus=0 
+Id=kura.service ActiveState=inactive SubState=dead
+Dec 06 07:12:39 yofc-gw-6 firewall[184]: Agent owns the firewall; preserving rules and legacy backups
+Dec 06 07:12:39 yofc-gw-6 systemd[1]: Finished firewall.service - Firewall configuration.
+Dec 06 07:12:40 yofc-gw-6 yofc-management-agent[376]: Error: CONFLICT: Core cold boot requires original firewall restore and rebind
+Dec 06 07:12:40 yofc-gw-6 systemd[1]: kura-management-nm-core-boot@0-352-0.service: Main process exited, code=exited, status=1/FAILURE
+Dec 06 07:12:40 yofc-gw-6 systemd[1]: kura-management-nm-core-boot@0-352-0.service: Failed with result 'exit-code'.
+Dec 06 07:12:40 yofc-gw-6 setpriv[352]: Error: CONFLICT: missing or incomplete Core boot observation
+Dec 06 07:12:40 yofc-gw-6 setpriv[258]: Core native NM startup refused: Command '['/usr/bin/setpriv', '--regid=kura-management', '--clear-groups', '--bounding-set=-all', '--inh-caps=-all', '--ambient-caps=-all', '--no-new-privs', PosixPath('/usr/bin/yofc-manag
+Dec 06 07:12:40 yofc-gw-6 systemd[1]: kura.service: Skipped due to 'exec-condition'.
+Dec 06 07:12:40 yofc-gw-6 systemd[1]: Condition check resulted in kura.service - Kura being skipped.
+refused=1 handover-refused=0
+0
+0
+1
+ls: cannot access '/var/lib/kura-management-nm-writer/firewall/boot-restore': No such file or directory
+/var/lib/kura-management-nm-writer/firewall/:
+imported-confirmed.json
+kura-y289edit-connection::
+kura-y289lan4-connection::
+kura-y289vlan-connection::
+kura-y289wan2-connection::
+kura-y289wan-connection::
+0
+stat: cannot statx '/etc/sysctl.d/90-yofc-nm-owned-forwarding.conf': No such file or directory
+sha256sum: /etc/sysctl.d/90-yofc-nm-owned-forwarding.conf: No such file or directory
