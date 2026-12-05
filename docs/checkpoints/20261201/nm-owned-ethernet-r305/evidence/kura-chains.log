@@ -1,0 +1,12 @@
+2026-12-05 23:42:12
+('ip', 'filter') 8 ['input-kura', 'output-kura', 'forward-kura', 'forward-kura-pf', 'forward-kura-ipf']
+('ip', 'mangle') 10 ['prerouting-kura', 'postrouting-kura', 'input-kura', 'output-kura', 'forward-kura']
+('ip', 'nat') 11 ['prerouting-kura', 'postrouting-kura', 'input-kura', 'output-kura', 'prerouting-kura-pf', 'postrouting-kura-pf', 'postrouting-kura-ipf']
+('ip6', 'filter') 8 ['input-kura', 'output-kura', 'forward-kura', 'forward-kura-pf', 'forward-kura-ipf']
+('ip6', 'mangle') 10 ['prerouting-kura', 'postrouting-kura', 'input-kura', 'output-kura', 'forward-kura']
+('ip6', 'nat') 11 ['prerouting-kura', 'postrouting-kura', 'input-kura', 'output-kura', 'prerouting-kura-pf', 'postrouting-kura-pf', 'postrouting-kura-ipf']
+tables [('ip', 'filter'), ('ip', 'mangle'), ('ip', 'nat'), ('ip6', 'filter'), ('ip6', 'mangle'), ('ip6', 'nat')]
+21
+ip6tables
+iptables
+publication-sender

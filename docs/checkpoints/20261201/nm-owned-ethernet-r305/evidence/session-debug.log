@@ -1,0 +1,14 @@
+2026-12-05 23:35:38
+-rw------- 1 root root 37 Dec  5 23:35 fixture-password
+sha256 Fingerprint=05:40:57:47:76:A1:5B:5E:2A:B4:11:F3:10:F3:9F:15:01:BB:FD:0F:A5:5E:E3:9F:73:60:DD:00:4A:A3:91:74
++ ss -ltnp '( sport = :443 )'
++ grep -F pid=1362,
+LISTEN 0      50                 *:443             *:*    users:(("java",pid=1362,fd=146))
+++ openssl x509 -in /srv/yofc-r304/https-r305lan.pem -pubkey -noout
+++ openssl pkey -pubin -outform der
+++ openssl dgst -sha256 -binary
+++ base64 -w 0
++ pin=lqgD81PrX7E759qyrIaH8oTbjrZu6HNYRzTVE7tij4g=
++ test r305lan '!=' before
++ cmp /srv/yofc-r304/https-before.pem /srv/yofc-r304/https-r305lan.pem
+cmp: /srv/yofc-r304/https-before.pem: No such file or directory

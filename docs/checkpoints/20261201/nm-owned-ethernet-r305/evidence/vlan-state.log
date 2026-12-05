@@ -1,0 +1,8 @@
+2026-12-05 23:43:24
+kura-y304lan-connection type=802-3-ethernet vlan.parent=
+kura-eth0-connection type=802-3-ethernet vlan.parent=
+kura-eth0-connection:eth0:activated kura-y304lan-connection:y304lan:activated
+y304lan@if2      UP             6a:51:f2:37:79:ef <BROADCAST,MULTICAST,UP,LOWER_UP>  y304trunk@if2    UP             8a:ad:26:72:95:ec <BROADCAST,MULTICAST,UP,LOWER_UP> 
+active active
+observer {"schemaVersion":1,"interfaces":["y304lan"]} -> {"error": "UNSUPPORTED"}
+{'net.interfaces': 'eth0,y304lan', 'net.interface.eth0.type': 'ETHERNET', 'net.interface.y304lan.config.vlan.parent': 'y304trunk', 'net.interface.y304lan.config.vlan.id': 1304, 'net.interface.y304lan.type': 'VLAN'}

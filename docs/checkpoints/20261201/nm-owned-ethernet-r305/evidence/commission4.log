@@ -1,0 +1,24 @@
+2026-12-05 23:38:13
+/etc/machine-id: OK
+Uid:	499	499	499	499
+CapEff:	0000000000000000
+NoNewPrivs:	1
+MainPID=1362
+Id=kura.service
+ActiveState=active
+
+MainPID=923
+Id=kura-management-agent-v2.service
+ActiveState=active
+
+MainPID=2162
+Id=NetworkManager.service
+ActiveState=active
+5dccb1290c19f6058a07682360306244abd357ded502138e1a7b3cc6e775924c  /var/lib/kura-legacy-firewall/rules/iptables
+fa3d9ad49ee57ac7f28624a60a3fd9904fdea21d44a2ff4cc21717f31d5a95f7  /var/lib/kura-legacy-firewall/rules/ip6tables
+remote switch {'result': {'activeRequests': 0, 'bindingGeneration': '1', 'bound': True, 'canControl': True, 'connectionState': 'DISCONNECTED', 'enabled': True, 'endpoint': 'https://198.18.0.1:18444', 'gatewayId': 'yofc-gw-1', 'rec
+Traceback (most recent call last):
+  File "/srv/yofc-r304/native-fence-probe.py", line 26, in <module>
+    assert review.get("result", {}).get("state") == "UNMANAGED", review.get("error")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: UNSUPPORTED
