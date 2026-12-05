@@ -17,10 +17,6 @@
 20261201/cloud-stack-r185	sha256=ok	verify=ok
 20261201/cloud-stack-r283	sha256=ok	verify=ok
 20261201/cohort-rewrap-r214	sha256=ok	verify=ok
-20261201/cold-recheck-r293	sha256=n/a	verify=FAIL: t-console/docs/checkpoints/20261201/cold-recheck-r293/verify.py", line 8, in <module>
-    assert inventory[-1] == "TOTAL 190 FAILURES 0" and sum("sha256=ok" in l for l in inventory) == 190 and sum("verify=ok" in l for l in inventory) == 86
-           ~~~~~~~~~^^^^
-IndexError: list index out of range
 20261201/config-api-floor-r149	sha256=ok	verify=n/a
 20261201/console-active-tls-r194	sha256=ok	verify=ok
 20261201/console-pg-outage-r272	sha256=ok	verify=ok
@@ -192,4 +188,4 @@ IndexError: list index out of range
 20261201/wires-script-cleanup-r154	sha256=ok	verify=n/a
 20261201/wires-script-source-r151	sha256=ok	verify=n/a
 20261201/yofc-runtime-retention-r270	sha256=ok	verify=ok
-TOTAL 191 FAILURES 1
+TOTAL 190 FAILURES 0

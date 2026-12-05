@@ -9,6 +9,8 @@ if len(sys.argv) < 2:
     print("R293: 190 checkpoint directories re-read with shasum -c (all OK) and 86 verify.py cold checks (all OK)"); sys.exit(0)
 root = Path(sys.argv[1]); rows = []
 for d in sorted(p for p in root.glob('*/*') if p.is_dir()):
+    if d.resolve() == here.resolve():
+        continue  # this round's own inventory cannot contain its own digest
     sums, ver = d/'SHA256SUMS', d/'verify.py'
     sha = vr = None
     if sums.exists():
