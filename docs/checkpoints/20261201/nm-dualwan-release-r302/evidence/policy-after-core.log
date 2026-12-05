@@ -1,0 +1,18 @@
+2026-12-05 20:21:21
+	chain postrouting-kura-ipf {
+		oifname "y277wan1" meta l4proto udp ip saddr 192.0.2.10 ip daddr 203.0.113.77 masquerade
+		oifname "y277wan2" meta l4proto udp ip saddr 192.0.2.10 ip daddr 203.0.113.77 masquerade
+	chain postrouting-kura-ipf {
+		oifname "y277wan1" meta l4proto udp ip6 saddr 2001:db8:275:1::10 ip6 daddr 2001:db8:275:ff::77 xt target "MASQUERADE"
+		oifname "y277wan2" meta l4proto udp ip6 saddr 2001:db8:275:1::10 ip6 daddr 2001:db8:275:ff::77 xt target "MASQUERADE"
+ip6 nat:
+		oifname "y277wan1" meta l4proto udp ip6 saddr 2001:db8:275:1::10 ip6 daddr 2001:db8:275:ff::77 masquerade
+		oifname "y277wan2" meta l4proto udp ip6 saddr 2001:db8:275:1::10 ip6 daddr 2001:db8:275:ff::77 masquerade
+ip nat:
+		oifname "y277wan1" meta l4proto udp ip saddr 192.0.2.10 ip daddr 203.0.113.77 masquerade
+		oifname "y277wan2" meta l4proto udp ip saddr 192.0.2.10 ip daddr 203.0.113.77 masquerade
+{"wan": "wan1", "family": 4, "source": "198.51.100.1", "sourcePort": 55192, "sha256": "1dfcba8f96cd32d10393df2c9b3f1edc2d26b42d7fa9b17d9bcf0249f41b15c4", "echoed": true}
+{"family": 4, "wan": "wan1", "port": 23169, "sha256": "1dfcba8f96cd32d10393df2c9b3f1edc2d26b42d7fa9b17d9bcf0249f41b15c4", "echoVerified": true}
+{"wan": "wan1", "family": 6, "source": "2001:db8:275:2::1", "sourcePort": 48623, "sha256": "716e6a7a86a83bdaa744243d3cdedcc01f880f9ce15272f7c7703d5396f73189", "echoed": true}
+{"family": 6, "wan": "wan1", "port": 23169, "sha256": "716e6a7a86a83bdaa744243d3cdedcc01f880f9ce15272f7c7703d5396f73189", "echoVerified": true}
+{"wan": "wan2", "packets": 0}

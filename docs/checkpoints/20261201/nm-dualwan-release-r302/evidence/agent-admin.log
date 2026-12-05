@@ -1,0 +1,25 @@
+2026-12-05 20:22:32
+total 16
+drwx------ 1 root root 272 Dec  5 06:14 .
+drwxr-xr-x 1 root root 920 Dec  5 06:14 ..
+-rw------- 1 root root 698 Dec  5 06:14 initialization.json
+-rw------- 1 root root 147 Dec  5 06:14 kura-peer-current.json
+drwx------ 1 root root  72 Dec  5 06:14 kura-peers
+drwx------ 1 root root  72 Dec  5 06:14 kura-remote-switch
+-rw------- 1 root root 147 Dec  5 06:14 kura-remote-switch-current.json
+-rw------- 1 root root 147 Dec  5 06:14 material-current.json
+drwx------ 1 root root  72 Dec  5 06:14 material-grants
+dpkg-query: no packages found matching kura-management-nm-observer
+== /var/lib/kura-management-agent-admin/initialization.json
+{"continuitySha256":"1bf970e03dc27b263e64ef83d184e974504cf8b3fc3fe9036709e69d54246cfc","identity":{"binarySha256":"d858bba57513d6a268097c228f703427efb8d6882bf8a5c82c12c32944d7b05b","gid":989,"profile":"native-nonroot-v1","readerGid":988,"schemaVersion":1,"socket":"/run/kura-management-agent-runtime/
+== /var/lib/kura-management-agent-admin/kura-peer-current.json
+{"requestId":"9c9f3e84-4292-44e3-9460-19bdd50256ce","schemaVersion":1,"sha256":"d1e16cf8b931b1176243ab86f9e7bcb9b7904ef1a9d055852e009352e2cb9f17"}
+
+== /var/lib/kura-management-agent-admin/kura-remote-switch-current.json
+{"requestId":"5b49e58f-b48d-4612-b6bd-28fe7c63c1fd","schemaVersion":1,"sha256":"10c58227a11ffeb33d422d552228194aacb8718b2645ee80b4152b4a70f25e90"}
+
+== /var/lib/kura-management-agent-admin/material-current.json
+{"requestId":"da92ac39-0e88-435b-b31d-003b0626a48d","schemaVersion":1,"sha256":"d336e32589f634bcad2bcb2b983d9c75d9c3d0ed845db6a018718689d12c4bf1"}
+
+                        {check,inspect,inspect-maintenance,provision-nm-writer-root,snapshot-inventory,validate-snapshot,stage-recovery-input,recovery-input-status,recovery-main-start,recovery-main-stop,recovery-main-status,recovery-main-guarded-start,recovery-main-guarded-status,recovery-main-health,recovery-main-guarded-health,recovery-main-guarded-release,recovery-main-guarded-release-status,initialize,status,prepare-retained-removal,prepare-retained-enrolled-removal,prepare-retained-local-peer-removal,prepare-retained-postrm-recovery,prepare-retained-successor,retained-removal-status,prepare-source-update,prepare-uninstalled-core-loader-update,prepare-installed-core-loader-update,prepare-unbound-java-bridge-update,prepare-local-kura-source-update,prepare-material-kura-source-update,prepare-enrolled-material-kura-source-update,prepare-retained-business-material-kura-source-update,prepare-kura-companion-update,complete-source-update,source-update-status,complete-retained-business-source-update,retained-business-source-status,authorize-kura-peer,complete-kura-peer,kura-peer-status,authorize-enrollment-reader,complete-enrollment-reader,enrollment-reader-status,authorize-kura-remote-switch,complete-kura-remote-switch,kura-remote-switch-status,inspect-native-transport-endpoint,configure-native-transport-endpoint,complete-native-transport-endpoint,native-transport-endpoint-status,configure-configuration-write,configuration-write-status} ...
+  {check,inspect,inspect-maintenance,provision-nm-writer-root,snapshot-inventory,validate-snapshot,stage-recovery-input,recovery-input-status,recovery-main-start,recovery-main-stop,recovery-main-status,recovery-main-guarded-start,recovery-main-guarded-status,recovery-main-health,recovery-main-guarded-health,recovery-main-guarded-release,recovery-main-guarded-release-status,initialize,status,prepare-retained-removal,prepare-retained-enrolled-removal,prepare-retained-local-peer-removal,prepare-retained-postrm-recovery,prepare-retained-successor,retained-removal-status,prepare-source-update,prepare-uninstalled-core-loader-update,prepare-installed-core-loader-update,prepare-unbound-java-bridge-update,prepare-local-kura-source-update,prepare-material-kura-source-update,prepare-enrolled-material-kura-source-update,prepare-retained-business-material-kura-source-update,prepare-kura-companion-update,complete-source-update,source-update-status,complete-retained-business-source-update,retained-business-source-status,authorize-kura-peer,complete-kura-peer,kura-peer-status,authorize-enrollment-reader,complete-enrollment-reader,enrollment-reader-status,authorize-kura-remote-switch,complete-kura-remote-switch,kura-remote-switch-status,inspect-native-transport-endpoint,configure-native-transport-endpoint,complete-native-transport-endpoint,native-transport-endpoint-status,configure-configuration-write,configuration-write-status}

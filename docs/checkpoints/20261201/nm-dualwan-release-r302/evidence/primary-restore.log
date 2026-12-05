@@ -1,0 +1,10 @@
+2026-12-05 20:24:28
+wan1 state=100 (connected) after link restore uuid=b56ae650-7b02-4366-82ff-d796ec70e8c7
+  File "/srv/yofc-r277/packets.py", line 103, in check
+    subprocess.run(process('lan', 'client', label, str(port), target), check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['ip', 'netns', 'exec', 'r277-lan', 'python3', '/srv/yofc-r277/packets.py', 'client', 'r302c', '24746', 'wan1']' returned non-zero exit status 1.
+nft masquerade=2 rollbacks=0

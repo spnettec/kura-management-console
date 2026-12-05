@@ -1,0 +1,9 @@
+2026-12-05 20:16:37
+[{"dst":"203.0.113.77","from":"192.0.2.10","gateway":"198.51.100.2","dev":"y277wan1","flags":[],"cache":[],"iif":"y277lan"}]
+rc=0
+[{"dst":"2001:db8:275:ff::77","gateway":"2001:db8:275:2::2","dev":"y277wan1","metric":100,"flags":[],"iif":"y277lan","pref":"medium"}]
+rc=0
+203.0.113.77 via 198.51.100.2 dev y277wan1 
+203.0.113.77 via 198.51.100.2 dev y277wan1 proto static metric 100 
+2001:db8:275:ff::77 via 2001:db8:275:2::2 dev y277wan1 metric 100 pref medium
+y277wan1@if2     UP             d6:06:aa:05:e1:58 <BROADCAST,MULTICAST,UP,LOWER_UP> 

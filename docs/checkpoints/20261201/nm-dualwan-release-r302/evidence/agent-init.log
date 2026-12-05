@@ -1,0 +1,18 @@
+2026-12-05 20:22:38
+['continuitySha256', 'identity', 'operationId', 'remoteEnabled', 'schemaVersion', 'unitStarted']
+{'continuitySha256': '1bf970e03dc27b263e64ef83d184e974504cf8b3fc3fe9036709e69d54246cfc', 'operationId': '5ee8ba4b-c005-4623-80fa-9e30566b7a47', 'remoteEnabled': False, 'schemaVersion': 1, 'unitStarted': False}
+/var/lib/kura-management-agent-admin/kura-peers:
+9c9f3e84-4292-44e3-9460-19bdd50256ce
+
+/var/lib/kura-management-agent-admin/material-grants:
+da92ac39-0e88-435b-b31d-003b0626a48d
+usage: runtime_setup.py prepare-material-kura-source-update
+       [-h] --request-id REQUEST_ID --package PACKAGE --sha256 SHA256
+       --initialization-id INITIALIZATION_ID
+
+options:
+  -h, --help            show this help message and exit
+  --request-id REQUEST_ID
+  --package PACKAGE
+  --sha256 SHA256
+  --initialization-id INITIALIZATION_ID

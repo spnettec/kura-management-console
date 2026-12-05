@@ -1,3 +1,10 @@
+## 2026-12-05 R302 双 WAN 双栈网关同 Root 升到本版发行集（接管前置）
+
+- R277b 现场（Core `cc8b30d`、Networking `9ef768b`、agent `9f54d9e`，双 WAN、`firewall.ipv6.nat` 两族 MASQUERADE）升到 `v2026.12.0-yofc` 的 Core `a04b2f5` / Networking `729c661` / Agent `017f799`（deb SHA-256 与发行清单一致），同 Root、同配置、同快照。[R302](../20261201/nm-dualwan-release-r302/README.md)
+- 三条产品围栏按原样触发并满足：同批 `dpkg -i` 中 Core preinst 拒绝（Networking 未 settled）→ 单独装 Core 通过；Agent preinst 要求显式停原 agent；保留换版还要求停 Kura 并经 `prepare-material-kura-source-update` 维护号 → dpkg → `source-update-status` APPLIED。
+- 升级后：主用 WAN 两族回显、主用口二层撤销后两族经备用口（对端实见 wan2 地址、wan1 零包、Kura 回滚 0）、主用恢复后两族再经 wan1；真实 reboot `e1a3aa69…` 启动器基线先于链路（34 处 kura 链、两族 MASQUERADE、forwarding 1/1）、三 profile 原 UUID 激活、拒绝 0、主用两族回显通过。VM 停放，完整 5/12。
+- 夹具：探测路由只写内核（写 NM profile 会被 `NMConfigurationEnforcementHandler` 回滚）；`packets.py check` 须在根命名空间运行。下一单元：在该现场做受托接管（commissioning/stage/startup 按 `y277lan/y277wan1/y277wan2` 改写），验受托双 WAN 与 IPv6 转发分片。
+
 ## 2026-12-05 R301 受托 IPv6 WAN 与受托 IPv6 分片：writer 正式事务通过，转发受冻结策略限制
 
 - 沿 R297 受托现场（不新建 VM）：`network.nm.writer.execute` source→prepare→apply→confirm→archive，事务 `c01eaf01…` COMMITTED，`y289wan` ipv6 `disabled→manual 2001:db8:237::1/64`，v4 `198.51.100.1/24` 与 NAT 矩阵不变；回执与 `nm/nat-confirmed.json` 指向本事务。首个实机 IPv6 typed edit。[R301](../20261201/nm-owned-ipv6-r301/README.md)
@@ -42,15 +49,15 @@
 
 受托网关（R292 现场，第四次受托 boot REBOUND）经 `network.nm.writer.execute`：NAT 矩阵不符、未知接口 → `FORBIDDEN`；未审阅确认窗口、畸形地址 → `INVALID_ARGUMENT`；过期来源摘要、对未知事务 confirm/apply → `CONFLICT`。前后 NM 检查点 `ao 0`、nft 代次 3、`203.0.113.3/24`、无事务槽。VM 停放，完整 4/12。[R295](../20261201/nm-refusal-matrix-r295/README.md)
 
-## 2026-12-05 续接入口（截至 R301，完整 5/12：#2、#5、#10、#11、#12）
+## 2026-12-05 续接入口（截至 R302，完整 5/12：#2、#5、#10、#11、#12）
 
-**本日闭合**：#6 受托 IPv6 WAN（writer 事务）与受托 IPv6 分片 INPUT 路径（R301）；#12 本版签收（R300 四机复验 + 正式标签 `v2026.12.0-yofc`）；#5 完整接管链（R291 Core 修复 → R292 OrbStack 整链 → 签收）；#6 的 DHCP/DNS 受托组合与受托报文（R297，用户方案 A，kura-networking `12194cb→729c661`，冷启后约 10 s 恢复）、拒绝矩阵（R295）、受托分片与策略等价（R298）；#12 的四机终验（R294，OrbStack ×4）与全盘冷读（R293）；#3 Artemis 现代生命周期（R296）。全部已提交并推送（kura `a04b2f5`、kura-networking `729c661`、kura-management-agent `757e120`、console `2d540d08`）。
+**本日闭合**：#12 发行集在双 WAN 双栈网关同 Root 升级与跨 boot（R302，接管前置）；#6 受托 IPv6 WAN（writer 事务）与受托 IPv6 分片 INPUT 路径（R301）；#12 本版签收（R300 四机复验 + 正式标签 `v2026.12.0-yofc`）；#5 完整接管链（R291 Core 修复 → R292 OrbStack 整链 → 签收）；#6 的 DHCP/DNS 受托组合与受托报文（R297，用户方案 A，kura-networking `12194cb→729c661`，冷启后约 10 s 恢复）、拒绝矩阵（R295）、受托分片与策略等价（R298）；#12 的四机终验（R294，OrbStack ×4）与全盘冷读（R293）；#3 Artemis 现代生命周期（R296）。全部已提交并推送（kura `a04b2f5`、kura-networking `729c661`、kura-management-agent `757e120`、console `2d540d08`）。
 
 **待用户核定**：是否给已做包生命周期实证的七个 sibling（Artemis `29af8b9`、Container `f5e7571`、Cloud `6344527`、OPC UA `31c6363`、Camel `9ec44ad`、Triton `7642e95`、yofc-runtime `b48f7ea`，均等于各仓 HEAD）补打 `v2026.12.0-yofc`（当前只在四机安装集的七仓打了标签）；Agent 发布后修复 `757e120` 何时出下一版包。
 
-**无需核定可继续**：#6 多 WAN 受托组合（把 R277 双 WAN 夹具并入 R297 受托链，含 NAT 矩阵两对与切备）；#6 受托 IPv6 转发与多 WAN：从带 `firewall.ipv6.nat` 与双 WAN 的 R277b 现场重新接管（R292/R297 的 commissioning/stage/startup 脚本按接口名改写），接管后验双 WAN 主用/切备与 IPv6 分片过受托转发（R301 已证本 R297 场景的冻结策略无 v6 转发，不能在此补）；#3 其余 provider/launcher；#1 其余 provider 重包；#7 GUI 故障恢复；#8 旧实例；#9 旧防火墙 v1 原 Root。外部延期不变。
+**无需核定可继续**：#6 多 WAN 受托组合（把 R277 双 WAN 夹具并入 R297 受托链，含 NAT 矩阵两对与切备）；#6 受托 IPv6 转发与多 WAN：R277b 现场已在本版发行集上（R302），直接做受托接管（R292/R297 的 commissioning/stage/startup 脚本按 `y277lan/y277wan1/y277wan2` 改写；开机后 `relinks.sh` + `r302-fixture-routes.sh`），接管后验双 WAN 主用/切备与 IPv6 分片过受托转发（R301 已证本 R297 场景的冻结策略无 v6 转发，不能在此补）；#3 其余 provider/launcher；#1 其余 provider 重包；#7 GUI 故障恢复；#8 旧实例；#9 旧防火墙 v1 原 Root。外部延期不变。
 
-**现场**：R21 唯一运行 VM。停放：R290（退役现场）、R292（受托 COMMITTED `e4817249…`，Core `a04b2f5`）、R297（受托 COMMITTED `d5499e1f…`，Networking `729c661`；R301 后 WAN 带 IPv6 `2001:db8:237::1/64`（writer 事务 `c01eaf01…`），开机后须 relink + 重 pin resolv.conf + 补 `r297-v6` 到 `2001:db8:237::1` 路由）、R296 Artemis、R300 四机终验的 4 台 OrbStack 网关 `yofc-gw-1..4` + 中心 `yofc-r300` 容器/卷（`yofc-r294` 容器/卷保留）、Parallels 克隆 `YOFC E2E ARM64 R294 20261205`。宿主注意：企业路由覆盖 OrbStack 网段，宿主直达来宾需 `ssh <gw>@orb -L` 转发或管理员加路由；OrbStack 的 resolv.conf 每次 boot 重建软链。
+**现场**：R21 唯一运行 VM。停放：R290（退役现场）、R292（受托 COMMITTED `e4817249…`，Core `a04b2f5`）、R297（受托 COMMITTED `d5499e1f…`，Networking `729c661`；R301 后 WAN 带 IPv6 `2001:db8:237::1/64`（writer 事务 `c01eaf01…`），开机后须 relink + 重 pin resolv.conf + 补 `r297-v6` 到 `2001:db8:237::1` 路由）、R296 Artemis、R302 的 R277b（本版发行集，双 WAN 双栈，普通模式）R300 四机终验的 4 台 OrbStack 网关 `yofc-gw-1..4` + 中心 `yofc-r300` 容器/卷（`yofc-r294` 容器/卷保留）、Parallels 克隆 `YOFC E2E ARM64 R294 20261205`。宿主注意：企业路由覆盖 OrbStack 网段，宿主直达来宾需 `ssh <gw>@orb -L` 转发或管理员加路由；OrbStack 的 resolv.conf 每次 boot 重建软链。
 
 ## 2026-12-05 R294 续：当前候选四机终验通过（4/4 online + kuraAvailable）
 

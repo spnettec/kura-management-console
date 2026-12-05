@@ -1,0 +1,12 @@
+2026-12-05 20:15:29
+kura-y277lan-connection:y277lan:activated
+kura-y277wan1-connection:y277wan1:activated
+kura-y277wan2-connection:y277wan2:activated
+masq4=0 masq6=0
+1
+1
+y277lan@if2      UP             192.0.2.1/24 2001:db8:275:1::1/64 fe80::8f37:9612:f838:3a9b/64 
+y277wan1@if2     UP             198.51.100.1/27 2001:db8:275:2::1/64 fe80::6014:ceed:e55c:6905/64 
+y277wan2@if2     UP             198.51.100.65/27 2001:db8:275:3::1/64 fe80::7563:f101:368:c234/64 
+0
+agent.deb boot-before boot-before-reboot core.deb deployment.deb fixture-password gwt-before.html gwt.deb https-before.pem kura-chains-at-fixture.txt listener-after-boot-backup-wan1 listener-after-boot-backup-wan2 listener-after-boot-recovered-2-wan1 listener-after-boot-recovered-2-wan2 listener-after-boot-recovered-3-wan1 listener-after-boot-recovered-3-wan2 listener-after-boot-recovered-wan1 listener-after-boot-recovered-wan2 listener-after-boot-wan1 listener-after-boot-wan2 listener-primary-wan1 listener-primary-wan2 machine.sha256 networking.deb nft-tables-at-fixture.txt packages packets.py read-before.json request-initial.json rest-cookie-before rest-login-before.json rest-login-input rest-updated-before.json rest-update-password-input rest-xsrf-before.json rest-xsrf-header-before root route-state.sh vm-install.sh wires.deb write-before.json y277wan1.routes-pinned y277wan1.uuid y277wan2.routes-pinned y277wan2.uuid

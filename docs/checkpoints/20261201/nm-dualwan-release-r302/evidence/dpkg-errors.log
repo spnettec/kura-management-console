@@ -1,0 +1,50 @@
+2026-12-05 20:18:10
+5-Kura private encryption key is ready.
+6-Upgrading KURA: stopping the running instance; snapshots, deployment packages and keys are preserved.
+7-Cannot start or replace Kura Main: install the paired typed Networking providers. Networking package is not in a settled state
+8:dpkg: error processing archive kura_6.0.0+api2~git20261205025458.a04b2f5-1_arm64.deb (--install):
+9: new kura-core package pre-installation script subprocess returned error exit status 1
+10-postinst called with abort-upgrade: preserving the existing installation.
+11-Preparing to unpack kura-management-agent_0.1.0~r289.017f799-1_arm64.deb ...
+12-Traceback (most recent call last):
+13-  File "/var/lib/dpkg/info/kura-management-agent.prerm", line 8558, in <module>
+14-    lifecycle(SCRIPT_NAME, sys.argv[1] if len(sys.argv) > 1 else '')
+15-    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+19-    profile.stopped(V2_UNIT)
+20-    ~~~~~~~~~~~~~~~^^^^^^^^^
+21-  File "/var/lib/dpkg/info/kura-management-agent.prerm", line 2961, in stopped
+22:    raise RuntimeError('Explicitly stop the selected original agent before changing its runtime profile')
+23:RuntimeError: Explicitly stop the selected original agent before changing its runtime profile
+24:dpkg: warning: old kura-management-agent package pre-removal script subprocess returned error exit status 1
+25-dpkg: trying script from the new package instead ...
+26-dpkg: ... it looks like that went OK
+27-Traceback (most recent call last):
+28-  File "/var/lib/dpkg/tmp.ci/preinst", line 8558, in <module>
+29-    lifecycle(SCRIPT_NAME, sys.argv[1] if len(sys.argv) > 1 else '')
+30-    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+35-    profile.stopped(V2_UNIT)
+36-    ~~~~~~~~~~~~~~~^^^^^^^^^
+37-  File "/var/lib/dpkg/tmp.ci/preinst", line 2961, in stopped
+38:    raise RuntimeError('Explicitly stop the selected original agent before changing its runtime profile')
+39:RuntimeError: Explicitly stop the selected original agent before changing its runtime profile
+40:dpkg: error processing archive kura-management-agent_0.1.0~r289.017f799-1_arm64.deb (--install):
+41: new kura-management-agent package pre-installation script subprocess returned error exit status 1
+42-Setting up kura-networking (3.0.0~git20261205102111.729c661-297) ...
+43-Installing Kura networking...
+44-Configuring Kura networking...
+45-Kura networking installation completed.
+46:Errors were encountered while processing:
+47- kura_6.0.0+api2~git20261205025458.a04b2f5-1_arm64.deb
+48- kura-management-agent_0.1.0~r289.017f799-1_arm64.deb
+----
+○ kura.service - Kura
+     Loaded: loaded (/usr/lib/systemd/system/kura.service; enabled; preset: enabled)
+    Drop-In: /usr/lib/systemd/system/kura.service.d
+             └─kura-networking.conf
+             /run/systemd/system/service.d
+             └─zzz-lxc-service.conf
+     Active: inactive (dead) since Sat 2026-12-05 20:17:18 CST; 52s ago
+   Duration: 2min 25.692s
++++-=====================-======================================-============-=================================================
+ii  kura-core             6.0.0+api2~git20261204215931.cc8b30d-1 arm64        Open-source IoT edge framework based on Java/OSGi
+ii  kura-management-agent 0.1.0~r275.9f54d9e-1                   arm64        Independent YOFC Rust gateway management agent

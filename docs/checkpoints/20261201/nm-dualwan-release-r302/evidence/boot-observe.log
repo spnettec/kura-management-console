@@ -1,0 +1,16 @@
+2026-12-05 20:25:31
+boot e1a3aa69-6a08-461c-9dd2-162180ad3266
+Root 1048743:257
+pinned 1048743:257
+kura links present: 0
+MainPID=1217 Result=success 
+Id=kura.service ActiveState=active  MainPID=1225 Result=success 
+Id=kura-management-agent-v2.service ActiveState=active  MainPID=436 Result=success 
+Id=NetworkManager.service ActiveState=active  MainPID=0 Result=success 
+Id=firewall.service ActiveState=inactive
+Dec 05 20:25:01 yofc-nm-vm-boot-fresh-r277b-20261205 firewall[185]: 1 1
+Dec 05 20:25:01 yofc-nm-vm-boot-fresh-r277b-20261205 systemd[1]: Finished firewall.service - Firewall configuration.
+Dec 05 20:25:02 yofc-nm-vm-boot-fresh-r277b-20261205 python3[821]: Kura su PAM policy check-installed accepted.
+Dec 05 20:25:02 yofc-nm-vm-boot-fresh-r277b-20261205 sh[901]: [gen_config_ini] duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+ownership refusals this boot: 0
+kura chains: 34 masquerade=2 forwarding=1/1

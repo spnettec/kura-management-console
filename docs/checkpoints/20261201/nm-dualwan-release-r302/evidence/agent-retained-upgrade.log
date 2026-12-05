@@ -1,0 +1,17 @@
+2026-12-05 20:23:16
+upgrade 0.1.0~r275.9f54d9e-1 -> 0.1.0~r289.017f799-1
+kura stopped for the retained Agent upgrade (same Root)
+package sha256 8810f8721669bab6e3703280d4a7ddc199a170aedaa3de8457d558ecde46350a
+kura Main before 0
+Original initialization 5ee8ba4b-c005-4623-80fa-9e30566b7a47, maintenance 2ef4bb85-8b06-4bb9-ad8a-52223b45f6a4, approved version 0.1.0~r289.017f799-1
+Maintenance prepared 2ef4bb85-8b06-4bb9-ad8a-52223b45f6a4
+dpkg rc=0
+Preparing to unpack ./agent.deb ...
+Unpacking kura-management-agent (0.1.0~r289.017f799-1) over (0.1.0~r275.9f54d9e-1) ...
+Setting up kura-management-agent (0.1.0~r289.017f799-1) ...
+Original native source pair published; state and initialization retained, units remain stopped.
+Maintenance APPLIED unitStarted False
+installed kura-management-agent 0.1.0~r289.017f799-1
+agent active pid 8995 sockets active,active
+kura restarted after the Agent upgrade: gwt https 302 Main 9465 state active audit=0
+b31547e4bfdd65b138369223a098a396b68f787cda15ff77fa5f871ea76936de  /usr/bin/yofc-

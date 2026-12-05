@@ -1,0 +1,13 @@
+2026-12-05 20:23:50
+versions: kura-core=6.0.0+api2~git20261205025458.a04b2f5-1 kura-deployment=2.0.0+api2~git20261203142658.a893fa5-1 kura-management-agent=0.1.0~r289.017f799-1 kura-management-ui=3.0.0+api2~git20261203075433.e03c807-1 kura-networking=3.0.0~git20261205102111.729c661-297 kura-wires=3.0.0+api2~git20261202191014.36b6aff-1 
+services: active active active  nft masquerade=2 forwarding=1/1
+kura-y277lan-connection:y277lan:activated
+kura-y277wan1-connection:y277wan1:activated
+kura-y277wan2-connection:y277wan2:activated
+{"family": 4, "route": {"cache": [], "dev": "y277wan1", "dst": "203.0.113.77", "flags": [], "from": "192.0.2.10", "gateway": "198.51.100.2", "iif": "y277lan"}}
+{"family": 6, "route": {"dev": "y277wan1", "dst": "2001:db8:275:ff::77", "flags": [], "gateway": "2001:db8:275:2::2", "iif": "y277lan", "metric": 100, "pref": "medium"}}
+{"wan": "wan1", "family": 4, "source": "198.51.100.1", "sourcePort": 57353, "sha256": "6d0621789df9d98f20e8262264ca42d7ce46d87cecf1c3bf51fbf1be405d5d5c", "echoed": true}
+{"family": 4, "wan": "wan1", "port": 22478, "sha256": "6d0621789df9d98f20e8262264ca42d7ce46d87cecf1c3bf51fbf1be405d5d5c", "echoVerified": true}
+{"wan": "wan1", "family": 6, "source": "2001:db8:275:2::1", "sourcePort": 39725, "sha256": "fd3309e230beafac293cb890ee3b990a958276eb52cbaa8b865e7b31c515c702", "echoed": true}
+{"family": 6, "wan": "wan1", "port": 22478, "sha256": "fd3309e230beafac293cb890ee3b990a958276eb52cbaa8b865e7b31c515c702", "echoVerified": true}
+{"wan": "wan2", "packets": 0}

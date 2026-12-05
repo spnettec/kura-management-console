@@ -1,0 +1,17 @@
+2026-12-05 20:24:03
+primary withdrawn: 20 (unavailable)
+203.0.113.77 from 192.0.2.10 via 198.51.100.66 dev y277wan2 
+2001:db8:275:ff::77 via 2001:db8:275:3::2 dev y277wan2 metric 100 iif y277lan pref medium
+203.0.113.77 via 198.51.100.66 dev y277wan2 src 198.51.100.65 uid 0 
+2001:db8:275:ff::77 via 2001:db8:275:3::2 dev y277wan2 src 2001:db8:275:3::1 metric 100 pref medium
+       0        0 MASQUERADE  udp  --  *      y277wan1  192.0.2.10           203.0.113.77        
+       0        0 MASQUERADE  udp  --  *      y277wan2  192.0.2.10           203.0.113.77        
+       0        0 MASQUERADE  udp  --  *      y277wan1  2001:db8:275:1::10   2001:db8:275:ff::77 
+{"family": 4, "route": {"cache": [], "dev": "y277wan2", "dst": "203.0.113.77", "flags": [], "from": "192.0.2.10", "gateway": "198.51.100.66", "iif": "y277lan"}}
+{"family": 6, "route": {"dev": "y277wan2", "dst": "2001:db8:275:ff::77", "flags": [], "gateway": "2001:db8:275:3::2", "iif": "y277lan", "metric": 100, "pref": "medium"}}
+{"family": 4, "wan": "wan2", "port": 21959, "sha256": "9311524c26bbdf6379b4c131831147ba9f0ca693f4312beda047db0101a7e3f8", "echoVerified": true}
+{"wan": "wan2", "family": 4, "source": "198.51.100.65", "sourcePort": 57016, "sha256": "9311524c26bbdf6379b4c131831147ba9f0ca693f4312beda047db0101a7e3f8", "echoed": true}
+{"wan": "wan2", "family": 6, "source": "2001:db8:275:3::1", "sourcePort": 59484, "sha256": "8b2fe7fa9529235e704f54ff8b0707b5bbe862f11ecd92ed19d31c40fa9391c0", "echoed": true}
+{"family": 6, "wan": "wan2", "port": 21959, "sha256": "8b2fe7fa9529235e704f54ff8b0707b5bbe862f11ecd92ed19d31c40fa9391c0", "echoVerified": true}
+{"wan": "wan1", "packets": 0}
+rollbacks=0

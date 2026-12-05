@@ -1,0 +1,12 @@
+2026-12-05 20:16:31
+203.0.113.77 from 192.0.2.10 via 198.51.100.2 dev y277wan1 
+dev y277wan1
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['ip', '-j', 'route', 'get', '203.0.113.77', 'from', '192.0.2.10', 'iif', 'y277lan']' returned non-zero exit status 1.
+rollbacks=0
