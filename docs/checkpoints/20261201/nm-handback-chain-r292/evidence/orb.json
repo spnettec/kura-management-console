@@ -1,0 +1,27 @@
+{
+  "id": "01M922A5RRVJ41CP77DSQ2JN1T",
+  "name": "yofc-nm-handback-r292-20261205",
+  "image": {
+    "distro": "debian",
+    "version": "trixie",
+    "arch": "arm64",
+    "variant": "default"
+  },
+  "config": {
+    "isolated": true,
+    "forward_ssh_agent": false,
+    "isolate_network": false,
+    "default_username": "heyoulin",
+    "http_port": 0,
+    "https_port": 0,
+    "memory_limit_mib": 3072,
+    "cpu_limit": 2
+  },
+  "os_release": {
+    "name": "Debian GNU/Linux",
+    "version_id": "13",
+    "pretty_name": "Debian GNU/Linux 13 (trixie)"
+  },
+  "builtin": false,
+  "state": "running"
+}

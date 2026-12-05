@@ -1,3 +1,15 @@
+## 2026-12-05 R292 OrbStack 来宾：受托 → 交还 → 跨 boot → 普通恢复 → 再接管整链闭合
+
+- 通过（4 次真实 boot，Core `a04b2f5` + Networking `9ef768b` + Agent `017f799`）：首装与受托接管 COMMITTED `d589fb77…`；未准备开机被门禁正确拒绝；准备后受托冷启 REBOUND、Main 合法、拒绝 0；受托改址 COMMITTED、停机 NAT 源、退役、逆向、**Core 发布评审/发布通过**（单字段快照）；交还释放 `NM_HANDBACK_RELEASED`；真实 reboot 后门禁 `HANDBACK_RELEASED`、普通 Main 合法恢复且发布地址生效；原代归档、新号 `e4817249…` 再接管 COMMITTED。
+- 新登记（供 #5/#6 核定）：受托 writer 已下发 NAT 而提供者尚未发布时，同 boot 重启 Kura 被门禁拒绝（`imported current native source changed`）——围栏语义，交还/重启可继续。
+- 仍留：受托冷启后受管 DHCP 不恢复（R290）；产品未在接管时启用开机 companion 单元（R290）；`runtime_identity.rs` 的旧 drop-in 摘要（Networking 移除豁免分支，R291）。完整 3/12。[R292](../20261201/nm-handback-chain-r292/README.md)
+
+## 2026-12-05 R291 交还发布评审 `UNMANAGED_CORE` 根因与 Core 修复
+
+- 根因：kura-networking `9ef768b` 改了 `kura.service.d/kura-networking.conf`（`dd9d53c2…`），Core `kura_key_store`/`kura_reboot_broker` 仍钉旧摘要 `06589b8d…`，停机 Core 检查（交还发布评审、generation 启动/恢复）与重启代理配对在已发行组合上必拒。
+- 修复：kura `a04b2f5`（两处接受两份已审阅模板，新增回归；定向测试 OK，全量 discover 与基线相同），正式 ARM64 包 `563cf2f1…`。
+- 核定：交还挂起期间 Core 升级被 Agent 启动档案绑定拒绝（`retained startup input changed during publication`，围栏）；因本缺陷已退役且 Core ≤ `265e788` 的网关无原位续接路径——R290 VM 停放保留。更正 R290 续的 `RECOVERY_INPUT_REFUSED` 为调试补丁副产物。完整 3/12。[R291](../20261201/nm-handback-dropin-r291/README.md)
+
 ## 2026-12-05 R290 续：交还链到 Core 发布评审阻断（UNMANAGED_CORE）
 
 - 通过：受托 writer 改址 COMMITTED（矩阵号 284893f1…）、stopped NAT 源 REVIEWED/OBSERVED、RETIRED → RETIRED_INVERSE_APPLIED → RETIRED_HANDBACK_SOURCE_VERIFIED。

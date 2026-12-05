@@ -1,0 +1,44 @@
+exit 1
+
+Traceback (most recent call last):
+  File "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/kura_key_generation.py", line 112, in unit
+    self.manager.store.check_networking_dropin(self.manager.store.path(path))
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/kura_key_store.py", line 483, in check_networking_dropin
+    require(hashlib.sha256(raw).hexdigest() == NETWORKING_DEPENDENCIES_SHA,
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            "Unexpected Networking drop-in for published credentials")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/kura_key_store.py", line 204, in require
+    raise Refused(message + "; existing Kura data and keys must be preserved")
+kura_key_store.Refused: Unexpected Networking drop-in for published credentials; existing Kura data and keys must be preserved
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<string>", line 6, in <module>
+    sys.stdout.buffer.write(k.encode(k.recovery_input(['nm-handback', 'review', 'rec-16430bbc-bae4-41d7-87a7-78283f85eab6', '126d233b-cde8-4abe-8052-5cadbba026c1', '284893f1-3c86-4015-85d7-77ea39776a5e'])) + b'\n')
+                                     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/eclipse/kura/bin/kura_key_service.py", line 2293, in recovery_input
+    return namespace['command'](Manager(), lifecycle, args)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/kura_recovery_input.py", line 324, in command
+    return handback(recovery, arguments[1], arguments[2:])
+  File "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/kura_nm_handback.py", line 324, in command
+    return Handback(recovery, parent, matrix, restore).run(action, approval[0] if approval else None)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/kura_nm_handback.py", line 218, in run
+    return self.locked(action, expected, fd, token, proof, component, cohort)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/kura_nm_handback.py", line 235, in locked
+    ctl.ensure_stopped(component, plan['ringSha256'] is not None)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/kura_recovery_main_command.py", line 116, in ensure_stopped
+    component.stopped(generation_mode=generation, uid=self.core.pw_uid)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/kura_key_generation.py", line 308, in stopped
+    unit = self.unit(generation_mode=generation_mode, recovery=recovery)
+  File "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/kura_key_generation.py", line 114, in unit
+    raise Failure('UNMANAGED_CORE') from error
+kura_key_service.Failure: UNMANAGED_CORE
+

@@ -1,0 +1,15 @@
+Result=exec-condition ExecMainStatus=0 
+Id=kura.service ActiveState=inactive  Result=success ExecMainStatus=0 
+Id=kura-management-nm-firewall-boot.service ActiveState=active  Result=success 
+Id=kura-management-nm-core-boot.socket ActiveState=active
+Dec 05 10:39:18 yofc-nm-btrfs-lock-r289-20261205 systemd[1]: Starting kura-management-nm-firewall-boot.service - Restore the original commissioned Kura NetworkManager firewall...
+Dec 05 10:39:20 yofc-nm-btrfs-lock-r289-20261205 yofc-management-agent[263]: {"issuedSha256":"1b8c0242b315c8b0ab0fb784d28e499dc3bf62b0c2f73c6e153bd09b56bb1220","operationId":"126d233b-cde8-4abe-8052-5cadbba026c1","physicalEpoch":{"bootId":"efdadffb-055b-49c1-8
+Dec 05 10:39:20 yofc-nm-btrfs-lock-r289-20261205 systemd[1]: Finished kura-management-nm-firewall-boot.service - Restore the original commissioned Kura NetworkManager firewall.
+Dec 05 10:39:21 yofc-nm-btrfs-lock-r289-20261205 yofc-management-agent[477]: Error: FORBIDDEN: native ownership retired; query the original retirement
+Dec 05 10:39:21 yofc-nm-btrfs-lock-r289-20261205 setpriv[390]: Error: CONFLICT: missing or incomplete Core boot observation
+Dec 05 10:39:21 yofc-nm-btrfs-lock-r289-20261205 setpriv[307]: Core native NM startup refused: Command '['/usr/bin/setpriv', '--regid=kura-management', '--clear-groups', '--bounding-set=-all', '--inh-caps=-all', '--ambient-caps=-all', '--no-new-privs', PosixPa
+Dec 05 10:39:21 yofc-nm-btrfs-lock-r289-20261205 systemd[1]: kura.service: Skipped due to 'exec-condition'.
+Dec 05 10:39:21 yofc-nm-btrfs-lock-r289-20261205 systemd[1]: Condition check resulted in kura.service - Kura being skipped.
+/etc/kura/firewall-owner-agent
+/etc/kura/network-owner-agent
+{"networkManager":"ABSENT","nmOwnership":"UNVERIFIED"}

@@ -1,0 +1,10 @@
+# 摘自 VM 内 `journalctl -u kura.service` 与 `journalctl --since 11:09:05 --until 11:09:15` 的现场读回（2026-12-05 11:11 CST，会话内），对应 exit-codes 的 kura-restart-nat（https=000）。
+Dec 05 11:08:59 yofc-nm-handback-r292-20261205 systemd[1]: Stopping kura.service - Kura...
+Dec 05 11:09:01 yofc-nm-handback-r292-20261205 systemd[1]: Stopped kura.service - Kura.
+Dec 05 11:09:09 yofc-nm-handback-r292-20261205 systemd[1]: Starting kura.service - Kura...
+Dec 05 11:09:09 yofc-nm-handback-r292-20261205 systemd[1]: Starting kura-management-nm-core-boot@1-4019-0.service - Verify the original commissioned firewall for Kura startup (PID 4019/UID 0)...
+Dec 05 11:09:10 yofc-nm-handback-r292-20261205 yofc-management-agent[4025]: Error: CONFLICT: imported current native source changed
+Dec 05 11:09:10 yofc-nm-handback-r292-20261205 systemd[1]: kura-management-nm-core-boot@1-4019-0.service: Main process exited, code=exited, status=1/FAILURE
+Dec 05 11:09:10 yofc-nm-handback-r292-20261205 setpriv[4019]: Error: CONFLICT: missing or incomplete Core boot observation
+Dec 05 11:09:10 yofc-nm-handback-r292-20261205 setpriv[4017]: Core native NM startup refused: Command '['/usr/bin/setpriv', '--regid=kura-management', '--clear-groups', '--bounding-set=-all', '--inh-caps=-all', '--ambient-caps=-all', '--no-new-privs', PosixPath('/usr/bin/yofc-management-agent'), 'native-nm-firewall-boot', 'check-core']' returned non-zero exit status 1.
+Dec 05 11:09:10 yofc-nm-handback-r292-20261205 systemd[1]: kura.service: Skipped due to 'exec-condition'.

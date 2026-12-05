@@ -1,0 +1,31 @@
+kura Main before the ordinary check: 1233 (boot 899e53e6-42c4-44b9-825a-bdf3e3e3efc6, started Sat 2026-12-05 11:14:43 CST)
+203.0.113.3/24
+Error: No such file or directory
+list table inet yofc_nm
+                ^^^^^^^
+table ip nat {
+	chain postrouting-kura {
+		counter# Warning: table ip nat is managed by iptables-nft, do not touch!
+ packets 25 bytes 1475 jump postrouting-kura-ipf
+		counter packets 25 bytes 1475 jump postrouting-kura-pf
+		oifname "y289wan" masquerade
+		return
+	}
+}
+Ordinary Main 1233 HTTPS 302
+LISTEN 0      50     *:443 *:* users:(("java",pid=1233,fd=146))
+2026-12-05T11:02:10,388 [] INFO  o.e.k.n.NMDbusConnector - Applying configuration using NetworkManager Dbus connector
+2026-12-05T11:02:45,920 [] INFO  o.e.k.n.NMDbusConnector - Applying configuration using NetworkManager Dbus connector
+2026-12-05T11:02:47,970 [] INFO  o.e.k.n.NMDbusConnector - Applying configuration using NetworkManager Dbus connector
+2026-12-05T11:14:51,497 [] INFO  o.e.k.n.NMDbusConnector - Applying configuration using NetworkManager Dbus connector
+MainPID=1233
+ActiveState=active
+InvocationID=15ddfe94263346758e280bc80894fd7e
+
+MainPID=446
+ActiveState=active
+InvocationID=0ed1c886b40545a1a10781efd324d515
+
+MainPID=1225
+ActiveState=active
+InvocationID=88935953ee09453ebf1b12aad292c47c

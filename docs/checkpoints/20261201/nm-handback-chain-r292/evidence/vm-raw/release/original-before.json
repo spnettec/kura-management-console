@@ -1,0 +1,172 @@
+{
+  "review": {
+    "kernelEffect": false,
+    "matrixOperationId": "9273b71d-57a8-4fc7-92e7-f72ad9471c1e",
+    "operationId": "d589fb77-fb82-4be3-8ff8-06f9688eed60",
+    "ownerGrant": false,
+    "physicalEpoch": {
+      "bootId": "ce6ac663-e012-4823-8d36-27b58ec9e4f4",
+      "namespaceDevice": 5,
+      "namespaceInode": 4026533404
+    },
+    "publicationReceiptSha256": "d4ddc27032e636713bfb9a598b9909078886441a6e2755f9e57daa2f14d98d37",
+    "restoreId": "rec-dcdd06db-c674-4781-87e0-97eea139b531",
+    "retirementSha256": "522b1d4954329173e962350cf5f62a68a3889e4659853bbcee97619c5b1eb701",
+    "schemaVersion": 1,
+    "snapshotId": "1796440393819",
+    "snapshotSha256": "d151750c3cacc240ac97db251e2f234ea97b6a71fbf7089b0a3f84fd1a9070b5",
+    "sourceProofSha256": "21c3a76281747c5650b6b8f79e1bc6f2491aa247b7a3bf2057573084fd1c9809",
+    "startupFiles": {
+      "ordinaryArguments": {
+        "copyFrom": "/etc/kura-startup/.nm-owner.jvm.args.nm-before-d589fb77-fb82-4be3-8ff8-06f9688eed60",
+        "image": {
+          "ctime": 1796439913,
+          "ctimeNanos": 149707829,
+          "device": 1048750,
+          "inode": 30463,
+          "metadata": {
+            "gid": 0,
+            "mode": 420,
+            "uid": 0
+          },
+          "sha256": "05ebb49aaeaa6906294d629f0f9ac53c02e45da3737f38a908586623853d4642",
+          "size": 166
+        },
+        "parent": {
+          "device": 1048750,
+          "inode": 30461,
+          "path": "/etc/kura-startup"
+        },
+        "path": "/etc/kura-startup/nm-owner.jvm.args"
+      },
+      "retainedAgentFiles": [
+        {
+          "image": {
+            "ctime": 1796439913,
+            "ctimeNanos": 210708103,
+            "device": 1048750,
+            "inode": 30828,
+            "metadata": {
+              "gid": 0,
+              "mode": 420,
+              "uid": 0
+            },
+            "sha256": "4874d6120f313d6ea2a717cb1f158061b9cfdcbb90786471743cb7260680fb06",
+            "size": 454
+          },
+          "parent": {
+            "device": 1048750,
+            "inode": 30461,
+            "path": "/etc/kura-startup"
+          },
+          "path": "/etc/kura-startup/nm-owner.jvm.args",
+          "retainAs": "/etc/kura-startup/.nm-owner.jvm.args.nm-released-d589fb77-fb82-4be3-8ff8-06f9688eed60"
+        },
+        {
+          "image": {
+            "ctime": 1796439821,
+            "ctimeNanos": 27175903,
+            "device": 1048750,
+            "inode": 30779,
+            "metadata": {
+              "gid": 989,
+              "mode": 384,
+              "uid": 0
+            },
+            "sha256": "8bfd07611de1076d2f7173d6c1ae4c424dc2dad32d2ad6fa16729dd73c251312",
+            "size": 152
+          },
+          "parent": {
+            "device": 1048750,
+            "inode": 22159,
+            "path": "/etc/kura"
+          },
+          "path": "/etc/kura/network-owner-agent",
+          "retainAs": "/etc/kura/.network-owner-agent.nm-released-d589fb77-fb82-4be3-8ff8-06f9688eed60"
+        },
+        {
+          "image": {
+            "ctime": 1796439821,
+            "ctimeNanos": 24175880,
+            "device": 1048750,
+            "inode": 30778,
+            "metadata": {
+              "gid": 989,
+              "mode": 384,
+              "uid": 0
+            },
+            "sha256": "6268674d3bd62d76ab0e25a6fc38b98e58787e421b7b239a8500c52d288e9c61",
+            "size": 184
+          },
+          "parent": {
+            "device": 1048750,
+            "inode": 22159,
+            "path": "/etc/kura"
+          },
+          "path": "/etc/kura/firewall-owner-agent",
+          "retainAs": "/etc/kura/.firewall-owner-agent.nm-released-d589fb77-fb82-4be3-8ff8-06f9688eed60"
+        },
+        {
+          "image": {
+            "ctime": 1796439913,
+            "ctimeNanos": 314708568,
+            "device": 1048750,
+            "inode": 30831,
+            "metadata": {
+              "gid": 989,
+              "mode": 384,
+              "uid": 0
+            },
+            "sha256": "8bfd07611de1076d2f7173d6c1ae4c424dc2dad32d2ad6fa16729dd73c251312",
+            "size": 152
+          },
+          "parent": {
+            "device": 1048750,
+            "inode": 22326,
+            "path": "/opt/eclipse/kura/framework"
+          },
+          "path": "/opt/eclipse/kura/framework/network-owner-agent",
+          "retainAs": "/opt/eclipse/kura/framework/.network-owner-agent.nm-released-d589fb77-fb82-4be3-8ff8-06f9688eed60"
+        },
+        {
+          "image": {
+            "ctime": 1796439913,
+            "ctimeNanos": 377708850,
+            "device": 1048750,
+            "inode": 30833,
+            "metadata": {
+              "gid": 989,
+              "mode": 384,
+              "uid": 0
+            },
+            "sha256": "8bfd07611de1076d2f7173d6c1ae4c424dc2dad32d2ad6fa16729dd73c251312",
+            "size": 152
+          },
+          "parent": {
+            "device": 1048750,
+            "inode": 22326,
+            "path": "/opt/eclipse/kura/framework"
+          },
+          "path": "/opt/eclipse/kura/framework/firewall-owner-agent",
+          "retainAs": "/opt/eclipse/kura/framework/.firewall-owner-agent.nm-released-d589fb77-fb82-4be3-8ff8-06f9688eed60"
+        }
+      ],
+      "sourceProfileSha256": "3c2f5435dd357c66a7b76adafb6b94af6e09b5cc2e70bf26a81aa8fe9837ef65",
+      "startupIntentSha256": "02b9cb3d1cce2c5883b027cbdf2f02155c6c4335f2020d640319d55d63937e1c",
+      "startupReceiptSha256": "f92b1bcb62661019d16750889dd10c7be6c5b93809667389bed3d551203db864",
+      "unit": "kura.service"
+    },
+    "state": "NM_HANDBACK_RELEASE_REVIEWED",
+    "systemRoot": {
+      "device": "1048750",
+      "inode": "257"
+    },
+    "writerRoot": {
+      "device": 1048750,
+      "inode": 30756
+    }
+  },
+  "reviewSha256": "7afce5f844a7eb2104f0460e3e78a8f51da1be2a532c6ebf81c4cb2cb16523f9",
+  "schemaVersion": 1,
+  "state": "NM_HANDBACK_RELEASE_PREPARED"
+}

@@ -1,0 +1,43 @@
+boot before ce6ac663-e012-4823-8d36-27b58ec9e4f4 now ce6ac663-e012-4823-8d36-27b58ec9e4f4
+same-root
+MainPID=0 Result=success ExecMainStatus=0 
+Id=kura-management-nm-firewall-boot.service ActiveState=active SubState=exited  Result=success 
+Id=kura-management-nm-core-boot.socket ActiveState=active SubState=listening  MainPID=278 Result=success ExecMainStatus=0 
+Id=NetworkManager.service ActiveState=active SubState=running  MainPID=756 Result=success ExecMainStatus=0 
+Id=kura-management-agent-v2.service ActiveState=active SubState=running  MainPID=1098 Result=success ExecMainStatus=0 
+Id=kura.service ActiveState=active SubState=running
+Dec 05 11:07:08 yofc-nm-handback-r292-20261205 firewall[189]: Agent owns the firewall; preserving rules and legacy backups
+Dec 05 11:07:08 yofc-nm-handback-r292-20261205 systemd[1]: Finished firewall.service - Firewall configuration.
+Dec 05 11:07:09 yofc-nm-handback-r292-20261205 yofc-management-agent[262]: {"bootId":"ce6ac663-e012-4823-8d36-27b58ec9e4f4","bootReceiptSha256":"c50abdf7b81ce1c18314068f539920a6311b55d48d4ff478f15a0921263306de","revision":1,"sourceDigest":"f5435e05c7f34a07388e
+Dec 05 11:07:09 yofc-nm-handback-r292-20261205 systemd[1]: Finished kura-management-nm-firewall-boot.service - Restore the original commissioned Kura NetworkManager firewall.
+Dec 05 11:07:10 yofc-nm-handback-r292-20261205 setpriv[388]: {"bootId":"ce6ac663-e012-4823-8d36-27b58ec9e4f4","state":"REBOUND"}
+Dec 05 11:07:10 yofc-nm-handback-r292-20261205 python3[740]: Kura su PAM policy check-installed accepted.
+Dec 05 11:07:11 yofc-nm-handback-r292-20261205 sh[796]: [gen_config_ini] duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+Dec 05 11:08:08 yofc-nm-handback-r292-20261205 systemd[1]: /usr/lib/systemd/system/kura.service:41: PIDFile= references a path below legacy directory /var/run/, updating /var/run/kura.pid → /run/kura.pid; please update the unit file accordingly.
+Dec 05 11:08:16 yofc-nm-handback-r292-20261205 systemd[1]: /usr/lib/systemd/system/kura.service:41: PIDFile= references a path below legacy directory /var/run/, updating /var/run/kura.pid → /run/kura.pid; please update the unit file accordingly.
+Dec 05 11:08:24 yofc-nm-handback-r292-20261205 systemd[1]: /usr/lib/systemd/system/kura.service:41: PIDFile= references a path below legacy directory /var/run/, updating /var/run/kura.pid → /run/kura.pid; please update the unit file accordingly.
+refused=0 handover-refused=0
+table ip filter
+table ip nat
+table ip mangle
+table ip6 filter
+table ip6 nat
+table ip6 mangle
+iptables v1.8.11 (nf_tables): table `filter' is incompatible, use 'nft' tool.
+0
+iptables v1.8.11 (nf_tables): table `nat' is incompatible, use 'nft' tool.0
+
+1
+/var/lib/kura-management-nm-writer/firewall/:
+boot-restore
+confirmed.json
+imported-confirmed.json
+networking-baseline
+
+/var/lib/kura-management-nm-writer/firewall/boot-restore:
+ce6ac663-e012-4823-8d36-27b58ec9e4f4.rebind.json
+ce6ac663-e012-4823-8d36-27b58ec9e4f4.receipt.json
+kura-y289vlan-connection:y289vlan:activated
+kura-y289edit-connection:y289edit:activated
+kura-y289lan4-connection:y289lan4:activated
+kura-y289wan-connection:y289wan:activated

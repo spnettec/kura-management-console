@@ -1,0 +1,23 @@
+exit 1
+
+Traceback (most recent call last):
+  File "<string>", line 6, in <module>
+    sys.stdout.buffer.write(k.encode(k.recovery_input(['nm-handback', 'review', 'rec-16430bbc-bae4-41d7-87a7-78283f85eab6', '126d233b-cde8-4abe-8052-5cadbba026c1', '284893f1-3c86-4015-85d7-77ea39776a5e'])) + b'\n')
+                                     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/eclipse/kura/bin/kura_key_service.py", line 2293, in recovery_input
+    return namespace['command'](Manager(), lifecycle, args)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/kura_recovery_input.py", line 324, in command
+    return handback(recovery, arguments[1], arguments[2:])
+  File "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/kura_nm_handback.py", line 324, in command
+    return Handback(recovery, parent, matrix, restore).run(action, approval[0] if approval else None)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/kura_nm_handback.py", line 211, in run
+    proof = self.source(fd, token)
+  File "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/kura_nm_handback.py", line 158, in source
+    require(result.returncode == 0 and len(result.stdout) <= 8192, 'NM_HANDBACK_SOURCE_REFUSED')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/eclipse/kura/bin/kura_key_service.py", line 66, in require
+    raise Failure(reason)
+kura_key_service.Failure: NM_HANDBACK_SOURCE_REFUSED
+

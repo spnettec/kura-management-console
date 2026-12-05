@@ -1,0 +1,84 @@
+core-r291.deb: OK
+upgrade-order-ok
+audit-clean-before
+pre: kura 0,inactive firewall-boot active agent active
+c83e91c0e30f9664916f1b70e84d1dab752ed3fabd1ccb0be6b940e14ba7da80  HK_6.0.0-SNAPSHOT_linux/bin/kura_key_store.py
+73895855d247b74b43d68aa32c2b4ef3ac6a25f586de9e31f33687e1ee1caabb  HK_6.0.0-SNAPSHOT_linux/bin/kura_reboot_broker.py
+9a01df9a266ae47e6016717f01a4e21e3e9c4f15d8a6bbaae8c90f602371ba78  HK/libexec/key-backup/manifest.json
+    kura-networking 3.0.0~git20261204214306.9ef768b-275 installed
+    kura-opcua not-installed 
+    kura-position not-installed 
+    kura-triton not-installed 
+    kura-wires 3.0.0+api2~git20261202191014.36b6aff-1 installed
+
+Kura encryption key is provisioned privately; existing encrypted data was not reencrypted.
+CONFIGURED upgrade /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+audit-clean-after
+kura-core installed 6.0.0+api2~git20261205025458.a04b2f5-1
+post: kura 0,inactive firewall-boot active agent active writer active observer active
+9694b3d8f5dfb76b169a44e522151ed8b1bca11ed75761fbf4a9c9ece12ce82a  HK_6.0.0-SNAPSHOT_linux/bin/kura_key_store.py
+49d1ec9b4253939252593d254def0b94545d399ece5fb24e172275aadb9b8452  HK_6.0.0-SNAPSHOT_linux/bin/kura_reboot_broker.py
+ec3b7990e86691876bdfb2266a990385b49d1f9be0a027697ac59251a350554e  HK/libexec/key-backup/manifest.json
+/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/kura_key_store.py:1
+/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/kura_reboot_broker.py:1
+/etc/kura/:
+total 40
+drwx------ 1 root root             692 Dec  5 10:56 .
+drwxr-xr-x 1 root root            2976 Dec  5 10:56 ..
+-rw-r--r-- 1 root root             105 Dec  5 09:25 clock-broker-account-intent.json
+-rw-r--r-- 1 root root             103 Dec  5 09:25 clock-broker-account.json
+-rw-r--r-- 1 root root              87 Dec  5 09:25 clock-broker-group-issued.json
+-rw-r--r-- 1 root root              73 Dec  5 09:25 clock-broker-group-result.json
+-rw-r--r-- 1 root root              86 Dec  5 09:25 clock-broker-user-issued.json
+drwx------ 1 root root             100 Dec  5 09:25 credentials
+drwxr-xr-x 1 root root              24 Dec  5 09:56 dhcp-service
+-rw------- 1 root kura-management  184 Dec  5 09:57 firewall-owner-agent
+-rw------- 1 root kura-management  152 Dec  5 09:57 network-owner-agent
+-rw-r--r-- 1 root root              70 Feb  1  1980 preserved-state.conf
+-rw-r--r-- 1 root root              95 Dec  5 09:25 reboot-broker-authority.json
+-rw------- 1 root root              95 Dec  5 09:25 reboot-broker-installation.json
+-rw------- 1 root root               0 Dec  5 09:25 .reboot-broker-package.lock
+-rw------- 1 root root               0 Dec  5 09:25 .recovery-setup.lock
+drwx------ 1 root root              40 Dec  5 09:25 recovery-tls
+
+/etc/kura/credentials/:
+total 8
+drwx------ 1 root root 100 Dec  5 09:25 .
+drwx------ 1 root root 692 Dec  5 10:56 ..
+-r-------- 1 root root  32 Dec  5 09:25 kura_encryption_key
+-rw------- 1 root root 153 Dec  5 09:25 provisioned.json
+-rw------- 1 root root   0 Dec  5 09:25 .provision.lock
+/var/lib/kura-management-nm-writer/:
+firewall
+nm
+nm-ownership
+nm-template
+system-change.lock
+
+/var/lib/kura-management-nm-writer/nm-ownership:
+126d233b-cde8-4abe-8052-5cadbba026c1.intent.json
+126d233b-cde8-4abe-8052-5cadbba026c1.lease.json
+126d233b-cde8-4abe-8052-5cadbba026c1.receipt.json
+126d233b-cde8-4abe-8052-5cadbba026c1.root-fence-arm.json
+126d233b-cde8-4abe-8052-5cadbba026c1.root-fence-dispatch.json
+126d233b-cde8-4abe-8052-5cadbba026c1.startup-completion.json
+126d233b-cde8-4abe-8052-5cadbba026c1.startup-execution-identity.json
+126d233b-cde8-4abe-8052-5cadbba026c1.startup-execution.lock
+126d233b-cde8-4abe-8052-5cadbba026c1.startup-files-intent.json
+126d233b-cde8-4abe-8052-5cadbba026c1.startup-files-receipt.json
+126d233b-cde8-4abe-8052-5cadbba026c1.startup-files-step-0.json
+126d233b-cde8-4abe-8052-5cadbba026c1.startup-files-step-1.json
+126d233b-cde8-4abe-8052-5cadbba026c1.startup-files-step-2.json
+126d233b-cde8-4abe-8052-5cadbba026c1.startup-files-step-3.json
+126d233b-cde8-4abe-8052-5cadbba026c1.startup-files-step-4.json
+126d233b-cde8-4abe-8052-5cadbba026c1.startup-files-step-5.json
+126d233b-cde8-4abe-8052-5cadbba026c1.startup-journal.json
+126d233b-cde8-4abe-8052-5cadbba026c1.startup-old-jvm.json
+126d233b-cde8-4abe-8052-5cadbba026c1.startup-plan.json
+126d233b-cde8-4abe-8052-5cadbba026c1.startup-profile.json
+126d233b-cde8-4abe-8052-5cadbba026c1.startup-start-intent.json
+126d233b-cde8-4abe-8052-5cadbba026c1.startup-start-receipt.json
+/usr/lib/systemd/system/kura.service.d/kura-networking.conf /run/systemd/system/service.d/zzz-lxc-service.conf
+no
+● sys-kernel-debug.mount                       loaded failed failed Kernel Debug File System
+● kura-management-nm-core-boot@0-390-0.service loaded failed failed Verify the original commissioned firewall for Kura startup

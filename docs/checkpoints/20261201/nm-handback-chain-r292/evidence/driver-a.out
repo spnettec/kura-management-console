@@ -1,0 +1,9 @@
+staged-dir
+Traceback (most recent call last):
+  File "/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-handback-chain-r292/control/stage.py", line 11, in <module>
+    with src.open('rb') as stream:
+         ~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 970, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/heyoulin/iot-kura-develop/git/filemove-sandbox-r28/control/ssh.deb'

@@ -1,0 +1,19 @@
+exit 1
+
+Traceback (most recent call last):
+  File "/opt/eclipse/kura/bin/kura_key_service.py", line 2299, in <module>
+    sys.stdout.buffer.write(encode(recovery_input(sys.argv[2:])) + b'\n')
+                                   ~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/opt/eclipse/kura/bin/kura_key_service.py", line 2284, in recovery_input
+    manifest = lifecycle.assets()
+  File "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/kura_key_service_lifecycle.py", line 1824, in assets
+    require(hashlib.sha256(self.read(physical / name, limit=16*1024*1024, private=False)).hexdigest() == expected,
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            "Installed key-service asset differs from its package manifest")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/kura_key_service_lifecycle.py", line 121, in require
+    raise Refused(message)
+kura_key_service_lifecycle.Refused: Installed key-service asset differs from its package manifest
+REFUSED Refused('Installed key-service asset differs from its package manifest')
+
+restored True

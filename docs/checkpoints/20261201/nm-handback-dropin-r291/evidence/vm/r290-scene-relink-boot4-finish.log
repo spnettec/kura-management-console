@@ -1,0 +1,16 @@
+Running as unit: r289-upstream.service; invocation ID: d53ac14e7e654ca0bc17bc25ba37e46e
+active
+kura-y289vlan-connection:y289vlan:activated
+kura-y289edit-connection:y289edit:activated
+kura-y289lan4-connection:y289lan4:activated
+kura-y289wan-connection:y289wan:activated
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+raw4@if4         UP             fe80::2416:49ff:fea6:3f24/64 
+wire4@raw4       UP             fe80::2416:49ff:fea6:3f24/64 
+edit238@raw4     UP             203.0.113.20/24 fe80::2416:49ff:fea6:3f24/64 
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+wire6@if3        UP             fe80::644d:77ff:fecb:d337/64 
+vlan235@wire6    UP             2001:db8:235::20/64 fe80::644d:77ff:fecb:d337/64 
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+rawup@if6        UP             fe80::c884:13ff:fea8:65e3/64 
+upstream@rawup   UP             198.51.100.2/24 fe80::c884:13ff:fea8:65e3/64 
