@@ -1,3 +1,12 @@
+## 2026-12-05 R284 阻断登记：OrbStack 来宾把所有单元的 NoNewPrivileges 中性化
+
+R284 在 OrbStack VM `yofc-nm-boot-chain-r284-20261205` 上推进到 commission：writer Root 已 provision（`0:0:700`）、Agent 非 root、observer 已装、LAN/VLAN/WAN 夹具与 REST 基线 200、await-model 通过；但 `native-fence-probe.py` 的 handover review 返回 **CONFLICT**。根因已定位到环境：`systemd-detect-virt` 为 `lxc`，systemd 生成全局 drop-in `/run/systemd/system/service.d/zzz-lxc-service.conf`（`NoNewPrivileges=no` 等），覆盖了 Core `kura-dhcp.service` 自带的 `NoNewPrivileges=yes`（Docker 容器镜像里没有这个 drop-in，所以 R236 得到 yes）。结果是 Kura 启动即 `DHCP configuration refused (55860af5…)`，随后交还 review CONFLICT。产品门禁的行为是对的；OrbStack 来宾不是核证 systemd 级硬化的可信环境。VM 已停放，现场保留（`.management-restart-20261201/nm-boot-chain-r284/`）。
+
+对台账的影响：
+- **#5 跨 boot 链改在 Parallels Ubuntu 26.04 ARM64 VM 上做**（R133 的先例），R284 的 OrbStack 现场作为"门禁拒绝 DHCP"的反向证据保留。
+- **#12 四机终验风险**：原验收条件是 3 台 OrbStack + 1 台 Parallels；OrbStack 来宾上 `kura.service`/`kura-management-agent-v2.service` 的 systemd 级 NNP 同样被该 drop-in 置为 no（运行时 `NoNewPrivs:1` 来自 Agent 自己的 exec 路径，所以 main.sh 仍通过），但 `kura-dhcp` 这类纯 systemd 单元会被产品 DHCP 准入拒绝。四机终验前需用户核定：OrbStack 来宾是否算作可接受环境，或改用 Parallels/其它真实 VM。
+- R274–R277、R282、R283 等 OrbStack/容器轮次的 main.sh 断言（`NoNewPrivs: 1`）仍成立，不受影响。
+
 ## 2026-12-05 R284 开场：#5 跨 Linux boot 交还/合法恢复/再接管链的 VM 现场已建
 
 新隔离 OrbStack Debian 13 ARM64 VM `yofc-nm-boot-chain-r284-20261205`（id `01M91RHXVDA69GSGD2BKG8P25M`）按 R236 的九件登记 pin 经 `vm-install.sh` 首装：Core `9351c97`、Networking `d8c651b`、Agent `d958345`（`0.1.0~r235`）、GWT/Deployment/Wires 同 R236，初始化号 `93acb597-549b-4dae-9c68-072e245beaee`，Main/Agent/NM/key-recovery 全部 active，HTTPS 302，writer Root 尚未建立，`dpkg --audit` 为空；observer deb 已送入但未装（R236 的 commission-scene 会按版本配对安装）。VM 已停放保留。原始记录与脚本在 `.management-restart-20261201/nm-boot-chain-r284/`（create/stage/install 取自 R277 的 VM 路线，input-pins 与 vm-install.sh 取自 R236）。
