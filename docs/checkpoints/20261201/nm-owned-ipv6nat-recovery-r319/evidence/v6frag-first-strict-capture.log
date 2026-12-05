@@ -1,0 +1,21 @@
+services active,active,active
+forwarding v4/v6: 1 1
+client return size=96 sha256=598dda8691a0f43a
+client return size=2440 sha256=f64ef486f58d3797
+ server received size=96 from 2001:db8:235:237::1 sha256=598dda8691a0f43a
+server received size=2440 from 2001:db8:235:237::1 sha256=f64ef486f58d3797
+ wan fragment src=2001:db8:235:237::1 dst=2001:db8:235:237::77 id=2234704113 offset=0 more=1 length=1448
+wan fragment src=2001:db8:235:237::1 dst=2001:db8:235:237::77 id=2234704113 offset=1448 more=0 length=1000
+wan fragment src=2001:db8:235:237::77 dst=2001:db8:235:237::1 id=3342877962 offset=0 more=1 length=1448
+wan fragment src=2001:db8:235:237::77 dst=2001:db8:235::20 id=4227076519 offset=1448 more=0 length=1000
+Traceback (most recent call last):
+  File "/srv/yofc-r318/v6frag-owned.py", line 37, in <module>
+    assert all(src == TRANSLATED and dst == WAN_SERVER for (src, dst, _), _ in received.items()), received
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {('2001:db8:235:237::1', '2001:db8:235:237::77', 2234704113): {0: (True, 1448), 1448: (False, 1000)}, ('2001:db8:235:237::77', '2001:db8:235:237::1', 3342877962): {0: (True, 1448)}, ('2001:db8:235:237::77', '2001:db8:235::20', 4227076519): {1448: (False, 1000)}}
+
+Traceback (most recent call last):
+  File "/srv/yofc-r318/v6frag-owned.py", line 56, in <module>
+    assert cli.returncode == 0 and srv.returncode == 0 and cap.returncode == 0, (cli.returncode, srv.returncode, cap.returncode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (0, 0, 1)

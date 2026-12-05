@@ -1,0 +1,12 @@
+active
+Dec 06 06:13:17 yofc-gw-2 systemd[1]: Finished kura-networking-shared-firewall-boot.service - Publish the original Networking firewall baseline for native boot.
+Dec 06 06:13:17 yofc-gw-2 systemd[1]: Starting kura-management-nm-firewall-boot.service - Restore the original commissioned Kura NetworkManager firewall...
+Dec 06 06:13:18 yofc-gw-2 yofc-management-agent[992]: {"bootId":"5af7e4e0-9065-4942-a0f1-66b68e5e48d1","bootReceiptSha256":"8cdffd27b8a24e0c90e7cfd829b4d723ef7fa2fe52186e832a9ad01fa586d147","revision"
+Dec 06 06:13:18 yofc-gw-2 systemd[1]: Finished kura-management-nm-firewall-boot.service - Restore the original commissioned Kura NetworkManager firewall.
+table ip filter table ip nat table ip mangle table ip6 filter table ip6 nat table ip6 mangle
+1
+kura gwt 302 active,inactive,active
+Dec 06 06:12:37 yofc-gw-2 setpriv[276]: Core native NM startup refused: Command '['/usr/bin/setpriv', '--regid=kura-management', '--clear-groups', '--bounding-set=-all', '--inh-caps=-all', '--ambient-
+Dec 06 06:13:18 yofc-gw-2 yofc-management-agent[992]: {"bootId":"5af7e4e0-9065-4942-a0f1-66b68e5e48d1","bootReceiptSha256":"8cdffd27b8a24e0c90e7cfd829b4d723ef7fa2fe52186e832a9ad01fa586d147","revision"
+Dec 06 06:13:21 yofc-gw-2 setpriv[1026]: {"bootId":"5af7e4e0-9065-4942-a0f1-66b68e5e48d1","state":"REBOUND"}
+startup refused total: 1
