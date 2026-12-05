@@ -1,3 +1,8 @@
+## 2026-12-05 R298 受托网关分片 UDP 经 NAT 通过
+
+- R297 受托现场第四次冷启（`47adcf50…`，REBOUND、拒绝 0、DHCP/DNS 约 10 s 恢复）：96 与 2440 字节 UDP 自 LAN `192.0.2.10` 至 WAN `198.51.100.20`，WAN 侧抓包见两片（`src=198.51.100.1`，offset 0/1480，同一 id），服务端从翻译地址收到完整数据报并回送一致。
+- 边界：veth 命名空间内 `/proc/net/snmp` 不维护分片计数，证明以抓包与重组为准；IPv6 分片受托模式未覆盖。VM 停放，完整 4/12。[R298](../20261201/nm-owned-fragments-r298/README.md)
+
 ## 2026-12-05 R297 续：受托 DHCP/DNS 恢复时延 63 s → 10 s
 
 - 根因：受托更新线程持有 provider 锁时 stop() 监视器，而正等待同一把锁的监视器 tick 让 `awaitTermination` 等满 60 s。kura-networking `729c661`：监视器不再 stop/start，接收确认配置后在各自线程重算（`reconcileSoon`/`refreshSoon`）。

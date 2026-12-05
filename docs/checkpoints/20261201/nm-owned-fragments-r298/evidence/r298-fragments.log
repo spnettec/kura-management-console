@@ -1,0 +1,20 @@
+active
+active
+active
+active
+active
+Unicast reply from 192.0.2.1 [0e:1a:92:bd:80:6b] 0.005ms
+0
+# Warning: table ip filter is managed by iptables-nft, do not touch!
+# Warning: table ip mangle is managed by iptables-nft, do not touch!
+# Warning: table ip6 filter is managed by iptables-nft, do not touch!
+# Warning: table ip6 mangle is managed by iptables-nft, do not touch!
+1
+0
+client return size=96 sha256=3ee3ef49392a0bd17d57b1808f612d586039e66eb7f625fc906d5dfceb4904ba
+client return size=2440 sha256=951b121360711caa7101e11c187555fcfd68aef94a5e7b114a3470fed6921cec
+server received size=96 from 198.51.100.1 sha256=3ee3ef49392a0bd17d57b1808f612d586039e66eb7f625fc906d5dfceb4904ba
+server received size=2440 from 198.51.100.1 sha256=951b121360711caa7101e11c187555fcfd68aef94a5e7b114a3470fed6921cec
+wan fragment src=198.51.100.1 dst=198.51.100.20 id=16612 offset=0 more=1 length=1500
+wan fragment src=198.51.100.1 dst=198.51.100.20 id=16612 offset=1480 more=0 length=988
+fragmented UDP through the owned NAT: translated source, fragments forwarded, reassembly at the WAN peer

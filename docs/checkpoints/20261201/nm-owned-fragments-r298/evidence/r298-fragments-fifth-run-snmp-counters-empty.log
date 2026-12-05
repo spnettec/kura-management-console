@@ -1,0 +1,24 @@
+active
+active
+active
+active
+active
+Unicast reply from 192.0.2.1 [0e:1a:92:bd:80:6b] 0.018ms
+0
+# Warning: table ip filter is managed by iptables-nft, do not touch!
+# Warning: table ip mangle is managed by iptables-nft, do not touch!
+# Warning: table ip6 filter is managed by iptables-nft, do not touch!
+# Warning: table ip6 mangle is managed by iptables-nft, do not touch!
+1
+0
+client return size=96 sha256=9ffd07017e546c759ba83a875b5bfdb90c72155a193ca94e89798841ea5f4d80
+client return size=2440 sha256=1711b11c283655507d7fa0592eda9dc95ea022db60cfbbc13d0f177bb2e066a9
+server received size=96 from 198.51.100.1 sha256=9ffd07017e546c759ba83a875b5bfdb90c72155a193ca94e89798841ea5f4d80
+server received size=2440 from 198.51.100.1 sha256=1711b11c283655507d7fa0592eda9dc95ea022db60cfbbc13d0f177bb2e066a9
+wan fragment src=198.51.100.1 dst=198.51.100.20 id=15132 offset=0 more=1 length=1500
+wan fragment src=198.51.100.1 dst=198.51.100.20 id=15132 offset=1480 more=0 length=988
+LAN sender namespace counters {}
+WAN peer namespace counters {}
+Traceback (most recent call last):
+  File "<stdin>", line 15, in <module>
+KeyError: 'Ipv4.FragCreates'
