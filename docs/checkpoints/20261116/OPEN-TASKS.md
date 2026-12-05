@@ -1,3 +1,10 @@
+## 2026-12-05 四机终验（#12/#7）前置清单已核对，待开跑
+
+- 六组件候选均来自各仓当前 HEAD 且正式包在位：Core `a04b2f5`（`563cf2f1…`，R291 artifacts）、Networking `9ef768b`（`dc1b022a…`，R275 artifacts）、Agent `017f799`（`8810f872…`，R289 artifacts-r289；observer `f4cf113e…`）、GWT `e03c807`（`6ee7203d…`）、Deployment `a893fa5`（`38a8dc7f…`）、Wires `36b6aff`（`55bf27dd…`）；R292 已以同一组合实装闭合 #5。
+- 入口：`docs/e2e-scripts-20261126/00-run-all.sh`（`GATEWAY_MANIFEST` 六组件清单 + 可选 `console: {image, revision}`；`PKG_IMAGE`、Parallels VM/关机快照或改用 OrbStack ×4 的决定；`deployment-preflight.py` 只读核对）。
+- 尚缺：中心镜像需按当前服务端代码提交（`439e7aee`，含 revision 标签）重建并登记；Parallels 测试 VM/快照参数或改用 OrbStack 的核定；宿主 18 GiB RAM / 38 GiB 可用，需先停放 R292/R290 以外无用的运行 VM（当前仅 R21 运行）。
+- 外部延期不变：Wi-Fi/modem/物理硬件交接、amd64、磁盘满/硬断电。完整 4/12。
+
 ## 2026-12-05 R293 全部检查点冷读复核
 
 190 个检查点目录 `shasum -c` 全通过、86 个 `verify.py` 冷读全通过、0 失败；仅复核既有证据完整性，不替代未执行的验收条件。完整 4/12。[R293](../20261201/cold-recheck-r293/README.md)
