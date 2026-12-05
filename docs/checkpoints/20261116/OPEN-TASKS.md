@@ -1,3 +1,9 @@
+## 2026-12-06 R308 诊断桥被 Agent 配对守卫拒绝；#6 接管需核定方向
+
+- 在 `kura-networking 729c661` 分离工作树给 `ManagementBridge` 的 `UNSUPPORTED` 出口加告警，单 bundle 构建（jar `f7e7ebcc…`），装到 gw-3 并同步 `java-bridge.json`：Kura/桥正常启动，但 `handover review` → `INTERNAL`（Agent 拒绝配对身份不符的桥），无 `R308-DIAG` 行；原桥（`55d18528…`）已恢复，评审回到 `UNSUPPORTED`。改动未入仓。[R308](../20261201/nm-bridge-diag-r308/README.md)
+- **待用户核定 #6 方向**（三选一）：(a) 新建 VM 严格按 R297 原脚本链重做对照；(b) 给 Agent 加调试日志的本地诊断构建（走 R231 保留换版路径替换 Agent）；(c) 先把“发行集网关上受托接管评审稳态 `UNSUPPORTED`”登记为产品缺口，转去推进 #1/#3/#4/#7/#8/#9 的剩余格子。
+- 在核定前可继续：#3 其余 provider/launcher、#7 GUI 故障恢复、#8 旧实例形态、#9 旧防火墙 v1 原 Root。gw-1/2/3 停放，R21 仍唯一运行 VM，完整 5/12。
+
 ## 2026-12-06 R307 接管评审的通过是瞬态：稳态下三台发行集网关均 `UNSUPPORTED`（未闭合）
 
 - gw-2 重启重建 veth 后评审回到 `UNSUPPORTED`（`y306eth` 经 REST 移除不生效）；gw-3 全新首装、一次 PUT 到 R306 的通过态配置，评审 `UNSUPPORTED`，重 PUT 后 2/5/10/20/30/60 s 七次相同。[R307](../20261201/nm-takeover-transient-r307/README.md)
@@ -85,11 +91,11 @@
 
 受托网关（R292 现场，第四次受托 boot REBOUND）经 `network.nm.writer.execute`：NAT 矩阵不符、未知接口 → `FORBIDDEN`；未审阅确认窗口、畸形地址 → `INVALID_ARGUMENT`；过期来源摘要、对未知事务 confirm/apply → `CONFLICT`。前后 NM 检查点 `ao 0`、nft 代次 3、`203.0.113.3/24`、无事务槽。VM 停放，完整 4/12。[R295](../20261201/nm-refusal-matrix-r295/README.md)
 
-## 2026-12-06 续接入口（截至 R307，完整 5/12：#2、#5、#10、#11、#12）
+## 2026-12-06 续接入口（截至 R308，完整 5/12：#2、#5、#10、#11、#12）
 
 **本日闭合**：R304 定位 review UNSUPPORTED（前置必要、升级假设撤回）；R303 接管前置落地但评审被拒（见下）；#12 发行集在双 WAN 双栈网关同 Root 升级与跨 boot（R302，接管前置）；#6 受托 IPv6 WAN（writer 事务）与受托 IPv6 分片 INPUT 路径（R301）；#12 本版签收（R300 四机复验 + 正式标签 `v2026.12.0-yofc`）；#5 完整接管链（R291 Core 修复 → R292 OrbStack 整链 → 签收）；#6 的 DHCP/DNS 受托组合与受托报文（R297，用户方案 A，kura-networking `12194cb→729c661`，冷启后约 10 s 恢复）、拒绝矩阵（R295）、受托分片与策略等价（R298）；#12 的四机终验（R294，OrbStack ×4）与全盘冷读（R293）；#3 Artemis 现代生命周期（R296）。全部已提交并推送（kura `a04b2f5`、kura-networking `729c661`、kura-management-agent `757e120`、console `2d540d08`）。
 
-**待用户核定**：是否给已做包生命周期实证的七个 sibling（Artemis `29af8b9`、Container `f5e7571`、Cloud `6344527`、OPC UA `31c6363`、Camel `9ec44ad`、Triton `7642e95`、yofc-runtime `b48f7ea`，均等于各仓 HEAD）补打 `v2026.12.0-yofc`（当前只在四机安装集的七仓打了标签）；Agent 发布后修复 `757e120` 何时出下一版包。
+**待用户核定**：#6 接管方向（R308：(a) R297 原链重做对照 / (b) Agent 诊断构建 / (c) 登记产品缺口转其他父项）；七个 sibling 是否补打 `v2026.12.0-yofc`；Agent `757e120` 何时出下一版包。
 
 **无需核定可继续**：#6 多 WAN 受托组合（把 R277 双 WAN 夹具并入 R297 受托链，含 NAT 矩阵两对与切备）；#6 受托 IPv6 转发与多 WAN：#6 受托接管：#6 受托接管：评审在发行集网关上稳态 `UNSUPPORTED`（gw-1/2/3），仅 R297/R292 的原脚本链通过——新建 VM 严格按 R297 顺序重做（vm-install → companion-install → lan-fixture → stock-resolver → baseline-active → baseline-history → commission），通过后逐项去掉差异定位；同时核对“网络 PUT 接受但未应用”的写路径语义（#3/#4）；R277b 开机后 `relinks.sh`（DHCP/named 随 y277lan 回来）+ `r302-fixture-routes.sh`，接管后验双 WAN 主用/切备与 IPv6 分片过受托转发（R301 已证本 R297 场景的冻结策略无 v6 转发，不能在此补）；#3 其余 provider/launcher；#1 其余 provider 重包；#7 GUI 故障恢复；#8 旧实例；#9 旧防火墙 v1 原 Root。外部延期不变。
 

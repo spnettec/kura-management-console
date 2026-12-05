@@ -1,0 +1,22 @@
+2026-12-06 00:09:48
+== pidsWithFactory
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json,sys; d=json.load(sys.stdin); print(json.dumps(d)[:700])
+                       ~~~~~~~~~^^^^^^^^^^^
+  File "/usr/lib/python3.13/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/usr/lib/python3.13/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+== configurableComponents
+{"pids": ["org.eclipse.kura.clock.ClockService", "org.eclipse.kura.net.admin.NetworkConfigurationService", "org.eclipse.kura.internal.useradmin.store.RoleRepositoryStoreImpl", "org.eclipse.kura.core.token.jwt.issuer.JwtIssuingService", "filesystem-kura-audit-log", "org.eclipse.kura.identity.PasswordStrengthVerificationService", "org.eclipse.kura.net.admin.FirewallConfigurationService", "org.eclipse.kura.identity.LoginBannerService", "org.eclipse.kura.wire.graph.WireGraphService", "org.eclipse.kura.ssl.SslManagerService", "org.eclipse.kura.internal.floodingprotection.FloodingProtectionConfigurator", "org.eclipse.kura.http.server.manager.HttpService", "org.eclipse.kura.db.H2DbService", "org.ec

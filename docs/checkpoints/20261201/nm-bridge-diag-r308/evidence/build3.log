@@ -1,0 +1,42 @@
+2026-12-06 00:08:15
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------< org.eclipse.kura:org.eclipse.kura.management.bridge >---------
+[INFO] Building org.eclipse.kura.management.bridge 1.0.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.management.bridge ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-bridge-diag-r308/source/bundles/org.eclipse.kura.management.bridge/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-bridge-diag-r308/source/bundles/org.eclipse.kura.management.bridge/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.management.bridge ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-bridge-diag-r308/source/bundles/org.eclipse.kura.management.bridge/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 3 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.management.bridge ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 23 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.management.bridge ---
+[INFO] Not copying test resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.management.bridge ---
+[INFO] Not compiling test sources
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.management.bridge ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.management.bridge ---
+[WARNING] Include-Resource: overriding OSGI-INF/management-bridge.xml=OSGI-INF/management-bridge.xml,OSGI-INF/network-status-recovery-health.xml=OSGI-INF/network-status-recovery-health.xml,OSGI-INF/nm-confirmed-configuration.xml=OSGI-INF/nm-confirmed-configuration.xml with /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-bridge-diag-r308/source/bundles/org.eclipse.kura.management.bridge/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-bridge-diag-r308/source/bundles/org.eclipse.kura.management.bridge/target/org.eclipse.kura.management.bridge-1.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-bridge-diag-r308/source/bundles/org.eclipse.kura.management.bridge/target/osgi/generated/MANIFEST.MF
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.870 s
+[INFO] Finished at: 2026-12-06T00:08:18+08:00
+[INFO] ------------------------------------------------------------------------
