@@ -17,6 +17,10 @@
 - **正面**：门禁 fail-closed 正确——没有 UNKNOWN、没有错误地应用策略、没有越过基线；恢复失败后 Agent/NetworkManager 仍 active，可由操作员处置。
 - **修复方向（供核定）**：(a) prepare-cold / 接管提交时把导入策略所需的 forwarding 族持久化（`/etc/sysctl.d/`），并在评审时拒绝不能持久化的策略；或 (b) 共享基线发布在 forwarding 缺失时给出可诊断的拒绝并阻止 prepare-cold，而不是允许进入不可恢复的冷启。
 
+## 修复方案
+
+代码位置与两种方向的改动清单见 [fix-plan.md](fix-plan.md)（方向 (a) 已由 R319 实机验证可行）。
+
 ## 现场与恢复路径
 
 `yofc-gw-2` 停放于受托 COMMITTED、冷启失败态。恢复：开机后 `sysctl -w net.ipv6.conf.all.forwarding=1`（并写入 sysctl.d）→ 重新运行 `kura-management-nm-firewall-boot`/Core 启动门禁，或按 R236 原号续接路径处置；本轮未尝试（保留现场供复现）。R21 仍常驻。
