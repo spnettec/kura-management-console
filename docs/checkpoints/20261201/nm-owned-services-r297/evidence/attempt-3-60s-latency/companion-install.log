@@ -1,0 +1,5 @@
+Setting up kura-management-nm-observer (0.1.0~r289.017f799-1) ...
+TOTALS	{'core': 233, 'networking': 10, 'gwt': 2, 'deployment': 4, 'wires': 13, 'agent': 3}
+NoNewPrivileges=yes
+Id=kura-dhcp.service
+DropInPaths=/run/systemd/system/service.d/zzz-lxc-service.conf /usr/lib/systemd/system/kura-dhcp.service.d/zzzz-kura-dhcp-no-new-privileges.conf

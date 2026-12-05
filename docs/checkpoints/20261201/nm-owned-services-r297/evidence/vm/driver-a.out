@@ -5,7 +5,7 @@ kura-core installed 6.0.0+api2~git20261205025458.a04b2f5-1
 kura-deployment installed 2.0.0+api2~git20261203142658.a893fa5-1
 kura-management-agent installed 0.1.0~r289.017f799-1
 kura-management-ui installed 3.0.0+api2~git20261203075433.e03c807-1
-kura-networking installed 3.0.0~git20261205095841.39c4b0c-297
+kura-networking installed 3.0.0~git20261205102111.729c661-297
 kura-wires installed 3.0.0+api2~git20261202191014.36b6aff-1
 PACKAGE-PAYLOAD kura-management-agent verified=3
 PACKAGE-PAYLOAD kura-core verified=233
@@ -13,21 +13,21 @@ PACKAGE-PAYLOAD kura-networking verified=10
 PACKAGE-PAYLOAD kura-management-ui verified=2
 PACKAGE-PAYLOAD kura-deployment verified=4
 PACKAGE-PAYLOAD kura-wires verified=13
-PACKAGE-SET 563cf2f18912957faceb17f72f34d0ea7d94d70c1d3dd563ab3eb4c80598afaa 8810f8721669bab6e3703280d4a7ddc199a170aedaa3de8457d558ecde46350a dcfd6a22dfd1e1902eb351dee77ae28602a511a314510c2638c8275c0082ed4e 6ee7203d6325328878b66aca4c2f064b127d4467dc7f54e381695062a2b54176 38a8dc7f073f29a845ce2647e25804be38d9a19feb6ccaf9c671be44a6171ff9 55bf27ddc9e02ab323266b13783078ec10b0ff8d5093f7e8216ee232e8c6b706
+PACKAGE-SET 563cf2f18912957faceb17f72f34d0ea7d94d70c1d3dd563ab3eb4c80598afaa 8810f8721669bab6e3703280d4a7ddc199a170aedaa3de8457d558ecde46350a ba1e18b5dd10c285d8e8c91ef7ae38e5a8ef573be08960342af787b862ff36d3 6ee7203d6325328878b66aca4c2f064b127d4467dc7f54e381695062a2b54176 38a8dc7f073f29a845ce2647e25804be38d9a19feb6ccaf9c671be44a6171ff9 55bf27ddc9e02ab323266b13783078ec10b0ff8d5093f7e8216ee232e8c6b706
 PACKAGE-PAIR core=563cf2f18912957faceb17f72f34d0ea7d94d70c1d3dd563ab3eb4c80598afaa agent=8810f8721669bab6e3703280d4a7ddc199a170aedaa3de8457d558ecde46350a
-18:03:31        verify native recovery TLS before starting Core
-18:03:31  [4/5] initialize, stop units, authorize-kura-peer, authorize-enrollment-reader
-{"schemaVersion": 1, "requestId": "f73498d6-df3e-4f4c-84c5-144a264fbe87", "initialized": true, "created": true, "remoteEnabled": false, "unitStarted": false}
-{"schemaVersion": 1, "requestId": "021ccfd7-ec0b-48d6-b059-5e2c214dc961", "state": "APPLIED", "unitStarted": false, "kuraUid": 999, "currentReadiness": "READY", "remoteEnabled": false, "replayed": false}
-{"schemaVersion": 1, "requestId": "81ec6c09-fe12-4c68-a658-febad590d4d5", "state": "APPLIED", "currentReadiness": "READY", "remoteEnabled": false, "unitStarted": false, "replayed": false}
-{"schemaVersion": 1, "requestId": "f865401f-4fde-4488-bd06-261cf56b19ba", "state": "APPLIED", "currentReadiness": "READY", "canControl": true, "unitStarted": false, "remoteEnabled": false, "replayed": false}
+18:24:05        verify native recovery TLS before starting Core
+18:24:05  [4/5] initialize, stop units, authorize-kura-peer, authorize-enrollment-reader
+{"schemaVersion": 1, "requestId": "fac475d7-7c2f-4036-82ce-beba145737e2", "initialized": true, "created": true, "remoteEnabled": false, "unitStarted": false}
+{"schemaVersion": 1, "requestId": "0e16cba5-cc99-4f4a-a050-1f2b050ae303", "state": "APPLIED", "unitStarted": false, "kuraUid": 999, "currentReadiness": "READY", "remoteEnabled": false, "replayed": false}
+{"schemaVersion": 1, "requestId": "0b1ae6e8-8b74-42f5-9b1d-7fbdfceb10ae", "state": "APPLIED", "currentReadiness": "READY", "remoteEnabled": false, "unitStarted": false, "replayed": false}
+{"schemaVersion": 1, "requestId": "26671e95-006b-471f-b4b1-fe29c22c964e", "state": "APPLIED", "currentReadiness": "READY", "canControl": true, "unitStarted": false, "remoteEnabled": false, "replayed": false}
 Created symlink '/etc/systemd/system/sockets.target.wants/kura-management-agent-enrollment.socket' → '/usr/lib/systemd/system/kura-management-agent-enrollment.socket'.
 Created symlink '/etc/systemd/system/sockets.target.wants/kura-management-enrollment-reader.socket' → '/usr/lib/systemd/system/kura-management-enrollment-reader.socket'.
-18:03:35  [5/5] enable the local agent at boot and start Kura
+18:24:09  [5/5] enable the local agent at boot and start Kura
 Created symlink '/etc/systemd/system/multi-user.target.wants/kura-management-agent-v2.service' → '/usr/lib/systemd/system/kura-management-agent-v2.service'.
 active
 active
-18:03:40  == install done ==
+18:24:14  == install done ==
 /srv/yofc-r297/install.sh: line 15: Version: unbound variable
 Traceback (most recent call last):
   File "/srv/yofc-r297/lan-history.py", line 16, in <module>
@@ -39,4 +39,4 @@ Traceback (most recent call last):
   File "/usr/lib/python3.13/pathlib/_local.py", line 539, in open
     return io.open(self, mode, buffering, encoding, errors, newline)
            ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/kura-dhcp-service/33ca553f-4398-4e5a-a831-29e174279a72.delivered'
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/kura-dhcp-service/7588933a-f39f-450c-9b5c-dabeeacda8db.delivered'

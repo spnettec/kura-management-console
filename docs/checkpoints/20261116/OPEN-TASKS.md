@@ -1,3 +1,8 @@
+## 2026-12-05 R297 续：受托 DHCP/DNS 恢复时延 63 s → 10 s
+
+- 根因：受托更新线程持有 provider 锁时 stop() 监视器，而正等待同一把锁的监视器 tick 让 `awaitTermination` 等满 60 s。kura-networking `729c661`：监视器不再 stop/start，接收确认配置后在各自线程重算（`reconcileSoon`/`refreshSoon`）。
+- 实机（第三次受托冷启）：Main 启动 → 29 ms 完成更新 → 约 10 s `kura-dhcp` active；`service-packets.sh` 再次通过（租约 `192.0.2.115`，v4/v6 UDP/TCP DNS）。夹具：OrbStack 的 resolv.conf 软链每次 boot 重建，须每次 boot 重新 pin。完整 4/12。[R297](../20261201/nm-owned-services-r297/README.md)
+
 ## 2026-12-05 R297 受托 DHCP/DNS 归 Core（方案 A）修复并实机通过
 
 - 用户核定方案 A。kura-networking `12194cb→c825c8c→39c4b0c`：受托模式 `NMConfigurationServiceImpl.update()` 改走专用路径，按 `ConfigurationRevisionService.readExternalConfirmedConfiguration()` 的 Agent 确认配置只恢复 DHCP/DNS 服务，NM/防火墙写入与网络变更事件保持拒绝；确认配置不可读时不动服务、由监视器 tick 重试。正式回归 2293 项 0 失败。

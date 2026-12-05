@@ -1,0 +1,24 @@
+/etc/machine-id: OK
+active
+active
+active
+active
+MainPID=2249
+InvocationID=2dde62cddb53480aae57daacf820a6c1
+
+MainPID=1567
+InvocationID=fb06f4e5a4bc4e23be45abfc339fe580
+udhcpc: started, v1.37.0
+udhcpc: broadcasting discover
+udhcpc: broadcasting discover
+udhcpc: broadcasting discover
+udhcpc: broadcasting discover
+udhcpc: broadcasting select for 192.0.2.112, server 192.0.2.1
+udhcpc: lease of 192.0.2.112 obtained from 192.0.2.1, lease time 3600
+DHCPACK IP=192.0.2.112 DNS=192.0.2.1 Router=192.0.2.1 NetworkMask=255.255.255.0 Lease=3600 Server=192.0.2.1
+DHCPACK IP=192.0.2.112 DNS=192.0.2.1 Router=192.0.2.1 NetworkMask=255.255.255.0 Lease=3600 Server=192.0.2.1
+Traceback (most recent call last):
+  File "/srv/yofc-r297/dns-client.py", line 52, in <module>
+    assert (flags & 0x000f) == 0 and questions == 1, (hex(flags), questions, answers)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('0x8182', 1, 0)

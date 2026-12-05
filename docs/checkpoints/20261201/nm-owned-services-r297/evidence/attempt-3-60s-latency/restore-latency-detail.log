@@ -1,0 +1,31 @@
+Dec 05 18:07:15.378896 yofc-nm-owned-r297-20261205 named[300]: listening on IPv6 interface y289vlan, 2001:db8:235::1#53
+Dec 05 18:07:15.379469 yofc-nm-owned-r297-20261205 named[300]: creating TCP socket: address in use
+Dec 05 18:07:15.422640 yofc-nm-owned-r297-20261205 systemd[1]: Started r297-upstream.service - [systemd-run] /usr/sbin/ip netns exec r297-wan /usr/sbin/dnsmasq --keep-in-foreground --no-resolv --no-ho
+Dec 05 18:07:15.426534 yofc-nm-owned-r297-20261205 ip[1462]: dnsmasq[1462]: started, version 2.91 cachesize 150
+Dec 05 18:07:15.426534 yofc-nm-owned-r297-20261205 ip[1462]: dnsmasq[1462]: compile time options: IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset nftset auth DNSSEC loop
+Dec 05 18:07:15.426534 yofc-nm-owned-r297-20261205 ip[1462]: dnsmasq[1462]: warning: no upstream servers configured
+Dec 05 18:07:15.426534 yofc-nm-owned-r297-20261205 ip[1462]: dnsmasq[1462]: cleared cache
+Dec 05 18:07:15.550206 yofc-nm-owned-r297-20261205 named[300]: listening on IPv4 interface y289lan4, 192.0.2.1#53
+Dec 05 18:07:15.550559 yofc-nm-owned-r297-20261205 named[300]: creating TCP socket: address in use
+Dec 05 18:07:17.564774 yofc-nm-owned-r297-20261205 systemd[1]: Stopping dnsmasq.service...
+Dec 05 18:07:17.564787 yofc-nm-owned-r297-20261205 dnsmasq[398]: exiting on receipt of SIGTERM
+Dec 05 18:07:17.565293 yofc-nm-owned-r297-20261205 systemd[1]: dnsmasq.service: Deactivated successfully.
+Dec 05 18:07:17.565432 yofc-nm-owned-r297-20261205 systemd[1]: Stopped dnsmasq.service.
+Dec 05 18:07:23.494967 yofc-nm-owned-r297-20261205 systemd[1]: systemd-hostnamed.service: Deactivated successfully.
+Dec 05 18:08:02.929184 yofc-nm-owned-r297-20261205 systemd[1]: Created slice system-kura\x2ddhcp\x2dservice.slice - Slice /system/kura-dhcp-service.
+Dec 05 18:08:02.929841 yofc-nm-owned-r297-20261205 systemd[1]: Starting kura-dhcp-service@0-1788-999.service - Kura typed DHCP service actor (PID 1788/UID 999)...
+Dec 05 18:08:02.941997 yofc-nm-owned-r297-20261205 systemd[1]: Started kura-dhcp-service@0-1788-999.service - Kura typed DHCP service actor (PID 1788/UID 999).
+Dec 05 18:08:03.255809 yofc-nm-owned-r297-20261205 systemd[1]: kura-dhcp-service@0-1788-999.service: Deactivated successfully.
+Dec 05 18:08:03.307730 yofc-nm-owned-r297-20261205 systemd[1]: Starting kura-dhcp-service@1-1852-999.service - Kura typed DHCP service actor (PID 1852/UID 999)...
+Dec 05 18:08:03.320291 yofc-nm-owned-r297-20261205 systemd[1]: Started kura-dhcp-service@1-1852-999.service - Kura typed DHCP service actor (PID 1852/UID 999).
+Dec 05 18:08:03.685262 yofc-nm-owned-r297-20261205 systemd[1]: kura-dhcp-service@1-1852-999.service: Deactivated successfully.
+Dec 05 18:08:03.754837 yofc-nm-owned-r297-20261205 systemd[1]: Starting kura-dhcp-service@2-1941-999.service - Kura typed DHCP service actor (PID 1941/UID 999)...
+Dec 05 18:08:03.784248 yofc-nm-owned-r297-20261205 systemd[1]: Started kura-dhcp-service@2-1941-999.service - Kura typed DHCP service actor (PID 1941/UID 999).
+Dec 05 18:08:04.354305 yofc-nm-owned-r297-20261205 systemd[1]: Starting kura-dhcp.service - Kura IPv4 DHCP server...
+Dec 05 18:08:04.366142 yofc-nm-owned-r297-20261205 dnsmasq[2107]: started, version 2.91 DNS disabled
+Dec 05 18:08:04.366331 yofc-nm-owned-r297-20261205 dnsmasq[2107]: compile time options: IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset nftset auth DNSSEC loop-detect in
+Dec 05 18:08:04.366354 yofc-nm-owned-r297-20261205 dnsmasq-dhcp[2107]: DHCP, IP range 192.0.2.110 -- 192.0.2.115, lease time 1h
+Dec 05 18:08:04.366375 yofc-nm-owned-r297-20261205 dnsmasq-dhcp[2107]: DHCP, sockets bound exclusively to interface y289lan4
+Dec 05 18:08:04.366636 yofc-nm-owned-r297-20261205 systemd[1]: Started kura-dhcp.service - Kura IPv4 DHCP server.
+Dec 05 18:08:04.449518 yofc-nm-owned-r297-20261205 systemd[1]: kura-dhcp-service@2-1941-999.service: Deactivated successfully.
+---

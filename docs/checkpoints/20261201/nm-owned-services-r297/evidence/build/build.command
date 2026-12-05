@@ -1,1 +1,1 @@
-bash /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-owned-services-r297/control/maven.sh -Dkura.build.qualifier=20261205095840 -Dpackage.revision=297 -pl distrib\,distrib-firewall -am package 
+bash /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-owned-services-r297/control/maven.sh -Dkura.build.qualifier=20261205102111 -Dpackage.revision=297 -pl distrib\,distrib-firewall -am package 

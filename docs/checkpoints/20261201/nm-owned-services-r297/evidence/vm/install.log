@@ -1,15 +1,15 @@
-Running as unit: r297-packages.service; invocation ID: f0218774278f45c6a72adc09d9be2f4e
-18:00:35  == YOFC Kura gateway: install ==
-18:00:35  [1/5] apt dependencies
-18:00:36        java 21.0.13.1
-18:00:36  [2/5] download debs, verify sha256
+Running as unit: r297-packages.service; invocation ID: e1cc7e364dfe4963a54bd3b896c4a514
+18:23:17  == YOFC Kura gateway: install ==
+18:23:17  [1/5] apt dependencies
+18:23:19        java 21.0.13.1
+18:23:19  [2/5] download debs, verify sha256
 /tmp/e2e/debs/kura-management-agent.deb: OK
 /tmp/e2e/debs/kura-core.deb: OK
 /tmp/e2e/debs/kura-networking.deb: OK
 /tmp/e2e/debs/kura-management-ui.deb: OK
 /tmp/e2e/debs/kura-deployment.deb: OK
 /tmp/e2e/debs/kura-wires.deb: OK
-18:00:36  [3/5] install selected gateway packages
+18:23:19  [3/5] install selected gateway packages
 Selecting previously unselected package kura-management-agent.
 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 15225 files and directories currently installed.)
 Preparing to unpack .../debs/kura-management-agent.deb ...
@@ -352,11 +352,11 @@ Created symlink '/etc/systemd/system/multi-user.target.wants/openvpn.service' �
 Setting up openssh-server (1:10.0p1-7+deb13u4) ...
 Creating config file /etc/ssh/sshd_config with new version
 Creating SSH2 RSA key; this may take some time ...
-3072 SHA256:GcjYejcQb9Q2eEITFvgIekcLTN+bnjvnFWMOaWCQaNE root@yofc-nm-owned-r297-20261205 (RSA)
+3072 SHA256:8/yE7jzB+sXviMBYz4zzsTc8o6VtH/JLVavjoZDrflI root@yofc-nm-owned-r297-20261205 (RSA)
 Creating SSH2 ECDSA key; this may take some time ...
-256 SHA256:Sdj01QMiK7ItEFdExjhTgnIndZRU7Fpqfv0H0tokECo root@yofc-nm-owned-r297-20261205 (ECDSA)
+256 SHA256:7NXIuh1YTKEYqRQdPqgUCk1mGu79IR1QgR5il7pPR+0 root@yofc-nm-owned-r297-20261205 (ECDSA)
 Creating SSH2 ED25519 key; this may take some time ...
-256 SHA256:vy7SAyNQna7gtb2OytROLvpW0Y1nhI461YbtXx0KirM root@yofc-nm-owned-r297-20261205 (ED25519)
+256 SHA256:Q+zjRlUxECSEfEEGw75Ya3Hv7v12hG9s2hXqaudzqQU root@yofc-nm-owned-r297-20261205 (ED25519)
 Creating user 'sshd' (sshd user) with UID 986 and GID 65534.
 Created symlink '/etc/systemd/system/sshd.service' → '/usr/lib/systemd/system/ssh.service'.
 Created symlink '/etc/systemd/system/multi-user.target.wants/ssh.service' → '/usr/lib/systemd/system/ssh.service'.
@@ -399,8 +399,8 @@ Processing triggers for dbus (1.16.2-2) ...
 Selecting previously unselected package kura-networking.
 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 22790 files and directories currently installed.)
 Preparing to unpack .../e2e/debs/kura-networking.deb ...
-Unpacking kura-networking (3.0.0~git20261205095841.39c4b0c-297) ...
-Setting up kura-networking (3.0.0~git20261205095841.39c4b0c-297) ...
+Unpacking kura-networking (3.0.0~git20261205102111.729c661-297) ...
+Setting up kura-networking (3.0.0~git20261205102111.729c661-297) ...
 Installing Kura networking...
 Configuring Kura networking...
 Kura networking installation completed.
@@ -442,7 +442,7 @@ kura-core installed 6.0.0+api2~git20261205025458.a04b2f5-1
 kura-deployment installed 2.0.0+api2~git20261203142658.a893fa5-1
 kura-management-agent installed 0.1.0~r289.017f799-1
 kura-management-ui installed 3.0.0+api2~git20261203075433.e03c807-1
-kura-networking installed 3.0.0~git20261205095841.39c4b0c-297
+kura-networking installed 3.0.0~git20261205102111.729c661-297
 kura-wires installed 3.0.0+api2~git20261202191014.36b6aff-1
 PACKAGE-PAYLOAD kura-management-agent verified=3
 PACKAGE-PAYLOAD kura-core verified=233
@@ -450,19 +450,19 @@ PACKAGE-PAYLOAD kura-networking verified=10
 PACKAGE-PAYLOAD kura-management-ui verified=2
 PACKAGE-PAYLOAD kura-deployment verified=4
 PACKAGE-PAYLOAD kura-wires verified=13
-PACKAGE-SET 563cf2f18912957faceb17f72f34d0ea7d94d70c1d3dd563ab3eb4c80598afaa 8810f8721669bab6e3703280d4a7ddc199a170aedaa3de8457d558ecde46350a dcfd6a22dfd1e1902eb351dee77ae28602a511a314510c2638c8275c0082ed4e 6ee7203d6325328878b66aca4c2f064b127d4467dc7f54e381695062a2b54176 38a8dc7f073f29a845ce2647e25804be38d9a19feb6ccaf9c671be44a6171ff9 55bf27ddc9e02ab323266b13783078ec10b0ff8d5093f7e8216ee232e8c6b706
+PACKAGE-SET 563cf2f18912957faceb17f72f34d0ea7d94d70c1d3dd563ab3eb4c80598afaa 8810f8721669bab6e3703280d4a7ddc199a170aedaa3de8457d558ecde46350a ba1e18b5dd10c285d8e8c91ef7ae38e5a8ef573be08960342af787b862ff36d3 6ee7203d6325328878b66aca4c2f064b127d4467dc7f54e381695062a2b54176 38a8dc7f073f29a845ce2647e25804be38d9a19feb6ccaf9c671be44a6171ff9 55bf27ddc9e02ab323266b13783078ec10b0ff8d5093f7e8216ee232e8c6b706
 PACKAGE-PAIR core=563cf2f18912957faceb17f72f34d0ea7d94d70c1d3dd563ab3eb4c80598afaa agent=8810f8721669bab6e3703280d4a7ddc199a170aedaa3de8457d558ecde46350a
-18:03:31        verify native recovery TLS before starting Core
-18:03:31  [4/5] initialize, stop units, authorize-kura-peer, authorize-enrollment-reader
-{"schemaVersion": 1, "requestId": "f73498d6-df3e-4f4c-84c5-144a264fbe87", "initialized": true, "created": true, "remoteEnabled": false, "unitStarted": false}
-{"schemaVersion": 1, "requestId": "021ccfd7-ec0b-48d6-b059-5e2c214dc961", "state": "APPLIED", "unitStarted": false, "kuraUid": 999, "currentReadiness": "READY", "remoteEnabled": false, "replayed": false}
-{"schemaVersion": 1, "requestId": "81ec6c09-fe12-4c68-a658-febad590d4d5", "state": "APPLIED", "currentReadiness": "READY", "remoteEnabled": false, "unitStarted": false, "replayed": false}
-{"schemaVersion": 1, "requestId": "f865401f-4fde-4488-bd06-261cf56b19ba", "state": "APPLIED", "currentReadiness": "READY", "canControl": true, "unitStarted": false, "remoteEnabled": false, "replayed": false}
+18:24:05        verify native recovery TLS before starting Core
+18:24:05  [4/5] initialize, stop units, authorize-kura-peer, authorize-enrollment-reader
+{"schemaVersion": 1, "requestId": "fac475d7-7c2f-4036-82ce-beba145737e2", "initialized": true, "created": true, "remoteEnabled": false, "unitStarted": false}
+{"schemaVersion": 1, "requestId": "0e16cba5-cc99-4f4a-a050-1f2b050ae303", "state": "APPLIED", "unitStarted": false, "kuraUid": 999, "currentReadiness": "READY", "remoteEnabled": false, "replayed": false}
+{"schemaVersion": 1, "requestId": "0b1ae6e8-8b74-42f5-9b1d-7fbdfceb10ae", "state": "APPLIED", "currentReadiness": "READY", "remoteEnabled": false, "unitStarted": false, "replayed": false}
+{"schemaVersion": 1, "requestId": "26671e95-006b-471f-b4b1-fe29c22c964e", "state": "APPLIED", "currentReadiness": "READY", "canControl": true, "unitStarted": false, "remoteEnabled": false, "replayed": false}
 Created symlink '/etc/systemd/system/sockets.target.wants/kura-management-agent-enrollment.socket' → '/usr/lib/systemd/system/kura-management-agent-enrollment.socket'.
 Created symlink '/etc/systemd/system/sockets.target.wants/kura-management-enrollment-reader.socket' → '/usr/lib/systemd/system/kura-management-enrollment-reader.socket'.
-18:03:35  [5/5] enable the local agent at boot and start Kura
+18:24:09  [5/5] enable the local agent at boot and start Kura
 Created symlink '/etc/systemd/system/multi-user.target.wants/kura-management-agent-v2.service' → '/usr/lib/systemd/system/kura-management-agent-v2.service'.
 active
 active
-18:03:40  == install done ==
+18:24:14  == install done ==
 /srv/yofc-r297/install.sh: line 15: Version: unbound variable

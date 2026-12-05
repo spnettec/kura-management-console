@@ -34,7 +34,10 @@ reboot) orbctl stop "$id"; printf 'reboot-stop\t0\n' >> "$S/evidence/exit-codes.
     R boot-id orbctl run -m "$id" -u root bash -ec 'cd /srv/yofc-r297; cat boot.id > boot-takeover.id; cat /proc/sys/kernel/random/boot_id > boot.id; cat boot.id' ;;
 relink) R relink orbctl run -m "$id" -u root bash /srv/yofc-r297/relink-boot.sh ;;
 observe) R cold-observe orbctl run -m "$id" -u root bash /srv/yofc-r297/cold-observe.sh ;;
-services) for f in dhcp-client.sh; do orbctl run -m "$id" -u root sh -ec "cat > /srv/yofc-r297/$f; chmod 0755 /srv/yofc-r297/$f" < "$C/$f"; done
+services) for f in resolver-fixture.sh; do orbctl run -m "$id" -u root sh -ec "cat > /srv/yofc-r297/$f" < "$C/$f"; done
+    R resolver-fixture orbctl run -m "$id" -u root bash /srv/yofc-r297/resolver-fixture.sh
+    sleep 40
+    for f in dhcp-client.sh; do orbctl run -m "$id" -u root sh -ec "cat > /srv/yofc-r297/$f; chmod 0755 /srv/yofc-r297/$f" < "$C/$f"; done
     R owned-services-state orbctl run -m "$id" -u root bash -ec 'systemctl show kura-dhcp named kura kura-management-agent-v2 -p Id -p ActiveState -p MainPID | paste -sd" " | sed "s/Id=/\nId=/g"; ss -H -ltnp "( sport = :53 )" | awk "{print \$4}" | sort -u | paste -sd" "; grep -v "^\s*//" /etc/bind/named.conf.options | grep -A3 forwarders | head -5; grep -c . /etc/bind/named.conf.options; grep -E "^dhcp-(option|range)" /proc/$(systemctl show -p MainPID --value kura-dhcp)/root/run/kura-dhcp-config.conf 2>/dev/null; grep -i "services only\|DHCP/DNS" /var/log/kura.log | tail -3 | cut -c1-200'
     R service-packets orbctl run -m "$id" -u root bash /srv/yofc-r297/service-packets.sh owned 11 ;;
 park) R final-state orbctl run -m "$id" -u root bash /srv/yofc-r297/final-state.sh; orbctl stop "$id"; printf 'park\t0\n' >> "$S/evidence/exit-codes.tsv" ;;

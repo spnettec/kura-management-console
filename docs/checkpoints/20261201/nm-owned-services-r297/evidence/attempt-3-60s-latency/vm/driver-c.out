@@ -1,0 +1,23 @@
+boot.id boot-owned.id differ: byte 1, line 1
+{"chains":58,"dispatched":false,"foreignRules":43,"initializationReceiptSha256":"c648dfebacb9782ff04385967c98ac195b49abb14982188a9a7db5c5dcb8a58e","logicalRestoreImageSha256":"1b936c0eb6311bb39943495f35a780b468163ca37498ed8be3ea3551b05f6264","ownerLeaseSha256":"ac293a955145698164723d4b4f1b9dcac29b6decfc94bb2703009bbec1b95df9","requiresExternalBaseline":true,"revision":1,"rules":120,"schemaVersion":1,"sourceKind":"nft.imported.boot.review.v1","sourceReceiptSha256":"a021753d8b88bb47a9eed15b3b2862f3f6089ac985c8c19c80c875a3fd7ba2be","tables":6,"wirePreflightBytes":32008}
+{"schemaVersion":1,"state":"NO_RECORD"}
+{"state":"NO_RECORD"}
+
+Original same-epoch restore exit 1
+Error: CONFLICT: independently restored shared firewall declarations differ from the original baseline
+Created symlink '/etc/systemd/system/NetworkManager.service.wants/kura-management-nm-firewall-boot.service' → '/usr/lib/systemd/system/kura-management-nm-firewall-boot.service'.
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-management-nm-writer.socket' → '/usr/lib/systemd/system/kura-management-nm-writer.socket'.
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-management-nm-observer.socket' → '/usr/lib/systemd/system/kura-management-nm-observer.socket'.
+enabled enabled enabled enabled 
+Staged next boot with committed operation 7f92aac6-7eb7-4a56-b6d4-3bcda81314db
+System Root 1048752:257
+Writer Root 1048752:30719
+ac293a955145698164723d4b4f1b9dcac29b6decfc94bb2703009bbec1b95df9  /var/lib/kura-management-nm-writer/nm-ownership/7f92aa
+sha256sum: '/var/lib/kura-management-nm-writer/nm/history/*.receipt.json': No such file or directory
+MainPID=0 
+Id=kura-dhcp.service ActiveState=inactive  MainPID=300 
+Id=named.service ActiveState=active  MainPID=1098 
+Id=kura.service ActiveState=active  MainPID=751 
+Id=kura-management-agent-v2.service ActiveState=active
+
+3
