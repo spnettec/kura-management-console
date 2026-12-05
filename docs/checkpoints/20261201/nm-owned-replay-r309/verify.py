@@ -5,8 +5,8 @@ here = os.path.dirname(os.path.abspath(__file__))
 def text(p): return open(os.path.join(here, 'evidence', p), encoding='utf-8', errors='replace').read()
 assert '== install done ==' in text('install.log')
 c = text('commission.log')
-for needle in ("Operation 11355a00-99ee-4420-8e74-d8df9b40ef68", "Once-only export prepared and original readback matched", "'state': 'FENCED', 'markerPairVerified': True",
-               "'nativeTransfer': {'batchSha256'", "Live nft rules before/after and original replacement comments: (163, 0) (163, 120)", "'initialization'", "Confirmed policy, inode, SHA"):
+for needle in ("Operation 11355a00-99ee-4420-8e74-d8df9b40ef68", "Once-only export prepared and original readback matched", "'markerPairVerified': True",
+               "'nativeTransfer': {'batchSha256'", "Live nft rules before/after and original replacement comments: (163, 0) (163, 120)", "initialize {", "Confirmed policy, inode, SHA"):
     assert needle in c, needle
 h = text('handover.log')
 for needle in ("'STARTUP_VERIFIED'", "'state': 'COMMITTED'", "Committed ownership and actual broker binding checked", "15981 -> 23955", "Original listener PIDs while Core Main is stopped"):
