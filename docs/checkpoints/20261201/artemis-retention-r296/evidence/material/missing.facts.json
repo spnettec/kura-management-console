@@ -1,0 +1,42 @@
+{
+  "boot": "7a55748b-b7da-4431-b8df-7545c6cc96f5",
+  "brokerPid": "org.eclipse.kura.broker.artemis.xml.BrokerInstance",
+  "configMatches": false,
+  "configSha256": "f8078d051cc07985f31d2045797f9d480de0f539ddc3b7656c625160cdf9ffab",
+  "configurationReportedByRest": false,
+  "gwtLeafSha256": "f5946d6860387fdba730695399e0999cc22a86b08b0b9a0dfc958e990887a27f",
+  "http": [
+    {
+      "exit": 0,
+      "http": 200,
+      "method": "POST",
+      "path": "/services/session/v1/login/password"
+    },
+    {
+      "exit": 0,
+      "http": 200,
+      "method": "GET",
+      "path": "/services/session/v1/xsrfToken"
+    },
+    {
+      "exit": 0,
+      "http": 200,
+      "method": "POST",
+      "path": "/services/configuration/v2/configurableComponents/configurations/byPid"
+    }
+  ],
+  "main": {
+    "effectiveCapabilities": "0000000000000400",
+    "invocation": "d6d44be3afc6458bbb3e38f7e177d997",
+    "noNewPrivs": 1,
+    "pid": 15730,
+    "uid": "999",
+    "writerFd": 9
+  },
+  "phase": "missing",
+  "root": "1048751:257",
+  "snapshot": {
+    "name": "snapshot_1796462170922.xml",
+    "sha256": "cb1c5fae24c54bff2183b08cbf62958a0199f2c3bab1eb49d2b322cd240244fe"
+  }
+}

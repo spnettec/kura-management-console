@@ -1,3 +1,9 @@
+## 2026-12-05 R296 Artemis 现代包生命周期通过
+
+- kura-artemis `29af8b9`（HEAD 正式包）+ 当前六组件在新 OrbStack 来宾首装；正式 REST 配置 BrokerInstance 起回环双向 TLS MQTT（28983）：无客户端证书/错口令被拒，QoS 1 RETAIN 发布与订阅读回一致。
+- 已装态 `dpkg --purge`、包缺席 PID 1 冷启：`siblings/artemis` 消失、无监听、Main 合法；原包保留重装：10 文件逐一相同、REST 读回原配置、服务端叶子证书与 retained 载荷与 seed 相同、四份快照逐字节不变。
+- 夹具：`/etc/kura` 为 0700 root，Main 读不到其下 PKCS12，复制到 `/usr/local/share/yofc-r296-artemis`（root:kurad）后经 REST 修正路径（R40 教训）。VM 停放，完整 4/12。[R296](../20261201/artemis-retention-r296/README.md)
+
 ## 2026-12-05 R295 #6 拒绝矩阵：7 类提案零副作用
 
 受托网关（R292 现场，第四次受托 boot REBOUND）经 `network.nm.writer.execute`：NAT 矩阵不符、未知接口 → `FORBIDDEN`；未审阅确认窗口、畸形地址 → `INVALID_ARGUMENT`；过期来源摘要、对未知事务 confirm/apply → `CONFLICT`。前后 NM 检查点 `ao 0`、nft 代次 3、`203.0.113.3/24`、无事务槽。VM 停放，完整 4/12。[R295](../20261201/nm-refusal-matrix-r295/README.md)
