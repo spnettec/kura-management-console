@@ -1,0 +1,15 @@
+2026-12-06 00:28:49
+active activating active
+             └─zzz-lxc-service.conf
+     Active: activating (auto-restart) (Result: exit-code) since Sun 2026-12-06 00:28:47 CST; 2s ago
+ Invocation: 6d0b2a217e1148adba3e3612b7b09874
+    Process: 2527 ExecStartPre=/usr/bin/nsenter --mount=/proc/1/ns/mnt --root=/proc/1/root --wd=/ -- /usr/bin/python3 -I /usr/lib/kura-management-agent/runtime_setup.py check --publish-snapshot-valida
+   Mem peak: 48.7M
+        CPU: 175ms
+Dec 06 00:28:47 yofc-gw-3 systemd[1]: kura-management-agent-v2.service: Scheduled restart job, restart counter is at 16.
+Dec 06 00:28:47 yofc-gw-3 systemd[1]: Starting kura-management-agent-v2.service - Independent Kura management agent with a dedicated non-Root identity...
+Dec 06 00:28:47 yofc-gw-3 nsenter[2527]: Native agent setup refused: Kura peer authority differs from its original Root proof
+Dec 06 00:28:47 yofc-gw-3 systemd[1]: kura-management-agent-v2.service: Control process exited, code=exited, status=1/FAILURE
+Dec 06 00:28:47 yofc-gw-3 systemd[1]: kura-management-agent-v2.service: Failed with result 'exit-code'.
+Dec 06 00:28:47 yofc-gw-3 systemd[1]: Failed to start kura-management-agent-v2.service - Independent Kura management agent with a dedicated non-Root identity.
+ls: cannot access '/run/kura-management-agent-runtime/': No such file or directory

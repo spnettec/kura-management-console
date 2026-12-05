@@ -1,0 +1,6 @@
+2026-12-06 00:30:39
+remote before {'enabled': True, 'bound': True, 'revision': 'ce48515e-78e8-450e-b02f-265e782907f7', 'connectionState': 'DISCONNECTED'}
+set-enabled {"result": {"activeRequests": 0, "bindingGeneration": "1", "bound": true, "canControl": true, "connectionState": "DISABLED", "enabled": false, "endpoint": "https://198.18.0.1:18444", "gatewayId": "yofc-gw-4", "recoveryRequired": false, "revision": "505b040d-f384-4456-b9bd-bacc4a33e813"}}
+remote after {'enabled': False, 'bound': True, 'revision': '505b040d-f384-4456-b9bd-bacc4a33e813', 'connectionState': 'DISABLED'}
+review(remote off) {"error": "UNSUPPORTED"}
+observer {"schemaVersion":1,"interfaces":["y310vlan","y310wan","y310trunk"]} -> {"error": "UNSUPPORTED"}

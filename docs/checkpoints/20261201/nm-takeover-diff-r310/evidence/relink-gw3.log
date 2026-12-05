@@ -1,0 +1,10 @@
+2026-12-06 00:28:23
+Running as unit: r307-udev.service; invocation ID: f6bc904e80c043f79f55d0c78a0fb9b0
+kura-y307vlan-connection:y307vlan:activated kura-y307wan-connection:y307wan:activated kura-y307vlan-connection:: kura-y307vlan-connection:: kura-y307vlan-connection:: kura-y307vlan-connection:: kura-y307wan-connection:: kura-y307wan-connection:: kura-y307wan-connection:: kura-y307wan-connection::
+active active
+Traceback (most recent call last):
+  File "/srv/yofc-r307/remote-off.py", line 4, in <module>
+    print('before', json.dumps(call('remote.status'))[:200])
+                               ~~~~^^^^^^^^^^^^^^^^^
+  File "s", line 13, in call
+FileNotFoundError: [Errno 2] No such file or directory
