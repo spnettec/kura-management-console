@@ -20,7 +20,7 @@
 - **第四台改用 OrbStack 来宾**（`GATEWAY_4_KIND=orb`）。用户已核定 OrbStack 来宾为可接受环境；原流程的 Parallels 第四台在当前没有“干净且装有 Parallels Tools”的基线：R285 克隆未装 Tools（`prlctl exec` 无法开会话，[尝试](evidence/attempts/run5-gw4-install-r285-no-tools-attempt.log)），从 `Ubuntu 26.04 ARM64` 新建的 APFS 克隆带 Tools 但其当前快照已装 Kura（基线不干净，[尝试](evidence/attempts/run5-gw4-install-parallels-dirty-baseline-attempt.log)）。两个 Parallels VM 已停放；新克隆 `YOFC E2E ARM64 R294 20261205`（[标识](evidence/attempts/parallels-clone-ids.txt)）保留未改。
 - **宿主到 OrbStack 网段被企业路由覆盖**（`192.168.0.0/16 → 172.20.1.1`，[证据](evidence/host-route-evidence.log)），浏览器登记经 `ssh <gw>@orb` 把来宾 443 转发到本机端口（`GWT_LOCAL_PORT`）；来宾内 443 与 `input-kura` 全程正常。
 - 日志扫描唯一“错误”命中是第一次 Parallels 尝试遗留的 `baseline-yofc-gw-4.log`（`E2E-EXIT 1`，见上）；20 条警告为 `update-rc.d`/`dpkg-statoverride` 的 Debian 包脚本常规告警。`RESULT.md` 记“transcript 末尾没有 `ALL STEPS PASSED`”是因为各步在排除环境阻断后逐个续接而非一次 `00-run-all.sh`；12 步回执本身全部 OK。
-- 四台网关登记后的首轮浏览器访问在安装后约 40 s 内遇到 GWT 登录表单未渲染（gw-2/3/4 首次 `locator('#login-user')` 超时，[示例](evidence/attempts/run5-yofc-gw-2-enroll.log)），数分钟后重试均通过；E2E 脚本已改为等待登录表单最多 180 s。登记为 GWT 首屏就绪时序观察（#7），不作产品缺陷判定。
+- 四台网关登记的首次浏览器访问遇到登录表单未渲染（gw-2/3 首次 30 s、gw-4 首次 180 s 的 `locator('#login-user')` 超时，[示例](evidence/attempts/run5-yofc-gw-2-enroll.log)），数分钟后重试均通过。复核 Kura 日志：首轮尝试期间服务端 **0 条请求**（Console 已于安装后 8 s 激活，Jetty 443 已监听），说明浏览器导航没有连到来宾，不是 GWT 就绪问题；归为宿主/浏览器侧首次连接的夹具观察（#7），不作产品缺陷判定。E2E 脚本已改为等待登录表单最多 180 s。
 
 ## E2E 脚本修正（console 仓）
 
