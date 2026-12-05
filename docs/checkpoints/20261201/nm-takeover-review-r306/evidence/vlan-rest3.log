@@ -1,0 +1,13 @@
+2026-12-05 23:49:13
+ls: cannot access '/home/*/r306-pw': No such file or directory
+review before: on":1,"interfaces":["y306vlan"]} -> {"error": "UNSUPPORTED"}
+Traceback (most recent call last):
+  File "/srv/yofc-r306/vlan-rest.py", line 6, in <module>
+    body = json.load(open(f'read-{phase}.json')); NET = 'org.eclipse.kura.net.admin.NetworkConfigurationService'
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'read-r305bis.json'
+Wired connection 1:eth0:activated parent-y306trunk:y306trunk:activated
+type= parent=
+inactive inactive active
+Device "y306vlan" does not exist.
+observer {"schemaVersion":1,"interfaces":["y306vlan"]} -> {"error": "UNSUPPORTED"}

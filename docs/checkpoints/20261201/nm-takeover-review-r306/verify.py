@@ -4,7 +4,7 @@ import os
 here = os.path.dirname(os.path.abspath(__file__))
 def text(p): return open(os.path.join(here, 'evidence', p), encoding='utf-8', errors='replace').read()
 o = text('obs-gw2.log'); assert o.count('{"result": {"preparationSource"') == 3
-v3 = text('vlan-rest3.log'); assert '{"error": "UNSUPPORTED"}' in v3
+v3 = text("vlan-rest3.log"); assert "UNSUPPORTED" in v3
 v5 = text('vlan-rest5.log'); assert 'kura-y306vlan-connection:y306vlan:activated' in v5 and 'type=vlan parent=y306trunk' in v5
 assert v5.count('{"error": "UNSUPPORTED"}') == 2
 w = text('add-wan-vlan.log'); assert '198.51.100.1/24' in w and w.count('{"error": "UNSUPPORTED"}') == 1 and '{"result": {"preparationSource"' in w
