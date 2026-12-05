@@ -7,9 +7,9 @@
 | 前置同 R304/R309：普通 profile 参数并重启 Kura、观察包 `0.1.0~r289.017f799-1`（`config.json` 列出全部 Kura 接口）、writer root 供给；VLAN 夹具 `y310trunk` + `r310-lan` | 通过 [日志](evidence/gw4-prep.log) |
 | REST：`y310vlan`（VLAN LAN 1310，v4/v6 + DHCP/DNS + `nat.enabled`）+ `y310wan`（VLAN WAN 1311，手工 `198.51.100.1/24`）+ 67/53 开放端口，PUT 200，两 profile activated | `review` → **`UNSUPPORTED`**（与 R309 等价配置）[日志](evidence/gw4-rest.log) |
 | `remote.set-enabled {expectedRevision, enabled:false}` → `enabled=false`、`connectionState=DISABLED`（仍 `bound=true`） | `review` 仍 `UNSUPPORTED` [日志](evidence/remote-toggle.log) |
-| 重装观察包（与 agent 同版）并重启两个 socket | `UNSUPPORTED` [日志](evidence/companion.log) |
+| 重启观察包/writer 两个 socket（观察包重装**未执行**：步骤里的 deb 路径写错，`dpkg -i` 报 cannot access archive） | `UNSUPPORTED` [日志](evidence/companion.log) |
 
-结论：**远程开关不是原因**（关闭后不变）；E2E 安装的网关在配置、观察包、writer root 与 R309 等价时仍被拒，差异收敄到安装路径本身（E2E 安装 vs `vm-install.sh` 的 `initialize → authorize-kura-peer → authorize-enrollment-reader → authorize-kura-remote-switch`，以及 Kura 在授权时的停止态）。
+结论：**远程开关不是原因**（关闭后不变）；E2E 安装的网关在配置、观察包、writer root 与 R309 等价时仍被拒（观察包重装这一项本轮未真正执行，待补），差异收敄到安装路径本身（E2E 安装 vs `vm-install.sh` 的 `initialize → authorize-kura-peer → authorize-enrollment-reader → authorize-kura-remote-switch`，以及 Kura 在授权时的停止态）。
 
 ## gw-3：R308 诊断的后果（登记）
 

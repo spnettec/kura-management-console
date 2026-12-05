@@ -1,6 +1,6 @@
 ## 2026-12-06 R310 差异核对：远程开关排除；gw-4 复现；gw-3 因 R308 诊断后 Agent 启动被拒
 
-- gw-4（E2E 安装、本版发行集）以 R309 等价配置（VLAN LAN+WAN、观察包覆盖全部接口、writer root 供给）复现 `UNSUPPORTED`；`remote.set-enabled false` 后仍 `UNSUPPORTED`（仍 bound）；重装观察包不变。[R310](../20261201/nm-takeover-diff-r310/README.md)
+- gw-4（E2E 安装、本版发行集）以 R309 等价配置（VLAN LAN+WAN、观察包覆盖全部接口、writer root 供给）复现 `UNSUPPORTED`；`remote.set-enabled false` 后仍 `UNSUPPORTED`（仍 bound）；重启观察包/writer socket 不变（观察包重装一项因 deb 路径写错未执行，待补）。[R310](../20261201/nm-takeover-diff-r310/README.md)
 - gw-3：R308 诊断桥装/恢复后，Agent `ExecStartPre` 拒绝启动 `Kura peer authority differs from its original Root proof`（fail-closed，auto-restart）；该现场需按原迁移路径修复或作后果现场保留。
 - 下一步：在 E2E 网关上补 `vm-install.sh` 的授权步骤（停 Kura/Agent → authorize-kura-peer / enrollment-reader 原迁移路径）看评审是否翻转，或反向在 R309 同款 VM 用 E2E 安装；定位后回到受托双 WAN。VM 停放，完整 5/12。
 
@@ -109,7 +109,7 @@
 
 **待用户核定**：#6 受托接管的差异定位方向已由 R309 回答（发行集链可用，差异在安装路径/场景）；七个 sibling 是否补打 `v2026.12.0-yofc`；Agent `757e120` 何时出下一版包。
 
-**无需核定可继续**：#6 多 WAN 受托组合（把 R277 双 WAN 夹具并入 R297 受托链，含 NAT 矩阵两对与切备）；#6 受托 IPv6 转发与多 WAN：#6 受托接管：#6 受托接管：R309 已证发行集链可用；差异已收敛到安装路径（R310：远程开关、观察包重装均排除；gw-3 Agent 启动被拒不可用）——在 gw-4 上补 vm-install.sh 的授权步骤（停 Kura/Agent → authorize-kura-peer / authorize-enrollment-reader 原迁移路径）看评审是否翻转，或反向在 R309 同款 VM 用 E2E 安装脚本，定位后回到受托双 WAN（R277b）；同时核对“网络 PUT 接受但未应用”的写路径语义（#3/#4）；R277b 开机后 `relinks.sh`（DHCP/named 随 y277lan 回来）+ `r302-fixture-routes.sh`，接管后验双 WAN 主用/切备与 IPv6 分片过受托转发（R301 已证本 R297 场景的冻结策略无 v6 转发，不能在此补）；#3 其余 provider/launcher；#1 其余 provider 重包；#7 GUI 故障恢复；#8 旧实例；#9 旧防火墙 v1 原 Root。外部延期不变。
+**无需核定可继续**：#6 多 WAN 受托组合（把 R277 双 WAN 夹具并入 R297 受托链，含 NAT 矩阵两对与切备）；#6 受托 IPv6 转发与多 WAN：#6 受托接管：#6 受托接管：R309 已证发行集链可用；差异已收敛到安装路径（R310：远程开关排除、socket 重启不变、观察包重装待补；gw-3 Agent 启动被拒不可用）——在 gw-4 上补 vm-install.sh 的授权步骤（停 Kura/Agent → authorize-kura-peer / authorize-enrollment-reader 原迁移路径）看评审是否翻转，或反向在 R309 同款 VM 用 E2E 安装脚本，定位后回到受托双 WAN（R277b）；同时核对“网络 PUT 接受但未应用”的写路径语义（#3/#4）；R277b 开机后 `relinks.sh`（DHCP/named 随 y277lan 回来）+ `r302-fixture-routes.sh`，接管后验双 WAN 主用/切备与 IPv6 分片过受托转发（R301 已证本 R297 场景的冻结策略无 v6 转发，不能在此补）；#3 其余 provider/launcher；#1 其余 provider 重包；#7 GUI 故障恢复；#8 旧实例；#9 旧防火墙 v1 原 Root。外部延期不变。
 
 **现场**：R21 唯一运行 VM。R309：`yofc-nm-replay-r309-20261206`（受托 COMMITTED `11355a00…`，开机后 relink + resolver-fixture）；gw-1/2 停放（R304–R307 状态）；gw-3 停放且 Agent 启动被拒（R308 后果）；gw-4 停放（远程开关已关，Kura 持有 y310vlan/y310wan）。停放：R290（退役现场）、R292（受托 COMMITTED `e4817249…`，Core `a04b2f5`）、R297（受托 COMMITTED `d5499e1f…`，Networking `729c661`；R301 后 WAN 带 IPv6 `2001:db8:237::1/64`（writer 事务 `c01eaf01…`），开机后须 relink + 重 pin resolv.conf + 补 `r297-v6` 到 `2001:db8:237::1` 路由）、R296 Artemis、R304 的 `yofc-gw-1`（本版发行集、单 WAN、普通模式；已带普通 profile 参数、观察包、空 writer root，非纯首装态）、R303 的 R277b（本版发行集，双 WAN 双栈，普通模式；LAN 带 DHCP/DNS，观察包已装，writer root 已供给，Kura 以普通 profile 参数启动，接管未开始）R300 四机终验的 4 台 OrbStack 网关 `yofc-gw-1..4` + 中心 `yofc-r300` 容器/卷（`yofc-r294` 容器/卷保留）、Parallels 克隆 `YOFC E2E ARM64 R294 20261205`。宿主注意：企业路由覆盖 OrbStack 网段，宿主直达来宾需 `ssh <gw>@orb -L` 转发或管理员加路由；OrbStack 的 resolv.conf 每次 boot 重建软链。
 
