@@ -1,3 +1,13 @@
+## 2026-12-05 R284 开场：#5 跨 Linux boot 交还/合法恢复/再接管链的 VM 现场已建
+
+新隔离 OrbStack Debian 13 ARM64 VM `yofc-nm-boot-chain-r284-20261205`（id `01M91RHXVDA69GSGD2BKG8P25M`）按 R236 的九件登记 pin 经 `vm-install.sh` 首装：Core `9351c97`、Networking `d8c651b`、Agent `d958345`（`0.1.0~r235`）、GWT/Deployment/Wires 同 R236，初始化号 `93acb597-549b-4dae-9c68-072e245beaee`，Main/Agent/NM/key-recovery 全部 active，HTTPS 302，writer Root 尚未建立，`dpkg --audit` 为空；observer deb 已送入但未装（R236 的 commission-scene 会按版本配对安装）。VM 已停放保留。原始记录与脚本在 `.management-restart-20261201/nm-boot-chain-r284/`（create/stage/install 取自 R277 的 VM 路线，input-pins 与 vm-install.sh 取自 R236）。
+
+移植计划（下一步直接执行，guest 脚本 2425 行在 `nm-interruption-r236/control/`，只有 18 处 docker 引用需换成 `orbctl run -m <id> -u root|kurad`）：
+1. `lan-fixture.sh` → `commission-scene.sh`（装 observer、`provision-nm-writer-root --initialization-id`、`native-fence-probe.py`）→ `commissioning.py`，沿 R113–R116 的 VM 版本核对差异（真实 NM、udev、`/proc/sys` 可写、Root inode/主机名/命名空间 id 断言改为 VM 实值）。
+2. `confirmed-edit.py`/`publish-handback.py`/`release-plan.py`/`retire-inverse.sh` 到交还入口（R230–R232 的容器版原件）。
+3. **真实 reboot**（`orbctl stop/start`，boot_id 变化）：按 R130/R132 的 VM 冷启核对原 Root、接管号、四道围栏、启动代；随后 `ordinary-after-release.sh` 核定合法恢复的普通 Main；再以新接管号沿 R233/R234 的 `recommission`/`owner-archive` 做再接管。
+4. 夹具约束：Kura `NMConfigurationEnforcementHandler` 会回滚外部 NM profile 修改并重新激活被断开的 WAN（R277 补证）；veth/命名空间不跨 boot，需 `relinks` 后重建。
+
 ## 2026-12-05 R283 Raw MQTT 三成员经产品 REST 连上独立 Mosquitto
 
 `/services/cloudconnection/v1` 建栈（`cloudEndpoint`）、`PUT configurations`（字段名 `configs`）、`connect`/`isConnected`/`instances` 全部核实；Mosquitto 实见 `r283-raw-fixture (k31)`；purge kura-cloud 时连接由 Core DataService 保持，包缺席冷启端点 404，保留重装后重连成功。手工逐个建三成员时 DataService 不自动连、同 client-id 互踢，已记录。完整 3/12。[R283](../20261201/cloud-stack-r283/README.md)
