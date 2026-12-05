@@ -1,3 +1,10 @@
+## 2026-12-05 R300 正式发布标签 v2026.12.0-yofc：四机复验通过，#12 本版签收（完整 5/12）
+
+- 用户核定标签名 `v2026.12.0-yofc`。先以与发布完全相同的一组制品重跑四机终验：Networking 换为含 R297 修复的 `729c661`（Core `a04b2f5`、Agent `017f799`、GWT `e03c807`、Deployment `a893fa5`、Wires `36b6aff`、中心镜像 `fd1f9063` 不变）——12 步 12 OK、4/4 online + kuraAvailable、0 条错误日志，四份安装回执与六组件摘要一致、中心镜像配对、四个独立 CSR/证书/绑定核对（OrbStack ×4 + compose 中心，gw-1 登记经 ssh 转发）。[R300](../20261201/release-tag-r300/README.md)
+- 七仓各建附注 tag `v2026.12.0-yofc` 并推送 fork、逐一 `ls-remote` 回读：kura `a04b2f5`、kura-networking `729c661`、kura-management-agent `017f799`（HEAD `757e120` 为发布后修复、未打包，不在本版）、kura-management-ui `e03c807`、kura-deployment `a893fa5`、kura-wires `36b6aff`、kura-management-console `fd1f9063`（与运行镜像配对；其后 110 个提交只改 docs/ 与 packaging/，镜像输入 0 变化）。六份 deb SHA-256 重算一致。发行记录 `docs/releases/v2026.12.0-yofc/`。
+- **#12 按本版范围签收**（[逐条件核对](../20261201/parent12-signoff-r300.md)）：新源码四机复验 + 正式 VM 安装链（R274/R277）+ 组件生命周期原数据（R270/R271、R278–R281、R296）+ 全盘冷读（R293）+ 正式标签。累计 **5/12**（#2、#5、#10、#11、#12）。
+- 登记：Parallels 第四台未执行；七个已实证 sibling 未打标签；Agent `757e120` 待下一版打包。四台来宾与 `yofc-r300-*` 容器已停放。
+
 ## 2026-12-05 R298 续：受托冷启后策略等价核定
 
 - 第五次受托冷启后六张表与接管前基线相同，163 条规则 = 120 已确认 + 43 夹具，34 条 kura 链，1 条 `postrouting-kura` masquerade；开机恢复的是已确认导入模型，`yofc-t-` 标记与 `inet yofc_nm` 不跨 boot（confirmed edit 后才出现），记为模型说明而非缺陷。R290 登记项 3 关闭。完整 4/12。[R298](../20261201/nm-owned-fragments-r298/README.md)
@@ -28,15 +35,15 @@
 
 受托网关（R292 现场，第四次受托 boot REBOUND）经 `network.nm.writer.execute`：NAT 矩阵不符、未知接口 → `FORBIDDEN`；未审阅确认窗口、畸形地址 → `INVALID_ARGUMENT`；过期来源摘要、对未知事务 confirm/apply → `CONFLICT`。前后 NM 检查点 `ao 0`、nft 代次 3、`203.0.113.3/24`、无事务槽。VM 停放，完整 4/12。[R295](../20261201/nm-refusal-matrix-r295/README.md)
 
-## 2026-12-05 续接入口（截至 R298 续，完整 4/12：#2、#5、#10、#11）
+## 2026-12-05 续接入口（截至 R300，完整 5/12：#2、#5、#10、#11、#12）
 
-**本日闭合**：#5 完整接管链（R291 Core 修复 → R292 OrbStack 整链 → 签收）；#6 的 DHCP/DNS 受托组合与受托报文（R297，用户方案 A，kura-networking `12194cb→729c661`，冷启后约 10 s 恢复）、拒绝矩阵（R295）、受托分片与策略等价（R298）；#12 的四机终验（R294，OrbStack ×4）与全盘冷读（R293）；#3 Artemis 现代生命周期（R296）。全部已提交并推送（kura `a04b2f5`、kura-networking `729c661`、kura-management-agent `757e120`、console `2d540d08`）。
+**本日闭合**：#12 本版签收（R300 四机复验 + 正式标签 `v2026.12.0-yofc`）；#5 完整接管链（R291 Core 修复 → R292 OrbStack 整链 → 签收）；#6 的 DHCP/DNS 受托组合与受托报文（R297，用户方案 A，kura-networking `12194cb→729c661`，冷启后约 10 s 恢复）、拒绝矩阵（R295）、受托分片与策略等价（R298）；#12 的四机终验（R294，OrbStack ×4）与全盘冷读（R293）；#3 Artemis 现代生命周期（R296）。全部已提交并推送（kura `a04b2f5`、kura-networking `729c661`、kura-management-agent `757e120`、console `2d540d08`）。
 
-**待用户核定**：#12 的正式发布标签命名与整套发行合同验收（候选包与中心镜像见 R294 清单）。
+**待用户核定**：是否给已做包生命周期实证的七个 sibling（Artemis `29af8b9`、Container `f5e7571`、Cloud `6344527`、OPC UA `31c6363`、Camel `9ec44ad`、Triton `7642e95`、yofc-runtime `b48f7ea`，均等于各仓 HEAD）补打 `v2026.12.0-yofc`（当前只在四机安装集的七仓打了标签）；Agent 发布后修复 `757e120` 何时出下一版包。
 
 **无需核定可继续**：#6 多 WAN 受托组合（把 R277 双 WAN 夹具并入 R297 受托链，含 NAT 矩阵两对与切备）；#6 IPv6 受托分片（本现场 WAN 无 IPv6，需加 IPv6 WAN）；#3 其余 provider/launcher；#1 其余 provider 重包；#7 GUI 故障恢复；#8 旧实例；#9 旧防火墙 v1 原 Root。外部延期不变。
 
-**现场**：R21 唯一运行 VM。停放：R290（退役现场）、R292（受托 COMMITTED `e4817249…`，Core `a04b2f5`）、R297（受托 COMMITTED `d5499e1f…`，含 R297/R298 修复后的 Networking `729c661`；开机后须 relink + 重 pin resolv.conf）、R296 Artemis、四机终验的 4 台 OrbStack 网关 + 中心 `yofc-r294` 容器/卷、Parallels 克隆 `YOFC E2E ARM64 R294 20261205`。宿主注意：企业路由覆盖 OrbStack 网段，宿主直达来宾需 `ssh <gw>@orb -L` 转发或管理员加路由；OrbStack 的 resolv.conf 每次 boot 重建软链。
+**现场**：R21 唯一运行 VM。停放：R290（退役现场）、R292（受托 COMMITTED `e4817249…`，Core `a04b2f5`）、R297（受托 COMMITTED `d5499e1f…`，含 R297/R298 修复后的 Networking `729c661`；开机后须 relink + 重 pin resolv.conf）、R296 Artemis、R300 四机终验的 4 台 OrbStack 网关 `yofc-gw-1..4` + 中心 `yofc-r300` 容器/卷（`yofc-r294` 容器/卷保留）、Parallels 克隆 `YOFC E2E ARM64 R294 20261205`。宿主注意：企业路由覆盖 OrbStack 网段，宿主直达来宾需 `ssh <gw>@orb -L` 转发或管理员加路由；OrbStack 的 resolv.conf 每次 boot 重建软链。
 
 ## 2026-12-05 R294 续：当前候选四机终验通过（4/4 online + kuraAvailable）
 
@@ -5490,7 +5497,7 @@ firewall-only 已补齐4个JAR Root权限、升级阶段/agent ownership保护�
 
 2026-11-24 按原合同重新核定，冻结闭环 **0/12**。逐项证据与缺项见 [本次父项复核](parent-status-review-20261124.md)。
 
-2026-12-01 已确认父项 #2 的[本版范围](../20261201/client-ca-release-scope.md)，并在当前版本[验收通过](../20261201/client-ca-release-acceptance.md)。当前累计 **1/12**。下列条目保留 2026-11-24 原台账，其他条目引用本次下线的中心批量入口时沿用同一决定。
+2026-12-01 已确认父项 #2 的[本版范围](../20261201/client-ca-release-scope.md)，并在当前版本[验收通过](../20261201/client-ca-release-acceptance.md)。当前累计 **1/12**。2026-12-05 追加：#5（[R292](../20261201/parent5-signoff-r292.md)）、#10、#11 按各自核定范围签收，#12 以正式标签 `v2026.12.0-yofc` 按本版范围签收（[R300](../20261201/parent12-signoff-r300.md)），累计 **5/12**。下列条目保留 2026-11-24 原台账，其他条目引用本次下线的中心批量入口时沿用同一决定。
 
 
 1. **完整密钥生命周期**：Root 可恢复轮换事务、原意图/回执及 UNKNOWN 门禁；原/新代双侧持久保留；多代加密备份与严格原钥恢复；安全的停机/启动交接；全部 provider 数据盘点、逐项原子重加密、原文件保留、重启核对和 GUI 下载/核对/确认。当前已有新 reader、Root多代备份、严格原集合缺失文件恢复与显式启动门禁的未部署候选；离线及Java受控reader现已支持显式指纹绑定的多代文件，修复logical-V1形似密文的合法密码恢复值错误（70测试及macOS/Linux实际JAR通过）。Root已增加不切换现用钥的代准备、不可变暂存历史及原加密备份上传核验；普通单钥/多代共同Root启动门禁已加入source默认unit和3个实际启动入口，原UNKNOWN即使单钥完好仍拒绝启动。reader/launcher/Core单元包文件配对、绑定包指纹的JVM运行期锁、核验原备份后的原生发布事务及独立generation-core-start授权已有候选。此前228检查点的Linux195项原生检查、2种权限的真实systemd/JDK21锁交接及1次实际Core闭环通过，当时ARM64 deb的43个实际文件及提取JAR通过；主Kura损坏不拖住冷恢复基础服务。原生故障测试继续使用明确的systemd/进程替身；另已通过一次实际发行包安装后的Core停机/发布/独立重启：真实Crypto与配置审计facade、快照reader就绪，旧密文保留且仍可解密、新密文代号切换。安装后模板清理缺陷已修复，195项原生+2种权限的systemd锁+1实际Core闭环通过；当时228包非缓存载荷逐项等同于实际验收包，不适用于后续已改变的候选。此为单个Ubuntu24.04 ARM64独立Core/合成数据profile，完整provider/runtime盘点、原子重加密及更多模式仍pending。维护后多代启动授权、原发布UNKNOWN恢复以及取消/已提交历史的GUI处置仍pending；原生历史/取消的当前有限范围见页首。agent已具备Core保管下的只读FD委托候选，完整运行时准入/权限仍pending，不能扩大agent原钥读取权。完整中断发布恢复（含缺原停止凭据/跨boot）、完整恢复/启动界面、provider重加密和正式六组件安装单元配对尚未完成，不能启用实际轮换或自动删除旧钥。旧弱钥仅迁移保留尚未完成安全轮换。

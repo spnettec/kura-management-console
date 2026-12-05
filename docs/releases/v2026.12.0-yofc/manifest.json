@@ -1,0 +1,185 @@
+{
+  "release": "v2026.12.0-yofc",
+  "date": "2026-12-05",
+  "branch": "heyoulin-kura",
+  "tagType": "annotated",
+  "workspace": "/Users/heyoulin/iot-kura-develop/git",
+  "verification": {
+    "round": "R300",
+    "scene": ".management-restart-20261201/four-gateway-r300",
+    "root": "root-run2",
+    "checkpoint": "docs/checkpoints/20261201/release-tag-r300",
+    "entry": "docs/e2e-scripts-20261126/00-run-all.sh",
+    "environment": "OrbStack Debian 13 ARM64 来宾 ×4（用户核定的可接受环境）+ docker compose 中心",
+    "result": "12/12 步 OK；4/4 online + kuraAvailable；日志扫描 0 条错误类命中；四份安装回执、六组件摘要、中心镜像配对、四个独立 CSR/证书/绑定均核对",
+    "earlierFourGatewayRun": "R294（Networking 9ef768b；R300 以 Networking 729c661 复验）",
+    "coldRead": "R293：已提交树 190 个检查点目录 SHA256SUMS 与 86 个 verify.py 全通过"
+  },
+  "components": {
+    "core": {
+      "repository": "kura",
+      "remote": "heyoulin",
+      "remoteUrl": "https://github.com/spnettec/kura.git",
+      "branch": "heyoulin-kura",
+      "tag": "v2026.12.0-yofc",
+      "tagObject": "b8e6eaeadde76b7efaeb50c54ab0daaea70da1d0",
+      "revision": "a04b2f533af37fc1fbe597c0d5814feb74de0143",
+      "repositoryHeadAtTagging": "a04b2f533af37fc1fbe597c0d5814feb74de0143",
+      "deb": {
+        "file": "kura_6.0.0+api2~git20261205025458.a04b2f5-1_arm64.deb",
+        "sha256": "563cf2f18912957faceb17f72f34d0ea7d94d70c1d3dd563ab3eb4c80598afaa",
+        "arch": "arm64",
+        "artifactSource": "/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-handback-dropin-r291/artifacts/kura_6.0.0+api2~git20261205025458.a04b2f5-1_arm64.deb"
+      }
+    },
+    "agent": {
+      "repository": "kura-management-agent",
+      "remote": "heyoulin",
+      "remoteUrl": "https://github.com/spnettec/kura-management-agent.git",
+      "branch": "heyoulin-kura",
+      "tag": "v2026.12.0-yofc",
+      "tagObject": "0b8930cbcc3b62a735dbab358d4c55a38c51a77f",
+      "revision": "017f79922f0fc1244cb0e2ec28c969514d696f4f",
+      "repositoryHeadAtTagging": "757e1205518a62caab215122014abf27f2f5d46b",
+      "deb": {
+        "file": "kura-management-agent_0.1.0~r289.017f799-1_arm64.deb",
+        "sha256": "8810f8721669bab6e3703280d4a7ddc199a170aedaa3de8457d558ecde46350a",
+        "arch": "arm64",
+        "artifactSource": "/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-handover-diagnostic-r288/artifacts-r289/agent-deb/kura-management-agent_0.1.0~r289.017f799-1_arm64.deb"
+      }
+    },
+    "networking": {
+      "repository": "kura-networking",
+      "remote": "heyoulin",
+      "remoteUrl": "https://github.com/spnettec/kura-networking.git",
+      "branch": "heyoulin-kura",
+      "tag": "v2026.12.0-yofc",
+      "tagObject": "0b009e5b51f322ee1637654d897f5df064cee2e6",
+      "revision": "729c66146d911cda1d5c35573c3cdc13fa49c740",
+      "repositoryHeadAtTagging": "729c66146d911cda1d5c35573c3cdc13fa49c740",
+      "deb": {
+        "file": "networking-r297.deb",
+        "sha256": "ba1e18b5dd10c285d8e8c91ef7ae38e5a8ef573be08960342af787b862ff36d3",
+        "arch": "all",
+        "artifactSource": "/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-owned-services-r297/artifacts/networking-r297.deb"
+      }
+    },
+    "gwt": {
+      "repository": "kura-management-ui",
+      "remote": "heyoulin",
+      "remoteUrl": "https://github.com/spnettec/kura-management-ui.git",
+      "branch": "heyoulin-kura",
+      "tag": "v2026.12.0-yofc",
+      "tagObject": "e711948a1b1291bd8a8657161bf7e09f93470543",
+      "revision": "e03c80742607d65e2ee4d8eec08873defb81d1e2",
+      "repositoryHeadAtTagging": "e03c80742607d65e2ee4d8eec08873defb81d1e2",
+      "deb": {
+        "file": "kura-management-ui_3.0.0+api2~git20261203075433.e03c807-1_all.deb",
+        "sha256": "6ee7203d6325328878b66aca4c2f064b127d4467dc7f54e381695062a2b54176",
+        "arch": "all",
+        "artifactSource": "/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/no-dispatch-terminal-r196/artifacts/kura-management-ui_3.0.0+api2~git20261203075433.e03c807-1_all.deb"
+      }
+    },
+    "deployment": {
+      "repository": "kura-deployment",
+      "remote": "heyoulin",
+      "remoteUrl": "https://github.com/spnettec/kura-deployment.git",
+      "branch": "heyoulin-kura",
+      "tag": "v2026.12.0-yofc",
+      "tagObject": "cb0d7128cb0ec222034f2f3a402ce3ae05d93bbc",
+      "revision": "a893fa5dfcede729a9f3cf5c201dfd17c5eff65a",
+      "repositoryHeadAtTagging": "a893fa5dfcede729a9f3cf5c201dfd17c5eff65a",
+      "deb": {
+        "file": "deployment-successor.deb",
+        "sha256": "38a8dc7f073f29a845ce2647e25804be38d9a19feb6ccaf9c671be44a6171ff9",
+        "arch": "all",
+        "artifactSource": "/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/system-update-verifier-r211/artifacts/deployment-successor.deb"
+      }
+    },
+    "wires": {
+      "repository": "kura-wires",
+      "remote": "heyoulin",
+      "remoteUrl": "https://github.com/spnettec/kura-wires.git",
+      "branch": "heyoulin-kura",
+      "tag": "v2026.12.0-yofc",
+      "tagObject": "60f7cc326751796ef8b6f466769de1da93615819",
+      "revision": "36b6aff1105f608e6114fef1373f8735905fcb80",
+      "repositoryHeadAtTagging": "36b6aff1105f608e6114fef1373f8735905fcb80",
+      "deb": {
+        "file": "kura-wires_3.0.0+api2~git20261202191014.36b6aff-1_all.deb",
+        "sha256": "55bf27ddc9e02ab323266b13783078ec10b0ff8d5093f7e8216ee232e8c6b706",
+        "arch": "all",
+        "artifactSource": "/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/workspace-storage-r154/artifacts/kura-wires_3.0.0+api2~git20261202191014.36b6aff-1_all.deb"
+      }
+    },
+    "console": {
+      "repository": "kura-management-console",
+      "remote": "origin",
+      "remoteUrl": "https://github.com/spnettec/kura-management-console.git",
+      "branch": "heyoulin-kura",
+      "tag": "v2026.12.0-yofc",
+      "tagObject": "0139a07febc22576497ce310eb2735d3abbeaea2",
+      "revision": "fd1f9063b59f96f3baedf08ea8475eaa8f3db881",
+      "repositoryHeadAtTagging": "d2c6797c9345b4e2cfb8a1584a3db2ccd8ca419f",
+      "image": {
+        "id": "sha256:1263304717f839d1c402990bc950ca9774fa90820117e81c587b1c3456ca1c1e",
+        "buildDefinition": "docker/Dockerfile",
+        "revisionLabel": "fd1f9063b59f96f3baedf08ea8475eaa8f3db881",
+        "imageInputsUnchangedThrough": "d2c6797c9345b4e2cfb8a1584a3db2ccd8ca419f"
+      }
+    }
+  },
+  "postReleaseCommitsNotInTag": {
+    "kura-management-agent": {
+      "revision": "757e1205518a62caab215122014abf27f2f5d46b",
+      "subject": "Recognise the firewall-ordered Networking drop-in in the removal allowance",
+      "note": "removal allowance 识别两种 Networking drop-in 摘要；发布后修复，未构建发行包，不在本版内"
+    },
+    "kura-management-console": {
+      "revision": "d2c6797c9345b4e2cfb8a1584a3db2ccd8ca419f",
+      "commitsAhead": 110,
+      "note": "其后提交只改 docs/ 与 packaging/（宿主侧安装器，不进入 docker/Dockerfile）；镜像构建输入 0 文件变化"
+    }
+  },
+  "lifecycleValidatedUntagged": {
+    "kura-artemis": {
+      "revision": "29af8b9e2c0cfcc2b75ff647c2c7ccfff39c0bca",
+      "isHead": true,
+      "evidence": "R296"
+    },
+    "kura-container": {
+      "revision": "f5e7571909a134ccccd4a4531e207114ec8b20eb",
+      "isHead": true,
+      "evidence": "R281"
+    },
+    "kura-cloud": {
+      "revision": "6344527e27b5baaf239693e208b9fc01029365b0",
+      "isHead": true,
+      "evidence": "R280"
+    },
+    "kura-opcua": {
+      "revision": "31c6363c7550fa7b2e61bba642b7d24192714f92",
+      "isHead": true,
+      "evidence": "R279"
+    },
+    "kura-camel": {
+      "revision": "9ec44adeeb5831120ed6a33b083aef2e204130e3",
+      "isHead": true,
+      "evidence": "R278"
+    },
+    "kura-triton": {
+      "revision": "7642e95d97ef5acd69587c362b4191015b30859f",
+      "isHead": true,
+      "evidence": "R271"
+    },
+    "kura-yofc-runtime": {
+      "revision": "b48f7ead90ca399b47077d9306ccd26bcd7a95ba",
+      "isHead": true,
+      "evidence": "R270"
+    }
+  },
+  "notes": [
+    "发行包未复制入库；以本清单的 SHA-256 在工作区现场冷读（artifactSource）",
+    "pki、中心凭据与 GWT 管理员口令为私密原件，只留在 E2E_ROOT，不入库"
+  ]
+}

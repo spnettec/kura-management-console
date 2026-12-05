@@ -1,0 +1,16 @@
+console HEAD d2c6797c9345b4e2cfb8a1584a3db2ccd8ca419f ; commits since fd1f9063: 110
+Dockerfile COPY inputs checked: ['frontend/react', 'docs/openapi-v1.json', 'Cargo.toml', 'Cargo.lock', 'rust-toolchain.toml', 'crates', 'migrations', 'docker']
+changed image inputs fd1f9063..HEAD: 0 files
+
+non-docs changes fd1f9063..HEAD (host-side packaging only, not COPY-ed into docker/Dockerfile):
+ packaging/agent_maintenance.py       | 146 ++++++++++++++++++++++++++++++++++-
+ packaging/cockpit/agent-control.js   |  37 +++++++++
+ packaging/cockpit/index.html         |   3 +
+ packaging/cockpit/installer.js       |  16 ++--
+ packaging/docker_control.py          |   2 +-
+ packaging/docker_maintenance.py      |  87 +++++++++++++++++++--
+ packaging/installer.py               |   6 +-
+ packaging/test_agent_maintenance.py  |  71 +++++++++++++++++
+ packaging/test_docker_maintenance.py | 132 ++++++++++++++++++++++++++++++-
+ 9 files changed, 483 insertions(+), 17 deletions(-)
+

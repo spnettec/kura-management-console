@@ -1,0 +1,33 @@
+# v2026.12.0-yofc · YOFC Kura 2026.12.0 正式发行记录
+
+2026-12-05。标签名由用户核定，发行内容取 R300 四网关终验实装的同一组制品：六组件正式包 + 中心镜像。逐仓元数据（tag 对象、提交、deb 文件名与 SHA-256、镜像 ID）见 [manifest.json](manifest.json)；验收证据见 [R300 检查点](../../checkpoints/20261201/release-tag-r300/README.md)，父项签收核对见 [parent12-signoff-r300](../../checkpoints/20261201/parent12-signoff-r300.md)。
+
+## 标签（附注 tag，均已推送到 fork）
+
+| 仓库 | 远端 | 标签指向 | 发行包 / 镜像 | SHA-256 |
+| --- | --- | --- | --- | --- |
+| kura（Core） | `heyoulin` | `a04b2f533a` | `kura_6.0.0+api2~git20261205025458.a04b2f5-1_arm64.deb` | `563cf2f18912957faceb17f72f34d0ea7d94d70c1d3dd563ab3eb4c80598afaa` |
+| kura-networking | `heyoulin` | `729c66146d` | `networking-r297.deb`（arm64） | `ba1e18b5dd10c285d8e8c91ef7ae38e5a8ef573be08960342af787b862ff36d3` |
+| kura-management-agent | `heyoulin` | `017f79922f` | `kura-management-agent_0.1.0~r289.017f799-1_arm64.deb` | `8810f8721669bab6e3703280d4a7ddc199a170aedaa3de8457d558ecde46350a` |
+| kura-management-ui（GWT） | `heyoulin` | `e03c807426` | `kura-management-ui_3.0.0+api2~git20261203075433.e03c807-1_all.deb` | `6ee7203d6325328878b66aca2c2f064b127d4467dc7f54e381695062a2b54176` |
+| kura-deployment | `heyoulin` | `a893fa5dfc` | `deployment-successor.deb`（arm64） | `38a8dc7f073f29a845ce2647e25804be38d9a19feb6ccaf9c671be44a6171ff9` |
+| kura-wires | `heyoulin` | `36b6aff110` | `kura-wires_3.0.0+api2~git20261202191014.36b6aff-1_all.deb` | `55bf27ddc9e02ab323266b13783078ec10b0ff8d5093f7e8216ee232e8c6b706` |
+| kura-management-console | `origin` | `fd1f9063b5` | 中心镜像 `sha256:1263304717f839d1c402990bc950ca9774fa90820117e81c587b1c3456ca1c1e` | 见镜像 ID |
+
+两处标签不在仓库当前 HEAD，均为有意：
+
+- **agent** 打在 R300 实装的 `017f79922f`。其后 `757e1205518`（removal allowance 识别两种 Networking drop-in 摘要）是发布后修复，尚未构建发行包，不属于本版。
+- **console** 打在与运行镜像配对的 `fd1f9063b5`。其后 110 个提交只改 `docs/` 与 `packaging/`（宿主侧安装器，不在 `docker/Dockerfile` 的 COPY 内），镜像构建输入（`frontend/react`、`crates`、`migrations`、`Cargo.*`、`docs/openapi-v1.json`、`docker/`）0 文件变化（[核对](../../checkpoints/20261201/release-tag-r300/evidence/console-image-inputs-check.txt)）。
+
+## 验收
+
+- **R300**（`.management-restart-20261201/four-gateway-r300/root-run2`）：`00-run-all.sh` 12 步 12 OK；4/4 网关 `online=True` 且 `kuraAvailable=True`；日志扫描 0 条错误类命中；四份安装回执与六组件摘要、中心镜像与源码配对、四个独立 CSR/证书/绑定回执逐项核对。环境为 OrbStack Debian 13 ARM64 来宾 ×4（用户核定可接受；宿主路由覆盖 OrbStack 网段，GWT 登记经 `ssh <gw>@orb -L` 转发）。
+- **R294**：同组 Core/Agent/GWT/Deployment/Wires 与中心镜像在 Networking `9ef768b` 下的上一轮四机终验；R300 以含 R297 修复的 Networking `729c661` 复验。
+- **R293**：已提交树全盘冷读 190 个检查点目录（SHA256SUMS 全通过）与 86 个 `verify.py`（全通过）。
+- **包生命周期实证（#3/#12 原数据）**：Camel `9ec44ad`（R278）、OPC UA `31c6363`（R279）、Cloud `6344527`（R280）、Container `f5e7571`（R281）、Triton `7642e95` 与 yofc-runtime `b48f7ea`（R270/R271）、Artemis `29af8b9`（R296）。这些仓库各自 HEAD 即实证提交，但**不在四机安装集内，本版未打标签**（manifest `lifecycleValidatedUntagged`）。
+
+## 边界
+
+- 发行包未复制入库，按 `manifest.json` 的 `artifactSource` 在工作区现场冷读，SHA-256 由 [deb-sha256.txt](../../checkpoints/20261201/release-tag-r300/evidence/deb-sha256.txt) 重新计算核对。
+- Parallels 第四台因无“干净且装有 Tools”的基线改用 OrbStack 来宾；原验收条件中的 Parallels 组合留作登记，不主张通过。
+- 签收范围与未闭合项见 [parent12-signoff-r300](../../checkpoints/20261201/parent12-signoff-r300.md)。
