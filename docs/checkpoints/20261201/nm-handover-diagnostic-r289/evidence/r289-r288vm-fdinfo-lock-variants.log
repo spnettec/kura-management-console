@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<string>", line 16, in <module>
+    info("child-after-exec", child2, fd)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 4, in info
+    def info(label, pid, f): print(label, "pid", pid, repr(open(f"/proc/{pid}/fdinfo/{f}").read()))
+                                                           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/proc/18044/fdinfo/3'
+owner pid self 'pos:\t0\nflags:\t02400002\nmnt_id:\t4130\nino:\t608\nlock:\t1: FLOCK  ADVISORY  WRITE 18040 00:1b3:608 0 EOF\n'
+child-inherited-fd pid 18043 'pos:\t0\nflags:\t02400002\nmnt_id:\t4130\nino:\t608\nlock:\t1: FLOCK  ADVISORY  WRITE 18040 00:1b3:608 0 EOF\n'

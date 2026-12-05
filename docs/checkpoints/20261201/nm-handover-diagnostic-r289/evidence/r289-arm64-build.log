@@ -1,0 +1,23 @@
+cargo 1.95.0 (f2d3ce0bd 2026-03-21)
+8f86e64fe2f2ec14504e207c4c46d52d67eb925e27475ee69c5eba74a2988a09  source-manifest.json
+55d18528083ba60bb3e5aaa6030e53c923133e49db1a305004ad2ecc6eb03f6b  /bridge.jar
+   Compiling kura-firewall-policy v0.1.18 (/source/crates/firewall-policy)
+   Compiling yofc-management-agent v0.1.0 (/source)
+    Finished `release` profile [optimized] target(s) in 1m 41s
+     Running unittests src/main.rs (/target/release/deps/yofc_management_agent-27b145d76bb613dd)
+
+running 2 tests
+test system_change::linux_lock::tests::accepts_the_exclusive_write_line_of_the_same_inode_on_any_device_encoding ... ok
+test system_change::linux_lock::tests::rejects_other_inodes_lock_modes_and_owners ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 899 filtered out; finished in 0.00s
+
+   Compiling yofc-management-agent v0.1.0 (/source)
+    Finished `release` profile [optimized] target(s) in 54.78s
+usage: build.py deb [-h] --binary BINARY --sha256 SHA256 --architecture
+                    {arm64,amd64} --version VERSION --destination DESTINATION
+                    --source-manifest SOURCE_MANIFEST --bridge-bundle
+                    BRIDGE_BUNDLE --bridge-sha256 BRIDGE_SHA256
+                    --core-loader-sha256 CORE_LOADER_SHA256 --runtime-profile
+                    {legacy-root-v1,native-nonroot-v1}
+build.py deb: error: the following arguments are required: --bridge-sha256, --core-loader-sha256, --runtime-profile
