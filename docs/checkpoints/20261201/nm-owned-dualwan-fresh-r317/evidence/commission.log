@@ -1,0 +1,35 @@
+/etc/machine-id: OK
+{"schemaVersion": 1, "initializationId": "b6e99717-96be-4d6d-97ae-084bba0b0e49", "rootProvisioned": true}
+Uid:	499	499	499	499
+CapEff:	0000000000000000
+NoNewPrivs:	1
+MainPID=15477
+Id=kura.service
+ActiveState=active
+
+MainPID=13714
+Id=kura-management-agent-v2.service
+ActiveState=active
+
+MainPID=14875
+Id=NetworkManager.service
+ActiveState=active
+50b74f2e27802a6274ab0fdb56f3495d2d23bc49283032911d58094e6bfed610  /var/lib/kura-legacy-firewall/rules/iptables
+d2840f7d90db88359750b487e51a2c96f84ff00d5610a8be04db1f04b88b74c6  /var/lib/kura-legacy-firewall/rules/ip6tables
+{"sourceDigest": "dce082c2b35c633dba4458b3425999a7499cf9d62dc8a00eeeda63c2e6418421", "selectedRuleCount": 129, "originalChains": 58, "writerModelSha256": "bf40cc4cf408d87600c6cc55cdc29e4e62ac32eb35f1148d6a2d63658f181d3a"}
+Operation f15be64e-dc42-492c-8043-1b6e98a0cc9b
+Once-only export prepared and original readback matched
+Before markers {'markerPairVerified': False, 'operationId': 'f15be64e-dc42-492c-8043-1b6e98a0cc9b', 'planSha256': '03fad44601c81c46ead2c32482ee76c4c08fb75fdc61bea6fc7528af3ddeb79f', 'schemaVersion': 1, 'state': 'PREPARED'}
+Single publisher dispatch exit 0
+Published and read back {'markerPairVerified': True, 'operationId': 'f15be64e-dc42-492c-8043-1b6e98a0cc9b', 'planSha256': '03fad44601c81c46ead2c32482ee76c4c08fb75fdc61bea6fc7528af3ddeb79f', 'schemaVersion': 1, 'state': 'FENCED'}
+/etc/kura/firewall-owner-agent inode 30743 sha256 b1d407f514847e04431b902f2fa8bfb9dabf3b532f16bd57ad672b7172555f09
+/etc/kura/network-owner-agent inode 30744 sha256 c32c7dc4761cb75f58ba086e21d1272ed6b8d8f57073b00e85d5e7fec4171ea9
+/var/lib/kura-management-nm-writer/nm-ownership/f15be64e-dc42-492c-8043-1b6e98a0cc9b.root-fence-arm.json inode 30740 sha256 b5499e8b8703d8caab5fab188abc8687a1520a57b6e1a0de4526e131e53a11d6
+/var/lib/kura-management-nm-writer/nm-ownership/f15be64e-dc42-492c-8043-1b6e98a0cc9b.root-fence-dispatch.json inode 30742 sha256 b5499e8b8703d8caab5fab188abc8687a1520a57b6e1a0de4526e131e53a11d6
+/var/lib/kura-management-nm-writer/nm-ownership/transaction.json inode 30745 sha256 30c43175ca5aaa7a99334f53cfbf261b6efca1238aa03b12283231c38dd7ffb6
+nativeApply {'state': 'FENCED', 'nativeTransfer': {'batchSha256': '06da9e2f39e2e1b0abab52fe09cb8f6a90d9a6e380cedec4b9b711ad00f61429', 'epoch': {'bootId': 'f85cc925-f65f-4a02-a5b6-9eb323c1b79b', 'namespaceDevice': 5, 'namespaceInode': 4026533477}, 'kernelDigest': 'd35b8bc5602dc348fe577f78787e4944ed481b5314affdcb788f443eea9c0e14', 'schemaVersion': 3, 'state': 'APPLIED'}} error None
+Live nft rules before/after and original replacement comments: (172, 0) (172, 129)
+nativeOriginal {'state': 'FENCED', 'nativeTransfer': {'batchSha256': '06da9e2f39e2e1b0abab52fe09cb8f6a90d9a6e380cedec4b9b711ad00f61429', 'epoch': {'bootId': 'f85cc925-f65f-4a02-a5b6-9eb323c1b79b', 'namespaceDevice': 5, 'namespaceInode': 4026533477}, 'kernelDigest': 'd35b8bc5602dc348fe577f78787e4944ed481b5314affdcb788f443eea9c0e14', 'schemaVersion': 3, 'state': 'APPLIED'}} error None
+initialize {'state': 'FENCED', 'nativeTransfer': {'batchSha256': '06da9e2f39e2e1b0abab52fe09cb8f6a90d9a6e380cedec4b9b711ad00f61429', 'epoch': {'bootId': 'f85cc925-f65f-4a02-a5b6-9eb323c1b79b', 'namespaceDevice': 5, 'namespaceInode': 4026533477}, 'kernelDigest': 'd35b8bc5602dc348fe577f78787e4944ed481b5314affdcb788f443eea9c0e14', 'schemaVersion': 3, 'state': 'APPLIED'}, 'initialization': {'initializedLayoutSha256': 'd35b8bc5602dc348fe577f78787e4944ed481b5314affdcb788f443eea9c0e14', 'initializedPolicySha256': '1c9aa0567ddd5fa321a8239ee741f7709f6e6864c60310c042d44b7a1840180f', 'initializedRevision': 1, 'operationId': 'f15be64e-dc42-492c-8043-1b6e98a0cc9b', 'originalFirewallDigest': '03e7635131604c5bea6a383c3d70582fe204e10c7d9b720d8029f315b808c4ea', 'originalSourceDigest': 'dce082c2b35c633dba4458b3425999a7499cf9d62dc8a00eeeda63c2e6418421', 'receiptSha256': '56f5b16ff5f4e3796a089f6d6ea9b287c9518fbbbcf197bed00fa6960739e6a4', 'schemaVersion': 1, 'state': 'COMMITTED'}} error None
+initializationOriginal {'state': 'FENCED', 'nativeTransfer': {'batchSha256': '06da9e2f39e2e1b0abab52fe09cb8f6a90d9a6e380cedec4b9b711ad00f61429', 'epoch': {'bootId': 'f85cc925-f65f-4a02-a5b6-9eb323c1b79b', 'namespaceDevice': 5, 'namespaceInode': 4026533477}, 'kernelDigest': 'd35b8bc5602dc348fe577f78787e4944ed481b5314affdcb788f443eea9c0e14', 'schemaVersion': 3, 'state': 'APPLIED'}, 'initialization': {'initializedLayoutSha256': 'd35b8bc5602dc348fe577f78787e4944ed481b5314affdcb788f443eea9c0e14', 'initializedPolicySha256': '1c9aa0567ddd5fa321a8239ee741f7709f6e6864c60310c042d44b7a1840180f', 'initializedRevision': 1, 'operationId': 'f15be64e-dc42-492c-8043-1b6e98a0cc9b', 'originalFirewallDigest': '03e7635131604c5bea6a383c3d70582fe204e10c7d9b720d8029f315b808c4ea', 'originalSourceDigest': 'dce082c2b35c633dba4458b3425999a7499cf9d62dc8a00eeeda63c2e6418421', 'receiptSha256': '56f5b16ff5f4e3796a089f6d6ea9b287c9518fbbbcf197bed00fa6960739e6a4', 'schemaVersion': 1, 'state': 'COMMITTED'}} error None
+Confirmed policy, inode, SHA (30755, '1c9aa0567ddd5fa321a8239ee741f7709f6e6864c60310c042d44b7a1840180f')

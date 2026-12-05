@@ -1,0 +1,22 @@
+fixture ok
+203.0.114.77 via 198.51.100.2 dev y289wan metric 100 
+203.0.114.77 via 198.51.100.66 dev y289wan2 metric 200 
+{"label": "primary-1", "route": {"dst": "203.0.114.77", "from": "192.0.2.10", "gateway": "198.51.100.2", "dev": "y289wan", "flags": [], "cache": [], "iif": "y289lan4"}}
+Traceback (most recent call last):
+  File "/srv/yofc-r317/dualwan-owned.py", line 41, in <module>
+    if sys.argv[1] == 'server': serve(sys.argv[2], int(sys.argv[3]), sys.argv[4], sys.argv[5])
+                                ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/yofc-r317/dualwan-owned.py", line 11, in serve
+    s.bind((ENDPOINT, port)); poll.register(s, selectors.EVENT_READ)
+    ~~~~~~^^^^^^^^^^^^^^^^^^
+OSError: [Errno 98] Address already in use
+{"wan": "wan1", "source": "198.51.100.1", "echoed": true}
+{"label": "primary-1", "via": "wan1", "echoVerified": true}
+Traceback (most recent call last):
+  File "/srv/yofc-r317/dualwan-owned.py", line 61, in <module>
+    else: check(phase, 'wan1' if phase.startswith('primary') else 'wan2')
+          ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/yofc-r317/dualwan-owned.py", line 36, in check
+    for p in procs: assert p.wait(timeout=8) == 0
+                           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

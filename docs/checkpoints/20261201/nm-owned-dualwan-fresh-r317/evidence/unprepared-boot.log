@@ -1,0 +1,31 @@
+boot before f85cc925-f65f-4a02-a5b6-9eb323c1b79b now ad0ae1c5-9646-4c73-9ffb-efdb92d5c70a
+new-boot
+same-root
+MainPID=0 Result=success ExecMainStatus=0 
+Id=kura-management-nm-firewall-boot.service ActiveState=inactive SubState=dead  Result=success 
+Id=kura-management-nm-core-boot.socket ActiveState=active SubState=listening  MainPID=215 Result=success ExecMainStatus=0 
+Id=NetworkManager.service ActiveState=active SubState=running  MainPID=694 Result=success ExecMainStatus=0 
+Id=kura-management-agent-v2.service ActiveState=active SubState=running  MainPID=0 Result=exec-condition ExecMainStatus=0 
+Id=kura.service ActiveState=inactive SubState=dead
+Dec 06 01:46:42 yofc-gw-1 firewall[185]: Agent owns the firewall; preserving rules and legacy backups
+Dec 06 01:46:42 yofc-gw-1 systemd[1]: Finished firewall.service - Firewall configuration.
+Dec 06 01:46:43 yofc-gw-1 yofc-management-agent[376]: Error: CONFLICT: Core cold boot requires original firewall restore and rebind
+Dec 06 01:46:43 yofc-gw-1 systemd[1]: kura-management-nm-core-boot@0-355-0.service: Main process exited, code=exited, status=1/FAILURE
+Dec 06 01:46:43 yofc-gw-1 systemd[1]: kura-management-nm-core-boot@0-355-0.service: Failed with result 'exit-code'.
+Dec 06 01:46:43 yofc-gw-1 setpriv[355]: Error: CONFLICT: missing or incomplete Core boot observation
+Dec 06 01:46:43 yofc-gw-1 setpriv[256]: Core native NM startup refused: Command '['/usr/bin/setpriv', '--regid=kura-management', '--clear-groups', '--bounding-set=-all', '--inh-caps=-all', '--ambient-caps=-all', '--no-new-privs', PosixPath('/usr/bin/yofc-manag
+Dec 06 01:46:43 yofc-gw-1 systemd[1]: kura.service: Skipped due to 'exec-condition'.
+Dec 06 01:46:43 yofc-gw-1 systemd[1]: Condition check resulted in kura.service - Kura being skipped.
+Dec 06 01:51:41 yofc-gw-1 systemd[1]: /usr/lib/systemd/system/kura.service:41: PIDFile= references a path below legacy directory /var/run/, updating /var/run/kura.pid → /run/kura.pid; please update the unit file accordingly.
+refused=1 handover-refused=0
+0
+0
+1
+ls: cannot access '/var/lib/kura-management-nm-writer/firewall/boot-restore': No such file or directory
+/var/lib/kura-management-nm-writer/firewall/:
+imported-confirmed.json
+kura-y289vlan-connection:y289vlan:activated
+kura-y289edit-connection:y289edit:activated
+kura-y289lan4-connection:y289lan4:activated
+kura-y289wan2-connection:y289wan2:activated
+kura-y289wan-connection:y289wan:activated
