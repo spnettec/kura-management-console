@@ -1,0 +1,17 @@
+kura-core installed 6.0.0+api2~git20261205003854.265e788-1
+kura-management-agent installed 0.1.0~r235.d958345-1
+kura-management-nm-observer installed 0.1.0~r235.d958345-1
+kura-networking installed 3.0.0~git20261203170443.d8c651b-226
+audit-clean
+NoNewPrivileges=yes
+Id=kura-dhcp.service
+DropInPaths=/run/systemd/system/service.d/zzz-lxc-service.conf /usr/lib/systemd/system/kura-dhcp.service.d/zzzz-kura-dhcp-no-new-privileges.conf
+Failed to get properties: Unit name kura-dhcp-service@.service is neither a valid invocation ID nor unit name.
+kura-dhcp pid=23336 nnp=1
+refused=0 unpaired=0 unpaired-export=8
+{"error": "CONFLICT"}
+0:0:700
+active
+active
+active
+9d782942-d2ed-4952-883b-5a79fd9d4387

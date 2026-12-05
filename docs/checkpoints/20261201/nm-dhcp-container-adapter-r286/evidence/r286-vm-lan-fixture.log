@@ -1,0 +1,42 @@
+tmpfs rw,nosuid,nodev,relatime,size=7370808k,nr_inodes=1048576,inode64
+Running as unit: r286-udev.service; invocation ID: 707efa4c1a6d432cb42e20d312305ce1
+Connection 'parent-y286trunk' (8b9eb86e-a85d-4502-9914-bb280588954e) successfully added.
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/9)
+Connection 'parent-y286trunk4' (1c708633-3861-44f3-b67e-f1021bfd8062) successfully added.
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/10)
+Connection 'parent-y286wanpar' (8013dd02-4282-4eda-b76f-781218a043eb) successfully added.
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/11)
+r286-v4 net:[4026534054]
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+raw4@if12        UP             fe80::c868:71ff:fe51:74c6/64
+wire4@raw4       UP             fe80::c868:71ff:fe51:74c6/64
+edit238@raw4     UP             203.0.113.20/24 fe80::c868:71ff:fe51:74c6/64
+r286-v6 net:[4026533517]
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+wire6@if10       UP             fe80::e5:f4ff:fe3c:b387/64
+vlan235@wire6    UP             2001:db8:235::20/64 fe80::e5:f4ff:fe3c:b387/64
+r286-wan net:[4026534157]
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+rawup@if15       UP             fe80::e841:79ff:fe1a:4eb1/64
+upstream@rawup   UP             198.51.100.2/24 fe80::e841:79ff:fe1a:4eb1/64
+DEVICE      TYPE      STATE                   CONNECTION
+y286vlan    vlan      connected               kura-y286vlan-connection
+y286edit    vlan      connected               kura-y286edit-connection
+y286lan4    vlan      connected               kura-y286lan4-connection
+y286wan     vlan      connected               kura-y286wan-connection
+y286trunk   ethernet  connected               parent-y286trunk
+y286trunk4  ethernet  connected               parent-y286trunk4
+y286wanpar  ethernet  connected               parent-y286wanpar
+lo          loopback  connected (externally)  lo
+eth0        ethernet  disconnected            --
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+eth0@if238       UP
+y286trunk@if2    UP
+y286vlan@y286trunk UP             2001:db8:235::1/64 fe80::523a:9645:500:78cf/64
+y286trunk4@if2   UP
+y286edit@y286trunk4 UP             203.0.113.1/24
+y286lan4@y286trunk4 UP             192.0.2.1/24
+y286wanpar@if2   UP
+y286wan@y286wanpar UP             198.51.100.1/24
+Result=success
+ExecMainStatus=0

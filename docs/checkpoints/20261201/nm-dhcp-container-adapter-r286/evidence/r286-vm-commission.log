@@ -1,0 +1,23 @@
+/etc/machine-id: OK
+{"schemaVersion": 1, "initializationId": "d396a0d1-463b-4ee2-9ef8-e4eb9fa2e979", "rootProvisioned": true}
+Uid:	499	499	499	499
+CapEff:	0000000000000000
+NoNewPrivs:	1
+MainPID=22610
+Id=kura.service
+ActiveState=active
+
+MainPID=13794
+Id=kura-management-agent-v2.service
+ActiveState=active
+
+MainPID=16849
+Id=NetworkManager.service
+ActiveState=active
+74eb1332c3a1c92197deffa2905f9b5e24924c259c6e081f5bbaebc490460d12  /var/lib/kura-legacy-firewall/rules/iptables
+64f152c3c5fc8e9a623520df118a1cf6971a3fbe251738aee8794e1ca491b098  /var/lib/kura-legacy-firewall/rules/ip6tables
+Traceback (most recent call last):
+  File "/srv/yofc-r286/native-fence-probe.py", line 26, in <module>
+    assert review.get("result", {}).get("state") == "UNMANAGED", review.get("error")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CONFLICT

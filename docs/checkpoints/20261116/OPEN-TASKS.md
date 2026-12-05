@@ -1,3 +1,7 @@
+## 2026-12-05 用户核定：OrbStack 来宾为可接受环境 → R286 修复 DHCP 单元 NNP 覆盖
+
+kura `265e788`：为 `kura-dhcp.service` 与 `kura-dhcp-service@.service` 打包 `zzzz-kura-dhcp-no-new-privileges.conf`（同 clock broker 既有做法），`kura_clock_broker.py` 泛化为 `PRIVILEGES_DROPINS` 并支持模板实例；新增回归含 broker ≤ `MAX_BYTES`。新 OrbStack VM 首装 + 原位升级：有效 `NoNewPrivileges=yes`，DHCP apply 不再拒绝，守护进程 `NoNewPrivs=1`。剩余：handover review 仍 CONFLICT（需 agent 侧诊断途径）、`await-model` 的 DNS 监听未满足（Kura dnsmasq `port=0`，运行时配置 0 字节）。R284 VM fenced half-configured 停放。#12 四机终验的 OrbStack 环境适用性已由用户核定。完整 3/12。[R286](../20261201/nm-dhcp-container-adapter-r286/README.md)
+
 ## 2026-12-05 R285 开场：#5 跨 boot 链改在 Parallels Ubuntu 26.04 ARM64 VM 上，现场已建
 
 按 R133 路线从 R37 快照（`{b4ab518d…}` / `{e9802f1a…}`）链接克隆出 `YOFC NM Native Cold ARM64 R285 20261205`（id `{509285e1-6dac-4b17-9877-88e7b48e73f2}`，3 GiB，三块 host-only 网卡 + 共享主网卡），克隆前/后 preflight 与源 VM 快照一致；新身份：主机名 `yofc-nm-boot-chain-parallels-r285-20261205`、machine-id `b6b9f9fb…`、Root `2050:2`、boot `aed25462…`、新 ssh ed25519 主机密钥 `SHA256:q1NzWV9I…`，新 pinned 密钥在 `.management-restart-20261201/nm-boot-chain-parallels-r285/private/`，`ssh.sh root` 可用。**环境核对：`/run/systemd/system/service.d/` 不存在、journald `NoNewPrivileges=yes`**——Parallels 来宾没有 OrbStack 那个全局 drop-in，可核证 systemd 级硬化。Kura 尚未安装，NetworkManager 尚未装（R116 的 `install-network-deps.sh` 负责）。

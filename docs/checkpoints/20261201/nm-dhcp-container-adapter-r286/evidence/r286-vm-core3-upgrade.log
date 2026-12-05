@@ -1,0 +1,18 @@
+core-fixed3.deb: OK
+6.0.0+api2~git20261205003854.265e788-1
+audit-clean-before
+    kura-wires 3.0.0+api2~git20261202191014.36b6aff-1 installed
+
+Kura encryption key is provisioned privately; existing encrypted data was not reencrypted.
+CONFIGURED upgrade /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+audit-clean-after
+kura-core installed 6.0.0+api2~git20261205003854.265e788-1
+NoNewPrivileges=yes
+Id=kura-dhcp.service
+DropInPaths=/run/systemd/system/service.d/zzz-lxc-service.conf /usr/lib/systemd/system/kura-dhcp.service.d/zzzz-kura-dhcp-no-new-privileges.conf
+NoNewPrivileges=yes
+Id=kura-clock-broker.service
+DropInPaths=/run/systemd/system/service.d/zzz-lxc-service.conf /usr/lib/systemd/system/kura-clock-broker.service.d/zzzz-kura-clock-no-new-privileges.conf
+NoNewPrivileges=yes
+DropInPaths=/run/systemd/system/service.d/zzz-lxc-service.conf /usr/lib/systemd/system/kura-dhcp-service@.service.d/zzzz-kura-dhcp-no-new-privileges.conf
+https=302
