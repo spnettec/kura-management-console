@@ -1,0 +1,13 @@
+2026-12-05 20:36:22
+/usr/share/kura-management-agent/java
+/usr/share/kura-management-agent/java/org.eclipse.kura.management.bridge.jar
+/usr/share/kura-management-agent/java-bridge.json
+drwxr-xr-x 1 root root     76 Dec  5 20:23 .
+drwxr-xr-x 1 root root    222 Dec  5 20:23 ..
+-rw-r--r-- 1 root root 153843 Dec  5 09:24 org.eclipse.kura.management.bridge.jar
+-rw-r----- 1 root kura-key-control 898466 Feb  1  1980 org.apache.felix.http.bridge-5.1.8.jar
+42:FIREWALL_BOOT_META = '/usr/share/kura-management-agent/firewall-boot.json'
+45:ROOT_FENCE_META = '/usr/share/kura-management-agent/root-fence.json'
+50:READER_META = '/usr/share/kura-management-agent/enrollment-reader.json'
+1152:        provenance = self.reader_json(self.reader_file('/usr/share/kura-management-agent/source-manifest.json', limit=2 * 1024 * 1024))
+2137:        bridge = self.reader_file('/usr/share/kura-management-agent/java/org.eclipse.kura.management.bridge.jar',

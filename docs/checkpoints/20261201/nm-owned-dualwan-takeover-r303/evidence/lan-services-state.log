@@ -1,0 +1,12 @@
+2026-12-05 20:30:19
+active active active
+Dec 05 20:30:14 yofc-nm-vm-boot-fresh-r277b-20261205 dnsmasq[2815]: started, version 2.91 DNS disabled
+Dec 05 20:30:14 yofc-nm-vm-boot-fresh-r277b-20261205 dnsmasq[2815]: compile time options: IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset nftset auth DNSSEC loop-detect 
+Dec 05 20:30:14 yofc-nm-vm-boot-fresh-r277b-20261205 dnsmasq-dhcp[2815]: DHCP, IP range 192.0.2.110 -- 192.0.2.115, lease time 1h
+Dec 05 20:30:14 yofc-nm-vm-boot-fresh-r277b-20261205 dnsmasq-dhcp[2815]: DHCP, sockets bound exclusively to interface y277lan
+Dec 05 20:30:14 yofc-nm-vm-boot-fresh-r277b-20261205 systemd[1]: Started kura-dhcp.service - Kura IPv4 DHCP server.
+Dec 05 20:30:13 yofc-nm-vm-boot-fresh-r277b-20261205 named[2681]: all zones loaded
+Dec 05 20:30:13 yofc-nm-vm-boot-fresh-r277b-20261205 named[2681]: FIPS mode is disabled
+Dec 05 20:30:13 yofc-nm-vm-boot-fresh-r277b-20261205 named[2681]: running
+Dec 05 20:30:13 yofc-nm-vm-boot-fresh-r277b-20261205 systemd[1]: Started named.service - BIND Domain Name Server.
+tcp 192.0.2.1:53 udp 0.0.0.0%y277lan:67 udp 192.0.2.1:53

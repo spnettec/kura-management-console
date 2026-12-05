@@ -1,0 +1,10 @@
+2026-12-05 20:31:15
+{"error": "UNSUPPORTED"}
+
+Dec 05 20:28:38 yofc-nm-vm-boot-fresh-r277b-20261205 systemd[1]: Starting kura-management-agent-v2.service - Independent Kura management agent with a dedicated non-Root identity...
+Dec 05 20:28:39 yofc-nm-vm-boot-fresh-r277b-20261205 systemd[1]: Started kura-management-agent-v2.service - Independent Kura management agent with a dedicated non-Root identity.
+Dec 05 20:28:39 yofc-nm-vm-boot-fresh-r277b-20261205 yofc-management-agent[1211]: 2026-12-05T12:28:39.944518Z  INFO yofc_management_agent: agent local control ready socket=/run/kura-management-agent-runtime/control.sock
+Dec 05 20:31:08 yofc-nm-vm-boot-fresh-r277b-20261205 yofc-management-agent[1211]: Native NM handover request refused: UNSUPPORTED: registered Kura handover source unavailable
+Dec 05 20:28:38 yofc-nm-vm-boot-fresh-r277b-20261205 systemd-tmpfiles[158]: /usr/lib/tmpfiles.d/legacy.conf:14: Duplicate line for path "/run/lock", ignoring.
+Dec 05 20:30:43 yofc-nm-vm-boot-fresh-r277b-20261205 systemd[1]: /usr/lib/systemd/system/kura.service:41: PIDFile= references a path below legacy directory /var/run/, updating /var/run/kura.pid → /run/kura.pid; please update the unit file accordingly.
+Dec 05 20:31:08 yofc-nm-vm-boot-fresh-r277b-20261205 yofc-management-agent[1211]: Native NM handover request refused: UNSUPPORTED: registered Kura handover source unavailable

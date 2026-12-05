@@ -1,0 +1,15 @@
+2026-12-05 20:32:39
+== kura-peer-status
+  --request-id REQUEST_ID
+== complete-kura-peer
+  --request-id REQUEST_ID
+== prepare-retained-local-peer-removal
+       --package PACKAGE --sha256 SHA256   --request-id REQUEST_ID   --initialization-id INITIALIZATION_ID   --package PACKAGE   --sha256 SHA256
+== prepare-local-kura-source-update
+                                                         --request-id REQUEST_ID                                                          --package PACKAGE                                             
+== inspect-maintenance
+
+{"requestId":"2ef4bb85-8b06-4bb9-ad8a-52223b45f6a4","schemaVersion":1,"sha256":"5b6fee0672389fdcd51e5617cfbb3e4b1e21170bd79bc8e63cbf7fd5eb277bfd"}
+
+2ef4bb85-8b06-4bb9-ad8a-52223b45f6a4
+{"schemaVersion": 1, "initializationId": "5ee8ba4b-c005-4623-80fa-9e30566b7a47", "identity": null, "remoteEnabled": false, "transactions": {"sourceUpdate": "ABSENT", "peerAuthorization": "ABSENT", "materialAuthorization": "ABSENT", "switchAuthorization": "ABSENT", "transport": "ABSENT", "retainedRemoval": "ABSENT", "enrollment": "ABSENT", "renewal": "ABSENT", "remoteSwitch": "ABSENT", "remoteRecovery": "ABSENT", "firewallBootRestore": "ABSENT", "network": "ABSENT", "firewall": "ABSENT", "recovery": "ABSENT", "ordinary-boot": "ABSENT", "system-control": "ABSENT", "networkManager": "ABSENT", "nmOwnership": "ABSENT"}, "executions": {}}

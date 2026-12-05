@@ -1,0 +1,10 @@
+2026-12-05 20:30:50
+pid 3449 ppid 1 main 3449
+grep: (standard input): binary file matches
+pid 4250 ppid 7 main 3449
+-Dkura.home=/opt/eclipse/kura
+-Dkura.management.ordinary.profile.id=profile-008c8c35-e1fc-4c75-a29a-d9f30eb3d36b
+-Dkura.management.ordinary.verification.enabled=true
+/opt/eclipse/kura/bin/start_kura_background.sh:16:  if [ "$KURA_NM_STARTUP_ARGS" != /etc/kura-startup/nm-owner.jvm.args ]; then
+/opt/eclipse/kura/bin/start_kura_background.sh:21:     [ -e /etc/kura-startup/nm-native-ownership-profile.json ] ||
+/opt/eclipse/kura/bin/start_kura_background.sh:22:     [ -L /etc/kura-startup/nm-native-ownership-profile.json ]; then

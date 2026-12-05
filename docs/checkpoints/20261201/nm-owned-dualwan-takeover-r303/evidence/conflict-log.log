@@ -1,0 +1,23 @@
+2026-12-05 20:36:44
+2026-12-05 06:14:51 duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+2026-12-05 06:15:01 duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+2026-12-05 06:15:31 duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+2026-12-05 06:22:47 duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+2026-12-05 06:26:36 duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+2026-12-05 06:45:59 duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+2026-12-05 20:14:51 duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+2026-12-05 20:21:02 duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+2026-12-05 20:23:31 duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+2026-12-05 20:25:02 duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+2026-12-05 20:28:39 duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+2026-12-05 20:30:33 duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+2026-12-05 20:32:04 duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+2026-12-05 20:34:35 duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+----
+24:        <RollingFile name="RollingFile" fileName="${log_dir}/${log_name}.log" filePattern="${archive_dir}/${log_name}-%d{MM-dd-yy-HH-mm-ss}-%i.log.gz">
+33:        <RollingFile name="audit" fileName="${log_dir}/${log_name}-audit.log" filePattern="${archive_dir}/${log_name}-audit-%d{MM-dd-yy-HH-mm-ss}-%i.log.gz">
+log4j.xml
+total 0
+drwx------ 1 kurad kurad              0 Dec  5 06:14 .
+drwxr-x--- 1 root  kura-key-control 150 Dec  5 20:18 ..
+bind-control configuration-dispatch-journal-v1 dhcp-control

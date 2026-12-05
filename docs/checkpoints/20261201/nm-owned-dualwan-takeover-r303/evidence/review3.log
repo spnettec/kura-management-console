@@ -1,0 +1,5 @@
+2026-12-05 20:33:25
+network.nm.writer.handover {"error": "UNSUPPORTED"}
+network.nm.inspect {"result": {"backend": "NetworkManager", "schemaVersion": 1, "source": {"devices": [{"activeConnectionPath": "/org/freedesktop/NetworkManager/ActiveConnection/15", "activeProfile": {"appliedSha256": "730bfea059984845e1cc47addc4c8317477ac1a31282552f420b19bcbc9b70c6", "appliedVersion": 15, "connectionType": "802-3-ethernet", "flags": 0, "profilePath": "/org/freedesktop/NetworkManager/Settings/3", "requiresAdoption": true, "settingsSha256": "730bfea059984845e1cc47addc4c8317477ac1a31282552f420b19bcbc9b70c6", "unsaved": false, "uuid": "42b6971f-cebd-4c66-9e7d-d81ba286ae2b", "versionId": 7, "wiredShape": false}, "devicePath": "/org/freedesktop/NetworkManager/Devices/3", "deviceType": 20, "interfac
+agent.status {"result": {"agentAvailable": true, "kuraAvailable": true, "uptimeSeconds": 81, "version": "0.1.0"}}
+Dec 05 20:33:25 yofc-nm-vm-boot-fresh-r277b-20261205 yofc-management-agent[5093]: Native NM handover request refused: UNSUPPORTED: registered Kura handover source unavailable

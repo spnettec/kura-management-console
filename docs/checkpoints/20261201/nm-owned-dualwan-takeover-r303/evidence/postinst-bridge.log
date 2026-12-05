@@ -1,0 +1,60 @@
+2026-12-05 20:36:28
+            raise RuntimeError('Original installed Agent execution profile required')
+
+    def observed_firewall_upgrade(self, old, new, package, phase):
+        if self.root != Path('/') or new != package['version'] or phase not in ('before-stop', 'before-unpack'):
+            raise RuntimeError('Observed firewall upgrade requires its exact candidate package and phase')
+        record_path = self.nm_package_path(package, 'observed.json')
+        candidate_path = self.nm_package_path(package, 'bin')
+        stop_path = self.nm_package_path(package, 'observed-stop')
+        if os.path.lexists(self.path(self.nm_package_path(package, 'json'))):
+            raise RuntimeError('Ambiguous original package continuation')
+        record = self.reader_file(record_path, mode=0o600, limit=16384)
+        candidate = self.reader_file(candidate_path, mode=0o500, limit=64 * 1024 * 1024)
+        bridge = self.reader_file('/usr/share/kura-management-agent/java/org.eclipse.kura.management.bridge.jar',
+                                  limit=8 * 1024 * 1024)
+        if (hashlib.sha256(candidate).hexdigest() != package['binarySha256']
+                or hashlib.sha256(bridge).hexdigest() != package['bridgeSha256']):
+            raise RuntimeError('Observed firewall upgrade requires the exact candidate and installed Java bridge')
+        settings = self.check()
+        decision = self.path(STATE + '/remote-management.json')
+        if (any(settings.get(key, '0') != '0' for key in (
+                'AGENT_REMOTE_ENABLED', 'AGENT_FIREWALL_WRITE', 'AGENT_KURA_FIREWALL_WRITE'))
+                or (decision.exists() and self.reader_json(decision.read_bytes()).get('enabled') is not False)):
+            raise RuntimeError('Close remote and firewall writes before observed firewall maintenance')
+        stopped = os.path.lexists(self.path(stop_path))
+        if not stopped and phase == 'before-unpack':
+            raise RuntimeError('Original observed firewall upgrade has no Agent stop intent')
+        self.require_installed_nm_agent_service()
+        verified_phase = 'before-unpack' if stopped else phase
+        result = self.run(['/usr/bin/setpriv', '--regid=kura-management', '--clear-groups', candidate_path,
+                           'original-firewall-observed-upgrade', verified_phase, old, new],
+                          check=True, capture_output=True, text=True, timeout=70)
+        verified = self.reader_json(result.stdout)
+        record_sha = hashlib.sha256(record).hexdigest()
+        source_sha = verified.get('transactionSha256')
+        if (type(verified.get('schemaVersion')) is not int or verified['schemaVersion'] != 1
+                or verified.get('phase') != verified_phase or verified.get('dispatchAuthorized') is not False
+                or verified.get('admissionSha256') != record_sha
+                or not isinstance(source_sha, str) or not re.fullmatch('[a-f0-9]{64}', source_sha)):
+            raise RuntimeError('Observed firewall verification does not bind this package receipt')
+        self.guard_writer(observed_firewall=source_sha)
+        if stopped:
+            self.inactive()
+        else:
+            self.put_durable(stop_path, record_sha + '\n')
+            if self.systemctl('stop', UNIT) is None:
+                raise RuntimeError('Actual packaged Agent systemd service required')
+            self.inactive()
+
+    def nm_package_upgrade(self, old, new, package, phase):
+        """Admit only the specific original plan and two exact release generations."""
+        if self.root != Path('/') or new != package['version']:
+{
+  "symbolicName": "org.eclipse.kura.management.bridge",
+  "version": "1.0.0.202612020942",
+  "sha256": "55d18528083ba60bb3e5aaa6030e53c923133e49db1a305004ad2ecc6eb03f6b",
+  "path": "/usr/share/kura-management-agent/java/org.eclipse.kura.management.bridge.jar",
+  "coreLoaderProtocol": 1,
+  "coreLoaderSha256": "547a54ef690cb38f4895bfd659883c32a0003addb53bd633a236daffc706b033"
+}

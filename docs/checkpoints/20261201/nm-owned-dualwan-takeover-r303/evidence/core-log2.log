@@ -1,0 +1,16 @@
+2026-12-05 20:33:19
+Dec 05 20:31:08 yofc-nm-vm-boot-fresh-r277b-20261205 yofc-management-agent[1211]: 2026-12-05T12:31:08.227760Z  WARN yofc_management_agent::local: local control peer rejected error=unexpected end of file
+Dec 05 20:31:08 yofc-nm-vm-boot-fresh-r277b-20261205 yofc-management-agent[1211]: Native NM handover request refused: UNSUPPORTED: registered Kura handover source unavailable
+Dec 05 20:31:08 yofc-nm-vm-boot-fresh-r277b-20261205 yofc-management-agent[1211]: 2026-12-05T12:31:08.241355Z  WARN yofc_management_agent::local: local control peer rejected error=unexpected end of file
+Dec 05 20:32:04 yofc-nm-vm-boot-fresh-r277b-20261205 python3[4890]: Kura su PAM policy check-installed accepted.
+Dec 05 20:32:04 yofc-nm-vm-boot-fresh-r277b-20261205 yofc-management-agent[5093]: 2026-12-05T12:32:04.799825Z  INFO yofc_management_agent: agent local control ready socket=/run/kura-management-agent-runtime/control.sock
+Dec 05 20:32:13 yofc-nm-vm-boot-fresh-r277b-20261205 NetworkManager[436]: <info>  [1796473933.5112] audit: op="connection-update" uuid="42b6971f-cebd-4c66-9e7d-d81ba286ae2b" name="kura-y277lan-connection" args="connection.timestamp" pid=5283 uid=999 result="success"
+Dec 05 20:32:13 yofc-nm-vm-boot-fresh-r277b-20261205 NetworkManager[436]: <info>  [1796473933.5132] audit: op="connection-activate" uuid="42b6971f-cebd-4c66-9e7d-d81ba286ae2b" name="kura-y277lan-connection" pid=5283 uid=999 result="success"
+Dec 05 20:32:13 yofc-nm-vm-boot-fresh-r277b-20261205 NetworkManager[436]: <info>  [1796473933.5299] device (y277lan): Activation: starting connection 'kura-y277lan-connection' (42b6971f-cebd-4c66-9e7d-d81ba286ae2b)
+Dec 05 20:32:13 yofc-nm-vm-boot-fresh-r277b-20261205 NetworkManager[436]: <info>  [1796473933.5939] audit: op="connection-update" uuid="b56ae650-7b02-4366-82ff-d796ec70e8c7" name="kura-y277wan1-connection" args="connection.timestamp" pid=5283 uid=999 result="success"
+Dec 05 20:32:13 yofc-nm-vm-boot-fresh-r277b-20261205 NetworkManager[436]: <info>  [1796473933.5964] audit: op="connection-activate" uuid="b56ae650-7b02-4366-82ff-d796ec70e8c7" name="kura-y277wan1-connection" pid=5283 uid=999 result="success"
+Dec 05 20:32:13 yofc-nm-vm-boot-fresh-r277b-20261205 NetworkManager[436]: <info>  [1796473933.6006] device (y277wan1): Activation: starting connection 'kura-y277wan1-connection' (b56ae650-7b02-4366-82ff-d796ec70e8c7)
+Dec 05 20:32:13 yofc-nm-vm-boot-fresh-r277b-20261205 NetworkManager[436]: <info>  [1796473933.6209] audit: op="connection-update" uuid="7d0861eb-cc5c-4462-a671-13a22ebaaedb" name="kura-y277wan2-connection" args="connection.timestamp" pid=5283 uid=999 result="success"
+Dec 05 20:32:13 yofc-nm-vm-boot-fresh-r277b-20261205 NetworkManager[436]: <info>  [1796473933.6236] audit: op="connection-activate" uuid="7d0861eb-cc5c-4462-a671-13a22ebaaedb" name="kura-y277wan2-connection" pid=5283 uid=999 result="success"
+Dec 05 20:32:13 yofc-nm-vm-boot-fresh-r277b-20261205 NetworkManager[436]: <info>  [1796473933.6278] device (y277wan2): Activation: starting connection 'kura-y277wan2-connection' (7d0861eb-cc5c-4462-a671-13a22ebaaedb)
+bind-control configuration-dispatch-journal-v1 dhcp-control
