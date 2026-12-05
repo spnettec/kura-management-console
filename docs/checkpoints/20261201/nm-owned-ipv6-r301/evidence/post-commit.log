@@ -1,0 +1,30 @@
+2026-12-05 20:06:24
+== writer review
+ownership CURRENT_CORE_VERIFIED error None
+/var/lib/kura-management-nm-writer/nm/history/c01eaf01-0fde-4a20-acd6-9c370ceecd07.checkpoint.intent.json 6415 bytes
+/var/lib/kura-management-nm-writer/nm/history/c01eaf01-0fde-4a20-acd6-9c370ceecd07.firewall.intent.json 512 bytes
+/var/lib/kura-management-nm-writer/nm/history/c01eaf01-0fde-4a20-acd6-9c370ceecd07.intent.json 1367 bytes
+/var/lib/kura-management-nm-writer/nm/history/c01eaf01-0fde-4a20-acd6-9c370ceecd07.journal.json 2515 bytes
+/var/lib/kura-management-nm-writer/nm/history/c01eaf01-0fde-4a20-acd6-9c370ceecd07.profile.intent.json 6335 bytes
+/var/lib/kura-management-nm-writer/nm/history/c01eaf01-0fde-4a20-acd6-9c370ceecd07.receipt.json 341 bytes
+original readback INVALID_ARGUMENT
+== receipt
+/var/lib/kura-management-nm-writer/nm/history/c01eaf01-0fde-4a20-acd6-9c370ceecd07.receipt.json
+{'operationId': 'c01eaf01-0fde-4a20-acd6-9c370ceecd07', 'sourceDigest': 'e960527a74bd9e2eb2aa027b29e184cc0bae4de6cd413343ebe4696775cf95be', 'candidateDigest': '65c0e70db8fbbfd5349c3b3aa0fe09b16870c67c5b465dae91b9ffe307d3d8a9', 'state': 'COMMITTED'}
+== confirmed nat
+/var/lib/kura-management-nm-writer/nm/nat-confirmed.json
+{"schemaVersion":1,"operationId":"c01eaf01-0fde-4a20-acd6-9c370ceecd07","receiptSha256":"7f657ae5b1c373e3c0faef8208ac492336d5f4842b6b338bcc91e1133911a84a","nat":{"schemaVersion":2,"pairs":[{"lan":"y289lan4","wan":"y289wan"}]}}
+
+== Core journal since the edit
+refused=0 handover-refused=0
+== Core network view of y289wan
+{'net.interface.y289wan.config.dhcpClient4.enabled': False, 'net.interface.y289wan.config.ip4.prefix': 24, 'net.interface.y289wan.config.ip4.status': 'netIPv4StatusEnabledWAN', 'net.interface.y289wan.config.ip6.status': 'netIPv6StatusDisabled', 'net.interface.y289wan.config.ip4.address': '198.51.100.1', 'net.interface.y289wan.config.ip4.dnsServers': '198.51.100.2', 'net.interface.y289wan.config.vlan.id': 237, 'net.interface.y289wan.config.vlan.parent': 'y289wanpar', 'net.interface.y289wan.type': 'VLAN'}
+== agent journal
+Dec 05 20:01:06 yofc-nm-owned-r297-20261205 yofc-management-agent[696]: 2026-12-05T12:01:06.494023Z  WARN yofc_management_agent::local: local control peer rejected error=unexpected end of file
+Dec 05 20:01:10 yofc-nm-owned-r297-20261205 yofc-management-agent[696]: 2026-12-05T12:01:10.634360Z  WARN yofc_management_agent::local: local control peer rejected error=unexpected end of file
+Dec 05 20:01:15 yofc-nm-owned-r297-20261205 yofc-management-agent[696]: 2026-12-05T12:01:15.260189Z  WARN yofc_management_agent::local: local control peer rejected error=unexpected end of file
+Dec 05 20:01:24 yofc-nm-owned-r297-20261205 yofc-management-agent[696]: 2026-12-05T12:01:24.595327Z  WARN yofc_management_agent::local: local control peer rejected error=unexpected end of file
+Dec 05 20:01:39 yofc-nm-owned-r297-20261205 yofc-management-agent[696]: 2026-12-05T12:01:39.583905Z  WARN yofc_management_agent::local: local control peer rejected error=unexpected end of file
+Dec 05 20:01:41 yofc-nm-owned-r297-20261205 yofc-management-agent[696]: 2026-12-05T12:01:41.576791Z  WARN yofc_management_agent::local: local control peer rejected error=unexpected end of file
+Dec 05 20:06:27 yofc-nm-owned-r297-20261205 yofc-management-agent[696]: 2026-12-05T12:06:27.507893Z  WARN yofc_management_agent::local: local control peer rejected error=unexpected end of file
+Dec 05 20:06:27 yofc-nm-owned-r297-20261205 yofc-management-agent[696]: 2026-12-05T12:06:27.508124Z  WARN yofc_management_agent::local: local control peer rejected error=unexpected end of file

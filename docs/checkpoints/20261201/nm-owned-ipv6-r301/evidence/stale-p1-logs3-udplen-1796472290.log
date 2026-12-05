@@ -1,0 +1,14 @@
+2026-12-05 20:04:43
+lan fragment src=2001:db8:235::20 dst=2001:db8:235::1 id=143533345 offset=1448 more=0 length=1000
+lan fragment src=2001:db8:235::20 dst=2001:db8:235::1 id=1975820184 offset=0 more=1 length=1448
+lan fragment src=2001:db8:235::20 dst=2001:db8:235::1 id=1975820184 offset=1448 more=0 length=1000
+Traceback (most recent call last):
+  File "/srv/yofc-r297/r301-dns6.py", line 75, in <module>
+    assert all(sum(l for _, l in f.values()) in (96, 2440) for _, f in groups), received  # each reassembled UDP datagram carries the EDNS-padded DNS query
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {('2001:db8:235::20', '2001:db8:235::1', 143533345): {0: (True, 1448), 1448: (False, 1000)}, ('2001:db8:235::20', '2001:db8:235::1', 1975820184): {0: (True, 1448), 1448: (False, 1000)}}
+---
+client query p-a.r297.test qtype=1 bytes=96 sha256=8b70e1f092964194 -> rcode=0 answer=[(1, b'\xcb\x00q\xeb')]
+client query p-a.r297.test qtype=1 bytes=2440 sha256=76604d469f36ba17 -> rcode=0 answer=[(1, b'\xcb\x00q\xeb')]
+client query p-aaaa.r297.test qtype=28 bytes=96 sha256=184b470b35d6b756 -> rcode=0 answer=[(28, b' \x01\r\xb8\xff\xff\x0
+client query p-aaaa.r297.test qtype=28 bytes=2440 sha256=9684b4db57d4b7cc -> rcode=0 answer=[(28, b' \x01\r\xb8\xff\xff\

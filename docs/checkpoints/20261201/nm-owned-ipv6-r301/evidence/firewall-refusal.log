@@ -1,0 +1,11 @@
+2026-12-05 20:06:09
+login 200
+GET 200
+confirmed ipv6 firewall properties: {'firewall.ipv6.forward.policy': 'drop', 'firewall.agent.revision': '1', 'firewall.ipv6.input.policy': 'drop', 'firewall.ipv6.allow.icmp': True, 'firewall.agent.sourceDigest': '364386494e4613f9a94edff002c98f130eb9e2c0b2c547d78e006122c77aab62', 'firewall.ipv6.port.forwarding': '', 'firewall.ipv6.nat': '', 'firewall.ipv6.output.policy': 'accept', 'firewall.ipv6.open.ports': '53,udp,2001:db8:235:0:0:0:0:0/64,y289vlan,,,,#;53,tcp,2001:db8:235:0:0:0:0:0/64,y289vlan,,,,#'}
+PUT firewall.ipv6.nat (owned mode) -> HTTP 500
+{"failures":[{"id":"update","message":"Configuration Error: UNSUPPORTED: explicit firewall transaction required"}]}
+GET after 200
+after: {'firewall.agent.revision': '1', 'firewall.agent.sourceDigest': '364386494e4613f9a94edff002c98f130eb9e2c0b2c547d78e006122c77aab62', 'firewall.ipv6.nat': ''}
+# Warning: table ip6 filter is managed by iptables-nft, do not touch!
+0
+no v6 forward accept for y289wan (unchanged)

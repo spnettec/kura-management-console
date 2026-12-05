@@ -1,0 +1,37 @@
+2026-12-05 20:04:50
+9: y289wan    inet6 2001:db8:237::1/64 scope global noprefixroute \       valid_lft forever preferred_lft forever
+    inet6 2001:db8:237::2/64 scope global 
+gateway y289vlan MTU 1500; LAN client MTU mtu 1500
+== ip6 input policy
+policy drop
+# Warning: table ip6 filter is managed by iptables-nft, do not touch!
+		iifname "y289vlan" meta l4proto tcp ip6 saddr 2001:db8:235::/64 tcp dport 53 accept
+		iifname "y289vlan" meta l4proto udp ip6 saddr 2001:db8:235::/64 udp dport 53 accept
+		meta l4proto ipv6-icmp meta l4proto ipv6-icmp icmpv6 type echo-reply accept
+		meta l4proto ipv6-icmp meta l4proto ipv6-icmp icmpv6 type echo-request accept
+client query p-a.r297.test qtype=1 bytes=96 sha256=8b70e1f092964194 -> rcode=0 answer=[(1, b'\xcb\x00q\xeb')]
+client query p-a.r297.test qtype=1 bytes=2440 sha256=76604d469f36ba17 -> rcode=0 answer=[(1, b'\xcb\x00q\xeb')]
+client query p-aaaa.r297.test qtype=28 bytes=96 sha256=184b470b35d6b756 -> rcode=0 answer=[(28, b' \x01\r\xb8\xff\xff\x00\x00\x00\x00\x00\x00\x00\x00\x025')]
+client query p-aaaa.r297.test qtype=28 bytes=2440 sha256=9684b4db57d4b7cc -> rcode=0 answer=[(28, b' \x01\r\xb8\xff\xff\x00\x00\x00\x00\x00\x00\x00\x00\x025')]
+lan fragment src=2001:db8:235::20 dst=2001:db8:235::1 id=528394889 offset=0 more=1 length=1448
+lan fragment src=2001:db8:235::20 dst=2001:db8:235::1 id=528394889 offset=1448 more=0 length=1000
+lan fragment src=2001:db8:235::20 dst=2001:db8:235::1 id=1201809327 offset=0 more=1 length=1448
+lan fragment src=2001:db8:235::20 dst=2001:db8:235::1 id=1201809327 offset=1448 more=0 length=1000
+Dec 05 20:04:51 yofc-nm-owned-r297-20261205 ip[1706]: dnsmasq[1706]: query[A] p-a.r297.test from 198.51.100.1
+Dec 05 20:04:51 yofc-nm-owned-r297-20261205 ip[1706]: dnsmasq[1706]: query[A] p-a.r297.test from 198.51.100.1
+Dec 05 20:04:51 yofc-nm-owned-r297-20261205 ip[1706]: dnsmasq[1706]: query[AAAA] p-aaaa.r297.test from 198.51.100.1
+Dec 05 20:04:51 yofc-nm-owned-r297-20261205 ip[1706]: dnsmasq[1706]: query[AAAA] p-aaaa.r297.test from 198.51.100.1
+upstream saw 4 queries (4 distinct names; EDNS padding makes the wire query 96 or 2440 bytes)
+== IPv6 LAN -> WAN-side forwarding
+# Warning: table ip6 filter is managed by iptables-nft, do not touch!
+system forwarding 0; FORWARD policy policy drop; forward-kura accept rules: 11 (all icmpv6)
+# Warning: table ip6 filter is managed by iptables-nft, do not touch!
+forward-kura counter before: packets 0
+system forwarding raised to 1 by the fixture (system owner action), not persisted
+system forwarding restored to 0
+# Warning: table ip6 filter is managed by iptables-nft, do not touch!
+forward-kura counter after: packets 1
+client: no reply (timeout) to WAN-side target 2001:db8:237::77
+client: no reply (timeout) to WAN-side target 2001:db8:237::77
+wan-side listener: nothing arrived
+fragmented IPv6 UDP DNS to the owned gateway: two fragments on the wire, reassembled, answered; LAN->WAN IPv6 forwarding dropped by the frozen owned policy with system forwarding either off or on

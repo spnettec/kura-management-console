@@ -1,0 +1,29 @@
+2026-12-05 20:05:58
++ set -euo pipefail
++ umask 077
++ cd /srv/yofc-r297
+++ stat -c %d:%i /
+++ cat root
++ test 1048752:257 = 1048752:257
++ phase=r301refuse
++ base=https://127.0.0.1
++ curl_local=(curl --silent --show-error --max-time 40 --insecure)
++ cookie=/srv/yofc-r297/rest-cookie-r301refuse
++ header=/srv/yofc-r297/rest-xsrf-header-r301refuse
++++ cat fixture-password
+++ printf '{"username":"admin","password":"%s"}' 'FixtureA9!FeG9w-Sb-YIMKbuUkkHCn1xpcv_oLcpU'
++ login='{"username":"admin","password":"FixtureA9!FeG9w-Sb-YIMKbuUkkHCn1xpcv_oLcpU"}'
+++ curl --silent --show-error --max-time 40 --insecure -o rest-login-r301refuse.json -w '%{http_code}' -c /srv/yofc-r297/rest-cookie-r301refuse -H 'Content-Type: application/json' --data '{"username":"admin","password":"FixtureA9!FeG9w-Sb-YIMKbuUkkHCn1xpcv_oLcpU"}' https://127.0.0.1/services/session/v1/login/password
+login 200
++ code=200
++ echo 'login 200'
++ test 200 = 200
+++ curl --silent --show-error --max-time 40 --insecure -o rest-xsrf-r301refuse.json -w '%{http_code}' -b /srv/yofc-r297/rest-cookie-r301refuse https://127.0.0.1/services/session/v1/xsrfToken
++ code=200
++ test 200 = 200
+++ python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["xsrfToken"])' rest-xsrf-r301refuse.json
++ printf 'X-XSRF-Token: %s\n' 813741c8-74d7-410e-9672-45d02587f303
++ route=/services/networkConfiguration/v1/configurableComponents/configurations
+++ curl --silent --show-error --max-time 40 --insecure -o read-r301refuse.json -w '%{http_code}' -b /srv/yofc-r297/rest-cookie-r301refuse -H @/srv/yofc-r297/rest-xsrf-header-r301refuse /services/networkConfiguration/v1/configurableComponents/configurations
+curl: (3) URL rejected: No host part in the URL
++ code=000

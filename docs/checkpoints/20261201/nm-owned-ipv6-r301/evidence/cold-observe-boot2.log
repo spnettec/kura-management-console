@@ -1,0 +1,45 @@
+2026-12-05 20:11:35
+boot before cd8a4aac-5db2-4068-9e9d-5abe90135692 now 60491e5e-ec29-49cc-bde3-6e5ebe4463c9
+new-boot
+same-root
+MainPID=0 Result=success ExecMainStatus=0 
+Id=kura-management-nm-firewall-boot.service ActiveState=active SubState=exited  Result=success 
+Id=kura-management-nm-core-boot.socket ActiveState=active SubState=listening  MainPID=271 Result=success ExecMainStatus=0 
+Id=NetworkManager.service ActiveState=active SubState=running  MainPID=696 Result=success ExecMainStatus=0 
+Id=kura-management-agent-v2.service ActiveState=active SubState=running  MainPID=1062 Result=success ExecMainStatus=0 
+Id=kura.service ActiveState=active SubState=running
+Dec 05 20:10:57 yofc-nm-owned-r297-20261205 firewall[190]: Agent owns the firewall; preserving rules and legacy backups
+Dec 05 20:10:57 yofc-nm-owned-r297-20261205 systemd[1]: Finished firewall.service - Firewall configuration.
+Dec 05 20:11:00 yofc-nm-owned-r297-20261205 yofc-management-agent[255]: {"bootId":"60491e5e-ec29-49cc-bde3-6e5ebe4463c9","bootReceiptSha256":"474de78f45600555910c9a9285fbc118e164f6725fe3e725bde7d30959adf12b","revision":1,"sourceDigest":"f85f395395818cd077efa45
+Dec 05 20:11:00 yofc-nm-owned-r297-20261205 systemd[1]: Finished kura-management-nm-firewall-boot.service - Restore the original commissioned Kura NetworkManager firewall.
+Dec 05 20:11:01 yofc-nm-owned-r297-20261205 setpriv[374]: {"bootId":"60491e5e-ec29-49cc-bde3-6e5ebe4463c9","state":"REBOUND"}
+Dec 05 20:11:01 yofc-nm-owned-r297-20261205 python3[719]: Kura su PAM policy check-installed accepted.
+Dec 05 20:11:02 yofc-nm-owned-r297-20261205 sh[760]: [gen_config_ini] duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+Dec 05 20:11:20 yofc-nm-owned-r297-20261205 systemd[1]: /usr/lib/systemd/system/kura.service:41: PIDFile= references a path below legacy directory /var/run/, updating /var/run/kura.pid → /run/kura.pid; please update the unit file accordingly.
+refused=0 handover-refused=0
+table ip filter
+table ip nat
+table ip mangle
+table ip6 filter
+table ip6 nat
+table ip6 mangle
+table inet yofc_nm
+iptables v1.8.11 (nf_tables): table `filter' is incompatible, use 'nft' tool.0
+
+iptables v1.8.11 (nf_tables): table `nat' is incompatible, use 'nft' tool.
+0
+1
+/var/lib/kura-management-nm-writer/firewall/:
+boot-restore
+confirmed.json
+imported-confirmed.json
+networking-baseline
+
+/var/lib/kura-management-nm-writer/firewall/boot-restore:
+0e1814ad-5e97-4a44-9b4d-6707dabef3bd.rebind.json
+0e1814ad-5e97-4a44-9b4d-6707dabef3bd.receipt.json
+32f4c478-1613-46ad-89a1-1b8f0664c1e7.rebind.json
+kura-y289wan-connection:y289wan:activated
+kura-y289vlan-connection:y289vlan:activated
+kura-y289edit-connection:y289edit:activated
+kura-y289lan4-connection:y289lan4:activated

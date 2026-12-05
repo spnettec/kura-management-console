@@ -1,0 +1,17 @@
+2026-12-05 20:01:03
+    inet6 2001:db8:237::2/64 scope global 
+active
+active
+active
+before ('disabled', '', '')
+source {'sourceDigest': 'e960527a74bd9e2eb2aa027b29e184cc0bae4de6cd413343ebe4696775cf95be'}
+source device view {"activeConnectionPath": "/org/freedesktop/NetworkManager/ActiveConnection/6", "devicePath": "/org/freedesktop/NetworkManager/Devices/9", "deviceType": 11, "interface": "y289wan", "managed": true, "state": 100}
+active profile view {"appliedSha256": "a05aa6eb485dd37606ac8e4075c1081a8f74f5ff2948a733d54c47c382ccd003", "appliedVersion": 6, "connectionType": "vlan", "flags": 0, "profilePath": "/org/freedesktop/NetworkManager/Settings/3", "requiresAdoption": true, "settingsSha256": "a05aa6eb485dd37606ac8e4075c1081a8f74f5ff2948a733d54c47c382ccd003", "unsaved": false, "uuid": "6b474eb8-b2f4-49be-a129-161058bb8046", "versionId": 2, "wiredShape": false}
+prepare {'state': 'PREPARED', 'operationId': 'c01eaf01-0fde-4a20-acd6-9c370ceecd07', 'candidateDigest': '65c0e70db8fbbfd5349c3b3aa0fe09b16870c67c5b465dae91b9ffe307d3d8a9'}
+apply {'state': 'WAIT_CONFIRM', 'operationId': 'c01eaf01-0fde-4a20-acd6-9c370ceecd07'}
+during ('manual', '2001\\:db8\\:237\\:\\:1/64', '9: y289wan    inet6 2001:db8:237::1/64 scope global tentative noprefixroute \\       valid_lft forever preferred_lft forever')
+Traceback (most recent call last):
+  File "/srv/yofc-r297/r301-ipv6-wan.py", line 64, in <module>
+    assert during[0]=='manual' and '2001:db8:237::1/64' in during[1] and '2001:db8:237::1/64' in during[2]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

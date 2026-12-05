@@ -1,0 +1,117 @@
+2026-12-05 19:58:53
+== ip6 filter
+table ip6 filter {
+	chain forward-kura {# Warning: table ip6 filter is managed by iptables-nft, do not touch!
+
+		counter packets 0 bytes 0 jump forward-kura-ipf
+		counter packets 0 bytes 0 jump forward-kura-pf
+		meta l4proto ipv6-icmp meta l4proto ipv6-icmp icmpv6 type destination-unreachable accept
+		meta l4proto ipv6-icmp meta l4proto ipv6-icmp icmpv6 type packet-too-big accept
+		meta l4proto ipv6-icmp meta l4proto ipv6-icmp xt match "icmp6" accept
+		meta l4proto ipv6-icmp meta l4proto ipv6-icmp xt match "icmp6" accept
+		meta l4proto ipv6-icmp meta l4proto ipv6-icmp xt match "icmp6" accept
+		meta l4proto ipv6-icmp meta l4proto ipv6-icmp xt match "icmp6" accept
+		meta l4proto ipv6-icmp meta l4proto ipv6-icmp xt match "icmp6" accept
+		meta l4proto ipv6-icmp meta l4proto ipv6-icmp xt match "icmp6" accept
+		meta l4proto ipv6-icmp meta l4proto ipv6-icmp xt match "icmp6" accept
+		meta l4proto ipv6-icmp meta l4proto ipv6-icmp xt match "icmp6" accept
+		meta l4proto ipv6-icmp meta l4proto ipv6-icmp xt match "icmp6" accept
+		return
+	}
+}
+table ip6 filter {
+	chain forward-kura-ipf {
+		return
+	}
+}
+table ip6 filter {
+	chain forward-kura-pf {
+		return
+	}
+}
+== ip filter (v4)
+table ip filter {
+	chain forward-kura {
+		counter packets 0 bytes 0 jump forward-kura-ipf
+		counter packets 0 bytes 0 jump forward-kura-pf
+		iifname "y289lan4" oifname "y289wan" accept
+		iifname "y289wan" oifname "y289lan4" ct state established,related accept
+		return
+	}
+}
+table ip filter {
+	chain forward-kura-ipf {
+		return
+	}
+}
+table ip filter {
+	chain forward-kura-pf {
+		return
+	}
+}
+== ip nat postrouting-kura
+table ip nat {
+	chain postrouting-kura {
+		counter packets 36 bytes 2251 jump postrouting-kura-ipf
+		counter packets 36 bytes 2251 jump postrouting-kura-pf
+		oifname "y289wan" masquerade
+		return
+	}
+}
+table ip nat {
+	chain postrouting-kura-pf {
+		return
+	}
+}
+== roles
+{"schemaVersion":5,"operationId":"d5499e1f-c370-4e10-8ad1-d77a02ea9b9b","planSha256":"fed1431e36ca7b9270500c8e10abefc6094af1428341bc1e7696c147b935bcc5","baseline":{"sourceDigest":"c377ffb1e49bd29dcbb9d5890a3e68c876da7eb84b50188c01d5611b5b699bb1","roles":{"agentInstance":"5f4b833f-dee2-4b0c-ade8-a2633a76910f","bridgeEpoch":2,"roles":{"schemaVersion":1,"pid":"org.eclipse.kura.net.admin.NetworkConfigurationService","revision":"c290125c6bcf973370580297fe74d32a993c16e1eece825d7b451a9d3ac09ac9","interfaces":[{"id":"y289edit","type":"VLAN","ipv4Status":"netIPv4StatusEnabledLAN","natEnabled":null},{"id":"y289lan4","type":"VLAN","ipv4Status":"netIPv4StatusEnabledLAN","natEnabled":true},{"id":"y289vlan","type":"VLAN","ipv4Status":"netIPv4StatusDisabled","natEnabled":null},{"id":"y289wan","type":"VLAN","ipv4Status":"netIPv4StatusEnabledWAN","natEnabled":null}]}},"profiles":[{"interface":"y289lan4","profileUuid":"67c2f0b8-1d99-42f9-9bf9-76c226e946ed","originCas":"961acd0d4cebb014764d5680903d84f96aaf3270f941d08a786434fcad7eedc0"},{"interface":"y289vlan","profileUuid":"61dbbe45-f52a-46b9-82b5-fe4b8742b347","originCas":"f0b72e08bfe93e640e67e3724edebe3dda610768bf25f8530d575225c1d23222"},{"interface":"y289wan","profileUuid":"6b474eb8-b2f4-49be-a129-161058bb8046","originCas":"65c78f37ed6c467d7c39a53e5c7037726928abdd956cb377c3ccc96b951b80a3"},{"interface":"y289edit","profileUuid":"802bccc2-04d8-4d4f-be23-408bd4ada568","originCas":"fce56e02f473225ccf4cc7daa3e8b7590c5f03e9f5b0d74955e1dedb652ec910
+firewall
+nm-ownership
+nm-template
+system-change.lock
+== confirmed nat
+/var/lib/kura-management-nm-writer/nm-ownership:
+confirmed.json
+d5499e1f-c370-4e10-8ad1-d77a02ea9b9b.intent.json
+d5499e1f-c370-4e10-8ad1-d77a02ea9b9b.lease.json
+d5499e1f-c370-4e10-8ad1-d77a02ea9b9b.receipt.json
+d5499e1f-c370-4e10-8ad1-d77a02ea9b9b.root-fence-arm.json
+d5499e1f-c370-4e10-8ad1-d77a02ea9b9b.root-fence-dispatch.json
+d5499e1f-c370-4e10-8ad1-d77a02ea9b9b.startup-completion.json
+d5499e1f-c370-4e10-8ad1-d77a02ea9b9b.startup-execution-identity.json
+d5499e1f-c370-4e10-8ad1-d77a02ea9b9b.startup-execution.lock
+== upstream ns
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+rawup@if7        UP             fe80::e837:e9ff:feeb:745c/64 
+upstream@rawup   UP             198.51.100.2/24 fe80::e837:e9ff:feeb:745c/64 
+fe80::/64 dev rawup proto kernel metric 256 pref medium
+fe80::/64 dev upstream proto kernel metric 256 pref medium
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+wire6@if3        UP             fe80::8068:c7ff:fef1:600f/64 
+vlan235@wire6    UP             2001:db8:235::20/64 fe80::8068:c7ff:fef1:600f/64 
+2001:db8:235::/64 dev vlan235 proto kernel metric 256 pref medium
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+raw4@if4         UP             fe80::ac67:f9ff:feb1:475f/64 
+wire4@raw4       UP             fe80::ac67:f9ff:feb1:475f/64 
+edit238@raw4     UP             203.0.113.20/24 fe80::ac67:f9ff:feb1:475f/64 
+== mtu
+cat: /sys/class/net/y289trunk@if2/mtu: No such file or directory
+y289trunk@if2 
+cat: /sys/class/net/y289trunk4@if2/mtu: No such file or directory
+y289trunk4@if2 
+cat: /sys/class/net/y289vlan@y289trunk/mtu: No such file or directoryy289vlan@y289trunk 
+
+cat: /sys/class/net/y289lan4@y289trunk4/mtu: No such file or directory
+y289lan4@y289trunk4 
+cat: /sys/class/net/y289wanpar@if2/mtu: No such file or directory
+y289wanpar@if2 
+cat: /sys/class/net/y289edit@y289trunk4/mtu: No such file or directory
+y289edit@y289trunk4 
+cat: /sys/class/net/y289wan@y289wanpar/mtu: No such file or directory
+y289wan@y289wanpar 
+mtu 1500
+mtu 0
+mtu 65535
+== kura-dhcp
+active
+0

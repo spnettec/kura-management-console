@@ -1,0 +1,9 @@
+2026-12-05 20:03:01
+Traceback (most recent call last):
+  File "/srv/yofc-r297/r301-dns6.py", line 36, in <module>
+    assert peer == (GW, 53) and flags & 0x8000 and flags & 0xf == 0 and (qtype, EXPECT[qtype]) in out, (peer, hex(flags), out)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (('2001:db8:235::1', 53, 0, 0), '0x8180', [(1, b'\xcb\x00q\xeb')])
+---
+---
+-- No entries --

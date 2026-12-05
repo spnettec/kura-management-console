@@ -1,0 +1,11 @@
+2026-12-05 20:04:30
+9: y289wan    inet6 2001:db8:237::1/64 scope global noprefixroute \       valid_lft forever preferred_lft forever
+    inet6 2001:db8:237::2/64 scope global 
+gateway y289vlan MTU 1500; LAN client MTU mtu 1500
+== ip6 input policy
+policy drop
+# Warning: table ip6 filter is managed by iptables-nft, do not touch!
+		iifname "y289vlan" meta l4proto tcp ip6 saddr 2001:db8:235::/64 tcp dport 53 accept
+		iifname "y289vlan" meta l4proto udp ip6 saddr 2001:db8:235::/64 udp dport 53 accept
+		meta l4proto ipv6-icmp meta l4proto ipv6-icmp icmpv6 type echo-reply accept
+		meta l4proto ipv6-icmp meta l4proto ipv6-icmp icmpv6 type echo-request accept

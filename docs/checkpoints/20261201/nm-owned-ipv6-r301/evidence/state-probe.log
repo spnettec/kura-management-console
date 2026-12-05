@@ -1,0 +1,184 @@
+2026-12-05 19:57:13
+== devices
+eth0@if285       UP             192.168.139.213/24 metric 1024 fd07:b51a:cc66:0:904c:11ff:feab:ad36/64 fe80::904c:11ff:feab:ad36/64 
+y289trunk@if2    UP             
+y289trunk4@if2   UP             
+y289vlan@y289trunk UP             2001:db8:235::1/64 fe80::701c:694a:995b:57d8/64 
+y289lan4@y289trunk4 UP             192.0.2.1/24 
+y289wanpar@if2   UP             
+y289edit@y289trunk4 UP             203.0.113.1/24 
+y289wan@y289wanpar UP             198.51.100.1/24 
+== y289wan profile
+kura-y289wan-connection  manual 198.51.100.1/24  -1 0 disabled   -1 0 default
+== y289vlan profile
+kura-y289vlan-connection disabled  manual 2001\:db8\:235\:\:1/64 
+== y289lan4 profile
+kura-y289lan4-connection manual 192.0.2.1/24 disabled 
+== tables
+table ip filter
+table ip nat
+table ip mangle
+table ip6 filter
+table ip6 nat
+table ip6 mangle
+== ip6 nat
+table ip6 nat {
+	chain INPUT {
+		type nat hook input priority srcnat; policy accept;
+		counter packets 0 bytes 0 jump input-kura
+	}
+
+	chain OUTPUT {
+		type nat hook output priority dstnat; policy accept;
+		counter packets 14 bytes 1064 jump output-kura
+	}
+
+	chain PREROUTING {
+		type nat hook prerouting priority dstnat; policy accept;
+		counter packets 0 bytes 0 jump prerouting-kura
+	}
+
+	chain POSTROUTING {
+		type nat hook postrouting priority srcnat; policy accept;
+		counter packets 14 bytes 1064 jump postrouting-kura
+	}
+
+	chain prerouting-kura {
+		counter packets 0 bytes 0 jump prerouting-kura-pf
+		return
+	}
+
+	chain prerouting-kura-pf {
+		return
+	}
+
+	chain postrouting-kura {
+		counter packets 14 bytes 1064 jump postrouting-kura-ipf
+		counter packets 14 bytes 1064 jump postrouting-kura-pf
+		return
+	}
+
+	chain postrouting-kura-pf {
+		return
+	}
+
+	chain postrouting-kura-ipf {
+		return
+	}
+
+	chain input-kura {
+		return
+	}
+
+	chain output-kura {
+		return
+	}
+}
+== inet yofc_nm
+Error: No such file or directory
+list table inet yofc_nm
+                ^^^^^^^
+== ip6 filter forward
+		type filter hook input priority filter; policy drop;
+		counter packets 87 bytes 8640 jump input-kura
+		type filter hook forward priority filter; policy drop;
+		counter packets 0 bytes 0 jump forward-kura
+		type filter hook output priority filter; policy accept;
+		counter packets 99 bytes 9576 jump output-kura
+	chain input-kura {
+	chain output-kura {
+	chain forward-kura {
+		counter packets 0 bytes 0 jump forward-kura-ipf
+		counter packets 0 bytes 0 jump forward-kura-pf
+	chain forward-kura-pf {
+	chain forward-kura-ipf {
+== sysctl
+1
+0
+== writer root
+ls: cannot access '/var/lib/kura-management-nm-writer/nm/': No such file or directory
+
+== history
+ls: cannot access '/var/lib/kura-management-nm-writer/nm/history': No such file or directory
+== lease/operation
+d5499e1f-c370-4e10-8ad1-d77a02ea9b9b
+after-transfer.nft.raw
+agent.deb
+await-model.sh
+baseline-request.json
+before-transfer.nft.raw
+boot-before
+boot.id
+boot-owned.id
+boot-takeover.id
+cap-wan-p3
+cap-wan-p6
+cap-wan-p6.done
+cold-observe.sh
+commissioning-probe.py
+commissioning.sh
+core.deb
+deployment.deb
+deps-ssh.deb
+dhcp-client.sh
+dhcp-owned.txt
+dns-client.py
+edit.uuid
+final-state.sh
+fixture-password
+gwt-before.html
+gwt.deb
+https-before.pem
+initialization.id
+initializationOriginal.raw
+initialize.raw
+installed.py
+installed.tsv
+install.sh
+kura-chains-at-fixture.txt
+lan-fixture.sh
+lan-history.py
+lan-snmp-before
+listeners-original.txt
+machine.sha256
+main.sh
+nativeApply.raw
+native-fence-probe.py
+nativeOriginal.raw
+native-startup-probe.py
+networking.deb
+nft-tables-at-fixture.txt
+nm.pid
+observer.deb
+operation.id
+original.raw
+owned-fragments.py
+owned-fragments.sh
+packages
+prepare-cold.sh
+prepare.raw
+publish.raw
+queries-since-owned.txt
+read-before.json
+relink-boot.sh
+resolver-before.txt
+resolver-fixture.sh
+rest-cookie-before
+rest-login-before.json
+rest-login-input
+rest-updated-before.json
+rest-update-password-input
+rest-xsrf-before.json
+rest-xsrf-header-before
+review-once.py
+review.raw
+root
+same-epoch-restore.log
+server-p3
+server-p6
+service-packets.sh
+session.sh
+source-profile.id
+startup-activate.raw
+startup-complete.raw
+startup-current-owner.raw

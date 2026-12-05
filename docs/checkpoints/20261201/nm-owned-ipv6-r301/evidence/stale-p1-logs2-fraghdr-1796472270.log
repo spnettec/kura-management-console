@@ -1,0 +1,10 @@
+2026-12-05 20:03:30
+lan fragment src=2001:db8:235::20 dst=2001:db8:235::1 id=2373126514 offset=4352 more=0 length=1000
+lan fragment src=2001:db8:235::20 dst=2001:db8:235::1 id=3700609082 offset=4352 more=0 length=1000
+Traceback (most recent call last):
+  File "/srv/yofc-r297/r301-dns6.py", line 73, in <module>
+    assert all(0 in f and f[0][0] and any(off and not more for off, (more, _) in f.items()) for _, f in groups), received
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {('2001:db8:235::20', '2001:db8:235::1', 2373126514): {4352: (False, 1000)}, ('2001:db8:235::20', '2001:db8:235::1', 3700609082): {4352: (False, 1000)}}
+r301-cap-p1
+r301-cap-p1.stale-1796472197
