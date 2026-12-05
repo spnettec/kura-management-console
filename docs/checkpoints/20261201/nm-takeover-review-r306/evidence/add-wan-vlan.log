@@ -1,0 +1,6 @@
+2026-12-05 23:51:56
+put ['put-r305bis\t200'] 
+kura-y306vlan-connection:y306vlan:activated kura-y306wan-connection:y306wan:activated
+y306wan@y306trunk UP             198.51.100.1/24 
+observer {"schemaVersion":1,"interfaces":["y306trunk"]} -> {"error": "UNSUPPORTED"}
+observer {"schemaVersion":1,"interfaces":["y306vlan","y306wan","y306trunk"]} -> {"result": {"preparationSource": {"firewallFence": {"kind": "ABSENT"},

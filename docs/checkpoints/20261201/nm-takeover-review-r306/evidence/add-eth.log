@@ -1,0 +1,6 @@
+2026-12-05 23:53:35
+put ['put-r305bis\t200'] 
+kura-y306vlan-connection:y306vlan:activated kura-y306eth-connection:y306eth:activated kura-y306wan-connection:y306wan:activated
+eth type=802-3-ethernet
+observer {"schemaVersion":1,"interfaces":["y306vlan","y306wan","y306eth","y306trunk"]} -> {"error": "CONFLICT"}
+observer {"schemaVersion":1,"interfaces":["y306vlan","y306wan","y306trunk"]} -> {"error": "UNSUPPORTED"}

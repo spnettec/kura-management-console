@@ -1,3 +1,10 @@
+## 2026-12-05 R306 接管评审两条准入与以太网型 profile 的 `CONFLICT`（修正 R305）
+
+- `yofc-gw-2`（全新首装、本版发行集）：观察包列出全部 Kura 所属接口 + Kura 配置含 WAN（VLAN LAN 1306 + VLAN WAN 1307）时 `review` 通过；观察包缺任一 Kura 接口、或只有 LAN 无 WAN → `UNSUPPORTED`。R305 的“以太网型即 UNSUPPORTED”读法撤回（当时观察包缺 eth0）。[R306](../20261201/nm-takeover-review-r306/README.md)
+- 通过态上追加普通以太网 LAN（观察包完整）→ 稳定 `CONFLICT: native writer broker review`（30 s 内三次相同）；R277b（以太网 + 双 WAN、观察包完整）为 `UNSUPPORTED`。两者共同指向：受托管接管的原生评审不支持以太网型 Kura profile，失败子因不同，待定位。
+- gw-1 上 eth0 一旦被 Kura 持有，经 REST 退出不生效（PUT 200、读回不变）。
+- 下一步：在 gw-2 通过态（先移除 `y306eth`，不可移除则用 gw-3）走完 commissioning → handover → 受托冷启；定位以太网型的两个子因，确认后登记产品缺口。两 VM 停放，完整 5/12。
+
 ## 2026-12-05 R305 接管评审触发条件收敛：Kura 持有以太网型 profile 即 `UNSUPPORTED`
 
 - `yofc-gw-1`（R304 前置态评审通过）加 `y304lan` 夹具并经 REST 让 Kura 持有接口后评审转 `UNSUPPORTED`；二分：仅 eth0 WAN、LAN 四步（v4 / +DHCP / +IPv6 / +开放端口）、观察包接口三取值、稳定 45 s 后——全部 `UNSUPPORTED`。[R305](../20261201/nm-owned-ethernet-r305/README.md)
@@ -71,13 +78,13 @@
 
 受托网关（R292 现场，第四次受托 boot REBOUND）经 `network.nm.writer.execute`：NAT 矩阵不符、未知接口 → `FORBIDDEN`；未审阅确认窗口、畸形地址 → `INVALID_ARGUMENT`；过期来源摘要、对未知事务 confirm/apply → `CONFLICT`。前后 NM 检查点 `ao 0`、nft 代次 3、`203.0.113.3/24`、无事务槽。VM 停放，完整 4/12。[R295](../20261201/nm-refusal-matrix-r295/README.md)
 
-## 2026-12-05 续接入口（截至 R305，完整 5/12：#2、#5、#10、#11、#12）
+## 2026-12-05 续接入口（截至 R306，完整 5/12：#2、#5、#10、#11、#12）
 
 **本日闭合**：R304 定位 review UNSUPPORTED（前置必要、升级假设撤回）；R303 接管前置落地但评审被拒（见下）；#12 发行集在双 WAN 双栈网关同 Root 升级与跨 boot（R302，接管前置）；#6 受托 IPv6 WAN（writer 事务）与受托 IPv6 分片 INPUT 路径（R301）；#12 本版签收（R300 四机复验 + 正式标签 `v2026.12.0-yofc`）；#5 完整接管链（R291 Core 修复 → R292 OrbStack 整链 → 签收）；#6 的 DHCP/DNS 受托组合与受托报文（R297，用户方案 A，kura-networking `12194cb→729c661`，冷启后约 10 s 恢复）、拒绝矩阵（R295）、受托分片与策略等价（R298）；#12 的四机终验（R294，OrbStack ×4）与全盘冷读（R293）；#3 Artemis 现代生命周期（R296）。全部已提交并推送（kura `a04b2f5`、kura-networking `729c661`、kura-management-agent `757e120`、console `2d540d08`）。
 
 **待用户核定**：是否给已做包生命周期实证的七个 sibling（Artemis `29af8b9`、Container `f5e7571`、Cloud `6344527`、OPC UA `31c6363`、Camel `9ec44ad`、Triton `7642e95`、yofc-runtime `b48f7ea`，均等于各仓 HEAD）补打 `v2026.12.0-yofc`（当前只在四机安装集的七仓打了标签）；Agent 发布后修复 `757e120` 何时出下一版包。
 
-**无需核定可继续**：#6 多 WAN 受托组合（把 R277 双 WAN 夹具并入 R297 受托链，含 NAT 矩阵两对与切备）；#6 受托 IPv6 转发与多 WAN：#6 受托接管：#6 受托接管：在 `yofc-gw-1` 用新接口名建 VLAN-only LAN（`y304vlan` on `y304trunk`，parent 为普通 NM profile）且不让 Kura 持有 eth0，验证“以太网型 profile 不被受托源支持”假设（R305）；通过后走完 commissioning → handover → 受托冷启链，并把“真实以太网口无法受托接管”登记为产品缺口（#3/#6）；R277b 开机后 `relinks.sh`（DHCP/named 随 y277lan 回来）+ `r302-fixture-routes.sh`，接管后验双 WAN 主用/切备与 IPv6 分片过受托转发（R301 已证本 R297 场景的冻结策略无 v6 转发，不能在此补）；#3 其余 provider/launcher；#1 其余 provider 重包；#7 GUI 故障恢复；#8 旧实例；#9 旧防火墙 v1 原 Root。外部延期不变。
+**无需核定可继续**：#6 多 WAN 受托组合（把 R277 双 WAN 夹具并入 R297 受托链，含 NAT 矩阵两对与切备）；#6 受托 IPv6 转发与多 WAN：#6 受托接管：#6 受托接管：gw-2 已满足两条准入（观察包覆盖全部 Kura 接口 + 含 WAN）且评审通过；先经 REST 移除 `y306eth`（不可移除则用 gw-3 重做通过态），再走完 commissioning（R297 的 commissioning.sh/native-fence-probe/native-startup-probe 按 `/srv/yofc-r306`、接口 `y306vlan/y306wan` 改写）→ handover → prepare-cold → 受托冷启；随后定位以太网型 profile 的 `CONFLICT: native writer broker review` 与 R277b 的 `UNSUPPORTED` 两个子因，确认后登记产品缺口（#3/#6）；R277b 开机后 `relinks.sh`（DHCP/named 随 y277lan 回来）+ `r302-fixture-routes.sh`，接管后验双 WAN 主用/切备与 IPv6 分片过受托转发（R301 已证本 R297 场景的冻结策略无 v6 转发，不能在此补）；#3 其余 provider/launcher；#1 其余 provider 重包；#7 GUI 故障恢复；#8 旧实例；#9 旧防火墙 v1 原 Root。外部延期不变。
 
 **现场**：R21 唯一运行 VM。停放：R290（退役现场）、R292（受托 COMMITTED `e4817249…`，Core `a04b2f5`）、R297（受托 COMMITTED `d5499e1f…`，Networking `729c661`；R301 后 WAN 带 IPv6 `2001:db8:237::1/64`（writer 事务 `c01eaf01…`），开机后须 relink + 重 pin resolv.conf + 补 `r297-v6` 到 `2001:db8:237::1` 路由）、R296 Artemis、R304 的 `yofc-gw-1`（本版发行集、单 WAN、普通模式；已带普通 profile 参数、观察包、空 writer root，非纯首装态）、R303 的 R277b（本版发行集，双 WAN 双栈，普通模式；LAN 带 DHCP/DNS，观察包已装，writer root 已供给，Kura 以普通 profile 参数启动，接管未开始）R300 四机终验的 4 台 OrbStack 网关 `yofc-gw-1..4` + 中心 `yofc-r300` 容器/卷（`yofc-r294` 容器/卷保留）、Parallels 克隆 `YOFC E2E ARM64 R294 20261205`。宿主注意：企业路由覆盖 OrbStack 网段，宿主直达来宾需 `ssh <gw>@orb -L` 转发或管理员加路由；OrbStack 的 resolv.conf 每次 boot 重建软链。
 

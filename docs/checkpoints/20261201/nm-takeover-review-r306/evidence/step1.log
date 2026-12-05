@@ -1,0 +1,5 @@
+2026-12-05 23:46:20
+step1 drop eth0 put-r305bis	200 
+kura-eth0-connection:eth0:activated kura-y304lan-connection:y304lan:activated
+net.interfaces= eth0,y304lan eth0 keys: ['net.interface.eth0.config.dhcpServer4.defaultLeaseTime', 'net.interface.eth0.config.ip6.address.method']
+observer {"schemaVersion":1,"interfaces":["y304lan"]} -> {"error": "UNSUPPORTED"}

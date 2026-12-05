@@ -1,0 +1,11 @@
+2026-12-05 23:51:04
+review before: lKernel": {"kernelGeneration": 75, "nftables": [{"metainfo":
+put ['put-r305bis\t200']
+kura-y306vlan-connection:y306vlan:activated
+type=vlan parent=y306trunk
+active active active
+y306vlan@y306trunk UP             192.0.2.1/24 2001:db8:306:1::1/64 fe80::3d24:db5b:cc0f:85d7/64 
+--- review with observer [y306trunk]
+observer {"schemaVersion":1,"interfaces":["y306trunk"]} -> {"error": "UNSUPPORTED"}
+--- review with observer [y306vlan,y306trunk]
+observer {"schemaVersion":1,"interfaces":["y306vlan","y306trunk"]} -> {"error": "UNSUPPORTED"}
