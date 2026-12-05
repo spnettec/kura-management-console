@@ -16,9 +16,12 @@ seed = text('seed-mqtt.log'); assert 'Initial publish QoS 1 with RETAIN acknowle
 restored = text('mqtt-restored.log'); assert 'MQTT retained=1 QoS=1' in restored and 'MQTT rejects wrong application password after mTLS' in restored
 assert text('material/seed.mqtt-retained-private.txt') == text('material/restored.mqtt-retained-private.txt')
 assert text('material/seed.mqtt-public-leaf.sha256') == text('material/restored.mqtt-public-leaf.sha256')
-facts = {p: json.loads(text(f'material/{p}.facts.json')) for p in ('seed', 'missing', 'restored')}
+facts = {p: json.loads(text(f'material/{p}.facts.json')) for p in ('seed', 'repair-path', 'missing', 'restored')}
 assert facts['seed']['configMatches'] and facts['restored']['configMatches'] and facts['restored']['configurationReportedByRest']
-assert facts['restored']['configSha256'] == facts['seed']['configSha256'] and facts['restored']['gwtLeafSha256'] == facts['seed']['gwtLeafSha256']
+# seed used the unreadable /etc/kura store path; repair-path moved the same stores to /usr/local/share and the restored configuration equals the repaired one
+assert facts['restored']['configSha256'] == facts['repair-path']['configSha256'] != facts['seed']['configSha256']
+assert facts['restored']['gwtLeafSha256'] == facts['seed']['gwtLeafSha256'] == facts['repair-path']['gwtLeafSha256']
+assert facts['missing']['configMatches'] is False and facts['restored']['snapshot']['sha256'] == facts['missing']['snapshot']['sha256']
 assert facts['restored']['boot'] != facts['seed']['boot']
 assert 'Artemis provider and loopback MQTT listener are absent' in text('mqtt-absent.log') and 'Artemis provider and loopback MQTT listener are absent' in text('mqtt-absent-cold.log')
 assert 'kura-artemis\t' in text('cold-absent-check.log') and 'PID1 started' in text('cold-absent-check.log')
