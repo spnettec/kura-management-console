@@ -1,3 +1,8 @@
+## 2026-12-06 R328 时钟 broker：本版 Core 上真实 NTP 样本走到 broker 与内核调用；OrbStack 来宾拒绝 `clock_settime`
+
+- `yofc-gw-2-r314`（发行集 Core `a04b2f5`，普通模式）：经正式 REST 把 ClockService 设为 `java-ntp` 指向夹具 NTP 服务器（+3 s）→ Kura `Clock update. Offset: 3000` → typed clock broker 启动，进程 **恰为 CAP_SYS_TIME 一个 capability、NNP=1**，写入 intent/prepared-context/commit-intent → 内核 `clock_settime` 返回 EPERM → broker `result.json` 记 `FAILED`/`OS_ERROR`/errno 1 并留调用前后观测 → Kura `Clock sample was not applied; preserve the original broker decision`，系统时钟未变。同机 root 直接调用同样 EPERM：OrbStack 来宾（lxc）不允许改系统时间。[R328](../20261201/clock-broker-r328/README.md)
+- 含义：时钟 broker 的请求→最小权限→耐久回执→失败不谎报在本版成立（失败路径）；**正向改时间只能在 Parallels VM 核**（Docker 容器过不了自检、OrbStack 来宾过不了内核）。配置已还原、VM 停放，完整 **5/12**。
+
 ## 2026-12-06 R327 本版 Core 的 broker socket 权限矩阵（拒绝路径基线）；时钟 broker 不能在 Docker 容器里核
 
 - 发行集 Core `a04b2f5` 现场：以 nobody 连接现存的 22 个 Kura socket **全部 `Permission denied`**；以 Main 身份（kurad，仅 net_bind_service、NNP）**恰好连通 13 个**（filemove、bind、command-executor、dhcp、firewall-publish/tables、icmp-probe、journal-export、modem-driver/reset、ownership-markers、reboot control、key-service control），对 clock 的三个 chrony/rtc socket、generation-proof、enrollment、enrollment-reader、snapshot-inventory、snapshot-validation control 被拒；探测全程 Main 无重启。只连不发协议，属拒绝路径基线，不是正向功能核证。[R327](../20261201/broker-sockets-r327/README.md)

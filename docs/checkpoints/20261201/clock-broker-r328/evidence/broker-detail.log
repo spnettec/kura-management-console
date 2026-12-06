@@ -1,0 +1,12 @@
+Uid:	994	994	994	994 Gid:	981	981	981	981 Groups:	981 999  CapInh:	0000000002000000 CapPrm:	0000000002000000 CapEff:	0000000002000000 CapBnd:	0000000002000000 CapAmb:	0000000002000000 NoNewPrivs:	1
+CapabilityBoundingSet=cap_sys_time AmbientCapabilities=cap_sys_time User=kura-clock Group=kura-clock SupplementaryGroups=systemd-journal NoNewPrivileges=yes
+intent.json {"action":"adjust-realtime","cohortSha256":"aadea765f53ecb1f44cad0b8c361220fb13228cbc51dc92e671d5ac1219ba032","correctionMillis":3000,"requestId":"1f70526d-d1eb-4645-813d-bb571d0f7f69","schema":1}
+prepared-context.json {"bootId":"35093ef5-3132-4c38-b523-53dd4bd6b236","preparedMonotonicNs":683285038673233,"requestId":"1f70526d-d1eb-4645-813d-bb571d0f7f69","requestSha256":"aca202101f95ca5bb3eeb618c34873af2d5555e1d57c4af65650336018c83d6a","schema":1}
+commit-intent.json {"requestId":"1f70526d-d1eb-4645-813d-bb571d0f7f69","requestSha256":"aca202101f95ca5bb3eeb618c34873af2d5555e1d57c4af65650336018c83d6a","schema":1}
+result.json {"errno":1,"observedMonotonicNs":683288519189114,"observedRealtimeNs":1796518297958952090,"reason":"OS_ERROR","requestId":"1f70526d-d1eb-4645-813d-bb571d0f7f69","requestSha256":"aca202101f95ca5bb3eeb618c34873af2d5555e1d57c4af65650336018c83d6a","schema":1,"state":"FAILED"}
+root clock_settime rc -1 errno 1 wall delta 1.3e-05
+CapBnd:	000001ffffffffff
+7.2.12-orbstack-00394-gbecdd6130068
+lxc
+4455:2026-12-06T08:51:26,771 [AbstractNtpClockSyncProvider:schedule] INFO  o.e.k.l.c.ClockServiceImpl - Clock update. Offset: 3000
+4456:2026-12-06T08:51:37,990 [AbstractNtpClockSyncProvider:schedule] WARN  o.e.k.l.c.ClockServiceImpl - Clock sample was not applied; preserve the original broker decision
