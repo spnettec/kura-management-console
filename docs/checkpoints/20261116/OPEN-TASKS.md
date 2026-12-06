@@ -1,3 +1,9 @@
+## 2026-12-06 R347 剩余六项的本版范围提案（只读分诊，待核定）
+
+- 目的：#1、#3、#4、#7、#8、#9 的审计行末尾都是开放式条件，不先定范围无法判断还差什么。按现有证据把每个父项的缺口分成可补证、需定范围、外部延期、保留的历史缺口四类，并逐条给出**建议的本版范围**。[R347](../20261201/remaining-parents-scope-r347.md)
+- **待用户决定**：(1) #4 的三个产品决定——R337 读回窗口、R342 未决恢复的处置命令、R338/R344“坏值入存储不生效”是否接受为本版状态；(2) 六个“需定范围”条目（#1 provider 清单与中断点、#3 包级矩阵以 13 个包 × 五项为限、#4 第 2/5/6/8/12/13 组、#7 部署故障状态清单、#8 旧实例形态与代际组合、#9 存储与 launcher 清单）；(3) reboot service 正向（需云命令夹具与一次真实重启）做不做；Ubuntu 是否要求完整四网关部署回执。
+- 不新增实机证据、不改判定。完整 **6/12**。
+
 ## 2026-12-06 R346 #3 时钟 broker 正向核证通过（Parallels Ubuntu 26.04，本版 Core）
 
 - **正向**：全新安装的 Ubuntu 26.04.1（Parallels，aarch64）上只装发行标签内的 Core `a04b2f5` 与 Networking `729c661`，不装 Agent/管理台。经正式 REST 让 `ClockService` 用 `java-ntp` 取来宾内夹具的样本（+3 s）→ Kura `Clock update. Offset: 3000` → typed clock broker（进程恰为 `CAP_SYS_TIME` 一个能力、NNP=1；Main 自己没有 `CAP_SYS_TIME`）→ **系统时钟相对单调时钟跳了 2.990 s** → `result.json`：`state: APPLIED`、`errno: 0`、`reason: CLOCK_SET_RETURNED`，intent/prepared/commit-intent 耐久记录齐全。全程没有 `Clock sample was not applied`。[R346](../20261201/clock-broker-parallels-r346/README.md)
