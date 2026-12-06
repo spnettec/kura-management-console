@@ -1,0 +1,9 @@
+generic REST PUT disable (FirewallConfigurationService: firewall.nat) -> 200 
+Traceback (most recent call last):
+  File "/srv/yofc-r338/generic.py", line 47, in <module>
+    generic('disable', FW, {'firewall.nat': ('y289lan4,y289wan,udp,999.0.2.10/33,x,#', 'STRING')}); time.sleep(8); net('rollback')
+                                                                                                                   ~~~^^^^^^^^^^^^
+  File "/srv/yofc-r338/generic.py", line 21, in net
+    b = json.load(open(f'read-{label}.json'))
+                  ~~~~^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'read-rollback.json'

@@ -1,0 +1,9 @@
+kura-core installed 6.0.0+api2~git20261205025458.a04b2f5-1
+kura-management-agent installed 0.1.0~r334.b3dc4b7-1
+kura-networking installed 3.0.0~git20261205102111.729c661-297
+audit-clean
+org.freedesktop.dbus.exceptions.DBusExecutionException: ipv4.address-data: failed to set property: Invalid IPv4 address prefix '33' (idx=0)
+	at org.freedesktop.dbus.messages.Error.getException(Error.java:113)
+	at org.freedesktop.dbus.messages.Error.throwException(Error.java:138)
+org.eclipse.kura.KuraException: Command 'Cannot establish the current paired DHCP state' exited with code {1}.
+	at org.eclipse.kura.linux.net.dhcp.ManagedDhcpClient.commandError(ManagedDhcpClient.java:158)

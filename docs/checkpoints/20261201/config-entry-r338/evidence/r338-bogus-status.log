@@ -1,0 +1,3 @@
+generic REST PUT ready (NetworkConfigurationService: net.interface.y289edit.config.ip4.status) -> 200 
+[reject] network REST GET: y289edit ip4 203.0.113.1/33 status netIPv4StatusBogus | nmcli profile 203.0.113.1/24
+manual device 203.0.113.1/24 | v4 firewall nat=116 open=98 | kernel masq=4 67=1

@@ -1,0 +1,14 @@
+[before] network REST GET: y289edit ip4 203.0.113.1/33 status netIPv4StatusEnabledLAN | nmcli profile 203.0.113.1/24
+manual device 203.0.113.1/24 | v4 firewall nat=116 open=98 | kernel masq=4 67=1
+snapshots: snapshot_0.xml
+snapshot_1796548795821.xml
+snapshot_1796548796062.xml
+snapshot_1796548884138.xml
+snapshot_1796548942583.xml
+snapshot_1796549014502.xml
+snapshot_1796549023777.xml
+kura log: 2026-12-06T17:19:50,691 [Start Level: Equinox Container: 69326700-a4ea-4ba3-9045-e8f94922eed9] WARN  o.e.k.m.b.ManagementBridge - Configuration updates disabled because the local PID allowlist is unsafe or invalid
+org.freedesktop.dbus.exceptions.DBusExecutionException: ipv4.address-data: failed to set property: Invalid IPv4 address prefix '33' (idx=0)
+org.freedesktop.dbus.exceptions.DBusExecutionException: ipv4.address-data: failed to set property: Invalid IPv4 address prefix '33' (idx=0)
+2026-12-06T17:24:01,211 [Start Level: Equinox Container: ec6fe5c9-7f98-449b-896a-c8de14e8a6cf] WARN  o.e.k.m.b.ManagementBridge - Configuration updates disabled because the local PID allowlist is unsafe or invalid
+org.freedesktop.dbus.exceptions.DBusExecutionException: ipv4.address-data: failed to set property: Invalid IPv4 address prefix '33' (idx=0)

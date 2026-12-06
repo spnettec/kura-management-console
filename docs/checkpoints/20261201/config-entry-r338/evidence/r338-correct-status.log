@@ -1,0 +1,4 @@
+generic REST PUT after (NetworkConfigurationService: net.interface.y289edit.config.ip4.prefix) -> 200 
+validated network REST PUT of the read-back after correcting -> 400 {"message":"Malformed network value for net.interface.y289wan2.config.ip6.prefix: expected an IPv6 prefix between 0 and 128"}
+[ports] network REST GET: y289edit ip4 203.0.113.1/24 status netIPv4StatusBogus | nmcli profile 203.0.113.1/24
+manual device 203.0.113.1/24 | v4 firewall nat=116 open=98 | kernel masq=4 67=1
