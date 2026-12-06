@@ -1,3 +1,10 @@
+## 2026-12-06 用户核定（2026-12-06）
+
+- **R318 修复方向 (a) 认可**：Agent 分支 `3e34e7a` 的 `persist-boot-prerequisites`（R321）保留，不再视为待回退项。
+- **#6 收敛窗口做 (a)+(d)**：登记为产品缺口并做可诊断化（Agent 侧），同时记录现场规则“relink 后重试评审，实测 ≤ 2 分钟”。
+- **允许用 Parallels 做时钟 broker 正向核证**（需用保留的源 ISO 重建 Ubuntu VM）。
+- **保留的 Maven tail 缓存保留**（含 `nm-native-handback-r137/maven` 16.5 GB）：仍需按原命令重建正式包。r137 作为一轮未通过（Core 升级后围栏失配、交还未发布，已被 R140/R229–R232/R292 取代），但其 Maven 仓库被 11 个后续构建配方引用为只读 tail（发行集 Networking `r297`、Triton `r271`、yofc-runtime `r270`、`r275`、`r266–r269`、`r216`、`r226`、`r240`），且含其他 tail 都没有的 5,882 个 jar（tycho bundles-external、netty 原生件等），删除会使这些包无法按记录命令离线重建。
+
 ## 2026-12-06 R331 reboot broker 在本版上拒绝一切非 Main 的调用；正向路径需要云命令调用方
 
 - 发行集 Core `a04b2f5`（`yofc-gw-7`）：以 kurad 的 uid/gid/全部附加组与同等 capability 从 Main 之外运行 reboot broker 的 client，得到 `UNPAIRED_INSTALLATION`、未发出请求；nobody 读不了 helper；root 同样被拒。boot id、操作目录（空）、Main PID 与重启计数均不变。broker 的对端校验要求 PPid 为 Main、同 cgroup、命令行逐字匹配。[R331](../20261201/reboot-broker-r331/README.md)
