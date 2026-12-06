@@ -1,0 +1,22 @@
+Main for the sibling reinstall: MainPID=0 ControlPID=0 ActiveState=inactive
+Installing Kura Management UI addon...
+Kura Management UI addon installation completed.
+Setting up kura-wires (3.0.0+api2~git20261202191014.36b6aff-1) ...
+Installing Kura Wires addon...
+Kura Wires addon installation completed.
+Setting up kura-deployment (2.0.0+api2~git20261203142658.a893fa5-1) ...
+Installing Kura Deployment addon...
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-filemove.socket' -> '/usr/lib/systemd/system/kura-filemove.socket'.
+Kura Deployment addon installation completed.
+Processing triggers for kura-core (6.0.0+api2~git20261205025458.a04b2f5-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED reinstall /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+apt-install-siblings=0
+registry: networking,management-ui,wires,deployment
+seeded file under /opt/eclipse/kura: user/snapshots/snapshot_0.xml: OK
+seeded file under /opt/eclipse/kura: user/snapshots/snapshot_1796595996807.xml: OK
+seeded file under /opt/eclipse/kura: user/snapshots/snapshot_1796595997195.xml: OK
+seeded file under /opt/eclipse/kura: user/snapshots/snapshot_1796595997284.xml: OK
+seeded file under /opt/eclipse/kura: user/snapshots/snapshot_1796596114589.xml: OK
+seeded file under /opt/eclipse/kura: user/snapshots/snapshot_1796596158306.xml: OK
+seeded file under /opt/eclipse/kura: data/r361-marker.txt: OK

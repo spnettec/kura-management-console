@@ -1,0 +1,17 @@
+login with the fixture password: HTTP 200
+bundles	200
+H2 provider bundle state: ACTIVE
+probe bundle: ACTIVE
+--- metatype registrations since the restart:
+org.apache.felix.scr.ScrService,org.apache.felix.scr.ScrService,org.eclipse.kura.asset,org.eclipse.kura.clock.ClockService,org.eclipse.kura.configuration.change.manager.ConfigurationChangeManager,org.eclipse.kura.core.db.H2DbServer,org.eclipse.kura.core.db.H2DbService,org.eclipse.kura.core.deployment.CloudDeploymentHandlerV2,org.eclipse.kura.core.keystore.FilesystemKeystoreServiceImpl,org.eclipse.kura.core.keystore.PKCS11KeystoreServiceImpl,org.eclipse.kura.core.token.jwt.issuer.JwtIssuingService,org.eclipse.kura.core.token.jwt.verifier.JwtVerificationService,org.eclipse.kura.deployment.agent,org.eclipse.kura.event.publisher.EventPublisher,org.eclipse.kura.http.server.manager.HttpService,org.eclipse.kura.identity.LoginBannerService,org.eclipse.kura.identity.PasswordStrengthVerificationService,org.eclipse.kura.internal.rest.provider.RestService,org.eclipse.kura.internal.useradmin.store.RoleRepositoryStoreImpl,org.eclipse.kura.log.filesystem.provider.FilesystemLogProvider,org.eclipse.kura.ssl.SslManagerService,org.eclipse.kura.watchdog.WatchdogService,org.eclipse.kura.wire.AIComponent,org.eclipse.kura.wire.CloudPublisher,org.eclipse.kura.wire.CloudSubscriber,org.eclipse.kura.wire.DbWireRecordFilter,org.eclipse.kura.wire.DbWireRecordStore,org.eclipse.kura.wire.Fifo,org.eclipse.kura.wire.H2DbWireRecordFilter,org.eclipse.kura.wire.H2DbWireRecordStore,org.eclipse.kura.wire.Join,org.eclipse.kura.wire.Logger,org.eclipse.kura.wire.RegexFilter,org.eclipse.kura.wire.Timer,org.eclipse.kura.wire.WireAsset,org.eclipse.kura.wire.WireRecordQuery,org.eclipse.kura.wire.WireRecordStore,org.eclipse.kura.wire.graph.WireGraphService,org.eclipse.kura.wire.script.tools.ConditionalComponent,org.eclipse.kura.wire.script.tools.FilterComponent
+both H2 metatype definitions were registered once the provider bundle became ACTIVE
+factories	200
+factory pids tracked: 26 ; H2 factories: ['org.eclipse.kura.core.db.H2DbServer', 'org.eclipse.kura.core.db.H2DbService', 'org.eclipse.kura.wire.H2DbWireRecordFilter', 'org.eclipse.kura.wire.H2DbWireRecordStore']
+update	200
+read	200
+r361-mem after the update: {'db.user': 'SA', 'db.connection.pool.max.size': 10, 'db.connector.url': 'jdbc:h2:mem:r361-changed', 'db.defrag.interval.minutes': 15, 'service.factoryPid': 'org.eclipse.kura.core.db.H2DbService', 'db.checkpoint.interval.seconds': 900, 'kura.service.pid': 'r361-mem', 'service.pid': 'org.eclipse.kura.core.db.H2DbService-1796596798634-3'} ; definition returned: True
+snapshots now: snapshot_0.xml,snapshot_1796595996807.xml,snapshot_1796595997195.xml,snapshot_1796595997284.xml,snapshot_1796596114589.xml,snapshot_1796596158306.xml,snapshot_1796596789797.xml,snapshot_1796596813737.xml
+Kura log lines for this update:
+1457:2026-12-06T22:39:59,227 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - r361-mem....Done
+1696:2026-12-06T22:40:06,624 [r359-h2-probe] INFO  o.e.k.c.c.ConfigurationServiceImpl - Seeding updated configuration for pid: r361-mem
+1736:2026-12-06T22:40:13,713 [qtp1750661641-135] INFO  o.e.k.c.c.ConfigurationServiceImpl - Updating Configuration of ConfigurableComponent r361-mem ... Done.

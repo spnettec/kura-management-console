@@ -1,0 +1,13 @@
+login with the fixture password: HTTP 200
+bundles	200
+H2 provider bundle state: STARTING
+factories	200
+factory pids tracked: 24 ; H2 factories: ['org.eclipse.kura.wire.H2DbWireRecordFilter', 'org.eclipse.kura.wire.H2DbWireRecordStore']
+update	200
+read	200
+r361-mem after the update: {'db.connector.url': 'jdbc:h2:mem:r361', 'service.factoryPid': 'org.eclipse.kura.core.db.H2DbService', 'kura.service.pid': 'r361-mem', 'service.pid': 'org.eclipse.kura.core.db.H2DbService-1796596776853-3'} ; definition returned: False
+snapshots now: snapshot_0.xml,snapshot_1796595996807.xml,snapshot_1796595997195.xml,snapshot_1796595997284.xml,snapshot_1796596114589.xml,snapshot_1796596158306.xml,snapshot_1796596789797.xml
+Kura log lines for this update:
+1096:2026-12-06T22:39:37,335 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - pid:r361-mem,servicePid:org.eclipse.kura.core.db.H2DbSer
+1097:2026-12-06T22:39:37,335 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - r361-mem....Done
+1336:2026-12-06T22:39:49,782 [qtp1239237910-140] INFO  o.e.k.c.c.ConfigurationServiceImpl - UpdatingConfiguration ignored as OCD for pid r361-mem cannot be found.

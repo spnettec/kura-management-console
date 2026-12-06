@@ -1,0 +1,12 @@
+HTTPS certificate: subject=C=������, ST=������, L=������, O=������������������������������������, OU=���������������, CN=YOFC
+HTTPS certificate: notAfter=Sep  1 22:26:10 2029 GMT
+HTTPS certificate: sha256 Fingerprint=07:B5:2E:3B:F4:1B:77:7F:11:5D:1E:A5:CA:6C:7C:B3:8B:7B:E6:FD:6D:20:8C:03:14:77:56:1E:23:98:59:8C
+HTTPS certificate file digest: e643d8860ce26928…
+the HTTPS certificate is the one the first installation issued
+login as admin with the fixture password: HTTP 200; {"passwordChangeNeeded":false}
+logged in; passwordChangeNeeded=False
+read	200
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+AssertionError: {'db.connector.url': 'jdbc:h2:mem:r361', 'service.factoryPid': 'org.eclipse.kura.core.db.H2DbService', 'kura.service.pid': 'r361-mem', 'service.pid': 'org.eclipse.kura.core.db.H2DbService-1796595997176-10'}
+driver rc=1

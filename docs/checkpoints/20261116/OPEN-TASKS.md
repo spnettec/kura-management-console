@@ -1,3 +1,12 @@
+## 2026-12-07 R361 发行集上 Core 的 remove → 冷启 → 不 purge 直接重装通过：封存的用户数据逐字节回填；附带发现一条待你定
+
+- **做法**：与 R360 同一批发行 deb、同一套顺序，只是中间不 purge。移除前先埋下辨认物——首登改掉的 `admin` 口令、经产品 REST 建的 `H2DbService` 实例 `r361-mem`、运行数据目录里的一个标记文件、全部快照的 SHA-256。[R361](../20261201/core-restore-r361/README.md)
+- **结果**：每一步退出 0。`remove` 后 6 份快照与标记文件封存在 `/var/lib/kura-retained` 且逐字节相同；冷启后原样；重装同一份发行 Core 时安装器走 reinstall 模式（`Restoring preserved user/…`），**在 Kura 首次启动之前**数据已回到原位且逐字节相同；围栏结算、封存目录收走、加密钥不变。读回：**夹具口令登录 200、`admin/admin` 401**，实例与标记文件相同，**HTTPS 证书仍是首装签发的那张**；Agent 自动回到 `APPLIED/READY`。依赖包按“先停 Main”的顺序一次装回；再冷启后以上各项不变。
+- **#3 包级矩阵**：`remove` 后不 purge 直接重装这一格闭合（与 R360 的 purge 路径合成两种移除路径）。仍缺：Core 的安装中断、unpacked、purge 中断，Artemis 换版中断，发布代路径，以及待你定的六组件组合矩阵。
+- **附带发现（不是签收项，需要你定）**：发行集装好后，`org.eclipse.kura.db.h2db.provider` 是惰性激活、一直停在 `STARTING`，它的两个元数据定义（`H2DbService`、`H2DbServer`）因此没有登记；此时经通用配置 REST 改它的实例回 **200、值不变、却写了快照**（Kura 日志 `UpdatingConfiguration ignored as OCD … cannot be found`）。等有消费者取走它的服务（bundle 变 `ACTIVE`）后，两条定义才登记，同一份修改生效。代码路径（tracker 只追 `ACTIVE`、无定义时忽略并回 200）与上游相同；上游包里是否另有组件启动即激活它，本轮没对上游实测；GWT 是否同样无效未在浏览器实证。
+  - 第一版怎么处置请定：(a) 让本分支的元数据 tracker 也覆盖停在 `STARTING` 的惰性 bundle（只动本分支自己的代码）；(b) 让被忽略的 `_update` 回错误而不是 200（动上游的返回路径）；(c) 只写进已知问题。
+- **如实登记**：`seeded` 的 1 次非 0 是我预期错了（以为 `_update` 生效），附带发现即由此查出；另有 4 次不记退出码的探查；第一个驱动停机后才拷证据，容器为此多启动一次。容器用后删除，其余环境不变。完整 **6/12**。
+
 ## 2026-12-07 R360 发行集上 Core 的 remove → 冷启 → purge → 冷启 → 重装通过
 
 - **做法**：按 Core 自带脚本规定的顺序——先移除四个依赖包，`dpkg --remove kura-core` 到 config-files，冷启，`dpkg --purge kura-core`，再冷启，重装同一份发行 Core，再联合重装依赖包。这是 #3 里最后一格只有标签前文字记录的证据（原件已不在本机，见 R358）。[R360](../20261201/core-purge-r360/README.md)

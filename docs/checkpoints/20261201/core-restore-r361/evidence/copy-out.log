@@ -1,0 +1,4 @@
+guest files copied: 89
+no package, password or session-cookie file was copied
+1.1M
+correction: the session files of the REST calls (rest-xsrf-* and the ad-hoc probes' probe-cookie*, probe-xsrf*, probe-login*.json) had also been copied; the check above only covered the rest-cookie*/diag-cookie*/*password* names. They were moved to private/probe-session-files (kept out of the record); the container they belonged to is deleted.

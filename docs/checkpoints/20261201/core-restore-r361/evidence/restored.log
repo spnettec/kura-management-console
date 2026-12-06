@@ -1,0 +1,22 @@
+HTTPS certificate: subject=C=������, ST=������, L=������, O=������������������������������������, OU=���������������, CN=YOFC
+HTTPS certificate: notAfter=Sep  1 22:26:10 2029 GMT
+HTTPS certificate: sha256 Fingerprint=07:B5:2E:3B:F4:1B:77:7F:11:5D:1E:A5:CA:6C:7C:B3:8B:7B:E6:FD:6D:20:8C:03:14:77:56:1E:23:98:59:8C
+HTTPS certificate file digest: e643d8860ce26928…
+the HTTPS certificate is the one the first installation issued
+login as admin with the fixture password: HTTP 200; {"passwordChangeNeeded":false}
+logged in; passwordChangeNeeded=False
+read	200
+r361-mem read back from the restored configuration (value submitted at creation, no definition, as seeded): {'db.connector.url': 'jdbc:h2:mem:r361', 'service.factoryPid': 'org.eclipse.kura.core.db.H2DbService', 'kura.service.pid': 'r361-mem', 'service.pid': 'org.eclipse.kura.core.db.H2DbService-1796596738440-3'}
+bundles	200
+H2 provider bundle state: STARTING
+login admin/admin (the factory default) now: HTTP 401; {"message":"Authentication failed as username or password not matching"}
+seeded file under /opt/eclipse/kura: user/snapshots/snapshot_0.xml: OK
+seeded file under /opt/eclipse/kura: user/snapshots/snapshot_1796595996807.xml: OK
+seeded file under /opt/eclipse/kura: user/snapshots/snapshot_1796595997195.xml: OK
+seeded file under /opt/eclipse/kura: user/snapshots/snapshot_1796595997284.xml: OK
+seeded file under /opt/eclipse/kura: user/snapshots/snapshot_1796596114589.xml: OK
+seeded file under /opt/eclipse/kura: user/snapshots/snapshot_1796596158306.xml: OK
+seeded file under /opt/eclipse/kura: data/r361-marker.txt: OK
+runtime-data marker: kurad:kurad 644 74 bytes
+r361 runtime-data marker d7dd1063f3f1826a69e1c64140f373e073710f9750240eb6
+snapshots: snapshot_0.xml,snapshot_1796595996807.xml,snapshot_1796595997195.xml,snapshot_1796595997284.xml,snapshot_1796596114589.xml,snapshot_1796596158306.xml

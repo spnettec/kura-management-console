@@ -1,0 +1,54 @@
+* A unit may be statically enabled by being symlinked from another unit's
+  .wants/, .requires/, or .upholds/ directory.
+* A unit's purpose may be to act as a helper for some other unit which has
+  a requirement dependency on it.
+* A unit may be started when needed via activation (socket, path, timer,
+  D-Bus, udev, scripted systemctl call, ...).
+* In case of template units, the unit is meant to be enabled with some
+  instance name specified.
+Removed '/etc/systemd/system/sockets.target.wants/kura-clock-chrony-config.socket'.
+The unit files have no installation config (WantedBy=, RequiredBy=, UpheldBy=,
+Also=, or Alias= settings in the [Install] section, and DefaultInstance= for
+template units). This means they are not meant to be enabled or disabled using systemctl.
+ 
+Possible reasons for having these kinds of units are:
+* A unit may be statically enabled by being symlinked from another unit's
+  .wants/, .requires/, or .upholds/ directory.
+* A unit's purpose may be to act as a helper for some other unit which has
+  a requirement dependency on it.
+* A unit may be started when needed via activation (socket, path, timer,
+  D-Bus, udev, scripted systemctl call, ...).
+* In case of template units, the unit is meant to be enabled with some
+  instance name specified.
+Removed '/etc/systemd/system/sockets.target.wants/kura-clock-rtc-devices.socket'.
+Kura su PAM policy remove accepted.
+Kura su PAM policy remove accepted.
+Removing user kurad from group dialout
+
+Uninstalling KURA...
+
+Uninstalling KURA... Done!
+dpkg-remove-core=0
+kura-core config-files 6.0.0+api2~git20261205025458.a04b2f5-1
+kura-deployment config-files 2.0.0+api2~git20261203142658.a893fa5-1
+kura-management-agent installed 0.1.0~r289.017f799-1
+kura-management-ui config-files 3.0.0+api2~git20261203075433.e03c807-1
+kura-networking config-files 3.0.0~git20261205102111.729c661-297
+kura-wires config-files 3.0.0+api2~git20261202191014.36b6aff-1
+kura.service: unit-file= load=not-found active=inactive mainpid=0
+encryption key: 14c98573ebd0fefa…
+retained: present; entries: addon-data,console,data,encryption,framework,log,packages,removal-home.json,systemd,user
+retained record: {'operation': '15e591c4-1815-4ae6-9994-d6f04f18ef36', 'name': 'kura_6.0.0-SNAPSHOT_linux', 'holder': '.kura-removed-packages-efg0bwg1'}
+retained trees: 376K; snapshots in retained: snapshot_0.xml,snapshot_1796595996807.xml,snapshot_1796595997195.xml,snapshot_1796595997284.xml,snapshot_1796596114589.xml,snapshot_1796596158306.xml
+fence: {'id': '15e591c4-1815-4ae6-9994-d6f04f18ef36', 'state': 'MAINTENANCE', 'firstAction': 'remove'}
+/opt/eclipse: .kura-ownership.lock,.kura-removed-packages-efg0bwg1,kura-deployment-files,kura-deployment-main-gate,kura-filemove-approvals,kura-filemove-socket,kura-filemove-source-receipts,kura-filemove-state
+seeded file under /var/lib/kura-retained: user/snapshots/snapshot_0.xml: OK
+seeded file under /var/lib/kura-retained: user/snapshots/snapshot_1796595996807.xml: OK
+seeded file under /var/lib/kura-retained: user/snapshots/snapshot_1796595997195.xml: OK
+seeded file under /var/lib/kura-retained: user/snapshots/snapshot_1796595997284.xml: OK
+seeded file under /var/lib/kura-retained: user/snapshots/snapshot_1796596114589.xml: OK
+seeded file under /var/lib/kura-retained: user/snapshots/snapshot_1796596158306.xml: OK
+seeded file under /var/lib/kura-retained: data/r361-marker.txt: OK
+the encryption key is byte-identical to the baseline
+active active
+Agent status: {'state': 'APPLIED', 'currentReadiness': 'REFUSED'}

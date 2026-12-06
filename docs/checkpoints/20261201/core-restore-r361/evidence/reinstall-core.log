@@ -1,0 +1,34 @@
+Finished. KURA has been reinstalled at /opt/eclipse/kura; previous user data was restored.
+Kura encryption key is provisioned privately; existing encrypted data was not reencrypted.
+apt-install-core=0
+the retained directory was retired by the reinstall
+the encryption key is byte-identical to the baseline
+installer: previous user data was restored
+Kura right after the reinstall, before any start command: inactive; kura.service: unit-file=enabled load=loaded active=inactive mainpid=0
+kura-core installed 6.0.0+api2~git20261205025458.a04b2f5-1
+kura-deployment config-files 2.0.0+api2~git20261203142658.a893fa5-1
+kura-management-agent installed 0.1.0~r289.017f799-1
+kura-management-ui config-files 3.0.0+api2~git20261203075433.e03c807-1
+kura-networking config-files 3.0.0~git20261205102111.729c661-297
+kura-wires config-files 3.0.0+api2~git20261202191014.36b6aff-1
+kura.service: unit-file=enabled load=loaded active=inactive mainpid=0
+encryption key: 14c98573ebd0fefa…
+retained: absent
+fence: absent
+/opt/eclipse: .kura-ownership.lock,kura,kura-deployment-files,kura-deployment-main-gate,kura-filemove-approvals,kura-filemove-socket,kura-filemove-source-receipts,kura-filemove-state,kura_6.0.0-SNAPSHOT_linux
+snapshots: snapshot_0.xml,snapshot_1796595996807.xml,snapshot_1796595997195.xml,snapshot_1796595997284.xml,snapshot_1796596114589.xml,snapshot_1796596158306.xml
+seeded file under /opt/eclipse/kura: user/snapshots/snapshot_0.xml: OK
+seeded file under /opt/eclipse/kura: user/snapshots/snapshot_1796595996807.xml: OK
+seeded file under /opt/eclipse/kura: user/snapshots/snapshot_1796595997195.xml: OK
+seeded file under /opt/eclipse/kura: user/snapshots/snapshot_1796595997284.xml: OK
+seeded file under /opt/eclipse/kura: user/snapshots/snapshot_1796596114589.xml: OK
+seeded file under /opt/eclipse/kura: user/snapshots/snapshot_1796596158306.xml: OK
+seeded file under /opt/eclipse/kura: data/r361-marker.txt: OK
+restored marker: kurad:kurad 644 74 bytes
+restored snapshot /opt/eclipse/kura/user/snapshots/snapshot_0.xml kurad:kurad 600
+restored snapshot /opt/eclipse/kura/user/snapshots/snapshot_1796595996807.xml kurad:kurad 600
+restored snapshot /opt/eclipse/kura/user/snapshots/snapshot_1796595997195.xml kurad:kurad 600
+restored snapshot /opt/eclipse/kura/user/snapshots/snapshot_1796595997284.xml kurad:kurad 600
+restored snapshot /opt/eclipse/kura/user/snapshots/snapshot_1796596114589.xml kurad:kurad 600
+restored snapshot /opt/eclipse/kura/user/snapshots/snapshot_1796596158306.xml kurad:kurad 600
+restored user tree: 276K; data tree: 4.0K; packages tree: 4.0K

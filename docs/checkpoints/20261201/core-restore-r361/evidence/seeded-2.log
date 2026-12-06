@@ -1,0 +1,24 @@
+HTTPS certificate: subject=C=������, ST=������, L=������, O=������������������������������������, OU=���������������, CN=YOFC
+HTTPS certificate: notAfter=Sep  1 22:26:10 2029 GMT
+HTTPS certificate: sha256 Fingerprint=07:B5:2E:3B:F4:1B:77:7F:11:5D:1E:A5:CA:6C:7C:B3:8B:7B:E6:FD:6D:20:8C:03:14:77:56:1E:23:98:59:8C
+HTTPS certificate file digest: e643d8860ce26928…
+the HTTPS certificate is the one the first installation issued
+login as admin with the fixture password: HTTP 200; {"passwordChangeNeeded":false}
+logged in; passwordChangeNeeded=False
+read	200
+r361-mem is registered with the value submitted at creation and comes back without a definition: {'db.connector.url': 'jdbc:h2:mem:r361', 'service.factoryPid': 'org.eclipse.kura.core.db.H2DbService', 'kura.service.pid': 'r361-mem', 'service.pid': 'org.eclipse.kura.core.db.H2DbService-1796595997176-10'}
+bundles	200
+H2 provider bundle state: STARTING
+--- the seed's _update answered 200; Kura's own account of it:
+414:2026-12-06T22:26:37,268 [qtp953275315-194] INFO  o.e.k.c.c.ConfigurationServiceImpl - UpdatingConfiguration ignored as OCD for pid r361-mem cannot be found.
+418:2026-12-06T22:28:34,564 [qtp953275315-192] INFO  o.e.k.c.c.ConfigurationServiceImpl - UpdatingConfiguration ignored as OCD for pid r361-mem cannot be found.
+425:2026-12-06T22:29:18,288 [qtp953275315-192] INFO  o.e.k.c.c.ConfigurationServiceImpl - UpdatingConfiguration ignored as OCD for pid r361-mem cannot be found.
+snapshots written by the seed: snapshot_0.xml,snapshot_1796595996807.xml,snapshot_1796595997195.xml,snapshot_1796595997284.xml,snapshot_1796596114589.xml,snapshot_1796596158306.xml
+seeded file: 19dd96430bf2d5b577c38c9babb94bb78c26eb5eb7f3f3180fa744c5077708c4  user/snapshots/snapshot_0.xml
+seeded file: b536fcd37f739af3a5ed7270fed9838e7c91074b451c7713c0d26142e3b0efba  user/snapshots/snapshot_1796595996807.xml
+seeded file: 64ad49d2abb7161776f99aac94bbb10bd20f35765018d7e1d3efeeb79155da2d  user/snapshots/snapshot_1796595997195.xml
+seeded file: c991deb73f45321d4f99538b1e1e860e9507069baae317604a441ae99b980706  user/snapshots/snapshot_1796595997284.xml
+seeded file: c991deb73f45321d4f99538b1e1e860e9507069baae317604a441ae99b980706  user/snapshots/snapshot_1796596114589.xml
+seeded file: c991deb73f45321d4f99538b1e1e860e9507069baae317604a441ae99b980706  user/snapshots/snapshot_1796596158306.xml
+seeded file: 2ff534271b740065edaf2d899b699800f995240782e192f55ed046e2a897bc04  data/r361-marker.txt
+snapshots: snapshot_0.xml,snapshot_1796595996807.xml,snapshot_1796595997195.xml,snapshot_1796595997284.xml,snapshot_1796596114589.xml,snapshot_1796596158306.xml
