@@ -1,0 +1,6 @@
+be1a9111-53bb-44d0-99fe-53f5ce993394
+/proc/sys/kernel/random/boot_id boot.id differ: byte 1, line 1
+new-boot
+Result=success ActiveState=active
+[at-boot-before-relink] config nat='y289lan4,y289wan,udp,192.0.2.10/32,203.0.113.77/32,true,#;y289lan4,y289wan2,udp,192.0.2.10/32,203.0.113.77/32,true,#' open=4 rows | kernel masq=4 explicitNatRules=21 openPorts={22: '0', 443: '0', 53: '3', 67: '1', 5353: '1'} | https=302
+   log: 1 2026-12-06T21:04:46,587 [ConfigurationListener Event Queue] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Firewall property firewall.nat contains a row the parser cannot read; the rules a

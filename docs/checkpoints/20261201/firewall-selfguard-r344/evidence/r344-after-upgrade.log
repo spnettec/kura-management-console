@@ -1,0 +1,2 @@
+[after-the-networking-upgrade] config nat='y289lan4,y289wan,udp,192.0.2.10/32,203.0.113.77/32,true,#;y289lan4,y289wan2,udp,192.0.2.10/32,203.0.113.77/32,true,#' open=3 rows | kernel masq=4 explicitNatRules=21 openPorts={22: '0', 443: '0', 53: '2', 67: '1', 5353: '0'} | https=302
+   log: 0 

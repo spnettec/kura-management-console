@@ -1,0 +1,1 @@
+bash /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/firewall-selfguard-r344/control/maven.sh -Dkura.build.qualifier=20261206125918 -Dpackage.revision=344 -pl distrib,distrib-firewall -am package

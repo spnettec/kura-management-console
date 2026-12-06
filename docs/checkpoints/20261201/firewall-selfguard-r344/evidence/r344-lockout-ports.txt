@@ -1,0 +1,17 @@
+== input-kura rules (management ports)
+-N input-kura
+-A input-kura -i lo -j ACCEPT
+-A input-kura -m state --state RELATED,ESTABLISHED -j ACCEPT
+-A input-kura -p icmp -m icmp --icmp-type 8 -m state --state NEW,RELATED,ESTABLISHED -j ACCEPT
+-A input-kura -i y289lan4 -p udp -m udp --dport 67 -j ACCEPT
+-A input-kura -s 192.0.2.0/24 -i y289lan4 -p udp -m udp --dport 53 -j ACCEPT
+-A input-kura -s 192.0.2.0/24 -i y289lan4 -p tcp -m tcp --dport 53 -j ACCEPT
+-A input-kura -s 192.0.2.0/24 -i y289lan4 -p udp -m udp --dport 5353 -j ACCEPT
+== services
+active active active
+5
+24
+== NAT
+-A postrouting-kura -o y289wan -j MASQUERADE
+-A postrouting-kura -o y289wan2 -j MASQUERADE
+== relink log tail

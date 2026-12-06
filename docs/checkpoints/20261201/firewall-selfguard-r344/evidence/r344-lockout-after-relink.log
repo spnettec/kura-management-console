@@ -1,0 +1,3 @@
+[after-relink] config nat='' open=4 rows | kernel masq=2 explicitNatRules=21 openPorts={22: '0', 443: '0', 53: '3', 67: '1', 5353: '1'} | https=302
+   log: 2 2026-12-06T21:04:46,587 [ConfigurationListener Event Queue] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Firewall property firewall.nat contains a row the parser cannot read; the rules a
+2026-12-06T21:07:42,548 [Start Level: Equinox Container: 54a24957-f43d-4fc3-b371-3d9dcd123b55] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Firewall property firewall.nat contains a row
