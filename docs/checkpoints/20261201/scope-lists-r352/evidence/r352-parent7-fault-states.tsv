@@ -1,0 +1,33 @@
+序号	故障状态	状态	证据	说明
+1	首次配置：中心地址与数据库地址错误被拒，正确配置只有一笔提交	已实证	console-tls-first-current.md	R55
+2	首次 TLS 回执写失败后的原号只读（新浏览器与容器重启后）	已实证	console-tls-first-current.md	R55
+3	未发布的首次凭据半成品：同卷复机保留原私钥与已签证书	已实证	console-bootstrap-recovery-current.md	R56
+4	中心 CSR 签回丢响应、原上传回执、首次安装与同卷冷读	已实证	server-csr-origin-current.md	R57
+5	已发布的引导证书缺失、同钥不同证书替换、原件归位后继续初始化	已实证	console-published-identity-r193	R193
+6	已配置并激活后继证书后，活跃叶证书缺件	已实证	console-active-tls-r194	R194
+7	活跃后继 TLS 的激活回执缺失或与同号请求不符	已实证	console-tls-receipt-r200	R200
+8	已有激活历史时活跃 TLS 选择器缺失	已实证	console-tls-selector-r201	R201；修复后的镜像拒绝启动和维护
+9	五类配置材料错误	已实证	console-tls-material-r202	R202
+10	运行中数据库停机；数据库恢复后不重启自愈	已实证	console-pg-outage-r272	R272
+11	数据库停机状态下启动中心：fail-fast，退出码 1，需再次启动	已实证-处置待核定	console-pg-outage-r272	R272；fail-fast 是否为合同预期待核定
+12	状态卷丢失：空卷的第二中心接入同一数据库，重新首设在写库前被拒	已实证	console-volume-loss-r273	R273
+13	数据库 GUI 备份与恢复（合成库）、默认协议 0 的受控切换	已实证	database-recovery-current.md;legacy-protocol-zero-current.md	合成 schema，不是客户库
+14	正式 Cockpit 安装、归档批准、跨镜像维护、同镜像停启、新浏览器从主机重新观察原停服号	已实证	docker-console-host-r188	R188
+15	原生实例：错包拒绝、冻结取消、整机停机、后继换版、默认实例与具名实例并存	已实证	native-console-host-r183	R183
+16	后继已启动但就绪探测失败进入 UNKNOWN，同号核定后转 COMPLETE	已实证	original-fences-r189	R189
+17	Docker 停机：信号已送达，停机观察超时	已实证	docker-stop-r203	R203；原号保留 UNKNOWN
+18	停机的显式核定（verify-stop）与同号续启	已实证	docker-stop-review-r204	R204
+19	备份归档 64 份满额与归档释放	已实证	gwt-backup-capacity-current.md	R59
+20	固定交接授权 32 份满额、拒绝与归档释放	已实证	handoff-capacity-r192	R190–R192
+21	独立未派发历史 64 条容量、归档释放与跨类型补位	已实证	no-dispatch-capacity-r195;no-dispatch-terminal-r196	R195 留下旧版第 65 号无终态；R196 在新 Root 修复
+22	生成代连续准备在 Root 派发前的检查	已实证	generation-preflight-r197	R197；旧原号 UNKNOWN 保留
+23	GWT 未派发 64 条与 Root 活动预约 256 条同时满额	已实证	dual-history-capacity-r199	R199；原请求保持 UNKNOWN
+24	三会话并发历史读（运行态与冷启）	已实证	gwt-concurrent-history-r182	R182
+25	中心进程被强杀（SIGKILL 或 OOM）后重新启动	待核定	-	候选，无实证
+26	PostgreSQL 数据卷丢失或损坏	待核定	-	候选，无实证；与 #8 的备份恢复相邻
+27	证书到期后中心与 Agent 的行为	待核定	-	候选，无实证
+28	主机硬断电、磁盘满	外部延期	-	台账 2026-12-04 记为外部延期
+29	amd64 中心	外部延期	-	
+30	R195、旧 R197、R199 未决原号的正面原件	历史缺口	-	原现场已不在，按原记录保留
+31	旧 R203 缺 stopTarget 的原 UNKNOWN	历史缺口	-	
+32	早于 R55 的首次 TLS 原现场	历史缺口	-	

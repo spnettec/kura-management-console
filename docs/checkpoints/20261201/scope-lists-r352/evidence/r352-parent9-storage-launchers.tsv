@@ -1,0 +1,15 @@
+类别	项	状态	证据	说明
+存储	Core 随包：H2DbService（jdbc:h2: 连接串，默认内存库，可指向文件）	已实证	r017-linked-migration-r176	发行 Core 包里只有这一个数据库 provider；R176 走文件型
+存储	Core 随包：H2DbServer（WEB、TCP、PG 服务）	待核定	-	发行包内有此工厂；台账里未见专项实证
+存储	H2 内存库（默认 jdbc:h2:mem:kuradb）	待核定	-	默认值；台账里未见专项实证
+存储	可选部署包：SQLite/SQLCipher（kura-sqlite-dp）	已实证	r017-sqlcipher-r177	Kura 部署包，不在任何 deb 里
+Launcher：Core 主单元	持久 enabled 切到 enabled-runtime 后的维护与冷升级	已实证	r017-runtime-upgrade-r170	R170
+Launcher：Core 主单元	linked-runtime	已实证	r017-linked-migration-r176	R176
+Launcher：Core 主单元	未改启动选择的普通 vendor unit，冷启动自起	已实证	boundary-gate-r343	R343
+Launcher：Agent	native-nonroot-v1	已实证	r017-runtime-upgrade-r170;r017-sqlcipher-r177	R170、R177
+Launcher：Agent	legacy-root-v1	已实证	legacy-csr-r72;legacy-bundle-maintenance-r95	R72、R95
+平台回执	Debian ARM64 四网关部署	已实证	current-release-e2e-r37.md	R24、R37
+平台回执	Ubuntu 26.04 单机独立安装	已实证	clock-broker-parallels-r346	R346；用户已接受为跨平台回执
+平台回执	Cockpit 的 Debian 与 Ubuntu 路径、TLS 热切换、公开证书流程	已实证	parent-review-r162.md;ubuntu-cockpit-r163	R162、R163
+历史缺口	旧防火墙 v1 的原 Root 229:257 连续性与正式续接依据	历史缺口	-	原 Root 已归档
+待核定	最终候选的批量写入与 launcher 的其余组合	待核定	-	

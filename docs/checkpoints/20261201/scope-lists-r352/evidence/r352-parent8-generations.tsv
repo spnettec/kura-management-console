@@ -1,0 +1,13 @@
+序号	组合	状态	证据	说明
+1	旧中心 × 前代 Agent	已实证	protocol-lineage-r174	R174 阶段 1
+2	后继中心 × 前代 Agent	已实证	protocol-lineage-r174	R174 阶段 2
+3	后继中心 × 后继 Agent	已实证	protocol-lineage-r174	R174 阶段 3
+4	旧中心 × 后继 Agent（Agent 先换），随后中心带围栏换版	已实证	protocol-agent-first-r237	R237
+5	默认协议 0 的受控切换	已实证	legacy-protocol-zero-current.md	合成库
+6	Git 绑定的协议 crate：本地 Cargo 仓与真实 ARM64 中心、Agent 消费	已实证	protocol-release-current.md	
+7	任务数据钥、加密备份、在线轮换、同卷恢复	已实证	center-task-key-r173	R173
+8	同卷 PostgreSQL 跨镜像换版与同镜像维护	已实证	docker-console-host-r188	R188
+9	真实客户旧加密库原件与迁移	外部延期	-	需客户授权
+10	正式对外发布协议 crate	待核定	-	发布渠道问题，不是证据问题
+11	其他旧实例形态	待核定	-	台账未列清单；候选见 README
+12	本版发行标签之后的新一代	待核定	-	每出一版都会产生新的代际对

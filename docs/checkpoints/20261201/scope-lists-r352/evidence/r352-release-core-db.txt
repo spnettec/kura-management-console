@@ -1,0 +1,17 @@
+deb: kura_6.0.0+api2~git20261205025458.a04b2f5-1_arm64.deb
+sha256: 563cf2f18912957faceb17f72f34d0ea7d94d70c1d3dd563ab3eb4c80598afaa
+ar member: data.tar.gz
+plugin jars: 215
+database-related jars (2):
+  ./opt/eclipse/kura_6.0.0-SNAPSHOT_linux/plugins/3s/h2-2.3.232.jar
+  ./opt/eclipse/kura_6.0.0-SNAPSHOT_linux/plugins/4/org.eclipse.kura.db.h2db.provider-1.0.0-SNAPSHOT.jar
+jars whose name contains sqlite or sqlcipher: none
+H2 provider metatype:
+  jar: ./opt/eclipse/kura_6.0.0-SNAPSHOT_linux/plugins/4/org.eclipse.kura.db.h2db.provider-1.0.0-SNAPSHOT.jar
+  OSGI-INF/metatype/org.eclipse.kura.core.db.H2DbServer.xml
+    factory pid: org.eclipse.kura.core.db.H2DbServer
+    AD ids: db.server.enabled, db.server.type, db.server.commandline
+  OSGI-INF/metatype/org.eclipse.kura.core.db.H2DbService.xml
+    factory pid: org.eclipse.kura.core.db.H2DbService
+    AD ids: db.connector.url, db.user, db.password, db.checkpoint.interval.seconds, db.defrag.interval.minutes, db.connection.pool.max.size
+    default db.connector.url = jdbc:h2:mem:kuradb
