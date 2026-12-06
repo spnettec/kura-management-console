@@ -6,6 +6,9 @@
   1. Kura 正常时，Agent 调用 Kura 的 Networking 执行网络管理——**不经过 REST**（避免多开一层 HTTP 接口），直接走本机 socket。做完后 **Core 不在网络配置的路径上**。
   2. Kura 出问题时，Agent 自己能管理和修复网络。
 - **授权两层、互相独立**：管理控制台 ↔ Agent 一层，Agent ↔ Kura 一层；Agent 的权限不派生自 Kura。
+  - **管理中心 ↔ Agent 是管理网关的第一步**：先建立与 Agent 的授权，这是主要的一层，该严的在这里严。
+  - **Agent ↔ Kura 是另一个层面、另一份配置**：同一台机器内，不搞复杂——简单可靠即可。
+  - 对现状的含义：Agent 与 Kura 之间现有的重授权（桥接纪元、Kura 对等方授权、主进程见证、租约，Agent 每次动网络先取 Kura 的“当前所有者”证明）既让第 2 层做不了，也与“同一台机器不必复杂”相反；应简化为本机 socket 加对端进程身份校验，再加一份独立配置声明 Agent 对本机网络的管理权。Kura 在不在只决定 Agent 走哪条路执行（调 Networking 或自己来），不决定它有没有权限。
 - **Kura 里的网络 REST 是上游默认**，Kura 自己可配置开关，不动。
 - **现状与差距（代码核对）**：
   - 通道已存在：Networking 的 `org.eclipse.kura.management.bridge` 通过 Unix domain socket 与 Agent 通信（角色投影、防火墙来源、围栏、模板导出、启动 profile 等）；Agent 的本地控制 socket 也在。
