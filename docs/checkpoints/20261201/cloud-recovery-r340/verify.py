@@ -34,7 +34,7 @@ f = text('r340b-final-state.log')
 for needle in ('kura-core installed 6.0.0+api2~git20261205025458.a04b2f5-1', 'kura-networking installed 3.0.0~git20261205102111.729c661-297',
                'kura-management-agent installed 0.1.0~r334.b3dc4b7-1', 'kura-cloud installed 3.0.0+api2~git20261204232134.6344527-280', 'audit-clean'):
     assert needle in f, needle
-for tsv, n in (('r340a-exit-codes.tsv', 26), ('r340b-exit-codes.tsv', 21)):
+for tsv, n in (('r340a-exit-codes.tsv', 26), ('r340b-exit-codes.tsv', 22)):
     rows = [l.split('\t') for l in text(tsv).splitlines() if l.strip()]
     assert len(rows) == n and all(rc == '0' for _, rc in rows), (tsv, rows)
 for inv in ('r340a-docker-inventory.log', 'r340b-docker-inventory.log'):
