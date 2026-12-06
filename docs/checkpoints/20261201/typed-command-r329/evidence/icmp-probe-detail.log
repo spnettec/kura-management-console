@@ -1,0 +1,13 @@
+client rc=1 out=ICMP_RESULT_UNAVAILABLE
+Dec 06 09:43:45 yofc-gw-2-r314 systemd[1]: kura-icmp-probe@395-14613-999.service: Main process exited, code=exited, status=1/FAILURE
+Dec 06 09:43:45 yofc-gw-2-r314 systemd[1]: kura-icmp-probe@395-14613-999.service: Failed with result 'exit-code'.
+--- unit file
+User=kura-icmp-probe
+Group=kura-icmp-probe
+ExecStart=/usr/bin/setpriv --no-new-privs /usr/bin/python3 -I -B /usr/libexec/kura-command-executor/kura_command_executor.py icmp-serve %n
+CapabilityBoundingSet=CAP_NET_RAW
+AmbientCapabilities=CAP_NET_RAW
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes

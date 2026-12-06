@@ -1,0 +1,12 @@
+     25 BIND_JOB_FAILED
+     48 DHCP_INTERFACE_UNAVAILABLE
+      4 UNAUTHORIZED
+---
+     25 BIND_JOB_FAILED
+     48 DHCP_INTERFACE_UNAVAILABLE
+      4 UNAUTHORIZED
+--- actor
+uid=984(kura-icmp-probe) gid=984(kura-icmp-probe) groups=984(kura-icmp-probe)
+CapBnd:	000001ffffffffff
+39:ICMP_BINARY = Path('/usr/bin/ping')
+ls: cannot access 'ICMP_BINARY = '\''/usr/bin/ping'\''': No such file or directory

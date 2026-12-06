@@ -1,0 +1,20 @@
+INVALID_ICMP_TARGET
+setpriv --reuid=kurad --regid=kurad --init-groups --bounding-set=-all,+net_bind_service --inh-caps=-all,+net_bind_service --ambient-caps=-all,+net_bind_service --no-new-privs: rc=1  | stderr: INVALID_ICMP_TARGET
+INVALID_ICMP_TARGET
+setpriv --reuid=nobody --regid=nogroup --clear-groups --no-new-privs: rc=1  | stderr: INVALID_ICMP_TARGET
+INVALID_ICMP_TARGET
+setpriv --reuid=root --regid=root --clear-groups: rc=1  | stderr: INVALID_ICMP_TARGET
+--- broker units
+Result=success ExecMainStatus=0 
+ActiveState=active
+--- journal
+Dec 06 08:54:53 yofc-gw-2-r314 systemd[1]: kura-icmp-probe@0-1452-999.service: Deactivated successfully.
+Dec 06 08:54:53 yofc-gw-2-r314 systemd[1]: Starting kura-icmp-probe@1-1744-999.service - Kura ICMP reachability probe (PID 1744/UID 999)...
+Dec 06 08:54:53 yofc-gw-2-r314 systemd[1]: Started kura-icmp-probe@1-1744-999.service - Kura ICMP reachability probe (PID 1744/UID 999).
+Dec 06 08:54:53 yofc-gw-2-r314 systemd[1]: kura-icmp-probe@1-1744-999.service: Deactivated successfully.
+Dec 06 08:54:53 yofc-gw-2-r314 systemd[1]: Starting kura-icmp-probe@2-1760-999.service - Kura ICMP reachability probe (PID 1760/UID 999)...
+Dec 06 08:54:53 yofc-gw-2-r314 systemd[1]: Started kura-icmp-probe@2-1760-999.service - Kura ICMP reachability probe (PID 1760/UID 999).
+Dec 06 08:54:53 yofc-gw-2-r314 systemd[1]: kura-icmp-probe@2-1760-999.service: Deactivated successfully.
+Dec 06 08:54:53 yofc-gw-2-r314 systemd[1]: Starting kura-icmp-probe@3-1776-999.service - Kura ICMP reachability probe (PID 1776/UID 999)...
+Dec 06 08:54:53 yofc-gw-2-r314 systemd[1]: Started kura-icmp-probe@3-1776-999.service - Kura ICMP reachability probe (PID 1776/UID 999).
+Dec 06 08:54:53 yofc-gw-2-r314 systemd[1]: kura-icmp-probe@3-1776-999.service: Deactivated successfully.

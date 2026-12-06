@@ -1,0 +1,7 @@
+kura/kura/org.eclipse.kura.core.system/src/main/java/org/eclipse/kura/core/system/SystemServiceImpl.java:1589:            if (isPingable(StandardProtocolFamily.INET, getInternetConnectionStatusCheckHo
+kura/kura/org.eclipse.kura.core.system/src/main/java/org/eclipse/kura/core/system/SystemServiceImpl.java:1590:                    || isPingable(StandardProtocolFamily.INET6, getInternetConnectionStatu
+kura/kura/org.eclipse.kura.core.system/src/main/java/org/eclipse/kura/core/system/SystemServiceImpl.java:1595:            if (isPingable(StandardProtocolFamily.INET, getInternetConnectionStatusCheckIp
+kura/kura/org.eclipse.kura.core.system/src/main/java/org/eclipse/kura/core/system/SystemServiceImpl.java:1596:                    || isPingable(StandardProtocolFamily.INET6, getInternetConnectionStatu
+kura/kura/org.eclipse.kura.core.system/src/main/java/org/eclipse/kura/core/system/SystemServiceImpl.java:1614:    private boolean isPingable(StandardProtocolFamily protocol, String address) {
+yofc-iot/com.yofc.iot.apps/com.yofc.iot.apps.influxdb/src/main/java/com/yofc/iot/apps/influxdb/InfluxdbComponent.java:238:        // Note: client.ping() removed — it blocks up to OkHttp connectTimeout
+yofc-iot/com.yofc.iot.apps/com.yofc.iot.apps.influxdbv1/src/main/java/com/yofc/iot/apps/influxdbv1/InfluxdbComponent.java:210:        // Note: client.ping() removed — it blocks for OkHttp timeout when

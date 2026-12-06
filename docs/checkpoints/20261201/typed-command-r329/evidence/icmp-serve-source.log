@@ -1,0 +1,6 @@
+Description=Kura ICMP reachability probe
+ExecStart=/usr/bin/setpriv --no-new-privs /usr/bin/python3 -I -B /usr/libexec/kura-command-executor/kura_command_executor.py icmp-serve %n
+StandardInput=null
+StandardOutput=null
+StandardError=journal
+---

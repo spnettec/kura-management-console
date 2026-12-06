@@ -1,0 +1,17 @@
+kura-core 6.0.0+api2~git20261205025458.a04b2f5-1
+Main 1215 0 restarts
+
+ActiveState=active SubState=listening  
+ActiveState=active SubState=listening  
+ActiveState=active SubState=running  
+ActiveState=active SubState=running  
+ActiveState=active SubState=listening
+--- refusals in this session
+      4 UNAUTHORIZED
+--- icmp-probe worker identity
+User=kura-icmp-probe Group=kura-icmp-probe NoNewPrivileges=yes CapabilityBoundingSet=CAP_NET_RAW AmbientCapabilities=CAP_NET_RAW
+--- generation-proof service
+User=root NoNewPrivileges=yes CapabilityBoundingSet= AmbientCapabilities= ProtectSystem=strict
+Uid:	0	0	0	0 CapEff:	0000000000000000 CapBnd:	0000000000000000 NoNewPrivs:	1
+--- callers of SystemService.ping in Core sources (host-side grep recorded separately)
+audit-end

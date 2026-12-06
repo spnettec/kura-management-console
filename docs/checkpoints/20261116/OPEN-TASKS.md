@@ -1,3 +1,8 @@
+## 2026-12-06 R329 typed 命令路径：真实 Main 的受管 ICMP 探测走通；冒用 Main uid 的非 Main 进程被拒
+
+- 发行集 Core `a04b2f5`（`yofc-gw-2-r314`）：`SystemServiceImpl.isPingable` 的周期外网检查经 command-executor → generation-proof（root、capability 全空、NNP）→ icmp-probe（`kura-icmp-probe`、仅 CAP_NET_RAW）实际执行，70 秒内 8 个探测实例全部正常结束，Main 无重启。以 kurad 身份与同等 capability 从 Main 之外直接调用 client：worker 判 `UNAUTHORIZED`，client 得 `ICMP_RESULT_UNAVAILABLE`。非法族参数在 client 本地即 `INVALID_ICMP_TARGET`。[R329](../20261201/typed-command-r329/README.md)
+- 未证：探测“可达为 true”（夹具无外网）；journal-export 下载、modem、reboot service 正向路径。VM 停放，完整 **5/12**。
+
 ## 2026-12-06 R328 时钟 broker：本版 Core 上真实 NTP 样本走到 broker 与内核调用；OrbStack 来宾拒绝 `clock_settime`
 
 - `yofc-gw-2-r314`（发行集 Core `a04b2f5`，普通模式）：经正式 REST 把 ClockService 设为 `java-ntp` 指向夹具 NTP 服务器（+3 s）→ Kura `Clock update. Offset: 3000` → typed clock broker 启动，进程 **恰为 CAP_SYS_TIME 一个 capability、NNP=1**，写入 intent/prepared-context/commit-intent → 内核 `clock_settime` 返回 EPERM → broker `result.json` 记 `FAILED`/`OS_ERROR`/errno 1 并留调用前后观测 → Kura `Clock sample was not applied; preserve the original broker decision`，系统时钟未变。同机 root 直接调用同样 EPERM：OrbStack 来宾（lxc）不允许改系统时间。[R328](../20261201/clock-broker-r328/README.md)
