@@ -1,0 +1,8 @@
+eth0:eth0:activated
+dhcp=inactive named=active dns53=60 masq=0 open67=0
+GET rc=2
+Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+    import json; b=json.load(open('read-cold.json')); p=next(c['properties'] for c in b['configs'] if c['pid'].endswith('admin.NetworkConfigurationService'))
+                             ~~~~^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'read-cold.json'

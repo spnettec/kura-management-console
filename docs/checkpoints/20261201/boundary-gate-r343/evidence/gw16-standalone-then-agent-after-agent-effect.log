@@ -1,0 +1,9 @@
+kura-y289wan-connection:y289wan:activated kura-y289vlan-connection:y289vlan:activated kura-y289edit-connection:y289edit:activated kura-y289lan4-connection:y289lan4:activated kura-y289wan2-connection:y289wan2:activated
+dhcp=active named=active dns53=24 masq=4 open67=1
+GET rc=0
+y289edit 203.0.113.1 lan4 192.0.2.1 dhcp True
+== kura log since the Agent install
+== ownership markers
+ls: cannot access '/etc/kura/*-owner-agent': No such file or directory
+active active active active
+kura-y289wan-connection:y289wan:activated kura-y289vlan-connection:y289vlan:activated kura-y289edit-connection:y289edit:activated kura-y289lan4-connection:y289lan4:activated kura-y289wan2-connection:y289wan2:activated

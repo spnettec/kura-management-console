@@ -1,0 +1,127 @@
+diff --git a/kura/org.eclipse.kura.core.configuration/src/main/java/org/eclipse/kura/core/configuration/ConfigurationServiceImpl.java b/kura/org.eclipse.kura.core.configuration/src/main/java/org/eclipse/kura/core/configuration/ConfigurationServiceImpl.java
+index 41d3f5597b..33ef575d7f 100644
+--- a/kura/org.eclipse.kura.core.configuration/src/main/java/org/eclipse/kura/core/configuration/ConfigurationServiceImpl.java
++++ b/kura/org.eclipse.kura.core.configuration/src/main/java/org/eclipse/kura/core/configuration/ConfigurationServiceImpl.java
+@@ -66,6 +66,7 @@ import org.eclipse.kura.configuration.ComponentConfiguration;
+ import org.eclipse.kura.configuration.ConfigurableComponent;
+ import org.eclipse.kura.configuration.ConfigurationConstraints;
+ import org.eclipse.kura.configuration.ConfigurationService;
++import org.eclipse.kura.configuration.ConfigurationWriteValidator;
+ import org.eclipse.kura.configuration.ConfigurationRevisionService;
+ import org.eclipse.kura.configuration.ConfigurationRevisionService.Applicability;
+ import org.eclipse.kura.configuration.ConfigurationRevisionService.ComponentKind;
+@@ -1243,6 +1244,7 @@ public class ConfigurationServiceImpl implements ConfigurationService, Configura
+             throws KuraException {
+         requireOrdinaryWrite(); // don't call this method internally
+         this.externalConfigurations.validate(configsToUpdate, ChangeSource.CONFIGURATION_UPDATE);
++        runWriteValidators(configsToUpdate);
+         withProviderValidation(configsToUpdate, 0, () -> {
+             List<ComponentConfiguration> encryptedUpdates = new ArrayList<>(configsToUpdate.size());
+             for (ComponentConfiguration config : configsToUpdate) {
+@@ -1264,6 +1266,60 @@ public class ConfigurationServiceImpl implements ConfigurationService, Configura
+         });
+     }
+ 
++    /**
++     * Every entry that writes properties ends here: REST endpoints, conditional updates and
++     * recorded plans. A component that can only apply a subset of the values its metadata
++     * admits registers a validator; the whole batch is checked before any PID is written.
++     */
++    private void runWriteValidators(List<ComponentConfiguration> configsToUpdate) throws KuraException {
++        if (configsToUpdate == null || configsToUpdate.isEmpty() || this.bundleContext == null) {
++            return;
++        }
++        ServiceReference<?>[] references;
++        try {
++            references = this.bundleContext.getServiceReferences(ConfigurationWriteValidator.class.getName(), null);
++        } catch (InvalidSyntaxException e) {
++            throw KuraException.internalError(e);
++        }
++        if (references == null) {
++            return;
++        }
++        for (ServiceReference<?> reference : references) {
++            Object service = this.bundleContext.getService(reference);
++            if (!(service instanceof ConfigurationWriteValidator validator)) {
++                continue;
++            }
++            try {
++                for (ComponentConfiguration config : configsToUpdate) {
++                    if (config == null || config.getPid() == null || config.getConfigurationProperties() == null
++                            || !covers(reference.getProperty(ConfigurationWriteValidator.PIDS), config.getPid())) {
++                        continue;
++                    }
++                    validator.validate(config.getPid(), config.getConfigurationProperties());
++                }
++            } finally {
++                this.bundleContext.ungetService(reference);
++            }
++        }
++    }
++
++    private static boolean covers(Object pids, String pid) {
++        if (pids instanceof String single) {
++            for (String candidate : single.split(",")) {
++                if (pid.equals(candidate.trim())) { return true; }
++            }
++            return false;
++        }
++        Iterable<?> many = pids instanceof Object[] array ? List.of(array)
++                : pids instanceof java.util.Collection<?> collection ? collection : null;
++        if (many != null) {
++            for (Object candidate : many) {
++                if (pid.equals(String.valueOf(candidate))) { return true; }
++            }
++        }
++        return false;
++    }
++
+     private record ConfigurationUpdate(ComponentConfiguration source, Map<String, Object> properties)
+             implements ComponentConfiguration {
+         @Override
+diff --git a/kura/org.eclipse.kura.rest.configuration.provider/src/main/java/org/eclipse/kura/internal/rest/configuration/ConfigurationRestService.java b/kura/org.eclipse.kura.rest.configuration.provider/src/main/java/org/eclipse/kura/internal/rest/configuration/ConfigurationRestService.java
+index cda93e1a92..2d37ca0e2d 100644
+--- a/kura/org.eclipse.kura.rest.configuration.provider/src/main/java/org/eclipse/kura/internal/rest/configuration/ConfigurationRestService.java
++++ b/kura/org.eclipse.kura.rest.configuration.provider/src/main/java/org/eclipse/kura/internal/rest/configuration/ConfigurationRestService.java
+@@ -490,13 +490,22 @@ public class ConfigurationRestService {
+ 
+         final FailureHandler handler = new FailureHandler();
+ 
+-        for (ComponentConfigurationDTO ccr : request.getComponentConfigurations()) {
+-
+-            handler.runFallibleSubtask("update:" + ccr.getPid(), () -> {
+-                final Map<String, Object> configurationProperties = DTOUtil
+-                        .dtosToConfigurationProperties(ccr.getProperties());
+-                this.configurationService.updateConfiguration(ccr.getPid(), configurationProperties, false);
+-            });
++        final List<ComponentConfigurationDTO> updates = request.getComponentConfigurations();
++        if (!updates.isEmpty()) {
++            // The first PID is reported directly. The failure handler would otherwise turn a
++            // component's value check - which refused it before anything was written - into a
++            // partial-success reply; that refusal is a client error of this request.
++            try {
++                update(updates.get(0));
++            } catch (KuraException e) {
++                if (e.getCode() == KuraErrorCode.BAD_REQUEST) {
++                    throw DefaultExceptionHandler.buildWebApplicationException(Status.BAD_REQUEST, e.getMessage());
++                }
++                handler.processFailure("update:" + updates.get(0).getPid(), e);
++            }
++        }
++        for (ComponentConfigurationDTO ccr : updates.subList(updates.isEmpty() ? 0 : 1, updates.size())) {
++            handler.runFallibleSubtask("update:" + ccr.getPid(), () -> update(ccr));
+         }
+ 
+         if (request.isTakeSnapshot()) {
+@@ -507,6 +516,11 @@ public class ConfigurationRestService {
+         return Response.ok().build();
+     }
+ 
++    private void update(ComponentConfigurationDTO ccr) throws KuraException {
++        this.configurationService.updateConfiguration(ccr.getPid(),
++                DTOUtil.dtosToConfigurationProperties(ccr.getProperties()), false);
++    }
++
+     /**
+      * POST method.
+      *

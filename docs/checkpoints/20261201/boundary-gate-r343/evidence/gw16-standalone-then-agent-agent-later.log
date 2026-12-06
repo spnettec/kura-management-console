@@ -1,0 +1,19 @@
+== before: Main 14874 kura=active snapshots=3
+kura-management-agent installed 0.1.0~r334.b3dc4b7-1
+kura-management-nm-observer installed 0.1.0~r334.b3dc4b7-1
+initialize rc=0: {"schemaVersion": 1, "requestId": "b59ef12b-b75c-45f3-b651-b77888e0e281", "initialized": true, "created": true, "remoteEnabled": false, "unitStarted": false} 
+authorize-kura-peer rc=0
+authorize-enrollment-reader rc=0
+authorize-kura-remote-switch rc=0
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-management-agent-enrollment.socket' → '/usr/lib/systemd/system/kura-management-agent-enrollment.socket'.
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-management-enrollment-reader.socket' → '/usr/lib/systemd/system/kura-management-enrollment-reader.socket'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/kura-management-agent-v2.service' → '/usr/lib/systemd/system/kura-management-agent-v2.service'.
+after: https=302 kura=active agent=active Main=18093
+audit rows: 0
+agent.status {"result": {"agentAvailable": true, "kuraAvailable": true, "uptimeSeconds": 11, "version": "0.1.0"}}
+remote.status {"result": {"activeRequests": 0, "bound": false, "canControl": true, "connectionState": "UNBOUND", "enabled": false, "recoveryRequired": false, "revision": "e7f99612-6296-45ff-8c1b-45420edf4bdb"}}
+Dec 06 20:45:50 yofc-gw-16 systemd[1]: Starting kura-management-agent-v2.service - Independent Kura management agent with a dedicated non-Root identity...
+Dec 06 20:45:51 yofc-gw-16 systemd[1]: Started kura-management-agent-v2.service - Independent Kura management agent with a dedicated non-Root identity.
+Dec 06 20:45:51 yofc-gw-16 yofc-management-agent[17627]: 2026-12-06T12:45:51.520538Z  INFO yofc_management_agent: agent local control ready socket=/run/kura-management-agent-runtime/control.sock
+Dec 06 20:46:02 yofc-gw-16 yofc-management-agent[17627]: 2026-12-06T12:46:02.771222Z  WARN yofc_management_agent::local: local control peer rejected error=unexpected end of file
+Dec 06 20:46:02 yofc-gw-16 yofc-management-agent[17627]: 2026-12-06T12:46:02.771490Z  WARN yofc_management_agent::local: local control peer rejected error=unexpected end of file
