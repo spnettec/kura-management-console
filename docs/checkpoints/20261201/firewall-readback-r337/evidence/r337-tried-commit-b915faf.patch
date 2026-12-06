@@ -1,0 +1,190 @@
+commit b915fafb9f47fb0784c84111e3c7e7cf2e6cbed9
+Author: heyoulin <heyoulin@gmail.com>
+Date:   Sun Dec 6 16:56:34 2026 +0800
+
+    Read back the firewall configuration that was submitted, not the kernel's previous rules
+    
+    The firewall services derive their configuration read-back from the live
+    rules. The rules reach the kernel after the update call has returned, so a
+    GET, a snapshot or a read-modify-write issued in that window still saw the
+    previous configuration: the snapshot then persisted the old rules and an
+    unchanged write-back replaced the just-submitted ones with them.
+    
+    The read-back now returns the configuration last handed to updated() and
+    applied, in the same shape the live rules produce, and falls back to the
+    live rules only before any configuration was applied. A configuration that
+    could not be applied does not replace the last applied one.
+
+diff --git a/bundles/org.eclipse.kura.net.admin.firewall/src/main/java/org/eclipse/kura/net/admin/AbstractFirewallConfigurationServiceImpl.java b/bundles/org.eclipse.kura.net.admin.firewall/src/main/java/org/eclipse/kura/net/admin/AbstractFirewallConfigurationServiceImpl.java
+index 43527a3..9963d6c 100644
+--- a/bundles/org.eclipse.kura.net.admin.firewall/src/main/java/org/eclipse/kura/net/admin/AbstractFirewallConfigurationServiceImpl.java
++++ b/bundles/org.eclipse.kura.net.admin.firewall/src/main/java/org/eclipse/kura/net/admin/AbstractFirewallConfigurationServiceImpl.java
+@@ -14,6 +14,8 @@ package org.eclipse.kura.net.admin;
+ 
+ import java.net.UnknownHostException;
+ import java.util.ArrayList;
++import java.util.Collections;
++import java.util.HashMap;
+ import java.util.Iterator;
+ import java.util.LinkedHashSet;
+ import java.util.List;
+@@ -52,6 +54,11 @@ public abstract class AbstractFirewallConfigurationServiceImpl<U extends IPAddre
+     private static final Logger logger = LoggerFactory.getLogger(AbstractFirewallConfigurationServiceImpl.class);
+ 
+     private EventAdmin eventAdmin;
++    // The configuration last handed to updated() and applied, in the same shape the live
++    // rules produce. Rules reach the kernel after the update call returns, so a read-back
++    // taken from the kernel alone can still show the previous configuration; a snapshot
++    // or a read-modify-write in that window would then persist or restore the old rules.
++    private volatile Map<String, Object> lastAppliedProperties;
+     protected AbstractLinuxFirewall firewall;
+     protected CommandExecutorService executorService;
+ 
+@@ -96,9 +103,19 @@ public abstract class AbstractFirewallConfigurationServiceImpl<U extends IPAddre
+             logger.error("Failed to apply firewall configuration", e);
+             return;
+         }
++        this.lastAppliedProperties = Collections.unmodifiableMap(new HashMap<>(firewallConfiguration.getConfigurationProperties()));
+         this.eventAdmin.postEvent(new FirewallConfigurationChangeEvent(properties));
+     }
+ 
++    /**
++     * The properties of the configuration this service was last given, or the live rules
++     * before any configuration was applied.
++     */
++    protected Map<String, Object> getReadBackProperties() throws KuraException {
++        Map<String, Object> last = this.lastAppliedProperties;
++        return last != null ? new HashMap<>(last) : getFirewallConfiguration().getConfigurationProperties();
++    }
++
+     protected abstract FirewallConfiguration buildFirewallConfigurationFromProperties(Map<String, Object> properties);
+ 
+     protected abstract FirewallConfiguration buildFirewallConfiguration();
+diff --git a/bundles/org.eclipse.kura.net.admin.firewall/src/main/java/org/eclipse/kura/net/admin/FirewallConfigurationServiceImpl.java b/bundles/org.eclipse.kura.net.admin.firewall/src/main/java/org/eclipse/kura/net/admin/FirewallConfigurationServiceImpl.java
+index 8621f26..7ecfe71 100644
+--- a/bundles/org.eclipse.kura.net.admin.firewall/src/main/java/org/eclipse/kura/net/admin/FirewallConfigurationServiceImpl.java
++++ b/bundles/org.eclipse.kura.net.admin.firewall/src/main/java/org/eclipse/kura/net/admin/FirewallConfigurationServiceImpl.java
+@@ -103,8 +103,7 @@ public class FirewallConfigurationServiceImpl extends
+     public ComponentConfiguration getConfiguration() throws KuraException {
+         logger.debug("getConfiguration()");
+         try {
+-            Map<String, Object> firewallConfigurationProperties = getFirewallConfiguration()
+-                    .getConfigurationProperties();
++            Map<String, Object> firewallConfigurationProperties = getReadBackProperties();
+             firewallConfigurationProperties.put(KURA_SERVICE_PID, PID);
+             firewallConfigurationProperties.put(SERVICE_PID, PID);
+             return new ComponentConfigurationImpl(PID, getDefinition(), firewallConfigurationProperties);
+diff --git a/bundles/org.eclipse.kura.net.admin.firewall/src/main/java/org/eclipse/kura/net/admin/ipv6/FirewallConfigurationServiceIPv6Impl.java b/bundles/org.eclipse.kura.net.admin.firewall/src/main/java/org/eclipse/kura/net/admin/ipv6/FirewallConfigurationServiceIPv6Impl.java
+index a6b4793..5d25a8f 100644
+--- a/bundles/org.eclipse.kura.net.admin.firewall/src/main/java/org/eclipse/kura/net/admin/ipv6/FirewallConfigurationServiceIPv6Impl.java
++++ b/bundles/org.eclipse.kura.net.admin.firewall/src/main/java/org/eclipse/kura/net/admin/ipv6/FirewallConfigurationServiceIPv6Impl.java
+@@ -91,7 +91,7 @@ public class FirewallConfigurationServiceIPv6Impl extends
+     @Override
+     public ComponentConfiguration getConfiguration() throws KuraException {
+         logger.debug("getConfiguration()");
+-        Map<String, Object> firewallConfigurationProperties = getFirewallConfiguration().getConfigurationProperties();
++        Map<String, Object> firewallConfigurationProperties = getReadBackProperties();
+         firewallConfigurationProperties.put(KURA_SERVICE_PID, PID);
+         firewallConfigurationProperties.put(SERVICE_PID, PID);
+         return new ComponentConfigurationImpl(PID, getDefinition(), firewallConfigurationProperties);
+diff --git a/bundles/org.eclipse.kura.net.admin.firewall/src/test/java/org/eclipse/kura/net/admin/FirewallConfigurationServiceImplTest.java b/bundles/org.eclipse.kura.net.admin.firewall/src/test/java/org/eclipse/kura/net/admin/FirewallConfigurationServiceImplTest.java
+index 8547dfb..eb8e8ee 100644
+--- a/bundles/org.eclipse.kura.net.admin.firewall/src/test/java/org/eclipse/kura/net/admin/FirewallConfigurationServiceImplTest.java
++++ b/bundles/org.eclipse.kura.net.admin.firewall/src/test/java/org/eclipse/kura/net/admin/FirewallConfigurationServiceImplTest.java
+@@ -138,6 +138,96 @@ public class FirewallConfigurationServiceImplTest {
+         verify(lfMock).replaceConfiguredRules(localRules, portForwardRules, natRules);
+     }
+ 
++    private static FirewallConfigurationServiceImpl serviceWithRules(LinuxFirewall lfMock, String livePorts) {
++        FirewallConfigurationServiceImpl svc = new FirewallConfigurationServiceImpl() {
++
++            @Override
++            protected LinuxFirewall getLinuxFirewall() {
++                return lfMock;
++            }
++
++            @Override
++            protected Set<LocalRule> getLocalRules() {
++                Set<LocalRule> result = new HashSet<>();
++                for (String spec : livePorts.split(";")) {
++                    String[] fields = spec.split(",");
++                    IP4Address any = null;
++                    try {
++                        any = (IP4Address) IPAddress.parseHostAddress("0.0.0.0");
++                    } catch (UnknownHostException e) {
++                        throw new AssertionError("Invalid test address", e);
++                    }
++                    result.add(new LocalRule(Integer.parseInt(fields[0]), fields[1], new NetworkPair<>(any, (short) 0),
++                            null, null, null, null));
++                }
++                return result;
++            }
++
++            @Override
++            protected Set<PortForwardRule> getPortForwardRules() {
++                return new HashSet<>();
++            }
++
++            @Override
++            protected Set<NATRule> getAutoNatRules() {
++                return new HashSet<>();
++            }
++
++            @Override
++            protected Set<NATRule> getNatRules() {
++                return new HashSet<>();
++            }
++        };
++        svc.firewall = lfMock; // activate() normally installs it before the first update
++        svc.setEventAdmin(mock(EventAdmin.class));
++        return svc;
++    }
++
++    @Test
++    public void readBackReturnsTheSubmittedConfigurationWhileTheKernelStillShowsThePreviousOne()
++            throws KuraException {
++        LinuxFirewall lfMock = mock(LinuxFirewall.class);
++        FirewallConfigurationServiceImpl svc = serviceWithRules(lfMock, "22,tcp;443,tcp");
++        svc.setExecutorService(null);
++        svc.updated(Map.of("firewall.open.ports", "67,udp,0.0.0.0/0,eth0,,,,#;53,udp,192.0.2.0/24,eth0,,,,#"));
++
++        ComponentConfiguration readBack = svc.getConfiguration();
++
++        // the kernel-derived rules (the previous configuration) are not what was just submitted
++        assertEquals("67,udp,0.0.0.0/0,eth0,,,,#;53,udp,192.0.2.0/24,eth0,,,,#",
++                readBack.getConfigurationProperties().get("firewall.open.ports"));
++    }
++
++    @Test
++    public void readBackKeepsTheLastAppliedConfigurationWhenANewerOneCannotBeApplied() throws KuraException {
++        LinuxFirewall lfMock = mock(LinuxFirewall.class);
++        FirewallConfigurationServiceImpl svc = serviceWithRules(lfMock, "22,tcp;443,tcp");
++        svc.setExecutorService(null);
++        Map<String, Object> applied = new HashMap<>();
++        applied.put("firewall.open.ports", "67,udp,0.0.0.0/0,eth0,,,,#");
++        svc.updated(applied);
++        doThrow(new KuraException(KuraErrorCode.INTERNAL_ERROR)).when(lfMock).replaceConfiguredRules(anyList(), anyList(),
++                anyList());
++        Map<String, Object> refused = new HashMap<>();
++        refused.put("firewall.open.ports", "53,udp,192.0.2.0/24,eth0,,,,#");
++        svc.updated(refused);
++
++        assertEquals("67,udp,0.0.0.0/0,eth0,,,,#", svc.getConfiguration().getConfigurationProperties()
++                .get("firewall.open.ports"));
++    }
++
++    @Test
++    public void readBackFallsBackToTheLiveRulesBeforeAnyConfigurationWasApplied() throws KuraException {
++        LinuxFirewall lfMock = mock(LinuxFirewall.class);
++        FirewallConfigurationServiceImpl svc = serviceWithRules(lfMock, "22,tcp;443,tcp");
++        svc.setExecutorService(null);
++
++        String ports = (String) svc.getConfiguration().getConfigurationProperties().get("firewall.open.ports");
++
++        assertTrue(ports.startsWith("22,tcp,0.0.0.0/0,,,,,#") || ports.startsWith("443,tcp,0.0.0.0/0,,,,,#"), ports);
++        assertTrue(ports.contains("22,tcp,0.0.0.0/0,,,,,#") && ports.contains("443,tcp,0.0.0.0/0,,,,,#"), ports);
++    }
++
+     @Test
+     public void testGetConfiguration() throws KuraException {
+         // test rules conversion into configuration properties

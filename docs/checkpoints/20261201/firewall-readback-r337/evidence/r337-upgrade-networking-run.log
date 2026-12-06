@@ -1,0 +1,19 @@
+before: 3.0.0~git20261205102111.729c661-297
+417d641471fd3225a9528c9fb7fa7bb41eb426edeb199bb18a4b5f7925db2670  networking-r337.deb
+Version: 3.0.0~git20261206090114.b915faf-337
+Architecture: all
+networking upgrade rc=0
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+/etc/NetworkManager/system-connections/kura-y289edit-connection.nmconnection: OK
+/etc/NetworkManager/system-connections/kura-y289lan4-connection.nmconnection: OK
+/etc/NetworkManager/system-connections/kura-y289vlan-connection.nmconnection: OK
+/etc/NetworkManager/system-connections/kura-y289wan2-connection.nmconnection: OK
+/etc/NetworkManager/system-connections/kura-y289wan-connection.nmconnection: OK
+after: 3.0.0~git20261206090114.b915faf-337
+gwt https 302 Main 4987 active
+9a91998a3c44b1cd85f9bbe6ec09025f6c885e4427fc136310be293ba7732c07  /opt/eclipse/kura/siblings/networking/4s/org.eclipse.kura.rest.network.configuration.provider-3.0.0-SNAPSHOT.jar
+sha256sum: '/opt/eclipse/kura/siblings/networking/4s/org.eclipse.kura.net.admin.firewall-*.jar': No such file or directory
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  -
+kura-networking 3.0.0~git20261206090114.b915faf-337
+audit-clean

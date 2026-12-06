@@ -1,0 +1,6 @@
+before: 8082=0 8083=0 5353=1 8080=1 8081=1 2000-2059=60 67=1 masq=4
+PUT e -> 200
+GET issued by the same session right after the PUT: ports 66 has the new port: False
+write-back of that read-back ( 8 unset prefixes dropped) -> 200 
+12 s later: 8082=0 8083=0 5353=1 8080=1 8081=1 2000-2059=60 67=1 masq=4
+[after write-back of the e read-back] kernel 8082=0 8083=0 5353=1 8080=1 8081=1 2000-2059=60 67=1 masq=4 | legacy file 5353=1 67=1 | last snapshot snapshot_1796547981578.xml: 67=True 5353=True 8080=True 8081=True 8082=False 8083=False | GET v4 open.ports=67,udp,0.0.0.0/0,y289lan4,,,,#;53,udp,192.0.2.0/24,y289lan4,,,,#;53,tcp,192.0.2.0/24,y289lan4,,,,#;5353,udp,192.0.2.0/24,y289lan4,,,,#;8080,tcp,192.0.

@@ -1,0 +1,6 @@
+read-before.json ports 2 False False False nat-rules 
+read-change.json ports 66 True True True nat-rules y289lan4,y289wan,udp,192.0.2.10/32,203.0
+read-cold.json ports 5 True True False nat-rules y289lan4,y289wan,udp,192.0.2.10/32,203.0
+read-disable.json ports 4 True False False nat-rules y289lan4,y289wan,udp,192.0.2.10/32,203.0
+read-fresh.json ports 3 False False False nat-rules y289lan4,y289wan,udp,192.0.2.10/32,203.0
+read-reject.json ports 66 True True True nat-rules y289lan4,y289wan,udp,192.0.2.10/32,203.0

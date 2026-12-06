@@ -1,0 +1,5 @@
+before: kernel 5353=0 8080=0 67=1 masq=4
+PUT b -> 200 (0.8s); GET at once -> None (0.2s after PUT returned) v4 open.ports=67,udp,0.0.0.0/0,y289lan4,,,,#;53,udp,192.0.2.0/24,y289lan4,,,,#;53,tcp,192.0.2.0/24,y289lan4,,,,#;5353,udp,192.0.2.0/24,y289lan4,,,,#
+unchanged write-back -> 400 (0.1s after the GET); kernel right after: 5353=1 8080=0 67=1 masq=4
+12 s later: kernel 5353=1 8080=0 67=1 masq=4
+[after write-back of the b window] kernel 5353=1 8080=0 67=1 masq=4 | legacy file 5353=1 67=1 | last snapshot snapshot_1796547761204.xml: 5353=True 67=False | GET v4 open.ports=67,udp,0.0.0.0/0,y289lan4,,,,#;53,udp,192.0.2.0/24,y289lan4,,,,#;53,tcp,192.0.2.0/24,y289lan4,,,,#;5353,udp,192.0.2.0/24,y289lan4,,,,#

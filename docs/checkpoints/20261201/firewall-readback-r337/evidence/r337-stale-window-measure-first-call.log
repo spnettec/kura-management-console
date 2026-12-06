@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/srv/yofc-r337/window-measure.py", line 12, in <module>
+    subprocess.run(c + ['-o', '/dev/null', f'{s}/login/password', '--data-binary', json.dumps({'username': 'admin', 'password': pw})], check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['curl', '-s', '--insecure', '--pinnedpubkey', 'sha256//vyMgv4Un8bQQdkIba59/NC4sk7CzUKdnpDzL+4oISkk=', '-c', 'measure.cookie', '-b', 'measure.cookie', '-H', 'Content-Type: application/json', '-o', '/dev/null', '/services/session/v1/login/password', '--data-binary', '{"username": "admin", "password": "<redacted>"}']' returned non-zero exit status 3.
