@@ -1,3 +1,10 @@
+## 2026-12-07 设计更正：网络配置不走 Core，只有必须走 Core 的才走
+
+- **用户更正**：刚定的新设计不是“生效后仍记账进 Core”。网络配置不需要走 Core；只有本身就必须由 Core 做的操作才走 Core。
+- **不走 Core**：Agent → 本机 socket → Networking。Networking 自己校验、改内核、写 NM profile 和 iptables 文件。重启靠这几份，不靠 Core 快照。Kura 启动不得用旧网络快照把它们盖掉。
+- **必须走 Core 的只有**：非网络配置（时钟、云、身份、Wires、包）；上游自带的网络 REST/GWT（按原决定不动，新路径不接）；用户显式执行的整份快照回滚（回滚内容含网络时，由 Networking 应用那一份，不是每次改网络都记账）。
+- 设计说明已改：[network-agent-two-layer-design-20261206.md](../../network-agent-two-layer-design-20261206.md) 第 3.2、3.4、4、5、6 节。未实现，不改签收。完整 **6/12**。
+
 ## 2026-12-07 R349 范围清单：发行包里的密钥库工厂与 GWT 面板；R224 跨 boot 由 #5/#6 覆盖
 
 - **#1**：发行 Core `a04b2f5` 的 keystore 包里只有两个工厂——文件型 `FilesystemKeystoreServiceImpl`、PKCS#11 `PKCS11KeystoreServiceImpl`。没有第三个。“全部 provider”可以收成这两类。[R349](../20261201/scope-lists-r349/README.md)
@@ -59,7 +66,7 @@
   - 第 2 层缺口：Agent 的原生 NM 写入器已具备（受托模式），但评审与执行要求“当前 Kura 主进程见证”（`CURRENT_CORE_VERIFIED`），接管需要 Kura 的角色投影，`kuraAvailable` 即“桥是否连着”——Kura 一停 Agent 就动不了网络。
 - **R338 的处置由此定型**：R344 的 Networking 侧守卫作为第一版的缓解；根因（写入路径经过 Core）按上面第 1 层解决。
 - **降级模式改为手动（同日用户核定）**：不设自动触发阈值；在管理控制中心的网关页加“手动管理网络”开关，由运维切换进入/退出。控制中心经自己与 Agent 的通道下发，不经过 Kura。Kura 的健康状况只做展示。手动模式下 Agent 的网络写入不受通道保护约束。
-- **用户核定（同日）**：重启靠 Core 的快照恢复，所以“不经 Core”只指不经 Core 的通用写入口；配置存储仍用 Core 的（先生效、后记账，记账失败回滚）。通道保护一律拒绝，且只约束 Kura Networking，其他途径（Agent 自己的管理、中心、运维）不受限制。
+- **当日分析，2026-12-07 已更正**：曾把“重启靠什么恢复”收成“不经 Core 只指不经通用写入口，配置存储仍用 Core”。用户更正后，这一收法不再有效；以顶部 2026-12-07 一节为准。通道保护一律拒绝、且只约束 Kura Networking，这一条仍然有效。
 - **设计说明已写（未实现）**：[network-agent-two-layer-design-20261206.md](../../network-agent-two-layer-design-20261206.md)——现状与差距、授权 B 的简化、第 1/2 层、通道保护标识、改动落点、三个样板与未决问题。
 - 待办（未开始）：三个样板——第 1 层：IPv4 防火墙经桥直接进 Networking、不经过 Core；第 2 层：Kura 停机时 Agent 恢复原生网络、操作入日志、Kura 恢复后对账；通道保护：会切断中心通道的修改被拒。完整 **6/12**。
 
