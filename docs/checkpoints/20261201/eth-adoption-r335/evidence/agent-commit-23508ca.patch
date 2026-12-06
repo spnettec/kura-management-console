@@ -1,0 +1,105 @@
+commit 23508cac83e678c2b5d32f1b9d6f611d82814b7b
+Author: heyoulin <heyoulin@gmail.com>
+Date:   Sun Dec 6 15:57:50 2026 +0800
+
+    Adopt a virtual Ethernet link as the ETHERNET role backend
+    
+    NetworkManager reports a veth link as DeviceType 20. The retained Java
+    provider configures it as an ordinary ETHERNET interface, so a Kura
+    configuration that holds such an interface always met
+    "CONFLICT: managed CM role differs from the actual adopted backend device"
+    at handover review, and a wired profile on it was never an editable shape.
+    The ETHERNET role now adopts DeviceType 1 or 20 and the wired shape test
+    does the same; every other role keeps its single NetworkManager type.
+
+diff --git a/src/nm.rs b/src/nm.rs
+index f85d421..25262c4 100644
+--- a/src/nm.rs
++++ b/src/nm.rs
+@@ -1035,7 +1035,9 @@ impl Nm {
+                 .as_u64()
+                 .filter(|v| *v > 0)
+                 .context("CONFLICT: NM profile version token")?;
+-            let supported = device_type == 1
++            // A virtual Ethernet (veth) link carries the same Wired device and
++            // 802-3-ethernet profile shape as a physical one.
++            let supported = matches!(device_type, 1 | 20)
+                 && connection_type == "802-3-ethernet"
+                 && editable_profile_groups(applied, false)
+                 && editable_profile_groups(&settings, false);
+diff --git a/src/nm/roles.rs b/src/nm/roles.rs
+index fbc156f..d7579cd 100644
+--- a/src/nm/roles.rs
++++ b/src/nm/roles.rs
+@@ -175,12 +175,16 @@ impl ConfigurationRoles {
+                 .context("UNSUPPORTED: managed CM role endpoint has no adopted backend mapping")?;
+             // Values match NetworkManager's DeviceType and the retained
+             // Java NMDeviceType.fromUInt32 conversion, not enum ordinals.
+-            let expected=match row.kind.as_str() {
+-                "ETHERNET"=>1,"WIFI"=>2,"BT"=>5,"OLPC_MESH"=>6,"WIMAX"=>7,
+-                "MODEM"=>8,"INFINIBAND"=>9,"BOND"=>10,"VLAN"=>11,"ADSL"=>12,"LOOPBACK"=>32,
++            // NetworkManager reports a virtual Ethernet (veth) link as its own
++            // DeviceType (20); the retained Java provider configures it as an
++            // ordinary ETHERNET interface (NMDbusConnector, NMStatusConverter),
++            // so an ETHERNET role adopts either backend and no other.
++            let expected:&[u32]=match row.kind.as_str() {
++                "ETHERNET"=>&[1,20],"WIFI"=>&[2],"BT"=>&[5],"OLPC_MESH"=>&[6],"WIMAX"=>&[7],
++                "MODEM"=>&[8],"INFINIBAND"=>&[9],"BOND"=>&[10],"VLAN"=>&[11],"ADSL"=>&[12],"LOOPBACK"=>&[32],
+                 _=>anyhow::bail!("UNSUPPORTED: managed CM role device type requires explicit adoption"),
+             };
+-            ensure!(device.managed && device.device_type==expected,
++            ensure!(device.managed && expected.contains(&device.device_type),
+                 "CONFLICT: managed CM role differs from the actual adopted backend device");
+             resolved.insert(row.id.clone(),device.interface.clone());
+         }
+@@ -524,6 +528,17 @@ mod tests {
+         assert!(ConfigurationRoles::parse(aliases).unwrap().adopted_nat(&devices).is_err(),"logical modem names require a real explicit mapping, not route inference");
+     }
+     #[test]
++    fn an_ethernet_role_adopts_a_physical_or_virtual_ethernet_backend_and_no_other() {
++        let roles=ConfigurationRoles::parse(view(vec![row("eth0","netIPv4StatusEnabledWAN",None),row("eth1","netIPv4StatusEnabledLAN",Some(true))])).unwrap();
++        for (wan,lan,accepted) in [(1,1,true),(1,20,true),(20,1,true),(20,20,true),(20,32,false),(11,1,false),(1,2,false)] {
++            let devices=vec![observed_device("eth0",wan),observed_device("eth1",lan)];
++            assert_eq!(roles.adopted_nat(&devices).is_ok(),accepted,"wan device type {wan}, lan device type {lan}");
++        }
++        let devices=vec![observed_device("eth0",1),observed_device("eth1",20)];
++        let pairs=roles.adopted_nat(&devices).unwrap().unwrap().pairs().unwrap();
++        assert!(pairs.contains(&NatPair{lan:"eth1".into(),wan:"eth0".into()}));
++    }
++    #[test]
+     fn original_delegation_requires_the_complete_observed_nat_and_never_installs_missing_pairs() {
+         let roles=Observation::new(uuid::Uuid::new_v4(),1,view(vec![row("eth0","netIPv4StatusEnabledWAN",None),
+             row("eth1","netIPv4StatusEnabledLAN",Some(true)),row("eth2","netIPv4StatusEnabledWAN",None)])).unwrap();
+diff --git a/src/nm/tests.rs b/src/nm/tests.rs
+index a701e0a..03ee597 100644
+--- a/src/nm/tests.rs
++++ b/src/nm/tests.rs
+@@ -280,6 +280,28 @@ fn applied_only_unknown_groups_cannot_report_a_supported_wired_shape() {
+     assert!(!view.to_string().contains("applied-private-value"));
+ }
+ 
++#[test]
++fn a_virtual_ethernet_link_reports_the_same_supported_wired_shape() {
++    let mut rows = replies(true);
++    for index in [4, 10] {
++        rows[index]["data"][0]["DeviceType"] = value("u", json!(20));
++    }
++    let view = read(&fixture(rows.clone()).0).unwrap();
++    assert_eq!(
++        view["source"]["devices"][0]["activeProfile"]["wiredShape"],
++        true
++    );
++    for other in [11, 32] {
++        for index in [4, 10] {
++            rows[index]["data"][0]["DeviceType"] = value("u", json!(other));
++        }
++        assert_eq!(
++            read(&fixture(rows.clone()).0).unwrap()["source"]["devices"][0]["activeProfile"]["wiredShape"],
++            false
++        );
++    }
++}
++
+ fn preview_input(source: &Value) -> Value {
+     json!({"sourceDigest":source["sourceDigest"],"changes":[{"interface":"eth0",
+         "ipv4":{"method":"manual","addresses":[{"address":"192.0.2.10","prefix":24}],

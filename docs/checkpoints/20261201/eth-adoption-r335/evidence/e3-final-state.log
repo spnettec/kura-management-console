@@ -1,0 +1,33 @@
+1b6fe2cd-c0fc-45e0-aff4-c6b4bd29e7c1
+kura-core installed 6.0.0+api2~git20261205025458.a04b2f5-1
+kura-management-agent installed 0.1.0~r335.23508ca-1
+kura-management-nm-observer installed 0.1.0~r335.23508ca-1
+kura-networking installed 3.0.0~git20261205102111.729c661-297
+audit-clean
+8b21f03c3080cf09a1c54569fa33c3ef1a6f283e26f30bdc540013433464a410  /etc/machine-id
+Root 44:257
+Writer Root 44:30754
+Main 1102 uid 999 nnp 1 lease /run/kura-key-service/writers/lease.lock
+MainPID=1102 
+Id=kura.service ActiveState=active InvocationID=10eff00e4d9a4e32918d4f439bcdfd6d  MainPID=742 
+Id=kura-management-agent-v2.service ActiveState=active InvocationID=d8efcc2afc774bc280b838819a757b03  MainPID=4712 
+Id=NetworkManager.service ActiveState=active InvocationID=0b7285c9444348dabc2304c2842bb5d1  MainPID=2250 
+Id=kura-dhcp.service ActiveState=active InvocationID=92129e194d8a4606be899025e8002ed1  MainPID=5115 
+Id=named.service ActiveState=active InvocationID=5c9f30c84e194165a4a1952fb83e5b47  MainPID=0 
+Id=kura-management-nm-firewall-boot.service ActiveState=active InvocationID=48b0df70657549c290e9f53ddcd4fc7d
+refused=0 handover-refused=0 dhcp-refused=0
+yofc_nm tables: 1
+table inet yofc_nm {
+	chain postrouting {
+		type nat hook postrouting priority srcnat; policy accept;
+		iifname "y289lan4" oifname "y289wan" masquerade comment "yofc nm auto"
+		iifname "y289lan4" oifname "y289wan2" masquerade comment "yofc nm auto"
+e4cd98d7-7f4e-4cf6-95c8-ba92a63e2494
+203.0.113.1/24
+activated profiles: 8
+https=302
+/etc/kura/firewall-owner-agent
+/etc/kura/network-owner-agent
+{"schemaVersion":1,"operationId":"d29e10f3-7f21-487b-8244-a362b0f62bfb","planSha256":"bdb6cc43ffe48749116f3c80978a7f32b108787475b990320f68731dab7e9ff3"}
+ls: cannot access '/var/lib/kura-management-nm-writer/nm-owner-history/*/complete.json': No such file or directory
+1

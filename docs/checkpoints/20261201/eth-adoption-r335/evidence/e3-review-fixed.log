@@ -1,0 +1,14 @@
+kura-y289wan-connection:y289wan:activated kura-y289vlan-connection:y289vlan:activated kura-y289edit-connection:y289edit:activated kura-y289lan4-connection:y289lan4:activated kura-y289wan2-connection:y289wan2:activated
+kura-y289wan-connection:y289wan:activated kura-y289vlan-connection:y289vlan:activated kura-y289edit-connection:y289edit:activated kura-y289lan4-connection:y289lan4:activated kura-y289wan2-connection:y289wan2:activated
+observer {"schemaVersion": 1, "interfaces": ["y289lan4", "y289vlan", "y289wan", "y289edit", "y289wan2", "y335eth"]} -> {"result": {"preparationSource": {"firewallFence": {"kind": "ABSENT"}, "firewallKernel": {"kernelGeneration": 81, "nftables": [{"metainfo": 
+y289lan4 agentDeviceType 11 managed True profile vlan | NM DeviceType 11 Managed true
+y289vlan agentDeviceType 11 managed True profile vlan | NM DeviceType 11 Managed true
+y289wan agentDeviceType 11 managed True profile vlan | NM DeviceType 11 Managed true
+y289edit agentDeviceType 11 managed True profile vlan | NM DeviceType 11 Managed true
+y289wan2 agentDeviceType 11 managed True profile vlan | NM DeviceType 11 Managed true
+y335eth agentDeviceType 20 managed True profile 802-3-ethernet | NM DeviceType 20 Managed true
+review: observer {"schemaVersion": 1, "interfaces": ["y289lan4", "y289vlan", "y289wan", "y289edit", "y289wan2", "y335eth"]} -> {"result": {"preparationSource": {"firewallFence": {"kind": "ABSENT"}, "firewallKernel": {"kernelGeneration": 81, "nftables": [{"metainfo": 
+== native writer
+Dec 06 16:17:03.982881 yofc-gw-9 systemd[1]: kura-management-nm-writer@9-35560-499.service: Consumed 1.167s CPU time, 22.9M memory peak.
+Dec 06 16:17:09.678583 yofc-gw-9 systemd[1]: kura-management-nm-writer@10-35560-499.service: Consumed 1.348s CPU time, 17.4M memory peak.
+== agent

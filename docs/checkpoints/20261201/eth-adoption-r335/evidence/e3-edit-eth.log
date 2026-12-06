@@ -1,0 +1,8 @@
+source {'sourceDigest': 'a4b799ae02aea03afa09360d173e1127561f3e6e4e4f3cad41e24e4ab0b01e85'}
+observed ethernet link {'connectionType': '802-3-ethernet', 'wiredShape': True, 'requiresAdoption': True}
+Authoritative NAT pairs [{'lan': 'y289lan4', 'wan': 'y289wan'}, {'lan': 'y289lan4', 'wan': 'y289wan2'}]
+prepare {'state': 'PREPARED', 'operationId': '7a7995eb-aa32-47ba-997d-2106ccc355c8', 'candidateDigest': '0358192e719ebd7405901e354d27021fd0516faaef511159457f721779e96d16'}
+apply {'state': 'WAIT_CONFIRM', 'operationId': '7a7995eb-aa32-47ba-997d-2106ccc355c8'}
+confirm {'state': 'COMMITTED', 'operationId': '7a7995eb-aa32-47ba-997d-2106ccc355c8'}
+archive {}
+Original profile 1fd1e14a-5f42-4243-89da-032cec867e37 confirmed ('10.235.0.3/24', '10.235.0.3/24', '1400') matrix 7a7995eb-aa32-47ba-997d-2106ccc355c8

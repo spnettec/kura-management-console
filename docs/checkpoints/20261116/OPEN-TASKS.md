@@ -1,3 +1,12 @@
+## 2026-12-06 R335 #6 R306/R316 的 `CONFLICT: native writer broker review` 定位并修复（以太网型 veth 接口被 Agent 拒绝采用）
+
+- **归因**：R316 留下的三个剩余变量逐一排除——普通 profile 参数（E1）、原位升级历史与事后供给 writer root（E2）都不改变评审结果；在两台通过态 VM 上各新增一个 Kura 持有的以太网型 veth 接口（全新机静态 LAN、升级机带 DHCP 的 LAN）即得 `CONFLICT`，R334 的可诊断拒绝给出原因 `managed CM role differs from the actual adopted backend device`。NetworkManager 对 veth 报 DeviceType 20，Kura Networking 把 VETH 与 ETHERNET 同样当作普通以太网配置，Agent 的 `adopted_nat` 与 `wired_shape` 只认 DeviceType 1。R306 与 R316 是同一个缺陷。
+- **修复**：Agent `23508ca`（分支，**未入本版发行标签**）让 `ETHERNET` 角色与 wired 形态同时认 1/20，其他角色不变；新增两项单元测试；Linux 全量 860 通过、0 失败。ARM64 包 `0.1.0~r335.23508ca-1`（Agent + 配对 observer）。[R335](../20261201/eth-adoption-r335/README.md)
+- **实机**（`yofc-gw-9`，发行集 + 修复后的 Agent）：评审通过 → commission COMMITTED（175/132）→ handover COMMITTED → 未准备 boot 拒绝 1 → 受托冷启 REBOUND、拒绝 0、六个 profile（含以太网 LAN）原 UUID 激活 → 受托 writer 对以太网 LAN 改址 + MTU 的类型化编辑 COMMITTED → DHCP/DNS 回归；再次无 relink 启动仍 REBOUND。
+- **新登记（#6/#4，待核定处置）**：网络配置 REST 的 GET 读回体不能原样回写——任一次 PUT 之后读回体带 Kura 物化的哨兵值（`ip6.prefix=-1`、`ip4.prefix=-1`、`dhcpServer4.*=-1`），再 PUT 得 400 `Malformed network value …`。R266 加入的值校验拒掉了同一路由自己发出的值；管理台不使用这条路由（源码无引用）。两种处置待选：校验放行“未设置”哨兵，或 GET 不回哨兵。
+- **#6 签收前剩余**：上述 REST 读回缺陷的处置；Agent 三项修复（`3e34e7a`、`13627be`/`b3dc4b7`、`23508ca`）与 bridge 日志 `f8ee022` 随下一版包/标签发布待核定；Wi-Fi/modem 外部延期。物理以太网口（DeviceType 1）无硬件，正面核证留待原矩阵。
+- **现场**：`yofc-gw-9`、`yofc-gw-10` 用后删除，来宾回执已随检查点打包；只留 R21。宿主可用约 400 GB。完整 **5/12**。
+
 ## 2026-12-06 R334 #6 收敛窗口可诊断化（用户核定 (a)+(d)）：拒绝说明失败步骤与重试规则；规则“relink 后重试评审 ≤ 2 分钟”入账
 
 - **登记**：Kura 先于其 NM 设备启动时，设备回来后的约 2 分钟内受托接管评审被拒（R315 根因、R322 修正为自愈）。原拒绝只有一个码，无法与真实冲突区分。

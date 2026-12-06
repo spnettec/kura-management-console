@@ -1,0 +1,5 @@
+dc8997ce-4fff-496a-9474-a524066a54a9
+Id=kura.service ActiveState=active  Id=kura-management-agent-v2.service ActiveState=active  Id=kura-management-nm-firewall-boot.service ActiveState=active  Id=NetworkManager.service ActiveState=active
+Dec 06 16:29:06 yofc-gw-9 yofc-management-agent[262]: {"bootId":"dc8997ce-4fff-496a-9474-a524066a54a9","bootReceiptSha256":"3d2c1f2d44672cbb4a5cfaa5867e09f8edd94e9f46e1da4c4671ec19d316279d","revision":1,"sourceDigest":"8b79075feae314b662b21bb5c9d965e5c4af3b040812bd8eed6050e6e92f02ec","state":"REBOUND"}
+Dec 06 16:29:06 yofc-gw-9 systemd[1]: Finished kura-management-nm-firewall-boot.service - Restore the original commissioned Kura NetworkManager firewall.
+Dec 06 16:29:08 yofc-gw-9 yofc-management-agent[703]: 2026-12-06T08:29:08.070363Z  INFO yofc_management_agent: agent local control ready socket=/run/kura-management-agent-runtime/control.sock

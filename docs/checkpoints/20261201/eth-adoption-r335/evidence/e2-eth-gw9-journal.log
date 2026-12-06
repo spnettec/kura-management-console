@@ -1,0 +1,16 @@
+observer {"schemaVersion": 1, "interfaces": ["y289lan4", "y289vlan", "y289wan", "y289edit", "y289wan2", "y335eth"]} -> {"error": "CONFLICT"}
+Dec 06 15:43:12.041166 yofc-gw-9 systemd[1]: Starting kura-management-nm-writer@2-13741-499.service - Execute authorized native NetworkManager transactions (PID 13741/UID 499)...
+Dec 06 15:43:12.057771 yofc-gw-9 systemd[1]: Started kura-management-nm-writer@2-13741-499.service - Execute authorized native NetworkManager transactions (PID 13741/UID 499).
+Dec 06 15:43:14.083558 yofc-gw-9 yofc-management-agent[24105]: Native NM handover review refused: CONFLICT: managed CM role differs from the actual adopted backend device
+Dec 06 15:43:14.083558 yofc-gw-9 yofc-management-agent[24105]: Native NM writer request refused: CONFLICT: managed CM role differs from the actual adopted backend device
+Dec 06 15:43:14.086515 yofc-gw-9 systemd[1]: kura-management-nm-writer@2-13741-499.service: Deactivated successfully.
+Dec 06 15:43:19.902480 yofc-gw-9 systemd[1]: Starting kura-management-nm-writer@3-13741-499.service - Execute authorized native NetworkManager transactions (PID 13741/UID 499)...
+Dec 06 15:43:19.909361 yofc-gw-9 systemd[1]: Started kura-management-nm-writer@3-13741-499.service - Execute authorized native NetworkManager transactions (PID 13741/UID 499).
+Dec 06 15:43:21.916131 yofc-gw-9 yofc-management-agent[24424]: Native NM handover review refused: CONFLICT: managed CM role differs from the actual adopted backend device
+Dec 06 15:43:21.916131 yofc-gw-9 yofc-management-agent[24424]: Native NM writer request refused: CONFLICT: managed CM role differs from the actual adopted backend device
+Dec 06 15:43:21.919101 yofc-gw-9 systemd[1]: kura-management-nm-writer@3-13741-499.service: Deactivated successfully.
+==agent
+Dec 06 15:43:14.084907 yofc-gw-9 yofc-management-agent[13741]: Native NM handover request refused: CONFLICT: native writer broker review (CONFLICT: managed CM role differs from the actual adopted backend device)
+Dec 06 15:43:14.084907 yofc-gw-9 yofc-management-agent[13741]: 2026-12-06T07:43:14.084228Z  WARN yofc_management_agent::local: local control peer rejected error=unexpected end of file
+Dec 06 15:43:21.916636 yofc-gw-9 yofc-management-agent[13741]: Native NM handover request refused: CONFLICT: native writer broker review (CONFLICT: managed CM role differs from the actual adopted backend device)
+Dec 06 15:43:21.917017 yofc-gw-9 yofc-management-agent[13741]: 2026-12-06T07:43:21.916965Z  WARN yofc_management_agent::local: local control peer rejected error=unexpected end of file

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/srv/yofc-r335/confirmed-edit-eth.py", line 15, in <module>
+    assert call('network.nm.writer.review',{'handoverOperationId':parent}).get('result',{}).get('ownership') == 'CURRENT_CORE_VERIFIED'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

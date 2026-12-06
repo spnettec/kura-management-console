@@ -1,0 +1,25 @@
+kura-y289wan-connection:y289wan:activated kura-y289vlan-connection:y289vlan:activated kura-y289edit-connection:y289edit:activated kura-y289lan4-connection:y289lan4:activated kura-y289wan2-connection:y289wan2:activated
+kura-y289wan-connection:y289wan:activated
+kura-y289vlan-connection:y289vlan:activated
+kura-y289edit-connection:y289edit:activated
+kura-y289lan4-connection:y289lan4:activated
+kura-y289wan2-connection:y289wan2:activated
+kura-y335eth-connection::
+0
+kura-y289wan-connection:y289wan:activated kura-y289vlan-connection:y289vlan:activated kura-y289edit-connection:y289edit:activated kura-y289lan4-connection:y289lan4:activated kura-y289wan2-connection:y289wan2:activated
+kura-y289wan-connection:y289wan:activated kura-y289vlan-connection:y289vlan:activated kura-y289edit-connection:y289edit:activated kura-y289lan4-connection:y289lan4:activated kura-y289wan2-connection:y289wan2:activated
+observer {"schemaVersion": 1, "interfaces": ["y289lan4", "y289vlan", "y289wan", "y289edit", "y289wan2"]} -> {"error": "UNSUPPORTED"}
+y289lan4 agentDeviceType 11 managed True profile vlan | NM DeviceType 11 Managed true
+y289vlan agentDeviceType 11 managed True profile vlan | NM DeviceType 11 Managed true
+y289wan agentDeviceType 11 managed True profile vlan | NM DeviceType 11 Managed true
+y289edit agentDeviceType 11 managed True profile vlan | NM DeviceType 11 Managed true
+y289wan2 agentDeviceType 11 managed True profile vlan | NM DeviceType 11 Managed true
+review: observer {"schemaVersion": 1, "interfaces": ["y289lan4", "y289vlan", "y289wan", "y289edit", "y289wan2"]} -> {"error": "UNSUPPORTED"}
+== native writer
+Dec 06 15:47:43.484869 yofc-gw-9 yofc-management-agent[27563]: Native NM handover review refused: UNSUPPORTED: managed CM role endpoint has no adopted backend mapping
+Dec 06 15:47:43.484869 yofc-gw-9 yofc-management-agent[27563]: Native NM writer request refused: UNSUPPORTED: managed CM role endpoint has no adopted backend mapping
+Dec 06 15:47:46.834726 yofc-gw-9 yofc-management-agent[27995]: Native NM handover review refused: UNSUPPORTED: managed CM role endpoint has no adopted backend mapping
+Dec 06 15:47:46.834726 yofc-gw-9 yofc-management-agent[27995]: Native NM writer request refused: UNSUPPORTED: managed CM role endpoint has no adopted backend mapping
+== agent
+Dec 06 15:47:43.486335 yofc-gw-9 yofc-management-agent[13741]: Native NM handover request refused: UNSUPPORTED: native writer broker review (UNSUPPORTED: managed CM role endpoint has no adopted backend mapping)
+Dec 06 15:47:46.835134 yofc-gw-9 yofc-management-agent[13741]: Native NM handover request refused: UNSUPPORTED: native writer broker review (UNSUPPORTED: managed CM role endpoint has no adopted backend mapping)

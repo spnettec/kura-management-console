@@ -1,0 +1,22 @@
+net.interfaces ['y289vlan', 'y289edit', 'y289wan2', 'y289lan4', 'y289wan'] -> ['y289vlan', 'y289edit', 'y289wan2', 'y289lan4', 'y289wan', 'y336eth']
+put put-change	200 
+kura-y336eth-connection:y336eth:activated
+observer ['y289lan4', 'y289vlan', 'y289wan', 'y289edit', 'y289wan2'] -> ['y289lan4', 'y289vlan', 'y289wan', 'y289edit', 'y289wan2', 'y336eth']
+kura-y289wan-connection:y289wan:activated kura-y289vlan-connection:y289vlan:activated kura-y289edit-connection:y289edit:activated kura-y289lan4-connection:y289lan4:activated kura-y289wan2-connection:y
+kura-y289wan-connection:y289wan:activated kura-y289vlan-connection:y289vlan:activated kura-y289edit-connection:y289edit:activated kura-y289lan4-connection:y289lan4:activated kura-y289wan2-connection:y
+observer {"schemaVersion": 1, "interfaces": ["y289lan4", "y289vlan", "y289wan", "y289edit", "y289wan2", "y336eth"]} -> {"error": "CONFLICT"}
+y289lan4 agentDeviceType 11 managed True profile vlan | NM DeviceType 11 Managed true
+y289vlan agentDeviceType 11 managed True profile vlan | NM DeviceType 11 Managed true
+y289wan agentDeviceType 11 managed True profile vlan | NM DeviceType 11 Managed true
+y289edit agentDeviceType 11 managed True profile vlan | NM DeviceType 11 Managed true
+y289wan2 agentDeviceType 11 managed True profile vlan | NM DeviceType 11 Managed true
+y336eth agentDeviceType 20 managed True profile 802-3-ethernet | NM DeviceType 20 Managed true
+review: observer {"schemaVersion": 1, "interfaces": ["y289lan4", "y289vlan", "y289wan", "y289edit", "y289wan2", "y336eth"]} -> {"error": "CONFLICT"}
+== native writer
+Dec 06 16:28:32.560829 yofc-gw-10 yofc-management-agent[36803]: Native NM handover review refused: CONFLICT: managed CM role differs from the actual adopted backend device
+Dec 06 16:28:32.560829 yofc-gw-10 yofc-management-agent[36803]: Native NM writer request refused: CONFLICT: managed CM role differs from the actual adopted backend device
+Dec 06 16:28:36.397900 yofc-gw-10 yofc-management-agent[37373]: Native NM handover review refused: CONFLICT: managed CM role differs from the actual adopted backend device
+Dec 06 16:28:36.397900 yofc-gw-10 yofc-management-agent[37373]: Native NM writer request refused: CONFLICT: managed CM role differs from the actual adopted backend device
+== agent
+Dec 06 16:28:32.561258 yofc-gw-10 yofc-management-agent[20376]: Native NM handover request refused: CONFLICT: native writer broker review (CONFLICT: managed CM role differs from the actual adopted backend device)
+Dec 06 16:28:36.398185 yofc-gw-10 yofc-management-agent[20376]: Native NM handover request refused: CONFLICT: native writer broker review (CONFLICT: managed CM role differs from the actual adopted backend device)
