@@ -1,0 +1,527 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] Parent POM for kura-wires                                          [pom]
+[INFO] org.eclipse.kura.asset.cloudlet.provider                        [bundle]
+[INFO] org.eclipse.kura.asset.helper.provider                          [bundle]
+[INFO] org.eclipse.kura.rest.asset.provider                            [bundle]
+[INFO] org.eclipse.kura.wire.provider                                  [bundle]
+[INFO] org.eclipse.kura.rest.wire.provider                             [bundle]
+[INFO] org.eclipse.kura.wire.ai.component.provider                     [bundle]
+[INFO] org.eclipse.kura.wire.component.join.provider                   [bundle]
+[INFO] org.eclipse.kura.wire.helper.provider                           [bundle]
+[INFO] org.eclipse.kura.wire.component.provider                        [bundle]
+[INFO] org.eclipse.kura.wire.db.component.provider                     [bundle]
+[INFO] org.eclipse.kura.wire.h2db.component.provider                   [bundle]
+[INFO] org.eclipse.kura.wire.script.tools                              [bundle]
+[INFO] kura-wires.distrib                                                 [pom]
+[INFO] 
+[INFO] -----------------< org.eclipse.kura:kura-wires.parent >-----------------
+[INFO] Building Parent POM for kura-wires 3.0.0-SNAPSHOT                 [1/14]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] -----< org.eclipse.kura:org.eclipse.kura.asset.cloudlet.provider >------
+[INFO] Building org.eclipse.kura.asset.cloudlet.provider 3.0.0-SNAPSHOT  [2/14]
+[INFO]   from org.eclipse.kura.asset.cloudlet.provider/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.asset.cloudlet.provider ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.asset.cloudlet.provider/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.asset.cloudlet.provider/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.asset.cloudlet.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.asset.cloudlet.provider/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 2 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.asset.cloudlet.provider ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 9 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.asset.cloudlet.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.asset.cloudlet.provider/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.asset.cloudlet.provider ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.asset.cloudlet.provider ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.asset.cloudlet.provider ---
+[WARNING] Include-Resource: overriding OSGI-INF/AssetCloudletComponent.xml=OSGI-INF/AssetCloudletComponent.xml,about.html=about.html with /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.asset.cloudlet.provider/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.asset.cloudlet.provider/target/org.eclipse.kura.asset.cloudlet.provider-3.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.asset.cloudlet.provider/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] ------< org.eclipse.kura:org.eclipse.kura.asset.helper.provider >-------
+[INFO] Building org.eclipse.kura.asset.helper.provider 3.0.0-SNAPSHOT    [3/14]
+[INFO]   from org.eclipse.kura.asset.helper.provider/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.asset.helper.provider ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.asset.helper.provider/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.asset.helper.provider/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.asset.helper.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.asset.helper.provider/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 2 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.asset.helper.provider ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 1 source file with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.asset.helper.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.asset.helper.provider/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.asset.helper.provider ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 21] to target/test-classes
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.asset.helper.provider/src/test/java/org/eclipse/kura/internal/asset/AssetServiceImplTest.java: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.asset.helper.provider/src/test/java/org/eclipse/kura/internal/asset/AssetServiceImplTest.java uses unchecked or unsafe operations.
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.asset.helper.provider/src/test/java/org/eclipse/kura/internal/asset/AssetServiceImplTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.asset.helper.provider ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.asset.helper.provider ---
+[WARNING] Include-Resource: overriding OSGI-INF/AssetServiceComponent.xml=OSGI-INF/AssetServiceComponent.xml,about.html=about.html with /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.asset.helper.provider/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.asset.helper.provider/target/org.eclipse.kura.asset.helper.provider-3.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.asset.helper.provider/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] -------< org.eclipse.kura:org.eclipse.kura.rest.asset.provider >--------
+[INFO] Building org.eclipse.kura.rest.asset.provider 3.0.0-SNAPSHOT      [4/14]
+[INFO]   from org.eclipse.kura.rest.asset.provider/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.rest.asset.provider ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.rest.asset.provider/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.rest.asset.provider/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.rest.asset.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.rest.asset.provider/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 3 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.rest.asset.provider ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 4 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.rest.asset.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.rest.asset.provider/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.rest.asset.provider ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.rest.asset.provider ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.rest.asset.provider ---
+[WARNING] Include-Resource: overriding OSGI-INF/asset_rest_service.xml=OSGI-INF/asset_rest_service.xml,about.html=about.html,about_files/epl-v20.html=about_files/epl-v20.html with /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.rest.asset.provider/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.rest.asset.provider/target/org.eclipse.kura.rest.asset.provider-3.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.rest.asset.provider/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] ----------< org.eclipse.kura:org.eclipse.kura.wire.provider >-----------
+[INFO] Building org.eclipse.kura.wire.provider 3.0.0-SNAPSHOT            [5/14]
+[INFO]   from org.eclipse.kura.wire.provider/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.wire.provider ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.provider/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.provider/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.wire.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.provider/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 3 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.wire.provider ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 2 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.wire.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.provider/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.wire.provider ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.provider/src/test/java/org/eclipse/kura/internal/wire/WireGraphConditionalUpdateTest.java: Some input files use unchecked or unsafe operations.
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.provider/src/test/java/org/eclipse/kura/internal/wire/WireGraphConditionalUpdateTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.wire.provider ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.wire.provider ---
+[WARNING] Include-Resource: overriding OSGI-INF/WireGraphServiceComponent.xml=OSGI-INF/WireGraphServiceComponent.xml,OSGI-INF/metatype/org.eclipse.kura.wire.graph.WireGraphService.xml=OSGI-INF/metatype/org.eclipse.kura.wire.graph.WireGraphService.xml,about.html=about.html with /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.provider/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.provider/target/org.eclipse.kura.wire.provider-3.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.provider/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] --------< org.eclipse.kura:org.eclipse.kura.rest.wire.provider >--------
+[INFO] Building org.eclipse.kura.rest.wire.provider 3.0.0-SNAPSHOT       [6/14]
+[INFO]   from org.eclipse.kura.rest.wire.provider/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.rest.wire.provider ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.rest.wire.provider/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.rest.wire.provider/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.rest.wire.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.rest.wire.provider/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 3 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.rest.wire.provider ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 4 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.rest.wire.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.rest.wire.provider/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.rest.wire.provider ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 5 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.rest.wire.provider/src/test/java/org/eclipse/kura/rest/wire/provider/test/RestGraphFixture.java: Some input files use unchecked or unsafe operations.
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.rest.wire.provider/src/test/java/org/eclipse/kura/rest/wire/provider/test/RestGraphFixture.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.rest.wire.provider ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.rest.wire.provider ---
+[WARNING] Include-Resource: overriding OSGI-INF/wire_rest_service.xml=OSGI-INF/wire_rest_service.xml,about.html=about.html,about_files/epl-v20.html=about_files/epl-v20.html with /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.rest.wire.provider/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.rest.wire.provider/target/org.eclipse.kura.rest.wire.provider-3.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.rest.wire.provider/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] --- jar:3.4.2:test-jar (endpoint-scenario-fixtures) @ org.eclipse.kura.rest.wire.provider ---
+[INFO] Building jar: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.rest.wire.provider/target/org.eclipse.kura.rest.wire.provider-3.0.0-SNAPSHOT-fixtures.jar
+[INFO] 
+[INFO] ----< org.eclipse.kura:org.eclipse.kura.wire.ai.component.provider >----
+[INFO] Building org.eclipse.kura.wire.ai.component.provider 3.0.0-SNAPSHOT [7/14]
+[INFO]   from org.eclipse.kura.wire.ai.component.provider/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.wire.ai.component.provider ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.ai.component.provider/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.ai.component.provider/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.wire.ai.component.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.ai.component.provider/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 5 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.wire.ai.component.provider ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 3 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.wire.ai.component.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.ai.component.provider/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.wire.ai.component.provider ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 4 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.wire.ai.component.provider ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.wire.ai.component.provider ---
+[WARNING] Include-Resource: overriding OSGI-INF/AIComponent.xml=OSGI-INF/AIComponent.xml,OSGI-INF/l10n/AIComponent_en.properties=OSGI-INF/l10n/AIComponent_en.properties,OSGI-INF/l10n/AIComponent_zh.properties=OSGI-INF/l10n/AIComponent_zh.properties,OSGI-INF/metatype/org.eclipse.kura.wire.AIComponent.xml=OSGI-INF/metatype/org.eclipse.kura.wire.AIComponent.xml,about.html=about.html with /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.ai.component.provider/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.ai.component.provider/target/org.eclipse.kura.wire.ai.component.provider-3.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.ai.component.provider/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] ---< org.eclipse.kura:org.eclipse.kura.wire.component.join.provider >---
+[INFO] Building org.eclipse.kura.wire.component.join.provider 3.0.0-SNAPSHOT [8/14]
+[INFO]   from org.eclipse.kura.wire.component.join.provider/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.wire.component.join.provider ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.component.join.provider/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.component.join.provider/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.wire.component.join.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.component.join.provider/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 5 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.wire.component.join.provider ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 2 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.wire.component.join.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.component.join.provider/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.wire.component.join.provider ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.wire.component.join.provider ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.wire.component.join.provider ---
+[WARNING] Include-Resource: overriding OSGI-INF/JoinComponent.xml=OSGI-INF/JoinComponent.xml,OSGI-INF/l10n/Join_en.properties=OSGI-INF/l10n/Join_en.properties,OSGI-INF/l10n/Join_zh.properties=OSGI-INF/l10n/Join_zh.properties,OSGI-INF/metatype/org.eclipse.kura.wire.Join.xml=OSGI-INF/metatype/org.eclipse.kura.wire.Join.xml,about.html=about.html with /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.component.join.provider/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.component.join.provider/target/org.eclipse.kura.wire.component.join.provider-3.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.component.join.provider/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] -------< org.eclipse.kura:org.eclipse.kura.wire.helper.provider >-------
+[INFO] Building org.eclipse.kura.wire.helper.provider 3.0.0-SNAPSHOT     [9/14]
+[INFO]   from org.eclipse.kura.wire.helper.provider/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.wire.helper.provider ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.helper.provider/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.helper.provider/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.wire.helper.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.helper.provider/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 5 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.wire.helper.provider ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 7 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.wire.helper.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.helper.provider/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.wire.helper.provider ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.wire.helper.provider ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.wire.helper.provider ---
+[WARNING] Include-Resource: overriding OSGI-INF/BarrierAggregatorFactory.xml=OSGI-INF/BarrierAggregatorFactory.xml,OSGI-INF/CachingAggregatorFactory.xml=OSGI-INF/CachingAggregatorFactory.xml,OSGI-INF/WireComponentDefinitionService.xml=OSGI-INF/WireComponentDefinitionService.xml,OSGI-INF/WireHelperService.xml=OSGI-INF/WireHelperService.xml,about.html=about.html with /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.helper.provider/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.helper.provider/target/org.eclipse.kura.wire.helper.provider-3.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.helper.provider/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] -----< org.eclipse.kura:org.eclipse.kura.wire.component.provider >------
+[INFO] Building org.eclipse.kura.wire.component.provider 3.0.0-SNAPSHOT [10/14]
+[INFO]   from org.eclipse.kura.wire.component.provider/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.wire.component.provider ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.component.provider/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.component.provider/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.wire.component.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.component.provider/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 28 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.wire.component.provider ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 22 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.wire.component.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.component.provider/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.wire.component.provider ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 12 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.component.provider/src/test/java/org/eclipse/kura/internal/wire/asset/component/WireAssetTestBase.java: Some input files use unchecked or unsafe operations.
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.component.provider/src/test/java/org/eclipse/kura/internal/wire/asset/component/WireAssetTestBase.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.wire.component.provider ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.wire.component.provider ---
+[WARNING] Include-Resource: overriding OSGI-INF/CloudPublisherComponent.xml=OSGI-INF/CloudPublisherComponent.xml,OSGI-INF/CloudSubscriberComponent.xml=OSGI-INF/CloudSubscriberComponent.xml,OSGI-INF/Fifo.xml=OSGI-INF/Fifo.xml,OSGI-INF/LoggerComponent.xml=OSGI-INF/LoggerComponent.xml,OSGI-INF/RegexFilterComponent.xml=OSGI-INF/RegexFilterComponent.xml,OSGI-INF/TimerComponent.xml=OSGI-INF/TimerComponent.xml,OSGI-INF/WireAssetComponent.xml=OSGI-INF/WireAssetComponent.xml,OSGI-INF/l10n/CloudPublisher_en.properties=OSGI-INF/l10n/CloudPublisher_en.properties,OSGI-INF/l10n/CloudPublisher_zh.properties=OSGI-INF/l10n/CloudPublisher_zh.properties,OSGI-INF/l10n/CloudSubscriber_en.properties=OSGI-INF/l10n/CloudSubscriber_en.properties,OSGI-INF/l10n/CloudSubscriber_zh.properties=OSGI-INF/l10n/CloudSubscriber_zh.properties,OSGI-INF/l10n/Fifo_en.properties=OSGI-INF/l10n/Fifo_en.properties,OSGI-INF/l10n/Fifo_zh.properties=OSGI-INF/l10n/Fifo_zh.properties,OSGI-INF/l10n/Logger_en.properties=OSGI-INF/l10n/Logger_en.properties,OSGI-INF/l10n/Logger_zh.properties=OSGI-INF/l10n/Logger_zh.properties,OSGI-INF/l10n/RegexFilter_en.properties=OSGI-INF/l10n/RegexFilter_en.properties,OSGI-INF/l10n/RegexFilter_zh.properties=OSGI-INF/l10n/RegexFilter_zh.properties,OSGI-INF/l10n/Timer_en.properties=OSGI-INF/l10n/Timer_en.properties,OSGI-INF/l10n/Timer_zh.properties=OSGI-INF/l10n/Timer_zh.properties,OSGI-INF/l10n/WireAsset_en.properties=OSGI-INF/l10n/WireAsset_en.properties,OSGI-INF/l10n/WireAsset_zh.properties=OSGI-INF/l10n/WireAsset_zh.properties,OSGI-INF/metatype/org.eclipse.kura.wire.CloudPublisher.xml=OSGI-INF/metatype/org.eclipse.kura.wire.CloudPublisher.xml,OSGI-INF/metatype/org.eclipse.kura.wire.CloudSubscriber.xml=OSGI-INF/metatype/org.eclipse.kura.wire.CloudSubscriber.xml,OSGI-INF/metatype/org.eclipse.kura.wire.Fifo.xml=OSGI-INF/metatype/org.eclipse.kura.wire.Fifo.xml,OSGI-INF/metatype/org.eclipse.kura.wire.Logger.xml=OSGI-INF/metatype/org.eclipse.kura.wire.Logger.xml,OSGI-INF/metatype/org.eclipse.kura.wire.RegexFilter.xml=OSGI-INF/metatype/org.eclipse.kura.wire.RegexFilter.xml,OSGI-INF/metatype/org.eclipse.kura.wire.Timer.xml=OSGI-INF/metatype/org.eclipse.kura.wire.Timer.xml,OSGI-INF/metatype/org.eclipse.kura.wire.WireAsset.xml=OSGI-INF/metatype/org.eclipse.kura.wire.WireAsset.xml with /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.component.provider/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.component.provider/target/org.eclipse.kura.wire.component.provider-3.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.component.provider/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] ----< org.eclipse.kura:org.eclipse.kura.wire.db.component.provider >----
+[INFO] Building org.eclipse.kura.wire.db.component.provider 3.0.0-SNAPSHOT [11/14]
+[INFO]   from org.eclipse.kura.wire.db.component.provider/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.wire.db.component.provider ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.db.component.provider/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.db.component.provider/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.wire.db.component.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.db.component.provider/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 17 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.wire.db.component.provider ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 14 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.wire.db.component.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.db.component.provider/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.wire.db.component.provider ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 10 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.wire.db.component.provider ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.wire.db.component.provider ---
+[WARNING] Include-Resource: overriding OSGI-INF/DbWireRecordFilterComponent.xml=OSGI-INF/DbWireRecordFilterComponent.xml,OSGI-INF/DbWireRecordStoreComponent.xml=OSGI-INF/DbWireRecordStoreComponent.xml,OSGI-INF/WireRecordQueryComponent.xml=OSGI-INF/WireRecordQueryComponent.xml,OSGI-INF/WireRecordStoreComponent.xml=OSGI-INF/WireRecordStoreComponent.xml,OSGI-INF/l10n/DbWireRecordFilter_en.properties=OSGI-INF/l10n/DbWireRecordFilter_en.properties,OSGI-INF/l10n/DbWireRecordFilter_zh.properties=OSGI-INF/l10n/DbWireRecordFilter_zh.properties,OSGI-INF/l10n/DbWireRecordStore_en.properties=OSGI-INF/l10n/DbWireRecordStore_en.properties,OSGI-INF/l10n/DbWireRecordStore_zh.properties=OSGI-INF/l10n/DbWireRecordStore_zh.properties,OSGI-INF/l10n/WireRecordQuery_en.properties=OSGI-INF/l10n/WireRecordQuery_en.properties,OSGI-INF/l10n/WireRecordQuery_zh.properties=OSGI-INF/l10n/WireRecordQuery_zh.properties,OSGI-INF/l10n/WireRecordStore_en.properties=OSGI-INF/l10n/WireRecordStore_en.properties,OSGI-INF/l10n/WireRecordStore_zh.properties=OSGI-INF/l10n/WireRecordStore_zh.properties,OSGI-INF/metatype/org.eclipse.kura.wire.DbWireRecordFilter.xml=OSGI-INF/metatype/org.eclipse.kura.wire.DbWireRecordFilter.xml,OSGI-INF/metatype/org.eclipse.kura.wire.DbWireRecordStore.xml=OSGI-INF/metatype/org.eclipse.kura.wire.DbWireRecordStore.xml,OSGI-INF/metatype/org.eclipse.kura.wire.WireRecordQuery.xml=OSGI-INF/metatype/org.eclipse.kura.wire.WireRecordQuery.xml,OSGI-INF/metatype/org.eclipse.kura.wire.WireRecordStore.xml=OSGI-INF/metatype/org.eclipse.kura.wire.WireRecordStore.xml,about.html=about.html with /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.db.component.provider/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.db.component.provider/target/org.eclipse.kura.wire.db.component.provider-3.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.db.component.provider/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] ---< org.eclipse.kura:org.eclipse.kura.wire.h2db.component.provider >---
+[INFO] Building org.eclipse.kura.wire.h2db.component.provider 3.0.0-SNAPSHOT [12/14]
+[INFO]   from org.eclipse.kura.wire.h2db.component.provider/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.wire.h2db.component.provider ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.h2db.component.provider/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.h2db.component.provider/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.wire.h2db.component.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.h2db.component.provider/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 9 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.wire.h2db.component.provider ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 3 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.wire.h2db.component.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.h2db.component.provider/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.wire.h2db.component.provider ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.wire.h2db.component.provider ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.wire.h2db.component.provider ---
+[WARNING] Include-Resource: overriding OSGI-INF/DbWireRecordFilterComponent.xml=OSGI-INF/DbWireRecordFilterComponent.xml,OSGI-INF/DbWireRecordStoreComponent.xml=OSGI-INF/DbWireRecordStoreComponent.xml,OSGI-INF/l10n/H2DbWireRecordFilter_en.properties=OSGI-INF/l10n/H2DbWireRecordFilter_en.properties,OSGI-INF/l10n/H2DbWireRecordFilter_zh.properties=OSGI-INF/l10n/H2DbWireRecordFilter_zh.properties,OSGI-INF/l10n/H2DbWireRecordStore_en.properties=OSGI-INF/l10n/H2DbWireRecordStore_en.properties,OSGI-INF/l10n/H2DbWireRecordStore_zh.properties=OSGI-INF/l10n/H2DbWireRecordStore_zh.properties,OSGI-INF/metatype/org.eclipse.kura.wire.H2DbWireRecordFilter.xml=OSGI-INF/metatype/org.eclipse.kura.wire.H2DbWireRecordFilter.xml,OSGI-INF/metatype/org.eclipse.kura.wire.H2DbWireRecordStore.xml=OSGI-INF/metatype/org.eclipse.kura.wire.H2DbWireRecordStore.xml,about.html=about.html with /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.h2db.component.provider/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.h2db.component.provider/target/org.eclipse.kura.wire.h2db.component.provider-3.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.h2db.component.provider/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] --------< org.eclipse.kura:org.eclipse.kura.wire.script.tools >---------
+[INFO] Building org.eclipse.kura.wire.script.tools 3.0.0-SNAPSHOT       [13/14]
+[INFO]   from org.eclipse.kura.wire.script.tools/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.wire.script.tools ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.script.tools/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.script.tools/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.wire.script.tools ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.script.tools/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 9 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.wire.script.tools ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 4 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.wire.script.tools ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.script.tools/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.wire.script.tools ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 6 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.wire.script.tools ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.wire.script.tools ---
+[WARNING] Include-Resource: overriding OSGI-INF/ConditionalComponent.xml=OSGI-INF/ConditionalComponent.xml,OSGI-INF/FilterComponent.xml=OSGI-INF/FilterComponent.xml,OSGI-INF/l10n/ConditionalComponent_en.properties=OSGI-INF/l10n/ConditionalComponent_en.properties,OSGI-INF/l10n/ConditionalComponent_zh.properties=OSGI-INF/l10n/ConditionalComponent_zh.properties,OSGI-INF/l10n/FilterComponent_en.properties=OSGI-INF/l10n/FilterComponent_en.properties,OSGI-INF/l10n/FilterComponent_zh.properties=OSGI-INF/l10n/FilterComponent_zh.properties,OSGI-INF/metatype/org.eclipse.kura.wire.script.tools.ConditionalComponent.xml=OSGI-INF/metatype/org.eclipse.kura.wire.script.tools.ConditionalComponent.xml,OSGI-INF/metatype/org.eclipse.kura.wire.script.tools.FilterComponent.xml=OSGI-INF/metatype/org.eclipse.kura.wire.script.tools.FilterComponent.xml,about.html=about.html with /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.script.tools/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.script.tools/target/org.eclipse.kura.wire.script.tools-3.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/bundles/org.eclipse.kura.wire.script.tools/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] ----------------< org.eclipse.kura:kura-wires.distrib >-----------------
+[INFO] Building kura-wires.distrib 3.0.0-SNAPSHOT                       [14/14]
+[INFO]   from /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/distrib/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- build-helper:3.6.0:regex-property (regex-property) @ kura-wires.distrib ---
+[INFO] 
+[INFO] --- antrun:3.1.0:run (read-package-git-head) @ kura-wires.distrib ---
+[INFO] Executing tasks
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- antrun:3.1.0:run (download-wireadmin) @ kura-wires.distrib ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/distrib/target/plugins
+[INFO]       [get] Getting: https://repo1.maven.org/maven2/org/eclipse/platform/org.eclipse.equinox.wireadmin/1.0.800/org.eclipse.equinox.wireadmin-1.0.800.jar
+[INFO]       [get] To: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/distrib/target/plugins/org.eclipse.equinox.wireadmin-1.0.800.jar
+................................
+[INFO]       [get] last modified = Tue Sep 25 13:19:19 CST 2018
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- dependency:3.8.1:copy-dependencies (get-bundles-to-distrib) @ kura-wires.distrib ---
+[INFO] 
+[INFO] --- jdeb:1.14:jdeb (generate-deb) @ kura-wires.distrib ---
+[INFO] Accepted outputTimestamp parameter: 1980-02-01T00:00:00Z
+[INFO] Creating debian package: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/distrib/target/deb/kura-wires_3.0.0+api2~git20261206171917.36b6aff-354_all.deb
+[INFO] Building data
+[INFO] file:./opt/eclipse/kura/siblings/wires/3s/org.eclipse.equinox.wireadmin-1.0.800.jar size:41767 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: b80c15317c0be39db348ddc18093b601
+[INFO] file:./opt/eclipse/kura/siblings/wires/4s/org.eclipse.kura.asset.cloudlet.provider-3.0.0-SNAPSHOT.jar size:25708 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: ca75778029f0ca392a7d4f713fef33bf
+[INFO] file:./opt/eclipse/kura/siblings/wires/4s/org.eclipse.kura.asset.helper.provider-3.0.0-SNAPSHOT.jar size:7003 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 7f9c61699fbc5b16e7ff2b7f823d99cf
+[INFO] file:./opt/eclipse/kura/siblings/wires/4s/org.eclipse.kura.rest.asset.provider-3.0.0-SNAPSHOT.jar size:18206 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: a1d7a9062aaa65be27e5a408b03ac62a
+[INFO] file:./opt/eclipse/kura/siblings/wires/6s/org.eclipse.kura.wire.ai.component.provider-3.0.0-SNAPSHOT.jar size:17290 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 276864e26b6ad58072f86d0e49e37cac
+[INFO] file:./opt/eclipse/kura/siblings/wires/4s/org.eclipse.kura.wire.component.join.provider-3.0.0-SNAPSHOT.jar size:12816 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 0c66bde507e16f41fad3f93feb0587a9
+[INFO] file:./opt/eclipse/kura/siblings/wires/4s/org.eclipse.kura.wire.component.provider-3.0.0-SNAPSHOT.jar size:88429 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: a6de6cfc541fd7c4cf1092f10b806f20
+[INFO] file:./opt/eclipse/kura/siblings/wires/4s/org.eclipse.kura.wire.db.component.provider-3.0.0-SNAPSHOT.jar size:64466 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 9520ee8637c937a8076afe4f8e4b44bf
+[INFO] file:./opt/eclipse/kura/siblings/wires/4s/org.eclipse.kura.wire.h2db.component.provider-3.0.0-SNAPSHOT.jar size:29244 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 8578f30a5e64f7ca262747a10852ac71
+[INFO] file:./opt/eclipse/kura/siblings/wires/4s/org.eclipse.kura.wire.helper.provider-3.0.0-SNAPSHOT.jar size:26216 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 07e25cc0acebb82b6085694478360a22
+[INFO] file:./opt/eclipse/kura/siblings/wires/4s/org.eclipse.kura.wire.provider-3.0.0-SNAPSHOT.jar size:24257 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: f06021041af463cea4e7210d3be2427e
+[INFO] file:./opt/eclipse/kura/siblings/wires/6s/org.eclipse.kura.rest.wire.provider-3.0.0-SNAPSHOT.jar size:35266 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 45882901e9b92b67b1a80bed8459ba3b
+[INFO] file:./opt/eclipse/kura/siblings/wires/4s/org.eclipse.kura.wire.script.tools-3.0.0-SNAPSHOT.jar size:19337 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 6a0fd320e1f2743cd276fe354484961e
+[INFO] file:./opt/eclipse/kura/libexec/addons/wires/kura_wires_install.sh size:583 mode:493 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 3dca303426c78bdd9c9971d4fd14b982
+[INFO] file:./opt/eclipse/kura/libexec/addons/wires/sibling_registry.sh size:4389 mode:493 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: fc0c33333f0457eff2243631a276cd54
+[INFO] file:./opt/eclipse/kura/libexec/addons/wires/kura_wires_uninstall.sh size:583 mode:493 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 6b1e294c9a02dee4c4f9e6b15432aa4a
+[INFO] Total size: 415560
+[INFO] Building conffiles
+[INFO] Building control
+[INFO] Adding control: postinst
+[INFO] Adding control: postrm
+[INFO] Skipping 'conffiles' generation. No entries defined in maven/pom or ant/build.xml.
+[INFO] Adding control: control
+[INFO] Adding control: md5sums
+[INFO] Creating changes file: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/distrib/target/kura-wires.distrib_3.0.0~git20261206171917.36b6aff_all.changes
+[INFO] Attaching created debian package /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-wires/distrib/target/deb/kura-wires_3.0.0+api2~git20261206171917.36b6aff-354_all.deb
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for Parent POM for kura-wires 3.0.0-SNAPSHOT:
+[INFO] 
+[INFO] Parent POM for kura-wires .......................... SUCCESS [  0.001 s]
+[INFO] org.eclipse.kura.asset.cloudlet.provider ........... SUCCESS [  1.147 s]
+[INFO] org.eclipse.kura.asset.helper.provider ............. SUCCESS [  0.207 s]
+[INFO] org.eclipse.kura.rest.asset.provider ............... SUCCESS [  0.252 s]
+[INFO] org.eclipse.kura.wire.provider ..................... SUCCESS [  0.333 s]
+[INFO] org.eclipse.kura.rest.wire.provider ................ SUCCESS [  0.446 s]
+[INFO] org.eclipse.kura.wire.ai.component.provider ........ SUCCESS [  0.195 s]
+[INFO] org.eclipse.kura.wire.component.join.provider ...... SUCCESS [  0.092 s]
+[INFO] org.eclipse.kura.wire.helper.provider .............. SUCCESS [  0.113 s]
+[INFO] org.eclipse.kura.wire.component.provider ........... SUCCESS [  0.410 s]
+[INFO] org.eclipse.kura.wire.db.component.provider ........ SUCCESS [  0.282 s]
+[INFO] org.eclipse.kura.wire.h2db.component.provider ...... SUCCESS [  0.103 s]
+[INFO] org.eclipse.kura.wire.script.tools ................. SUCCESS [  0.213 s]
+[INFO] kura-wires.distrib ................................. SUCCESS [  1.499 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  5.647 s
+[INFO] Finished at: 2026-12-07T01:19:23+08:00
+[INFO] ------------------------------------------------------------------------

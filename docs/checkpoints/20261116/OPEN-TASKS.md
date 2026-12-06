@@ -1,3 +1,12 @@
+## 2026-12-07 R354 发行集上四个组件包的原位换版与换版后冷启通过
+
+- **后继包**：从发行提交以新限定符、修订号 354 构建——GWT `e03c807`、Deployment `a893fa5`、Wires `36b6aff`、Position `9a6c0ea` 各一个；`dpkg --compare-versions` 确认高于已装版本，暂存后与宿主构建摘要逐一一致。
+- **原位换版**（承接 R353 同一容器）：停 Kura，`dpkg -i` 后继包退出 0；状态为新版本、audit 空、登记表条目不变；载荷路径与链接完全相同，只有 jar 字节不同（字节相同的文件 8/9、7/11、4/16、4/7）；原件不变；启动器没有推迟；升级后合法 Main。
+- **换版后冷启**：四个新版本均 installed、audit 空、登记不变、原件不变、载荷与升级后逐项相同、合法 Main。[R354](../20261201/component-upgrade-r354/README.md)
+- **如实登记**：Wires 第一次离线构建失败——两条保留缓存里的 `script.provider` 没有 `org.eclipse.kura.script.wire`，`~/.m2` 里 12-03 那版才有；调换缓存顺序后通过。发行 Core 包内的 `script.provider` 含该包。另有三条记录是我的命令错误（摘要复核的文件名写错、zsh 未分词、删除命令引号写错），正确的分别是第 3 次复核和第 2 次删除。后继包与原包源码相同，只验证包管理路径；没有业务回读、降级或换版中断。
+- **#3 包级矩阵现状**：GWT、Deployment、Wires、Position 的首装、换版、直接 purge 中断、包缺席冷启、保留重装现在都有发行集上的证据（R294、R353、R354）。安装中断与 unpacked 两类场景这四个包没有在发行集上做过（R324、R333 只覆盖另外六个 sibling）；Artemis 的换版与安装中断仍是标签前的。
+- 构建工作树已删除（宿主可用空间增加 321 MiB），四个后继 deb 保留供冷读，容器 `yofc-component-purge-interrupt-r353-20261207` 已删除，其余环境不变。完整 **6/12**。
+
 ## 2026-12-07 R353 发行集上四个组件包的 purge 中断、冷续接、包缺席冷启与保留重装通过
 
 - **做法**：同一台 Debian 13.7 ARM64 systemd 容器，本版发行集（Core `a04b2f5`、Networking `729c661`、Agent `017f799`、GWT `e03c807`、Deployment `a893fa5`、Wires `36b6aff`，另装 Position `9a6c0ea`；前六个提交即标签，Position 无标签、为其当前 HEAD）。对四个包各做一轮：持登记锁时 `dpkg --purge` 被打断（postrm 超时，`purge ok half-installed`）→ 同 Root 冷启 → 续接退出 0 → **包缺席冷启** → 原 deb 重装 → **重装后冷启**。[R353](../20261201/component-purge-interrupt-r353/README.md)

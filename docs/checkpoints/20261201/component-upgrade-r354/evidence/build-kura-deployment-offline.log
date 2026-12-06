@@ -1,0 +1,230 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] Parent POM for kura-deployment                                     [pom]
+[INFO] org.eclipse.kura.core.deployment                                [bundle]
+[INFO] org.eclipse.kura.deployment.agent                               [bundle]
+[INFO] org.eclipse.kura.hook.file.move.provider                        [bundle]
+[INFO] org.eclipse.kura.rest.packages.provider                         [bundle]
+[INFO] kura-deployment.distrib                                            [pom]
+[INFO] 
+[INFO] --------------< org.eclipse.kura:kura-deployment.parent >---------------
+[INFO] Building Parent POM for kura-deployment 2.0.0-SNAPSHOT             [1/6]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] ---------< org.eclipse.kura:org.eclipse.kura.core.deployment >----------
+[INFO] Building org.eclipse.kura.core.deployment 2.0.0-SNAPSHOT           [2/6]
+[INFO]   from org.eclipse.kura.core.deployment/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- build-helper:3.6.0:add-source (compile-shared-registry) @ org.eclipse.kura.core.deployment ---
+[INFO] Source directory: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-deployment/bundles/org.eclipse.kura.core.deployment/../shared-registry/src/main/java added.
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.core.deployment ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-deployment/bundles/org.eclipse.kura.core.deployment/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-deployment/bundles/org.eclipse.kura.core.deployment/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.core.deployment ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-deployment/bundles/org.eclipse.kura.core.deployment/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 7 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.core.deployment ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 39 source files with javac [debug parameters release 21] to target/classes
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-deployment/bundles/org.eclipse.kura.core.deployment/src/main/java/org/eclipse/kura/core/deployment/CloudDeploymentHandlerV2.java: Some input files use or override a deprecated API.
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-deployment/bundles/org.eclipse.kura.core.deployment/src/main/java/org/eclipse/kura/core/deployment/CloudDeploymentHandlerV2.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.core.deployment ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.core.deployment ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 13 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-deployment/bundles/org.eclipse.kura.core.deployment/src/test/java/org/eclipse/kura/core/deployment/CloudDeploymentHandlerV2Test.java: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-deployment/bundles/org.eclipse.kura.core.deployment/src/test/java/org/eclipse/kura/core/deployment/CloudDeploymentHandlerV2Test.java uses or overrides a deprecated API.
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-deployment/bundles/org.eclipse.kura.core.deployment/src/test/java/org/eclipse/kura/core/deployment/CloudDeploymentHandlerV2Test.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.core.deployment ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.core.deployment ---
+[WARNING] Include-Resource: overriding OSGI-INF/deployment.xml=OSGI-INF/deployment.xml,OSGI-INF/deployment_hook_manager.xml=OSGI-INF/deployment_hook_manager.xml,OSGI-INF/l10n/DeploymentService_en.properties=OSGI-INF/l10n/DeploymentService_en.properties,OSGI-INF/l10n/DeploymentService_zh.properties=OSGI-INF/l10n/DeploymentService_zh.properties,OSGI-INF/metatype/org.eclipse.kura.core.deployment.CloudDeploymentHandlerV2.xml=OSGI-INF/metatype/org.eclipse.kura.core.deployment.CloudDeploymentHandlerV2.xml,about.html=about.html,about_files/epl-v20.html=about_files/epl-v20.html with /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-deployment/bundles/org.eclipse.kura.core.deployment/target/classes (add {maven-resources} if you want to include the maven resources)
+[WARNING] Bundle org.eclipse.kura:org.eclipse.kura.core.deployment:bundle:2.0.0-SNAPSHOT : Export org.eclipse.kura.core.deployment,  has 2,  private references [org.eclipse.kura.core.deployment.download.impl, org.eclipse.kura.core.deployment.uninstall]
+[WARNING] Bundle org.eclipse.kura:org.eclipse.kura.core.deployment:bundle:2.0.0-SNAPSHOT : Export org.eclipse.kura.core.deployment.download,  has 2,  private references [org.eclipse.kura.core.deployment.progress, org.eclipse.kura.internal.deployment.registry]
+[WARNING] Bundle org.eclipse.kura:org.eclipse.kura.core.deployment:bundle:2.0.0-SNAPSHOT : Export org.eclipse.kura.core.deployment.install,  has 3,  private references [org.eclipse.kura.core.deployment.download.impl, org.eclipse.kura.core.deployment.uninstall, org.eclipse.kura.internal.deployment.registry]
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-deployment/bundles/org.eclipse.kura.core.deployment/target/org.eclipse.kura.core.deployment-2.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-deployment/bundles/org.eclipse.kura.core.deployment/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] ---------< org.eclipse.kura:org.eclipse.kura.deployment.agent >---------
+[INFO] Building org.eclipse.kura.deployment.agent 2.0.0-SNAPSHOT          [3/6]
+[INFO]   from org.eclipse.kura.deployment.agent/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- build-helper:3.6.0:add-source (compile-shared-registry) @ org.eclipse.kura.deployment.agent ---
+[INFO] Source directory: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-deployment/bundles/org.eclipse.kura.deployment.agent/../shared-registry/src/main/java added.
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.deployment.agent ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-deployment/bundles/org.eclipse.kura.deployment.agent/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-deployment/bundles/org.eclipse.kura.deployment.agent/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.deployment.agent ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-deployment/bundles/org.eclipse.kura.deployment.agent/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 6 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.deployment.agent ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 6 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.deployment.agent ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-deployment/bundles/org.eclipse.kura.deployment.agent/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.deployment.agent ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 8 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.deployment.agent ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.deployment.agent ---
+[WARNING] Include-Resource: overriding OSGI-INF/deploymentagent.xml=OSGI-INF/deploymentagent.xml,OSGI-INF/l10n/DeploymentAgent_en.properties=OSGI-INF/l10n/DeploymentAgent_en.properties,OSGI-INF/l10n/DeploymentAgent_zh.properties=OSGI-INF/l10n/DeploymentAgent_zh.properties,OSGI-INF/metatype/org.eclipse.kura.deployment.agent.xml=OSGI-INF/metatype/org.eclipse.kura.deployment.agent.xml,about.html=about.html,about_files/epl-v20.html=about_files/epl-v20.html with /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-deployment/bundles/org.eclipse.kura.deployment.agent/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-deployment/bundles/org.eclipse.kura.deployment.agent/target/org.eclipse.kura.deployment.agent-2.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-deployment/bundles/org.eclipse.kura.deployment.agent/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] -----< org.eclipse.kura:org.eclipse.kura.hook.file.move.provider >------
+[INFO] Building org.eclipse.kura.hook.file.move.provider 2.0.0-SNAPSHOT   [4/6]
+[INFO]   from org.eclipse.kura.hook.file.move.provider/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.hook.file.move.provider ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-deployment/bundles/org.eclipse.kura.hook.file.move.provider/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-deployment/bundles/org.eclipse.kura.hook.file.move.provider/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.hook.file.move.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-deployment/bundles/org.eclipse.kura.hook.file.move.provider/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 3 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.hook.file.move.provider ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 4 source files with javac [debug parameters release 21] to target/classes
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-deployment/bundles/org.eclipse.kura.hook.file.move.provider/src/main/java/org/eclipse/kura/internal/hook/file/move/FileMoveDeploymentHook.java: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-deployment/bundles/org.eclipse.kura.hook.file.move.provider/src/main/java/org/eclipse/kura/internal/hook/file/move/FileMoveDeploymentHook.java uses or overrides a deprecated API.
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-deployment/bundles/org.eclipse.kura.hook.file.move.provider/src/main/java/org/eclipse/kura/internal/hook/file/move/FileMoveDeploymentHook.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.hook.file.move.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-deployment/bundles/org.eclipse.kura.hook.file.move.provider/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.hook.file.move.provider ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.hook.file.move.provider ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.hook.file.move.provider ---
+[WARNING] Include-Resource: overriding OSGI-INF/move_hook.xml=OSGI-INF/move_hook.xml,about.html=about.html,about_files/epl-v20.html=about_files/epl-v20.html with /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-deployment/bundles/org.eclipse.kura.hook.file.move.provider/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-deployment/bundles/org.eclipse.kura.hook.file.move.provider/target/org.eclipse.kura.hook.file.move.provider-2.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-deployment/bundles/org.eclipse.kura.hook.file.move.provider/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] ------< org.eclipse.kura:org.eclipse.kura.rest.packages.provider >------
+[INFO] Building org.eclipse.kura.rest.packages.provider 2.0.0-SNAPSHOT    [5/6]
+[INFO]   from org.eclipse.kura.rest.packages.provider/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.rest.packages.provider ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-deployment/bundles/org.eclipse.kura.rest.packages.provider/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-deployment/bundles/org.eclipse.kura.rest.packages.provider/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.rest.packages.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-deployment/bundles/org.eclipse.kura.rest.packages.provider/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 3 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.rest.packages.provider ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 10 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.rest.packages.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-deployment/bundles/org.eclipse.kura.rest.packages.provider/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.rest.packages.provider ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 3 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.rest.packages.provider ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.rest.packages.provider ---
+[WARNING] Include-Resource: overriding OSGI-INF/deployment_rest_service.xml=OSGI-INF/deployment_rest_service.xml,OSGI-INF/org.eclipse.kura.internal.rest.deployment.agent.ConcurrentUploadLimiter.xml=OSGI-INF/org.eclipse.kura.internal.rest.deployment.agent.ConcurrentUploadLimiter.xml,OSGI-INF/org.eclipse.kura.internal.rest.deployment.agent.MultipartRequestBodySizeLimiter.xml=OSGI-INF/org.eclipse.kura.internal.rest.deployment.agent.MultipartRequestBodySizeLimiter.xml with /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-deployment/bundles/org.eclipse.kura.rest.packages.provider/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-deployment/bundles/org.eclipse.kura.rest.packages.provider/target/org.eclipse.kura.rest.packages.provider-2.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-deployment/bundles/org.eclipse.kura.rest.packages.provider/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] --------------< org.eclipse.kura:kura-deployment.distrib >--------------
+[INFO] Building kura-deployment.distrib 2.0.0-SNAPSHOT                    [6/6]
+[INFO]   from /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-deployment/distrib/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- build-helper:3.6.0:regex-property (regex-property) @ kura-deployment.distrib ---
+[INFO] 
+[INFO] --- antrun:3.1.0:run (read-package-git-head) @ kura-deployment.distrib ---
+[INFO] Executing tasks
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-deployment-control) @ kura-deployment.distrib ---
+[INFO] Executing tasks
+[INFO]      [copy] Copying 5 files to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-deployment/distrib/target/debian-control
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- dependency:3.8.1:copy-dependencies (get-bundles-to-distrib) @ kura-deployment.distrib ---
+[INFO] 
+[INFO] --- jdeb:1.14:jdeb (generate-deb) @ kura-deployment.distrib ---
+[INFO] Accepted outputTimestamp parameter: 1980-02-01T00:00:00Z
+[INFO] Creating debian package: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-deployment/distrib/target/deb/kura-deployment_2.0.0+api2~git20261206171743.a893fa5-354_all.deb
+[INFO] Building data
+[INFO] file:./opt/eclipse/kura/siblings/deployment/4s/org.eclipse.kura.core.deployment-2.0.0-SNAPSHOT.jar size:164654 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 3ad5af6e169a383ea6450f5163a89fc4
+[INFO] file:./opt/eclipse/kura/siblings/deployment/5s/org.eclipse.kura.deployment.agent-2.0.0-SNAPSHOT.jar size:56014 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 90935f6f4ca17d9c2d6d741085dd40a1
+[INFO] file:./opt/eclipse/kura/siblings/deployment/5s/org.eclipse.kura.hook.file.move.provider-2.0.0-SNAPSHOT.jar size:33743 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: f211abaddf22ebdcb66ff289f583f637
+[INFO] file:./opt/eclipse/kura/siblings/deployment/4s/org.eclipse.kura.rest.packages.provider-2.0.0-SNAPSHOT.jar size:32157 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 35ef5a4bc5d7ed2b39f1ffcd59e946e1
+[INFO] file:./opt/eclipse/kura/libexec/addons/deployment/kura_deployment_install.sh size:593 mode:493 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 74a7f5a745fcd1518c9df95584deb787
+[INFO] file:./opt/eclipse/kura/libexec/addons/deployment/sibling_registry.sh size:4389 mode:493 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: fc0c33333f0457eff2243631a276cd54
+[INFO] file:./opt/eclipse/kura/libexec/addons/deployment/kura_deployment_uninstall.sh size:593 mode:493 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 0622197814a49a644968d2591bd9c360
+[INFO] file:./usr/libexec/kura-filemove/broker.py size:33206 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: ad2ed26d299cb088913ef46a56272c8a
+[INFO] file:./usr/libexec/kura-filemove/main_maintenance.py size:19074 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: fc59c69abfdd730c22e921542bb30ba6
+[INFO] file:./usr/lib/systemd/system/kura-filemove.socket size:274 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 054f8454be934fd3f5797b59223d75ea
+[INFO] file:./usr/lib/systemd/system/kura-filemove.service size:982 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 2b5f48d3b87ffa37ac503cf3abd991e9
+[INFO] Total size: 345679
+[INFO] Building conffiles
+[INFO] Building control
+[INFO] Adding control: postinst
+[INFO] Adding control: postrm
+[INFO] Adding control: preinst
+[INFO] Adding control: prerm
+[INFO] Skipping 'conffiles' generation. No entries defined in maven/pom or ant/build.xml.
+[INFO] Adding control: control
+[INFO] Adding control: md5sums
+[INFO] Creating changes file: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-deployment/distrib/target/kura-deployment.distrib_2.0.0~git20261206171743.a893fa5_all.changes
+[INFO] Attaching created debian package /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/component-upgrade-r354/source/kura-deployment/distrib/target/deb/kura-deployment_2.0.0+api2~git20261206171743.a893fa5-354_all.deb
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for Parent POM for kura-deployment 2.0.0-SNAPSHOT:
+[INFO] 
+[INFO] Parent POM for kura-deployment ..................... SUCCESS [  0.001 s]
+[INFO] org.eclipse.kura.core.deployment ................... SUCCESS [  1.820 s]
+[INFO] org.eclipse.kura.deployment.agent .................. SUCCESS [  0.345 s]
+[INFO] org.eclipse.kura.hook.file.move.provider ........... SUCCESS [  0.110 s]
+[INFO] org.eclipse.kura.rest.packages.provider ............ SUCCESS [  0.304 s]
+[INFO] kura-deployment.distrib ............................ SUCCESS [  0.426 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.309 s
+[INFO] Finished at: 2026-12-07T01:17:46+08:00
+[INFO] ------------------------------------------------------------------------
