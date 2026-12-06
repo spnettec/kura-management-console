@@ -28,6 +28,7 @@
   - 第 1 层缺口：桥上的写方法只有 `kura.configuration.update`，转给 Core 再由 Config Admin 送回 Networking（Agent → 桥 → Core → Networking）。
   - 第 2 层缺口：Agent 的原生 NM 写入器已具备（受托模式），但评审与执行要求“当前 Kura 主进程见证”（`CURRENT_CORE_VERIFIED`），接管需要 Kura 的角色投影，`kuraAvailable` 即“桥是否连着”——Kura 一停 Agent 就动不了网络。
 - **R338 的处置由此定型**：R344 的 Networking 侧守卫作为第一版的缓解；根因（写入路径经过 Core）按上面第 1 层解决。
+- **用户核定（同日）**：重启靠 Core 的快照恢复，所以“不经 Core”只指不经 Core 的通用写入口；配置存储仍用 Core 的（先生效、后记账，记账失败回滚）。通道保护一律拒绝，且只约束 Kura Networking，其他途径（Agent 自己的管理、中心、运维）不受限制。
 - **设计说明已写（未实现）**：[network-agent-two-layer-design-20261206.md](../../network-agent-two-layer-design-20261206.md)——现状与差距、授权 B 的简化、第 1/2 层、通道保护标识、改动落点、三个样板与未决问题。
 - 待办（未开始）：三个样板——第 1 层：IPv4 防火墙经桥直接进 Networking、不经过 Core；第 2 层：Kura 停机时 Agent 恢复原生网络、操作入日志、Kura 恢复后对账；通道保护：会切断中心通道的修改被拒。完整 **6/12**。
 
