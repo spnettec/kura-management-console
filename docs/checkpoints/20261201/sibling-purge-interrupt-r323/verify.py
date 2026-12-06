@@ -25,8 +25,10 @@ for name, pkg in packages.items():
         assert 'same-root-original-dpkg-install=0' in n, name
     f = text(f'{name}-final-main.log'); assert 'Recovery HTTPS 200' in f and 'Java Main' in f, name
 final = text('final-state.log')
-for needle in ('audit-end', f'{pkg} payload identical', 'Root 1048759:13636433', 'active active'):
-    assert final.count(needle) >= (6 if 'payload identical' in needle else 1), needle
+for needle in ('audit-end', 'Root 1048759:13636433', 'active active'):
+    assert needle in final, needle
+for pkg in packages.values():
+    assert final.count(f'{pkg} payload identical') == 1, pkg
 assert 'kura-management-agent installed 0.1.0~r289.017f799-1' in final
 l = text('lists-after'); assert l.count('unchanged') == 3
 assert open(os.path.join(here, 'evidence/park-state.txt')).read().strip() == 'exited 0'
