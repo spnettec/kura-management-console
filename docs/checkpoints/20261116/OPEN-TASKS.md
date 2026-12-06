@@ -1,3 +1,11 @@
+## 2026-12-06 R334 #6 收敛窗口可诊断化（用户核定 (a)+(d)）：拒绝说明失败步骤与重试规则；规则“relink 后重试评审 ≤ 2 分钟”入账
+
+- **登记**：Kura 先于其 NM 设备启动时，设备回来后的约 2 分钟内受托接管评审被拒（R315 根因、R322 修正为自愈）。原拒绝只有一个码，无法与真实冲突区分。
+- **修复**：Agent `13627be`（native 侧把完整原因写进自己的 Root 日志并回传作者化消息；`INTERNAL` 底层原因不回传；评审拒绝说明失败在哪一步）、`b3dc4b7`（`KURA_UNAVAILABLE` 时写明“晚到设备后的收敛窗口，重试不超过两分钟，原因在 Kura 日志”；桥未连接与答复未映射分开）。kura-networking `f8ee022` 让 bridge 的 5 处 catch-all 把异常写进 Kura 日志——**未实机**：bridge jar 随 Agent 包内嵌且摘要配对锁定，更换需走正式 loader 过渡，随下一次 Agent/bridge 配对发行。[R334](../20261201/settle-diag-r334/README.md)
+- **现场**（全新 `yofc-gw-8`，发行集 Core/Networking + Agent `b3dc4b7`，普通模式）：reboot 后 relink，评审 `UNSUPPORTED` ×9 约 95 秒，Agent 日志 18 条拒绝逐条写明步骤与规则；Kura 逐个重新处理四个接口，最后一个处理完 6 秒后评审通过，无重启。
+- **(d) 现场规则**：reboot/relink 之后重试评审直到通过，实测 ≤ 2 分钟，不需要重启 Kura。
+- 未覆盖：R322 在“已围栏、已 initialize”现场的 `INTERNAL` 路径未重现（该状态冷启被 Core 门禁拒绝），其 native 侧原因现在会进 native writer 日志但无实机记录。VM 用后删除，完整 **5/12**。
+
 ## 2026-12-06 R333 六个 sibling 包的 `unpacked` 跨同 Root 冷启（Core 推迟 bundle）、续配与原位降级通过
 
 - 发行集容器上对 Triton、yofc-runtime、Camel、OPC UA、Cloud、Container 依次各做一轮：`dpkg --unpack` 进入 `unpacked`（载荷在盘且与配置完成后相同、登记表无本包）→ 启动器 `Debian sibling '<name>' is not configured; deferring its bundles`、Main 合法 → 同 Root 冷启仍 `unpacked`、仍推迟、Agent READY → `dpkg --configure` 退出 0、登记恢复、载荷相同 → 先装 R325 后继包再 `dpkg -i` 原包，dpkg 记 `downgrading` 警告、回到原版本、登记与载荷不变。六轮全部退出码 0。[R333](../20261201/sibling-unpacked-r333/README.md)

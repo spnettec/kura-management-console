@@ -1,0 +1,27 @@
+11:30:52 {"error": "UNSUPPORTED"}
+11:31:02 {"error": "UNSUPPORTED"}
+11:31:12 {"error": "UNSUPPORTED"}
+11:31:22 {"error": "UNSUPPORTED"}
+11:31:32 {"error": "UNSUPPORTED"}
+11:31:43 {"error": "UNSUPPORTED"}
+11:31:53 {"error": "UNSUPPORTED"}
+11:32:03 {"error": "UNSUPPORTED"}
+11:32:13 {"error": "UNSUPPORTED"}
+11:32:25 {"result": {"preparationSource": {"firewallFence": {"kind": "ABSENT"}, "firewallKernel": {"kernelGeneration": 75, "nftables": [{"metainfo": {"json_schema_version": 1, "release_name": "Commodore Bullmoose #4", "version": "1.1.3"}}, {"table": {"family": "ip", "handle": 1, "name": "filter"}}, {"chain": {"family": "ip", "handle": 1, "name": "input-kura", "table": "filter"}}, {"chain": {"family": "ip", "handle": 2, "hook": "input", "name": "INPUT", "policy": "drop", "prio": 0, "table": "filter", "type": "filter"}}, {"chain": {"family": "ip", "handle": 4, "name": "output-kura", "table": "filter"}}, {"chain": {"family": "ip", "handle": 5, "hook": "output", "name": "OUTPUT", "policy": "acce
+pass=1 at 11:32:28
+--- agent journal
+Native NM handover request refused: UNSUPPORTED: registered Kura handover source unavailable (Kura firewall origin: KURA_UNAVAILABLE (Kura answered this read with an error the Agent does not map, or its management bridge closed; when NM devices appeared after Kura started this is the settle window: retry for up to two minutes, the cause is in Kura's log))
+--- native writer journal
+--- Kura
+2026-12-06T11:32:19,517 [DBus-Signal-Receiver-3] INFO  o.e.k.n.s.h.NMConfigurationEnforcementHandler - Network change detected on interface /org/freedesktop/NetworkManager/Devices/9. Roll-back to cach
+2026-12-06T11:32:19,517 [DBus-Signal-Receiver-3] INFO  o.e.k.n.s.h.NMConfigurationEnforcementHandler - Network change detected on interface /org/freedesktop/NetworkManager/Devices/9. Roll-back to cach
+2026-12-06T11:32:19,517 [DBus-Signal-Receiver-3] INFO  o.e.k.n.s.h.NMConfigurationEnforcementHandler - Network change detected on interface /org/freedesktop/NetworkManager/Devices/7. Roll-back to cach
+2026-12-06T11:32:19,517 [DBus-Signal-Receiver-3] INFO  o.e.k.n.s.h.NMConfigurationEnforcementHandler - Network change detected on interface /org/freedesktop/NetworkManager/Devices/9. Roll-back to cach
+2026-12-06T11:32:19,576 [DBus-Signal-Receiver-4] INFO  o.e.k.n.NMDbusConnector - Settings iface "y289edit":NM_DEVICE_TYPE_VLAN
+2026-12-06T11:32:19,639 [DBus-Signal-Receiver-1] INFO  o.e.k.n.NMDbusConnector - Settings iface "y289vlan":NM_DEVICE_TYPE_VLAN
+2026-12-06T11:32:19,758 [DBus-Signal-Receiver-4] INFO  o.e.k.n.s.h.NMConfigurationEnforcementHandler - Network change detected on interface /org/freedesktop/NetworkManager/Devices/7. Roll-back to cach
+2026-12-06T11:32:19,759 [DBus-Signal-Receiver-3] INFO  o.e.k.n.s.h.NMConfigurationEnforcementHandler - Network change detected on interface /org/freedesktop/NetworkManager/Devices/7. Roll-back to cach
+2026-12-06T11:32:19,759 [DBus-Signal-Receiver-2] INFO  o.e.k.n.s.h.NMConfigurationEnforcementHandler - Network change detected on interface /org/freedesktop/NetworkManager/Devices/7. Roll-back to cach
+2026-12-06T11:32:21,379 [DBus-Signal-Receiver-1] INFO  o.e.k.n.s.h.NMConfigurationEnforcementHandler - Network change detected on interface /org/freedesktop/NetworkManager/Devices/4. Roll-back to cach
+2026-12-06T11:32:21,383 [DBus-Signal-Receiver-4] INFO  o.e.k.n.s.h.NMConfigurationEnforcementHandler - Network change detected on interface /org/freedesktop/NetworkManager/Devices/4. Roll-back to cach
+2026-12-06T11:32:21,383 [DBus-Signal-Receiver-3] INFO  o.e.k.n.s.h.NMConfigurationEnforcementHandler - Network change detected on interface /org/freedesktop/NetworkManager/Devices/4. Roll-back to cach

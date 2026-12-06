@@ -1,0 +1,14 @@
+18
+Dec 06 11:30:52.548280 yofc-gw-8 yofc-management-agent[1230]: Native NM handover request refused: UNSUPPORTED: registered Kura handover source unavailable (Kura firewall origin: KURA_UNAVAILABLE (Kura answered this read with an error the Agent does not map, or its management bridge closed; when NM devices appeared after Kura started this is the settle window: retry for up to two minutes, the cause is in Kura's log))
+--- distinct
+     18 Native NM handover request refused: UNSUPPORTED: registered Kura handover source unavailable (Kura firewall origin: KURA_UNAVAILABLE (Kura answered this read with an error the Agent does not map, or its management bridge closed; when NM devices appeared after Kura started this is the settle window: retry for up to two minutes, the cause is in Kura's log))
+--- Kura
+2026-12-06T11:29:44,493 [] WARN  o.e.k.n.NMDbusConnector - Could not obtain device for y289lan4
+2026-12-06T11:30:49,266 [DBus-Signal-Receiver-2] INFO  o.e.k.n.NMDbusConnector - Settings iface "y289vlan":NM_DEVICE_TYPE_VLAN
+2026-12-06T11:31:19,349 [DBus-Signal-Receiver-3] INFO  o.e.k.n.NMDbusConnector - Settings iface "y289lan4":NM_DEVICE_TYPE_VLAN
+2026-12-06T11:31:49,459 [DBus-Signal-Receiver-3] INFO  o.e.k.n.NMDbusConnector - Settings iface "y289wan":NM_DEVICE_TYPE_VLAN
+2026-12-06T11:32:19,576 [DBus-Signal-Receiver-4] INFO  o.e.k.n.NMDbusConnector - Settings iface "y289edit":NM_DEVICE_TYPE_VLAN
+2026-12-06T11:32:19,639 [DBus-Signal-Receiver-1] INFO  o.e.k.n.NMDbusConnector - Settings iface "y289vlan":NM_DEVICE_TYPE_VLAN
+active active
+kura-core 6.0.0+api2~git20261205025458.a04b2f5-1
+kura-management-agent 0.1.0~r334.b3dc4b7-1
