@@ -1,3 +1,8 @@
+## 2026-12-06 R333 六个 sibling 包的 `unpacked` 跨同 Root 冷启（Core 推迟 bundle）、续配与原位降级通过
+
+- 发行集容器上对 Triton、yofc-runtime、Camel、OPC UA、Cloud、Container 依次各做一轮：`dpkg --unpack` 进入 `unpacked`（载荷在盘且与配置完成后相同、登记表无本包）→ 启动器 `Debian sibling '<name>' is not configured; deferring its bundles`、Main 合法 → 同 Root 冷启仍 `unpacked`、仍推迟、Agent READY → `dpkg --configure` 退出 0、登记恢复、载荷相同 → 先装 R325 后继包再 `dpkg -i` 原包，dpkg 记 `downgrading` 警告、回到原版本、登记与载荷不变。六轮全部退出码 0。[R333](../20261201/sibling-unpacked-r333/README.md)
+- 至此 #3 的 sibling 包级矩阵（首装、purge 中断、安装中断 half-configured 与 unpacked、同提交换版、降级、包缺席冷启、保留重装）在六个包上全部闭合。容器停机，完整 **5/12**。
+
 ## 2026-12-06 用户核定（2026-12-06）
 
 - **R318 修复方向 (a) 认可**：Agent 分支 `3e34e7a` 的 `persist-boot-prerequisites`（R321）保留，不再视为待回退项。
