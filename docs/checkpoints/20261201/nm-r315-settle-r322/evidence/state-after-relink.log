@@ -1,0 +1,50 @@
+kura-y289lan4-connection:y289lan4:activated
+kura-y289vlan-connection:y289vlan:activated
+kura-y289edit-connection:y289edit:activated
+kura-y289wan-connection:y289wan:activated
+kura-y289lan4-connection::
+kura-y289vlan-connection::
+kura-y289wan-connection::
+---
+y289lan4:vlan:connected:kura-y289lan4-connection
+y289vlan:vlan:connected:kura-y289vlan-connection
+y289edit:vlan:connected:kura-y289edit-connection
+y289wan:vlan:connected:kura-y289wan-connection
+eth0:ethernet:disconnected:
+y289trunk:ethernet:disconnected:
+y289trunk4:ethernet:disconnected:
+y289wanpar:ethernet:disconnected:
+---
+y289trunk@if2    UP             
+y289trunk4@if2   UP             
+y289vlan@y289trunk UP             2001:db8:235::1/64 fe80::73f3:1f7d:cef5:fb1b/64 
+y289edit@y289trunk4 UP             203.0.113.1/24 
+y289wanpar@if2   UP             
+y289lan4@y289trunk4 UP             192.0.2.1/24 2001:db8:236::1/64 fe80::1298:7be5:514:7fd0/64 
+y289wan@y289wanpar UP             198.51.100.1/24 
+--- kura log
+	at org.eclipse.kura.nm.NMDbusConnector.manageNonConfiguredInterface(NMDbusConnector.java:915)
+2026-12-06T07:52:07,393 [] INFO  o.e.k.n.NMDbusConnector - Settings iface "y289vlan":NM_DEVICE_TYPE_VLAN
+2026-12-06T07:52:07,568 [Start Level: Equinox Container: 68f0e488-683b-42c7-aa9d-b237600412b5] INFO  o.e.k.n.c.NMConfigurationServiceImpl - Update NetworkConfigurationService... Done.
+2026-12-06T07:52:07,568 [Start Level: Equinox Container: 68f0e488-683b-42c7-aa9d-b237600412b5] INFO  o.e.k.n.c.NMConfigurationServiceImpl - Activate NetworkConfigurationService... Done.
+2026-12-06T07:52:07,582 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_137 to application .default class org.eclipse.kura.internal.rest.network.configuration.NetworkConfigurationRestService
+2026-12-06T07:52:07,922 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_137 to application .default class org.eclipse.kura.internal.rest.network.configuration.NetworkConfigurationRestService
+2026-12-06T07:52:08,197 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_137 to application .default class org.eclipse.kura.internal.rest.network.configuration.NetworkConfigurationRestService
+2026-12-06T07:52:08,411 [] WARN  o.e.k.n.NMDbusConnector - Could not obtain device for y289vlan
+2026-12-06T07:52:08,418 [] INFO  o.e.k.n.NMDbusConnector - Settings iface "y289edit":NM_DEVICE_TYPE_VLAN
+2026-12-06T07:52:09,427 [] WARN  o.e.k.n.NMDbusConnector - Could not obtain device for y289edit
+2026-12-06T07:52:09,436 [] INFO  o.e.k.n.NMDbusConnector - Settings iface "y289wan":NM_DEVICE_TYPE_VLAN
+2026-12-06T07:52:10,456 [] WARN  o.e.k.n.NMDbusConnector - Could not obtain device for y289wan
+2026-12-06T07:52:10,467 [] INFO  o.e.k.n.NMDbusConnector - Settings iface "y289lan4":NM_DEVICE_TYPE_VLAN
+2026-12-06T07:52:11,487 [] WARN  o.e.k.n.NMDbusConnector - Could not obtain device for y289lan4
+2026-12-06T07:53:43,653 [DBus-Signal-Receiver-1] INFO  o.e.k.n.s.h.NMConfigurationEnforcementHandler - Network change detected on interface /org/freedesktop/NetworkManager/Devices/3. Roll-back to cached configuration. Device state change detected: NM_DEVICE_STATE_UNMANAGED -> NM_DEVICE_STATE_UNAVAIL
+2026-12-06T07:53:43,660 [DBus-Signal-Receiver-3] INFO  o.e.k.n.s.h.NMConfigurationEnforcementHandler - Network change detected on interface /org/freedesktop/NetworkManager/Devices/4. Roll-back to cached configuration. Device state change detected: NM_DEVICE_STATE_UNMANAGED -> NM_DEVICE_STATE_UNAVAIL
+2026-12-06T07:53:43,662 [DBus-Signal-Receiver-3] INFO  o.e.k.n.s.h.NMConfigurationEnforcementHandler - Network change detected on interface /org/freedesktop/NetworkManager/Devices/5. Roll-back to cached configuration. Device state change detected: NM_DEVICE_STATE_UNMANAGED -> NM_DEVICE_STATE_UNAVAIL
+2026-12-06T07:53:43,689 [DBus-Signal-Receiver-4] WARN  o.e.k.n.NMDbusConnector - Device "y289trunk" of type "NM_DEVICE_TYPE_VETH" not configured. Disabling...
+2026-12-06T07:53:43,722 [DBus-Signal-Receiver-4] INFO  o.e.k.n.s.h.NMConfigurationEnforcementHandler - Network change detected on interface /org/freedesktop/NetworkManager/Devices/6. Roll-back to cached configuration. Device state change detected: NM_DEVICE_STATE_UNMANAGED -> NM_DEVICE_STATE_UNAVAIL
+2026-12-06T07:53:43,735 [DBus-Signal-Receiver-1] WARN  o.e.k.n.NMDbusConnector - Device "y289trunk4" of type "NM_DEVICE_TYPE_VETH" not configured. Disabling...
+2026-12-06T07:53:43,786 [DBus-Signal-Receiver-1] INFO  o.e.k.n.s.h.NMConfigurationEnforcementHandler - Network change detected on interface /org/freedesktop/NetworkManager/Devices/7. Roll-back to cached configuration. Device state change detected: NM_DEVICE_STATE_UNMANAGED -> NM_DEVICE_STATE_UNAVAIL
+2026-12-06T07:53:43,786 [DBus-Signal-Receiver-1] INFO  o.e.k.n.s.h.NMConfigurationEnforcementHandler - Network change detected on interface /org/freedesktop/NetworkManager/Devices/3. Roll-back to cached configuration. Device state change detected: NM_DEVICE_STATE_UNAVAILABLE -> NM_DEVICE_STATE_DISCO
+2026-12-06T07:53:43,803 [DBus-Signal-Receiver-3] INFO  o.e.k.n.NMDbusConnector - Settings iface "y289edit":NM_DEVICE_TYPE_VLAN
+2026-12-06T07:54:13,863 [DBus-Signal-Receiver-3] INFO  o.e.k.n.s.h.NMConfigurationEnforcementHandler - Network change detected on interface /org/freedesktop/NetworkManager/Devices/8. Roll-back to cached configuration. Device state change detected: NM_DEVICE_STATE_UNMANAGED -> NM_DEVICE_STATE_UNAVAIL
+2026-12-06T07:54:13,877 [DBus-Signal-Receiver-2] INFO  o.e.k.n.NMDbusConnector - Settings iface "y289vlan":NM_DEVICE_TYPE_VLAN

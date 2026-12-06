@@ -1,0 +1,42 @@
+139ed2b2-5bb0-409b-bf15-c1c5e99e6215
+2026-11-28 11:03:29
+r297-wan (id: 3)
+r297-v4 (id: 2)
+r297-v6 (id: 1)
+y289trunk@if2    UP             12:c3:3a:1f:55:67 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+y289vlan@y289trunk UP             12:c3:3a:1f:55:67 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+y289trunk4@if2   UP             2e:e6:61:32:a5:c1 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+y289edit@y289trunk4 UP             2e:e6:61:32:a5:c1 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+y289lan4@y289trunk4 UP             2e:e6:61:32:a5:c1 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+y289wanpar@if2   UP             aa:11:9c:f3:e9:6d <BROADCAST,MULTICAST,UP,LOWER_UP> 
+y289wan@y289wanpar UP             aa:11:9c:f3:e9:6d <BROADCAST,MULTICAST,UP,LOWER_UP> 
+Dec 06 07:55:31 yofc-gw-2-r314 systemd-journald[136]: Journal started
+Dec 06 07:55:31 yofc-gw-2-r314 systemd-journald[136]: Runtime Journal (/run/log/journal/2ee120f5d4844b4ca5f12a75181ed42b
+Dec 06 07:55:41 yofc-gw-2-r314 NetworkManager[444]: <info>  [1796514941.8398] audit: op="connection-add" uuid="e0f6344f-ae6c-4f78-b0b9-6b01b7a6293b" name="kura-y289vlan-connection" pid=1216 uid=999 re
+Dec 06 07:55:42 yofc-gw-2-r314 NetworkManager[444]: <info>  [1796514942.9286] audit: op="connection-add" uuid="ff19611d-b673-4f42-b1d4-cea2caa1c261" name="kura-y289edit-connection" pid=1216 uid=999 re
+Dec 06 07:55:43 yofc-gw-2-r314 NetworkManager[444]: <info>  [1796514943.9583] audit: op="connection-add" uuid="ad03b956-ac3a-405b-9d64-befe63fe0433" name="kura-y289wan-connection" pid=1216 uid=999 res
+Dec 06 07:55:44 yofc-gw-2-r314 NetworkManager[444]: <info>  [1796514944.7150] manager: (y289trunk): new Veth device (/org/freedesktop/NetworkManager/Devices/3)
+Dec 06 07:55:44 yofc-gw-2-r314 NetworkManager[444]: <info>  [1796514944.7152] device (y289trunk): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+Dec 06 07:55:44 yofc-gw-2-r314 systemd-networkd[445]: y289trunk: Link UP
+Dec 06 07:55:44 yofc-gw-2-r314 NetworkManager[444]: <info>  [1796514944.7162] manager: (y289vlan): new VLAN device (/org/freedesktop/NetworkManager/Devices/4)
+Dec 06 07:55:44 yofc-gw-2-r314 systemd-networkd[445]: y289trunk: Gained carrier
+total 0
+drwxr-xr-x  2 root root  100 2026-12-06 07:55:44.731281299 +0800 .
+drwxr-xr-x 33 root root 1280 2026-12-06 07:56:13.072360375 +0800 ..
+-r--r--r--  1 root root    0 2026-12-06 07:55:44.717236883 +0800 r297-v4
+-r--r--r--  1 root root    0 2026-12-06 07:55:44.705236847 +0800 r297-v6
+-r--r--r--  1 root root    0 2026-12-06 07:55:44.731281299 +0800 r297-wan
+2825:2026-12-06T07:52:10,456 [] WARN  o.e.k.n.NMDbusConnector - Could not obtain device for y289wan
+2826:2026-12-06T07:52:10,467 [] INFO  o.e.k.n.NMDbusConnector - Settings iface "y289lan4":NM_DEVICE_TYPE_VLAN
+2827:2026-12-06T07:52:11,487 [] WARN  o.e.k.n.NMDbusConnector - Could not obtain device for y289lan4
+2894:2026-12-06T07:53:43,803 [DBus-Signal-Receiver-3] INFO  o.e.k.n.NMDbusConnector - Settings iface "y289edit":NM_DEVICE_TYPE_VLAN
+2911:2026-12-06T07:54:13,877 [DBus-Signal-Receiver-2] INFO  o.e.k.n.NMDbusConnector - Settings iface "y289vlan":NM_DEVICE_TYPE_VLAN
+2923:2026-12-06T07:54:43,958 [DBus-Signal-Receiver-3] INFO  o.e.k.n.NMDbusConnector - Settings iface "y289wan":NM_DEVICE_TYPE_VLAN
+2953:2026-12-06T07:55:14,072 [DBus-Signal-Receiver-4] INFO  o.e.k.n.NMDbusConnector - Settings iface "y289lan4":NM_DEVICE_TYPE_VLAN
+2954:2026-12-06T07:55:14,138 [DBus-Signal-Receiver-2] INFO  o.e.k.n.NMDbusConnector - Settings iface "y289vlan":NM_DEVICE_TYPE_VLAN
+3261:2026-12-06T07:55:41,832 [] INFO  o.e.k.n.NMDbusConnector - Settings iface "y289vlan":NM_DEVICE_TYPE_VLAN
+3363:2026-12-06T07:55:42,899 [] WARN  o.e.k.n.NMDbusConnector - Could not obtain device for y289vlan
+3364:2026-12-06T07:55:42,905 [] INFO  o.e.k.n.NMDbusConnector - Settings iface "y289edit":NM_DEVICE_TYPE_VLAN
+3391:2026-12-06T07:55:43,942 [] WARN  o.e.k.n.NMDbusConnector - Could not obtain device for y289edit
+3392:2026-12-06T07:55:43,951 [] INFO  o.e.k.n.NMDbusConnector - Settings iface "y289wan":NM_DEVICE_TYPE_VLAN
+3394:2026-12-06T07:55:44,948 [] INFO  o.e.k.n.NMDbusConnector - Settings iface "y289lan4":NM_DEVICE_TYPE_VLAN

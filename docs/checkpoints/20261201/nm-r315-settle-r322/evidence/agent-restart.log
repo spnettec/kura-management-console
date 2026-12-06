@@ -1,0 +1,8 @@
+observer {"schemaVersion":1,"interfaces":["y289lan4","y289vlan","y289wan","y289edit"]} -> {"error": "INTERNAL"}
+
+8
+2026-12-06T07:52:04,035 [Start Level: Equinox Container: 68f0e488-683b-42c7-aa9d-b237600412b5] WARN  o.e.k.c.c.ConfigurationServiceImpl - non factory instance (service.pid): org.eclipse.kura.wire.graph.WireGraphService is created before OCD registed
+2026-12-06T07:52:04,129 [Start Level: Equinox Container: 68f0e488-683b-42c7-aa9d-b237600412b5] WARN  o.e.k.c.c.ConfigurationServiceImpl - non factory instance (service.pid): org.eclipse.kura.http.server.manager.HttpService is created before OCD registed
+2026-12-06T07:52:04,316 [management-bridge-reader] INFO  o.e.k.m.b.ManagementBridge - Local management bridge connected; configured methods registered
+2026-12-06T07:52:07,603 [Start Level: Equinox Container: 68f0e488-683b-42c7-aa9d-b237600412b5] WARN  o.e.k.c.c.ConfigurationServiceImpl - non factory instance (service.pid): org.eclipse.kura.deployment.agent is created before OCD registed
+2026-12-06T07:55:03,055 [management-bridge-reader] INFO  o.e.k.m.b.ManagementBridge - Local management bridge connected; configured methods registered

@@ -1,3 +1,9 @@
+## 2026-12-06 R322 R315 结论修正：设备晚于 Kura 出现后评审约 2 分钟内自行恢复，不需要重启 Kura
+
+- 在 R315 的同一台复现机 `yofc-gw-2-r314` 上受控复现：开机无 y289 设备 → `UNSUPPORTED: NM bus source unavailable`；relink 后 `INTERNAL` ×8（约 80 s）→ 瞬态 `CONFLICT` → **relink 后 104 s 通过，Kura 全程未重启**（R315 只观察了约 50 s）。另一个 boot 中 relink 紧跟开机，relink 后 4 s 即通过。relink 后重启 Agent 不改变 `INTERNAL`，恢复取决于 Kura 侧配置执行收敛（`NMConfigurationEnforcementHandler` Roll-back 与各接口 `Settings iface` 重处理）。[R322](../20261201/nm-r315-settle-r322/README.md)
+- 修正：R315 登记项中“持续被拒、需重启 Kura”不成立；现场规则改为 reboot/relink 后重试评审直到通过（实测 ≤ 2 min）。仍成立的是**可诊断性缺口**：收敛窗口内的 `INTERNAL` 与瞬态 `CONFLICT` 不指向“Kura 仍在处理晚到设备”。
+- **待用户核定（#6）**：是否把该可诊断性缺口登记为产品缺陷并做可诊断化；若不登记，#6 可执行矩阵无剩余已知缺陷，可做签收核对。VM 停放，R21 常驻，完整 **5/12**。
+
 ## 2026-12-06 R321 R318 缺陷已在分支修复并全新 VM 复验：Agent 持久化导入策略所需的 forwarding 族并启用受托开机 companion 单元
 
 - 产品改动（`kura-management-agent` 分支 `heyoulin-kura`，HEAD `3e34e7a`；**未入 `v2026.12.0-yofc` 标签**）：新增 root 动作 `native-nm-firewall-boot persist-boot-prerequisites`——按 `Image::forwarding_families()` 幂等写 `/etc/sysctl.d/90-yofc-nm-owned-forwarding.conf`（root:root 0644）、`sysctl -p` 并读回、`systemctl enable` 四个 companion 单元并复核；`review` 增加 `bootPrerequisites` 报告；`require_forwarding` 的 FORBIDDEN 带族名/路径/修复提示。设计边界不变：只持久化导入策略已要求的族，不替系统所有者开新能力。[R321](../20261201/nm-forwarding-persist-r321/README.md)
