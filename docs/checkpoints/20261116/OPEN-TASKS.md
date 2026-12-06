@@ -1,3 +1,9 @@
+## 2026-12-06 R330 本版发行集的日志下载经 GWT 走 typed journal export 通过
+
+- 全新 OrbStack 来宾 `yofc-gw-7`（发行集六组件，Core `a04b2f5`、GWT `e03c807`）：真实 Chrome（Playwright）登录 web2 控制台（强制改密）→ Device → System Logs → Download，得到 `Kura_Logs.zip`（151,739 字节，`af5abd46…`，17 个条目，含 `kura_journal.log` 与 12,944 行的 `system_journal.log`）；服务端两个 `kura-journal-export@` 实例以 `kura-journal-export`、**capability 全空、NNP、ProtectSystem=strict** 运行并正常结束；审计 `UI Log Download - Success`；Main 无重启、audit 空。[R330](../20261201/journal-export-r330/README.md)
+- 宿主到 NAT 网络的 OrbStack 来宾没有直达路由，本轮用 `orbctl run` stdin/stdout 做回环中继供浏览器访问。
+- #3 broker 空白格：journal-export（R330）、command-executor/icmp-probe/generation-proof（R329）闭合；剩 clock broker 正向（需 Parallels）、reboot service、modem（原厂商限制）。VM `yofc-gw-7` 停放，完整 **5/12**。
+
 ## 2026-12-06 用户指令：清理本任务中间产物与不用的 VM/容器（已完成，宿主可用 10 GB → 367 GB）
 
 - **已删除**：18 个仓库在各场景里的 130 个构建 worktree（4 个带未提交改动的旧 worktree——config-api-r61、config-audit-r64、direct-cm-r63、cloud-paho-r45——先把差异存为各场景目录下的 `worktree-uncommitted.patch` 再删）；298 个仓库 `target/`（13.2 GB）；149 个场景构建缓存（约 58 GB）；Docker 构建缓存；264 个已停容器；24 台本任务的 Parallels VM；98 台 OrbStack VM；3 个重建的 Ubuntu autoinstall ISO；`resource-cleanup-20261203/cold-vms` 的 11 个旧 VM 冷档。

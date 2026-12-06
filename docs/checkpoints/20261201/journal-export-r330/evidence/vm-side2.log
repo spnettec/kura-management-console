@@ -1,0 +1,12 @@
+kura-core 6.0.0+api2~git20261205025458.a04b2f5-1
+kura-management-ui 3.0.0+api2~git20261203075433.e03c807-1
+ActiveState=active SubState=listening  ActiveState=active SubState=running  ActiveState=active SubState=running
+      2 kura-journal-export@N.service: Deactivated successfully.
+      1 Started kura-journal-export@N.service - Kura read-only journal export (PID 16796/UID 999).
+      1 Started kura-journal-export@N.service - Kura read-only journal export (PID 16815/UID 999).
+      1 Starting kura-journal-export@N.service - Kura read-only journal export (PID 16796/UID 999)...
+      1 Starting kura-journal-export@N.service - Kura read-only journal export (PID 16815/UID 999)...
+User=kura-journal-export Group=kura-journal-export NoNewPrivileges=yes CapabilityBoundingSet= AmbientCapabilities= ProtectSystem=strict
+Main 14939 NRestarts 0
+<134>1 2026-12-06T10:18:39.686+08:00 yofc-gw-7 EclipseKura 14939 - [RequestContext@28392 category="AuditLogger" exception="" priority="INFO" thread="qtp300915818-123"] {entrypoint=WebConsole, identity=admin, session.id=3364980830, ip=127.0.0.1, web.path=/admin/denali/log} UI Log Download - Success - Download device logs
+audit-end
