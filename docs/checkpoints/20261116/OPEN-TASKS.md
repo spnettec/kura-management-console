@@ -1,3 +1,12 @@
+## 2026-12-06 R336 #6/#4 REST 读回缺陷修复 + #6 按原冻结范围签收（完整 6/12）
+
+- **触发条件**：PUT 之后立刻 GET 返回本次提交的属性（可回写）；稍后的 GET 返回 Kura 物化后的完整属性（含 8 个 `-1` 前缀），原样 PUT 在发行集 Networking 上 400（`yofc-gw-11`，两次）。
+- **修复**：kura-networking `3b05b49`（分支，**未入本版发行标签**）——`ip4/ip6.prefix` 的 `-1` 在该地址族没有地址时放行，带静态地址时仍拒绝；新增回归测试（去掉修复时按预期失败），正式构建 165 类 2,297 项 0 失败。[R336](../20261201/rest-roundtrip-r336/README.md)
+- **实机**：同 Root 原位升级后同一份读回体 PUT 200、属性零差异；带静态地址的 `-1` 同批仍 400 零写入；重启 Kura 后 profile 重新激活。
+- **#6 签收**：[逐格核对](../20261201/parent6-signoff-r336.md)——R320 所列三项缺口与 R316 的 `CONFLICT` 均已处置，R335 补普通以太网型接口的受托接管，R336 补配置回写。累计 **6/12**（#2、#5、#6、#10、#11、#12）。Wi-Fi/modem 外部延期；初始 INTERNAL 根因与 maintenance-lock flake 按冻结原文保留。
+- **边界**：Agent 三项修复与 kura-networking `f8ee022`/`3b05b49` 均未进 `v2026.12.0-yofc`，随下一版包/标签发布待核定（#3/#12）；物理以太网口与 bridge 日志无正面实机；R336 观察“v4 防火墙组件属性稍后 GET 回到默认值而内核与 legacy 规则保持”转 #4 第 10 组。
+- **现场**：`yofc-gw-11` 用后删除，只留 R21；宿主可用约 400 GB。
+
 ## 2026-12-06 R335 #6 R306/R316 的 `CONFLICT: native writer broker review` 定位并修复（以太网型 veth 接口被 Agent 拒绝采用）
 
 - **归因**：R316 留下的三个剩余变量逐一排除——普通 profile 参数（E1）、原位升级历史与事后供给 writer root（E2）都不改变评审结果；在两台通过态 VM 上各新增一个 Kura 持有的以太网型 veth 接口（全新机静态 LAN、升级机带 DHCP 的 LAN）即得 `CONFLICT`，R334 的可诊断拒绝给出原因 `managed CM role differs from the actual adopted backend device`。NetworkManager 对 veth 报 DeviceType 20，Kura Networking 把 VETH 与 ETHERNET 同样当作普通以太网配置，Agent 的 `adopted_nat` 与 `wired_shape` 只认 DeviceType 1。R306 与 R316 是同一个缺陷。
@@ -5722,7 +5731,7 @@ firewall-only 已补齐4个JAR Root权限、升级阶段/agent ownership保护�
 
 2026-11-24 按原合同重新核定，冻结闭环 **0/12**。逐项证据与缺项见 [本次父项复核](parent-status-review-20261124.md)。
 
-2026-12-01 已确认父项 #2 的[本版范围](../20261201/client-ca-release-scope.md)，并在当前版本[验收通过](../20261201/client-ca-release-acceptance.md)。当前累计 **1/12**。2026-12-05 追加：#5（[R292](../20261201/parent5-signoff-r292.md)）、#10、#11 按各自核定范围签收，#12 以正式标签 `v2026.12.0-yofc` 按本版范围签收（[R300](../20261201/parent12-signoff-r300.md)），累计 **5/12**。下列条目保留 2026-11-24 原台账，其他条目引用本次下线的中心批量入口时沿用同一决定。
+2026-12-01 已确认父项 #2 的[本版范围](../20261201/client-ca-release-scope.md)，并在当前版本[验收通过](../20261201/client-ca-release-acceptance.md)。当前累计 **1/12**。2026-12-05 追加：#5（[R292](../20261201/parent5-signoff-r292.md)）、#10、#11 按各自核定范围签收，#12 以正式标签 `v2026.12.0-yofc` 按本版范围签收（[R300](../20261201/parent12-signoff-r300.md)），累计 **5/12**。2026-12-06 追加：#6 按原冻结范围签收（[R336 核对](../20261201/parent6-signoff-r336.md)），累计 **6/12**。下列条目保留 2026-11-24 原台账，其他条目引用本次下线的中心批量入口时沿用同一决定。
 
 
 1. **完整密钥生命周期**：Root 可恢复轮换事务、原意图/回执及 UNKNOWN 门禁；原/新代双侧持久保留；多代加密备份与严格原钥恢复；安全的停机/启动交接；全部 provider 数据盘点、逐项原子重加密、原文件保留、重启核对和 GUI 下载/核对/确认。当前已有新 reader、Root多代备份、严格原集合缺失文件恢复与显式启动门禁的未部署候选；离线及Java受控reader现已支持显式指纹绑定的多代文件，修复logical-V1形似密文的合法密码恢复值错误（70测试及macOS/Linux实际JAR通过）。Root已增加不切换现用钥的代准备、不可变暂存历史及原加密备份上传核验；普通单钥/多代共同Root启动门禁已加入source默认unit和3个实际启动入口，原UNKNOWN即使单钥完好仍拒绝启动。reader/launcher/Core单元包文件配对、绑定包指纹的JVM运行期锁、核验原备份后的原生发布事务及独立generation-core-start授权已有候选。此前228检查点的Linux195项原生检查、2种权限的真实systemd/JDK21锁交接及1次实际Core闭环通过，当时ARM64 deb的43个实际文件及提取JAR通过；主Kura损坏不拖住冷恢复基础服务。原生故障测试继续使用明确的systemd/进程替身；另已通过一次实际发行包安装后的Core停机/发布/独立重启：真实Crypto与配置审计facade、快照reader就绪，旧密文保留且仍可解密、新密文代号切换。安装后模板清理缺陷已修复，195项原生+2种权限的systemd锁+1实际Core闭环通过；当时228包非缓存载荷逐项等同于实际验收包，不适用于后续已改变的候选。此为单个Ubuntu24.04 ARM64独立Core/合成数据profile，完整provider/runtime盘点、原子重加密及更多模式仍pending。维护后多代启动授权、原发布UNKNOWN恢复以及取消/已提交历史的GUI处置仍pending；原生历史/取消的当前有限范围见页首。agent已具备Core保管下的只读FD委托候选，完整运行时准入/权限仍pending，不能扩大agent原钥读取权。完整中断发布恢复（含缺原停止凭据/跨boot）、完整恢复/启动界面、provider重加密和正式六组件安装单元配对尚未完成，不能启用实际轮换或自动删除旧钥。旧弱钥仅迁移保留尚未完成安全轮换。

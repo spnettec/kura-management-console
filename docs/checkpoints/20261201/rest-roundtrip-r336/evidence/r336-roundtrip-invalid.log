@@ -1,0 +1,5 @@
+body carries 9 unset (-1) prefixes; put -> put-reject	400 {"message":"Malformed network value for net.interface.y289wan.config.ip6.prefix: expected an IPv6 prefix between 0 and 128"}
+network diff after the PUT:
+   NetworkConfigurationService net.interface.y289edit.config.ip4.address {'value': '203.0.113.9', 'type': 'STRING'} -> {'value': '203.0.113.1', 'type': 'STRING'}
+   NetworkConfigurationService net.interface.y289wan.config.ip6.prefix {'value': -1, 'type': 'SHORT'} -> {'value': 64, 'type': 'SHORT'}
+snapshot files: 1

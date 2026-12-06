@@ -1,0 +1,1768 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] Parent POM for kura-networking                                     [pom]
+[INFO] org.eclipse.kura.management.bridge                              [bundle]
+[INFO] org.eclipse.kura.firewall.agent                                 [bundle]
+[INFO] org.eclipse.kura.net.configuration                              [bundle]
+[INFO] org.eclipse.kura.core.net                                       [bundle]
+[INFO] org.eclipse.kura.linux.net                                      [bundle]
+[INFO] org.eclipse.kura.linux.systemd.provider                         [bundle]
+[INFO] org.eclipse.kura.net.admin.firewall                             [bundle]
+[INFO] org.eclipse.kura.network.threat.manager                         [bundle]
+[INFO] org.eclipse.kura.nm                                             [bundle]
+[INFO] org.eclipse.kura.rest.network.configuration.provider            [bundle]
+[INFO] org.eclipse.kura.rest.network.status.provider                   [bundle]
+[INFO] kura-networking.distrib                                            [pom]
+[INFO] kura-firewall-only.distrib                                         [pom]
+[INFO] 
+[INFO] --------------< org.eclipse.kura:kura-networking.parent >---------------
+[INFO] Building Parent POM for kura-networking 3.0.0-SNAPSHOT            [1/14]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --------< org.eclipse.kura:org.eclipse.kura.management.bridge >---------
+[INFO] Building org.eclipse.kura.management.bridge 1.0.0-SNAPSHOT        [2/14]
+[INFO]   from org.eclipse.kura.management.bridge/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.management.bridge ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.management.bridge/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.management.bridge/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.management.bridge ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.management.bridge/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 3 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.management.bridge ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 23 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.management.bridge ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.management.bridge/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.management.bridge ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 23 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.management.bridge/src/test/java/org/eclipse/kura/management/bridge/LegacyFirewallOriginTest.java: Some input files use unchecked or unsafe operations.
+[INFO] /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.management.bridge/src/test/java/org/eclipse/kura/management/bridge/LegacyFirewallOriginTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.management.bridge ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.eclipse.kura.management.bridge.NetworkRolesCommandTest
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-native-handback-r137/maven/net/bytebuddy/byte-buddy-agent/1.18.10/byte-buddy-agent-1.18.10.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-06T08:38:50.860282Z main ERROR Log4j API could not find a logging provider.
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.563 s -- in org.eclipse.kura.management.bridge.NetworkRolesCommandTest
+[INFO] Running org.eclipse.kura.management.bridge.NmTemplateCodecTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.283 s -- in org.eclipse.kura.management.bridge.NmTemplateCodecTest
+[INFO] Running org.eclipse.kura.management.bridge.RecoveryVerificationCommandTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.029 s -- in org.eclipse.kura.management.bridge.RecoveryVerificationCommandTest
+[INFO] Running org.eclipse.kura.management.bridge.ManagementBridgeTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.018 s -- in org.eclipse.kura.management.bridge.ManagementBridgeTest
+[INFO] Running org.eclipse.kura.management.bridge.IdentityRenewalAdapterTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.028 s -- in org.eclipse.kura.management.bridge.IdentityRenewalAdapterTest
+[INFO] Running org.eclipse.kura.management.bridge.NetworkStatusRecoveryHealthCheckTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.084 s -- in org.eclipse.kura.management.bridge.NetworkStatusRecoveryHealthCheckTest
+[INFO] Running org.eclipse.kura.management.bridge.ConfigurationViewTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.066 s -- in org.eclipse.kura.management.bridge.ConfigurationViewTest
+[INFO] Running org.eclipse.kura.management.bridge.RemoteManagementAdapterTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in org.eclipse.kura.management.bridge.RemoteManagementAdapterTest
+[INFO] Running org.eclipse.kura.management.bridge.SnapshotCommandTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in org.eclipse.kura.management.bridge.SnapshotCommandTest
+[INFO] Running org.eclipse.kura.management.bridge.LegacyFirewallSourceTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.036 s -- in org.eclipse.kura.management.bridge.LegacyFirewallSourceTest
+[INFO] Running org.eclipse.kura.management.bridge.ConfigurationOutcomeTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.049 s -- in org.eclipse.kura.management.bridge.ConfigurationOutcomeTest
+[INFO] Running org.eclipse.kura.management.bridge.LocalAgentServiceTest
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.275 s -- in org.eclipse.kura.management.bridge.LocalAgentServiceTest
+[INFO] Running org.eclipse.kura.management.bridge.NmConfirmedConfigurationTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.064 s -- in org.eclipse.kura.management.bridge.NmConfirmedConfigurationTest
+[INFO] Running org.eclipse.kura.management.bridge.RecoveryCompletionCommandTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in org.eclipse.kura.management.bridge.RecoveryCompletionCommandTest
+[INFO] Running org.eclipse.kura.management.bridge.KuraFirewallCandidateTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in org.eclipse.kura.management.bridge.KuraFirewallCandidateTest
+[INFO] Running org.eclipse.kura.management.bridge.LegacyFirewallSourceRouteTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in org.eclipse.kura.management.bridge.LegacyFirewallSourceRouteTest
+[INFO] Running org.eclipse.kura.management.bridge.OrdinaryStartupCommandTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.264 s -- in org.eclipse.kura.management.bridge.OrdinaryStartupCommandTest
+[INFO] Running org.eclipse.kura.management.bridge.NmTemplateExportTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.025 s -- in org.eclipse.kura.management.bridge.NmTemplateExportTest
+[INFO] Running org.eclipse.kura.management.bridge.OriginalLayoutOracleBridgeTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in org.eclipse.kura.management.bridge.OriginalLayoutOracleBridgeTest
+[INFO] Running org.eclipse.kura.management.bridge.ConfigurationPatchTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.350 s -- in org.eclipse.kura.management.bridge.ConfigurationPatchTest
+[INFO] Running org.eclipse.kura.management.bridge.LegacyFirewallOriginTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in org.eclipse.kura.management.bridge.LegacyFirewallOriginTest
+[INFO] Running org.eclipse.kura.management.bridge.AgentPeerPolicyTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in org.eclipse.kura.management.bridge.AgentPeerPolicyTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 165, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.management.bridge ---
+[WARNING] Include-Resource: overriding OSGI-INF/management-bridge.xml=OSGI-INF/management-bridge.xml,OSGI-INF/network-status-recovery-health.xml=OSGI-INF/network-status-recovery-health.xml,OSGI-INF/nm-confirmed-configuration.xml=OSGI-INF/nm-confirmed-configuration.xml with /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.management.bridge/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.management.bridge/target/org.eclipse.kura.management.bridge-1.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.management.bridge/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] ----------< org.eclipse.kura:org.eclipse.kura.firewall.agent >----------
+[INFO] Building org.eclipse.kura.firewall.agent 1.0.0-SNAPSHOT           [3/14]
+[INFO]   from org.eclipse.kura.firewall.agent/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.firewall.agent ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.firewall.agent/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.firewall.agent/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.firewall.agent ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.firewall.agent/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 2 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.firewall.agent ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 4 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.firewall.agent ---
+[INFO] Copying 3 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.firewall.agent ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.firewall.agent/src/test/java/org/eclipse/kura/firewall/agent/AgentFirewallTest.java: /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.firewall.agent/src/test/java/org/eclipse/kura/firewall/agent/AgentFirewallTest.java uses unchecked or unsafe operations.
+[INFO] /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.firewall.agent/src/test/java/org/eclipse/kura/firewall/agent/AgentFirewallTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.firewall.agent ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.eclipse.kura.firewall.agent.AgentFirewallTest
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-native-handback-r137/maven/net/bytebuddy/byte-buddy-agent/1.18.10/byte-buddy-agent-1.18.10.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-06T08:38:58.211497Z main ERROR Log4j API could not find a logging provider.
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.644 s -- in org.eclipse.kura.firewall.agent.AgentFirewallTest
+[INFO] Running org.eclipse.kura.firewall.agent.ImportedCoreViewTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in org.eclipse.kura.firewall.agent.ImportedCoreViewTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.firewall.agent ---
+[WARNING] Include-Resource: overriding OSGI-INF/firewall-ipv6.xml=OSGI-INF/firewall-ipv6.xml,OSGI-INF/firewall.xml=OSGI-INF/firewall.xml with /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.firewall.agent/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.firewall.agent/target/org.eclipse.kura.firewall.agent-1.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.firewall.agent/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] --------< org.eclipse.kura:org.eclipse.kura.net.configuration >---------
+[INFO] Building org.eclipse.kura.net.configuration 3.0.0-SNAPSHOT        [4/14]
+[INFO]   from org.eclipse.kura.net.configuration/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.net.configuration ---
+[INFO] Executing tasks
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.net.configuration/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.net.configuration ---
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 2 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.net.configuration ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.net.configuration ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.net.configuration/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.net.configuration ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.net.configuration ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.eclipse.kura.net.configuration.NetworkConfigurationServiceCommonTest
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.054 s -- in org.eclipse.kura.net.configuration.NetworkConfigurationServiceCommonTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.net.configuration ---
+[WARNING] Include-Resource: overriding org/eclipse/kura/net/configuration/messages/NetworkConfigurationMessagesBundle.properties=src/main/resources/org/eclipse/kura/net/configuration/messages/NetworkConfigurationMessagesBundle.properties,org/eclipse/kura/net/configuration/messages/NetworkConfigurationMessagesBundle_zh_CN.properties=src/main/resources/org/eclipse/kura/net/configuration/messages/NetworkConfigurationMessagesBundle_zh_CN.properties,about.html=about.html,about_files/epl-v20.html=about_files/epl-v20.html with /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.net.configuration/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.net.configuration/target/org.eclipse.kura.net.configuration-3.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.net.configuration/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] -------------< org.eclipse.kura:org.eclipse.kura.core.net >-------------
+[INFO] Building org.eclipse.kura.core.net 3.0.0-SNAPSHOT                 [5/14]
+[INFO]   from org.eclipse.kura.core.net/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.core.net ---
+[INFO] Executing tasks
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.core.net/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.core.net ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.core.net/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 2 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.core.net ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 25 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.core.net ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.core.net/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.core.net ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 17 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.core.net/src/test/java/org/eclipse/kura/core/net/NetworkConfigurationTest.java: /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.core.net/src/test/java/org/eclipse/kura/core/net/NetworkConfigurationTest.java uses or overrides a deprecated API.
+[INFO] /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.core.net/src/test/java/org/eclipse/kura/core/net/NetworkConfigurationTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.core.net/src/test/java/org/eclipse/kura/core/net/NetworkConfigurationTest.java: /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.core.net/src/test/java/org/eclipse/kura/core/net/NetworkConfigurationTest.java uses unchecked or unsafe operations.
+[INFO] /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.core.net/src/test/java/org/eclipse/kura/core/net/NetworkConfigurationTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.core.net ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.eclipse.kura.net.dhcp.DhcpServerConfigIP4Test
+2026-12-06T08:38:59.553157Z main ERROR Log4j API could not find a logging provider.
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.095 s -- in org.eclipse.kura.net.dhcp.DhcpServerConfigIP4Test
+[INFO] Running org.eclipse.kura.core.net.EthernetInterfaceConfigImplTest
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+[INFO] Tests run: 24, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.023 s -- in org.eclipse.kura.core.net.EthernetInterfaceConfigImplTest
+[INFO] Running org.eclipse.kura.core.net.WifiInterfaceAddressConfigImplTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in org.eclipse.kura.core.net.WifiInterfaceAddressConfigImplTest
+[INFO] Running org.eclipse.kura.core.net.ModemConfigurationInterpreterTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in org.eclipse.kura.core.net.ModemConfigurationInterpreterTest
+[INFO] Running org.eclipse.kura.core.net.LoopbackInterfaceConfigImplTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in org.eclipse.kura.core.net.LoopbackInterfaceConfigImplTest
+[INFO] Running org.eclipse.kura.core.net.WifiInterfaceConfigImplTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in org.eclipse.kura.core.net.WifiInterfaceConfigImplTest
+[INFO] Running org.eclipse.kura.core.net.IpConfigurationInterpreterTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in org.eclipse.kura.core.net.IpConfigurationInterpreterTest
+[INFO] Running org.eclipse.kura.core.net.NetworkConfigurationTest
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-native-handback-r137/maven/net/bytebuddy/byte-buddy-agent/1.18.10/byte-buddy-agent-1.18.10.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[INFO] Tests run: 63, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.526 s -- in org.eclipse.kura.core.net.NetworkConfigurationTest
+[INFO] Running org.eclipse.kura.core.net.modem.ModemInterfaceConfigImplTest
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in org.eclipse.kura.core.net.modem.ModemInterfaceConfigImplTest
+[INFO] Running org.eclipse.kura.core.net.modem.ModemInterfaceAddressConfigImplTest
+[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in org.eclipse.kura.core.net.modem.ModemInterfaceAddressConfigImplTest
+[INFO] Running org.eclipse.kura.core.net.NetInterfaceAddressConfigImplTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in org.eclipse.kura.core.net.NetInterfaceAddressConfigImplTest
+[INFO] Running org.eclipse.kura.core.net.WifiAccessPointImplTest
+[INFO] Tests run: 34, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in org.eclipse.kura.core.net.WifiAccessPointImplTest
+[INFO] Running org.eclipse.kura.core.net.WifiConfigurationInterpreterTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in org.eclipse.kura.core.net.WifiConfigurationInterpreterTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 236, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.core.net ---
+[WARNING] Include-Resource: overriding about.html=about.html,about_files/epl-v20.html=about_files/epl-v20.html with /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.core.net/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.core.net/target/org.eclipse.kura.core.net-3.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.core.net/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] ------------< org.eclipse.kura:org.eclipse.kura.linux.net >-------------
+[INFO] Building org.eclipse.kura.linux.net 3.0.0-SNAPSHOT                [6/14]
+[INFO]   from org.eclipse.kura.linux.net/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.linux.net ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.linux.net/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.linux.net/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.linux.net ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.linux.net/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 4 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.linux.net ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 91 source files with javac [debug parameters release 21] to target/classes
+[INFO] /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.linux.net/src/main/java/org/eclipse/kura/linux/net/NetworkServiceImpl.java: Some input files use or override a deprecated API.
+[INFO] /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.linux.net/src/main/java/org/eclipse/kura/linux/net/NetworkServiceImpl.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.linux.net ---
+[INFO] Copying 3 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.linux.net ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 35 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.linux.net/src/test/java/org/eclipse/kura/internal/linux/net/firewall/FirewallProfileSelectionTest.java: /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.linux.net/src/test/java/org/eclipse/kura/internal/linux/net/firewall/FirewallProfileSelectionTest.java uses unchecked or unsafe operations.
+[INFO] /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.linux.net/src/test/java/org/eclipse/kura/internal/linux/net/firewall/FirewallProfileSelectionTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.linux.net ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.eclipse.kura.internal.linux.net.firewall.FirewallProfileSelectionTest
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-native-handback-r137/maven/net/bytebuddy/byte-buddy-agent/1.18.10/byte-buddy-agent-1.18.10.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.500 s -- in org.eclipse.kura.internal.linux.net.firewall.FirewallProfileSelectionTest
+[INFO] Running org.eclipse.kura.linux.net.util.LinuxNetworkUtilTest
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.643 s -- in org.eclipse.kura.linux.net.util.LinuxNetworkUtilTest
+[INFO] Running org.eclipse.kura.linux.net.util.DhcpLeaseToolTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.018 s -- in org.eclipse.kura.linux.net.util.DhcpLeaseToolTest
+[INFO] Running org.eclipse.kura.linux.net.util.ExtractWiFiCapabilitiesTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.018 s -- in org.eclipse.kura.linux.net.util.ExtractWiFiCapabilitiesTest
+[INFO] Running org.eclipse.kura.linux.net.util.IwCapabilityToolTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in org.eclipse.kura.linux.net.util.IwCapabilityToolTest
+[INFO] Running org.eclipse.kura.linux.net.util.ParseIwScanOutputTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.eclipse.kura.linux.net.util.ParseIwScanOutputTest
+[INFO] Running org.eclipse.kura.linux.net.util.CachedScanTest
+2026-12-06T08:39:02.546070Z main ERROR Log4j API could not find a logging provider.
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.023 s -- in org.eclipse.kura.linux.net.util.CachedScanTest
+[INFO] Running org.eclipse.kura.linux.net.util.IpAddrShowTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in org.eclipse.kura.linux.net.util.IpAddrShowTest
+[INFO] Running org.eclipse.kura.linux.net.ppp.PppLinuxTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.151 s -- in org.eclipse.kura.linux.net.ppp.PppLinuxTest
+[INFO] Running org.eclipse.kura.linux.net.dhcp.ManagedDhcpClientTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.132 s -- in org.eclipse.kura.linux.net.dhcp.ManagedDhcpClientTest
+[INFO] Running org.eclipse.kura.linux.net.dhcp.server.DnsmasqConfigConverterTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in org.eclipse.kura.linux.net.dhcp.server.DnsmasqConfigConverterTest
+[INFO] Running org.eclipse.kura.linux.net.dhcp.server.DnsmasqToolTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in org.eclipse.kura.linux.net.dhcp.server.DnsmasqToolTest
+[INFO] Running org.eclipse.kura.linux.net.dhcp.DhcpServerManagerTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.030 s -- in org.eclipse.kura.linux.net.dhcp.DhcpServerManagerTest
+[INFO] Running org.eclipse.kura.linux.net.NetworkServiceImplTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.527 s -- in org.eclipse.kura.linux.net.NetworkServiceImplTest
+[INFO] Running org.eclipse.kura.linux.net.LegacyNetworkServiceTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in org.eclipse.kura.linux.net.LegacyNetworkServiceTest
+[INFO] Running org.eclipse.kura.linux.net.iptables.FirewallOwnershipTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.075 s -- in org.eclipse.kura.linux.net.iptables.FirewallOwnershipTest
+[INFO] Running org.eclipse.kura.linux.net.iptables.ColdFloodingProtectionTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.019 s -- in org.eclipse.kura.linux.net.iptables.ColdFloodingProtectionTest
+[INFO] Running org.eclipse.kura.linux.net.iptables.NatPostroutingChainRuleTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in org.eclipse.kura.linux.net.iptables.NatPostroutingChainRuleTest
+[INFO] Running org.eclipse.kura.linux.net.iptables.AbstractLinuxFirewallTest
+[INFO] Tests run: 24, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.083 s -- in org.eclipse.kura.linux.net.iptables.AbstractLinuxFirewallTest
+[INFO] Running org.eclipse.kura.linux.net.iptables.LocalRuleTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.eclipse.kura.linux.net.iptables.LocalRuleTest
+[INFO] Running org.eclipse.kura.linux.net.iptables.FilterForwardChainRuleTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in org.eclipse.kura.linux.net.iptables.FilterForwardChainRuleTest
+[INFO] Running org.eclipse.kura.linux.net.iptables.LegacyFirewallModelSourceTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.019 s -- in org.eclipse.kura.linux.net.iptables.LegacyFirewallModelSourceTest
+[INFO] Running org.eclipse.kura.linux.net.iptables.InstalledFirewallRulesTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.018 s -- in org.eclipse.kura.linux.net.iptables.InstalledFirewallRulesTest
+[INFO] Running org.eclipse.kura.linux.net.iptables.IpTablesConfigTest
+iptables -P INPUT DROP
+iptables -P FORWARD DROP
+iptables -N input-kura -t filter
+iptables -N output-kura -t filter
+iptables -N forward-kura -t filter
+iptables -N forward-kura-pf -t filter
+iptables -N forward-kura-ipf -t filter
+iptables -N input-kura -t nat
+iptables -N output-kura -t nat
+iptables -N prerouting-kura -t nat
+iptables -N prerouting-kura-pf -t nat
+iptables -N postrouting-kura -t nat
+iptables -N postrouting-kura-pf -t nat
+iptables -N postrouting-kura-ipf -t nat
+iptables -N input-kura -t mangle
+iptables -N output-kura -t mangle
+iptables -N prerouting-kura -t mangle
+iptables -N postrouting-kura -t mangle
+iptables -C INPUT -j input-kura -t filter
+iptables -C OUTPUT -j output-kura -t filter
+iptables -C FORWARD -j forward-kura -t filter
+iptables -C forward-kura -j forward-kura-pf -t filter
+iptables -C forward-kura -j forward-kura-ipf -t filter
+iptables -C INPUT -j input-kura -t nat
+iptables -C OUTPUT -j output-kura -t nat
+iptables -C PREROUTING -j prerouting-kura -t nat
+iptables -C prerouting-kura -j prerouting-kura-pf -t nat
+iptables -C POSTROUTING -j postrouting-kura -t nat
+iptables -C postrouting-kura -j postrouting-kura-pf -t nat
+iptables -C postrouting-kura -j postrouting-kura-ipf -t nat
+iptables -C INPUT -j input-kura -t mangle
+iptables -C OUTPUT -j output-kura -t mangle
+iptables -C FORWARD -j forward-kura -t mangle
+iptables -C PREROUTING -j prerouting-kura -t mangle
+iptables -C POSTROUTING -j postrouting-kura -t mangle
+[INFO] Tests run: 40, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.143 s -- in org.eclipse.kura.linux.net.iptables.IpTablesConfigTest
+[INFO] Running org.eclipse.kura.linux.net.iptables.OriginalLayoutTemplateTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in org.eclipse.kura.linux.net.iptables.OriginalLayoutTemplateTest
+[INFO] Running org.eclipse.kura.linux.net.iptables.FirewallCommandFamilyTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in org.eclipse.kura.linux.net.iptables.FirewallCommandFamilyTest
+[INFO] Running org.eclipse.kura.linux.net.iptables.PreparedFirewallRulesTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.031 s -- in org.eclipse.kura.linux.net.iptables.PreparedFirewallRulesTest
+[INFO] Running org.eclipse.kura.linux.net.iptables.OriginalLayoutOracleTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in org.eclipse.kura.linux.net.iptables.OriginalLayoutOracleTest
+[INFO] Running org.eclipse.kura.linux.net.iptables.FirewallBlockAllPortsTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.eclipse.kura.linux.net.iptables.FirewallBlockAllPortsTest
+[INFO] Running org.eclipse.kura.linux.net.iptables.LinuxFirewallTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.380 s -- in org.eclipse.kura.linux.net.iptables.LinuxFirewallTest
+[INFO] Running org.eclipse.kura.linux.net.iptables.IptablesConfigIPv6Test
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.035 s -- in org.eclipse.kura.linux.net.iptables.IptablesConfigIPv6Test
+[INFO] Running org.eclipse.kura.linux.net.iptables.NatPreroutingChainRuleTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in org.eclipse.kura.linux.net.iptables.NatPreroutingChainRuleTest
+[INFO] Running org.eclipse.kura.linux.net.dns.LinuxDnsTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.019 s -- in org.eclipse.kura.linux.net.dns.LinuxDnsTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 201, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.linux.net ---
+[WARNING] Include-Resource: overriding OSGI-INF/firewallProfileSelection.xml=OSGI-INF/firewallProfileSelection.xml,OSGI-INF/network.xml=OSGI-INF/network.xml,about.html=about.html,about_files/epl-v20.html=about_files/epl-v20.html with /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.linux.net/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.linux.net/target/org.eclipse.kura.linux.net-3.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.linux.net/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] ------< org.eclipse.kura:org.eclipse.kura.linux.systemd.provider >------
+[INFO] Building org.eclipse.kura.linux.systemd.provider 3.0.0-SNAPSHOT   [7/14]
+[INFO]   from org.eclipse.kura.linux.systemd.provider/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.linux.systemd.provider ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.linux.systemd.provider/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.linux.systemd.provider/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.linux.systemd.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.linux.systemd.provider/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 3 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.linux.systemd.provider ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.linux.systemd.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.linux.systemd.provider/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.linux.systemd.provider ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.linux.systemd.provider ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.eclipse.kura.internal.linux.systemd.net.dns.BindRequestTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.045 s -- in org.eclipse.kura.internal.linux.systemd.net.dns.BindRequestTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.linux.systemd.provider ---
+[WARNING] Include-Resource: overriding OSGI-INF/dnsserver.xml=OSGI-INF/dnsserver.xml,about.html=about.html,about_files/epl-v20.html=about_files/epl-v20.html with /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.linux.systemd.provider/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.linux.systemd.provider/target/org.eclipse.kura.linux.systemd.provider-3.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.linux.systemd.provider/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] --------< org.eclipse.kura:org.eclipse.kura.net.admin.firewall >--------
+[INFO] Building org.eclipse.kura.net.admin.firewall 3.0.0-SNAPSHOT       [8/14]
+[INFO]   from org.eclipse.kura.net.admin.firewall/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.net.admin.firewall ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.net.admin.firewall/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.net.admin.firewall/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.net.admin.firewall ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.net.admin.firewall/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 4 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.net.admin.firewall ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 5 source files with javac [debug parameters release 21] to target/classes
+[INFO] /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.net.admin.firewall/src/main/java/org/eclipse/kura/net/admin/FirewallConfigurationServiceImpl.java: /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.net.admin.firewall/src/main/java/org/eclipse/kura/net/admin/FirewallConfigurationServiceImpl.java uses or overrides a deprecated API.
+[INFO] /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.net.admin.firewall/src/main/java/org/eclipse/kura/net/admin/FirewallConfigurationServiceImpl.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.net.admin.firewall ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.net.admin.firewall/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.net.admin.firewall ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 3 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.net.admin.firewall ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.eclipse.kura.net.admin.FirewallConfigurationServiceImplTest
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-native-handback-r137/maven/net/bytebuddy/byte-buddy-agent/1.18.10/byte-buddy-agent-1.18.10.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+2026-12-06T08:39:13.694148Z main ERROR Log4j API could not find a logging provider.
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.581 s -- in org.eclipse.kura.net.admin.FirewallConfigurationServiceImplTest
+[INFO] Running org.eclipse.kura.net.admin.FirewallFloodingProtectionTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in org.eclipse.kura.net.admin.FirewallFloodingProtectionTest
+[INFO] Running org.eclipse.kura.net.admin.FirewallAgentOwnershipTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.eclipse.kura.net.admin.FirewallAgentOwnershipTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.net.admin.firewall ---
+[WARNING] Include-Resource: overriding OSGI-INF/firewallConfigurationService.xml=OSGI-INF/firewallConfigurationService.xml,OSGI-INF/firewallConfigurationServiceIPv6.xml=OSGI-INF/firewallConfigurationServiceIPv6.xml,about.html=about.html,about_files/epl-v20.html=about_files/epl-v20.html with /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.net.admin.firewall/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.net.admin.firewall/target/org.eclipse.kura.net.admin.firewall-3.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.net.admin.firewall/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] ------< org.eclipse.kura:org.eclipse.kura.network.threat.manager >------
+[INFO] Building org.eclipse.kura.network.threat.manager 3.0.0-SNAPSHOT   [9/14]
+[INFO]   from org.eclipse.kura.network.threat.manager/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.network.threat.manager ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.network.threat.manager/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.network.threat.manager/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.network.threat.manager ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.network.threat.manager/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 3 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.network.threat.manager ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.network.threat.manager ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.network.threat.manager/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.network.threat.manager ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.network.threat.manager ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.eclipse.kura.network.threat.manager.FloodingProtectionConfiguratorTest
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-native-handback-r137/maven/net/bytebuddy/byte-buddy-agent/1.18.10/byte-buddy-agent-1.18.10.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.549 s -- in org.eclipse.kura.network.threat.manager.FloodingProtectionConfiguratorTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.network.threat.manager ---
+[WARNING] Include-Resource: overriding OSGI-INF/flooding_configuration_service.xml=OSGI-INF/flooding_configuration_service.xml,OSGI-INF/l10n/FloodingProtectionConfigurator_en.properties=OSGI-INF/l10n/FloodingProtectionConfigurator_en.properties,OSGI-INF/l10n/FloodingProtectionConfigurator_zh.properties=OSGI-INF/l10n/FloodingProtectionConfigurator_zh.properties with /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.network.threat.manager/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.network.threat.manager/target/org.eclipse.kura.network.threat.manager-3.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.network.threat.manager/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] ----------------< org.eclipse.kura:org.eclipse.kura.nm >----------------
+[INFO] Building org.eclipse.kura.nm 2.0.0-SNAPSHOT                      [10/14]
+[INFO]   from org.eclipse.kura.nm/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.nm ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.nm/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.nm/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- dependency:3.8.1:copy (copy-private-embedded-jars) @ org.eclipse.kura.nm ---
+[INFO] Configured Artifact: com.github.hypfvieh:dbus-java-core:5.2.0:jar
+[INFO] Configured Artifact: com.github.hypfvieh:dbus-java-transport-jnr-unixsocket:5.2.0:jar
+[INFO] Configured Artifact: com.github.jnr:jffi:1.3.15:jar
+[INFO] Configured Artifact: com.github.jnr:jffi:native:1.3.15:jar
+[INFO] Configured Artifact: com.github.jnr:jnr-a64asm:1.0.0:jar
+[INFO] Configured Artifact: com.github.jnr:jnr-constants:0.10.4:jar
+[INFO] Configured Artifact: com.github.jnr:jnr-enxio:0.32.20:jar
+[INFO] Configured Artifact: com.github.jnr:jnr-ffi:2.2.19:jar
+[INFO] Configured Artifact: com.github.jnr:jnr-posix:3.1.22:jar
+[INFO] Configured Artifact: com.github.jnr:jnr-unixsocket:0.38.24:jar
+[INFO] Configured Artifact: com.github.jnr:jnr-x86asm:1.0.2:jar
+[INFO] Configured Artifact: com.github.hypfvieh:dbus-java-core:5.2.0:jar
+[INFO] Configured Artifact: com.github.hypfvieh:dbus-java-transport-jnr-unixsocket:5.2.0:jar
+[INFO] Configured Artifact: com.github.jnr:jffi:1.3.15:jar
+[INFO] Configured Artifact: com.github.jnr:jffi:native:1.3.15:jar
+[INFO] Configured Artifact: com.github.jnr:jnr-a64asm:1.0.0:jar
+[INFO] Configured Artifact: com.github.jnr:jnr-constants:0.10.4:jar
+[INFO] Configured Artifact: com.github.jnr:jnr-enxio:0.32.20:jar
+[INFO] Configured Artifact: com.github.jnr:jnr-ffi:2.2.19:jar
+[INFO] Configured Artifact: com.github.jnr:jnr-posix:3.1.22:jar
+[INFO] Configured Artifact: com.github.jnr:jnr-unixsocket:0.38.24:jar
+[INFO] Configured Artifact: com.github.jnr:jnr-x86asm:1.0.2:jar
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.nm ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.nm/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 4 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.nm ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 165 source files with javac [debug parameters release 21] to target/classes
+[WARNING] /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.nm/src/main/java/org/eclipse/kura/nm/NetworkManagerWirelessScan.java:[103,40] getType() in org.freedesktop.dbus.exceptions.DBusExecutionException has been deprecated and marked for removal
+[WARNING] /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.nm/src/main/java/org/eclipse/kura/nm/NetworkManagerWirelessScan.java:[103,87] getType() in org.freedesktop.dbus.exceptions.DBusExecutionException has been deprecated and marked for removal
+[INFO] /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.nm/src/main/java/org/eclipse/kura/nm/position/MMLocationParser.java: /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.nm/src/main/java/org/eclipse/kura/nm/position/MMLocationParser.java uses unchecked or unsafe operations.
+[INFO] /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.nm/src/main/java/org/eclipse/kura/nm/position/MMLocationParser.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- bundle:6.0.0:manifest (generate-existing-condition-descriptor) @ org.eclipse.kura.nm ---
+[INFO] No MANIFEST.MF file found, generating manifest.
+[WARNING] Include-Resource: overriding OSGI-INF/networkConfigurationService.xml=OSGI-INF/networkConfigurationService.xml,OSGI-INF/networkStatusService.xml=OSGI-INF/networkStatusService.xml,about.html=about.html,about_files/epl-v20.html=about_files/epl-v20.html with /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.nm/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.nm/target/osgi/ds-generation/MANIFEST.MF
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.nm ---
+[INFO] Copying 2 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.nm ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 46 source files with javac [debug parameters release 21] to target/test-classes
+[WARNING] /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.nm/src/test/java/org/eclipse/kura/nm/NetworkManagerWirelessScanTest.java:[92,16] setType(java.lang.String) in org.freedesktop.dbus.exceptions.DBusExecutionException has been deprecated and marked for removal
+[WARNING] /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.nm/src/test/java/org/eclipse/kura/nm/NetworkPropertiesTest.java:[132,40] Float(double) in java.lang.Float has been deprecated and marked for removal
+[WARNING] /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.nm/src/test/java/org/eclipse/kura/nm/NetworkPropertiesTest.java:[257,40] Float(double) in java.lang.Float has been deprecated and marked for removal
+[INFO] /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.nm/src/test/java/org/eclipse/kura/nm/NMDbusConnectorTest.java: Some input files use unchecked or unsafe operations.
+[INFO] /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.nm/src/test/java/org/eclipse/kura/nm/NMDbusConnectorTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.nm ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.eclipse.kura.nm.NetworkOwnershipTest
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+2026-12-06T08:39:27.838367Z main ERROR Log4j API could not find a logging provider.
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 11.26 s -- in org.eclipse.kura.nm.NetworkOwnershipTest
+[INFO] Running org.eclipse.kura.nm.configuration.ConfirmedNetworkMetadataTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.644 s -- in org.eclipse.kura.nm.configuration.ConfirmedNetworkMetadataTest
+[INFO] Running org.eclipse.kura.nm.configuration.monitor.DhcpServerMonitorTest
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-native-handback-r137/maven/net/bytebuddy/byte-buddy-agent/1.18.10/byte-buddy-agent-1.18.10.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.485 s -- in org.eclipse.kura.nm.configuration.monitor.DhcpServerMonitorTest
+[INFO] Running org.eclipse.kura.nm.configuration.monitor.DnsServerMonitorTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.713 s -- in org.eclipse.kura.nm.configuration.monitor.DnsServerMonitorTest
+[INFO] Running org.eclipse.kura.nm.configuration.NMSettingsConverterTest
+[INFO] Tests run: 158, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.272 s -- in org.eclipse.kura.nm.configuration.NMSettingsConverterTest
+[INFO] Running org.eclipse.kura.nm.configuration.writer.DhcpServerConfigWriterTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in org.eclipse.kura.nm.configuration.writer.DhcpServerConfigWriterTest
+[INFO] Running org.eclipse.kura.nm.configuration.writer.FirewallAgentOwnershipTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in org.eclipse.kura.nm.configuration.writer.FirewallAgentOwnershipTest
+[INFO] Running org.eclipse.kura.nm.configuration.writer.FirewallNatConfigWriterTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.034 s -- in org.eclipse.kura.nm.configuration.writer.FirewallNatConfigWriterTest
+[INFO] Running org.eclipse.kura.nm.configuration.StoredPasswordContractTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.686 s -- in org.eclipse.kura.nm.configuration.StoredPasswordContractTest
+[INFO] Running org.eclipse.kura.nm.configuration.NMConfigurationServiceImplTest
+[INFO] Tests run: 26, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.190 s -- in org.eclipse.kura.nm.configuration.NMConfigurationServiceImplTest
+[INFO] Running org.eclipse.kura.nm.ModemOperationStoreTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.071 s -- in org.eclipse.kura.nm.ModemOperationStoreTest
+[INFO] Running org.eclipse.kura.nm.ModemTaskManagerTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.062 s -- in org.eclipse.kura.nm.ModemTaskManagerTest
+[INFO] Running org.eclipse.kura.nm.NetworkManagerWirelessScanTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.030 s -- in org.eclipse.kura.nm.NetworkManagerWirelessScanTest
+[INFO] Running org.eclipse.kura.nm.position.MMPositionProviderTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.050 s -- in org.eclipse.kura.nm.position.MMPositionProviderTest
+[INFO] Running org.eclipse.kura.nm.ModemTaskSchedulerTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in org.eclipse.kura.nm.ModemTaskSchedulerTest
+[INFO] Running org.eclipse.kura.nm.enums.NMDeviceTypeTest
+[INFO] Tests run: 82, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in org.eclipse.kura.nm.enums.NMDeviceTypeTest
+[INFO] Running org.eclipse.kura.nm.enums.MMModemPowerStateTest
+[INFO] Running org.eclipse.kura.nm.enums.MMModemPowerStateTest$MMModemPowerStateToUInt32Test
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in org.eclipse.kura.nm.enums.MMModemPowerStateTest$MMModemPowerStateToUInt32Test
+[INFO] Running org.eclipse.kura.nm.enums.MMModemPowerStateTest$MMModemPowerStateToModemPowerStateTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.eclipse.kura.nm.enums.MMModemPowerStateTest$MMModemPowerStateToModemPowerStateTest
+[INFO] Running org.eclipse.kura.nm.enums.MMModemPowerStateTest$MMModemPowerStateToMMModemPowerStateTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in org.eclipse.kura.nm.enums.MMModemPowerStateTest$MMModemPowerStateToMMModemPowerStateTest
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in org.eclipse.kura.nm.enums.MMModemPowerStateTest
+[INFO] Running org.eclipse.kura.nm.enums.NMDeviceStateTest
+[INFO] Tests run: 41, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in org.eclipse.kura.nm.enums.NMDeviceStateTest
+[INFO] Running org.eclipse.kura.nm.enums.MMSimESimStatusTest
+[INFO] Running org.eclipse.kura.nm.enums.MMSimESimStatusTest$MMSimEsimStatusToUInt32Test
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.eclipse.kura.nm.enums.MMSimESimStatusTest$MMSimEsimStatusToUInt32Test
+[INFO] Running org.eclipse.kura.nm.enums.MMSimESimStatusTest$MMSimEsimStatusToESimStatusTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.eclipse.kura.nm.enums.MMSimESimStatusTest$MMSimEsimStatusToESimStatusTest
+[INFO] Running org.eclipse.kura.nm.enums.MMSimESimStatusTest$MMSimEsimStatusToMMSimEsimStatusTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in org.eclipse.kura.nm.enums.MMSimESimStatusTest$MMSimEsimStatusToMMSimEsimStatusTest
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in org.eclipse.kura.nm.enums.MMSimESimStatusTest
+[INFO] Running org.eclipse.kura.nm.enums.NM80211ApFlagsTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in org.eclipse.kura.nm.enums.NM80211ApFlagsTest
+[INFO] Running org.eclipse.kura.nm.enums.MMModemCapabilityTest
+[INFO] Running org.eclipse.kura.nm.enums.MMModemCapabilityTest$MMModemCapabilityToUInt32Test
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in org.eclipse.kura.nm.enums.MMModemCapabilityTest$MMModemCapabilityToUInt32Test
+[INFO] Running org.eclipse.kura.nm.enums.MMModemCapabilityTest$MMModemCapabilityToModemCapabilitiesFromBitMaskTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in org.eclipse.kura.nm.enums.MMModemCapabilityTest$MMModemCapabilityToModemCapabilitiesFromBitMaskTest
+[INFO] Running org.eclipse.kura.nm.enums.MMModemCapabilityTest$MMModemCapabilityToModemCapabilityTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in org.eclipse.kura.nm.enums.MMModemCapabilityTest$MMModemCapabilityToModemCapabilityTest
+[INFO] Running org.eclipse.kura.nm.enums.MMModemCapabilityTest$MMModemCapabilityToMMModemCapabilityTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in org.eclipse.kura.nm.enums.MMModemCapabilityTest$MMModemCapabilityToMMModemCapabilityTest
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in org.eclipse.kura.nm.enums.MMModemCapabilityTest
+[INFO] Running org.eclipse.kura.nm.enums.MMModemPortTest
+[INFO] Running org.eclipse.kura.nm.enums.MMModemPortTest$MMModemPortTypeToUInt32Test
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in org.eclipse.kura.nm.enums.MMModemPortTest$MMModemPortTypeToUInt32Test
+[INFO] Running org.eclipse.kura.nm.enums.MMModemPortTest$MMBearerIpFamilyToModemPortTypeTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in org.eclipse.kura.nm.enums.MMModemPortTest$MMBearerIpFamilyToModemPortTypeTest
+[INFO] Running org.eclipse.kura.nm.enums.MMModemPortTest$MMModemPortTypeToMMModemPortTypeTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in org.eclipse.kura.nm.enums.MMModemPortTest$MMModemPortTypeToMMModemPortTypeTest
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in org.eclipse.kura.nm.enums.MMModemPortTest
+[INFO] Running org.eclipse.kura.nm.enums.MMModemAccessTechnologyTest
+[INFO] Running org.eclipse.kura.nm.enums.MMModemAccessTechnologyTest$MMModemAccessTechnologyToUInt32Test
+[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in org.eclipse.kura.nm.enums.MMModemAccessTechnologyTest$MMModemAccessTechnologyToUInt32Test
+[INFO] Running org.eclipse.kura.nm.enums.MMModemAccessTechnologyTest$MMModemAccessTechnologyToAccessTechnologyFromBitMaskTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in org.eclipse.kura.nm.enums.MMModemAccessTechnologyTest$MMModemAccessTechnologyToAccessTechnologyFromBitMaskTest
+[INFO] Running org.eclipse.kura.nm.enums.MMModemAccessTechnologyTest$MMModemAccessTechnologyToAccessTechnologyTest
+[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in org.eclipse.kura.nm.enums.MMModemAccessTechnologyTest$MMModemAccessTechnologyToAccessTechnologyTest
+[INFO] Running org.eclipse.kura.nm.enums.MMModemAccessTechnologyTest$MMModemAccessTechnologyToMMModemAccessTechnologyTest
+[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in org.eclipse.kura.nm.enums.MMModemAccessTechnologyTest$MMModemAccessTechnologyToMMModemAccessTechnologyTest
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.024 s -- in org.eclipse.kura.nm.enums.MMModemAccessTechnologyTest
+[INFO] Running org.eclipse.kura.nm.enums.MMModemBandTest
+[INFO] Running org.eclipse.kura.nm.enums.MMModemBandTest$MMModemBandToUInt32Test
+[INFO] Tests run: 123, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.030 s -- in org.eclipse.kura.nm.enums.MMModemBandTest$MMModemBandToUInt32Test
+[INFO] Running org.eclipse.kura.nm.enums.MMModemBandTest$MMModemBandTestToModemBandTestTest
+[INFO] Tests run: 123, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.028 s -- in org.eclipse.kura.nm.enums.MMModemBandTest$MMModemBandTestToModemBandTestTest
+[INFO] Running org.eclipse.kura.nm.enums.MMModemBandTest$MMModemBandTestToMMModemBandTestTest
+[INFO] Tests run: 123, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.024 s -- in org.eclipse.kura.nm.enums.MMModemBandTest$MMModemBandTestToMMModemBandTestTest
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.082 s -- in org.eclipse.kura.nm.enums.MMModemBandTest
+[INFO] Running org.eclipse.kura.nm.enums.MMModem3gppRegistrationStateTest
+[INFO] Running org.eclipse.kura.nm.enums.MMModem3gppRegistrationStateTest$MMModem3gppRegistrationStateToUInt32Test
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in org.eclipse.kura.nm.enums.MMModem3gppRegistrationStateTest$MMModem3gppRegistrationStateToUInt32Test
+[INFO] Running org.eclipse.kura.nm.enums.MMModem3gppRegistrationStateTest$MMModem3gppRegistrationStatetoRegistrationStatusTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.eclipse.kura.nm.enums.MMModem3gppRegistrationStateTest$MMModem3gppRegistrationStatetoRegistrationStatusTest
+[INFO] Running org.eclipse.kura.nm.enums.MMModem3gppRegistrationStateTest$MMModem3gppRegistrationStatetoMMModem3gppRegistrationStateTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.eclipse.kura.nm.enums.MMModem3gppRegistrationStateTest$MMModem3gppRegistrationStatetoMMModem3gppRegistrationStateTest
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in org.eclipse.kura.nm.enums.MMModem3gppRegistrationStateTest
+[INFO] Running org.eclipse.kura.nm.enums.MMSimTypeTest
+[INFO] Running org.eclipse.kura.nm.enums.MMSimTypeTest$MMSimTypeToUInt32Test
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in org.eclipse.kura.nm.enums.MMSimTypeTest$MMSimTypeToUInt32Test
+[INFO] Running org.eclipse.kura.nm.enums.MMSimTypeTest$MMSimTypeToSimTypeTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.eclipse.kura.nm.enums.MMSimTypeTest$MMSimTypeToSimTypeTest
+[INFO] Running org.eclipse.kura.nm.enums.MMSimTypeTest$MMSimTypeToMMSimTypeTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.eclipse.kura.nm.enums.MMSimTypeTest$MMSimTypeToMMSimTypeTest
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in org.eclipse.kura.nm.enums.MMSimTypeTest
+[INFO] Running org.eclipse.kura.nm.enums.NM80211ModeTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in org.eclipse.kura.nm.enums.NM80211ModeTest
+[INFO] Running org.eclipse.kura.nm.enums.NMDeviceWifiCapabilitiesTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.eclipse.kura.nm.enums.NMDeviceWifiCapabilitiesTest
+[INFO] Running org.eclipse.kura.nm.enums.MMBearerIpFamilyTest
+[INFO] Running org.eclipse.kura.nm.enums.MMBearerIpFamilyTest$MMBearerIpFamilyToUInt32Test
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in org.eclipse.kura.nm.enums.MMBearerIpFamilyTest$MMBearerIpFamilyToUInt32Test
+[INFO] Running org.eclipse.kura.nm.enums.MMBearerIpFamilyTest$MMBearerIpFamilyToBearerIpTypeFromBitMaskTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.eclipse.kura.nm.enums.MMBearerIpFamilyTest$MMBearerIpFamilyToBearerIpTypeFromBitMaskTest
+[INFO] Running org.eclipse.kura.nm.enums.MMBearerIpFamilyTest$MMBearerIpFamilyToBearerIpTypeTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.eclipse.kura.nm.enums.MMBearerIpFamilyTest$MMBearerIpFamilyToBearerIpTypeTest
+[INFO] Running org.eclipse.kura.nm.enums.MMBearerIpFamilyTest$MMBearerIpFamilyToMMBearerIpFamilyTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.eclipse.kura.nm.enums.MMBearerIpFamilyTest$MMBearerIpFamilyToMMBearerIpFamilyTest
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in org.eclipse.kura.nm.enums.MMBearerIpFamilyTest
+[INFO] Running org.eclipse.kura.nm.enums.NM80211ApSecurityFlagsTest
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in org.eclipse.kura.nm.enums.NM80211ApSecurityFlagsTest
+[INFO] Running org.eclipse.kura.nm.enums.NMDeviceStateReasonTest
+[INFO] Running org.eclipse.kura.nm.enums.NMDeviceStateReasonTest$fromUInt32Test
+[INFO] Tests run: 69, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in org.eclipse.kura.nm.enums.NMDeviceStateReasonTest$fromUInt32Test
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in org.eclipse.kura.nm.enums.NMDeviceStateReasonTest
+[INFO] Running org.eclipse.kura.nm.enums.MMModemModeTest
+[INFO] Running org.eclipse.kura.nm.enums.MMModemModeTest$MMModemModeToUInt32Test
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.eclipse.kura.nm.enums.MMModemModeTest$MMModemModeToUInt32Test
+[INFO] Running org.eclipse.kura.nm.enums.MMModemModeTest$MMModemModeToModemModeFromBitMaskTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.eclipse.kura.nm.enums.MMModemModeTest$MMModemModeToModemModeFromBitMaskTest
+[INFO] Running org.eclipse.kura.nm.enums.MMModemModeTest$MMModemModeToModemModeTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in org.eclipse.kura.nm.enums.MMModemModeTest$MMModemModeToModemModeTest
+[INFO] Running org.eclipse.kura.nm.enums.MMModemModeTest$MMModemModeToMMModemModeTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in org.eclipse.kura.nm.enums.MMModemModeTest$MMModemModeToMMModemModeTest
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in org.eclipse.kura.nm.enums.MMModemModeTest
+[INFO] Running org.eclipse.kura.nm.enums.MMModemLocationSourceTest
+[INFO] Running org.eclipse.kura.nm.enums.MMModemLocationSourceTest$MMModemLocationSourceToUInt32Test
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.eclipse.kura.nm.enums.MMModemLocationSourceTest$MMModemLocationSourceToUInt32Test
+[INFO] Running org.eclipse.kura.nm.enums.MMModemLocationSourceTest$MMModemLocationSourceToBitMaskFromMMModemLocationSourceTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in org.eclipse.kura.nm.enums.MMModemLocationSourceTest$MMModemLocationSourceToBitMaskFromMMModemLocationSourceTest
+[INFO] Running org.eclipse.kura.nm.enums.MMModemLocationSourceTest$MMModemLocationSourceToMMModemLocationSourceFromBitMaskTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.eclipse.kura.nm.enums.MMModemLocationSourceTest$MMModemLocationSourceToMMModemLocationSourceFromBitMaskTest
+[INFO] Running org.eclipse.kura.nm.enums.MMModemLocationSourceTest$MMModemLocationSourceToMMModemLocationSourceTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.eclipse.kura.nm.enums.MMModemLocationSourceTest$MMModemLocationSourceToMMModemLocationSourceTest
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in org.eclipse.kura.nm.enums.MMModemLocationSourceTest
+[INFO] Running org.eclipse.kura.nm.status.NMStatusServiceImplTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in org.eclipse.kura.nm.status.NMStatusServiceImplTest
+[INFO] Running org.eclipse.kura.nm.status.NMStatusConverterTest
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.027 s -- in org.eclipse.kura.nm.status.NMStatusConverterTest
+[INFO] Running org.eclipse.kura.nm.status.NMStatusConverterSignalConverterTest
+[INFO] Tests run: 202, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.027 s -- in org.eclipse.kura.nm.status.NMStatusConverterSignalConverterTest
+[INFO] Running org.eclipse.kura.nm.DelegatedIpv6NetworksTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.eclipse.kura.nm.DelegatedIpv6NetworksTest
+[INFO] Running org.eclipse.kura.nm.NetworkPropertiesTest
+[INFO] Tests run: 41, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in org.eclipse.kura.nm.NetworkPropertiesTest
+[INFO] Running org.eclipse.kura.nm.KuraWifiSecurityTypeTest
+[INFO] Running org.eclipse.kura.nm.KuraWifiSecurityTypeTest$KuraWifiSecurityTypeFromStringTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.eclipse.kura.nm.KuraWifiSecurityTypeTest$KuraWifiSecurityTypeFromStringTest
+[INFO] Running org.eclipse.kura.nm.KuraWifiSecurityTypeTest$KuraWifiSecurityTypeFromStringTestErrors
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in org.eclipse.kura.nm.KuraWifiSecurityTypeTest$KuraWifiSecurityTypeFromStringTestErrors
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in org.eclipse.kura.nm.KuraWifiSecurityTypeTest
+[INFO] Running org.eclipse.kura.nm.WpaSupplicantDbusWrapperTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.057 s -- in org.eclipse.kura.nm.WpaSupplicantDbusWrapperTest
+[INFO] Running org.eclipse.kura.nm.SemanticVersionTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in org.eclipse.kura.nm.SemanticVersionTest
+[INFO] Running org.eclipse.kura.nm.KuraInterfaceStatusTest
+[INFO] Tests run: 29, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in org.eclipse.kura.nm.KuraInterfaceStatusTest
+[INFO] Running org.eclipse.kura.nm.signal.handlers.WpaScanDoneHandlerTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in org.eclipse.kura.nm.signal.handlers.WpaScanDoneHandlerTest
+[INFO] Running org.eclipse.kura.nm.signal.handlers.NMModemTaskHandlerTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in org.eclipse.kura.nm.signal.handlers.NMModemTaskHandlerTest
+[INFO] Running org.eclipse.kura.nm.NMDbusConnectorTest
+[INFO] Tests run: 55, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.309 s -- in org.eclipse.kura.nm.NMDbusConnectorTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1537, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- antrun:3.1.0:run (copy-generated-condition-descriptor) @ org.eclipse.kura.nm ---
+[INFO] Executing tasks
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.nm/target/classes/OSGI-INF
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.nm ---
+[WARNING] Include-Resource: overriding OSGI-INF/networkConfigurationService.xml=OSGI-INF/networkConfigurationService.xml,OSGI-INF/networkStatusService.xml=OSGI-INF/networkStatusService.xml,about.html=about.html,about_files/epl-v20.html=about_files/epl-v20.html with /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.nm/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.nm/target/org.eclipse.kura.nm-2.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.nm/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] --< org.eclipse.kura:org.eclipse.kura.rest.network.configuration.provider >--
+[INFO] Building org.eclipse.kura.rest.network.configuration.provider 3.0.0-SNAPSHOT [11/14]
+[INFO]   from org.eclipse.kura.rest.network.configuration.provider/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.rest.network.configuration.provider ---
+[INFO] Executing tasks
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.rest.network.configuration.provider/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.rest.network.configuration.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.rest.network.configuration.provider/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 4 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.rest.network.configuration.provider ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.rest.network.configuration.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.rest.network.configuration.provider/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.rest.network.configuration.provider ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 5 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.rest.network.configuration.provider/src/test/java/org/eclipse/kura/rest/network/configuration/provider/test/NetworkTransactionRestServiceTest.java: /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.rest.network.configuration.provider/src/test/java/org/eclipse/kura/rest/network/configuration/provider/test/NetworkTransactionRestServiceTest.java uses unchecked or unsafe operations.
+[INFO] /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.rest.network.configuration.provider/src/test/java/org/eclipse/kura/rest/network/configuration/provider/test/NetworkTransactionRestServiceTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.rest.network.configuration.provider ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.eclipse.kura.rest.network.configuration.provider.test.NetworkTransactionRestServiceTest
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-native-handback-r137/maven/net/bytebuddy/byte-buddy-agent/1.18.10/byte-buddy-agent-1.18.10.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.533 s -- in org.eclipse.kura.rest.network.configuration.provider.test.NetworkTransactionRestServiceTest
+[INFO] Running org.eclipse.kura.rest.network.configuration.provider.test.NetworkConfigurationRestServiceTest
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+2026-12-06T08:39:52.766719Z main ERROR Log4j API could not find a logging provider.
+ERROR FirewallConfiguration Failed to parse Open Port Entry
+ java.net.UnknownHostException: Invalid IP address: 999.0.0.0
+	at org.eclipse.kura.net.IPAddress.parseHostAddress(IPAddress.java:87)
+	at org.eclipse.kura.net.firewall.FirewallConfiguration.convertNetworkPairIPv4(FirewallConfiguration.java:256)
+	at org.eclipse.kura.net.firewall.FirewallConfiguration.buildOpenPortConfigIP(FirewallConfiguration.java:231)
+	at org.eclipse.kura.net.firewall.FirewallConfiguration.parseOpenPortRule(FirewallConfiguration.java:183)
+	at java.base/java.util.Arrays$ArrayList.forEach(Arrays.java:4305)
+	at org.eclipse.kura.net.firewall.FirewallConfiguration.parseOpenPortRules(FirewallConfiguration.java:174)
+	at org.eclipse.kura.net.firewall.FirewallConfiguration.<init>(FirewallConfiguration.java:57)
+	at org.eclipse.kura.internal.rest.network.configuration.NetworkConfigurationRestService.rowsParseLosslessly(NetworkConfigurationRestService.java:365)
+	at org.eclipse.kura.internal.rest.network.configuration.NetworkConfigurationRestService.validateFirewallRules(NetworkConfigurationRestService.java:233)
+	at java.base/java.util.LinkedHashMap.forEach(LinkedHashMap.java:986)
+	at org.eclipse.kura.internal.rest.network.configuration.NetworkConfigurationRestService.updateNetworkComponentConfigurations(NetworkConfigurationRestService.java:197)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.eclipse.kura.request.handler.jaxrs.JaxRsRequestHandlerProxy.invoke(JaxRsRequestHandlerProxy.java:213)
+	at org.eclipse.kura.request.handler.jaxrs.JaxRsRequestHandlerProxy.dispatch(JaxRsRequestHandlerProxy.java:202)
+	at org.eclipse.kura.request.handler.jaxrs.JaxRsRequestHandlerProxy.doPut(JaxRsRequestHandlerProxy.java:80)
+	at org.eclipse.kura.rest.network.configuration.provider.test.NetworkConfigurationRestServiceTest.performRequest(NetworkConfigurationRestServiceTest.java:610)
+	at org.eclipse.kura.rest.network.configuration.provider.test.NetworkConfigurationRestServiceTest.whenRequestIsPerformed(NetworkConfigurationRestServiceTest.java:593)
+	at org.eclipse.kura.rest.network.configuration.provider.test.NetworkConfigurationRestServiceTest.rejectsOpenPortAndPortForwardingRowsTheLegacyParserWouldDrop(NetworkConfigurationRestServiceTest.java:292)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:786)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:514)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:161)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:152)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestTemplateMethod(TimeoutExtension.java:99)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:112)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:94)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:87)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$4(TestMethodTestDescriptor.java:221)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:217)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:159)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:157)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask$DefaultDynamicTestExecutor.execute(NodeTestTask.java:232)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask$DefaultDynamicTestExecutor.execute(NodeTestTask.java:210)
+	at org.junit.jupiter.engine.descriptor.TemplateExecutor.execute(TemplateExecutor.java:98)
+	at org.junit.jupiter.engine.descriptor.TemplateExecutor.lambda$executeForProvider$0(TemplateExecutor.java:61)
+	at java.base/java.util.Optional.ifPresent(Optional.java:178)
+	at org.junit.jupiter.engine.descriptor.TemplateExecutor.lambda$executeForProvider$1(TemplateExecutor.java:61)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:1024)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at java.base/java.util.stream.ReferencePipeline$7$1.accept(ReferencePipeline.java:276)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at java.base/java.util.stream.ReferencePipeline$7$1.accept(ReferencePipeline.java:276)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at org.junit.jupiter.engine.descriptor.TemplateExecutor.executeForProvider(TemplateExecutor.java:59)
+	at org.junit.jupiter.engine.descriptor.TemplateExecutor.execute(TemplateExecutor.java:48)
+	at org.junit.jupiter.engine.descriptor.TestTemplateTestDescriptor.execute(TestTemplateTestDescriptor.java:112)
+	at org.junit.jupiter.engine.descriptor.TestTemplateTestDescriptor.execute(TestTemplateTestDescriptor.java:40)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:157)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:161)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:161)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:230)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:204)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:172)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:101)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:64)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:150)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:63)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:109)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:91)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$1(InterceptingLauncher.java:39)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:38)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithoutCancellationToken(LauncherAdapter.java:60)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:52)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:283)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:253)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:221)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:394)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:181)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:530)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:518)
+ERROR FirewallConfiguration Failed to parse Port Forward Entry
+ java.net.UnknownHostException: Invalid IP address: not-an-address
+	at org.eclipse.kura.net.IPAddress.parseHostAddress(IPAddress.java:87)
+	at org.eclipse.kura.net.firewall.FirewallConfiguration.buildPortForwardConfigIP(FirewallConfiguration.java:137)
+	at org.eclipse.kura.net.firewall.FirewallConfiguration.parsePortForwardingRule(FirewallConfiguration.java:120)
+	at java.base/java.util.Arrays$ArrayList.forEach(Arrays.java:4305)
+	at org.eclipse.kura.net.firewall.FirewallConfiguration.parsePortForwardingRules(FirewallConfiguration.java:111)
+	at org.eclipse.kura.net.firewall.FirewallConfiguration.<init>(FirewallConfiguration.java:58)
+	at org.eclipse.kura.internal.rest.network.configuration.NetworkConfigurationRestService.rowsParseLosslessly(NetworkConfigurationRestService.java:365)
+	at org.eclipse.kura.internal.rest.network.configuration.NetworkConfigurationRestService.validateFirewallRules(NetworkConfigurationRestService.java:233)
+	at java.base/java.util.LinkedHashMap.forEach(LinkedHashMap.java:986)
+	at org.eclipse.kura.internal.rest.network.configuration.NetworkConfigurationRestService.updateNetworkComponentConfigurations(NetworkConfigurationRestService.java:197)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.eclipse.kura.request.handler.jaxrs.JaxRsRequestHandlerProxy.invoke(JaxRsRequestHandlerProxy.java:213)
+	at org.eclipse.kura.request.handler.jaxrs.JaxRsRequestHandlerProxy.dispatch(JaxRsRequestHandlerProxy.java:202)
+	at org.eclipse.kura.request.handler.jaxrs.JaxRsRequestHandlerProxy.doPut(JaxRsRequestHandlerProxy.java:80)
+	at org.eclipse.kura.rest.network.configuration.provider.test.NetworkConfigurationRestServiceTest.performRequest(NetworkConfigurationRestServiceTest.java:610)
+	at org.eclipse.kura.rest.network.configuration.provider.test.NetworkConfigurationRestServiceTest.whenRequestIsPerformed(NetworkConfigurationRestServiceTest.java:593)
+	at org.eclipse.kura.rest.network.configuration.provider.test.NetworkConfigurationRestServiceTest.rejectsOpenPortAndPortForwardingRowsTheLegacyParserWouldDrop(NetworkConfigurationRestServiceTest.java:292)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:786)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:514)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:161)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:152)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestTemplateMethod(TimeoutExtension.java:99)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:112)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:94)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:87)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$4(TestMethodTestDescriptor.java:221)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:217)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:159)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:157)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask$DefaultDynamicTestExecutor.execute(NodeTestTask.java:232)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask$DefaultDynamicTestExecutor.execute(NodeTestTask.java:210)
+	at org.junit.jupiter.engine.descriptor.TemplateExecutor.execute(TemplateExecutor.java:98)
+	at org.junit.jupiter.engine.descriptor.TemplateExecutor.lambda$executeForProvider$0(TemplateExecutor.java:61)
+	at java.base/java.util.Optional.ifPresent(Optional.java:178)
+	at org.junit.jupiter.engine.descriptor.TemplateExecutor.lambda$executeForProvider$1(TemplateExecutor.java:61)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:1024)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at java.base/java.util.stream.ReferencePipeline$7$1.accept(ReferencePipeline.java:276)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at java.base/java.util.stream.ReferencePipeline$7$1.accept(ReferencePipeline.java:276)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at org.junit.jupiter.engine.descriptor.TemplateExecutor.executeForProvider(TemplateExecutor.java:59)
+	at org.junit.jupiter.engine.descriptor.TemplateExecutor.execute(TemplateExecutor.java:48)
+	at org.junit.jupiter.engine.descriptor.TestTemplateTestDescriptor.execute(TestTemplateTestDescriptor.java:112)
+	at org.junit.jupiter.engine.descriptor.TestTemplateTestDescriptor.execute(TestTemplateTestDescriptor.java:40)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:157)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:161)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:161)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:230)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:204)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:172)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:101)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:64)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:150)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:63)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:109)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:91)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$1(InterceptingLauncher.java:39)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:38)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithoutCancellationToken(LauncherAdapter.java:60)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:52)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:283)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:253)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:221)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:394)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:181)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:530)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:518)
+ERROR FirewallConfiguration Failed to parse Open Port Entry
+ java.net.UnknownHostException: Invalid IP address: 999.0.0.0
+	at org.eclipse.kura.net.IPAddress.parseHostAddress(IPAddress.java:87)
+	at org.eclipse.kura.core.net.FirewallConfigurationIPv6.convertNetworkPairIPv6(FirewallConfigurationIPv6.java:155)
+	at org.eclipse.kura.core.net.FirewallConfigurationIPv6.buildOpenPortConfigIP(FirewallConfigurationIPv6.java:101)
+	at org.eclipse.kura.net.firewall.FirewallConfiguration.parseOpenPortRule(FirewallConfiguration.java:183)
+	at java.base/java.util.Arrays$ArrayList.forEach(Arrays.java:4305)
+	at org.eclipse.kura.net.firewall.FirewallConfiguration.parseOpenPortRules(FirewallConfiguration.java:174)
+	at org.eclipse.kura.net.firewall.FirewallConfiguration.<init>(FirewallConfiguration.java:57)
+	at org.eclipse.kura.core.net.FirewallConfigurationIPv6.<init>(FirewallConfigurationIPv6.java:41)
+	at org.eclipse.kura.internal.rest.network.configuration.NetworkConfigurationRestService.rowsParseLosslessly(NetworkConfigurationRestService.java:364)
+	at org.eclipse.kura.internal.rest.network.configuration.NetworkConfigurationRestService.validateFirewallRules(NetworkConfigurationRestService.java:233)
+	at java.base/java.util.LinkedHashMap.forEach(LinkedHashMap.java:986)
+	at org.eclipse.kura.internal.rest.network.configuration.NetworkConfigurationRestService.updateNetworkComponentConfigurations(NetworkConfigurationRestService.java:197)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.eclipse.kura.request.handler.jaxrs.JaxRsRequestHandlerProxy.invoke(JaxRsRequestHandlerProxy.java:213)
+	at org.eclipse.kura.request.handler.jaxrs.JaxRsRequestHandlerProxy.dispatch(JaxRsRequestHandlerProxy.java:202)
+	at org.eclipse.kura.request.handler.jaxrs.JaxRsRequestHandlerProxy.doPut(JaxRsRequestHandlerProxy.java:80)
+	at org.eclipse.kura.rest.network.configuration.provider.test.NetworkConfigurationRestServiceTest.performRequest(NetworkConfigurationRestServiceTest.java:610)
+	at org.eclipse.kura.rest.network.configuration.provider.test.NetworkConfigurationRestServiceTest.whenRequestIsPerformed(NetworkConfigurationRestServiceTest.java:593)
+	at org.eclipse.kura.rest.network.configuration.provider.test.NetworkConfigurationRestServiceTest.rejectsOpenPortAndPortForwardingRowsTheLegacyParserWouldDrop(NetworkConfigurationRestServiceTest.java:292)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:786)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:514)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:161)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:152)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestTemplateMethod(TimeoutExtension.java:99)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:112)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:94)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:87)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$4(TestMethodTestDescriptor.java:221)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:217)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:159)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:157)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask$DefaultDynamicTestExecutor.execute(NodeTestTask.java:232)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask$DefaultDynamicTestExecutor.execute(NodeTestTask.java:210)
+	at org.junit.jupiter.engine.descriptor.TemplateExecutor.execute(TemplateExecutor.java:98)
+	at org.junit.jupiter.engine.descriptor.TemplateExecutor.lambda$executeForProvider$0(TemplateExecutor.java:61)
+	at java.base/java.util.Optional.ifPresent(Optional.java:178)
+	at org.junit.jupiter.engine.descriptor.TemplateExecutor.lambda$executeForProvider$1(TemplateExecutor.java:61)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:1024)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at java.base/java.util.stream.ReferencePipeline$7$1.accept(ReferencePipeline.java:276)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at java.base/java.util.stream.ReferencePipeline$7$1.accept(ReferencePipeline.java:276)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at org.junit.jupiter.engine.descriptor.TemplateExecutor.executeForProvider(TemplateExecutor.java:59)
+	at org.junit.jupiter.engine.descriptor.TemplateExecutor.execute(TemplateExecutor.java:48)
+	at org.junit.jupiter.engine.descriptor.TestTemplateTestDescriptor.execute(TestTemplateTestDescriptor.java:112)
+	at org.junit.jupiter.engine.descriptor.TestTemplateTestDescriptor.execute(TestTemplateTestDescriptor.java:40)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:157)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:161)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:161)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:230)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:204)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:172)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:101)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:64)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:150)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:63)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:109)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:91)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$1(InterceptingLauncher.java:39)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:38)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithoutCancellationToken(LauncherAdapter.java:60)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:52)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:283)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:253)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:221)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:394)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:181)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:530)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:518)
+ERROR FirewallConfiguration Failed to parse Port Forward Entry
+ java.net.UnknownHostException: Invalid IP address: not-an-address
+	at org.eclipse.kura.net.IPAddress.parseHostAddress(IPAddress.java:87)
+	at org.eclipse.kura.core.net.FirewallConfigurationIPv6.buildPortForwardConfigIP(FirewallConfigurationIPv6.java:120)
+	at org.eclipse.kura.net.firewall.FirewallConfiguration.parsePortForwardingRule(FirewallConfiguration.java:120)
+	at java.base/java.util.Arrays$ArrayList.forEach(Arrays.java:4305)
+	at org.eclipse.kura.net.firewall.FirewallConfiguration.parsePortForwardingRules(FirewallConfiguration.java:111)
+	at org.eclipse.kura.net.firewall.FirewallConfiguration.<init>(FirewallConfiguration.java:58)
+	at org.eclipse.kura.core.net.FirewallConfigurationIPv6.<init>(FirewallConfigurationIPv6.java:41)
+	at org.eclipse.kura.internal.rest.network.configuration.NetworkConfigurationRestService.rowsParseLosslessly(NetworkConfigurationRestService.java:364)
+	at org.eclipse.kura.internal.rest.network.configuration.NetworkConfigurationRestService.validateFirewallRules(NetworkConfigurationRestService.java:233)
+	at java.base/java.util.LinkedHashMap.forEach(LinkedHashMap.java:986)
+	at org.eclipse.kura.internal.rest.network.configuration.NetworkConfigurationRestService.updateNetworkComponentConfigurations(NetworkConfigurationRestService.java:197)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.eclipse.kura.request.handler.jaxrs.JaxRsRequestHandlerProxy.invoke(JaxRsRequestHandlerProxy.java:213)
+	at org.eclipse.kura.request.handler.jaxrs.JaxRsRequestHandlerProxy.dispatch(JaxRsRequestHandlerProxy.java:202)
+	at org.eclipse.kura.request.handler.jaxrs.JaxRsRequestHandlerProxy.doPut(JaxRsRequestHandlerProxy.java:80)
+	at org.eclipse.kura.rest.network.configuration.provider.test.NetworkConfigurationRestServiceTest.performRequest(NetworkConfigurationRestServiceTest.java:610)
+	at org.eclipse.kura.rest.network.configuration.provider.test.NetworkConfigurationRestServiceTest.whenRequestIsPerformed(NetworkConfigurationRestServiceTest.java:593)
+	at org.eclipse.kura.rest.network.configuration.provider.test.NetworkConfigurationRestServiceTest.rejectsOpenPortAndPortForwardingRowsTheLegacyParserWouldDrop(NetworkConfigurationRestServiceTest.java:292)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:786)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:514)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:161)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:152)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestTemplateMethod(TimeoutExtension.java:99)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:112)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:94)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:87)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$4(TestMethodTestDescriptor.java:221)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:217)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:159)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:157)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask$DefaultDynamicTestExecutor.execute(NodeTestTask.java:232)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask$DefaultDynamicTestExecutor.execute(NodeTestTask.java:210)
+	at org.junit.jupiter.engine.descriptor.TemplateExecutor.execute(TemplateExecutor.java:98)
+	at org.junit.jupiter.engine.descriptor.TemplateExecutor.lambda$executeForProvider$0(TemplateExecutor.java:61)
+	at java.base/java.util.Optional.ifPresent(Optional.java:178)
+	at org.junit.jupiter.engine.descriptor.TemplateExecutor.lambda$executeForProvider$1(TemplateExecutor.java:61)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:1024)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at java.base/java.util.stream.ReferencePipeline$7$1.accept(ReferencePipeline.java:276)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at java.base/java.util.stream.ReferencePipeline$7$1.accept(ReferencePipeline.java:276)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at org.junit.jupiter.engine.descriptor.TemplateExecutor.executeForProvider(TemplateExecutor.java:59)
+	at org.junit.jupiter.engine.descriptor.TemplateExecutor.execute(TemplateExecutor.java:48)
+	at org.junit.jupiter.engine.descriptor.TestTemplateTestDescriptor.execute(TestTemplateTestDescriptor.java:112)
+	at org.junit.jupiter.engine.descriptor.TestTemplateTestDescriptor.execute(TestTemplateTestDescriptor.java:40)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:157)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:161)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:161)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:230)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:204)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:172)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:101)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:64)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:150)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:63)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:109)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:91)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$1(InterceptingLauncher.java:39)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:38)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithoutCancellationToken(LauncherAdapter.java:60)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:52)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:283)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:253)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:221)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:394)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:181)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:530)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:518)
+[INFO] Tests run: 48, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.233 s -- in org.eclipse.kura.rest.network.configuration.provider.test.NetworkConfigurationRestServiceTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 55, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.rest.network.configuration.provider ---
+[WARNING] Include-Resource: overriding OSGI-INF/network-transactions.xml=OSGI-INF/network-transactions.xml,OSGI-INF/network_configuration_rest_service.xml=OSGI-INF/network_configuration_rest_service.xml,about.html=about.html,about_files/epl-v20.html=about_files/epl-v20.html with /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.rest.network.configuration.provider/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.rest.network.configuration.provider/target/org.eclipse.kura.rest.network.configuration.provider-3.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.rest.network.configuration.provider/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] --- jar:3.4.2:test-jar (endpoint-scenario-fixtures) @ org.eclipse.kura.rest.network.configuration.provider ---
+[INFO] Building jar: /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.rest.network.configuration.provider/target/org.eclipse.kura.rest.network.configuration.provider-3.0.0-SNAPSHOT-fixtures.jar
+[INFO] 
+[INFO] ---< org.eclipse.kura:org.eclipse.kura.rest.network.status.provider >---
+[INFO] Building org.eclipse.kura.rest.network.status.provider 3.0.0-SNAPSHOT [12/14]
+[INFO]   from org.eclipse.kura.rest.network.status.provider/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.rest.network.status.provider ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.rest.network.status.provider/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.rest.network.status.provider/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.rest.network.status.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.rest.network.status.provider/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 3 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.rest.network.status.provider ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 16 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.rest.network.status.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.rest.network.status.provider/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.rest.network.status.provider ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.rest.network.status.provider ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.eclipse.kura.rest.network.status.provider.test.NetworkStatusRestServiceImplTest
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-native-handback-r137/maven/net/bytebuddy/byte-buddy-agent/1.18.10/byte-buddy-agent-1.18.10.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+2026-12-06T08:39:53.915945Z main ERROR Log4j API could not find a logging provider.
+[INFO] Tests run: 35, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.538 s -- in org.eclipse.kura.rest.network.status.provider.test.NetworkStatusRestServiceImplTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 35, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.rest.network.status.provider ---
+[WARNING] Include-Resource: overriding OSGI-INF/org.eclipse.kura.internal.network.status.provider.NetworkStatusRestServiceImpl.xml=OSGI-INF/org.eclipse.kura.internal.network.status.provider.NetworkStatusRestServiceImpl.xml,about.html=about.html,about_files/epl-v20.html=about_files/epl-v20.html with /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.rest.network.status.provider/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.rest.network.status.provider/target/org.eclipse.kura.rest.network.status.provider-3.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.rest.network.status.provider/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] --- jar:3.4.2:test-jar (endpoint-scenario-fixtures) @ org.eclipse.kura.rest.network.status.provider ---
+[INFO] Building jar: /Users/heyoulin/iot-kura-develop/git/kura-networking/bundles/org.eclipse.kura.rest.network.status.provider/target/org.eclipse.kura.rest.network.status.provider-3.0.0-SNAPSHOT-fixtures.jar
+[INFO] 
+[INFO] --------------< org.eclipse.kura:kura-networking.distrib >--------------
+[INFO] Building kura-networking.distrib 3.0.0-SNAPSHOT                  [13/14]
+[INFO]   from /Users/heyoulin/iot-kura-develop/git/kura-networking/distrib/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- build-helper:3.6.0:regex-property (regex-property) @ kura-networking.distrib ---
+[INFO] 
+[INFO] --- antrun:3.1.0:run (read-package-git-head) @ kura-networking.distrib ---
+[INFO] Executing tasks
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- dependency:3.8.1:copy-dependencies (get-bundles-to-distrib) @ kura-networking.distrib ---
+[INFO] 
+[INFO] --- antrun:3.1.0:run (pair-typed-modem-provider) @ kura-networking.distrib ---
+[INFO] Executing tasks
+[INFO]      [copy] Copying 5 files to /Users/heyoulin/iot-kura-develop/git/kura-networking/distrib/target/paired-control
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- prefix:1.12:jdeb (generate-deb) @ kura-networking.distrib ---
+[INFO] Accepted outputTimestamp parameter: 1980-02-01T00:00:00Z
+[INFO] Creating debian package: /Users/heyoulin/iot-kura-develop/git/kura-networking/distrib/target/deb/kura-networking-3.0.0~git20261206083847.3b05b49-336_all.deb
+[INFO] Building data
+[INFO] file:./usr/share/kura-networking/modem-provider.json size:173 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: fe7810bb6c38d84ccb96689ffadaa302
+[INFO] file:./usr/share/kura-networking/bind-provider.json size:185 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 2099c9de337446a6b9d23f755e2e7fe8
+[INFO] file:./usr/share/kura-networking/bind-config-provider.json size:198 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 9cafda215270e69e776b77119755b056
+[INFO] file:./usr/share/kura-networking/bind-outcome-provider.json size:192 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: eca1bed9bc24e5c2fda88803b4c880d5
+[INFO] file:./usr/share/kura-networking/dhcp-provider.json size:172 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: c7990fa0a6aa01b0b38203a561c4ff65
+[INFO] file:./usr/share/kura-networking/dhcp-nm-provider.json size:167 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: c0d971863b22cad49cc826687e769ea8
+[INFO] file:./usr/share/kura-networking/wifi-nm-provider.json size:251 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: c8a9fa55d8dc37556a0c03256d9332c5
+[INFO] file:./usr/share/kura-networking/modem-reset-provider.json size:171 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: ba80e888e780680e1050f0f975c1fdef
+[INFO] file:./usr/share/kura-networking/modem-location-provider.json size:174 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 8bd38b14cab3f6dbf9dc78af87602b0e
+[INFO] file:./opt/eclipse/kura/siblings/networking/4/org.eclipse.kura.linux.net-3.0.0-SNAPSHOT.jar size:319016 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: e24bd0e5e3d81f486d5bb0b164325ef1
+[INFO] file:./opt/eclipse/kura/siblings/networking/5s/org.eclipse.kura.net.admin.firewall-3.0.0-SNAPSHOT.jar size:27821 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: bc710206abcba5d2c77c9975d2205e8d
+[INFO] file:./opt/eclipse/kura/siblings/networking/5s/org.eclipse.kura.firewall.agent-1.0.0-SNAPSHOT.jar size:18720 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 1e886a5bcacebebdff91669ba040bec0
+[INFO] file:./opt/eclipse/kura/siblings/networking/5s/org.eclipse.kura.nm-2.0.0-SNAPSHOT.jar size:8904719 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: e15447d3219891c19eb02f34d6d07c26
+[INFO] file:./opt/eclipse/kura/siblings/networking/4s/org.eclipse.kura.rest.network.configuration.provider-3.0.0-SNAPSHOT.jar size:30534 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: c47fdde7285bd2b497778b885808e8c3
+[INFO] file:./opt/eclipse/kura/siblings/networking/5s/org.eclipse.kura.rest.network.status.provider-3.0.0-SNAPSHOT.jar size:32337 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 99b7692e02fb8810c755c520218937e9
+[INFO] file:./opt/eclipse/kura/siblings/networking/4/org.eclipse.kura.linux.systemd.provider-3.0.0-SNAPSHOT.jar size:25143 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: c3c7519fbba51fddba77dec318893ac6
+[INFO] file:./opt/eclipse/kura/siblings/networking/4s/org.eclipse.kura.network.threat.manager-3.0.0-SNAPSHOT.jar size:12543 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 2ef8c1992f28c6f2ac383f4fd075c3e3
+[INFO] file:./opt/eclipse/kura/siblings/networking/4s/org.eclipse.kura.core.net-3.0.0-SNAPSHOT.jar size:84419 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: d14e0f1058dfd094f443350d8f82a74c
+[INFO] file:./opt/eclipse/kura/siblings/networking/4s/org.eclipse.kura.net.configuration-3.0.0-SNAPSHOT.jar size:35367 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 5f8f6ebecae3e73236c0b2a7aa102ed6
+[INFO] file:./opt/eclipse/kura/libexec/addons/networking/kura_network_install.sh size:1009 mode:493 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: ea8baf6a6365bea17fb78b1f727aac83
+[INFO] file:./opt/eclipse/kura/libexec/addons/networking/kura_network_uninstall.sh size:868 mode:493 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 83078525515560057bbe6a1772e8cc49
+[INFO] file:./opt/eclipse/kura/libexec/addons/networking/install_network_config.sh size:614 mode:493 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 080086a6d71f27042446771852efde01
+[INFO] file:./opt/eclipse/kura/libexec/addons/networking/named.ca size:2285 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 2461d41a2a11a4e3a98423856c8de525
+[INFO] file:./opt/eclipse/kura/libexec/addons/networking/usr.sbin.named size:1435 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: a2ed5cd6b00ea6758cff2f2cb67258d7
+[INFO] file:./opt/eclipse/kura/libexec/addons/networking/named.rfc1912.zones size:1034 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: e13f0b4058aea06ddf44104c3b46283c
+[INFO] file:./opt/eclipse/kura/libexec/addons/networking/sibling_registry.sh size:4389 mode:493 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: fc0c33333f0457eff2243631a276cd54
+[INFO] file:./opt/eclipse/kura/libexec/addons/networking/customize_iptables.py size:2052 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 2722b6ef008b688a2a838ff377f71cf2
+[INFO] file:./opt/eclipse/kura/libexec/addons/networking/customize_snapshot_network.py size:8447 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 9f538335244b8d5d7ec4031078825a67
+[INFO] file:./opt/eclipse/kura/libexec/addons/networking/customize-installation.sh size:2184 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 30828e9771809b5d6d4e2736f9e14677
+[INFO] file:./opt/eclipse/kura/libexec/addons/networking/network_tools.py size:1888 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 3064c58edf2729a331fd02f3649664b1
+[INFO] file:./opt/eclipse/kura/libexec/addons/networking/comment_interfaces_file.py size:2499 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: a4711012b2d08ba5a7d15795e1cea4f1
+[INFO] file:./opt/eclipse/kura/libexec/addons/networking/dnsmasq size:62 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 2837cf8fde65ce15bd0f10da7dece264
+[INFO] file:./opt/eclipse/kura/libexec/addons/networking/iptables size:4173 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 0e058dcff8f393ae450d8ad2c3786afe
+[INFO] file:./lib/systemd/system/firewall.service size:211 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: e22bb41b053c14622ea7591194890278
+[INFO] file:./lib/systemd/system/kura-networking-shared-firewall-boot.service size:1310 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 5c91ee634831e4994b909057cac74e6e
+[INFO] file:./opt/eclipse/kura/libexec/addons/networking/template_firewall_eth size:894 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 39ca415fdc34513598e57ac77f2c9337
+[INFO] file:./opt/eclipse/kura/libexec/addons/networking/template_firewall_eth_wlan size:1066 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 0fb590831462514d7c5e31e8393a3eb6
+[INFO] file:./opt/eclipse/kura/libexec/addons/networking/template_flooding size:548 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 012760920dc7b9fd8a3129ba6abec49c
+[INFO] file:./opt/eclipse/kura/libexec/addons/networking/template_multiple_eth_no_wlan size:5684 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: cfdc85459a72a012f3ab0c085c3f83d9
+[INFO] file:./opt/eclipse/kura/libexec/addons/networking/template_multiple_eth_one_wlan size:10966 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 2768b2e59f713cd5c3d1a3baa9788a87
+[INFO] file:./opt/eclipse/kura/libexec/addons/networking/template_one_eth_no_wlan size:2174 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: c962256d500c95ef87ef06248d26551f
+[INFO] file:./opt/eclipse/kura/libexec/addons/networking/template_one_eth_one_wlan size:7455 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 7075123dcfef59fe5cdccde4c49c1193
+[INFO] file:./opt/eclipse/kura/libexec/addons/networking/kura-networking.conf size:141 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: afbd808e7c8ff138fa4da3b4f473fd0b
+[INFO] file:./opt/eclipse/kura/bin/firewall size:4646 mode:448 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 3e7bad15a48449aa457868e3f207a28a
+[INFO] file:./opt/eclipse/kura/libexec/addons/networking/kura_firewall_boot.py size:32192 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 36a10c6c4e9fc21790dfaafe978f2840
+[INFO] file:./opt/eclipse/kura/libexec/addons/networking/99-kura-nm.conf size:308 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 74608fb8ef46597f90db311def579063
+[INFO] file:./opt/eclipse/kura/libexec/addons/networking/kura_network_options.sh size:169 mode:493 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 24083f3ceee60d7f98d8e21a4de43467
+[INFO] file:./opt/eclipse/kura/libexec/addons/networking/kura_network_options.py size:11741 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 94172dae0d5cbfc972d04dded10ab115
+[INFO] file:./opt/eclipse/kura/libexec/addons/networking/kura_firewall_state.py size:2428 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 84cbbea9ba359d686b14e8d3fe2d9bd0
+[INFO] file:./opt/eclipse/kura/libexec/addons/networking/kura_firewall_maintenance.py size:13221 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 0d53ac88a2ed8c2aeed14c775d7ade9f
+[INFO] file:./opt/eclipse/kura/libexec/addons/networking/kura_network_unit.py size:3057 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: aa9d8892485836fcbe4644c532c2abc1
+[INFO] file:./usr/share/polkit-1/rules.d/52-kura-networking.rules size:480 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 488b1fdbb2cd941b08228841e340c93a
+[INFO] Total size: 9623932
+[INFO] Building conffiles
+[INFO] Building control
+[INFO] Adding control: postinst
+[INFO] Adding control: postrm
+[INFO] Adding control: preinst
+[INFO] Adding control: prerm
+[INFO] Skipping 'conffiles' generation. No entries defined in maven/pom or ant/build.xml.
+[INFO] Adding control: control
+[INFO] Adding control: md5sums
+[INFO] Creating changes file: /Users/heyoulin/iot-kura-develop/git/kura-networking/distrib/target/kura-networking.distrib_3.0.0~git20261206083847.3b05b49_all.changes
+[INFO] Attaching created debian package /Users/heyoulin/iot-kura-develop/git/kura-networking/distrib/target/deb/kura-networking-3.0.0~git20261206083847.3b05b49-336_all.deb
+[INFO] 
+[INFO] ------------< org.eclipse.kura:kura-firewall-only.distrib >-------------
+[INFO] Building kura-firewall-only.distrib 3.0.0-SNAPSHOT               [14/14]
+[INFO]   from /Users/heyoulin/iot-kura-develop/git/kura-networking/distrib-firewall/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- build-helper:3.6.0:regex-property (regex-property) @ kura-firewall-only.distrib ---
+[INFO] 
+[INFO] --- antrun:3.1.0:run (read-package-git-head) @ kura-firewall-only.distrib ---
+[INFO] Executing tasks
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- dependency:3.8.1:copy-dependencies (get-bundles-to-distrib) @ kura-firewall-only.distrib ---
+[INFO] 
+[INFO] --- antrun:3.1.0:run (pair-typed-modem-provider) @ kura-firewall-only.distrib ---
+[INFO] Executing tasks
+[INFO]      [copy] Copying 5 files to /Users/heyoulin/iot-kura-develop/git/kura-networking/distrib-firewall/target/paired-control
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- prefix:1.12:jdeb (generate-deb) @ kura-firewall-only.distrib ---
+[INFO] Accepted outputTimestamp parameter: 1980-02-01T00:00:00Z
+[INFO] Creating debian package: /Users/heyoulin/iot-kura-develop/git/kura-networking/distrib-firewall/target/deb/kura-firewall-only-3.0.0~git20261206083847.3b05b49-336_all.deb
+[INFO] Building data
+[INFO] file:./usr/share/kura-firewall-only/modem-provider.json size:173 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: fe7810bb6c38d84ccb96689ffadaa302
+[INFO] file:./opt/eclipse/kura/siblings/firewall/4/org.eclipse.kura.linux.net-3.0.0-SNAPSHOT.jar size:319016 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: e24bd0e5e3d81f486d5bb0b164325ef1
+[INFO] file:./opt/eclipse/kura/siblings/firewall/4s/org.eclipse.kura.core.net-3.0.0-SNAPSHOT.jar size:84419 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: d14e0f1058dfd094f443350d8f82a74c
+[INFO] file:./opt/eclipse/kura/siblings/firewall/4s/org.eclipse.kura.net.configuration-3.0.0-SNAPSHOT.jar size:35367 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 5f8f6ebecae3e73236c0b2a7aa102ed6
+[INFO] file:./opt/eclipse/kura/siblings/firewall/5s/org.eclipse.kura.net.admin.firewall-3.0.0-SNAPSHOT.jar size:27821 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: bc710206abcba5d2c77c9975d2205e8d
+[INFO] file:./opt/eclipse/kura/libexec/addons/firewall/customize_firewall_snapshot.py size:5394 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 578f4eabdf5e73d1ffa93bd22bf352e0
+[INFO] file:./lib/systemd/system/firewall.service size:211 mode:33188 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: e22bb41b053c14622ea7591194890278
+[INFO] file:./opt/eclipse/kura/bin/firewall size:1077 mode:448 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 48a79f784ef8986ab6772bc615e950bc
+[INFO] file:./opt/eclipse/kura/bin/kura-firewall-scaffold size:4646 mode:448 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 3e7bad15a48449aa457868e3f207a28a
+[INFO] file:./opt/eclipse/kura/libexec/addons/firewall/kura_firewall_boot.py size:32192 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 36a10c6c4e9fc21790dfaafe978f2840
+[INFO] file:./opt/eclipse/kura/libexec/addons/firewall/kura_network_options.py size:11741 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 94172dae0d5cbfc972d04dded10ab115
+[INFO] file:./opt/eclipse/kura/libexec/addons/firewall/kura_firewall_state.py size:2428 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 84cbbea9ba359d686b14e8d3fe2d9bd0
+[INFO] file:./opt/eclipse/kura/libexec/addons/firewall/kura_firewall_maintenance.py size:13221 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 0d53ac88a2ed8c2aeed14c775d7ade9f
+[INFO] file:./opt/eclipse/kura/libexec/addons/firewall/sibling_registry.sh size:4389 mode:493 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: fc0c33333f0457eff2243631a276cd54
+[INFO] Total size: 542095
+[INFO] Building conffiles
+[INFO] Building control
+[INFO] Adding control: postinst
+[INFO] Adding control: postrm
+[INFO] Adding control: preinst
+[INFO] Adding control: prerm
+[INFO] Skipping 'conffiles' generation. No entries defined in maven/pom or ant/build.xml.
+[INFO] Adding control: control
+[INFO] Adding control: md5sums
+[INFO] Creating changes file: /Users/heyoulin/iot-kura-develop/git/kura-networking/distrib-firewall/target/kura-firewall-only.distrib_3.0.0~git20261206083847.3b05b49_all.changes
+[INFO] Attaching created debian package /Users/heyoulin/iot-kura-develop/git/kura-networking/distrib-firewall/target/deb/kura-firewall-only-3.0.0~git20261206083847.3b05b49-336_all.deb
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary:
+[INFO] 
+[INFO] Parent POM for kura-networking 3.0.0-SNAPSHOT ...... SUCCESS [  0.001 s]
+[INFO] org.eclipse.kura.management.bridge 1.0.0-SNAPSHOT .. SUCCESS [  9.066 s]
+[INFO] org.eclipse.kura.firewall.agent 1.0.0-SNAPSHOT ..... SUCCESS [  1.221 s]
+[INFO] org.eclipse.kura.net.configuration 3.0.0-SNAPSHOT .. SUCCESS [  0.342 s]
+[INFO] org.eclipse.kura.core.net 3.0.0-SNAPSHOT ........... SUCCESS [  1.478 s]
+[INFO] org.eclipse.kura.linux.net 3.0.0-SNAPSHOT .......... SUCCESS [ 12.121 s]
+[INFO] org.eclipse.kura.linux.systemd.provider 3.0.0-SNAPSHOT SUCCESS [  0.390 s]
+[INFO] org.eclipse.kura.net.admin.firewall 3.0.0-SNAPSHOT . SUCCESS [  1.021 s]
+[INFO] org.eclipse.kura.network.threat.manager 3.0.0-SNAPSHOT SUCCESS [  0.942 s]
+[INFO] org.eclipse.kura.nm 2.0.0-SNAPSHOT ................. SUCCESS [ 36.773 s]
+[INFO] org.eclipse.kura.rest.network.configuration.provider 3.0.0-SNAPSHOT SUCCESS [  1.545 s]
+[INFO] org.eclipse.kura.rest.network.status.provider 3.0.0-SNAPSHOT SUCCESS [  0.962 s]
+[INFO] kura-networking.distrib 3.0.0-SNAPSHOT ............. SUCCESS [  0.809 s]
+[INFO] kura-firewall-only.distrib 3.0.0-SNAPSHOT .......... SUCCESS [  0.117 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:07 min
+[INFO] Finished at: 2026-12-06T16:39:54+08:00
+[INFO] ------------------------------------------------------------------------

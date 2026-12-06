@@ -1,0 +1,5 @@
+body carries 8 unset (-1) prefixes; put -> put-change	400 {"message":"Malformed network value for net.interface.y289wan2.config.ip6.prefix: expected an IPv6 prefix between 0 and 128"}
+network diff after the PUT:
+   FirewallConfigurationService firewall.nat {'value': 'y289lan4,y289wan,udp,192.0.2.10/32,203.0.113.77/32,true,#;y289lan4,y289wan2,udp,192.0.2.10/32,203.0.113.77/32,true,#', 'type': 'STRING'} -> {'value': '', 'type': 'STRING'}
+   FirewallConfigurationService firewall.open.ports {'value': '67,udp,0.0.0.0/0,y289lan4,,,,#;53,udp,192.0.2.0/24,y289lan4,,,,#;53,tcp,192.0.2.0/24,y289lan4,,,,#', 'type': 'STRING'} -> {'value': '22,tcp,0.0.0.0/0,,,,,#;443,tcp,0.0.0.0/0,,,,,#', 'type': 'STRING'}
+snapshot files: 1

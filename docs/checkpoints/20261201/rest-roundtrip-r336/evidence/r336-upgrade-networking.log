@@ -1,0 +1,16 @@
+before: 3.0.0~git20261205102111.729c661-297
+d01c776c4d38ad30101076d64093b461bc04ec51dce3c28e56944f42819096c6  networking-r336.deb
+Version: 3.0.0~git20261206083847.3b05b49-336
+Architecture: all
+networking upgrade rc=0
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+/etc/NetworkManager/system-connections/kura-y289edit-connection.nmconnection: OK
+/etc/NetworkManager/system-connections/kura-y289lan4-connection.nmconnection: OK
+/etc/NetworkManager/system-connections/kura-y289vlan-connection.nmconnection: OK
+/etc/NetworkManager/system-connections/kura-y289wan2-connection.nmconnection: OK
+/etc/NetworkManager/system-connections/kura-y289wan-connection.nmconnection: OK
+after: 3.0.0~git20261206083847.3b05b49-336
+gwt https 302 Main 18808 active
+774afee3f585ada5dc81bc0c579161d890ab1af6711ecfcb6de4b72b59302f8a  /opt/eclipse/kura/siblings/networking/4s/org.eclipse.kura.rest.network.configuration.provider-3.0.0-SNAPSHOT.jar
+active active active active

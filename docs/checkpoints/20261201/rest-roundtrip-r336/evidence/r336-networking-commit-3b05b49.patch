@@ -1,0 +1,149 @@
+commit 3b05b495bd56e64a5aa72daded587cfb9d383afb
+Author: heyoulin <heyoulin@gmail.com>
+Date:   Sun Dec 6 16:38:40 2026 +0800
+
+    Accept the unset prefix of an address family without an address
+    
+    After any update the network configuration read-back carries prefix -1
+    for a disabled family and for a client that has no address yet. The
+    strict value check added for the NM provider refused that value, so a
+    GET body could not be changed and sent back. The prefix -1 is writable
+    again when the family has no address or is not enabled; a family that
+    names a static address still needs a prefix in range.
+
+diff --git a/bundles/org.eclipse.kura.rest.network.configuration.provider/src/main/java/org/eclipse/kura/internal/rest/network/configuration/NetworkConfigurationRestService.java b/bundles/org.eclipse.kura.rest.network.configuration.provider/src/main/java/org/eclipse/kura/internal/rest/network/configuration/NetworkConfigurationRestService.java
+index 801fc5a..fde355f 100644
+--- a/bundles/org.eclipse.kura.rest.network.configuration.provider/src/main/java/org/eclipse/kura/internal/rest/network/configuration/NetworkConfigurationRestService.java
++++ b/bundles/org.eclipse.kura.rest.network.configuration.provider/src/main/java/org/eclipse/kura/internal/rest/network/configuration/NetworkConfigurationRestService.java
+@@ -263,7 +263,10 @@ public class NetworkConfigurationRestService {
+             if (infix < 0) {
+                 continue;
+             }
+-            String problem = networkValueProblem(key.substring(infix + NET_CONFIG_INFIX.length()), entry.getValue());
++            String property = key.substring(infix + NET_CONFIG_INFIX.length());
++            String problem = networkValueProblem(property, entry.getValue(),
++                    familyHasNoAddress(properties, key.substring(0, infix + NET_CONFIG_INFIX.length()),
++                            property.startsWith("ip6.") ? "ip6" : "ip4"));
+             if (problem != null) {
+                 throw DefaultExceptionHandler.buildWebApplicationException(Status.BAD_REQUEST,
+                         "Malformed network value for " + key + ": " + problem);
+@@ -271,12 +274,24 @@ public class NetworkConfigurationRestService {
+         }
+     }
+ 
+-    private static String networkValueProblem(String property, Object value) {
++    // The service's own read-back carries prefix -1 for an address family without an address
++    // (disabled, unmanaged, L2-only or a client). That is the provider's "no prefix" and has
++    // to be writable again, so a GET body can be changed and sent back otherwise unchanged.
++    // A family that names a static address still needs a real prefix.
++    private static boolean familyHasNoAddress(Map<String, Object> properties, String configPrefix, String family) {
++        Object status = properties.get(configPrefix + family + ".status");
++        boolean enabled = "netIPv4StatusEnabledLAN".equals(status) || "netIPv4StatusEnabledWAN".equals(status)
++                || "netIPv6StatusEnabledLAN".equals(status) || "netIPv6StatusEnabledWAN".equals(status);
++        Object address = properties.get(configPrefix + family + ".address");
++        return !enabled || address == null || address instanceof String text && text.isEmpty();
++    }
++
++    private static String networkValueProblem(String property, Object value, boolean prefixMayBeUnset) {
+         return switch (property) {
+         case "ip4.address", "ip4.gateway" -> literalProblem(value, IP4Address.class::isInstance, "an IPv4 address");
+         case "ip6.address", "ip6.gateway" -> literalProblem(value, IP6Address.class::isInstance, "an IPv6 address");
+-        case "ip4.prefix" -> rangeProblem(value, 32, "an IPv4 prefix");
+-        case "ip6.prefix" -> rangeProblem(value, 128, "an IPv6 prefix");
++        case "ip4.prefix" -> rangeProblem(value, 32, "an IPv4 prefix", prefixMayBeUnset);
++        case "ip6.prefix" -> rangeProblem(value, 128, "an IPv6 prefix", prefixMayBeUnset);
+         case "ip4.mtu", "ip6.mtu" -> rangeProblem(value, 65535, "an MTU");
+         case "ip4.status" -> optionProblem(value, IP4_STATUSES);
+         case "ip6.status" -> optionProblem(value, IP6_STATUSES);
+@@ -310,6 +325,10 @@ public class NetworkConfigurationRestService {
+     }
+ 
+     private static String rangeProblem(Object value, int maximum, String expected) {
++        return rangeProblem(value, maximum, expected, false);
++    }
++
++    private static String rangeProblem(Object value, int maximum, String expected, boolean minusOneIsUnset) {
+         long number;
+         if (value instanceof Byte || value instanceof Short || value instanceof Integer || value instanceof Long) {
+             number = ((Number) value).longValue();
+@@ -318,6 +337,9 @@ public class NetworkConfigurationRestService {
+         } else {
+             return "expected " + expected + " between 0 and " + maximum;
+         }
++        if (minusOneIsUnset && number == -1) {
++            return null;
++        }
+         return number < 0 || number > maximum ? "expected " + expected + " between 0 and " + maximum : null;
+     }
+ 
+diff --git a/bundles/org.eclipse.kura.rest.network.configuration.provider/src/test/java/org/eclipse/kura/rest/network/configuration/provider/test/NetworkConfigurationRestServiceTest.java b/bundles/org.eclipse.kura.rest.network.configuration.provider/src/test/java/org/eclipse/kura/rest/network/configuration/provider/test/NetworkConfigurationRestServiceTest.java
+index 611f013..ad65651 100644
+--- a/bundles/org.eclipse.kura.rest.network.configuration.provider/src/test/java/org/eclipse/kura/rest/network/configuration/provider/test/NetworkConfigurationRestServiceTest.java
++++ b/bundles/org.eclipse.kura.rest.network.configuration.provider/src/test/java/org/eclipse/kura/rest/network/configuration/provider/test/NetworkConfigurationRestServiceTest.java
+@@ -370,8 +370,54 @@ public class NetworkConfigurationRestServiceTest {
+         Mockito.verify(configurationService, Mockito.never()).snapshot();
+     }
+ 
++    @Test
++    public void writesBackTheUnsetPrefixOfAFamilyWithoutAnAddress() throws KuraException {
++        givenMockNetworkConfigurationService();
++        givenMockUpdateConfiguration();
++        // The shape of this service's own GET after any update: Kura materialises prefix -1
++        // for a disabled family and for a client that has no address yet.
++        Map<String, Object> values = new java.util.LinkedHashMap<>();
++        values.put("net.interface.eth0.config.ip4.status", typed("STRING", "netIPv4StatusEnabledWAN"));
++        values.put("net.interface.eth0.config.dhcpClient4.enabled", typed("BOOLEAN", "true"));
++        values.put("net.interface.eth0.config.ip4.prefix", typed("SHORT", "-1"));
++        values.put("net.interface.eth0.config.ip6.status", typed("STRING", "netIPv6StatusDisabled"));
++        values.put("net.interface.eth0.config.ip6.prefix", typed("SHORT", "-1"));
++        values.put("net.interface.eth1.config.ip6.status", typed("STRING", "netIPv6StatusEnabledLAN"));
++        values.put("net.interface.eth1.config.ip6.address", typed("STRING", ""));
++        values.put("net.interface.eth1.config.ip6.prefix", typed("SHORT", "-1"));
++
++        whenRequestIsPerformed(new MethodSpec(METHOD_SPEC_PUT), "/configurableComponents/configurations/_update",
++                networkUpdateWithInterfaceValues(values));
++
++        thenRequestSucceeds();
++        values.forEach((key, value) -> thenValueIsUpdated(NETWORK_CONF_SERVICE_PID, key, value));
++        Mockito.verify(configurationService, Mockito.never()).snapshot();
++    }
++
++    @ParameterizedTest
++    @ValueSource(strings = { "ip6.status|STRING|netIPv6StatusEnabledLAN", "ip6.status|STRING|netIPv6StatusEnabledWAN",
++            "ip4.status|STRING|netIPv4StatusEnabledLAN" })
++    public void stillRefusesAnUnsetPrefixNextToAStaticAddress(String status) throws KuraException {
++        givenMockNetworkConfigurationService();
++        String[] property = status.split("\\|");
++        String family = property[0].substring(0, 3);
++        Map<String, Object> values = Map.of( //
++                "net.interface.eth0.config." + property[0], typed(property[1], property[2]), //
++                "net.interface.eth0.config." + family + ".address", typed("STRING", "192.0.2.9"), //
++                "net.interface.eth0.config." + family + ".prefix", typed("SHORT", "-1"));
++
++        whenRequestIsPerformed(new MethodSpec(METHOD_SPEC_PUT), "/configurableComponents/configurations/_update",
++                networkUpdateWithInterfaceValues(values));
++
++        thenResponseCodeIs(400);
++        Mockito.verify(configurationService, Mockito.never())
++                .updateConfigurations(ArgumentMatchers.anyList(), ArgumentMatchers.anyBoolean());
++        Mockito.verify(configurationService, Mockito.never()).snapshot();
++    }
++
+     private static Object typed(String type, String text) {
+         return switch (type) {
++        case "BOOLEAN" -> Boolean.valueOf(text);
+         case "SHORT" -> Short.valueOf(text);
+         case "INTEGER" -> Integer.valueOf(text);
+         case "DOUBLE" -> Double.valueOf(text);
+@@ -388,7 +434,10 @@ public class NetworkConfigurationRestServiceTest {
+         var properties = network.getAsJsonObject("properties");
+         values.forEach((key, value) -> {
+             var property = new JsonObject();
+-            if (value instanceof Short || value instanceof Integer) {
++            if (value instanceof Boolean bool) {
++                property.addProperty("type", "BOOLEAN");
++                property.addProperty("value", bool);
++            } else if (value instanceof Short || value instanceof Integer) {
+                 property.addProperty("type", value instanceof Short ? "SHORT" : "INTEGER");
+                 property.addProperty("value", (Number) value);
+             } else if (value instanceof Double) {

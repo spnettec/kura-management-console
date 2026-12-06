@@ -1,0 +1,54 @@
+body carries 0 unset (-1) prefixes; put -> put-fresh	200 
+network diff after the PUT:
+   NetworkConfigurationService net.interface.y289edit.config.autoconnect None -> {'value': True, 'type': 'BOOLEAN'}
+   NetworkConfigurationService net.interface.y289edit.config.dhcpServer4.defaultLeaseTime None -> {'value': -1, 'type': 'INTEGER'}
+   NetworkConfigurationService net.interface.y289edit.config.dhcpServer4.enabled None -> {'value': False, 'type': 'BOOLEAN'}
+   NetworkConfigurationService net.interface.y289edit.config.dhcpServer4.maxLeaseTime None -> {'value': -1, 'type': 'INTEGER'}
+   NetworkConfigurationService net.interface.y289edit.config.dhcpServer4.passDns None -> {'value': False, 'type': 'BOOLEAN'}
+   NetworkConfigurationService net.interface.y289edit.config.dhcpServer4.prefix None -> {'value': -1, 'type': 'SHORT'}
+   NetworkConfigurationService net.interface.y289edit.config.ip6.address.method None -> {'value': 'netIPv6MethodAuto', 'type': 'STRING'}
+   NetworkConfigurationService net.interface.y289edit.config.ip6.dnsProxy.enabled None -> {'value': False, 'type': 'BOOLEAN'}
+   NetworkConfigurationService net.interface.y289edit.config.ip6.prefix None -> {'value': -1, 'type': 'SHORT'}
+   NetworkConfigurationService net.interface.y289edit.config.nat.enabled None -> {'value': False, 'type': 'BOOLEAN'}
+   NetworkConfigurationService net.interface.y289edit.config.promisc None -> {'value': -1, 'type': 'INTEGER'}
+   NetworkConfigurationService net.interface.y289edit.config.vlan.flags None -> {'value': 1, 'type': 'INTEGER'}
+   NetworkConfigurationService net.interface.y289lan4.config.autoconnect None -> {'value': True, 'type': 'BOOLEAN'}
+   NetworkConfigurationService net.interface.y289lan4.config.ip6.address.method None -> {'value': 'netIPv6MethodAuto', 'type': 'STRING'}
+   NetworkConfigurationService net.interface.y289lan4.config.ip6.dnsProxy.enabled None -> {'value': False, 'type': 'BOOLEAN'}
+   NetworkConfigurationService net.interface.y289lan4.config.ip6.prefix None -> {'value': -1, 'type': 'SHORT'}
+   NetworkConfigurationService net.interface.y289lan4.config.promisc None -> {'value': -1, 'type': 'INTEGER'}
+   NetworkConfigurationService net.interface.y289lan4.config.vlan.flags None -> {'value': 1, 'type': 'INTEGER'}
+   NetworkConfigurationService net.interface.y289vlan.config.autoconnect None -> {'value': True, 'type': 'BOOLEAN'}
+   NetworkConfigurationService net.interface.y289vlan.config.dhcpServer4.defaultLeaseTime None -> {'value': -1, 'type': 'INTEGER'}
+   NetworkConfigurationService net.interface.y289vlan.config.dhcpServer4.enabled None -> {'value': False, 'type': 'BOOLEAN'}
+   NetworkConfigurationService net.interface.y289vlan.config.dhcpServer4.maxLeaseTime None -> {'value': -1, 'type': 'INTEGER'}
+   NetworkConfigurationService net.interface.y289vlan.config.dhcpServer4.passDns None -> {'value': False, 'type': 'BOOLEAN'}
+   NetworkConfigurationService net.interface.y289vlan.config.dhcpServer4.prefix None -> {'value': -1, 'type': 'SHORT'}
+   NetworkConfigurationService net.interface.y289vlan.config.ip4.prefix None -> {'value': -1, 'type': 'SHORT'}
+   NetworkConfigurationService net.interface.y289vlan.config.promisc None -> {'value': -1, 'type': 'INTEGER'}
+   NetworkConfigurationService net.interface.y289vlan.config.vlan.flags None -> {'value': 1, 'type': 'INTEGER'}
+   NetworkConfigurationService net.interface.y289wan.config.autoconnect None -> {'value': True, 'type': 'BOOLEAN'}
+   NetworkConfigurationService net.interface.y289wan.config.dhcpServer4.defaultLeaseTime None -> {'value': -1, 'type': 'INTEGER'}
+   NetworkConfigurationService net.interface.y289wan.config.dhcpServer4.enabled None -> {'value': False, 'type': 'BOOLEAN'}
+   NetworkConfigurationService net.interface.y289wan.config.dhcpServer4.maxLeaseTime None -> {'value': -1, 'type': 'INTEGER'}
+   NetworkConfigurationService net.interface.y289wan.config.dhcpServer4.passDns None -> {'value': False, 'type': 'BOOLEAN'}
+   NetworkConfigurationService net.interface.y289wan.config.dhcpServer4.prefix None -> {'value': -1, 'type': 'SHORT'}
+   NetworkConfigurationService net.interface.y289wan.config.ip6.dnsProxy.enabled None -> {'value': False, 'type': 'BOOLEAN'}
+   NetworkConfigurationService net.interface.y289wan.config.nat.enabled None -> {'value': False, 'type': 'BOOLEAN'}
+   NetworkConfigurationService net.interface.y289wan.config.promisc None -> {'value': -1, 'type': 'INTEGER'}
+   NetworkConfigurationService net.interface.y289wan.config.vlan.flags None -> {'value': 1, 'type': 'INTEGER'}
+   NetworkConfigurationService net.interface.y289wan2.config.autoconnect None -> {'value': True, 'type': 'BOOLEAN'}
+   NetworkConfigurationService net.interface.y289wan2.config.dhcpServer4.defaultLeaseTime None -> {'value': -1, 'type': 'INTEGER'}
+   NetworkConfigurationService net.interface.y289wan2.config.dhcpServer4.enabled None -> {'value': False, 'type': 'BOOLEAN'}
+   NetworkConfigurationService net.interface.y289wan2.config.dhcpServer4.maxLeaseTime None -> {'value': -1, 'type': 'INTEGER'}
+   NetworkConfigurationService net.interface.y289wan2.config.dhcpServer4.passDns None -> {'value': False, 'type': 'BOOLEAN'}
+   NetworkConfigurationService net.interface.y289wan2.config.dhcpServer4.prefix None -> {'value': -1, 'type': 'SHORT'}
+   NetworkConfigurationService net.interface.y289wan2.config.ip6.address.method None -> {'value': 'netIPv6MethodAuto', 'type': 'STRING'}
+   NetworkConfigurationService net.interface.y289wan2.config.ip6.dnsProxy.enabled None -> {'value': False, 'type': 'BOOLEAN'}
+   NetworkConfigurationService net.interface.y289wan2.config.ip6.prefix None -> {'value': -1, 'type': 'SHORT'}
+   NetworkConfigurationService net.interface.y289wan2.config.nat.enabled None -> {'value': False, 'type': 'BOOLEAN'}
+   NetworkConfigurationService net.interface.y289wan2.config.promisc None -> {'value': -1, 'type': 'INTEGER'}
+   NetworkConfigurationService net.interface.y289wan2.config.vlan.flags None -> {'value': 1, 'type': 'INTEGER'}
+   FirewallConfigurationService firewall.nat {'value': '', 'type': 'STRING'} -> {'value': 'y289lan4,y289wan,udp,192.0.2.10/32,203.0.113.77/32,true,#;y289lan4,y289wan2,udp,192.0.2.10/32,203.0.113.77/32,true,#', 'type': 'STRING'}
+   FirewallConfigurationService firewall.open.ports {'value': '22,tcp,0.0.0.0/0,,,,,#;443,tcp,0.0.0.0/0,,,,,#', 'type': 'STRING'} -> {'value': '67,udp,0.0.0.0/0,y289lan4,,,,#;53,udp,192.0.2.0/24,y289lan4,,,,#;53,tcp,192.0.2.0/24,y289lan4,,,,#', 'type': 'STRING'}
+snapshot files: 1
