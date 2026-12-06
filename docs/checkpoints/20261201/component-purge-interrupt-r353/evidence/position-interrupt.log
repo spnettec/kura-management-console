@@ -1,0 +1,14 @@
+7 original records unchanged
+Running as unit: r353-registry-lock.service; invocation ID: b7dd02910ec34148b2ecebc5551bc619
+(Reading database ... 11598 files and directories currently installed.)
+Removing kura-position (2.0.0+api2~git20261203211353.9a6c0ea-1) ...
+Kura position registry removal failed.
+dpkg: error processing package kura-position (--purge):
+ installed kura-position package post-removal script subprocess returned error exit status 1
+Processing triggers for kura-core (6.0.0+api2~git20261205025458.a04b2f5-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Errors were encountered while processing:
+ kura-position
+installed-direct-purge-held-lock=1 status=purge ok half-installed
+interruption=postrm-registry-lock-timeout

@@ -1,0 +1,14 @@
+7 original records unchanged
+Running as unit: r353-registry-lock.service; invocation ID: e10defbdbded415aab5560a3cf2b40c1
+(Reading database ... 11598 files and directories currently installed.)
+Removing kura-management-ui (3.0.0+api2~git20261203075433.e03c807-1) ...
+Kura management-ui registry removal failed.
+dpkg: error processing package kura-management-ui (--purge):
+ installed kura-management-ui package post-removal script subprocess returned error exit status 1
+Processing triggers for kura-core (6.0.0+api2~git20261205025458.a04b2f5-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Errors were encountered while processing:
+ kura-management-ui
+installed-direct-purge-held-lock=1 status=purge ok half-installed
+interruption=postrm-registry-lock-timeout

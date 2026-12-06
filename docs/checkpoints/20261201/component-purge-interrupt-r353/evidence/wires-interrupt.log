@@ -1,0 +1,14 @@
+7 original records unchanged
+Running as unit: r353-registry-lock.service; invocation ID: ad999769b5a547f6b98ee564e320d593
+(Reading database ... 11598 files and directories currently installed.)
+Removing kura-wires (3.0.0+api2~git20261202191014.36b6aff-1) ...
+Kura wires registry removal failed.
+dpkg: error processing package kura-wires (--purge):
+ installed kura-wires package post-removal script subprocess returned error exit status 1
+Processing triggers for kura-core (6.0.0+api2~git20261205025458.a04b2f5-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Errors were encountered while processing:
+ kura-wires
+installed-direct-purge-held-lock=1 status=purge ok half-installed
+interruption=postrm-registry-lock-timeout

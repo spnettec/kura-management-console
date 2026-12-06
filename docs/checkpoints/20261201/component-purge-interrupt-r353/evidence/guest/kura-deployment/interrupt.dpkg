@@ -1,0 +1,11 @@
+(Reading database ... 11598 files and directories currently installed.)
+Removing kura-deployment (2.0.0+api2~git20261203142658.a893fa5-1) ...
+Removed '/etc/systemd/system/sockets.target.wants/kura-filemove.socket'.
+Kura deployment registry removal failed.
+dpkg: error processing package kura-deployment (--purge):
+ installed kura-deployment package post-removal script subprocess returned error exit status 1
+Processing triggers for kura-core (6.0.0+api2~git20261205025458.a04b2f5-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Errors were encountered while processing:
+ kura-deployment
