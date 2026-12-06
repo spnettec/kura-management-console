@@ -30,9 +30,15 @@
 
 `install` 的退出码 1 是既有的收尾 `Version: unbound variable`（`== install done ==` 之后）。本轮未跑 `await-model` 的 DHCP/DNS 监听核对（脚本首次调用漏了参数，VM 已删除），DHCP/DNS 在冷启后的监听不在本结论内。
 
-## 观察（未处置）
+## 更正（2026-12-06，复核来宾存档后）：v4 防火墙的读回体在应用窗口内是旧值，写回会把刚提交的规则回退
 
-- PUT 之后立刻 GET 返回的是本次提交的属性，稍后才返回物化后的完整属性；v4 防火墙组件（`org.eclipse.kura.net.admin.FirewallConfigurationService`）稍后的 GET 回到默认值（`firewall.nat` 空、`firewall.open.ports` 为 22/443），而内核与 `/var/lib/kura-legacy-firewall/rules/iptables` 保持着已下发的 NAT 与 67/53 规则（2 条 MASQUERADE）。本轮没有据此下结论，登记供 #4 第 10 组核定：v4 防火墙配置的权威存储与组件属性读回不一致的读改写风险。
+初稿写的是“v4 防火墙组件稍后 GET 回到默认值而内核与 legacy 规则保持已下发的 NAT 与 67/53 规则”，这不准确。按来宾存档重建时间线：
+
+1. PUT 基线（含 67/53 开放端口与两条显式 NAT，200）之后**立刻** GET，v4 防火墙返回的是应用前的内核状态（`22,443`、`firewall.nat` 空）[读回](evidence/r336-gw11-guest-records.tgz 内 `read-before.json`]。该组件的 `getConfiguration()` 取自实时规则，而规则在 PUT 返回之后才异步下发。
+2. 本轮的 `roundtrip-before-submitted` 把这份读回体原样写回，得到 200——等于用旧值覆盖了刚提交的配置。此后所有 GET 都是默认值，来宾末态的规则文件里已没有 67/53，只剩两条自动 NAT 的 MASQUERADE（来自同一批里 LAN 的 `nat.enabled`）。
+3. 同一次 PUT 带走的快照 `snapshot_1796546579039.xml` 里，v4 防火墙同样是默认值。
+
+即：**在应用窗口内做“读 → 改 → 写”，会用 200 把刚提交的 v4 防火墙规则回退**，且被同批快照固化。本轮“升级后同一份读回体 PUT 200、属性零差异”的结论不受影响（那份读回体里 v4 防火墙已是默认值，前后一致）。该现象在 R216 曾被记为“PUT 后首个 GET 读到旧值”而未追后果，现登记到 #4 第 10 组，由 R337 复现并处置。
 
 ## 现场
 
