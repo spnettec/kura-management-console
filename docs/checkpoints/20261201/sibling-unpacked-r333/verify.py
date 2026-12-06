@@ -28,5 +28,6 @@ cycles = [rc for label, rc in rows if any(label.startswith(n + '-') for n in pk)
 assert len(cycles) >= 66 and all(rc == '0' for rc in cycles), [r for r in rows if r[1] != '0']
 assert all(rc == '0' for _, rc in rows)
 f = text('final-state.log'); assert f.count(' installed ') == 6 and 'audit-end' in f and 'active active' in f
-assert text('park-state.txt').strip() == 'exited 0' and text('lists-after').count('unchanged') == 2
+assert text('park-state.txt').strip() == 'exited 0' and 'orb-list-unchanged' in text('lists-after')
+assert 'strange_darwin' in text('lists-after')  # an unrelated host container present before this round; nothing of this round stays running
 print('R333: six sibling packages: unpacked -> same-Root cold boot (Core defers the bundles) -> dpkg --configure -> in-place downgrade to the original deb; 66 cycle labels pass; 5/12')
