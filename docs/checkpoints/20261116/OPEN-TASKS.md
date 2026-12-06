@@ -1,3 +1,11 @@
+## 2026-12-06 R338 #4 其余入口的值约束：通用 Core 配置 REST 不做值校验（200 + 配置与运行态分叉）
+
+- **发现**：R266–R269 的写前校验只在 `networkConfiguration/v1` 这一层。Core 自带的通用配置 REST（`services/configuration/v2/configurableComponents/configurations/_update`）对同一个网络 pid 接受前缀 33、未知状态名 `netIPv4StatusBogus`，对防火墙 pid 接受畸形 NAT 行，全部 200。[R338](../20261201/config-entry-r338/README.md)
+- **后果**：NM 拒绝应用（`Invalid IPv4 address prefix '33'`、`status should not be UNKNOWN`），Kura 配置与 NM profile 分叉；畸形 NAT 行把两条显式 NAT 整体替换为空（MASQUERADE 4→2）；带快照的写入把坏值固化，真实 reboot 后不一致保持。校验入口的读改写随后被 400 挡住，只能显式提交正确值恢复。
+- **范围**：凡是绕过专用 REST 的入口都一样——Agent 远程配置（`kura.configuration.update`，取决于 allowlist 是否放入这两个 pid）与 GWT 直连服务。根因是 Core 写路径对 SelfConfiguringComponent 没有值校验。
+- **建议（待核定）**：把校验下沉到 Core 写路径的统一校验点 `ProviderDefinition.withValidatedProperties`（网络服务以带 `AttributeDefinition.validate` 的 provider 形式发布元数据），所有入口共用；需重出 Core/Networking 包并复验。
+- **现场规则**：网络与防火墙配置只经 `networkConfiguration/v1` 或 GWT 事务路径修改。`yofc-gw-13` 用后删除，只留 R21。完整 **6/12**。
+
 ## 2026-12-06 R337 #4 v4 防火墙读回窗口：PUT 后约 0.5–1 秒内读到旧规则，窗口内写回会回退刚提交的规则（已量测；组件侧试验修复无效已撤回）
 
 - **现象**：v4 防火墙是 SelfConfiguringComponent，读回来自组件自身；Core 的 PUT 只把新配置写进 Config Admin，由 DS 异步投递。发行集上 PUT 新增端口后，同会话紧接着的 GET 返回应用前的旧规则，原样写回得到 200，刚提交的端口被回退。[R337](../20261201/firewall-readback-r337/README.md)
