@@ -22,7 +22,7 @@
 
 - **Root 设备号**：OPC UA 那轮冷启后 `/` 的设备号由 `1048759` 变为 `1048761`（inode `13636433` 与 machine-id 不变），与 R241 记录的容器冷启现象一致；其后两轮又回到 `1048759`。本轮以 inode + machine-id + 容器 ID + 原件摘要判定“同 Root”，设备号变化如实记录。
 - **登记表顺序**：重装把 sibling 追加到末尾，六轮之后顺序几经重排、条目集合不变。`sibling-install-order` 是安装顺序记录，顺序变化的影响未在本轮评估（最终态各包均已装、Main 合法）。
-- 脚本迭代中产生的 rc≠0（循环条件写反、残留 lock 标记、`xargs` 对目录/符号链接、`;&` 语法、函数未导出）都发生在对应检查之前或仅是检查脚本本身，已改名的 stale 日志保留在工作区现场；上表各步的通过记录均为修正后的独立标签。Triton 的中断记录在 [triton-interrupt-ok.log](evidence/triton-interrupt-ok.log)（当次脚本在中断完成后的状态打印处出错，随后以独立标签完成核对）。
+- 脚本迭代中产生的 rc≠0（循环条件写反、残留 lock 标记、`xargs` 对目录/符号链接、`;&` 语法、函数未导出）都发生在对应检查之前或仅是检查脚本本身，已改名的 stale 日志保留在工作区现场；上表各步的通过记录均为修正后的独立标签。Triton 的中断记录在 [triton-interrupt-ok.log](evidence/triton-interrupt-ok.log)（当次脚本在中断完成后的状态打印处出错，随后以独立标签完成核对）；Triton 的重装首次 `dpkg -i` 已退出 0 但停在“登记表顺序必须相同”的旧断言，[重装日志](evidence/triton-reinstall.log) 是修正断言后的核对（其余五包的重装日志含 `dpkg -i` 本体）。
 - 本轮只做 purge 中断；这些包的 unpacked/half-configured **安装**中断与换版仍未做（Position 的换版见 R252）。
 
 ## 停机与保护点
