@@ -1,0 +1,54 @@
+    kura-artemis not-installed 
+    kura-camel not-installed 
+    kura-cloud not-installed 
+    kura-core-firewall-boot-forwarding-v1 not-installed 
+    kura-core-firewall-boot-model-v1 not-installed 
+    kura-core-firewall-boot-step-v1 not-installed 
+    kura-core-firewall-forwarding-v1 not-installed 
+    kura-core-firewall-initialize-v1 not-installed 
+    kura-core-firewall-readback-v1 not-installed 
+    kura-core-networking-unit-v2 not-installed 
+    kura-core-osgi-api2 not-installed 
+    kura-core-wire-script-engine-v1 not-installed 
+    kura-deployment 2.0.0+api2~git20261203142658.a893fa5-1 installed
+    kura-firewall-only not-installed 
+    kura-management-agent 0.1.0~r289.017f799-1 installed
+    kura-management-ui 3.0.0+api2~git20261203075433.e03c807-1 installed
+    kura-networking 3.0.0~git20261205102111.729c661-297 installed
+    kura-opcua not-installed 
+    kura-position not-installed 
+    kura-triton not-installed 
+    kura-wires 3.0.0+api2~git20261202191014.36b6aff-1 installed
+
+Kura encryption key is provisioned privately; existing encrypted data was not reencrypted.
+CONFIGURED upgrade /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+dpkg-configure-core=0
+the upgrade recovery copy was retired by the configure
+the encryption key is byte-identical to the baseline
+--- the installer's own account of the configure:
+INSTALLER upgrade /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+INSTALLER upgrade /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+INSTALLER upgrade /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+INSTALLER upgrade /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+INSTALLER upgrade /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+PREPARED upgrade /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+PREPARED upgrade /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Upgrade complete: previous snapshots, deployment packages and keys restored.
+READY upgrade /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+READY upgrade /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+READY upgrade /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Kura right after the configure, before any start command: inactive; kura.service: unit-file=enabled load=loaded active=inactive mainpid=0
+kura-core installed 6.0.0+api2~git20261205025458.a04b2f5-1
+kura-deployment installed 2.0.0+api2~git20261203142658.a893fa5-1
+kura-management-agent installed 0.1.0~r289.017f799-1
+kura-management-ui installed 3.0.0+api2~git20261203075433.e03c807-1
+kura-networking installed 3.0.0~git20261205102111.729c661-297
+kura-wires installed 3.0.0+api2~git20261202191014.36b6aff-1
+kura.service: unit-file=enabled load=loaded active=inactive mainpid=0
+encryption key: 553d54ad70e0a9ee…
+/opt/eclipse: .kura-ownership.lock,kura,kura-deployment-files,kura-deployment-main-gate,kura-filemove-approvals,kura-filemove-socket,kura-filemove-source-receipts,kura-filemove-state,kura_6.0.0-SNAPSHOT_linux
+snapshots: snapshot_0.xml,snapshot_1796597298518.xml,snapshot_1796597299224.xml
+seeded file under /opt/eclipse/kura: user/snapshots/snapshot_0.xml: OK
+seeded file under /opt/eclipse/kura: user/snapshots/snapshot_1796597298518.xml: OK
+seeded file under /opt/eclipse/kura: user/snapshots/snapshot_1796597299224.xml: OK
+seeded file under /opt/eclipse/kura: data/r362-marker.txt: OK

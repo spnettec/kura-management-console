@@ -1,3 +1,11 @@
+## 2026-12-07 R362 发行集上 Core 的 `dpkg --unpack`（原位升级停在解包之后）跨冷启通过：门禁拦住 Kura，续配后数据回填
+
+- **做法**：对已安装的发行 Core 执行 `dpkg --unpack`（同一个 deb，dpkg 走 upgrade 分支），在 `unpacked` 状态下冷启一次，再 `dpkg --configure kura-core`。埋点同 R361（首登改掉的 `admin` 口令、REST 建的实例 `r362-mem`、运行数据标记文件、全部快照摘要）；四个依赖包全程 installed。[R362](../20261201/core-unpacked-r362/README.md)
+- **结果**：解包、冷启、续配每步退出 0。解包后包是 `iU unpacked`、`dpkg --audit` 点名它；围栏 `MAINTENANCE`/`upgrade` 立起，旧安装树被整体摘到 `/opt/eclipse/.kura-preserve/.old-home`，升级恢复副本已发布；**安装树只剩出厂文件**；Kura 停着。冷启后原样——包仍 `unpacked`、没有东西替操作者续配、Kura 被单元断言拦住（`AssertResult=no`）；埋点文件在恢复副本与旧安装树里各一份逐字节相同；Agent 全程 `APPLIED/REFUSED`、服务 0 次重启。续配后 `CONFIGURED upgrade`，安装器记 `Upgrade complete: previous snapshots, deployment packages and keys restored.`，**Kura 首次启动之前**数据已回位且逐字节相同；读回夹具口令 200、`admin/admin` 401、HTTPS 证书不变、Agent 自动回 `READY`；再冷启后不变。
+- **#3 包级矩阵**：Core 的升级中断在解包后这一格闭合（同版本包；两个真实版本之间的完整升级已由 R302 覆盖）。仍缺：Core 的安装中断（postinst 进行中被杀）、purge 中断，Artemis 换版中断，发布代路径，以及待你定的六组件组合矩阵。
+- **场景身份更正（也适用于 R361）**：R361、R362 两个容器开机后的 `/etc/machine-id` 相同——systemd 首次启动时把我放进 `identity.tar` 的带连字符 UUID 换成了它对本 VM 的确定性默认值（R360 的 32 位十六进制形式被保留）。已用一次性容器对照并删除。产品身份每台各自生成（两轮加密钥不同），证据不依赖它；之后改用 32 位十六进制。
+- **如实登记**：4 条非 0 退出码都是我的脚本问题（解包后去安装树找埋点文件、摘要文件名写错、取证文件名检查过宽两次），已重做取代，原记录保留；分四段驱动。容器用后删除，其余环境不变。完整 **6/12**。
+
 ## 2026-12-07 R361 发行集上 Core 的 remove → 冷启 → 不 purge 直接重装通过：封存的用户数据逐字节回填；附带发现一条待你定
 
 - **做法**：与 R360 同一批发行 deb、同一套顺序，只是中间不 purge。移除前先埋下辨认物——首登改掉的 `admin` 口令、经产品 REST 建的 `H2DbService` 实例 `r361-mem`、运行数据目录里的一个标记文件、全部快照的 SHA-256。[R361](../20261201/core-restore-r361/README.md)

@@ -1,0 +1,24 @@
+version installed: 6.0.0+api2~git20261205025458.a04b2f5-1; version in the deb: 6.0.0+api2~git20261205025458.a04b2f5-1
+Preparing to unpack /srv/yofc-r362/core.deb ...
+Kura private encryption key is ready.
+Upgrading KURA: stopping the running instance; snapshots, deployment packages and keys are preserved.
+Kura private encryption key is ready.
+
+Upgrade install of kura-core (in place). Snapshots, deployment packages (.dp) and security keys are preserved.
+Installing Kura...
+
+Unpacking kura-core (6.0.0+api2~git20261205025458.a04b2f5-1) over (6.0.0+api2~git20261205025458.a04b2f5-1) ...
+dpkg-unpack-core=0
+package state: iU  unpacked 6.0.0+api2~git20261205025458.a04b2f5-1
+--- dpkg --audit:
+The following packages have been unpacked but not yet configured.
+They must be configured using dpkg --configure or the configure
+menu option in dselect for them to work:
+ kura-core            Open-source IoT edge framework based on Java/OSGi
+
+fence: {'id': '26ca2575-8b1c-4fed-81ba-7b70d82b9192', 'state': 'MAINTENANCE', 'firstAction': 'upgrade'}
+upgrade recovery copy: .capture.json,.old-home,.payload-issued.json,addon-data,bin,console,data,encryption,framework,libexec,log,packages,siblings,systemd,user
+kura.service: unit-file=enabled load=loaded active=inactive mainpid=0
+unit assertion lines: AssertPathExists=!/var/lib/kura-key-service/maintenance.json;AssertPathExists=/etc/kura/credentials/kura_encryption_key
+/opt/eclipse: .kura-ownership.lock,.kura-preserve,kura,kura-deployment-files,kura-deployment-main-gate,kura-filemove-approvals,kura-filemove-socket,kura-filemove-source-receipts,kura-filemove-state,kura_6.0.0-SNAPSHOT_linux
+sha256sum: data/r362-marker.txt: No such file or directory

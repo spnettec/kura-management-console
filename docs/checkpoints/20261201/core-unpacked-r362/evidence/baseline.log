@@ -1,0 +1,26 @@
+Root 44:14046305
+kura-core installed 6.0.0+api2~git20261205025458.a04b2f5-1
+kura-deployment installed 2.0.0+api2~git20261203142658.a893fa5-1
+kura-management-agent installed 0.1.0~r289.017f799-1
+kura-management-ui installed 3.0.0+api2~git20261203075433.e03c807-1
+kura-networking installed 3.0.0~git20261205102111.729c661-297
+kura-wires installed 3.0.0+api2~git20261202191014.36b6aff-1
+kura.service: unit-file=enabled load=loaded active=active mainpid=3261
+encryption key: 553d54ad70e0a9ee…
+snapshots: snapshot_0.xml
+retained: absent
+fence: absent
+/opt/eclipse: .kura-ownership.lock,kura,kura-deployment-files,kura-deployment-main-gate,kura-filemove-approvals,kura-filemove-socket,kura-filemove-source-receipts,kura-filemove-state,kura_6.0.0-SNAPSHOT_linux
+active active
+Agent status: {'state': 'APPLIED', 'currentReadiness': 'READY'}
+HTTPS certificate: subject=C=������, ST=������, L=������, O=������������������������������������, OU=���������������, CN=YOFC
+HTTPS certificate: notAfter=Sep  1 22:47:49 2029 GMT
+HTTPS certificate: sha256 Fingerprint=F0:9E:EF:26:87:E1:53:96:6A:A7:39:58:FC:3F:58:69:5C:C8:F1:E3:2A:5C:E8:6E:E1:15:45:6B:99:12:3C:74
+HTTPS certificate file digest: e6d9b7d3e935d4a5…
+the HTTPS certificate is the one the first installation issued
+login as admin with the fixture password: HTTP 200; {"passwordChangeNeeded":true}
+first-login password change: HTTP 204
+login as admin with the fixture password: HTTP 200; {"passwordChangeNeeded":false}
+the administrator password is now the fixture password
+logged in; passwordChangeNeeded=False
+tracked-before	200

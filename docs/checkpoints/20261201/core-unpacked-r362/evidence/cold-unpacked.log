@@ -1,0 +1,46 @@
+D-Bus id changed across the cold boot; PID 1 up since 2026-11-28 07:58:23
+package state: iU  unpacked 6.0.0+api2~git20261205025458.a04b2f5-1
+--- dpkg --audit after the cold boot:
+The following packages have been unpacked but not yet configured.
+They must be configured using dpkg --configure or the configure
+menu option in dselect for them to work:
+ kura-core            Open-source IoT edge framework based on Java/OSGi
+
+fence: {'id': '26ca2575-8b1c-4fed-81ba-7b70d82b9192', 'state': 'MAINTENANCE', 'firstAction': 'upgrade'}
+upgrade recovery copy: .capture.json,.old-home,.payload-issued.json,addon-data,bin,console,data,encryption,framework,libexec,log,packages,siblings,systemd,user
+kura.service: unit-file=enabled load=loaded active=inactive mainpid=0
+--- why Kura did not start at this boot:
+Result=success NRestarts=0 LoadState=loaded ActiveState=inactive SubState=dead AssertResult=no
+1:# /usr/lib/systemd/system/kura.service
+4:AssertPathExists=!/var/lib/kura-key-service/maintenance.json
+6:AssertPathExists=/etc/kura/credentials/kura_encryption_key
+32:ExecCondition=+/usr/bin/setpriv --bounding-set=-all,+setgid,+setpcap --inh-caps=-all --ambient-caps=-all --no-new-privs /usr/bin/python3 -I -B /opt/eclipse/kura/bin/kura_nm_boot_condition.py
+33:ExecCondition=/usr/bin/python3 -I -B /opt/eclipse/kura/bin/kura_recovery_launch.py condition
+66:# /usr/lib/systemd/system/kura.service.d/kura-networking.conf
+--- generator output for this boot:
+(no kura generator output)
+--- journal, kura.service, the newest lines:
+2026-12-06T22:48:06+00:00 yofc-core-unpacked-r362-20261207 python3[2914]: Kura su PAM policy check-installed accepted.
+2026-12-06T22:48:06+00:00 yofc-core-unpacked-r362-20261207 sh[2959]: [gen_config_ini] duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+/opt/eclipse: .kura-ownership.lock,.kura-preserve,kura,kura-deployment-files,kura-deployment-main-gate,kura-filemove-approvals,kura-filemove-socket,kura-filemove-source-receipts,kura-filemove-state,kura_6.0.0-SNAPSHOT_linux
+install tree: /opt/eclipse/kura -> /opt/eclipse/kura_6.0.0-SNAPSHOT_linux; entries: bin,framework,install,libexec,log4j,packages,plugins,share,user
+install tree snapshots (factory): snapshot_0.xml
+seeded file under /opt/eclipse/.kura-preserve: user/snapshots/snapshot_0.xml: OK
+seeded file under /opt/eclipse/.kura-preserve: user/snapshots/snapshot_1796597298518.xml: OK
+seeded file under /opt/eclipse/.kura-preserve: user/snapshots/snapshot_1796597299224.xml: OK
+seeded file under /opt/eclipse/.kura-preserve: data/r362-marker.txt: OK
+seeded file under /opt/eclipse/.kura-preserve/.old-home: user/snapshots/snapshot_0.xml: OK
+seeded file under /opt/eclipse/.kura-preserve/.old-home: user/snapshots/snapshot_1796597298518.xml: OK
+seeded file under /opt/eclipse/.kura-preserve/.old-home: user/snapshots/snapshot_1796597299224.xml: OK
+seeded file under /opt/eclipse/.kura-preserve/.old-home: data/r362-marker.txt: OK
+the encryption key is byte-identical to the baseline
+active active
+Agent status: {'state': 'APPLIED', 'currentReadiness': 'REFUSED'}
+Agent service: NRestarts=0 ActiveState=active SubState=running
+registry in the upgrade copy: networking,management-ui,deployment,wires
+kura-core unpacked 6.0.0+api2~git20261205025458.a04b2f5-1
+kura-deployment installed 2.0.0+api2~git20261203142658.a893fa5-1
+kura-management-agent installed 0.1.0~r289.017f799-1
+kura-management-ui installed 3.0.0+api2~git20261203075433.e03c807-1
+kura-networking installed 3.0.0~git20261205102111.729c661-297
+kura-wires installed 3.0.0+api2~git20261202191014.36b6aff-1

@@ -1,0 +1,21 @@
+install tree: /opt/eclipse/kura -> /opt/eclipse/kura_6.0.0-SNAPSHOT_linux; entries: bin,framework,install,libexec,log4j,packages,plugins,share,user
+install tree snapshots (factory): snapshot_0.xml
+seeded file under /opt/eclipse/.kura-preserve: user/snapshots/snapshot_0.xml: OK
+seeded file under /opt/eclipse/.kura-preserve: user/snapshots/snapshot_1796597298518.xml: OK
+seeded file under /opt/eclipse/.kura-preserve: user/snapshots/snapshot_1796597299224.xml: OK
+seeded file under /opt/eclipse/.kura-preserve: data/r362-marker.txt: OK
+seeded file under /opt/eclipse/.kura-preserve/.old-home: user/snapshots/snapshot_0.xml: OK
+seeded file under /opt/eclipse/.kura-preserve/.old-home: user/snapshots/snapshot_1796597298518.xml: OK
+seeded file under /opt/eclipse/.kura-preserve/.old-home: user/snapshots/snapshot_1796597299224.xml: OK
+seeded file under /opt/eclipse/.kura-preserve/.old-home: data/r362-marker.txt: OK
+the encryption key is byte-identical to the baseline
+active active
+Agent status: {'state': 'APPLIED', 'currentReadiness': 'REFUSED'}
+Agent service: NRestarts=0 ActiveState=active SubState=running
+registry in the upgrade copy: networking,management-ui,deployment,wires
+kura-core unpacked 6.0.0+api2~git20261205025458.a04b2f5-1
+kura-deployment installed 2.0.0+api2~git20261203142658.a893fa5-1
+kura-management-agent installed 0.1.0~r289.017f799-1
+kura-management-ui installed 3.0.0+api2~git20261203075433.e03c807-1
+kura-networking installed 3.0.0~git20261205102111.729c661-297
+kura-wires installed 3.0.0+api2~git20261202191014.36b6aff-1
