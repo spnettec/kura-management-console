@@ -1,0 +1,403 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] Parent POM for kura-cloud                                          [pom]
+[INFO] org.eclipse.kura.cloud.base.provider                            [bundle]
+[INFO] org.eclipse.kura.cloudconnection.eclipseiot.mqtt.provider       [bundle]
+[INFO] org.eclipse.kura.cloudconnection.kapua.mqtt.provider            [bundle]
+[INFO] org.eclipse.kura.cloudconnection.raw.mqtt.provider              [bundle]
+[INFO] org.eclipse.kura.cloudconnection.sparkplug.mqtt.provider        [bundle]
+[INFO] org.eclipse.kura.core.cloud.factory                             [bundle]
+[INFO] org.eclipse.kura.misc.cloudcat                                  [bundle]
+[INFO] org.eclipse.kura.rest.cloudconnection.provider                  [bundle]
+[INFO] kura-cloud.distrib                                                 [pom]
+[INFO] 
+[INFO] -----------------< org.eclipse.kura:kura-cloud.parent >-----------------
+[INFO] Building Parent POM for kura-cloud 3.0.0-SNAPSHOT                 [1/10]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] -------< org.eclipse.kura:org.eclipse.kura.cloud.base.provider >--------
+[INFO] Building org.eclipse.kura.cloud.base.provider 3.0.0-SNAPSHOT      [2/10]
+[INFO]   from org.eclipse.kura.cloud.base.provider/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] Loaded 24707 auto-discovered prefixes for remote repository Maven repo (prefixes-Maven repo.txt)
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.cloud.base.provider ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloud.base.provider/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloud.base.provider/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.cloud.base.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloud.base.provider/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 9 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.cloud.base.provider ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 17 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- build-helper:3.6.2:add-test-source (cloud-integration-fixtures) @ org.eclipse.kura.cloud.base.provider ---
+[INFO] Test Source directory: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloud.base.provider/../../build-support/cloud-integration-tests/src/test/java added.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.cloud.base.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloud.base.provider/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.cloud.base.provider ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 8 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.cloud.base.provider ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.cloud.base.provider ---
+[WARNING] Include-Resource: overriding OSGI-INF/data.xml=OSGI-INF/data.xml,OSGI-INF/l10n/DataService_en.properties=OSGI-INF/l10n/DataService_en.properties,OSGI-INF/l10n/DataService_zh.properties=OSGI-INF/l10n/DataService_zh.properties,OSGI-INF/l10n/MqttDataTransport_en.properties=OSGI-INF/l10n/MqttDataTransport_en.properties,OSGI-INF/l10n/MqttDataTransport_zh.properties=OSGI-INF/l10n/MqttDataTransport_zh.properties,OSGI-INF/metatype/org.eclipse.kura.core.data.transport.mqtt.MqttDataTransport.xml=OSGI-INF/metatype/org.eclipse.kura.core.data.transport.mqtt.MqttDataTransport.xml,OSGI-INF/metatype/org.eclipse.kura.data.DataService.xml=OSGI-INF/metatype/org.eclipse.kura.data.DataService.xml,OSGI-INF/mqttDataTransport.xml=OSGI-INF/mqttDataTransport.xml,about.html=about.html with /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloud.base.provider/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloud.base.provider/target/org.eclipse.kura.cloud.base.provider-3.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloud.base.provider/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] --- jar:3.4.2:test-jar (integration-fixtures) @ org.eclipse.kura.cloud.base.provider ---
+[INFO] Building jar: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloud.base.provider/target/org.eclipse.kura.cloud.base.provider-3.0.0-SNAPSHOT-fixtures.jar
+[INFO] 
+[INFO] --< org.eclipse.kura:org.eclipse.kura.cloudconnection.eclipseiot.mqtt.provider >--
+[INFO] Building org.eclipse.kura.cloudconnection.eclipseiot.mqtt.provider 3.0.0-SNAPSHOT [3/10]
+[INFO]   from org.eclipse.kura.cloudconnection.eclipseiot.mqtt.provider/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.cloudconnection.eclipseiot.mqtt.provider ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloudconnection.eclipseiot.mqtt.provider/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloudconnection.eclipseiot.mqtt.provider/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- dependency:3.8.1:copy (copy-private-embedded-jars) @ org.eclipse.kura.cloudconnection.eclipseiot.mqtt.provider ---
+[INFO] Configured Artifact: com.google.protobuf:protobuf-java:4.30.2:jar
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.cloudconnection.eclipseiot.mqtt.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloudconnection.eclipseiot.mqtt.provider/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 10 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.cloudconnection.eclipseiot.mqtt.provider ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 19 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.cloudconnection.eclipseiot.mqtt.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloudconnection.eclipseiot.mqtt.provider/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.cloudconnection.eclipseiot.mqtt.provider ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.cloudconnection.eclipseiot.mqtt.provider ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.cloudconnection.eclipseiot.mqtt.provider ---
+[WARNING] Include-Resource: overriding OSGI-INF/cloud.xml=OSGI-INF/cloud.xml,OSGI-INF/cloudConnectionFactory.xml=OSGI-INF/cloudConnectionFactory.xml,OSGI-INF/cloudPublisher.xml=OSGI-INF/cloudPublisher.xml,OSGI-INF/l10n/CloudPublisher_en.properties=OSGI-INF/l10n/CloudPublisher_en.properties,OSGI-INF/l10n/CloudPublisher_zh.properties=OSGI-INF/l10n/CloudPublisher_zh.properties,OSGI-INF/l10n/ConnectionManager_en.properties=OSGI-INF/l10n/ConnectionManager_en.properties,OSGI-INF/l10n/ConnectionManager_zh.properties=OSGI-INF/l10n/ConnectionManager_zh.properties,OSGI-INF/metatype/org.eclipse.kura.cloudconnection.eclipseiot.mqtt.CloudPublisher.xml=OSGI-INF/metatype/org.eclipse.kura.cloudconnection.eclipseiot.mqtt.CloudPublisher.xml,OSGI-INF/metatype/org.eclipse.kura.cloudconnection.eclipseiot.mqtt.ConnectionManager.xml=OSGI-INF/metatype/org.eclipse.kura.cloudconnection.eclipseiot.mqtt.ConnectionManager.xml,about.html=about.html with /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloudconnection.eclipseiot.mqtt.provider/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloudconnection.eclipseiot.mqtt.provider/target/org.eclipse.kura.cloudconnection.eclipseiot.mqtt.provider-3.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloudconnection.eclipseiot.mqtt.provider/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] --< org.eclipse.kura:org.eclipse.kura.cloudconnection.kapua.mqtt.provider >--
+[INFO] Building org.eclipse.kura.cloudconnection.kapua.mqtt.provider 3.0.0-SNAPSHOT [4/10]
+[INFO]   from org.eclipse.kura.cloudconnection.kapua.mqtt.provider/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.cloudconnection.kapua.mqtt.provider ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloudconnection.kapua.mqtt.provider/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloudconnection.kapua.mqtt.provider/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- dependency:3.8.1:copy (copy-private-embedded-jars) @ org.eclipse.kura.cloudconnection.kapua.mqtt.provider ---
+[INFO] Configured Artifact: com.google.protobuf:protobuf-java:4.30.2:jar
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.cloudconnection.kapua.mqtt.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloudconnection.kapua.mqtt.provider/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 14 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.cloudconnection.kapua.mqtt.provider ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 24 source files with javac [debug parameters release 21] to target/classes
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloudconnection.kapua.mqtt.provider/src/main/java/org/eclipse/kura/core/cloud/CloudClientImpl.java: Some input files use or override a deprecated API.
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloudconnection.kapua.mqtt.provider/src/main/java/org/eclipse/kura/core/cloud/CloudClientImpl.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- build-helper:3.6.2:add-test-source (cloud-integration-fixtures) @ org.eclipse.kura.cloudconnection.kapua.mqtt.provider ---
+[INFO] Test Source directory: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloudconnection.kapua.mqtt.provider/../../build-support/cloud-integration-tests/src/test/java added.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.cloudconnection.kapua.mqtt.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloudconnection.kapua.mqtt.provider/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.cloudconnection.kapua.mqtt.provider ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 18 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloudconnection.kapua.mqtt.provider/src/test/java/org/eclipse/kura/core/cloud/CloudClientImplTest.java: Some input files use or override a deprecated API.
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloudconnection.kapua.mqtt.provider/src/test/java/org/eclipse/kura/core/cloud/CloudClientImplTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloudconnection.kapua.mqtt.provider/src/test/java/org/eclipse/kura/core/cloud/BirthMessagesTest.java: Some input files use unchecked or unsafe operations.
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloudconnection.kapua.mqtt.provider/src/test/java/org/eclipse/kura/core/cloud/BirthMessagesTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.cloudconnection.kapua.mqtt.provider ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.cloudconnection.kapua.mqtt.provider ---
+[WARNING] Include-Resource: overriding OSGI-INF/cloud.xml=OSGI-INF/cloud.xml,OSGI-INF/cloudCall.xml=OSGI-INF/cloudCall.xml,OSGI-INF/cloudPublisher.xml=OSGI-INF/cloudPublisher.xml,OSGI-INF/cloudSubscriber.xml=OSGI-INF/cloudSubscriber.xml,OSGI-INF/l10n/CloudPublisher_en.properties=OSGI-INF/l10n/CloudPublisher_en.properties,OSGI-INF/l10n/CloudPublisher_zh.properties=OSGI-INF/l10n/CloudPublisher_zh.properties,OSGI-INF/l10n/CloudService_en.properties=OSGI-INF/l10n/CloudService_en.properties,OSGI-INF/l10n/CloudService_zh.properties=OSGI-INF/l10n/CloudService_zh.properties,OSGI-INF/l10n/CloudSubscriber_en.properties=OSGI-INF/l10n/CloudSubscriber_en.properties,OSGI-INF/l10n/CloudSubscriber_zh.properties=OSGI-INF/l10n/CloudSubscriber_zh.properties,OSGI-INF/metatype/org.eclipse.kura.cloud.CloudService.xml=OSGI-INF/metatype/org.eclipse.kura.cloud.CloudService.xml,OSGI-INF/metatype/org.eclipse.kura.cloud.publisher.CloudPublisher.xml=OSGI-INF/metatype/org.eclipse.kura.cloud.publisher.CloudPublisher.xml,OSGI-INF/metatype/org.eclipse.kura.cloud.subscriber.CloudSubscriber.xml=OSGI-INF/metatype/org.eclipse.kura.cloud.subscriber.CloudSubscriber.xml,about.html=about.html with /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloudconnection.kapua.mqtt.provider/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloudconnection.kapua.mqtt.provider/target/org.eclipse.kura.cloudconnection.kapua.mqtt.provider-3.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloudconnection.kapua.mqtt.provider/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] --< org.eclipse.kura:org.eclipse.kura.cloudconnection.raw.mqtt.provider >--
+[INFO] Building org.eclipse.kura.cloudconnection.raw.mqtt.provider 3.0.0-SNAPSHOT [5/10]
+[INFO]   from org.eclipse.kura.cloudconnection.raw.mqtt.provider/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.cloudconnection.raw.mqtt.provider ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloudconnection.raw.mqtt.provider/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloudconnection.raw.mqtt.provider/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.cloudconnection.raw.mqtt.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloudconnection.raw.mqtt.provider/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 15 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.cloudconnection.raw.mqtt.provider ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 12 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.cloudconnection.raw.mqtt.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloudconnection.raw.mqtt.provider/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.cloudconnection.raw.mqtt.provider ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.cloudconnection.raw.mqtt.provider ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.cloudconnection.raw.mqtt.provider ---
+[WARNING] Include-Resource: overriding OSGI-INF/cloud.xml=OSGI-INF/cloud.xml,OSGI-INF/cloudPublisher.xml=OSGI-INF/cloudPublisher.xml,OSGI-INF/cloudServiceFactory.xml=OSGI-INF/cloudServiceFactory.xml,OSGI-INF/cloudSubscriber.xml=OSGI-INF/cloudSubscriber.xml,OSGI-INF/l10n/RawMqttCloudEndpoint_en.properties=OSGI-INF/l10n/RawMqttCloudEndpoint_en.properties,OSGI-INF/l10n/RawMqttCloudEndpoint_zh.properties=OSGI-INF/l10n/RawMqttCloudEndpoint_zh.properties,OSGI-INF/l10n/RawMqttPublisher_en.properties=OSGI-INF/l10n/RawMqttPublisher_en.properties,OSGI-INF/l10n/RawMqttPublisher_zh.properties=OSGI-INF/l10n/RawMqttPublisher_zh.properties,OSGI-INF/l10n/RawMqttSubscriber_en.properties=OSGI-INF/l10n/RawMqttSubscriber_en.properties,OSGI-INF/l10n/RawMqttSubscriber_zh.properties=OSGI-INF/l10n/RawMqttSubscriber_zh.properties,OSGI-INF/metatype/org.eclipse.kura.cloudconnection.raw.mqtt.cloud.RawMqttCloudEndpoint.xml=OSGI-INF/metatype/org.eclipse.kura.cloudconnection.raw.mqtt.cloud.RawMqttCloudEndpoint.xml,OSGI-INF/metatype/org.eclipse.kura.cloudconnection.raw.mqtt.publisher.RawMqttPublisher.xml=OSGI-INF/metatype/org.eclipse.kura.cloudconnection.raw.mqtt.publisher.RawMqttPublisher.xml,OSGI-INF/metatype/org.eclipse.kura.cloudconnection.raw.mqtt.subscriber.RawMqttSubscriber.xml=OSGI-INF/metatype/org.eclipse.kura.cloudconnection.raw.mqtt.subscriber.RawMqttSubscriber.xml,about.html=about.html,about_files/epl-v20.html=about_files/epl-v20.html with /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloudconnection.raw.mqtt.provider/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloudconnection.raw.mqtt.provider/target/org.eclipse.kura.cloudconnection.raw.mqtt.provider-3.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloudconnection.raw.mqtt.provider/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] --< org.eclipse.kura:org.eclipse.kura.cloudconnection.sparkplug.mqtt.provider >--
+[INFO] Building org.eclipse.kura.cloudconnection.sparkplug.mqtt.provider 3.0.0-SNAPSHOT [6/10]
+[INFO]   from org.eclipse.kura.cloudconnection.sparkplug.mqtt.provider/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- os:1.7.1:detect (default) @ org.eclipse.kura.cloudconnection.sparkplug.mqtt.provider ---
+[INFO] ------------------------------------------------------------------------
+[INFO] Detecting the operating system and CPU architecture
+[INFO] ------------------------------------------------------------------------
+[INFO] os.detected.name: osx
+[INFO] os.detected.arch: aarch_64
+[INFO] os.detected.bitness: 64
+[INFO] os.detected.version: 27.2
+[INFO] os.detected.version.major: 27
+[INFO] os.detected.version.minor: 2
+[INFO] os.detected.classifier: osx-aarch_64
+[INFO] 
+[INFO] --- protobuf:0.6.1:compile (default) @ org.eclipse.kura.cloudconnection.sparkplug.mqtt.provider ---
+[INFO] Compiling 1 proto file(s) to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloudconnection.sparkplug.mqtt.provider/target/generated-sources/protobuf/java
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.cloudconnection.sparkplug.mqtt.provider ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloudconnection.sparkplug.mqtt.provider/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloudconnection.sparkplug.mqtt.provider/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.cloudconnection.sparkplug.mqtt.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloudconnection.sparkplug.mqtt.provider/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 18 resources from  to target/classes
+[INFO] Copying 1 resource from src/main/proto to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.cloudconnection.sparkplug.mqtt.provider ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 18 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.cloudconnection.sparkplug.mqtt.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloudconnection.sparkplug.mqtt.provider/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.cloudconnection.sparkplug.mqtt.provider ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 18 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.cloudconnection.sparkplug.mqtt.provider ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.cloudconnection.sparkplug.mqtt.provider ---
+[WARNING] Include-Resource: overriding OSGI-INF/SparkplugCloudConnectionFactory.xml=OSGI-INF/SparkplugCloudConnectionFactory.xml,OSGI-INF/SparkplugCloudEndpoint.xml=OSGI-INF/SparkplugCloudEndpoint.xml,OSGI-INF/SparkplugDataTransport.xml=OSGI-INF/SparkplugDataTransport.xml,OSGI-INF/SparkplugDevice.xml=OSGI-INF/SparkplugDevice.xml,OSGI-INF/SparkplugSubscriber.xml=OSGI-INF/SparkplugSubscriber.xml,OSGI-INF/l10n/SparkplugCloudEndpoint_en.properties=OSGI-INF/l10n/SparkplugCloudEndpoint_en.properties,OSGI-INF/l10n/SparkplugCloudEndpoint_zh.properties=OSGI-INF/l10n/SparkplugCloudEndpoint_zh.properties,OSGI-INF/l10n/SparkplugDataTransport_en.properties=OSGI-INF/l10n/SparkplugDataTransport_en.properties,OSGI-INF/l10n/SparkplugDataTransport_zh.properties=OSGI-INF/l10n/SparkplugDataTransport_zh.properties,OSGI-INF/l10n/SparkplugDevice_en.properties=OSGI-INF/l10n/SparkplugDevice_en.properties,OSGI-INF/l10n/SparkplugDevice_zh.properties=OSGI-INF/l10n/SparkplugDevice_zh.properties,OSGI-INF/l10n/SparkplugSubscriber_en.properties=OSGI-INF/l10n/SparkplugSubscriber_en.properties,OSGI-INF/l10n/SparkplugSubscriber_zh.properties=OSGI-INF/l10n/SparkplugSubscriber_zh.properties,OSGI-INF/metatype/org.eclipse.kura.cloudconnection.sparkplug.mqtt.device.SparkplugDevice.xml=OSGI-INF/metatype/org.eclipse.kura.cloudconnection.sparkplug.mqtt.device.SparkplugDevice.xml,OSGI-INF/metatype/org.eclipse.kura.cloudconnection.sparkplug.mqtt.endpoint.SparkplugCloudEndpoint.xml=OSGI-INF/metatype/org.eclipse.kura.cloudconnection.sparkplug.mqtt.endpoint.SparkplugCloudEndpoint.xml,OSGI-INF/metatype/org.eclipse.kura.cloudconnection.sparkplug.mqtt.subscriber.SparkplugSubscriber.xml=OSGI-INF/metatype/org.eclipse.kura.cloudconnection.sparkplug.mqtt.subscriber.SparkplugSubscriber.xml,OSGI-INF/metatype/org.eclipse.kura.cloudconnection.sparkplug.mqtt.transport.SparkplugDataTransport.xml=OSGI-INF/metatype/org.eclipse.kura.cloudconnection.sparkplug.mqtt.transport.SparkplugDataTransport.xml,about.html=about.html,sparkplug_b.proto=src/main/proto/sparkplug_b.proto with /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloudconnection.sparkplug.mqtt.provider/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloudconnection.sparkplug.mqtt.provider/target/org.eclipse.kura.cloudconnection.sparkplug.mqtt.provider-3.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.cloudconnection.sparkplug.mqtt.provider/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] --------< org.eclipse.kura:org.eclipse.kura.core.cloud.factory >--------
+[INFO] Building org.eclipse.kura.core.cloud.factory 3.0.0-SNAPSHOT       [7/10]
+[INFO]   from org.eclipse.kura.core.cloud.factory/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.core.cloud.factory ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.core.cloud.factory/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.core.cloud.factory/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.core.cloud.factory ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.core.cloud.factory/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 2 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.core.cloud.factory ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.core.cloud.factory ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.core.cloud.factory/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.core.cloud.factory ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.core.cloud.factory ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.core.cloud.factory ---
+[WARNING] Include-Resource: overriding OSGI-INF/cloudServiceFactory.xml=OSGI-INF/cloudServiceFactory.xml,about.html=about.html with /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.core.cloud.factory/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.core.cloud.factory/target/org.eclipse.kura.core.cloud.factory-3.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.core.cloud.factory/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] ----------< org.eclipse.kura:org.eclipse.kura.misc.cloudcat >-----------
+[INFO] Building org.eclipse.kura.misc.cloudcat 3.0.0-SNAPSHOT            [8/10]
+[INFO]   from org.eclipse.kura.misc.cloudcat/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.misc.cloudcat ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.misc.cloudcat/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.misc.cloudcat/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.misc.cloudcat ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.misc.cloudcat/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 2 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.misc.cloudcat ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 5 source files with javac [debug parameters release 21] to target/classes
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.misc.cloudcat/src/main/java/org/eclipse/kura/internal/misc/cloudcat/CloudCat.java: Some input files use or override a deprecated API.
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.misc.cloudcat/src/main/java/org/eclipse/kura/internal/misc/cloudcat/CloudCat.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.misc.cloudcat ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.misc.cloudcat/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.misc.cloudcat ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.misc.cloudcat ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.misc.cloudcat ---
+[WARNING] Include-Resource: overriding OSGI-INF/CloudCat.xml=OSGI-INF/CloudCat.xml,OSGI-INF/metatype/org.eclipse.kura.misc.cloudcat.CloudCat.xml=OSGI-INF/metatype/org.eclipse.kura.misc.cloudcat.CloudCat.xml with /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.misc.cloudcat/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.misc.cloudcat/target/org.eclipse.kura.misc.cloudcat-3.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.misc.cloudcat/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] --< org.eclipse.kura:org.eclipse.kura.rest.cloudconnection.provider >---
+[INFO] Building org.eclipse.kura.rest.cloudconnection.provider 3.0.0-SNAPSHOT [9/10]
+[INFO]   from org.eclipse.kura.rest.cloudconnection.provider/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.rest.cloudconnection.provider ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.rest.cloudconnection.provider/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.rest.cloudconnection.provider/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.rest.cloudconnection.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.rest.cloudconnection.provider/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 3 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.rest.cloudconnection.provider ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 17 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.rest.cloudconnection.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.rest.cloudconnection.provider/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.rest.cloudconnection.provider ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.rest.cloudconnection.provider/src/test/java/org/eclipse/kura/internal/rest/cloudconnection/provider/test/CloudConnectionEndpointsTest.java: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.rest.cloudconnection.provider/src/test/java/org/eclipse/kura/internal/rest/cloudconnection/provider/test/CloudConnectionEndpointsTest.java uses unchecked or unsafe operations.
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.rest.cloudconnection.provider/src/test/java/org/eclipse/kura/internal/rest/cloudconnection/provider/test/CloudConnectionEndpointsTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.rest.cloudconnection.provider ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.rest.cloudconnection.provider ---
+[WARNING] Include-Resource: overriding OSGI-INF/CloudConnectionRestService.xml=OSGI-INF/CloudConnectionRestService.xml,about.html=about.html,about_files/epl-v20.html=about_files/epl-v20.html with /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.rest.cloudconnection.provider/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.rest.cloudconnection.provider/target/org.eclipse.kura.rest.cloudconnection.provider-3.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/bundles/org.eclipse.kura.rest.cloudconnection.provider/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] ----------------< org.eclipse.kura:kura-cloud.distrib >-----------------
+[INFO] Building kura-cloud.distrib 3.0.0-SNAPSHOT                       [10/10]
+[INFO]   from /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/distrib/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- build-helper:3.6.0:regex-property (regex-property) @ kura-cloud.distrib ---
+[INFO] 
+[INFO] --- antrun:3.1.0:run (read-package-git-head) @ kura-cloud.distrib ---
+[INFO] Executing tasks
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- dependency:3.8.1:copy-dependencies (get-bundles-to-distrib) @ kura-cloud.distrib ---
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-cloud-control) @ kura-cloud.distrib ---
+[INFO] Executing tasks
+[INFO]      [copy] Copying 2 files to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/distrib/target/cloud-control
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- jdeb:1.14:jdeb (generate-deb) @ kura-cloud.distrib ---
+[INFO] Accepted outputTimestamp parameter: 1980-02-01T00:00:00Z
+[INFO] Creating debian package: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/distrib/target/deb/kura-cloud_3.0.0+api2~git20261206003419.6344527-325_all.deb
+[INFO] Building data
+[INFO] file:./opt/eclipse/kura/siblings/cloud/1/org.eclipse.kura.cloud.base.provider-3.0.0-SNAPSHOT.jar size:89157 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: ef4172a83358d37027600cf5677d3d91
+[INFO] file:./opt/eclipse/kura/siblings/cloud/4s/org.eclipse.kura.cloudconnection.eclipseiot.mqtt.provider-3.0.0-SNAPSHOT.jar size:1854365 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 284be75b1fa57381d98cbcbc675d0d62
+[INFO] file:./opt/eclipse/kura/siblings/cloud/4s/org.eclipse.kura.cloudconnection.kapua.mqtt.provider-3.0.0-SNAPSHOT.jar size:1878901 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 3053d85d8d388f585c2bb54a0cf90a2f
+[INFO] file:./opt/eclipse/kura/siblings/cloud/4s/org.eclipse.kura.cloudconnection.raw.mqtt.provider-3.0.0-SNAPSHOT.jar size:53782 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 2b5f0ea717fb6c309581abb684a4acb6
+[INFO] file:./opt/eclipse/kura/siblings/cloud/4s/org.eclipse.kura.cloudconnection.sparkplug.mqtt.provider-3.0.0-SNAPSHOT.jar size:297754 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 1714ff49c20f1e7bc2817d91c8909f52
+[INFO] file:./opt/eclipse/kura/siblings/cloud/4s/org.eclipse.kura.core.cloud.factory-3.0.0-SNAPSHOT.jar size:9826 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: ad03d29c032715099fc620462b4f2c81
+[INFO] file:./opt/eclipse/kura/siblings/cloud/4s/org.eclipse.kura.misc.cloudcat-3.0.0-SNAPSHOT.jar size:24612 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: ae98360c6ac6742de8ff1f4ee9fbf19b
+[INFO] file:./opt/eclipse/kura/siblings/cloud/6s/org.eclipse.kura.rest.cloudconnection.provider-3.0.0-SNAPSHOT.jar size:44411 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 16a620695bab5ed7ef3b48def68da6a7
+[INFO] file:./opt/eclipse/kura/libexec/addons/cloud/kura_cloud_install.sh size:736 mode:493 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: b3d83e8ed916714c8e78af83fcf8fb72
+[INFO] file:./opt/eclipse/kura/libexec/addons/cloud/sibling_registry.sh size:4389 mode:493 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: fc0c33333f0457eff2243631a276cd54
+[INFO] file:./opt/eclipse/kura/libexec/addons/cloud/kura_cloud_capability.sh size:5159 mode:493 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 7d9672371b6477e27bf5bb7bd8ec350e
+[INFO] file:./opt/eclipse/kura/libexec/addons/cloud/kura_cloud_uninstall.sh size:667 mode:493 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 1ce98b9e2cfab747e4a8dfc735942195
+[INFO] Total size: 4263759
+[INFO] Building conffiles
+[INFO] Building control
+[INFO] Adding control: postinst
+[INFO] Adding control: postrm
+[INFO] Skipping 'conffiles' generation. No entries defined in maven/pom or ant/build.xml.
+[INFO] Adding control: control
+[INFO] Adding control: md5sums
+[INFO] Creating changes file: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/distrib/target/kura-cloud.distrib_3.0.0~git20261206003419.6344527_all.changes
+[INFO] Attaching created debian package /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-cloud/distrib/target/deb/kura-cloud_3.0.0+api2~git20261206003419.6344527-325_all.deb
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for Parent POM for kura-cloud 3.0.0-SNAPSHOT:
+[INFO] 
+[INFO] Parent POM for kura-cloud .......................... SUCCESS [  0.000 s]
+[INFO] org.eclipse.kura.cloud.base.provider ............... SUCCESS [  1.709 s]
+[INFO] org.eclipse.kura.cloudconnection.eclipseiot.mqtt.provider SUCCESS [  0.817 s]
+[INFO] org.eclipse.kura.cloudconnection.kapua.mqtt.provider SUCCESS [  0.818 s]
+[INFO] org.eclipse.kura.cloudconnection.raw.mqtt.provider . SUCCESS [  0.161 s]
+[INFO] org.eclipse.kura.cloudconnection.sparkplug.mqtt.provider SUCCESS [  3.971 s]
+[INFO] org.eclipse.kura.core.cloud.factory ................ SUCCESS [  0.121 s]
+[INFO] org.eclipse.kura.misc.cloudcat ..................... SUCCESS [  0.090 s]
+[INFO] org.eclipse.kura.rest.cloudconnection.provider ..... SUCCESS [  0.232 s]
+[INFO] kura-cloud.distrib ................................. SUCCESS [  0.474 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  8.709 s
+[INFO] Finished at: 2026-12-06T08:34:28+08:00
+[INFO] ------------------------------------------------------------------------

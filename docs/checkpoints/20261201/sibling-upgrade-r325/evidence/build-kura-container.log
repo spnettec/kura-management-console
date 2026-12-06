@@ -1,0 +1,147 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] Parent POM for kura-container                                      [pom]
+[INFO] org.eclipse.kura.container.orchestration.provider               [bundle]
+[INFO] org.eclipse.kura.container.provider                             [bundle]
+[INFO] kura-container.distrib                                             [pom]
+[INFO] 
+[INFO] ---------------< org.eclipse.kura:kura-container.parent >---------------
+[INFO] Building Parent POM for kura-container 3.0.0-SNAPSHOT              [1/4]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --< org.eclipse.kura:org.eclipse.kura.container.orchestration.provider >--
+[INFO] Building org.eclipse.kura.container.orchestration.provider 3.0.0-SNAPSHOT [2/4]
+[INFO]   from org.eclipse.kura.container.orchestration.provider/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.container.orchestration.provider ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-container/bundles/org.eclipse.kura.container.orchestration.provider/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-container/bundles/org.eclipse.kura.container.orchestration.provider/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- dependency:3.8.1:copy (copy-private-embedded-jars) @ org.eclipse.kura.container.orchestration.provider ---
+[INFO] Configured Artifact: commons-codec:commons-codec:1.16.1:jar
+[INFO] Configured Artifact: org.apache.commons:commons-compress:1.26.1:jar
+[INFO] Configured Artifact: commons-io:commons-io:2.15.1:jar
+[INFO] Configured Artifact: commons-lang:commons-lang:2.6:jar
+[INFO] Configured Artifact: com.github.docker-java:docker-java-api:3.2.12:jar
+[INFO] Configured Artifact: com.github.docker-java:docker-java-core:3.2.12:jar
+[INFO] Configured Artifact: com.github.docker-java:docker-java-transport-httpclient5:3.7.1:jar
+[INFO] Configured Artifact: com.github.docker-java:docker-java-transport:3.7.1:jar
+[INFO] Configured Artifact: com.github.docker-java:docker-java:3.2.12:jar
+[INFO] Configured Artifact: org.apache.httpcomponents.client5:httpclient5:5.6.4:jar
+[INFO] Configured Artifact: org.apache.httpcomponents.core5:httpcore5:5.4.3:jar
+[INFO] Configured Artifact: org.apache.httpcomponents.core5:httpcore5-h2:5.4.3:jar
+[INFO] Configured Artifact: com.fasterxml.jackson.core:jackson-annotations:2.10.3:jar
+[INFO] Configured Artifact: com.fasterxml.jackson.core:jackson-core:2.10.3:jar
+[INFO] Configured Artifact: com.fasterxml.jackson.core:jackson-databind:2.10.3:jar
+[INFO] Configured Artifact: net.java.dev.jna:jna:5.8.0:jar
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.container.orchestration.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-container/bundles/org.eclipse.kura.container.orchestration.provider/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 6 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.container.orchestration.provider ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 4 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.container.orchestration.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-container/bundles/org.eclipse.kura.container.orchestration.provider/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.container.orchestration.provider ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 8 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.container.orchestration.provider ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.container.orchestration.provider ---
+[WARNING] Include-Resource: overriding OSGI-INF/component.xml=OSGI-INF/component.xml,OSGI-INF/l10n/ContainerOrchestrationService_en.properties=OSGI-INF/l10n/ContainerOrchestrationService_en.properties,OSGI-INF/l10n/ContainerOrchestrationService_zh.properties=OSGI-INF/l10n/ContainerOrchestrationService_zh.properties,OSGI-INF/metatype/org.eclipse.kura.container.orchestration.provider.ContainerOrchestrationService.xml=OSGI-INF/metatype/org.eclipse.kura.container.orchestration.provider.ContainerOrchestrationService.xml,about.html=about.html,about_files/epl-v20.html=about_files/epl-v20.html with /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-container/bundles/org.eclipse.kura.container.orchestration.provider/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-container/bundles/org.eclipse.kura.container.orchestration.provider/target/org.eclipse.kura.container.orchestration.provider-3.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-container/bundles/org.eclipse.kura.container.orchestration.provider/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] --------< org.eclipse.kura:org.eclipse.kura.container.provider >--------
+[INFO] Building org.eclipse.kura.container.provider 3.0.0-SNAPSHOT        [3/4]
+[INFO]   from org.eclipse.kura.container.provider/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.container.provider ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-container/bundles/org.eclipse.kura.container.provider/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-container/bundles/org.eclipse.kura.container.provider/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.container.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-container/bundles/org.eclipse.kura.container.provider/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 4 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.container.provider ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 2 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.container.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-container/bundles/org.eclipse.kura.container.provider/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.container.provider ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.container.provider ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.container.provider ---
+[WARNING] Include-Resource: overriding OSGI-INF/containerinstance.xml=OSGI-INF/containerinstance.xml,OSGI-INF/l10n/ContainerInstance_en.properties=OSGI-INF/l10n/ContainerInstance_en.properties,OSGI-INF/l10n/ContainerInstance_zh.properties=OSGI-INF/l10n/ContainerInstance_zh.properties,OSGI-INF/metatype/org.eclipse.kura.container.provider.ContainerInstance.xml=OSGI-INF/metatype/org.eclipse.kura.container.provider.ContainerInstance.xml with /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-container/bundles/org.eclipse.kura.container.provider/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-container/bundles/org.eclipse.kura.container.provider/target/org.eclipse.kura.container.provider-3.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-container/bundles/org.eclipse.kura.container.provider/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] --------------< org.eclipse.kura:kura-container.distrib >---------------
+[INFO] Building kura-container.distrib 3.0.0-SNAPSHOT                     [4/4]
+[INFO]   from /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-container/distrib/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- build-helper:3.6.0:regex-property (regex-property) @ kura-container.distrib ---
+[INFO] 
+[INFO] --- antrun:3.1.0:run (read-package-git-head) @ kura-container.distrib ---
+[INFO] Executing tasks
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- dependency:3.8.1:copy-dependencies (get-bundles-to-distrib) @ kura-container.distrib ---
+[INFO] 
+[INFO] --- prefix:1.12:jdeb (generate-deb) @ kura-container.distrib ---
+[INFO] Accepted outputTimestamp parameter: 1980-02-01T00:00:00Z
+[INFO] Creating debian package: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-container/distrib/target/deb/kura-container_3.0.0~git20261206003429.f5e7571-325_all.deb
+[INFO] Building data
+[INFO] file:./opt/eclipse/kura/siblings/container/4s/org.eclipse.kura.container.provider-3.0.0-SNAPSHOT.jar size:31268 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: e8c1ffe0fac549b87fe057e2cf005062
+[INFO] file:./opt/eclipse/kura/siblings/container/4s/org.eclipse.kura.container.orchestration.provider-3.0.0-SNAPSHOT.jar size:8233578 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: e1990a8b2d1b5edf88d10f17f0e42d01
+[INFO] file:./opt/eclipse/kura/libexec/addons/container/kura_container_install.sh size:591 mode:493 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: afa9b197d5345278e3fe02bbb87b3a89
+[INFO] file:./opt/eclipse/kura/libexec/addons/container/sibling_registry.sh size:4389 mode:493 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: fc0c33333f0457eff2243631a276cd54
+[INFO] file:./opt/eclipse/kura/libexec/addons/container/kura_container_uninstall.sh size:591 mode:493 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 878b9fa6db4c04818e36d29e87d3e725
+[INFO] Total size: 8270417
+[INFO] Building conffiles
+[INFO] Building control
+[INFO] Adding control: postinst
+[INFO] Adding control: postrm
+[INFO] Skipping 'conffiles' generation. No entries defined in maven/pom or ant/build.xml.
+[INFO] Adding control: control
+[INFO] Adding control: md5sums
+[INFO] Creating changes file: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-container/distrib/target/kura-container.distrib_3.0.0~git20261206003429.f5e7571_all.changes
+[INFO] Attaching created debian package /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-container/distrib/target/deb/kura-container_3.0.0~git20261206003429.f5e7571-325_all.deb
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for Parent POM for kura-container 3.0.0-SNAPSHOT:
+[INFO] 
+[INFO] Parent POM for kura-container ...................... SUCCESS [  0.001 s]
+[INFO] org.eclipse.kura.container.orchestration.provider .. SUCCESS [  2.608 s]
+[INFO] org.eclipse.kura.container.provider ................ SUCCESS [  0.218 s]
+[INFO] kura-container.distrib ............................. SUCCESS [  0.650 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.818 s
+[INFO] Finished at: 2026-12-06T08:34:33+08:00
+[INFO] ------------------------------------------------------------------------

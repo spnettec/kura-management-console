@@ -1,0 +1,399 @@
+[INFO] Scanning for projects...
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for org.eclipse.kura:org.eclipse.kura.camel:bundle:2.0.0-SNAPSHOT
+[WARNING] 'version' contains an expression but should be a constant. @ org.eclipse.kura:org.eclipse.kura.camel:${org.eclipse.kura.camel.version}, /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel/pom.xml, line 25, column 14
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for org.eclipse.kura:org.eclipse.kura.camel.cloud.factory:bundle:2.0.0-SNAPSHOT
+[WARNING] 'version' contains an expression but should be a constant. @ org.eclipse.kura:org.eclipse.kura.camel.cloud.factory:${org.eclipse.kura.camel.cloud.factory.version}, /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel.cloud.factory/pom.xml, line 24, column 14
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for org.eclipse.kura:org.eclipse.kura.camel.xml:bundle:2.0.0-SNAPSHOT
+[WARNING] 'version' contains an expression but should be a constant. @ org.eclipse.kura:org.eclipse.kura.camel.xml:${org.eclipse.kura.camel.xml.version}, /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel.xml/pom.xml, line 24, column 14
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for org.eclipse.kura:org.eclipse.kura.wire.camel:bundle:2.0.0-SNAPSHOT
+[WARNING] 'version' contains an expression but should be a constant. @ org.eclipse.kura:org.eclipse.kura.wire.camel:${org.eclipse.kura.wire.camel.version}, /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.wire.camel/pom.xml, line 23, column 14
+[WARNING] 
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING] 
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING] 
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] kura-camel                                                         [pom]
+[INFO] Parent POM for kura-camel                                          [pom]
+[INFO] org.eclipse.kura.camel                                          [bundle]
+[INFO] org.eclipse.kura.camel.cloud.factory                            [bundle]
+[INFO] org.eclipse.kura.camel.xml                                      [bundle]
+[INFO] org.eclipse.kura.wire.camel                                     [bundle]
+[INFO] kura-camel.distrib                                                 [pom]
+[INFO] 
+[INFO] --------------------< org.eclipse.kura:kura-camel >---------------------
+[INFO] Building kura-camel 1.0.0-SNAPSHOT                                 [1/7]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] -----------------< org.eclipse.kura:kura-camel.parent >-----------------
+[INFO] Building Parent POM for kura-camel 1.0.0-SNAPSHOT                  [2/7]
+[INFO]   from bundles/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --------------< org.eclipse.kura:org.eclipse.kura.camel >---------------
+[INFO] Building org.eclipse.kura.camel 2.0.0-SNAPSHOT                     [3/7]
+[INFO]   from bundles/org.eclipse.kura.camel/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.camel ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- dependency:3.8.1:copy (copy-private-embedded-jars) @ org.eclipse.kura.camel ---
+[INFO] Configured Artifact: org.apache.camel:camel-amqp:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-api:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-attachments:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-base-engine:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-base:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-bean:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-cluster:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-core-engine:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-core-languages:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-core-model:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-core-processor:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-core-reifier:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-core-xml:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-core:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-direct:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-dsl-support:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-endpointdsl-support:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-endpointdsl:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-file:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-groovy:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-gson:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-http-base:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-http-common:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-http:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-jackson3:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-java-joor-dsl:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-jms:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-joor:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-log:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-management-api:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-netty-http:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-netty:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-paho-mqtt5:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-paho:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-ref:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-rest:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-seda:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-servlet:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-spring-xml:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-spring:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-stream:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-support:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-timer:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-tooling-model:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-util-json:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-util:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-vertx-common:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-vertx-http:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-vertx-websocket:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-vertx:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-xml-io-dsl:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-xml-io-util:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-xml-io:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-xml-jaxb:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-xml-jaxp:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-yaml-dsl:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-yaml-io:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-yaml-dsl-common:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-yaml-dsl-deserializers:4.22.1:jar
+[INFO] Configured Artifact: org.apache.httpcomponents.client5:httpclient5:5.5.2:jar
+[INFO] Configured Artifact: org.apache.httpcomponents.core5:httpcore5-h2:5.4.2:jar
+[INFO] Configured Artifact: org.apache.httpcomponents.core5:httpcore5:5.4.2:jar
+[INFO] Configured Artifact: org.jooq:joor:0.9.15:jar
+[INFO] Configured Artifact: org.apache.camel:camel-amqp:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-api:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-attachments:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-base-engine:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-base:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-bean:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-cluster:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-core-engine:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-core-languages:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-core-model:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-core-processor:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-core-reifier:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-core-xml:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-core:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-direct:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-dsl-support:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-endpointdsl-support:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-endpointdsl:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-file:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-groovy:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-gson:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-http-base:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-http-common:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-http:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-jackson3:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-java-joor-dsl:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-jms:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-joor:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-log:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-management-api:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-netty-http:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-netty:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-paho-mqtt5:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-paho:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-ref:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-rest:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-seda:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-servlet:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-spring-xml:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-spring:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-stream:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-support:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-timer:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-tooling-model:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-util-json:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-util:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-vertx-common:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-vertx-http:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-vertx-websocket:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-vertx:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-xml-io-dsl:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-xml-io-util:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-xml-io:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-xml-jaxb:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-xml-jaxp:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-yaml-dsl:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-yaml-io:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-yaml-dsl-common:4.22.1:jar
+[INFO] Configured Artifact: org.apache.camel:camel-yaml-dsl-deserializers:4.22.1:jar
+[INFO] Configured Artifact: org.apache.httpcomponents.client5:httpclient5:5.5.2:jar
+[INFO] Configured Artifact: org.apache.httpcomponents.core5:httpcore5-h2:5.4.2:jar
+[INFO] Configured Artifact: org.apache.httpcomponents.core5:httpcore5:5.4.2:jar
+[INFO] Configured Artifact: org.jooq:joor:0.9.15:jar
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.camel ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 5 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.camel ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 64 source files with javac [debug parameters release 21] to target/classes
+[WARNING] unknown enum constant jakarta.xml.bind.annotation.XmlAccessType.PROPERTY
+  reason: class file for jakarta.xml.bind.annotation.XmlAccessType not found
+[WARNING] unknown enum constant jakarta.xml.bind.annotation.XmlAccessType.PROPERTY
+[WARNING] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel/src/main/java/org/eclipse/kura/camel/internal/camelcloud/CamelSubscriptionRoutes.java: unknown enum constant jakarta.xml.bind.annotation.XmlAccessType.NONE
+[WARNING] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel/src/main/java/org/eclipse/kura/camel/internal/camelcloud/CamelSubscriptionRoutes.java: unknown enum constant jakarta.xml.bind.annotation.XmlAccessType.FIELD
+[WARNING] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel/src/main/java/org/eclipse/kura/camel/runner/BuilderRoutesProvider.java: unknown enum constant jakarta.xml.bind.annotation.XmlAccessType.FIELD
+[WARNING] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel/src/main/java/org/eclipse/kura/camel/runner/OsgiDefaultKuraCamelContext.java: unknown enum constant jakarta.xml.bind.annotation.XmlAccessType.FIELD
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel/src/main/java/org/eclipse/kura/camel/camelcloud/CamelCloudService.java: Some input files use or override a deprecated API.
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel/src/main/java/org/eclipse/kura/camel/camelcloud/CamelCloudService.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.camel ---
+[INFO] Copying 4 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.camel ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 16 source files with javac [debug parameters release 21] to target/test-classes
+[WARNING] unknown enum constant jakarta.xml.bind.annotation.XmlAccessType.FIELD
+  reason: class file for jakarta.xml.bind.annotation.XmlAccessType not found
+[WARNING] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel/src/test/java/org/eclipse/kura/camel/cloud/KuraCloudComponentTest.java: unknown enum constant jakarta.xml.bind.annotation.XmlAccessType.PROPERTY
+[WARNING] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel/src/test/java/org/eclipse/kura/camel/cloud/KuraCloudComponentTest.java: unknown enum constant jakarta.xml.bind.annotation.XmlAccessType.NONE
+[WARNING] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel/src/test/java/org/eclipse/kura/camel/cloud/KuraCloudComponentTest.java: unknown enum constant jakarta.xml.bind.annotation.XmlAccessType.FIELD
+[WARNING] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel/src/test/java/org/eclipse/kura/camel/cloud/KuraCloudComponentTest.java: unknown enum constant jakarta.xml.bind.annotation.XmlAccessType.PROPERTY
+[WARNING] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel/src/test/java/org/eclipse/kura/camel/test/component/RouterTest.java: unknown enum constant jakarta.xml.bind.annotation.XmlAccessType.FIELD
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel/src/test/java/org/eclipse/kura/camel/camelcloud/DefaultCamelCloudServiceTest.java: Some input files use or override a deprecated API.
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel/src/test/java/org/eclipse/kura/camel/camelcloud/DefaultCamelCloudServiceTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel/src/test/java/org/eclipse/kura/camel/internal/camelcloud/CamelCloudClientTest.java: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel/src/test/java/org/eclipse/kura/camel/internal/camelcloud/CamelCloudClientTest.java uses unchecked or unsafe operations.
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel/src/test/java/org/eclipse/kura/camel/internal/camelcloud/CamelCloudClientTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.camel ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.camel ---
+[WARNING] Include-Resource: overriding META-INF/services/org/apache/camel/TypeConverter=META-INF/services/org/apache/camel/TypeConverter,OSGI-INF/camelDslValidationService.xml=OSGI-INF/camelDslValidationService.xml,OSGI-INF/kuraCloudResolver.properties=OSGI-INF/kuraCloudResolver.properties,OSGI-INF/kuraCloudResolver.xml=OSGI-INF/kuraCloudResolver.xml,about.html=about.html with /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel/target/classes (add {maven-resources} if you want to include the maven resources)
+[WARNING] Bundle org.eclipse.kura:org.eclipse.kura.camel:bundle:2.0.0-SNAPSHOT : Export org.apache.camel,  has 8,  private references [org.apache.camel.catalog, org.apache.camel.clock, org.apache.camel.component.extension, org.apache.camel.resume, org.apache.camel.spi.annotations, org.apache.camel.support.jsse, org.apache.camel.trait.message, org.apache.camel.vault]
+[WARNING] Bundle org.eclipse.kura:org.eclipse.kura.camel:bundle:2.0.0-SNAPSHOT : Export org.apache.camel.builder,  has 10,  private references [org.apache.camel.model.dataformat, org.apache.camel.model.errorhandler, org.apache.camel.model.language, org.apache.camel.model.rest, org.apache.camel.model.tokenizer, org.apache.camel.processor.errorhandler, org.apache.camel.support.builder, org.apache.camel.support.jsse, org.apache.camel.util.concurrent, org.apache.camel.util.function]
+[WARNING] Bundle org.eclipse.kura:org.eclipse.kura.camel:bundle:2.0.0-SNAPSHOT : Export org.apache.camel.core.osgi,  has 2,  private references [org.apache.camel.impl.converter, org.apache.camel.support.scan]
+[WARNING] Bundle org.eclipse.kura:org.eclipse.kura.camel:bundle:2.0.0-SNAPSHOT : Export org.apache.camel.impl,  has 6,  private references [org.apache.camel.model.language, org.apache.camel.model.rest, org.apache.camel.model.transformer, org.apache.camel.model.validator, org.apache.camel.spi.annotations, org.apache.camel.support.component]
+[WARNING] Bundle org.eclipse.kura:org.eclipse.kura.camel:bundle:2.0.0-SNAPSHOT : Export org.apache.camel.impl.engine,  has 16,  private references [org.apache.camel.api.management, org.apache.camel.catalog, org.apache.camel.clock, org.apache.camel.console, org.apache.camel.health, org.apache.camel.impl.debugger, org.apache.camel.resume, org.apache.camel.spi.annotations, org.apache.camel.support.component, org.apache.camel.support.jsse, org.apache.camel.support.processor, org.apache.camel.support.task, org.apache.camel.util, org.apache.camel.util.backoff, org.apache.camel.util.function, org.apache.camel.vault]
+[WARNING] Bundle org.eclipse.kura:org.eclipse.kura.camel:bundle:2.0.0-SNAPSHOT : Export org.apache.camel.language.bean,  has 3,  private references [org.apache.camel.component.bean, org.apache.camel.spi.annotations, org.apache.camel.support.language]
+[WARNING] Bundle org.eclipse.kura:org.eclipse.kura.camel:bundle:2.0.0-SNAPSHOT : Export org.apache.camel.model,  has 12,  private references [org.apache.camel.model.config, org.apache.camel.model.language, org.apache.camel.model.rest, org.apache.camel.model.transformer, org.apache.camel.model.validator, org.apache.camel.processor.loadbalancer, org.apache.camel.processor.resequencer, org.apache.camel.resume, org.apache.camel.saga, org.apache.camel.spi.annotations, org.apache.camel.support.component, org.apache.camel.util.concurrent]
+[WARNING] Bundle org.eclipse.kura:org.eclipse.kura.camel:bundle:2.0.0-SNAPSHOT : Export org.apache.camel.processor.aggregate,  has 2,  private references [org.apache.camel.processor, org.apache.camel.support.component]
+[WARNING] Bundle org.eclipse.kura:org.eclipse.kura.camel:bundle:2.0.0-SNAPSHOT : Export org.apache.camel.spi,  has 7,  private references [org.apache.camel.cluster, org.apache.camel.health, org.apache.camel.spi.annotations, org.apache.camel.util, org.apache.camel.util.backoff, org.apache.camel.util.concurrent, org.apache.camel.util.function]
+[WARNING] Bundle org.eclipse.kura:org.eclipse.kura.camel:bundle:2.0.0-SNAPSHOT : Export org.apache.camel.support,  has 11,  private references [org.apache.camel.api.management, org.apache.camel.catalog, org.apache.camel.clock, org.apache.camel.component.extension, org.apache.camel.console, org.apache.camel.health, org.apache.camel.support.component, org.apache.camel.support.task, org.apache.camel.trait.message, org.apache.camel.util, org.apache.camel.util.json]
+[WARNING] Bundle org.eclipse.kura:org.eclipse.kura.camel:bundle:2.0.0-SNAPSHOT : Export org.apache.camel.xml.in,  has 11,  private references [org.apache.camel.model.app, org.apache.camel.model.config, org.apache.camel.model.dataformat, org.apache.camel.model.errorhandler, org.apache.camel.model.language, org.apache.camel.model.loadbalancer, org.apache.camel.model.rest, org.apache.camel.model.tokenizer, org.apache.camel.model.transformer, org.apache.camel.model.validator, org.apache.camel.xml.io]
+[WARNING] Bundle org.eclipse.kura:org.eclipse.kura.camel:bundle:2.0.0-SNAPSHOT : Export org.eclipse.kura.camel.cloud,  has 1,  private references [org.eclipse.kura.camel.internal.cloud]
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel/target/org.eclipse.kura.camel-2.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] -------< org.eclipse.kura:org.eclipse.kura.camel.cloud.factory >--------
+[INFO] Building org.eclipse.kura.camel.cloud.factory 2.0.0-SNAPSHOT       [4/7]
+[INFO]   from bundles/org.eclipse.kura.camel.cloud.factory/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.camel.cloud.factory ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel.cloud.factory/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel.cloud.factory/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.camel.cloud.factory ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel.cloud.factory/src/main/resources
+[INFO] Copying 0 resource from src to target/classes
+[INFO] Copying 6 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.camel.cloud.factory ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 4 source files with javac [debug parameters release 21] to target/classes
+[WARNING] unknown enum constant jakarta.xml.bind.annotation.XmlAccessType.FIELD
+  reason: class file for jakarta.xml.bind.annotation.XmlAccessType not found
+[WARNING] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel.cloud.factory/src/org/eclipse/kura/camel/cloud/factory/internal/XmlCamelCloudService.java: unknown enum constant jakarta.xml.bind.annotation.XmlAccessType.PROPERTY
+[WARNING] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel.cloud.factory/src/org/eclipse/kura/camel/cloud/factory/internal/XmlCamelCloudService.java: unknown enum constant jakarta.xml.bind.annotation.XmlAccessType.PROPERTY
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel.cloud.factory/src/org/eclipse/kura/camel/cloud/factory/internal/CamelFactory.java: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel.cloud.factory/src/org/eclipse/kura/camel/cloud/factory/internal/CamelFactory.java uses or overrides a deprecated API.
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel.cloud.factory/src/org/eclipse/kura/camel/cloud/factory/internal/CamelFactory.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.camel.cloud.factory ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel.cloud.factory/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.camel.cloud.factory ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.camel.cloud.factory ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.camel.cloud.factory ---
+[WARNING] Include-Resource: overriding OSGI-INF/factory.xml=OSGI-INF/factory.xml,OSGI-INF/l10n/CamelFactory_en.properties=OSGI-INF/l10n/CamelFactory_en.properties,OSGI-INF/l10n/CamelFactory_zh.properties=OSGI-INF/l10n/CamelFactory_zh.properties,OSGI-INF/metatype/org.eclipse.kura.camel.cloud.factory.CamelFactory.xml=OSGI-INF/metatype/org.eclipse.kura.camel.cloud.factory.CamelFactory.xml,OSGI-INF/serviceFactory.xml=OSGI-INF/serviceFactory.xml,about.html=about.html with /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel.cloud.factory/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel.cloud.factory/target/org.eclipse.kura.camel.cloud.factory-2.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel.cloud.factory/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] ------------< org.eclipse.kura:org.eclipse.kura.camel.xml >-------------
+[INFO] Building org.eclipse.kura.camel.xml 2.0.0-SNAPSHOT                 [5/7]
+[INFO]   from bundles/org.eclipse.kura.camel.xml/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.camel.xml ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel.xml/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel.xml/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.camel.xml ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel.xml/src/main/resources
+[INFO] Copying 0 resource from src to target/classes
+[INFO] Copying 6 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.camel.xml ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug parameters release 21] to target/classes
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel.xml/src/org/eclipse/kura/camel/xml/XmlRouterComponent.java: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel.xml/src/org/eclipse/kura/camel/xml/XmlRouterComponent.java uses or overrides a deprecated API.
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel.xml/src/org/eclipse/kura/camel/xml/XmlRouterComponent.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.camel.xml ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel.xml/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.camel.xml ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.camel.xml ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.camel.xml ---
+[WARNING] Include-Resource: overriding OSGI-INF/l10n/XmlRouterComponent_en.properties=OSGI-INF/l10n/XmlRouterComponent_en.properties,OSGI-INF/l10n/XmlRouterComponent_zh.properties=OSGI-INF/l10n/XmlRouterComponent_zh.properties,OSGI-INF/logo.png=OSGI-INF/logo.png,OSGI-INF/metatype/org.eclipse.kura.camel.xml.XmlRouterComponent.xml=OSGI-INF/metatype/org.eclipse.kura.camel.xml.XmlRouterComponent.xml,OSGI-INF/xmlRouter.xml=OSGI-INF/xmlRouter.xml,about.html=about.html with /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel.xml/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel.xml/target/org.eclipse.kura.camel.xml-2.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.camel.xml/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] ------------< org.eclipse.kura:org.eclipse.kura.wire.camel >------------
+[INFO] Building org.eclipse.kura.wire.camel 2.0.0-SNAPSHOT                [6/7]
+[INFO]   from bundles/org.eclipse.kura.wire.camel/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.wire.camel ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.wire.camel/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.wire.camel/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.wire.camel ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.wire.camel/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 13 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.wire.camel ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 7 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.wire.camel ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.wire.camel/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.wire.camel ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.wire.camel ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.kura.wire.camel ---
+[WARNING] Include-Resource: overriding OSGI-INF/l10n/CamelConsume_en.properties=OSGI-INF/l10n/CamelConsume_en.properties,OSGI-INF/l10n/CamelConsume_zh.properties=OSGI-INF/l10n/CamelConsume_zh.properties,OSGI-INF/l10n/CamelProcess_en.properties=OSGI-INF/l10n/CamelProcess_en.properties,OSGI-INF/l10n/CamelProcess_zh.properties=OSGI-INF/l10n/CamelProcess_zh.properties,OSGI-INF/l10n/CamelProduce_en.properties=OSGI-INF/l10n/CamelProduce_en.properties,OSGI-INF/l10n/CamelProduce_zh.properties=OSGI-INF/l10n/CamelProduce_zh.properties,OSGI-INF/metatype/org.eclipse.kura.wire.camel.CamelConsume.xml=OSGI-INF/metatype/org.eclipse.kura.wire.camel.CamelConsume.xml,OSGI-INF/metatype/org.eclipse.kura.wire.camel.CamelProcess.xml=OSGI-INF/metatype/org.eclipse.kura.wire.camel.CamelProcess.xml,OSGI-INF/metatype/org.eclipse.kura.wire.camel.CamelProduce.xml=OSGI-INF/metatype/org.eclipse.kura.wire.camel.CamelProduce.xml,OSGI-INF/org.eclipse.kura.wire.camel.CamelConsume.xml=OSGI-INF/org.eclipse.kura.wire.camel.CamelConsume.xml,OSGI-INF/org.eclipse.kura.wire.camel.CamelProcess.xml=OSGI-INF/org.eclipse.kura.wire.camel.CamelProcess.xml,OSGI-INF/org.eclipse.kura.wire.camel.CamelProduce.xml=OSGI-INF/org.eclipse.kura.wire.camel.CamelProduce.xml,about.html=about.html with /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.wire.camel/target/classes (add {maven-resources} if you want to include the maven resources)
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.wire.camel/target/org.eclipse.kura.wire.camel-2.0.0-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/bundles/org.eclipse.kura.wire.camel/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] ----------------< org.eclipse.kura:kura-camel.distrib >-----------------
+[INFO] Building kura-camel.distrib 1.0.0-SNAPSHOT                         [7/7]
+[INFO]   from distrib/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- build-helper:3.6.0:regex-property (regex-property) @ kura-camel.distrib ---
+[INFO] 
+[INFO] --- antrun:3.1.0:run (read-package-git-head) @ kura-camel.distrib ---
+[INFO] Executing tasks
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- dependency:3.8.1:copy-dependencies (fetch-bundles-start-level-4s) @ kura-camel.distrib ---
+[INFO] 
+[INFO] --- dependency:3.8.1:copy-dependencies (fetch-bundles-start-level-5s) @ kura-camel.distrib ---
+[INFO] 
+[INFO] --- jdeb:1.14:jdeb (generate-deb) @ kura-camel.distrib ---
+[INFO] Accepted outputTimestamp parameter: 1980-02-01T00:00:00Z
+[INFO] Creating debian package: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/distrib/target/deb/kura-camel_1.0.0+api2~git20261206003407.9ec44ad-325_all.deb
+[INFO] Building data
+[INFO] file:./opt/eclipse/kura/siblings/camel/4s/commons-pool2-2.13.1.jar size:156457 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 01939067d71f2f34123b160319389b88
+[INFO] file:./opt/eclipse/kura/siblings/camel/4s/httpcore-osgi-4.4.16.jar size:695131 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 6196b2f87accec9b92955d29df6e367f
+[INFO] file:./opt/eclipse/kura/siblings/camel/4s/org.eclipse.kura.camel-2.0.0-SNAPSHOT.jar size:30757791 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 5d2433916dbc7e9f394a697f47d2fb66
+[INFO] file:./opt/eclipse/kura/siblings/camel/5s/org.eclipse.kura.camel.cloud.factory-2.0.0-SNAPSHOT.jar size:20888 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 09113e29deddb86cb08d7ff38cac5062
+[INFO] file:./opt/eclipse/kura/siblings/camel/5s/org.eclipse.kura.camel.xml-2.0.0-SNAPSHOT.jar size:28825 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 369f5d983da835e562d44d6f50f16f9d
+[INFO] file:./opt/eclipse/kura/siblings/camel/5s/org.eclipse.kura.wire.camel-2.0.0-SNAPSHOT.jar size:20426 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 6598c9b30c3376a38fdd325a389b9f10
+[INFO] file:./opt/eclipse/kura/libexec/addons/camel/kura_camel_install.sh size:583 mode:493 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 33004cfc19e0c8ac3043bc93905d3942
+[INFO] file:./opt/eclipse/kura/libexec/addons/camel/sibling_registry.sh size:4389 mode:493 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: fc0c33333f0457eff2243631a276cd54
+[INFO] file:./opt/eclipse/kura/libexec/addons/camel/kura_camel_uninstall.sh size:583 mode:493 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 0dc885d997df4d6340a1621b4fbe14fb
+[INFO] Total size: 31685073
+[INFO] Building conffiles
+[INFO] Building control
+[INFO] Adding control: postinst
+[INFO] Adding control: postrm
+[INFO] Skipping 'conffiles' generation. No entries defined in maven/pom or ant/build.xml.
+[INFO] Adding control: control
+[INFO] Adding control: md5sums
+[INFO] Creating changes file: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/distrib/target/kura-camel.distrib_1.0.0~git20261206003407.9ec44ad_all.changes
+[INFO] Attaching created debian package /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-camel/distrib/target/deb/kura-camel_1.0.0+api2~git20261206003407.9ec44ad-325_all.deb
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary:
+[INFO] 
+[INFO] kura-camel 1.0.0-SNAPSHOT .......................... SUCCESS [  0.001 s]
+[INFO] Parent POM for kura-camel 1.0.0-SNAPSHOT ........... SUCCESS [  0.000 s]
+[INFO] org.eclipse.kura.camel 2.0.0-SNAPSHOT .............. SUCCESS [  4.574 s]
+[INFO] org.eclipse.kura.camel.cloud.factory 2.0.0-SNAPSHOT  SUCCESS [  0.228 s]
+[INFO] org.eclipse.kura.camel.xml 2.0.0-SNAPSHOT .......... SUCCESS [  0.145 s]
+[INFO] org.eclipse.kura.wire.camel 2.0.0-SNAPSHOT ......... SUCCESS [  0.114 s]
+[INFO] kura-camel.distrib 1.0.0-SNAPSHOT .................. SUCCESS [  1.582 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  6.985 s
+[INFO] Finished at: 2026-12-06T08:34:14+08:00
+[INFO] ------------------------------------------------------------------------

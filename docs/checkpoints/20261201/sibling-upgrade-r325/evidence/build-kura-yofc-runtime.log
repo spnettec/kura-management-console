@@ -1,0 +1,89 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] Kura YOFC Runtime Support Libraries                                [pom]
+[INFO] kura-yofc-runtime bundle parent                                    [pom]
+[INFO] YOFC IOT Runtime                                                [bundle]
+[INFO] kura-yofc-runtime.distrib                                          [pom]
+[INFO] 
+[INFO] -----------------< org.eclipse.kura:kura-yofc-runtime >-----------------
+[INFO] Building Kura YOFC Runtime Support Libraries 1.0.0-SNAPSHOT        [1/4]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] -------------< org.eclipse.kura:kura-yofc-runtime.bundles >-------------
+[INFO] Building kura-yofc-runtime bundle parent 1.0.0-SNAPSHOT            [2/4]
+[INFO]   from bundles/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] -------------------< com.yofc.iot:yofc-iot-runtime >--------------------
+[INFO] Building YOFC IOT Runtime 0.0.1-SNAPSHOT                           [3/4]
+[INFO]   from bundles/com.yofc.iot.runtime/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ yofc-iot-runtime ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-yofc-runtime/bundles/com.yofc.iot.runtime/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ yofc-iot-runtime ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ yofc-iot-runtime ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-yofc-runtime/bundles/com.yofc.iot.runtime/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ yofc-iot-runtime ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ yofc-iot-runtime ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ yofc-iot-runtime ---
+[WARNING] Bundle com.yofc.iot:yofc-iot-runtime:bundle:0.0.1-SNAPSHOT : Unused Export-Package instructions: [io.vertx.sqlclient.codec.*] 
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-yofc-runtime/bundles/com.yofc.iot.runtime/target/yofc-iot-runtime-0.0.1-SNAPSHOT.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-yofc-runtime/bundles/com.yofc.iot.runtime/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] -------------< org.eclipse.kura:kura-yofc-runtime.distrib >-------------
+[INFO] Building kura-yofc-runtime.distrib 1.0.0-SNAPSHOT                  [4/4]
+[INFO]   from distrib/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- build-helper:3.6.0:regex-property (regex-property) @ kura-yofc-runtime.distrib ---
+[INFO] 
+[INFO] --- antrun:3.1.0:run (read-package-git-head) @ kura-yofc-runtime.distrib ---
+[INFO] Executing tasks
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- dependency:3.6.1:copy-dependencies (fetch-runtime-libs) @ kura-yofc-runtime.distrib ---
+[INFO] Copying yofc-iot-runtime-0.0.1-SNAPSHOT.jar to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-yofc-runtime/distrib/target/plugins_6/yofc-iot-runtime-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- jdeb:1.14:jdeb (generate-deb) @ kura-yofc-runtime.distrib ---
+[INFO] Accepted outputTimestamp parameter: 1980-02-01T00:00:00Z
+[INFO] Creating debian package: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-yofc-runtime/distrib/target/deb/kura-yofc-runtime_1.0.0~git20261206003351.b48f7ea-325_all.deb
+[INFO] Building data
+[INFO] file:./opt/eclipse/kura/siblings/yofc-runtime/6/yofc-iot-runtime-0.0.1-SNAPSHOT.jar size:10526788 mode:420 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: d0777ffed4eccf2b3f2a119c1b8c0297
+[INFO] file:./opt/eclipse/kura/libexec/addons/yofc-runtime/kura_yofc_runtime_install.sh size:597 mode:493 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 19d3e04f9e4f7b3eb1739eabe8d3515a
+[INFO] file:./opt/eclipse/kura/libexec/addons/yofc-runtime/sibling_registry.sh size:4389 mode:493 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: fc0c33333f0457eff2243631a276cd54
+[INFO] file:./opt/eclipse/kura/libexec/addons/yofc-runtime/kura_yofc_runtime_uninstall.sh size:597 mode:493 linkname: username:root userid:0 groupname:root groupid:0 modtime:Fri Feb 01 08:00:00 CST 1980 md5: 38b1f35150876cc4c68a23f9076ce2e2
+[INFO] Total size: 10532371
+[INFO] Building conffiles
+[INFO] Building control
+[INFO] Adding control: postinst
+[INFO] Adding control: postrm
+[INFO] Skipping 'conffiles' generation. No entries defined in maven/pom or ant/build.xml.
+[INFO] Adding control: control
+[INFO] Adding control: md5sums
+[INFO] Creating changes file: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-yofc-runtime/distrib/target/kura-yofc-runtime.distrib_1.0.0~git20261206003351.b48f7ea_all.changes
+[INFO] Attaching created debian package /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-r325/source-kura-yofc-runtime/distrib/target/deb/kura-yofc-runtime_1.0.0~git20261206003351.b48f7ea-325_all.deb
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary:
+[INFO] 
+[INFO] Kura YOFC Runtime Support Libraries 1.0.0-SNAPSHOT . SUCCESS [  0.001 s]
+[INFO] kura-yofc-runtime bundle parent 1.0.0-SNAPSHOT ..... SUCCESS [  0.000 s]
+[INFO] YOFC IOT Runtime 0.0.1-SNAPSHOT .................... SUCCESS [  1.875 s]
+[INFO] kura-yofc-runtime.distrib 1.0.0-SNAPSHOT ........... SUCCESS [  0.935 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.151 s
+[INFO] Finished at: 2026-12-06T08:33:54+08:00
+[INFO] ------------------------------------------------------------------------

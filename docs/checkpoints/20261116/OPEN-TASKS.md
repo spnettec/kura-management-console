@@ -1,3 +1,8 @@
+## 2026-12-06 R325 六个 sibling 包同 Root 原位换版（同提交后继包）与换版后冷启通过
+
+- 父项 #3/#12。Triton、yofc-runtime、Camel、OPC UA、Cloud、Container 各从同一登记提交以新限定符正式构建后继包（revision 325，`dpkg --compare-versions` 高于已装版本），在 R323/R324 同一容器已装原包的现场停 Kura 后 `dpkg -i` 原位换版：退出 0、新版本 `install ok installed`、audit 空、登记表集合不变、**载荷路径与链接完全相同（仅 JAR 因构建时间戳不同）**、Kura 快照与 Agent 授权原件不变、合法 Main；六包全部换版后冷启（同 Root、machine-id 不变）六个新版本均 installed、启动器无 deferring。**六轮 32 个标签全部通过。**[R325](../20261201/sibling-upgrade-r325/README.md)
+- 边界：后继包源码相同，只核包管理路径；未做降级回退、换版中断与包级业务配置连续性。容器停机，R21 常驻，完整 **5/12**。
+
 ## 2026-12-06 R324 六个 sibling 包的安装中断（half-configured）、同 Root 冷启时 Core 推迟其 bundle、续配通过
 
 - 父项 #3/#12。承接 R323 同一容器：Triton、yofc-runtime、Camel、OPC UA、Cloud、Container 依次各一轮——干净 purge → 停 Kura、独占登记锁后 `dpkg -i`，postinst 等锁超时返回 1 → `install ok half-configured`（文件在盘且与配置完成后逐一相同、登记表无本包）→ poweroff 后启动同一容器（Root inode/machine-id 不变）仍为 half-configured、Agent READY、Kura 合法 Main，启动器日志 `Debian sibling '<name>' is not configured; deferring its bundles` → 停 Kura `dpkg --configure` 退出 0，登记恢复、载荷相同、合法 Main。**六轮 42 个标签全部通过。**[R324](../20261201/sibling-install-interrupt-r324/README.md)
