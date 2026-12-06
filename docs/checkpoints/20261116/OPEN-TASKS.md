@@ -1,3 +1,8 @@
+## 2026-12-06 R331 reboot broker 在本版上拒绝一切非 Main 的调用；正向路径需要云命令调用方
+
+- 发行集 Core `a04b2f5`（`yofc-gw-7`）：以 kurad 的 uid/gid/全部附加组与同等 capability 从 Main 之外运行 reboot broker 的 client，得到 `UNPAIRED_INSTALLATION`、未发出请求；nobody 读不了 helper；root 同样被拒。boot id、操作目录（空）、Main PID 与重启计数均不变。broker 的对端校验要求 PPid 为 Main、同 cgroup、命令行逐字匹配。[R331](../20261201/reboot-broker-r331/README.md)
+- 正向未做：Core 内调用 `SystemAdminService.reboot()` 的只有 `CloudDeploymentHandlerV2`（云侧命令），web2 与 Core REST 均无重启入口。#3 broker 余下：reboot 正向（需云连接）、clock 正向（需 Parallels）、modem（原厂商限制）。VM 停放，完整 **5/12**。
+
 ## 2026-12-06 R330 本版发行集的日志下载经 GWT 走 typed journal export 通过
 
 - 全新 OrbStack 来宾 `yofc-gw-7`（发行集六组件，Core `a04b2f5`、GWT `e03c807`）：真实 Chrome（Playwright）登录 web2 控制台（强制改密）→ Device → System Logs → Download，得到 `Kura_Logs.zip`（151,739 字节，`af5abd46…`，17 个条目，含 `kura_journal.log` 与 12,944 行的 `system_journal.log`）；服务端两个 `kura-journal-export@` 实例以 `kura-journal-export`、**capability 全空、NNP、ProtectSystem=strict** 运行并正常结束；审计 `UI Log Download - Success`；Main 无重启、audit 空。[R330](../20261201/journal-export-r330/README.md)

@@ -1,0 +1,12 @@
+boot-before 58f304b1-cc99-49e6-babe-c46671e5a16e Main 1279
+uid=999(kurad) gid=986(kurad) groups=986(kurad),20(dialout),989(kura-management),982(kura-key-control)
+client as [-reuid=kur] rc=0 -> UNPAIRED_INSTALLATION
+client as [-reuid=nob] rc=0 -> python3: can't open file '/opt/eclipse/kura/bin/kura_reboot_broker.py': [Errno 13] Permission denied
+client as [-reuid=roo] rc=0 -> UNPAIRED_INSTALLATION
+boot-after 58f304b1-cc99-49e6-babe-c46671e5a16e Main 1279 NRestarts 0 active=active
+      1 Closed kura-reboot-broker.socket - YOFC Kura typed host reboot socket.
+      1 kura-reboot-broker.socket: Deactivated successfully.
+      1 Listening on kura-reboot-broker.socket - YOFC Kura typed host reboot socket.
+      1 Starting kura-reboot-broker.socket - YOFC Kura typed host reboot socket...
+ActiveState=active  ActiveState=inactive
+0
