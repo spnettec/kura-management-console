@@ -10,7 +10,7 @@ for needle in ('kura=active https=302 activated-y289=5 dhcp=active dns53=24 nat/
     assert needle in b, needle
 w = text('r341-empty-write.log'); assert 'root children=0' in w
 e = text('r341-empty-after-reboot.log')
-for needle in ('kura=active https=000', 'dhcp=inactive', 'nat/open=0/0', 'HTTPS not answering'):
+for needle in ('kura=active https=000', 'dhcp=inactive', 'nat/open=0/0', 'networkDigest=3e931345150081a1 pids=0'):
     assert needle in e, needle
 l = text('r341-empty-boot-log.txt'); assert 'KeystoreService not available. Starting without HTTPS.' in l
 r = text('r341-restore-after-reboot.log')
@@ -30,7 +30,7 @@ wr = text('r341-wrong-type-readback.log'); assert "clock.ntp.port via REST: {'va
 assert 'cannot accept value abc' in wr
 fw = text('r341-factory-wrong-write.log'); assert 'root children=27' in fw
 fa = text('r341-factory-wrong-after-reboot.log')
-for needle in ('https=302', 'networkDigest=3e931345150081a1 pids=25 hasFactory=False', 'hasFactory= True', "clock.ntp.port via REST: {'value': 123, 'type': 'INTEGER'}"):
+for needle in ('https=302', 'networkDigest=3e931345150081a1 pids=25 hasExternal=False hasFactory=False', 'hasFactory= True', "clock.ntp.port via REST: {'value': 123, 'type': 'INTEGER'}"):
     assert needle in fa, needle
 fi = text('r341-factory-instance-readback.log'); assert '{"configs":[]}' in fi
 rows = [l.split('\t') for l in text('r341-exit-codes.tsv').splitlines() if l.strip()]
