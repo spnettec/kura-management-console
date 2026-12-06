@@ -24,6 +24,11 @@
 - 建议方向：把校验下沉到 Core 写路径的统一校验点。Core 现有机制是 `ProviderDefinition.withValidatedProperties`（带 `AttributeDefinition.validate` 的 MetaTypeProvider），让网络配置服务以 provider 形式发布带校验的元数据，即可让所有入口共用同一套规则。这改的是 Core 已验证的写路径与网络服务的元数据发布方式，需要重出 Core/Networking 包并复验，待用户核定后再做。
 - 本轮不改代码。现场规则：网络与防火墙配置只经 `networkConfiguration/v1` 或 GWT 的事务路径修改；通用配置 REST 不用于这两个 pid。
 
+## 处置（2026-12-06 更新）
+
+- 上文“校验下沉到 Core 写路径”的建议**已按用户判断撤回**：都走 Core，Core 损坏时网络层就无法控制（[R343](../boundary-gate-r343/README.md)）。Core 保持发行标签原样。
+- 修复改在 Networking 自己的生效路径上：防火墙服务对读不出的规则属性保留生效规则，实机在不装 Agent 的独立 Kura 上通过（[R344](../firewall-selfguard-r344/README.md)）。这解决了本检查点表里“畸形 NAT 行清空已有规则”的后果；“坏值被写进配置存储、配置与运行态分叉”仍登记为未解决。
+
 ## 现场与说明
 
 - `yofc-gw-13` 用后删除，只留 R21（[清单](evidence/r338-vm-inventory.log)）；来宾请求/应答存档见 [gw-13](evidence/r338-gw13-guest-records.tgz)。
