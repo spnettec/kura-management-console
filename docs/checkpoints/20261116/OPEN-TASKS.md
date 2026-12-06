@@ -1,3 +1,14 @@
+## 2026-12-07 R355 发行集上四个组件包的安装中断、unpacked 跨冷启、续配与原位降级通过
+
+- **做法**：与 R353 同类的容器，本版发行集加 Position，暂存 R354 的四个后继包。每包两轮：持登记锁 `dpkg -i` 在 postinst 阶段被打断（`install ok half-configured`）→ 冷启 → `dpkg --configure`；`dpkg --unpack`（`install ok unpacked`）→ 冷启 → 续配 → 原位降级（`warning: downgrading …-354 to …-1`）。[R355](../20261201/component-install-interrupt-r355/README.md)
+- **结果**：四个包全部通过。中断与解包时文件已在盘上、登记表无本包、audit 4 行、原件不变；两次冷启前后的 D-Bus 标识都不同（显式断言并从来宾副本复核）；续配后登记表恢复、合法 Main；降级回到发行版本、载荷与原包相同。
+- **两种门禁**：GWT、Wires、Position 未配置时 Kura 照常启动，启动器日志 `Debian sibling '<name>' is not configured; deferring its bundles`；Deployment 未配置时 Kura 不启动（生成器写入 `AssertPathExists=!/`，Main 保持 `enabled、inactive`，MainPID、ControlPID、NRestarts 都是 0），续配后断言消失。与台账既有口径一致。
+- **一处真实差别**：GWT 只解包时 `console/skin/` 下四个图标还不在（由 Core 的 addon 代码策略在 postinst 阶段转存），其余文件相同，续配后逐项一致；另外三个包解包后即逐项相同。
+- **如实登记**：7 条非 0 退出码都是我的操作或脚本问题（把 Deployment 按“启动器推迟”去判、`systemctl show` 的属性顺序、旧标记挡住重跑、现场不干净、恢复后查得太早）。另有两组退出码为 0 但不能当证据的记录（Deployment 第一次“冷启检查”其实没有冷启；Wires 一组被我运行中改脚本打断），都已整轮重做取代；现场按产品文档的方式恢复后才继续。
+- **沿用的脚本缺陷**：`! cmp …` 在 bash 的 `set -e` 下不生效，R323、R353 的“D-Bus 换代”一句因此不是有效断言（冷启本身由脚本里有效的 `poweroff → exited 0 → start` 证明）。R353 说明已补更正，R355 起用显式比较。
+- **#3 包级矩阵现状**：GWT、Deployment、Wires、Position 的首装、换版、purge 中断、包缺席冷启、保留重装、安装中断、unpacked 与降级现在都有发行集上的证据。仍只有标签前证据的是 Core 的 purge 与重装、Artemis 的换版与安装中断。
+- 容器用后删除，其余环境不变。完整 **6/12**。
+
 ## 2026-12-07 R354 发行集上四个组件包的原位换版与换版后冷启通过
 
 - **后继包**：从发行提交以新限定符、修订号 354 构建——GWT `e03c807`、Deployment `a893fa5`、Wires `36b6aff`、Position `9a6c0ea` 各一个；`dpkg --compare-versions` 确认高于已装版本，暂存后与宿主构建摘要逐一一致。

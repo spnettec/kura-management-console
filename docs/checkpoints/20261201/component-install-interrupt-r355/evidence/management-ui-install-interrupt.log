@@ -1,0 +1,22 @@
+kura-management-ui	
+install-interrupt: original records unchanged
+Running as unit: r355-registry-lock.service; invocation ID: 1ff4cb963d2a4814af166398e0b3d430
+Selecting previously unselected package kura-management-ui.
+(Reading database ... 11587 files and directories currently installed.)
+Preparing to unpack /srv/yofc-r355/gwt.deb ...
+Unpacking kura-management-ui (3.0.0+api2~git20261203075433.e03c807-1) ...
+Setting up kura-management-ui (3.0.0+api2~git20261203075433.e03c807-1) ...
+Installing Kura Management UI addon...
+Kura Management UI addon installation failed.
+dpkg: error processing package kura-management-ui (--install):
+ installed kura-management-ui package post-installation script subprocess returned error exit status 1
+Processing triggers for kura-core (6.0.0+api2~git20261205025458.a04b2f5-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Errors were encountered while processing:
+ kura-management-ui
+dpkg-i-with-registry-lock-held=1 status=install ok half-configured
+interruption=install ok half-configured
+payload on disk identical to the configured package
+registry entry absent; audit rows 4
+install-interrupt: original records unchanged

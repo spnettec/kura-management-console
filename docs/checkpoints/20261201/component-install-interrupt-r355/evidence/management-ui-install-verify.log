@@ -1,0 +1,15 @@
+payload on disk identical to the configured package; registry entry absent
+The following packages are only half configured, probably due to problems
+configuring them the first time.  The configuration should be retried using
+dpkg --configure <package> or the configure menu option in dselect:
+ kura-management-ui   YOFC SMART IOT EDGE GATEWAY - Management UI add-on
+
+kura-management-ui install ok half-configured 3.0.0+api2~git20261203075433.e03c807-1
+Registry=networking,deployment,wires,position
+Audit-rows=4
+MainPID=0 ActiveState=inactive
+launcher deferred management-ui with the package not configured (1 lines)
+active
+active
+active
+Agent APPLIED READY

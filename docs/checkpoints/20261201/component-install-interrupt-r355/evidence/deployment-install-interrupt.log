@@ -1,0 +1,22 @@
+kura-deployment	
+install-interrupt: original records unchanged
+Running as unit: r355-registry-lock.service; invocation ID: 50252ee1653d4ca8a73634d6cecbc365
+Selecting previously unselected package kura-deployment.
+(Reading database ... 11584 files and directories currently installed.)
+Preparing to unpack /srv/yofc-r355/deployment.deb ...
+Unpacking kura-deployment (2.0.0+api2~git20261203142658.a893fa5-1) ...
+Setting up kura-deployment (2.0.0+api2~git20261203142658.a893fa5-1) ...
+Installing Kura Deployment addon...
+Kura deployment addon installation failed.
+dpkg: error processing package kura-deployment (--install):
+ installed kura-deployment package post-installation script subprocess returned error exit status 1
+Processing triggers for kura-core (6.0.0+api2~git20261205025458.a04b2f5-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Errors were encountered while processing:
+ kura-deployment
+dpkg-i-with-registry-lock-held=1 status=install ok half-configured
+interruption=install ok half-configured
+payload on disk identical to the configured package
+registry entry absent; audit rows 4
+install-interrupt: original records unchanged

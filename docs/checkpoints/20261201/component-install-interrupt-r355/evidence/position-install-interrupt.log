@@ -1,0 +1,22 @@
+kura-position	
+install-interrupt: original records unchanged
+Running as unit: r355-registry-lock.service; invocation ID: 4d21fd6052f843399fdd964e1e325e0c
+Selecting previously unselected package kura-position.
+(Reading database ... 11589 files and directories currently installed.)
+Preparing to unpack /srv/yofc-r355/position.deb ...
+Unpacking kura-position (2.0.0+api2~git20261203211353.9a6c0ea-1) ...
+Setting up kura-position (2.0.0+api2~git20261203211353.9a6c0ea-1) ...
+Installing Kura Position addon...
+Kura position addon installation failed.
+dpkg: error processing package kura-position (--install):
+ installed kura-position package post-installation script subprocess returned error exit status 1
+Processing triggers for kura-core (6.0.0+api2~git20261205025458.a04b2f5-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Errors were encountered while processing:
+ kura-position
+dpkg-i-with-registry-lock-held=1 status=install ok half-configured
+interruption=install ok half-configured
+payload on disk identical to the configured package
+registry entry absent; audit rows 4
+install-interrupt: original records unchanged

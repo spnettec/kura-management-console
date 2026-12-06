@@ -1,0 +1,15 @@
+payload on disk identical to the configured package; registry entry absent
+The following packages are only half configured, probably due to problems
+configuring them the first time.  The configuration should be retried using
+dpkg --configure <package> or the configure menu option in dselect:
+ kura-position        Eclipse Kura Position Addon
+
+kura-position install ok half-configured 2.0.0+api2~git20261203211353.9a6c0ea-1
+Registry=networking,management-ui,wires,deployment
+Audit-rows=4
+MainPID=0 ActiveState=inactive
+launcher deferring position (in this boot, 1 lines)
+active
+active
+active
+Agent APPLIED READY
