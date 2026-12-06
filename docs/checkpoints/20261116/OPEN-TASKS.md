@@ -1,3 +1,10 @@
+## 2026-12-07 R363 发行集上五个组件包的换版中断通过：半配置态冷启、续配、降回发行版
+
+- **做法**：发行集六包加 Position、Artemis 的容器上，对 GWT、Wires、Position、Artemis、Deployment 各做一圈——停 Kura，让临时单元独占登记锁，`dpkg -i` 同提交后继包（R354/R356 留存的那两批），postinst 的 addon 安装脚本等锁超时、dpkg 以 1 退出，包停在 `install ok half-configured` 且版本已是后继版；放开锁 → 同 Root 冷启 → `dpkg --configure` → `dpkg -i` 发行包降回原版。[R363](../20261201/component-upgrade-interrupt-r363/README.md)
+- **结果**：五圈每一步退出 0。中断后盘上是后继版的载荷，登记表仍恰好一行，audit 4 行，快照、加密钥与 Agent 登记文件不变。冷启后状态、载荷、audit 原样；GWT/Wires/Position/Artemis 的当前这次 Main 启动里恰有一行推迟该包的日志，Deployment 则被生成器断言拦住（`enabled、inactive`，三个计数为 0）；Agent 全程 `APPLIED/READY`。续配退出 0，登记表不变、载荷不再变、推迟行归零；降回发行版后载荷与本轮开始时逐字节相同。最后再冷启一次：五包都在发行版、audit 空、登记表如初。
+- **更正一处台账表述**：R356 小结里“换版中断与安装中断为 R324/R333 同批六个包”不成立——R324 是安装中断、R333 是 unpacked，换版中断此前对任何包都没做过（R354、R356 的说明里写的是“没有做”）。审计表也只把它列在 Artemis 名下，实际 GWT、Wires、Position 同样缺。本轮补齐这五个，另外六个 sibling 包另开 R364。
+- **如实登记**：唯一的非 0 退出码是我没先把 `main.sh` 拷进容器，之后两次续跑因重复标签被取证脚本拒绝，各留一条；安装只做了一次。后继包与原包源码相同，只验证包管理路径。容器用后删除，其余环境不变。完整 **6/12**。
+
 ## 2026-12-07 R362 发行集上 Core 的 `dpkg --unpack`（原位升级停在解包之后）跨冷启通过：门禁拦住 Kura，续配后数据回填
 
 - **做法**：对已安装的发行 Core 执行 `dpkg --unpack`（同一个 deb，dpkg 走 upgrade 分支），在 `unpacked` 状态下冷启一次，再 `dpkg --configure kura-core`。埋点同 R361（首登改掉的 `admin` 口令、REST 建的实例 `r362-mem`、运行数据标记文件、全部快照摘要）；四个依赖包全程 installed。[R362](../20261201/core-unpacked-r362/README.md)
@@ -44,7 +51,7 @@
 - **R356**：发行集加 Artemis `29af8b9`（仓库 HEAD、无标签，R296 用的同一份正式包）。从同一提交构建后继包 `…175730.29af8b9-356`。安装中断（持登记锁，postinst 等锁超时，`install ok half-configured`）→ 冷启 → 续配；`dpkg --unpack` → 冷启 → 续配 → 原位降级（`warning: downgrading`）；停 Kura 后原位 `dpkg -i` 后继包（`over (…-1)`，退出 0，载荷路径相同、字节相同的 7/10、不同的都是 jar、原件不变）→ 冷启后逐项相同。两次完整运行各 41、40 条退出码全 0。[R356](../20261201/component-artemis-r356/README.md)
 - **R357（更正一类证据的读法）**：R324、R333、R355、R356 里“冷启后启动器仍在推迟”的日志是用 `journalctl -b` 取的，在这些容器里它是容器整个生命期的记录，不能证明那一行是在新启动里打的。改用 `_SYSTEMD_INVOCATION_ID` 只取当前这次 Main 启动的日志，对十一个 sibling 包各做一次“解包 → 真实冷启 → 取证 → 续配”：十个包的当前启动里恰有一行 `Debian sibling '<包>' is not configured; deferring its bundles`；Deployment 仍是门禁拒绝启动。两个现场 34、39 条退出码全 0。[R357](../20261201/launcher-boot-scope-r357/README.md)
 - **不受影响的**：那几轮里包状态跨冷启未变、新 MainPID 与 InvocationID、续配通过都有独立记录；Deployment 门禁一直按状态取证。R355 说明已补更正。没有发现产品缺陷：Artemis 升级并冷启之后没有任何推迟行。
-- **#3 包级矩阵现状**：十一个 sibling 类包（GWT、Deployment、Wires、Position、Artemis、Triton、yofc-runtime、Camel、OPC UA、Cloud、Container）的首装、换版、purge 中断、包缺席冷启、保留重装、安装中断、unpacked 与降级，现在都有发行集上的证据（Artemis 的 purge 中断与包缺席冷启为 R296，换版中断与安装中断为 R324/R333 同批六个包）。仍只有标签前证据的是 **Core 的 purge 与重装**。
+- **#3 包级矩阵现状**：十一个 sibling 类包（GWT、Deployment、Wires、Position、Artemis、Triton、yofc-runtime、Camel、OPC UA、Cloud、Container）的首装、换版、purge 中断、包缺席冷启、保留重装、安装中断、unpacked 与降级，现在都有发行集上的证据（Artemis 的 purge 中断与包缺席冷启为 R296，安装中断与 unpacked 为 R324/R333 同批六个包；原句把“换版中断”也写在这里，不成立，见 R363 的更正）。仍只有标签前证据的是 **Core 的 purge 与重装**。
 - 容器各建各删，其余环境不变。完整 **6/12**。
 
 ## 2026-12-07 R355 发行集上四个组件包的安装中断、unpacked 跨冷启、续配与原位降级通过
