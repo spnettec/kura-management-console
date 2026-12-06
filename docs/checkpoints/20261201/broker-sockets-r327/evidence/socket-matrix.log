@@ -1,0 +1,54 @@
+# release-set Core a04b2f5: 6.0.0+api2~git20261205025458.a04b2f5-1; unprivileged foreign uid (nobody) and the Main uid (kurad, 993, caps net_bind_service only, NNP)
+## nobody
+/opt/eclipse/kura-filemove-socket/control.sock   srw-rw---- 0:990   nobody  REFUSED Permission denied
+/run/kura-bind-service.sock                      srw-rw---- 0:990   nobody  REFUSED Permission denied
+/run/kura-clock-broker/chrony-config.sock        srw-rw---- 0:987   nobody  REFUSED Permission denied
+/run/kura-clock-broker/chrony-step.sock          srw-rw---- 0:987   nobody  REFUSED Permission denied
+/run/kura-clock-broker/control.sock              srw-rw---- 0:990   nobody  REFUSED Permission denied
+/run/kura-clock-broker/rtc.sock                  srw-rw---- 0:987   nobody  REFUSED Permission denied
+/run/kura-command-executor.sock                  srw-rw---- 0:990   nobody  REFUSED Permission denied
+/run/kura-dhcp-service.sock                      srw-rw---- 0:990   nobody  REFUSED Permission denied
+/run/kura-firewall-publish.sock                  srw-rw---- 0:990   nobody  REFUSED Permission denied
+/run/kura-firewall-tables.sock                   srw-rw---- 0:990   nobody  REFUSED Permission denied
+/run/kura-icmp-probe.sock                        srw-rw---- 0:990   nobody  REFUSED Permission denied
+/run/kura-journal-export.sock                    srw-rw---- 0:990   nobody  REFUSED Permission denied
+/run/kura-key-service/control.sock               srw-rw---- 0:988   nobody  REFUSED Permission denied
+/run/kura-main-generation-proof.sock             srw------- 0:0     nobody  REFUSED Permission denied
+/run/kura-management-agent-enrollment.sock       srw-rw---- 0:993   nobody  REFUSED Permission denied
+/run/kura-management-enrollment-reader.sock      srw------- 0:0     nobody  REFUSED Permission denied
+/run/kura-modem-driver.sock                      srw-rw---- 0:990   nobody  REFUSED Permission denied
+/run/kura-modem-reset.sock                       srw-rw---- 0:990   nobody  REFUSED Permission denied
+/run/kura-ownership-markers.sock                 srw-rw---- 0:990   nobody  REFUSED Permission denied
+/run/kura-reboot-broker/control.sock             srw-rw---- 0:990   nobody  REFUSED Permission denied
+/run/kura-recovery-input.sock                    absent             nobody  absent
+/run/kura-recovery-main-reader.sock              absent             nobody  absent
+/run/kura-recovery-main.sock                     absent             nobody  absent
+/run/kura-snapshot-inventory.sock                srw------- 0:0     nobody  REFUSED Permission denied
+/run/kura-snapshot-validation/control.sock       srw-rw---- 0:993   nobody  REFUSED Permission denied
+## kurad
+/opt/eclipse/kura-filemove-socket/control.sock   srw-rw---- 0:990   kurad   CONNECTED
+/run/kura-bind-service.sock                      srw-rw---- 0:990   kurad   CONNECTED
+/run/kura-clock-broker/chrony-config.sock        srw-rw---- 0:987   kurad   REFUSED Permission denied
+/run/kura-clock-broker/chrony-step.sock          srw-rw---- 0:987   kurad   REFUSED Permission denied
+/run/kura-clock-broker/control.sock              srw-rw---- 0:990   kurad   ERROR Connection refused
+/run/kura-clock-broker/rtc.sock                  srw-rw---- 0:987   kurad   REFUSED Permission denied
+/run/kura-command-executor.sock                  srw-rw---- 0:990   kurad   CONNECTED
+/run/kura-dhcp-service.sock                      srw-rw---- 0:990   kurad   CONNECTED
+/run/kura-firewall-publish.sock                  srw-rw---- 0:990   kurad   CONNECTED
+/run/kura-firewall-tables.sock                   srw-rw---- 0:990   kurad   CONNECTED
+/run/kura-icmp-probe.sock                        srw-rw---- 0:990   kurad   CONNECTED
+/run/kura-journal-export.sock                    srw-rw---- 0:990   kurad   CONNECTED
+/run/kura-key-service/control.sock               srw-rw---- 0:988   kurad   CONNECTED
+/run/kura-main-generation-proof.sock             srw------- 0:0     kurad   REFUSED Permission denied
+/run/kura-management-agent-enrollment.sock       srw-rw---- 0:993   kurad   REFUSED Permission denied
+/run/kura-management-enrollment-reader.sock      srw------- 0:0     kurad   REFUSED Permission denied
+/run/kura-modem-driver.sock                      srw-rw---- 0:990   kurad   CONNECTED
+/run/kura-modem-reset.sock                       srw-rw---- 0:990   kurad   CONNECTED
+/run/kura-ownership-markers.sock                 srw-rw---- 0:990   kurad   CONNECTED
+/run/kura-reboot-broker/control.sock             srw-rw---- 0:990   kurad   CONNECTED
+/run/kura-recovery-input.sock                    absent             kurad   absent
+/run/kura-recovery-main-reader.sock              absent             kurad   absent
+/run/kura-recovery-main.sock                     absent             kurad   absent
+/run/kura-snapshot-inventory.sock                srw------- 0:0     kurad   REFUSED Permission denied
+/run/kura-snapshot-validation/control.sock       srw-rw---- 0:993   kurad   REFUSED Permission denied
+kura active MainPID 889 NRestarts 0

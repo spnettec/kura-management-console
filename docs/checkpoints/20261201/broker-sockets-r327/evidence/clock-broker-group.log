@@ -1,0 +1,5 @@
+systemd-journal:x:999:
+62:CHRONY_JOURNAL_GROUP = 'systemd-journal'
+uid=989(kura-clock) gid=987(kura-clock) groups=987(kura-clock)
+uid=989(kura-clock) gid=987(kura-clock) groups=987(kura-clock),999(systemd-journal)
+SupplementaryGroups=systemd-journal

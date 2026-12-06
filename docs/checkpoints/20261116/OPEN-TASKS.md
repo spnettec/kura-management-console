@@ -1,3 +1,9 @@
+## 2026-12-06 R327 本版 Core 的 broker socket 权限矩阵（拒绝路径基线）；时钟 broker 不能在 Docker 容器里核
+
+- 发行集 Core `a04b2f5` 现场：以 nobody 连接现存的 22 个 Kura socket **全部 `Permission denied`**；以 Main 身份（kurad，仅 net_bind_service、NNP）**恰好连通 13 个**（filemove、bind、command-executor、dhcp、firewall-publish/tables、icmp-probe、journal-export、modem-driver/reset、ownership-markers、reboot control、key-service control），对 clock 的三个 chrony/rtc socket、generation-proof、enrollment、enrollment-reader、snapshot-inventory、snapshot-validation control 被拒；探测全程 Main 无重启。只连不发协议，属拒绝路径基线，不是正向功能核证。[R327](../20261201/broker-sockets-r327/README.md)
+- 时钟 broker 在该容器每次启动自检 `UNSAFE_ACTOR` 失败、start limit 后 socket 进入 failed：容器 PID 1 的 bounding set 不含 `CAP_SYS_TIME`，属环境限制、fail-closed 正确；**时钟类 broker 的正向核证必须在 OrbStack 来宾 VM 做**。
+- R326 的 C 类 broker（icmp/journal/command/modem）在本版至少已具备 socket 层（监听、拒外部 uid、放行 Main）；正向 typed 请求、clock/reboot service、generation-proof 仍是空白格。容器停机，完整 **5/12**。
+
 ## 2026-12-06 R326 #3 只读冷核：本版 Core 的 60 个 privileged broker 文件里 44 个自 11 月逐 broker 核证后已改
 
 - 把发行集 Core（`a04b2f5`）里 13 类 broker 的 60 个文件与 `docs` 下全部 JSON 回执的文件摘要逐一比对：**16 个字节相同（核证可按字节沿用）、44 个已改**；共用基座 `kura_clock_broker.py`、`kura_reboot_broker.py`、`kura_reboot_protocol.py`、`kura_journal_export.py` 在每个 broker 目录都改过。[R326](../20261201/parent3-broker-coldread-r326/README.md) · [逐文件表](../20261201/parent3-broker-coldread-r326/evidence/broker-files.tsv)

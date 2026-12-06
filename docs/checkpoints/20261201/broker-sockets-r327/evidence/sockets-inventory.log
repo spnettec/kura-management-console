@@ -1,0 +1,80 @@
+/opt/eclipse/kura-filemove-socket/control.sock kura-filemove.socket kura-filemove.service
+/run/kura-bind-service.sock kura-bind-service.socket -
+/run/kura-clock-broker/chrony-config.sock kura-clock-chrony-config.socket kura-clock-chrony-config.service
+/run/kura-clock-broker/chrony-step.sock kura-clock-chrony-step.socket kura-clock-chrony-step.service
+/run/kura-clock-broker/control.sock kura-clock-broker.socket kura-clock-broker.service
+/run/kura-clock-broker/rtc.sock kura-clock-rtc-devices.socket kura-clock-rtc-devices.service
+/run/kura-command-executor.sock kura-command-executor.socket -
+/run/kura-dhcp-service.sock kura-dhcp-service.socket -
+/run/kura-firewall-publish.sock kura-firewall-publish.socket -
+/run/kura-firewall-tables.sock kura-firewall-tables.socket kura-firewall-tables.service
+/run/kura-icmp-probe.sock kura-icmp-probe.socket -
+/run/kura-journal-export.sock kura-journal-export.socket -
+/run/kura-key-service/control.sock kura-key-service.socket kura-key-service.service
+/run/kura-management-agent-enrollment.sock kura-management-agent-enrollment.socket -
+/run/kura-management-enrollment-reader.sock kura-management-enrollment-reader.socket -
+/run/kura-modem-driver.sock kura-modem-driver.socket -
+/run/kura-modem-reset.sock kura-modem-reset.socket -
+/run/kura-ownership-markers.sock kura-ownership-markers.socket kura-ownership-markers.service
+/run/kura-reboot-broker/control.sock kura-reboot-broker.socket kura-reboot-broker.service
+/run/kura-recovery-input.sock kura-recovery-input.socket kura-recovery-input.service
+/run/kura-recovery-main-reader.sock kura-recovery-main-reader.socket kura-recovery-main-reader.service
+/run/kura-recovery-main.sock kura-recovery-main.socket kura-recovery-main.service
+/run/kura-snapshot-inventory.sock kura-snapshot-inventory.socket kura-snapshot-inventory.service
+/run/kura-snapshot-validation/control.sock kura-snapshot-validation.socket kura-snapshot-validation.service
+
+kura-bind-service@.service	static		
+kura-clock-broker.service	static	inactive	
+kura-clock-chrony-config.service	static	inactive	
+kura-clock-chrony-step.service	static	inactive	
+kura-clock-rtc-devices.service	static	inactive	
+kura-command-executor@.service	static		
+kura-dhcp-service@.service	static		
+kura-dhcp.service	static	inactive	
+kura-filemove.service	static	inactive	
+kura-firewall-publish@.service	static		
+kura-firewall-tables.service	static	inactive	
+kura-icmp-probe@.service	static		
+kura-journal-export@.service	static		
+kura-key-recovery.service	enabled	active	
+kura-key-service.service	static	active	
+kura-main-generation-proof.service	static	inactive	
+kura-management-agent-enrollment@.service	static		
+kura-management-agent-v2.service	enabled	active	
+kura-management-agent.service	disabled	inactive	
+kura-management-enrollment-reader@.service	static		
+kura-modem-driver@.service	static		
+kura-modem-reset@.service	static		
+kura-networking-shared-firewall-boot.service	static	inactive	
+kura-ownership-markers.service	static	inactive	
+kura-reboot-broker.service	static	inactive	
+kura-recovery-input.service	static	inactive	
+kura-recovery-main-reader.service	static	inactive	
+kura-recovery-main.service	static	inactive	
+kura-snapshot-inventory.service	static	inactive	
+kura-snapshot-validation.service	static	inactive	
+kura-bind-service.socket	static	active	/run/kura-bind-service.sock,(Stream)
+kura-clock-broker.socket	enabled	active	/run/kura-clock-broker/control.sock,(Stream)
+kura-clock-chrony-config.socket	enabled	active	/run/kura-clock-broker/chrony-config.sock,(Stream)
+kura-clock-chrony-step.socket	enabled	active	/run/kura-clock-broker/chrony-step.sock,(Stream)
+kura-clock-rtc-devices.socket	enabled	active	/run/kura-clock-broker/rtc.sock,(SequentialPacket)
+kura-command-executor.socket	static	active	/run/kura-command-executor.sock,(Stream)
+kura-dhcp-service.socket	static	active	/run/kura-dhcp-service.sock,(Stream)
+kura-filemove.socket	enabled	active	/opt/eclipse/kura-filemove-socket/control.sock,(Stream)
+kura-firewall-publish.socket	static	active	/run/kura-firewall-publish.sock,(Stream)
+kura-firewall-tables.socket	static	active	/run/kura-firewall-tables.sock,(Stream)
+kura-icmp-probe.socket	static	active	/run/kura-icmp-probe.sock,(Stream)
+kura-journal-export.socket	static	active	/run/kura-journal-export.sock,(Stream)
+kura-key-service.socket	enabled	active	/run/kura-key-service/control.sock,(Stream)
+kura-main-generation-proof.socket	static	inactive	/run/kura-main-generation-proof.sock,(Stream)
+kura-management-agent-enrollment.socket	enabled	active	/run/kura-management-agent-enrollment.sock,(Stream)
+kura-management-enrollment-reader.socket	enabled	active	/run/kura-management-enrollment-reader.sock,(Stream)
+kura-modem-driver.socket	static	active	/run/kura-modem-driver.sock,(Stream)
+kura-modem-reset.socket	static	active	/run/kura-modem-reset.sock,(Stream)
+kura-ownership-markers.socket	static	active	/run/kura-ownership-markers.sock,(Stream)
+kura-reboot-broker.socket	enabled	active	/run/kura-reboot-broker/control.sock,(Stream)
+kura-recovery-input.socket	static	active	/run/kura-recovery-input.sock,(Stream)
+kura-recovery-main-reader.socket	static	active	/run/kura-recovery-main-reader.sock,(Stream)
+kura-recovery-main.socket	static	active	/run/kura-recovery-main.sock,(Stream)
+kura-snapshot-inventory.socket	static	inactive	/run/kura-snapshot-inventory.sock,(Stream)
+kura-snapshot-validation.socket	static	active	/run/kura-snapshot-validation/control.sock,(Stream)

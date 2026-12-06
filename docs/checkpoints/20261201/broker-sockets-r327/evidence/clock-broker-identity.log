@@ -1,0 +1,55 @@
+kura-clock:x:989:987:yofc-kura-clock-c3447900-207d-40d0-b0b9-cd24c7c526f2:/nonexistent:/usr/sbin/nologin
+kurad:x:993:990::/home/kurad:/sbin/nologin
+nobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin
+kura-clock:x:987:
+kura-key-control:x:988:kura-key-recovery,kurad
+kurad:x:990:
+kura-management-agent:x:993:
+polkitd:x:994:
+kura-management:x:995:kurad
+crontab:x:996:
+kura-clock:x:987:
+---unit
+[Unit]
+Description=YOFC Kura typed clock actor
+Requires=kura-clock-broker.socket
+After=kura-clock-broker.socket
+[Service]
+Type=simple
+User=kura-clock
+Group=kura-clock
+SupplementaryGroups=systemd-journal
+UMask=0077
+ExecStart=/usr/bin/setpriv --no-new-privs /usr/bin/python3 -I -B /usr/libexec/kura-clock-broker/bin/kura_clock_broker.py serve
+StateDirectory=kura-clock-broker
+StateDirectoryMode=0700
+NoNewPrivileges=true
+CapabilityBoundingSet=CAP_SYS_TIME
+AmbientCapabilities=CAP_SYS_TIME
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+RestrictAddressFamilies=AF_UNIX
+RestrictSUIDSGID=true
+LockPersonality=true
+ReadOnlyPaths=/usr/libexec/kura-clock-broker
+InaccessiblePaths=-/etc/kura -/var/lib/kura-key-service -/var/lib/kura-key-recovery -/var/lib/kura-management-agent -/var/lib/kura-management-agent-native -/run/kura-key-service -/opt/eclipse/kura
+ReadWritePaths=/var/lib/kura-clock-broker
+MemoryMax=64M
+TasksMax=8
+CPUQuota=10%
+---
+/run/kura-clock-broker/:
+total 0
+drwxr-xr-x  2 root root        120 Dec  6 00:44 .
+drwxr-xr-x 26 root root       1020 Dec  6 00:45 ..
+srw-rw----  1 root kura-clock    0 Dec  6 00:44 chrony-config.sock
+srw-rw----  1 root kura-clock    0 Dec  6 00:44 chrony-step.sock
+srw-rw----  1 root kurad         0 Dec  6 00:44 control.sock
+srw-rw----  1 root kura-clock    0 Dec  6 00:44 rtc.sock
+
+/var/lib/kura-clock-broker:
+total 0
+drwx------ 1 kura-clock kura-clock  28 Dec  6 00:08 .

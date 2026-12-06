@@ -1,0 +1,14 @@
+Result=success 
+ActiveState=active SubState=listening  Result=success NRestarts=0 ExecMainStatus=0 
+ActiveState=inactive SubState=dead
+--- before any probe: kurad connect to clock control
+CONNECTED 0
+CONNECTED 1
+CONNECTED 2
+Result=success ActiveState=active SubState=running  Result=success ActiveState=active SubState=running
+Dec 06 00:43:42 yofc-sibling-purge-interrupt-r323-20261206 setpriv[2073]: UNSAFE_ACTOR
+Dec 06 00:43:44 yofc-sibling-purge-interrupt-r323-20261206 setpriv[2160]: UNSAFE_ACTOR
+Dec 06 00:43:45 yofc-sibling-purge-interrupt-r323-20261206 setpriv[2251]: UNSAFE_ACTOR
+Dec 06 00:43:46 yofc-sibling-purge-interrupt-r323-20261206 setpriv[2290]: UNSAFE_ACTOR
+Dec 06 00:44:27 yofc-sibling-purge-interrupt-r323-20261206 setpriv[962]: UNSAFE_ACTOR
+Dec 06 00:44:28 yofc-sibling-purge-interrupt-r323-20261206 setpriv[1002]: UNSAFE_ACTOR

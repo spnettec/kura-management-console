@@ -1,0 +1,18 @@
+/usr/lib/systemd/system/kura-command-executor@.service
+/usr/lib/systemd/system/kura-icmp-probe@.service
+/usr/lib/systemd/system/kura-journal-export@.service
+/usr/lib/systemd/system/kura-main-generation-proof.service
+/usr/lib/systemd/system/kura-main-generation-proof.socket
+----
+/usr/libexec/kura-command-executor/kura_command_executor.py:181:                                           command_line=read_command_line, generation_proof=verify)
+/usr/libexec/kura-command-executor/kura_command_executor.py:184:                              command_line=read_command_line, generation_proof=verify) == (directory, command),
+/usr/libexec/kura-command-executor/kura_command_executor.py:243:        args = main_peer(peer, unit_hash, ICMP_CLIENT, 2, icmp_request, generation_proof=verify)
+/usr/libexec/kura-command-executor/kura_command_executor.py:250:        require(main_peer(peer, unit_hash, ICMP_CLIENT, 2, icmp_request, generation_proof=verify) == args,
+/usr/libexec/kura-command-executor/kura_journal_export.py:33:PROOF_SOCKET = Path('/run/kura-main-generation-proof.sock')
+/usr/libexec/kura-command-executor/kura_journal_export.py:34:PROOF_SOCKET_UNIT = 'kura-main-generation-proof.socket'
+/usr/libexec/kura-command-executor/kura_journal_export.py:35:PROOF_SERVICE = 'kura-main-generation-proof.service'
+/usr/libexec/kura-command-executor/kura_journal_export.py:42:           'bin/kura_main_generation_proof.py',
+---- snapshot-inventory refs
+/usr/lib/systemd/system/kura-snapshot-inventory.service
+/usr/lib/systemd/system/kura-snapshot-validation.service
+/usr/lib/systemd/system/kura-snapshot-inventory.socket
