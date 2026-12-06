@@ -1,0 +1,16 @@
+== Kura log (non-NM errors)
+2026-12-06T21:25:29,684 [Start Level: Equinox Container: 074d4a96-f3ba-4cfa-906b-91bc12b508fc] WARN  o.e.k.c.c.ConfigurationServiceImpl - non factory instance (service.pid): org.eclipse.kura.internal.rest.provider.RestService is created bef
+2026-12-06T21:25:31,556 [Start Level: Equinox Container: 074d4a96-f3ba-4cfa-906b-91bc12b508fc] WARN  o.e.k.c.c.ConfigurationServiceImpl - non factory instance (service.pid): org.eclipse.kura.wire.graph.WireGraphService is created before OCD
+2026-12-06T21:25:31,659 [Start Level: Equinox Container: 074d4a96-f3ba-4cfa-906b-91bc12b508fc] WARN  o.e.k.c.c.ConfigurationServiceImpl - non factory instance (service.pid): org.eclipse.kura.http.server.manager.HttpService is created before
+2026-12-06T21:25:33,051 [Start Level: Equinox Container: 074d4a96-f3ba-4cfa-906b-91bc12b508fc] WARN  o.e.k.i.f.FloodingProtectionConfigurator - This device does not support IPv6.
+2026-12-06T21:25:34,467 [Start Level: Equinox Container: 074d4a96-f3ba-4cfa-906b-91bc12b508fc] WARN  o.e.k.c.c.ConfigurationServiceImpl - non factory instance (service.pid): org.eclipse.kura.deployment.agent is created before OCD registed
+2026-12-06T21:26:39,239 [DBus-Signal-Receiver-3] WARN  o.e.k.n.s.h.DeviceStateLock - Timeout elapsed. Exiting anyway
+2026-12-06T21:27:09,315 [DBus-Signal-Receiver-2] WARN  o.e.k.n.s.h.DeviceStateLock - Timeout elapsed. Exiting anyway
+2026-12-06T21:27:39,395 [DBus-Signal-Receiver-3] WARN  o.e.k.n.s.h.DeviceStateLock - Timeout elapsed. Exiting anyway
+== instance state
+{'broker-url': ('mqtt://127.0.0.1:1/', 'STRING'), 'keep-alive': ('abc', 'STRING'), 'service.factoryPid': ('org.eclipse.kura.core.data.transport.mqtt.MqttDataTransport', 'STRING'), 'kura.service.pid': ('r345-f', 'STRING'), 'service.pid': ('org.eclipse.kura.core.data.transport.mqtt.MqttDataTransport-1796563529079-9', 'STRING')}
+2926:2026-12-06T21:25:29,079 [Start Level: Equinox Container: 074d4a96-f3ba-4cfa-906b-91bc12b508fc] INFO  o.e.k.c.c.ConfigurationServiceImpl - Creating configuration with pid: r345-f and factory pid: org.eclipse.kura.cor
+2927:2026-12-06T21:25:29,079 [Start Level: Equinox Container: 074d4a96-f3ba-4cfa-906b-91bc12b508fc] INFO  o.e.k.c.c.ConfigurationServiceImpl - Creating new configuration for factory pid org.eclipse.kura.core.data.transpo
+2928:2026-12-06T21:25:29,079 [Start Level: Equinox Container: 074d4a96-f3ba-4cfa-906b-91bc12b508fc] INFO  o.e.k.c.c.ConfigurationServiceImpl - Updating newly created configuration for pid r345-f
+2929:2026-12-06T21:25:29,080 [Start Level: Equinox Container: 074d4a96-f3ba-4cfa-906b-91bc12b508fc] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering New Factory ConfigurableComponent - r345-f....
+2930:2026-12-06T21:25:29,080 [Start Level: Equinox Container: 074d4a96-f3ba-4cfa-906b-91bc12b508fc] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering New Factory ConfigurableComponent - r345-f....Done

@@ -1,0 +1,10 @@
+snapshot -> {'id': 1796563011604}
+[baseline] kura=active https=302 activated-y289=5 dhcp=active masq=4 boot=3745bf8d
+  clock: {'clock.ntp.host': {'value': '0.pool.ntp.org', 'type': 'STRING'}, 'clock.ntp.port': {'value': 123, 'type': 'INTEGER'}, 'clock.provider': {'value': 'java-ntp', 'type': 'STRING'}}
+  pids=25 hasFactoryInstance=False hasGhostProfile=0 inputKura=6 port443lan=
+  log: at org.freedesktop.dbus.messages.Error.getException(Error.java:113)
+	at org.freedesktop.dbus.messages.Error.throwException(Error.java:138)
+2026-12-06T21:16:14,272 [pool-45-thread-1] WARN  o.e.k.n.c.m.DhcpServerMonitor - Failed to reconcile the managed DHCP server
+	at org.eclipse.kura.linux.net.dhcp.ManagedDhcpClient.commandError(ManagedDhcpClient.java:158)
+org.eclipse.kura.clock.ClockService required: [] of 0
+org.eclipse.kura.net.admin.FirewallConfigurationService required: [] of 0

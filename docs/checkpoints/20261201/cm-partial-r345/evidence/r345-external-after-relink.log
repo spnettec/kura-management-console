@@ -1,0 +1,15 @@
+[external-after-relink] kura=active https=302 activated-y289=5 dhcp=active masq=4 boot=87e6fe56
+  clock: {'clock.ntp.host': {'value': '0.pool.ntp.org', 'type': 'STRING'}, 'clock.ntp.port': {'value': 123, 'type': 'INTEGER'}, 'clock.provider': {'value': 'java-ntp', 'type': 'STRING'}}
+  pids=25 hasExternal=False hasFactoryInstance=False hasGhostProfile=0 inputKura=6 port443lan=
+  log: 2026-12-06T21:39:41,592 [pool-18-thread-1] WARN  o.e.k.n.c.m.DhcpServerMonitor - Failed to reconcile the managed DHCP server
+	at org.eclipse.kura.linux.net.dhcp.ManagedDhcpClient.commandError(ManagedDhcpClient.java:158)
+2026-12-06T21:40:10,482 [pool-18-thread-1] WARN  o.e.k.n.c.m.DhcpServerMonitor - Failed to reconcile the managed DHCP server
+	at org.eclipse.kura.linux.net.dhcp.ManagedDhcpClient.commandError(ManagedDhcpClient.java:158)
+factory instance r345-f: <absent: {"configs":[]}>
+external pid org.example.not.installed: <absent: {"configs":[]}>
+input-kura ACCEPT rules: 6 ports: dport 67 dport 53 dport 53 
+loaded snapshot: from: 1796564368349
+bad snapshots: 2 snapshot_1796563700814.xml.bad snapshot_1796564220030.xml.bad 
+snapshot -> {'id': 1796564466229}
+newest snapshot_1796564466229.xml hasExternal= True
+input-kura: 6 dport 67 dport 53 dport 53

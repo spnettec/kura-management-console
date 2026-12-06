@@ -1,0 +1,44 @@
+# guest /var/log/kura.log, yofc-gw-19 (deleted after the round); sha256 of the archived log:
+4678d7c79ac6a8df87cb27961e8b7091862ee114edce50d3e4e74a4161ea6812  var/log/kura.log
+
+3372:2026-12-06T21:28:27,432 [Start Level: Equinox Container: 45e23420-b11a-4528-a527-9e9758a3796e] ERROR o.e.k.c.c.ConfigurationServiceImpl - error snapshot config file, id:1796563700814. rename to .bad
+3373-org.eclipse.kura.KuraException: "Error decoding value."
+3374-	at org.eclipse.kura.internal.xml.marshaller.unmarshaller.XmlMarshallUnmarshallImpl.doUnmarshal(XmlMarshallUnmarshallImpl.java:256)
+3375-	at org.eclipse.kura.internal.xml.marshaller.unmarshaller.XmlMarshallUnmarshallImpl.unmarshal(XmlMarshallUnmarshallImpl.java:217)
+--
+3486:2026-12-06T21:28:27,436 [Start Level: Equinox Container: 45e23420-b11a-4528-a527-9e9758a3796e] INFO  o.e.k.c.c.ConfigurationServiceImpl - Renamed bad snapshot /opt/eclipse/kura/user/snapshots/snapshot_1796563700814.xml -> /op
+3487-2026-12-06T21:28:27,437 [Start Level: Equinox Container: 45e23420-b11a-4528-a527-9e9758a3796e] INFO  o.e.k.c.c.ConfigurationServiceImpl - Loading init configurations from: 1796563522763...
+3488-2026-12-06T21:28:27,539 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - pid:org.eclipse.kura.clock.ClockService,servicePid:org.eclipse.kura.clock.ClockService
+3489-2026-12-06T21:28:27,539 [Start Level: Equinox Container: 45e23420-b11a-4528-a527-9e9758a3796e] INFO  o.e.k.c.c.ConfigurationServiceImpl - Creating configuration with pid: HttpsKeystore and factory pid: org.eclipse.kura.core.k
+--
+4993:2026-12-06T21:37:06,376 [Start Level: Equinox Container: ebf3c1e6-6c28-4342-9ea6-aa579c818ba7] ERROR o.e.k.c.c.ConfigurationServiceImpl - error snapshot config file, id:1796564220030. rename to .bad
+4994-org.eclipse.kura.KuraException: "Error decoding value."
+4995-	at org.eclipse.kura.internal.xml.marshaller.unmarshaller.XmlMarshallUnmarshallImpl.doUnmarshal(XmlMarshallUnmarshallImpl.java:256)
+4996-	at org.eclipse.kura.internal.xml.marshaller.unmarshaller.XmlMarshallUnmarshallImpl.unmarshal(XmlMarshallUnmarshallImpl.java:217)
+--
+5107:2026-12-06T21:37:06,391 [Start Level: Equinox Container: ebf3c1e6-6c28-4342-9ea6-aa579c818ba7] INFO  o.e.k.c.c.ConfigurationServiceImpl - Renamed bad snapshot /opt/eclipse/kura/user/snapshots/snapshot_1796564220030.xml -> /op
+5108-2026-12-06T21:37:06,392 [Start Level: Equinox Container: ebf3c1e6-6c28-4342-9ea6-aa579c818ba7] INFO  o.e.k.c.c.ConfigurationServiceImpl - Loading init configurations from: 1796563997715...
+5109-2026-12-06T21:37:06,498 [Start Level: Equinox Container: ebf3c1e6-6c28-4342-9ea6-aa579c818ba7] INFO  o.e.k.c.c.ConfigurationServiceImpl - Creating configuration with pid: HttpsKeystore and factory pid: org.eclipse.kura.core.k
+5110-2026-12-06T21:37:06,498 [Start Level: Equinox Container: ebf3c1e6-6c28-4342-9ea6-aa579c818ba7] INFO  o.e.k.c.c.ConfigurationServiceImpl - Creating new configuration for factory pid org.eclipse.kura.core.keystore.FilesystemKey
+
+# undecodable values in the two .bad snapshots (the fixture left these property values empty)
+snapshot_1796563700814.xml.bad net.interface.y289ghost.type String ['VLAN']
+snapshot_1796563700814.xml.bad net.interface.y289ghost.config.dhcpClient4.enabled Boolean [None]
+snapshot_1796563700814.xml.bad net.interface.y289ghost.config.vlan.parent String [None]
+snapshot_1796563700814.xml.bad net.interface.y289ghost.config.ip6.status String [None]
+snapshot_1796563700814.xml.bad net.interface.y289ghost.config.ip4.status String [None]
+snapshot_1796563700814.xml.bad net.interface.y289ghost.config.vlan.id Integer [None]
+snapshot_1796563700814.xml.bad net.interface.y289ghost.config.ip4.address String [None]
+snapshot_1796563700814.xml.bad net.interface.y289ghost.config.ip4.prefix Short [None]
+snapshot_1796564220030.xml.bad net.interface.y289ghost.type String ['VLAN']
+snapshot_1796564220030.xml.bad net.interface.y289ghost.config.dhcpClient4.enabled Boolean [None]
+snapshot_1796564220030.xml.bad net.interface.y289ghost.config.vlan.parent String [None]
+snapshot_1796564220030.xml.bad net.interface.y289ghost.config.ip6.status String [None]
+snapshot_1796564220030.xml.bad net.interface.y289ghost.config.ip4.status String [None]
+snapshot_1796564220030.xml.bad net.interface.y289ghost.config.vlan.id Integer [None]
+snapshot_1796564220030.xml.bad net.interface.y289ghost.config.ip4.address String [None]
+snapshot_1796564220030.xml.bad net.interface.y289ghost.config.ip4.prefix Short [None]
+
+# ghost interface at boot
+6944:2026-12-06T21:46:28,041 [] INFO  o.e.k.n.NMDbusConnector - Settings iface "y289ghost":NM_DEVICE_TYPE_VLAN
+6945:2026-12-06T21:46:29,049 [] WARN  o.e.k.n.NMDbusConnector - Could not obtain device for y289ghost

@@ -1,0 +1,12 @@
+source snapshot_1796564466229.xml
+net.interfaces before: 'y289vlan,y289edit,y289wan2,y289lan4,y289wan'
+   net.interface.y289edit.type String 'VLAN'
+   net.interface.y289edit.config.dhcpClient4.enabled Boolean 'false'
+   net.interface.y289edit.config.vlan.parent String 'y289trunk4'
+   net.interface.y289edit.config.ip6.status String 'netIPv6StatusDisabled'
+   net.interface.y289edit.config.ip4.status String 'netIPv4StatusEnabledLAN'
+   net.interface.y289edit.config.vlan.id Integer '238'
+   net.interface.y289edit.config.ip4.address String '203.0.113.1'
+   net.interface.y289edit.config.ip4.prefix Short '24'
+nm profiles for y289ghost before: 0 link: 0
+wrote snapshot_1796564773799.xml from snapshot_1796564466229.xml (ghost); configurations=27

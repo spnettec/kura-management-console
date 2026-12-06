@@ -1,0 +1,7 @@
+[factorywrong-boot] kura=active https=302 activated-y289=0 dhcp=inactive masq=4 boot=2daf3a2c
+  clock: {'clock.ntp.host': {'value': '0.pool.ntp.org', 'type': 'STRING'}, 'clock.ntp.port': {'value': 123, 'type': 'INTEGER'}, 'clock.provider': {'value': 'java-ntp', 'type': 'STRING'}}
+  pids=26 hasExternal=False hasFactoryInstance=True hasGhostProfile=0 inputKura=6 port443lan=
+  log: 2026-12-06T21:25:35,492 [pool-18-thread-1] WARN  o.e.k.n.c.m.DhcpServerMonitor - Failed to reconcile the managed DHCP server
+	at org.eclipse.kura.linux.net.dhcp.ManagedDhcpClient.commandError(ManagedDhcpClient.java:158)
+2026-12-06T21:26:04,722 [pool-18-thread-1] WARN  o.e.k.n.c.m.DhcpServerMonitor - Failed to reconcile the managed DHCP server
+	at org.eclipse.kura.linux.net.dhcp.ManagedDhcpClient.commandError(ManagedDhcpClient.java:158)

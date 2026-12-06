@@ -1,0 +1,10 @@
+[factory-after-relink] kura=active https=302 activated-y289=5 dhcp=active masq=4 boot=cb17f6ec
+  clock: {'clock.ntp.host': {'value': '0.pool.ntp.org', 'type': 'STRING'}, 'clock.ntp.port': {'value': 123, 'type': 'INTEGER'}, 'clock.provider': {'value': 'java-ntp', 'type': 'STRING'}}
+  pids=26 hasExternal=False hasFactoryInstance=True hasGhostProfile=0 inputKura=6 port443lan=
+  log: 2026-12-06T21:19:52,109 [pool-18-thread-1] WARN  o.e.k.n.c.m.DhcpServerMonitor - Failed to reconcile the managed DHCP server
+	at org.eclipse.kura.linux.net.dhcp.ManagedDhcpClient.commandError(ManagedDhcpClient.java:158)
+2026-12-06T21:20:21,048 [pool-18-thread-1] WARN  o.e.k.n.c.m.DhcpServerMonitor - Failed to reconcile the managed DHCP server
+	at org.eclipse.kura.linux.net.dhcp.ManagedDhcpClient.commandError(ManagedDhcpClient.java:158)
+factory instance r345-f: {'client-id': {'value': 'r345-partial', 'type': 'STRING'}, 'service.factoryPid': {'value': 'org.eclipse.kura.core.data.transport.mqtt.MqttDataTransport', 'type': 'STRING'}, 'kura.service.pid': {'value': 'r345-f', 'type': 'STRING'}, 'service.pid': {'value': 'org.eclipse.kura.core.data.transport.mqtt.
+external pid org.example.not.installed: <absent: {"configs":[]}>
+newest snapshots: ['snapshot_1796563011604.xml', 'snapshot_1796563059485.xml', 'snapshot_1796563178793.xml']
