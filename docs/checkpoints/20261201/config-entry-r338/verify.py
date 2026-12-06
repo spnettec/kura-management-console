@@ -23,7 +23,7 @@ pl = text('r338-pollute.log'); assert '-> 200' in pl and '203.0.113.1/33' in pl
 a = text('r338-after-reboot.log'); assert 'y289edit ip4 203.0.113.1/33 status netIPv4StatusEnabledLAN | nmcli profile 203.0.113.1/24' in a
 f = text('r338-final-state.log'); assert 'kura-networking installed 3.0.0~git20261205102111.729c661-297' in f and 'audit-clean' in f
 rows = [l.split('\t') for l in text('r338-exit-codes.tsv').splitlines() if l.strip()]
-assert len(rows) == 21 and all(rc == '0' or label in ('install', 'bad-nat') for label, rc in rows), rows
+assert len(rows) == 24 and all(rc == '0' or label in ('install', 'bad-nat') for label, rc in rows), rows
 inv = text('r338-vm-inventory.log'); assert 'yofc-gw-13 running' in inv and inv.split('after')[1].count('yofc-') == 1
 print('R338: generic Core config REST accepts prefix 33 / unknown status / malformed NAT with 200 and real effects '
       '(config/NM drift, explicit NAT lost, snapshot pollution across reboot) where the network REST rejects them; 6/12')
