@@ -1,3 +1,9 @@
+## 2026-12-06 R326 #3 只读冷核：本版 Core 的 60 个 privileged broker 文件里 44 个自 11 月逐 broker 核证后已改
+
+- 把发行集 Core（`a04b2f5`）里 13 类 broker 的 60 个文件与 `docs` 下全部 JSON 回执的文件摘要逐一比对：**16 个字节相同（核证可按字节沿用）、44 个已改**；共用基座 `kura_clock_broker.py`、`kura_reboot_broker.py`、`kura_reboot_protocol.py`、`kura_journal_export.py` 在每个 broker 目录都改过。[R326](../20261201/parent3-broker-coldread-r326/README.md) · [逐文件表](../20261201/parent3-broker-coldread-r326/evidence/broker-files.tsv)
+- 分层：A 可沿用——firewall-publish/tables 与 ownership-markers 的 socket 和实现脚本、command-executor/journal-export 的 socket、clock 四个 socket、reboot socket；B 已改但本版有功能实证（无字节回执）——bind/dhcp（R309–R321）、firewall service（R292）；**C 已改且本版无实证——icmp-probe、journal-export、command-executor、modem-driver、modem-reset、main-generation-proof、clock/reboot service 与共用基座**。
+- “完整 privileged broker”在本版未闭合：C 类需重做，B 类需补字节回执或由用户核定按功能实证计入。只读，无状态变化，完整 **5/12**。
+
 ## 2026-12-06 R325 六个 sibling 包同 Root 原位换版（同提交后继包）与换版后冷启通过
 
 - 父项 #3/#12。Triton、yofc-runtime、Camel、OPC UA、Cloud、Container 各从同一登记提交以新限定符正式构建后继包（revision 325，`dpkg --compare-versions` 高于已装版本），在 R323/R324 同一容器已装原包的现场停 Kura 后 `dpkg -i` 原位换版：退出 0、新版本 `install ok installed`、audit 空、登记表集合不变、**载荷路径与链接完全相同（仅 JAR 因构建时间戳不同）**、Kura 快照与 Agent 授权原件不变、合法 Main；六包全部换版后冷启（同 Root、machine-id 不变）六个新版本均 installed、启动器无 deferring。**六轮 32 个标签全部通过。**[R325](../20261201/sibling-upgrade-r325/README.md)

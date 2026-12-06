@@ -1,0 +1,61 @@
+broker	file	sha256	prior-receipt-with-same-digest
+bind	usr/lib/systemd/system/kura-bind-service.socket	c07e8956df472f18386be08c268ca35fea013d35ac61a0ce9176183fd7555183	
+bind	usr/lib/systemd/system/kura-bind-service@.service	96fc577ece896c079927c26b597759da8bf0fb3733df3c31355288a665397a17	
+bind	usr/libexec/kura-bind-service/kura_bind_config.py	3f4396c8ceb4d27d00e2996703fab1b0372535d94d01976801903c9168078473	
+bind	usr/libexec/kura-bind-service/kura_bind_outcomes.py	155dede9d090f2db6c4e4f2aa13b5d80b365735459ded142d25bcc05023d563e	
+bind	usr/libexec/kura-bind-service/kura_bind_service.py	a6d0c955fe7c82cba566d2a28ee9d0e4e40c1e39c16fa14fb6e0c8f7f750e847	
+bind	usr/libexec/kura-bind-service/lan-dual-stack-v1	4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865	
+bind	usr/libexec/kura-bind-service/lan-listener-v1	4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865	
+bind	usr/libexec/kura-bind-service/lan-scoped-forwarders-v1	4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865	
+command	usr/lib/systemd/system/kura-command-executor.socket	be9cc6648f7374a845a35178faa5b2b44c3cdda6860e34290250266a732e859a	checkpoints/20261116/actual-core-command-worker-lifecycle-checkpoint.json
+command	usr/lib/systemd/system/kura-command-executor@.service	249ecc7757546d0758701108c5c98cbc1daa47332ac2c8cf5465106c95b2859a	
+command	usr/libexec/kura-command-executor/kura_command_executor.py	64993de28ca75e708df49acc34503e9169daa9fe017f467189048ada37622c71	
+dhcp	usr/lib/systemd/system/kura-dhcp-service.socket	a45d561763e5a5a38186950b6f2713c3f721c5dd7a8407fd510080bf27889ddc	
+dhcp	usr/lib/systemd/system/kura-dhcp-service@.service	99d885b87ff9a568c6e465a3fb3e32a152043715ffe63e7389f5e1f726cc0af3	
+dhcp	usr/lib/systemd/system/kura-dhcp-service@.service.d/zzzz-kura-dhcp-no-new-privileges.conf	b0d55083c0e6f97514a6d811e8324d31258a821c774095ba3c7f1df881a4bc6a	
+dhcp	usr/lib/systemd/system/kura-dhcp.service	8bc5fadb98e5c52bebb04bdd0f5183f544213e8d96df96135345fb4c72c7bbf5	
+dhcp	usr/lib/systemd/system/kura-dhcp.service.d/zzzz-kura-dhcp-no-new-privileges.conf	b0d55083c0e6f97514a6d811e8324d31258a821c774095ba3c7f1df881a4bc6a	
+dhcp	usr/libexec/kura-dhcp-service/kura_dhcp_configuration.py	4a33bef91c3444c55bddb20d538a4dc343581a355dea4f8f34a151c5a7265992	
+dhcp	usr/libexec/kura-dhcp-service/kura_dhcp_listeners.py	8f376d10084643b0a2815284ae95ac85f10a92298e11e408fd4a6cf11b166c2a	
+dhcp	usr/libexec/kura-dhcp-service/kura_dhcp_service.py	0db55406c2a17f8a04e0b4a6cbf7ab5ce13c7fb7081707c9c6dff58b5de58950	
+firewall-publish	usr/lib/systemd/system/kura-firewall-publish.socket	49bf001276384b3377b19ff1b255e8d44a05306a305ec2e80e067686c5f9e96e	checkpoints/20261116/actual-installed-firewall-action-receipt-checkpoint.json
+firewall-publish	usr/lib/systemd/system/kura-firewall-publish@.service	bb8dd60283ff2fd021afbd9cb903635c6915e93f0b21927180011dff7aa27231	
+firewall-publish	usr/libexec/kura-firewall-publish/kura_firewall_publish.py	f2d75282201e0a12cef913140635e6b05510fde4786d22239d424df3cfcd1b1b	checkpoints/20261116/actual-firewall-root-domain-core-20261126-checkpoint.json
+firewall-tables	usr/lib/systemd/system/kura-firewall-tables.service	005ed1393506cfd2a4eebf1077849e7d5e7bd8cc13e892cfe3726416631e3d3d	
+firewall-tables	usr/lib/systemd/system/kura-firewall-tables.socket	7ceb803c2713dee852dd3080357bc7e7b43db072162256dc5d3facd5476fe5a2	checkpoints/20261116/actual-installed-firewall-action-receipt-checkpoint.json
+firewall-tables	usr/libexec/kura-firewall-tables/kura_firewall_tables.py	5cb799f7835e3eea1e04b0083827c0faaddd27f1b691690f74e3e19667c0c241	checkpoints/20261116/actual-installed-firewall-action-receipt-checkpoint.json
+firewall-tables	usr/libexec/kura-firewall-tables/kura_ownership_markers.py	14a7cabb71b3f07012246693e88a61ea04954e620ab52e3b9c069b406b17c9f9	checkpoints/20261116/actual-installed-firewall-action-receipt-checkpoint.json
+icmp	usr/lib/systemd/system/kura-icmp-probe.socket	270b740dd375402cff588240de9c40529ad613825f83e04bc8e5349a2aecc2e6	
+icmp	usr/lib/systemd/system/kura-icmp-probe@.service	ac43ba0d2cbf7a31aea9b5d6153b5284ed3296d9287d0ddaf17962fdb76f8b0c	
+journal-export	usr/lib/systemd/system/kura-journal-export.socket	25bfa5c8983df4a83f817b1d9a94462e6f28c033ec23f5bd00ee3fa7f6b8fcae	checkpoints/20261116/actual-core-typed-journal-export-checkpoint.json
+journal-export	usr/lib/systemd/system/kura-journal-export@.service	63803080e93fba3f8f34e48e19f946f695ac37dc62d1b191e1e51eaf43209270	
+journal-export	usr/libexec/kura-journal-export/kura_journal_export.py	0582f7a11af9002f08927e2fa91362386a1a2f8281eff5f4399d066d3fd62287	
+generation-proof	usr/lib/systemd/system/kura-main-generation-proof.service	0371dd7e62f368d2828715aaaca80bc9bf6f0bb30fae7301a2164643d6169348	
+generation-proof	usr/lib/systemd/system/kura-main-generation-proof.socket	9c3cb0dd35855274b46e97aea7bed4624b7a6dc00d3537577baaf200ae99f02a	
+modem-driver	usr/lib/systemd/system/kura-modem-driver.socket	07ef32858d8974e2c7654ceb38b9fce5139677625c78d2e0c8fb5c5d9ad6e971	checkpoints/20261116/actual-core-typed-modem-driver-checkpoint.json
+modem-driver	usr/lib/systemd/system/kura-modem-driver@.service	23a6c9ed592ff096381ced5a06be8906abc3adf1946f944ffd0a2453e762da6c	
+modem-driver	usr/libexec/kura-modem-driver/kura_modem_driver.py	624ba8d6f1e820bde947f1ae2a582d4fca36ac7e309616caa2cdcc1bd1622365	
+modem-reset	usr/lib/systemd/system/kura-modem-reset.socket	ec0a385597cde7eb7f53701921eb8f7bffe163a226e844d53fb6d6a373fb29f1	
+modem-reset	usr/lib/systemd/system/kura-modem-reset@.service	5578dc2d713b10d255a4583241df0ec142751b8b3d89c8e0b062a6c140d389de	
+modem-reset	usr/libexec/kura-modem-reset/kura_modem_reset.py	beb32a4b12e2476606fa322931062e7965b3e9220df7b9b5ee3ad5878b5247d4	
+ownership-markers	usr/lib/systemd/system/kura-ownership-markers.service	63d5b84d321cf73845daa515bfdfce6e756aa57c570d50e1efeb66c0f85d0c0c	
+ownership-markers	usr/lib/systemd/system/kura-ownership-markers.socket	a09af13066f724a3de6f6b934a560224a376bc5a5989557f2cc28c01ec8ca514	checkpoints/20261116/actual-installed-firewall-action-receipt-checkpoint.json
+ownership-markers	usr/libexec/kura-ownership-markers/kura_ownership_markers.py	14a7cabb71b3f07012246693e88a61ea04954e620ab52e3b9c069b406b17c9f9	checkpoints/20261116/actual-installed-firewall-action-receipt-checkpoint.json
+clock	opt/eclipse/kura_6.0.0-SNAPSHOT_linux/libexec/clock-broker/kura-clock-broker.service	07d4c3d3eff1635fdf590e6e560373cc52bd7d62517bab1f5188018176dcbd2d	
+clock	opt/eclipse/kura_6.0.0-SNAPSHOT_linux/libexec/clock-broker/kura-clock-broker.socket	19a0fb207a5ede6687a9ec60454b194de3e7bdce5b6d67bf53d5fcdb4b24c020	checkpoints/20261116/core-clock-broker-checkpoint.json
+clock	opt/eclipse/kura_6.0.0-SNAPSHOT_linux/libexec/clock-broker/kura-clock-chrony-config.service	a029154fd7b8a2871db3123c5edd4eb5b6021b7f80bd86e3d238a47a415682d8	
+clock	opt/eclipse/kura_6.0.0-SNAPSHOT_linux/libexec/clock-broker/kura-clock-chrony-config.socket	a5d1db3205754a4439f4f5a333fb22b4c53eecb2c2edb05de945b4ed95715d1e	checkpoints/20261116/actual-rtc-hotplug-and-addon-upgrade.json
+clock	opt/eclipse/kura_6.0.0-SNAPSHOT_linux/libexec/clock-broker/kura-clock-chrony-step.service	695a48809df6a8a009099415e836f6833bcb3e5356208f88524b9fd50e25e198	
+clock	opt/eclipse/kura_6.0.0-SNAPSHOT_linux/libexec/clock-broker/kura-clock-chrony-step.socket	3dc1906833581bb9a3568d13798d40c24d61597e6288316608241ac5f0f341e6	checkpoints/20261116/actual-typed-chrony-makestep-checkpoint.json
+clock	opt/eclipse/kura_6.0.0-SNAPSHOT_linux/libexec/clock-broker/kura-clock-rtc-devices.service	08284fb7264900ccdd9408aa653a7b2cfa78d398437c4ea0fa3e2554a54ed33e	
+clock	opt/eclipse/kura_6.0.0-SNAPSHOT_linux/libexec/clock-broker/kura-clock-rtc-devices.socket	5f492bab156bc29e521201059f904edfcfd5af169f6e1a6a4585270ab3767925	checkpoints/20261116/actual-rtc-hotplug-and-addon-upgrade.json
+clock	usr/lib/systemd/system/kura-clock-broker.service.d/zzzz-kura-clock-no-new-privileges.conf	b0d55083c0e6f97514a6d811e8324d31258a821c774095ba3c7f1df881a4bc6a	
+reboot	opt/eclipse/kura_6.0.0-SNAPSHOT_linux/libexec/reboot-broker/kura-reboot-broker.service	fa7093887ea16c15b573898d63c40a4c41d4f97f3debd4f3df88811414411656	
+reboot	opt/eclipse/kura_6.0.0-SNAPSHOT_linux/libexec/reboot-broker/kura-reboot-broker.socket	6c9cc51d43dd33c1074d752bd8ac2419d7ad565a218bb7f36701e85f8846f9a4	checkpoints/20261116/core-standalone-reboot-socket-checkpoint.json
+shared-base	usr/libexec/kura-command-executor/cohort.json	a9cc6728685b02d296a7ef85c4daaeab02d541d92f7a08910b4b711afad14bc5	
+shared-base	usr/libexec/kura-command-executor/kura_clock_broker.py	8af176ef02f70acdf546db11874d7c25fda42b034b8db2625239adb19ada8171	
+shared-base	usr/libexec/kura-command-executor/kura_clock_journal.py	afdfac1880b19adee3c893902308149e34bceb86d875522767b0c2cb64a5b21a	
+shared-base	usr/libexec/kura-command-executor/kura_journal_export.py	0582f7a11af9002f08927e2fa91362386a1a2f8281eff5f4399d066d3fd62287	
+shared-base	usr/libexec/kura-command-executor/kura_reboot_broker.py	49d1ec9b4253939252593d254def0b94545d399ece5fb24e172275aadb9b8452	
+shared-base	usr/libexec/kura-command-executor/kura_reboot_journal.py	ed8a72911fc6dad2a0c8e24f6f486e33d3a412db9d385e9ad00b799f8f10d939	checkpoints/20261116/core-reboot-package-lifecycle-checkpoint.json
+shared-base	usr/libexec/kura-command-executor/kura_reboot_protocol.py	ab0ad435b565d15730b55ca05be5cff2f032911cb859dcb80174177bd9ddec60	
