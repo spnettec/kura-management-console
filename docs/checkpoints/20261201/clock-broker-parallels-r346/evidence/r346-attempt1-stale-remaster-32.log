@@ -1,0 +1,29 @@
+xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+
+xorriso : NOTE : Loading ISO image tree from LBA 0
+xorriso : UPDATE :     703 nodes read in 1 seconds
+libisofs: NOTE : Found hidden El-Torito image for EFI.
+libisofs: NOTE : EFI image start and size: 1499136 * 2048 , 12288 * 512
+xorriso : NOTE : Detected El-Torito boot information which currently is set to be discarded
+Drive current: -indev '/input/ubuntu-26.04.1-live-server-arm64.iso'
+Media current: stdio file, overwriteable
+Media status : is written , is appendable
+Boot record  : El Torito , MBR protective-msdos-label cyl-align-off GPT
+Media summary: 1 session, 1502374 data blocks, 2934m data,  381g free
+Volume id    : 'Ubuntu-Server 26.04.1 LTS arm64'
+Drive current: -outdev '/work/r346-ubuntu-autoinstall.iso'
+Media current: stdio file, overwriteable
+Media status : is written , is appendable
+Media summary: 1 session, 1501643 data blocks, 2933m data,  381g free
+xorriso : WARNING : -volid text problematic as automatic mount point name
+xorriso : WARNING : -volid text does not comply to ISO 9660 / ECMA 119 rules
+xorriso : WARNING : -volid text problematic as automatic mount point name
+xorriso : WARNING : -volid text is too long for Joliet (31 > 16)
+xorriso : WARNING : -volid text does not comply to ISO 9660 / ECMA 119 rules
+xorriso : NOTE : Replayed 14 boot related commands
+xorriso : UPDATE :       1 files added in 1 seconds
+Added to ISO image: file '/autoinstall.yaml'='/work/autoinstall.yaml'
+xorriso : UPDATE :       1 files added in 1 seconds
+Added to ISO image: file '/boot/grub/grub.cfg'='/work/grub.cfg'
+xorriso : FAILURE : -indev differs from -outdev and -outdev media holds non-zero data
+xorriso : NOTE : -return_with SORRY 32 triggered by problem severity FAILURE

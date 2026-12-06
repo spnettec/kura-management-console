@@ -1,0 +1,40 @@
+xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+
+xorriso : NOTE : Loading ISO image tree from LBA 0
+xorriso : UPDATE :     703 nodes read in 1 seconds
+libisofs: NOTE : Found hidden El-Torito image for EFI.
+libisofs: NOTE : EFI image start and size: 1499136 * 2048 , 12288 * 512
+xorriso : NOTE : Detected El-Torito boot information which currently is set to be discarded
+Drive current: -indev '/input/ubuntu-26.04.1-live-server-arm64.iso'
+Media current: stdio file, overwriteable
+Media status : is written , is appendable
+Boot record  : El Torito , MBR protective-msdos-label cyl-align-off GPT
+Media summary: 1 session, 1502374 data blocks, 2934m data,  384g free
+Volume id    : 'Ubuntu-Server 26.04.1 LTS arm64'
+Drive current: -outdev '/work/r346-ubuntu-autoinstall.iso'
+Media current: stdio file, overwriteable
+Media status : is blank
+Media summary: 0 sessions, 0 data blocks, 0 data,  384g free
+xorriso : WARNING : -volid text problematic as automatic mount point name
+xorriso : WARNING : -volid text does not comply to ISO 9660 / ECMA 119 rules
+xorriso : WARNING : -volid text problematic as automatic mount point name
+xorriso : WARNING : -volid text is too long for Joliet (31 > 16)
+xorriso : WARNING : -volid text does not comply to ISO 9660 / ECMA 119 rules
+xorriso : NOTE : Replayed 14 boot related commands
+xorriso : UPDATE :       1 files added in 1 seconds
+Added to ISO image: file '/autoinstall.yaml'='/work/autoinstall.yaml'
+xorriso : UPDATE :       1 files added in 1 seconds
+Added to ISO image: file '/boot/grub/grub.cfg'='/work/grub.cfg'
+xorriso : NOTE : Copying to System Area: 32768 bytes from file '--interval:imported_iso:0s-15s:zero_mbrpt,zero_gpt:/input/ubuntu-26.04.1-live-server-arm64.iso'
+libisofs: WARNING : Cannot add /dists/stable to Joliet tree. Symlinks can only be added to a Rock Ridge tree.
+libisofs: WARNING : More symbolic links were omitted from Joliet tree.
+libisofs: WARNING : Number of symbolic links omitted from Joliet tree: 4
+xorriso : UPDATE : Writing:      65280s    4.3%   fifo  99%  buf  50%
+xorriso : UPDATE : Writing:     349088s   23.2%   fifo  71%  buf  50%  827.1xD 
+xorriso : UPDATE : Writing:     793504s   52.8%   fifo 100%  buf  50%  646.8xD 
+xorriso : UPDATE : Writing:    1121088s   74.6%   fifo  96%  buf  50%  531.5xD 
+xorriso : UPDATE : Thank you for being patient. Working since 4 seconds.
+ISO image produced: 1501643 sectors
+Written to medium : 1501824 sectors at LBA 32
+Writing to '/work/r346-ubuntu-autoinstall.iso' completed successfully.
+

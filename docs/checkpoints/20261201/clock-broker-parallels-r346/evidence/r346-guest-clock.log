@@ -1,0 +1,47 @@
+Created symlink '/run/systemd/system/systemd-timesyncd.service' → '/dev/null'.
+Running as unit: r346-ntp.service; invocation ID: 5895447b0c6042dc8c485c0f4b810310
+== root control (before the broker run): the kernel allows clock_settime in this VM
+root clock_settime rc 0 errno 0
+{'enabled': {'type': 'BOOLEAN', 'value': True}, 'clock.provider': {'type': 'STRING', 'value': 'java-ntp'}, 'clock.ntp.host': {'type': 'STRING', 'value': '127.0.0.1'}, 'clock.ntp.port': {'type': 'INTEGER', 'value': 123}, 'clock.set.hwclock': {'type': 'BOOLEAN', 'value': False}}
+before wall 2026-12-06T15:01:45.395144805
+sha256 Fingerprint=35:90:FD:98:B6:76:F2:98:BA:41:1D:F7:E7:10:D8:66:CD:4D:49:E8:17:13:D4:E5:FF:52:49:0F:CB:26:D3:6A
+LISTEN 0      50                 *:443             *:*    users:(("java",pid=11123,fd=124))
+gwt	404
+password-login	200
+xsrf	200
+cfg-get-clock2	200
+cfg-put-clock2	200
+cfg-get-after-clock2	200
+wall delta 9.240 monotonic delta 6.250 step=2.990
+== Kura log
+75:2026-12-06T14:57:54,876 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Seeding updated configuration for pid: org.eclipse.kura.clock.ClockService
+310:2026-12-06T15:01:45,564 [qtp1478537948-141] INFO  o.e.k.c.c.ConfigurationServiceImpl - Merging configuration for pid: org.eclipse.kura.clock.ClockService
+311:2026-12-06T15:01:45,584 [qtp1478537948-141] INFO  o.e.k.c.c.ConfigurationServiceImpl - Updating Configuration of ConfigurableComponent org.eclipse.kura.clock.ClockService ... Done.
+314:2026-12-06T15:01:45,587 [ConfigurationListener Event Queue] INFO  o.e.k.l.c.AbstractNtpClockSyncProvider - Perform periodic clock updates every 3600 sec
+315:2026-12-06T15:01:45,590 [AbstractNtpClockSyncProvider:schedule] INFO  o.e.k.l.c.AbstractNtpClockSyncProvider - Try to sync clock (0)
+316:2026-12-06T15:01:45,599 [AbstractNtpClockSyncProvider:schedule] INFO  o.e.k.l.c.ClockServiceImpl - Clock update. Offset: 3000
+== broker unit result
+ActiveState=active SubState=running Result=success ExecMainStatus=0
+Dec 06 15:01:45 yofc-clock-r346 systemd[1]: Started kura-clock-broker.service - YOFC Kura typed clock actor.
+== broker records
+dir=/var/lib/kura-clock-broker
+total 16
+drwx------  3 kura-clock kura-clock 4096 Dec  6 15:01 .
+drwxr-xr-x 61 root       root       4096 Dec  6 14:57 ..
+-rw-------  1 kura-clock kura-clock    0 Dec  6 14:57 admission.lock
+-rw-------  1 kura-clock kura-clock   94 Dec  6 15:01 namespace.json
+drwx------  3 kura-clock kura-clock 4096 Dec  6 15:01 operations
+== process status (captured while the broker ran)
+CapAmb:	0000000002000000
+CapBnd:	0000000002000000
+CapEff:	0000000002000000
+CapInh:	0000000002000000
+CapPrm:	0000000002000000
+exe=/usr/bin/python3.14
+exe=/usr/bin/systemctl
+Groups:	979 999 
+NoNewPrivs:	1
+Uid:	993	993	993	993
+== wall after
+System clock synchronized: no
+              NTP service: inactive

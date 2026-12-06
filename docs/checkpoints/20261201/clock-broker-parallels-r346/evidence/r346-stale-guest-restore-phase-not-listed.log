@@ -1,0 +1,9 @@
+{'enabled': {'type': 'BOOLEAN', 'value': False}, 'clock.provider': {'type': 'STRING', 'value': 'java-ntp'}, 'clock.ntp.host': {'type': 'STRING', 'value': '127.0.0.1'}, 'clock.ntp.port': {'type': 'INTEGER', 'value': 123}, 'clock.set.hwclock': {'type': 'BOOLEAN', 'value': False}}
+Failed to start systemd-timesyncd.service: Unit systemd-timesyncd.service is masked.
+Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+    import json; d=json.load(open('clock-r346-cfg-get-after-restore.json')); c=[x for x in d['configs'] if x['pid']=='org.eclipse.kura.clock.ClockService'][0]['properties']; print('enabled after restore:', c['enabled']['value'], 'host:', c['clock.ntp.host']['value'])
+                             ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'clock-r346-cfg-get-after-restore.json'
+active active inactive
+audit-end

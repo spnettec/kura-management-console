@@ -1,3 +1,11 @@
+## 2026-12-06 R346 #3 时钟 broker 正向核证通过（Parallels Ubuntu 26.04，本版 Core）
+
+- **正向**：全新安装的 Ubuntu 26.04.1（Parallels，aarch64）上只装发行标签内的 Core `a04b2f5` 与 Networking `729c661`，不装 Agent/管理台。经正式 REST 让 `ClockService` 用 `java-ntp` 取来宾内夹具的样本（+3 s）→ Kura `Clock update. Offset: 3000` → typed clock broker（进程恰为 `CAP_SYS_TIME` 一个能力、NNP=1；Main 自己没有 `CAP_SYS_TIME`）→ **系统时钟相对单调时钟跳了 2.990 s** → `result.json`：`state: APPLIED`、`errno: 0`、`reason: CLOCK_SET_RETURNED`，intent/prepared/commit-intent 耐久记录齐全。全程没有 `Clock sample was not applied`。[R346](../20261201/clock-broker-parallels-r346/README.md)
+- 与 R328 的失败路径（OrbStack 来宾 EPERM、`FAILED/OS_ERROR`、不谎报）合起来，时钟 broker 正反两面在同一对包上都有实证。测试前有 root 直接 `clock_settime` 成功的对照。
+- 附带：发行标签包在 Ubuntu 26.04 + Parallels 上不装 Agent 独立安装成立（JDK 来自 Ubuntu 源，`dpkg --audit` 空）。
+- 诚实边界：来宾主机密钥是首次连接时按 MAC 匹配固定的，安装器控制台的指纹行没读到；本轮没核 RTC 写入（`clock.set.hwclock=false`）。
+- 第一次建机作废（沿用的 R37 配方里 sudoers 用户名没改，新用户无 sudo），修正后重装；详见表内说明。VM 与重刻的 ISO 用后删除，用户自己的两台 Parallels VM 未动。#3 剩 reboot service 正向、modem、新服务跨 Linux boot 及组合矩阵。完整 **6/12**。
+
 ## 2026-12-06 R345 #4 第 9 组在独立 Kura 上按正确快照结构复测；更正 R341 两条
 
 - **复测原因**：R341 新增配置时属性没放在 `<properties>` 下，解析器读不到。本轮按正确结构在不装 Agent 的独立 Kura（`yofc-gw-19`，Core `a04b2f5` / Networking `729c661`，发行标签内的包）上重做，每个场景真实重启。[R345](../20261201/cm-partial-r345/README.md)
@@ -126,7 +134,7 @@
 
 - **R318 修复方向 (a) 认可**：Agent 分支 `3e34e7a` 的 `persist-boot-prerequisites`（R321）保留，不再视为待回退项。
 - **#6 收敛窗口做 (a)+(d)**：登记为产品缺口并做可诊断化（Agent 侧），同时记录现场规则“relink 后重试评审，实测 ≤ 2 分钟”。
-- **允许用 Parallels 做时钟 broker 正向核证**（需用保留的源 ISO 重建 Ubuntu VM）。
+- ~~**允许用 Parallels 做时钟 broker 正向核证**（需用保留的源 ISO 重建 Ubuntu VM）。~~ **已做（R346，2026-12-06）**：正向通过。
 - **保留的 Maven tail 缓存保留**（含 `nm-native-handback-r137/maven` 16.5 GB）：仍需按原命令重建正式包。r137 作为一轮未通过（Core 升级后围栏失配、交还未发布，已被 R140/R229–R232/R292 取代），但其 Maven 仓库被 11 个后续构建配方引用为只读 tail（发行集 Networking `r297`、Triton `r271`、yofc-runtime `r270`、`r275`、`r266–r269`、`r216`、`r226`、`r240`），且含其他 tail 都没有的 5,882 个 jar（tycho bundles-external、netty 原生件等），删除会使这些包无法按记录命令离线重建。
 
 ## 2026-12-06 R331 reboot broker 在本版上拒绝一切非 Main 的调用；正向路径需要云命令调用方
@@ -138,7 +146,7 @@
 
 - 全新 OrbStack 来宾 `yofc-gw-7`（发行集六组件，Core `a04b2f5`、GWT `e03c807`）：真实 Chrome（Playwright）登录 web2 控制台（强制改密）→ Device → System Logs → Download，得到 `Kura_Logs.zip`（151,739 字节，`af5abd46…`，17 个条目，含 `kura_journal.log` 与 12,944 行的 `system_journal.log`）；服务端两个 `kura-journal-export@` 实例以 `kura-journal-export`、**capability 全空、NNP、ProtectSystem=strict** 运行并正常结束；审计 `UI Log Download - Success`；Main 无重启、audit 空。[R330](../20261201/journal-export-r330/README.md)
 - 宿主到 NAT 网络的 OrbStack 来宾没有直达路由，本轮用 `orbctl run` stdin/stdout 做回环中继供浏览器访问。
-- #3 broker 空白格：journal-export（R330）、command-executor/icmp-probe/generation-proof（R329）闭合；剩 clock broker 正向（需 Parallels）、reboot service、modem（原厂商限制）。VM `yofc-gw-7` 停放，完整 **5/12**。
+- #3 broker 空白格：journal-export（R330）、command-executor/icmp-probe/generation-proof（R329）闭合；clock broker 正向已于 R346 在 Parallels 上通过；剩 reboot service、modem（原厂商限制）。VM `yofc-gw-7` 停放，完整 **5/12**。
 
 ## 2026-12-06 用户指令：清理本任务中间产物与不用的 VM/容器（已完成，宿主可用 10 GB → 367 GB）
 

@@ -1,0 +1,26 @@
+-rw------- kura-clock:kura-clock 0 /var/lib/kura-clock-broker/admission.lock
+-rw------- kura-clock:kura-clock 197 /var/lib/kura-clock-broker/operations/aedb8d69-7970-452b-bdfb-5bff2af01bc5/commit-intent.json
+-rw------- kura-clock:kura-clock 247 /var/lib/kura-clock-broker/operations/aedb8d69-7970-452b-bdfb-5bff2af01bc5/intent.json
+-rw------- kura-clock:kura-clock 280 /var/lib/kura-clock-broker/operations/aedb8d69-7970-452b-bdfb-5bff2af01bc5/prepared-context.json
+-rw------- kura-clock:kura-clock 331 /var/lib/kura-clock-broker/operations/aedb8d69-7970-452b-bdfb-5bff2af01bc5/result.json
+-rw------- kura-clock:kura-clock 94 /var/lib/kura-clock-broker/namespace.json
+== namespace
+{"namespace":"13a2818f-82b3-436b-806f-b711f991cfe2","purpose":"kura-wall-clock-v1","schema":1}
+aedb8d69-7970-452b-bdfb-5bff2af01bc5/commit-intent.json: {"namespace":"13a2818f-82b3-436b-806f-b711f991cfe2","requestId":"aedb8d69-7970-452b-bdfb-5bff2af01bc5","requestSha256":"1fdc1c1ba02faada4770de1750dfa248c545af396558f7a99cc7267af93e3764","schema":1}
+aedb8d69-7970-452b-bdfb-5bff2af01bc5/intent.json: {"action":"adjust-realtime","cohortSha256":"aadea765f53ecb1f44cad0b8c361220fb13228cbc51dc92e671d5ac1219ba032","correctionMillis":3000,"namespace":"13a2818f-82b3-436b-806f-b711f991cfe2","requestId":"aedb8d69-7970-452b-bdfb-5bff2af01bc5","schema":1}
+aedb8d69-7970-452b-bdfb-5bff2af01bc5/prepared-context.json: {"bootId":"5aa94367-adbe-4769-ac29-93834b5592b5","namespace":"13a2818f-82b3-436b-806f-b711f991cfe2","preparedMonotonicNs":675562209531,"requestId":"aedb8d69-7970-452b-bdfb-5bff2af01bc5","requestSha256":"1fdc1c1ba02faada4770de1750dfa248c545af396558f7a99cc7267af93e3764","schema":1}
+aedb8d69-7970-452b-bdfb-5bff2af01bc5/result.json: {"errno":0,"namespace":"13a2818f-82b3-436b-806f-b711f991cfe2","observedMonotonicNs":676747097172,"observedRealtimeNs":1796569312686380136,"reason":"CLOCK_SET_RETURNED","requestId":"aedb8d69-7970-452b-bdfb-5bff2af01bc5","requestSha256":"1fdc1c1ba02faada4770de1750dfa248c545af396558f7a99cc7267af93e3764","schema":1,"state":"APPLIED"}
+== broker journal
+Dec 06 15:01:45.717247 yofc-clock-r346 systemd[1]: Started kura-clock-broker.service - YOFC Kura typed clock actor.
+== broker unit
+ActiveState=active SubState=running MainPID=13299 Result=success ExecMainStatus=0
+/usr/bin/python3 -I -B /usr/libexec/kura-clock-broker/bin/kura_clock_broker.py serve 
+
+Uid:	993	993	993	993
+CapEff:	0000000002000000
+CapBnd:	0000000002000000
+NoNewPrivs:	1
+== Kura
+316:2026-12-06T15:01:45,599 [AbstractNtpClockSyncProvider:schedule] INFO  o.e.k.l.c.ClockServiceImpl - Clock update. Offset: 3000
+== Main caps
+CapEff:	0000000000000400 CapBnd:	0000000000000400 NoNewPrivs:	1

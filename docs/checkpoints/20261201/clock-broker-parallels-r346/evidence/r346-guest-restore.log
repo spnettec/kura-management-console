@@ -1,0 +1,16 @@
+{'enabled': {'type': 'BOOLEAN', 'value': False}, 'clock.provider': {'type': 'STRING', 'value': 'java-ntp'}, 'clock.ntp.host': {'type': 'STRING', 'value': '127.0.0.1'}, 'clock.ntp.port': {'type': 'INTEGER', 'value': 123}, 'clock.set.hwclock': {'type': 'BOOLEAN', 'value': False}}
+sha256 Fingerprint=35:90:FD:98:B6:76:F2:98:BA:41:1D:F7:E7:10:D8:66:CD:4D:49:E8:17:13:D4:E5:FF:52:49:0F:CB:26:D3:6A
+LISTEN 0      50                 *:443             *:*    users:(("java",pid=11123,fd=124))
+gwt	404
+password-login	200
+xsrf	200
+cfg-get-restore	200
+cfg-put-restore	200
+cfg-get-after-restore	200
+Failed to stop r346-ntp.service: Unit r346-ntp.service not loaded.
+Removed '/run/systemd/system/systemd-timesyncd.service'.
+timesyncd: not-found (not installed on this host)
+0
+enabled after restore: False host: 127.0.0.1
+active active inactive
+audit-end

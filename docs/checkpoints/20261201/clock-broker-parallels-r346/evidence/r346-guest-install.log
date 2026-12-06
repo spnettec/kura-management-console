@@ -1,0 +1,21 @@
+== identity
+Ubuntu 26.04.1 LTS
+7.0.0-44-generic
+virt=parallels
+== sha256
+core.deb: OK
+networking.deb: OK
+== packages
+core: Depends=systemd, kmod, python3-dbus, openjdk-21-jre-headless | temurin-21-jdk | openjdk-25-jre-headless | temurin-25-jdk, setserial, zip, gzip, unzip, procps, usbutils, socat, gawk, sed, inetutils-telnet, iputils-ping, ssh | openssh, openssl, busybox, openvpn, chrony, chronyc | chrony, cron | cronie, network-manager | networkmanager, bind9 | bind, dnsmasq | isc-dhcp-server, isc-dhcp-client | dhcpcd, iw, iptables, modemmanager, logrotate, gpsd 
+networking: Depends=kura-core (>= 6.0.0~), kura-core (<< 7.0.0~), kura-core-firewall-forwarding-v1, kura-core-firewall-boot-step-v1, kura-core-firewall-boot-forwarding-v1, kura-core-networking-unit-v2, util-linux, python3, network-manager | networkmanager, bind9 | bind, dnsmasq, isc-dhcp-client | dhcpcd, iw, iptables, modemmanager 
+kura-core installed 6.0.0+api2~git20261205025458.a04b2f5-1
+kura-networking installed 3.0.0~git20261205102111.729c661-297
+NOT-INSTALLED-CHECK dpkg-query: no packages found matching kura-management-agent
+audit rows: 0
+enabled
+active
+https=404
+ActiveState=active SubState=running MainPID=11123 Result=success ExecMainStatus=0
+openjdk version "21.0.13.1" 2026-11-17
+active
+snapshot_0.xml

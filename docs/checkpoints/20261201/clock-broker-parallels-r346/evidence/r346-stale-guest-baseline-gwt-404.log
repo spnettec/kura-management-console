@@ -1,0 +1,27 @@
+== clock environment
+7.0.0-44-generic
+virt=parallels
+crw-rw---- 1 root clock 246, 0 Dec  6 14:50 /dev/rtc0
+not-found disabled
+inactive inactive
+                Time zone: Etc/UTC (UTC, +0000)
+System clock synchronized: yes
+              NTP service: inactive
+ActiveState=inactive SubState=dead  ActiveState=inactive SubState=dead
+PID1 CapBnd: 
+== broker unit
+User=kura-clock
+Group=kura-clock
+SupplementaryGroups=systemd-journal
+ExecStart=/usr/bin/setpriv --no-new-privs /usr/bin/python3 -I -B /usr/libexec/kura-clock-broker/bin/kura_clock_broker.py serve
+NoNewPrivileges=true
+CapabilityBoundingSet=CAP_SYS_TIME
+AmbientCapabilities=CAP_SYS_TIME
+NoNewPrivileges=yes
+== Main
+Main pid=11123 CapEff=0000000000000400 NoNewPrivs=1
+== broker state dir
+RuntimeDirectory= StateDirectory=kura-clock-broker CacheDirectory=
+sha256 Fingerprint=35:90:FD:98:B6:76:F2:98:BA:41:1D:F7:E7:10:D8:66:CD:4D:49:E8:17:13:D4:E5:FF:52:49:0F:CB:26:D3:6A
+LISTEN 0      50                 *:443             *:*    users:(("java",pid=11123,fd=124))
+gwt	404
