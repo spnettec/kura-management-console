@@ -1,0 +1,4 @@
+provider bundle: org.eclipse.kura.db.h2db.provider; operation: exercise
+row: 2|written inside the JVM via H2DbService
+--- H2DbService activation in the Kura log:
+2026-12-06T18:48:32,847 [pool-42-thread-1] INFO  o.e.k.i.d.h.p.H2DbServiceImpl - Opening database with url: jdbc:h2:mem:r359

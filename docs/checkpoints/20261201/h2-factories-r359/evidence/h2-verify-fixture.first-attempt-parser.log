@@ -1,0 +1,8 @@
+LISTEN 0      50                 *:443             *:*    users:(("java",pid=6828,fd=148))
+logged in
+bundles	200
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json,sys; b=[x for x in json.load(open(sys.argv[1])) if x["name"]=="test.r359.h2-probe"]; assert b and b[0]["state"]=="ACTIVE", b; print("probe bundle", b[0])
+                                                                   ~^^^^^^^^
+TypeError: string indices must be integers, not 'str'

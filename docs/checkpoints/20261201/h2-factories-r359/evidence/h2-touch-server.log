@@ -1,0 +1,10 @@
+LISTEN 0      50                 *:443             *:*    users:(("java",pid=3254,fd=144))
+logged in
+touch-server	200
+LISTEN 0      50                 *:9123            *:*    users:(("java",pid=3254,fd=88))
+port 9123 is listened on by the Kura JVM (pid 3254)
+--- last server starts in the Kura log:
+522:2026-12-06T18:37:47,556 [ConfigurationListener Event Queue] INFO  o.e.k.i.d.h.p.H2DbServer - Shutting down DB server...
+523:2026-12-06T18:37:47,557 [ConfigurationListener Event Queue] INFO  o.e.k.i.d.h.p.H2DbServer - Shutting down DB server...done
+529:2026-12-06T18:47:09,482 [ConfigurationListener Event Queue] INFO  o.e.k.i.d.h.p.H2DbServer - Starting DB server...
+530:2026-12-06T18:47:09,542 [ConfigurationListener Event Queue] INFO  o.e.k.i.d.h.p.H2DbServer - Starting DB server...done

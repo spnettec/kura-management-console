@@ -1,0 +1,35 @@
+LISTEN 0      50                 *:9123            *:*    users:(("java",pid=6828,fd=62))
+port 9123 is listened on by the Kura JVM (pid 6828)
+ID | NOTE
+2  | written inside the JVM via H2DbService
+(1 row, 3 ms)
+(Update count: 1, 0 ms)
+ID | NOTE
+2  | written inside the JVM via H2DbService
+3  | written from outside the JVM over TCP
+(2 rows, 2 ms)
+Exception in thread "main" org.h2.jdbc.JdbcSQLNonTransientConnectionException: Database "mem:r359-not-created" not found, either pre-create it or allow remote database creation (not recommended in secure environments) [90149-232]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:690)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.engine.Engine.throwNotFound(Engine.java:189)
+	at org.h2.engine.Engine.openSession(Engine.java:90)
+	at org.h2.engine.Engine.openSession(Engine.java:222)
+	at org.h2.engine.Engine.createSession(Engine.java:201)
+	at org.h2.server.TcpServerThread.run(TcpServerThread.java:177)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:690)
+	at org.h2.engine.SessionRemote.readSQLException(SessionRemote.java:663)
+	at org.h2.engine.SessionRemote.readException(SessionRemote.java:646)
+	at org.h2.engine.SessionRemote.done(SessionRemote.java:620)
+	at org.h2.engine.SessionRemote.initTransfer(SessionRemote.java:164)
+	at org.h2.engine.SessionRemote.connectServer(SessionRemote.java:439)
+	at org.h2.engine.SessionRemote.connectEmbeddedOrServer(SessionRemote.java:331)
+	at org.h2.jdbc.JdbcConnection.<init>(JdbcConnection.java:124)
+	at org.h2.util.JdbcUtils.getConnection(JdbcUtils.java:291)
+	at org.h2.util.JdbcUtils.getConnection(JdbcUtils.java:273)
+	at org.h2.tools.Shell.runTool(Shell.java:146)
+	at org.h2.tools.Shell.main(Shell.java:80)
+a client outside the JVM read the row written inside, added one of its own, and was refused for a database the instance never opened (-ifExists)

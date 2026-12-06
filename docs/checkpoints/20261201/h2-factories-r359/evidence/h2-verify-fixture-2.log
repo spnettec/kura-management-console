@@ -1,0 +1,6 @@
+LISTEN 0      50                 *:443             *:*    users:(("java",pid=6828,fd=148))
+logged in
+bundles	200
+probe bundle {'name': 'test.r359.h2-probe', 'version': '1.0.0', 'id': 245, 'state': 'ACTIVE', 'signed': False}
+LISTEN 0      50                 *:9123            *:*    users:(("java",pid=6828,fd=62))
+port 9123 is listened on by the Kura JVM (pid 6828)

@@ -1,0 +1,31 @@
+LISTEN 0      50                 *:443             *:*    users:(("java",pid=8222,fd=148))
+logged in
+read-restart	200
+both instances are still registered
+LISTEN 0      50                 *:9123            *:*    users:(("java",pid=8222,fd=36))
+port 9123 is listened on by the Kura JVM (pid 8222)
+Exception in thread "main" org.h2.jdbc.JdbcSQLNonTransientConnectionException: Database "mem:r359" not found, either pre-create it or allow remote database creation (not recommended in secure environments) [90149-232]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:690)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.engine.Engine.throwNotFound(Engine.java:189)
+	at org.h2.engine.Engine.openSession(Engine.java:90)
+	at org.h2.engine.Engine.openSession(Engine.java:222)
+	at org.h2.engine.Engine.createSession(Engine.java:201)
+	at org.h2.server.TcpServerThread.run(TcpServerThread.java:177)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:690)
+	at org.h2.engine.SessionRemote.readSQLException(SessionRemote.java:663)
+	at org.h2.engine.SessionRemote.readException(SessionRemote.java:646)
+	at org.h2.engine.SessionRemote.done(SessionRemote.java:620)
+	at org.h2.engine.SessionRemote.initTransfer(SessionRemote.java:164)
+	at org.h2.engine.SessionRemote.connectServer(SessionRemote.java:439)
+	at org.h2.engine.SessionRemote.connectEmbeddedOrServer(SessionRemote.java:331)
+	at org.h2.jdbc.JdbcConnection.<init>(JdbcConnection.java:124)
+	at org.h2.util.JdbcUtils.getConnection(JdbcUtils.java:291)
+	at org.h2.util.JdbcUtils.getConnection(JdbcUtils.java:273)
+	at org.h2.tools.Shell.runTool(Shell.java:146)
+	at org.h2.tools.Shell.main(Shell.java:80)
+after restart the server is back; the in-memory database is not there until the instance is activated, and it is empty

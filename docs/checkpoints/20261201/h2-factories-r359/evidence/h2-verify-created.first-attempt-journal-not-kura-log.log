@@ -1,0 +1,6 @@
+LISTEN 0      50                 *:443             *:*    users:(("java",pid=3254,fd=144))
+logged in
+read-verified	200
+both instances are registered with the submitted and default values
+r359-mem   : {'db.user': 'SA', 'db.connection.pool.max.size': 10, 'db.connector.url': 'jdbc:h2:mem:r359', 'db.defrag.interval.minutes': 15, 'service.factoryPid': 'org.eclipse.kura.core.db.H2DbService', 'db.checkpoint.interval.seconds': 900, 'kura.service.pid': 'r359-mem', 'service.pid': 'org.eclipse.kura.core.db.H2DbService-1796582267263-10'}
+r359-server: {'db.server.type': 'TCP', 'db.server.commandline': '-tcpPort 9123 -tcpAllowOthers -ifExists', 'service.factoryPid': 'org.eclipse.kura.core.db.H2DbServer', 'db.server.enabled': True, 'kura.service.pid': 'r359-server', 'service.pid': 'org.eclipse.kura.core.db.H2DbServer-1796582267274-11'}
