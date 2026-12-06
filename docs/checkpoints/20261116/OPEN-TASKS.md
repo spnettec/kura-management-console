@@ -1,3 +1,10 @@
+## 2026-12-07 R364 发行集上另外六个 sibling 包的换版中断通过：十一个 sibling 类包的这一格补齐
+
+- **做法**：与 R363 同一套做法，对象是 Triton、yofc-runtime、Camel、OPC UA、Cloud、Container（后继包为 R325 留存的 `…-325`）。停 Kura → 临时单元独占登记锁 → `dpkg -i` 后继包 → addon 安装脚本等锁超时、dpkg 以 1 退出，包停在 `install ok half-configured`（后继版载荷在盘）→ 放锁 → 同 Root 冷启 → `dpkg --configure` → `dpkg -i` 发行包降回；六包做完再冷启一次。[R364](../20261201/sibling-upgrade-interrupt-r364/README.md)
+- **结果**：六圈每一步退出 0。中断后登记表仍恰好一行、audit 4 行、快照/加密钥/Agent 登记文件不变；冷启后状态、载荷、audit 原样，当前这次 Main 启动里恰有一行推迟该包的日志，合法 Main，Agent `APPLIED/READY`；续配后登记表不变、载荷不再变、推迟行归零；降回发行版后载荷与本轮开始时逐字节相同；最后冷启后六包都在发行版、audit 空、登记表如初。yofc-runtime 的后继包与发行包载荷逐字节相同（第三方库没有重建），其余五个不同。
+- **#3 包级矩阵**：十一个 sibling 类包的“换版中断”至此补齐（R363 五个 + R364 六个）。包级矩阵还缺 Core 的安装中断（postinst 进行中被杀）与 purge 中断，以及发布代/暂存恢复输入那条路径（标签前原件不在本机）；六组件任意组合的矩阵是否要求，仍待你定。
+- **如实登记**：两条非 0 退出码是我换场景时漏改 `stage.py` 与 `main.sh` 里的来宾目录名；之后一次续跑因重复标签被拒。四次驱动留档，安装只做了一次。容器用后删除，其余环境不变。完整 **6/12**。
+
 ## 2026-12-07 R363 发行集上五个组件包的换版中断通过：半配置态冷启、续配、降回发行版
 
 - **做法**：发行集六包加 Position、Artemis 的容器上，对 GWT、Wires、Position、Artemis、Deployment 各做一圈——停 Kura，让临时单元独占登记锁，`dpkg -i` 同提交后继包（R354/R356 留存的那两批），postinst 的 addon 安装脚本等锁超时、dpkg 以 1 退出，包停在 `install ok half-configured` 且版本已是后继版；放开锁 → 同 Root 冷启 → `dpkg --configure` → `dpkg -i` 发行包降回原版。[R363](../20261201/component-upgrade-interrupt-r363/README.md)

@@ -1,0 +1,16 @@
+sh: 1: cd: can't cd to /srv/yofc-r363
+Traceback (most recent call last):
+  File "/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/sibling-upgrade-interrupt-r364/control/stage.py", line 16, in <module>
+    subprocess.run(['docker', '--context', 'orbstack', 'exec', '-i', identity, 'sh', '-ec',
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    'cd "$1"; umask 077; mkdir -p packages; set -C; '
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+                    'printf "%s  %s\\n" "$3" "$2" | sha256sum --status -c -; ln -s "$2" "$4"',
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    'sh', target, 'packages/'+digest+'.deb', digest, role+'.deb'], stdin=stream, check=True)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/subprocess.py", line 692, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command ['docker', '--context', 'orbstack', 'exec', '-i', '4704b3061aacd1bda962764dbaee5a6595394f248ff947f087b462273b4ad2a0', 'sh', '-ec', 'cd "$1"; umask 077; mkdir -p packages; set -C; if test -L "$4"; then test "$(readlink "$4")" = "$2"; printf "%s  %s\n" "$3" "$2" | sha256sum --status -c -; exit; fi; cat > "$2"; printf "%s  %s\\n" "$3" "$2" | sha256sum --status -c -; ln -s "$2" "$4"', 'sh', '/srv/yofc-r363', 'packages/e66a913c04599e2cf1bb0f84fe2245d23ffb8355c242f43d06e46404c4b756a3.deb', 'e66a913c04599e2cf1bb0f84fe2245d23ffb8355c242f43d06e46404c4b756a3', 'deps-ssh.deb'] returned non-zero exit status 2.

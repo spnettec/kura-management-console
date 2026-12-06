@@ -1,0 +1,28 @@
+Running as unit: r364-registry-lock.service; invocation ID: 9d1249c1b7b540cf9d97daad7ed0b760
+registry lock held by r364-registry-lock (another flock -nx is refused)
+--- dpkg output:
+(Reading database ... 11654 files and directories currently installed.)
+Preparing to unpack .../yofc-r364/opcua-successor.deb ...
+Unpacking kura-opcua (2.0.0+api2~git20261206003414.31c6363-325) over (2.0.0+api2~git20261204231521.31c6363-279) ...
+Setting up kura-opcua (2.0.0+api2~git20261206003414.31c6363-325) ...
+Installing Kura OPC UA addon...
+Kura opcua addon installation failed.
+dpkg: error processing package kura-opcua (--install):
+ installed kura-opcua package post-installation script subprocess returned error exit status 1
+Processing triggers for kura-core (6.0.0+api2~git20261205025458.a04b2f5-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Errors were encountered while processing:
+ kura-opcua
+interrupted-dpkg-install=1 (non-zero expected: a maintainer script gave up waiting for the registry lock)
+payload on disk at the successor: 9 files, 1 links
+registry: networking,management-ui,deployment,wires,triton,yofc-runtime,camel,opcua,cloud,container ; entries for opcua: 1
+audit rows: 4
+The following packages are only half configured, probably due to problems
+configuring them the first time.  The configuration should be retried using
+dpkg --configure <package> or the configure menu option in dselect:
+ kura-opcua           Eclipse Kura OPC UA Client Addon
+
+interrupt: original records unchanged
+active active active
+Agent APPLIED READY
