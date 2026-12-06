@@ -1,3 +1,19 @@
+## 2026-12-06 用户核定：网络管理的设计方向（第一版按现状发，以下为后续版本的目标）
+
+- **边界（已在 R343 实测）**：Kura 必须能独立安装运行，不依赖 Agent 和管理控制台；管理控制台与 Agent 不能依赖 Kura 是先装还是后装。Core 与 Networking 都属于 Kura。
+- **初衷**：Agent 能**不经过 Kura** 独立修复网络问题。网络这一层的掌控者是 Agent，不是 Kura；Kura 坏了、没装、起不来，Agent 仍能把网络管好。
+- **两层**：
+  1. Kura 正常时，Agent 调用 Kura 的 Networking 执行网络管理——**不经过 REST**（避免多开一层 HTTP 接口），直接走本机 socket。做完后 **Core 不在网络配置的路径上**。
+  2. Kura 出问题时，Agent 自己能管理和修复网络。
+- **授权两层、互相独立**：管理控制台 ↔ Agent 一层，Agent ↔ Kura 一层；Agent 的权限不派生自 Kura。
+- **Kura 里的网络 REST 是上游默认**，Kura 自己可配置开关，不动。
+- **现状与差距（代码核对）**：
+  - 通道已存在：Networking 的 `org.eclipse.kura.management.bridge` 通过 Unix domain socket 与 Agent 通信（角色投影、防火墙来源、围栏、模板导出、启动 profile 等）；Agent 的本地控制 socket 也在。
+  - 第 1 层缺口：桥上的写方法只有 `kura.configuration.update`，转给 Core 再由 Config Admin 送回 Networking（Agent → 桥 → Core → Networking）。
+  - 第 2 层缺口：Agent 的原生 NM 写入器已具备（受托模式），但评审与执行要求“当前 Kura 主进程见证”（`CURRENT_CORE_VERIFIED`），接管需要 Kura 的角色投影，`kuraAvailable` 即“桥是否连着”——Kura 一停 Agent 就动不了网络。
+- **R338 的处置由此定型**：R344 的 Networking 侧守卫作为第一版的缓解；根因（写入路径经过 Core）按上面第 1 层解决。
+- 待办（未开始）：先写设计说明，再做两个样板——第 1 层：IPv4 防火墙经桥直接进 Networking、不经过 Core；第 2 层：Kura 停机时 Agent 给接口配地址并生效、操作入日志、Kura 恢复后对账。完整 **6/12**。
+
 ## 2026-12-06 R344 #4 R338 修复（Networking 侧）：读不出的防火墙规则属性保留生效规则、不关管理端口
 
 - **修复**：kura-networking `41e6397`（分支，**未入本版发行标签**）。防火墙服务应用前检查开放端口/端口转发/NAT 三类规则属性；含读不出的行的属性沿用上次生效的值（从未生效则默认），其它属性照常应用。不做整批拒绝——否则启动时一条坏行会让开放端口规则也不生效。单元测试去掉修复即失败；构建 2,298 项 0 失败。[R344](../20261201/firewall-selfguard-r344/README.md)
