@@ -1,0 +1,14 @@
+[after-factory-wrong-boot] kura=active https=302 activated-y289=5 dhcp=active dns53=24 nat/open=4/1 snapshots=['snapshot_1796552257190.xml', 'snapshot_1796552334385.xml', 'snapshot_1796552345898.xml', 'snapshot_1796552435622.xml'] newest=snapshot_1796552435622.xml
+  networkDigest=3e931345150081a1 pids=25 hasExternal=False hasFactory=False
+snapshot_1796552435622.xml hasExternal= False hasFactory= True configs= 0
+clock.ntp.port via REST: {'value': 123, 'type': 'INTEGER'}
+clock config in REST: True ['java-ntp', 'java-ntp', 'java-ntp', '%ntpHost', '%ntpHostDesc', 'clock.ntp.host']
+log: 2026-12-06T18:17:46,373 [Start Level: Equinox Container: 02f3588b-6da1-41cf-9971-54a78b6fa4fa] WARN  o.e.k.m.b.ManagementBridge - Configuration updates disabled because the local PID allowlist is unsafe or invalid
+2026-12-06T18:18:54,383 [qtp1131821359-123] INFO  o.e.k.c.c.ConfigurationServiceImpl - Loading init configurations from: 1796552257190...
+2026-12-06T18:19:05,643 [qtp1131821359-135] INFO  o.e.k.c.c.ConfigurationServiceImpl - Loading init configurations from: 1796552334385...
+org.eclipse.kura.KuraException: The configuration attribute clock.ntp.port cannot accept value abc: Value "abc" is not a number..
+2026-12-06T18:19:12,207 [Start Level: Equinox Container: ca239f74-cde1-482f-8ada-d152d4111e4f] INFO  o.e.k.c.c.ConfigurationServiceImpl - Loading init configurations from: 1796552345898...
+2026-12-06T18:19:15,013 [Start Level: Equinox Container: ca239f74-cde1-482f-8ada-d152d4111e4f] WARN  o.e.k.m.b.ManagementBridge - Configuration updates disabled because the local PID allowlist is unsafe or invalid
+2026-12-06T18:20:42,094 [Start Level: Equinox Container: 868d511a-80ed-4af5-a780-a9f4f70a3806] INFO  o.e.k.c.c.ConfigurationServiceImpl - Loading init configurations from: 1796552435622...
+2026-12-06T18:20:44,880 [Start Level: Equinox Container: 868d511a-80ed-4af5-a780-a9f4f70a3806] WARN  o.e.k.m.b.ManagementBridge - Configuration updates disabled because the local PID allowlist is unsafe or invalid
+2732:org.eclipse.kura.KuraException: The configuration attribute clock.ntp.port cannot accept value abc: Value "abc" is not a number..

@@ -1,0 +1,8 @@
+target=1796550847116
+Traceback (most recent call last):
+  File "/srv/yofc-r341/cm.py", line 101, in <module>
+    r = rest('change', 'POST', '/services/configuration/v2/snapshots/_rollback', int(target), raw=True)
+  File "/srv/yofc-r341/cm.py", line 14, in rest
+    hdr = open(f'rest-xsrf-header-{name}').read().strip()
+          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'rest-xsrf-header-change'

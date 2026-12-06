@@ -1,0 +1,42 @@
+tmpfs rw,nosuid,nodev,relatime,size=7370808k,nr_inodes=1048576,inode64
+Running as unit: r297-udev.service; invocation ID: d01cbf3665d74200b7cd5f2641a97b67
+Connection 'parent-y289trunk' (7684099b-b8fc-442d-a378-1c72ba1a27f7) successfully added.
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/6)
+Connection 'parent-y289trunk4' (37ba88b1-0475-4b75-997f-aff7cf71c443) successfully added.
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/7)
+Connection 'parent-y289wanpar' (e5f7e1b6-8fc7-431b-9018-c83afae10381) successfully added.
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/8)
+r297-v4 net:[4026534026]
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+raw4@if4         UP             fe80::dc17:c6ff:fe58:530e/64 
+wire4@raw4       UP             fe80::dc17:c6ff:fe58:530e/64 
+edit238@raw4     UP             203.0.113.20/24 fe80::dc17:c6ff:fe58:530e/64 
+r297-v6 net:[4026533490]
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+wire6@if3        UP             fe80::ecf1:aeff:fe8b:b766/64 
+vlan235@wire6    UP             2001:db8:235::20/64 fe80::ecf1:aeff:fe8b:b766/64 
+r297-wan net:[4026533469]
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+rawup@if5        UP             fe80::1846:f9ff:fe3f:c16b/64 
+upstream@rawup   UP             198.51.100.2/24 2001:db8:235:237::2/64 fe80::1846:f9ff:fe3f:c16b/64 
+upstream2@rawup  UP             198.51.100.66/24 fe80::1846:f9ff:fe3f:c16b/64 
+DEVICE      TYPE      STATE                   CONNECTION        
+y289trunk   ethernet  connected               parent-y289trunk  
+y289trunk4  ethernet  connected               parent-y289trunk4 
+y289wanpar  ethernet  connected               parent-y289wanpar 
+eth0        ethernet  connected (externally)  eth0              
+lo          loopback  connected (externally)  lo                
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0@if367       UP             192.168.139.195/24 metric 1024 fd07:b51a:cc66:0:40ff:b4ff:fe7b:fd46/64 fe80::40ff:b4ff:fe7b:fd46/64 
+y289trunk@if2    UP             
+y289trunk4@if2   UP             
+y289wanpar@if2   UP             
+table ip filter
+table ip nat
+table ip mangle
+table ip6 filter
+table ip6 nat
+table ip6 mangle
+10
+Result=success
+ExecMainStatus=0

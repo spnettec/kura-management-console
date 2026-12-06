@@ -1,0 +1,5 @@
+generic REST PUT clock.ntp.port="abc" -> 500 {"failures":[{"id":"update:org.eclipse.kura.clock.ClockService","message":"The operation succeeded only partially."}]}
+Traceback (most recent call last):
+  File "/srv/yofc-r341/cm.py", line 103, in <module>
+    c = next(c['properties'] for c in b['configs'] if c['pid'] == 'org.eclipse.kura.clock.ClockService'); print('clock.ntp.port now:', c.get('clock.ntp.port'), flush=True)
+StopIteration
