@@ -1,0 +1,134 @@
++ set -euo pipefail
++ umask 077
++ cd /srv/yofc-r323
+++ hostname
++ test yofc-sibling-purge-interrupt-r323-20261206 = yofc-sibling-purge-interrupt-r323-20261206
+++ stat -c %i /
+++ cut -d: -f2 /srv/yofc-r323/root
++ test 13636433 = 13636433
++ sha256sum --status -c machine.sha256
++ pkg=kura-triton
++ name=triton
++ phase=install-interrupt
++ app=/opt/eclipse/kura
++ registry=/opt/eclipse/kura/framework/sibling-install-order
++ lock=/opt/eclipse/kura/framework/sibling-install-order.lock
++ dir=/opt/eclipse/kura/siblings/triton
++ work=/srv/yofc-r323/kura-triton
++ format='${Status}'
++ admin=/var/lib/kura-management-agent-admin
++ case "$phase" in
++ dpkg-query -W kura-triton
+kura-triton	
++ stop_main
++ systemctl stop kura
+++ systemctl show -p MainPID --value kura
++ test 0 = 0
+++ systemctl show -p ActiveState --value kura
++ test inactive = inactive
++ originals
++ sha256sum /opt/eclipse/kura/user/snapshots/snapshot_0.xml /etc/kura/credentials/kura_encryption_key /var/lib/kura-management-agent-admin/initialization.json /var/lib/kura-management-agent-admin/kura-peer-current.json /var/lib/kura-management-agent-admin/material-current.json /var/lib/kura-management-agent-admin/kura-remote-switch-current.json /var/lib/kura-management-agent-runtime/remote-management.json
++ systemctl stop r323-registry-lock
++ true
++ unlink /srv/yofc-r323/kura-triton/lock-held
++ systemd-run --unit=r323-registry-lock -- /bin/sh -ec 'exec 9</opt/eclipse/kura/framework/sibling-install-order.lock; flock -x 9; touch /srv/yofc-r323/kura-triton/lock-held; exec sleep 150'
+Running as unit: r323-registry-lock.service; invocation ID: 7a7609af0a3f4d2a97330722cdd34c70
+++ seq 1 50
++ for attempt in $(seq 1 50)
++ test -e /srv/yofc-r323/kura-triton/lock-held
++ sleep 0.2
++ for attempt in $(seq 1 50)
++ test -e /srv/yofc-r323/kura-triton/lock-held
++ break
++ test -f /srv/yofc-r323/kura-triton/lock-held
++ rc=0
++ dpkg -i triton.deb
++ rc=1
++ cat /srv/yofc-r323/kura-triton/install-cycle/interrupt.dpkg
+Selecting previously unselected package kura-triton.
+(Reading database ... 11647 files and directories currently installed.)
+Preparing to unpack triton.deb ...
+Unpacking kura-triton (2.0.0~git20261204142426.7642e95-271) ...
+Setting up kura-triton (2.0.0~git20261204142426.7642e95-271) ...
+Installing Kura Triton addon...
+Kura triton addon installation failed.
+dpkg: error processing package kura-triton (--install):
+ installed kura-triton package post-installation script subprocess returned error exit status 1
+Processing triggers for kura-core (6.0.0+api2~git20261205025458.a04b2f5-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Errors were encountered while processing:
+ kura-triton
++ systemctl stop r323-registry-lock
+++ dpkg-query -W '-f=${Status}' kura-triton
++ printf 'installed-direct-install-held-lock=%s status=%s\n' 1 'install ok half-configured'
++ test 1 = 1
+installed-direct-install-held-lock=1 status=install ok half-configured
+++ dpkg-query -W '-f=${Status}' kura-triton
+interruption=install ok half-configured
++ status='install ok half-configured'
++ case "$status" in
++ printf 'interruption=%s\n' 'install ok half-configured'
++ payload
++ dpkg -L kura-triton
++ IFS=
++ read -r f
++ sort
++ test -L /opt
++ test -f /opt
++ IFS=
++ read -r f
++ test -L /opt/eclipse
++ test -f /opt/eclipse
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura
+++ readlink /opt/eclipse/kura
++ printf 'LINK %s -> %s\n' /opt/eclipse/kura /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings
++ test -f /opt/eclipse/kura/siblings
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/triton
++ test -f /opt/eclipse/kura/siblings/triton
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/triton/6s
++ test -f /opt/eclipse/kura/siblings/triton/6s
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/triton/6s/org.eclipse.kura.ai.triton.server-2.0.0-SNAPSHOT.jar
++ test -f /opt/eclipse/kura/siblings/triton/6s/org.eclipse.kura.ai.triton.server-2.0.0-SNAPSHOT.jar
++ sha256sum /opt/eclipse/kura/siblings/triton/6s/org.eclipse.kura.ai.triton.server-2.0.0-SNAPSHOT.jar
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec
++ test -f /opt/eclipse/kura/libexec
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons
++ test -f /opt/eclipse/kura/libexec/addons
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons/triton
++ test -f /opt/eclipse/kura/libexec/addons/triton
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons/triton/kura_triton_install.sh
++ test -f /opt/eclipse/kura/libexec/addons/triton/kura_triton_install.sh
++ sha256sum /opt/eclipse/kura/libexec/addons/triton/kura_triton_install.sh
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons/triton/sibling_registry.sh
++ test -f /opt/eclipse/kura/libexec/addons/triton/sibling_registry.sh
++ sha256sum /opt/eclipse/kura/libexec/addons/triton/sibling_registry.sh
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons/triton/kura_triton_uninstall.sh
++ test -f /opt/eclipse/kura/libexec/addons/triton/kura_triton_uninstall.sh
++ sha256sum /opt/eclipse/kura/libexec/addons/triton/kura_triton_uninstall.sh
++ IFS=
++ read -r f
++ cmp /srv/yofc-r323/kura-triton/install-cycle/seed.payload /srv/yofc-r323/kura-triton/install-cycle/unpacked.payload

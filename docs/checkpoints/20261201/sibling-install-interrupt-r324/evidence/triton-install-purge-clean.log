@@ -1,0 +1,126 @@
++ set -euo pipefail
++ umask 077
++ cd /srv/yofc-r323
+++ hostname
++ test yofc-sibling-purge-interrupt-r323-20261206 = yofc-sibling-purge-interrupt-r323-20261206
+++ stat -c %i /
+++ cut -d: -f2 /srv/yofc-r323/root
++ test 13636433 = 13636433
++ sha256sum --status -c machine.sha256
++ pkg=kura-triton
++ name=triton
++ phase=purge-clean
++ app=/opt/eclipse/kura
++ registry=/opt/eclipse/kura/framework/sibling-install-order
++ lock=/opt/eclipse/kura/framework/sibling-install-order.lock
++ dir=/opt/eclipse/kura/siblings/triton
++ work=/srv/yofc-r323/kura-triton
++ format='${Status}'
++ admin=/var/lib/kura-management-agent-admin
++ case "$phase" in
+++ dpkg-query -W '-f=${Status}' kura-triton
++ test 'install ok installed' = 'install ok installed'
++ test '!' -e /srv/yofc-r323/kura-triton/install-cycle
++ stop_main
++ systemctl stop kura
+++ systemctl show -p MainPID --value kura
++ test 0 = 0
+++ systemctl show -p ActiveState --value kura
++ test inactive = inactive
++ mkdir /srv/yofc-r323/kura-triton/install-cycle
++ payload
++ dpkg -L kura-triton
++ IFS=
++ read -r f
++ sort
++ test -L /opt
++ test -f /opt
++ IFS=
++ read -r f
++ test -L /opt/eclipse
++ test -f /opt/eclipse
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura
+++ readlink /opt/eclipse/kura
++ printf 'LINK %s -> %s\n' /opt/eclipse/kura /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings
++ test -f /opt/eclipse/kura/siblings
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/triton
++ test -f /opt/eclipse/kura/siblings/triton
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/triton/6s
++ test -f /opt/eclipse/kura/siblings/triton/6s
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/triton/6s/org.eclipse.kura.ai.triton.server-2.0.0-SNAPSHOT.jar
++ test -f /opt/eclipse/kura/siblings/triton/6s/org.eclipse.kura.ai.triton.server-2.0.0-SNAPSHOT.jar
++ sha256sum /opt/eclipse/kura/siblings/triton/6s/org.eclipse.kura.ai.triton.server-2.0.0-SNAPSHOT.jar
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec
++ test -f /opt/eclipse/kura/libexec
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons
++ test -f /opt/eclipse/kura/libexec/addons
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons/triton
++ test -f /opt/eclipse/kura/libexec/addons/triton
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons/triton/kura_triton_install.sh
++ test -f /opt/eclipse/kura/libexec/addons/triton/kura_triton_install.sh
++ sha256sum /opt/eclipse/kura/libexec/addons/triton/kura_triton_install.sh
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons/triton/sibling_registry.sh
++ test -f /opt/eclipse/kura/libexec/addons/triton/sibling_registry.sh
++ sha256sum /opt/eclipse/kura/libexec/addons/triton/sibling_registry.sh
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons/triton/kura_triton_uninstall.sh
++ test -f /opt/eclipse/kura/libexec/addons/triton/kura_triton_uninstall.sh
++ sha256sum /opt/eclipse/kura/libexec/addons/triton/kura_triton_uninstall.sh
++ IFS=
++ read -r f
++ cmp /srv/yofc-r323/kura-triton/seed.payload /srv/yofc-r323/kura-triton/install-cycle/seed.payload
++ cp /opt/eclipse/kura/framework/sibling-install-order /srv/yofc-r323/kura-triton/install-cycle/installed-registry
++ sed '/^triton$/d' /opt/eclipse/kura/framework/sibling-install-order
++ rc=0
++ dpkg --purge kura-triton
++ test 0 = 0
+++ dpkg --audit
++ test -z ''
++ dpkg-query -W kura-triton
+kura-triton	
++ systemctl start kura
++ agent
++ systemctl is-active kura-management-agent-v2 NetworkManager kura-key-recovery
+active
+active
+active
++ local pid
+++ systemctl show -p MainPID --value kura-management-agent-v2
++ pid=884
++ test 884 -gt 1
+++ awk '/^Uid:/{print $2}' /proc/884/status
++ test 996 -gt 0
++ grep -Eq '^CapEff:[[:space:]]+0000000000000000$' /proc/884/status
++ grep -Eq '^NoNewPrivs:[[:space:]]+1$' /proc/884/status
++ awk '/^(Uid|CapEff|NoNewPrivs):/{print}' /proc/884/status
+Uid:	996	996	996	996
+CapEff:	0000000000000000
+NoNewPrivs:	1
++ local id
+++ python3 -c 'import json; print(json.load(open("/var/lib/kura-management-agent-admin/initialization.json"))["operationId"])'
++ id=86a4d407-c721-474a-b4eb-71cbad9b41de
++ python3 /usr/lib/kura-management-agent/runtime_setup.py status --request-id 86a4d407-c721-474a-b4eb-71cbad9b41de
++ python3 - /srv/yofc-r323/kura-triton/status-purge-clean.json
+Agent APPLIED READY

@@ -1,0 +1,163 @@
++ set -euo pipefail
++ umask 077
++ cd /srv/yofc-r323
+++ hostname
++ test yofc-sibling-purge-interrupt-r323-20261206 = yofc-sibling-purge-interrupt-r323-20261206
+++ stat -c %i /
+++ cut -d: -f2 /srv/yofc-r323/root
++ test 13636433 = 13636433
++ sha256sum --status -c machine.sha256
++ pkg=kura-camel
++ name=camel
++ phase=install-interrupt
++ app=/opt/eclipse/kura
++ registry=/opt/eclipse/kura/framework/sibling-install-order
++ lock=/opt/eclipse/kura/framework/sibling-install-order.lock
++ dir=/opt/eclipse/kura/siblings/camel
++ work=/srv/yofc-r323/kura-camel
++ format='${Status}'
++ admin=/var/lib/kura-management-agent-admin
++ case "$phase" in
++ dpkg-query -W kura-camel
+kura-camel	
++ stop_main
++ systemctl stop kura
+++ systemctl show -p MainPID --value kura
++ test 0 = 0
+++ systemctl show -p ActiveState --value kura
++ test inactive = inactive
++ originals
++ sha256sum /opt/eclipse/kura/user/snapshots/snapshot_0.xml /etc/kura/credentials/kura_encryption_key /var/lib/kura-management-agent-admin/initialization.json /var/lib/kura-management-agent-admin/kura-peer-current.json /var/lib/kura-management-agent-admin/material-current.json /var/lib/kura-management-agent-admin/kura-remote-switch-current.json /var/lib/kura-management-agent-runtime/remote-management.json
++ systemctl stop r323-registry-lock
++ true
++ unlink /srv/yofc-r323/kura-camel/lock-held
++ systemd-run --unit=r323-registry-lock -- /bin/sh -ec 'exec 9</opt/eclipse/kura/framework/sibling-install-order.lock; flock -x 9; touch /srv/yofc-r323/kura-camel/lock-held; exec sleep 150'
+Running as unit: r323-registry-lock.service; invocation ID: 5ad89383b9be4057a70078b38601234b
+++ seq 1 50
++ for attempt in $(seq 1 50)
++ test -e /srv/yofc-r323/kura-camel/lock-held
++ sleep 0.2
++ for attempt in $(seq 1 50)
++ test -e /srv/yofc-r323/kura-camel/lock-held
++ break
++ test -f /srv/yofc-r323/kura-camel/lock-held
++ rc=0
++ dpkg -i camel.deb
++ rc=1
++ cat /srv/yofc-r323/kura-camel/install-cycle/interrupt.dpkg
+Selecting previously unselected package kura-camel.
+(Reading database ... 11641 files and directories currently installed.)
+Preparing to unpack camel.deb ...
+Unpacking kura-camel (1.0.0+api2~git20261204225252.9ec44ad-278) ...
+Setting up kura-camel (1.0.0+api2~git20261204225252.9ec44ad-278) ...
+Installing Kura Camel addon...
+Kura camel addon installation failed.
+dpkg: error processing package kura-camel (--install):
+ installed kura-camel package post-installation script subprocess returned error exit status 1
+Processing triggers for kura-core (6.0.0+api2~git20261205025458.a04b2f5-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Errors were encountered while processing:
+ kura-camel
++ systemctl stop r323-registry-lock
+++ dpkg-query -W '-f=${Status}' kura-camel
++ printf 'installed-direct-install-held-lock=%s status=%s\n' 1 'install ok half-configured'
+installed-direct-install-held-lock=1 status=install ok half-configured
++ test 1 = 1
+++ dpkg-query -W '-f=${Status}' kura-camel
++ status='install ok half-configured'
++ case "$status" in
++ printf 'interruption=%s\n' 'install ok half-configured'
++ payload
+interruption=install ok half-configured
++ dpkg -L kura-camel
++ sort
++ IFS=
++ read -r f
++ test -L /opt
++ test -f /opt
++ IFS=
++ read -r f
++ test -L /opt/eclipse
++ test -f /opt/eclipse
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura
+++ readlink /opt/eclipse/kura
++ printf 'LINK %s -> %s\n' /opt/eclipse/kura /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings
++ test -f /opt/eclipse/kura/siblings
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/camel
++ test -f /opt/eclipse/kura/siblings/camel
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/camel/4s
++ test -f /opt/eclipse/kura/siblings/camel/4s
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/camel/4s/commons-pool2-2.13.1.jar
++ test -f /opt/eclipse/kura/siblings/camel/4s/commons-pool2-2.13.1.jar
++ sha256sum /opt/eclipse/kura/siblings/camel/4s/commons-pool2-2.13.1.jar
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/camel/4s/httpcore-osgi-4.4.16.jar
++ test -f /opt/eclipse/kura/siblings/camel/4s/httpcore-osgi-4.4.16.jar
++ sha256sum /opt/eclipse/kura/siblings/camel/4s/httpcore-osgi-4.4.16.jar
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/camel/4s/org.eclipse.kura.camel-2.0.0-SNAPSHOT.jar
++ test -f /opt/eclipse/kura/siblings/camel/4s/org.eclipse.kura.camel-2.0.0-SNAPSHOT.jar
++ sha256sum /opt/eclipse/kura/siblings/camel/4s/org.eclipse.kura.camel-2.0.0-SNAPSHOT.jar
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/camel/5s
++ test -f /opt/eclipse/kura/siblings/camel/5s
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/camel/5s/org.eclipse.kura.camel.cloud.factory-2.0.0-SNAPSHOT.jar
++ test -f /opt/eclipse/kura/siblings/camel/5s/org.eclipse.kura.camel.cloud.factory-2.0.0-SNAPSHOT.jar
++ sha256sum /opt/eclipse/kura/siblings/camel/5s/org.eclipse.kura.camel.cloud.factory-2.0.0-SNAPSHOT.jar
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/camel/5s/org.eclipse.kura.camel.xml-2.0.0-SNAPSHOT.jar
++ test -f /opt/eclipse/kura/siblings/camel/5s/org.eclipse.kura.camel.xml-2.0.0-SNAPSHOT.jar
++ sha256sum /opt/eclipse/kura/siblings/camel/5s/org.eclipse.kura.camel.xml-2.0.0-SNAPSHOT.jar
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/camel/5s/org.eclipse.kura.wire.camel-2.0.0-SNAPSHOT.jar
++ test -f /opt/eclipse/kura/siblings/camel/5s/org.eclipse.kura.wire.camel-2.0.0-SNAPSHOT.jar
++ sha256sum /opt/eclipse/kura/siblings/camel/5s/org.eclipse.kura.wire.camel-2.0.0-SNAPSHOT.jar
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec
++ test -f /opt/eclipse/kura/libexec
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons
++ test -f /opt/eclipse/kura/libexec/addons
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons/camel
++ test -f /opt/eclipse/kura/libexec/addons/camel
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons/camel/kura_camel_install.sh
++ test -f /opt/eclipse/kura/libexec/addons/camel/kura_camel_install.sh
++ sha256sum /opt/eclipse/kura/libexec/addons/camel/kura_camel_install.sh
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons/camel/sibling_registry.sh
++ test -f /opt/eclipse/kura/libexec/addons/camel/sibling_registry.sh
++ sha256sum /opt/eclipse/kura/libexec/addons/camel/sibling_registry.sh
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons/camel/kura_camel_uninstall.sh
++ test -f /opt/eclipse/kura/libexec/addons/camel/kura_camel_uninstall.sh
++ sha256sum /opt/eclipse/kura/libexec/addons/camel/kura_camel_uninstall.sh
++ IFS=
++ read -r f
++ cmp /srv/yofc-r323/kura-camel/install-cycle/seed.payload /srv/yofc-r323/kura-camel/install-cycle/unpacked.payload

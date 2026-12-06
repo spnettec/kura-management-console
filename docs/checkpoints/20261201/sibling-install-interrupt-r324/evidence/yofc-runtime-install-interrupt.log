@@ -1,0 +1,133 @@
++ set -euo pipefail
++ umask 077
++ cd /srv/yofc-r323
+++ hostname
++ test yofc-sibling-purge-interrupt-r323-20261206 = yofc-sibling-purge-interrupt-r323-20261206
+++ stat -c %i /
+++ cut -d: -f2 /srv/yofc-r323/root
++ test 13636433 = 13636433
++ sha256sum --status -c machine.sha256
++ pkg=kura-yofc-runtime
++ name=yofc-runtime
++ phase=install-interrupt
++ app=/opt/eclipse/kura
++ registry=/opt/eclipse/kura/framework/sibling-install-order
++ lock=/opt/eclipse/kura/framework/sibling-install-order.lock
++ dir=/opt/eclipse/kura/siblings/yofc-runtime
++ work=/srv/yofc-r323/kura-yofc-runtime
++ format='${Status}'
++ admin=/var/lib/kura-management-agent-admin
++ case "$phase" in
++ dpkg-query -W kura-yofc-runtime
++ stop_main
++ systemctl stop kura
+++ systemctl show -p MainPID --value kura
++ test 0 = 0
+++ systemctl show -p ActiveState --value kura
++ test inactive = inactive
++ originals
++ sha256sum /opt/eclipse/kura/user/snapshots/snapshot_0.xml /etc/kura/credentials/kura_encryption_key /var/lib/kura-management-agent-admin/initialization.json /var/lib/kura-management-agent-admin/kura-peer-current.json /var/lib/kura-management-agent-admin/material-current.json /var/lib/kura-management-agent-admin/kura-remote-switch-current.json /var/lib/kura-management-agent-runtime/remote-management.json
++ systemctl stop r323-registry-lock
++ true
++ unlink /srv/yofc-r323/kura-yofc-runtime/lock-held
++ systemd-run --unit=r323-registry-lock -- /bin/sh -ec 'exec 9</opt/eclipse/kura/framework/sibling-install-order.lock; flock -x 9; touch /srv/yofc-r323/kura-yofc-runtime/lock-held; exec sleep 150'
+Running as unit: r323-registry-lock.service; invocation ID: 365546b971c3450a9bbe0b497127a497
+++ seq 1 50
++ for attempt in $(seq 1 50)
++ test -e /srv/yofc-r323/kura-yofc-runtime/lock-held
++ sleep 0.2
++ for attempt in $(seq 1 50)
++ test -e /srv/yofc-r323/kura-yofc-runtime/lock-held
++ break
++ test -f /srv/yofc-r323/kura-yofc-runtime/lock-held
++ rc=0
++ dpkg -i yofc-runtime.deb
++ rc=1
++ cat /srv/yofc-r323/kura-yofc-runtime/install-cycle/interrupt.dpkg
+Selecting previously unselected package kura-yofc-runtime.
+(Reading database ... 11647 files and directories currently installed.)
+Preparing to unpack yofc-runtime.deb ...
+Unpacking kura-yofc-runtime (1.0.0~git20261204141751.b48f7ea-270) ...
+Setting up kura-yofc-runtime (1.0.0~git20261204141751.b48f7ea-270) ...
+Installing Kura YOFC Runtime addon...
+Kura yofc-runtime addon installation failed.
+dpkg: error processing package kura-yofc-runtime (--install):
+ installed kura-yofc-runtime package post-installation script subprocess returned error exit status 1
+Processing triggers for kura-core (6.0.0+api2~git20261205025458.a04b2f5-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Errors were encountered while processing:
+ kura-yofc-runtime
++ systemctl stop r323-registry-lock
+++ dpkg-query -W '-f=${Status}' kura-yofc-runtime
++ printf 'installed-direct-install-held-lock=%s status=%s\n' 1 'install ok half-configured'
++ test 1 = 1
+installed-direct-install-held-lock=1 status=install ok half-configured
+++ dpkg-query -W '-f=${Status}' kura-yofc-runtime
++ status='install ok half-configured'
++ case "$status" in
++ printf 'interruption=%s\n' 'install ok half-configured'
++ payload
+interruption=install ok half-configured
++ dpkg -L kura-yofc-runtime
++ IFS=
++ read -r f
++ sort
++ test -L /opt
++ test -f /opt
++ IFS=
++ read -r f
++ test -L /opt/eclipse
++ test -f /opt/eclipse
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura
+++ readlink /opt/eclipse/kura
++ printf 'LINK %s -> %s\n' /opt/eclipse/kura /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings
++ test -f /opt/eclipse/kura/siblings
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/yofc-runtime
++ test -f /opt/eclipse/kura/siblings/yofc-runtime
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/yofc-runtime/6
++ test -f /opt/eclipse/kura/siblings/yofc-runtime/6
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/yofc-runtime/6/yofc-iot-runtime-0.0.1-SNAPSHOT.jar
++ test -f /opt/eclipse/kura/siblings/yofc-runtime/6/yofc-iot-runtime-0.0.1-SNAPSHOT.jar
++ sha256sum /opt/eclipse/kura/siblings/yofc-runtime/6/yofc-iot-runtime-0.0.1-SNAPSHOT.jar
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec
++ test -f /opt/eclipse/kura/libexec
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons
++ test -f /opt/eclipse/kura/libexec/addons
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons/yofc-runtime
++ test -f /opt/eclipse/kura/libexec/addons/yofc-runtime
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons/yofc-runtime/kura_yofc_runtime_install.sh
++ test -f /opt/eclipse/kura/libexec/addons/yofc-runtime/kura_yofc_runtime_install.sh
++ sha256sum /opt/eclipse/kura/libexec/addons/yofc-runtime/kura_yofc_runtime_install.sh
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons/yofc-runtime/sibling_registry.sh
++ test -f /opt/eclipse/kura/libexec/addons/yofc-runtime/sibling_registry.sh
++ sha256sum /opt/eclipse/kura/libexec/addons/yofc-runtime/sibling_registry.sh
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons/yofc-runtime/kura_yofc_runtime_uninstall.sh
++ test -f /opt/eclipse/kura/libexec/addons/yofc-runtime/kura_yofc_runtime_uninstall.sh
++ sha256sum /opt/eclipse/kura/libexec/addons/yofc-runtime/kura_yofc_runtime_uninstall.sh
++ IFS=
++ read -r f
++ cmp /srv/yofc-r323/kura-yofc-runtime/install-cycle/seed.payload /srv/yofc-r323/kura-yofc-runtime/install-cycle/unpacked.payload

@@ -1,0 +1,161 @@
++ set -euo pipefail
++ umask 077
++ cd /srv/yofc-r323
+++ hostname
++ test yofc-sibling-purge-interrupt-r323-20261206 = yofc-sibling-purge-interrupt-r323-20261206
+++ stat -c %i /
+++ cut -d: -f2 /srv/yofc-r323/root
++ test 13636433 = 13636433
++ sha256sum --status -c machine.sha256
++ pkg=kura-camel
++ name=camel
++ phase=verify-install
++ app=/opt/eclipse/kura
++ registry=/opt/eclipse/kura/framework/sibling-install-order
++ lock=/opt/eclipse/kura/framework/sibling-install-order.lock
++ dir=/opt/eclipse/kura/siblings/camel
++ work=/srv/yofc-r323/kura-camel
++ format='${Status}'
++ admin=/var/lib/kura-management-agent-admin
++ case "$phase" in
++ test -f /srv/yofc-r323/kura-camel/install-cycle/interrupt.dpkg
++ case "$(dpkg-query -W -f="$format" "$pkg")" in
+++ dpkg-query -W '-f=${Status}' kura-camel
++ grep -Fxq camel /opt/eclipse/kura/framework/sibling-install-order
++ payload
++ dpkg -L kura-camel
++ IFS=
++ read -r f
++ sort
++ test -L /opt
++ test -f /opt
++ IFS=
++ read -r f
++ test -L /opt/eclipse
++ test -f /opt/eclipse
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura
+++ readlink /opt/eclipse/kura
++ printf 'LINK %s -> %s\n' /opt/eclipse/kura /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings
++ test -f /opt/eclipse/kura/siblings
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/camel
++ test -f /opt/eclipse/kura/siblings/camel
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/camel/4s
++ test -f /opt/eclipse/kura/siblings/camel/4s
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/camel/4s/commons-pool2-2.13.1.jar
++ test -f /opt/eclipse/kura/siblings/camel/4s/commons-pool2-2.13.1.jar
++ sha256sum /opt/eclipse/kura/siblings/camel/4s/commons-pool2-2.13.1.jar
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/camel/4s/httpcore-osgi-4.4.16.jar
++ test -f /opt/eclipse/kura/siblings/camel/4s/httpcore-osgi-4.4.16.jar
++ sha256sum /opt/eclipse/kura/siblings/camel/4s/httpcore-osgi-4.4.16.jar
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/camel/4s/org.eclipse.kura.camel-2.0.0-SNAPSHOT.jar
++ test -f /opt/eclipse/kura/siblings/camel/4s/org.eclipse.kura.camel-2.0.0-SNAPSHOT.jar
++ sha256sum /opt/eclipse/kura/siblings/camel/4s/org.eclipse.kura.camel-2.0.0-SNAPSHOT.jar
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/camel/5s
++ test -f /opt/eclipse/kura/siblings/camel/5s
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/camel/5s/org.eclipse.kura.camel.cloud.factory-2.0.0-SNAPSHOT.jar
++ test -f /opt/eclipse/kura/siblings/camel/5s/org.eclipse.kura.camel.cloud.factory-2.0.0-SNAPSHOT.jar
++ sha256sum /opt/eclipse/kura/siblings/camel/5s/org.eclipse.kura.camel.cloud.factory-2.0.0-SNAPSHOT.jar
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/camel/5s/org.eclipse.kura.camel.xml-2.0.0-SNAPSHOT.jar
++ test -f /opt/eclipse/kura/siblings/camel/5s/org.eclipse.kura.camel.xml-2.0.0-SNAPSHOT.jar
++ sha256sum /opt/eclipse/kura/siblings/camel/5s/org.eclipse.kura.camel.xml-2.0.0-SNAPSHOT.jar
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/camel/5s/org.eclipse.kura.wire.camel-2.0.0-SNAPSHOT.jar
++ test -f /opt/eclipse/kura/siblings/camel/5s/org.eclipse.kura.wire.camel-2.0.0-SNAPSHOT.jar
++ sha256sum /opt/eclipse/kura/siblings/camel/5s/org.eclipse.kura.wire.camel-2.0.0-SNAPSHOT.jar
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec
++ test -f /opt/eclipse/kura/libexec
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons
++ test -f /opt/eclipse/kura/libexec/addons
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons/camel
++ test -f /opt/eclipse/kura/libexec/addons/camel
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons/camel/kura_camel_install.sh
++ test -f /opt/eclipse/kura/libexec/addons/camel/kura_camel_install.sh
++ sha256sum /opt/eclipse/kura/libexec/addons/camel/kura_camel_install.sh
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons/camel/sibling_registry.sh
++ test -f /opt/eclipse/kura/libexec/addons/camel/sibling_registry.sh
++ sha256sum /opt/eclipse/kura/libexec/addons/camel/sibling_registry.sh
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons/camel/kura_camel_uninstall.sh
++ test -f /opt/eclipse/kura/libexec/addons/camel/kura_camel_uninstall.sh
++ sha256sum /opt/eclipse/kura/libexec/addons/camel/kura_camel_uninstall.sh
++ IFS=
++ read -r f
++ cmp /srv/yofc-r323/kura-camel/install-cycle/seed.payload /srv/yofc-r323/kura-camel/install-cycle/unpacked.payload
++ echo 'payload on disk identical to the configured package; registry entry absent'
++ dpkg --audit
+payload on disk identical to the configured package; registry entry absent
+The following packages are only half configured, probably due to problems
+configuring them the first time.  The configuration should be retried using
+dpkg --configure <package> or the configure menu option in dselect:
+ kura-camel           Eclipse Kura Camel addon
+
++ state
++ dpkg-query -W '-f=kura-camel ${Status} ${Version}\n' kura-camel
+kura-camel install ok half-configured 1.0.0+api2~git20261204225252.9ec44ad-278
+Registry=+ printf Registry=
++ paste -sd, /opt/eclipse/kura/framework/sibling-install-order
+networking,management-ui,deployment,wires,triton,yofc-runtime,opcua,cloud,container
+++ dpkg --audit
+++ grep -c .
++ printf 'Audit-rows=%s\n' 4
+Audit-rows=4
++ systemctl show -p ActiveState -p MainPID kura
++ paste '-sd '
+MainPID=0 ActiveState=inactive
++ systemctl start kura
++ agent
++ systemctl is-active kura-management-agent-v2 NetworkManager kura-key-recovery
+active
+active
+active
++ local pid
+++ systemctl show -p MainPID --value kura-management-agent-v2
++ pid=879
++ test 879 -gt 1
+++ awk '/^Uid:/{print $2}' /proc/879/status
++ test 996 -gt 0
++ grep -Eq '^CapEff:[[:space:]]+0000000000000000$' /proc/879/status
++ grep -Eq '^NoNewPrivs:[[:space:]]+1$' /proc/879/status
++ awk '/^(Uid|CapEff|NoNewPrivs):/{print}' /proc/879/status
+Uid:	996	996	996	996
+CapEff:	0000000000000000
+NoNewPrivs:	1
++ local id
+++ python3 -c 'import json; print(json.load(open("/var/lib/kura-management-agent-admin/initialization.json"))["operationId"])'
++ id=86a4d407-c721-474a-b4eb-71cbad9b41de
++ python3 /usr/lib/kura-management-agent/runtime_setup.py status --request-id 86a4d407-c721-474a-b4eb-71cbad9b41de
++ python3 - /srv/yofc-r323/kura-camel/status-verify-install.json
+Agent APPLIED READY

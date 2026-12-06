@@ -1,3 +1,8 @@
+## 2026-12-06 R324 六个 sibling 包的安装中断（half-configured）、同 Root 冷启时 Core 推迟其 bundle、续配通过
+
+- 父项 #3/#12。承接 R323 同一容器：Triton、yofc-runtime、Camel、OPC UA、Cloud、Container 依次各一轮——干净 purge → 停 Kura、独占登记锁后 `dpkg -i`，postinst 等锁超时返回 1 → `install ok half-configured`（文件在盘且与配置完成后逐一相同、登记表无本包）→ poweroff 后启动同一容器（Root inode/machine-id 不变）仍为 half-configured、Agent READY、Kura 合法 Main，启动器日志 `Debian sibling '<name>' is not configured; deferring its bundles` → 停 Kura `dpkg --configure` 退出 0，登记恢复、载荷相同、合法 Main。**六轮 42 个标签全部通过。**[R324](../20261201/sibling-install-interrupt-r324/README.md)
+- 边界：门禁证据到启动器日志与登记表层级，未在 OSGi 运行时逐 bundle 核对；未做 `unpacked`（postinst 前被杀）与换版。容器停机，R21 常驻，完整 **5/12**。
+
 ## 2026-12-06 R323 六个 sibling 包的已装态 purge 中断、同 Root 冷续接与保留重装通过
 
 - 父项 #3/#12。R270/R271/R278–R281 登记“未做 dpkg 中断注入”的六个包（Triton、yofc-runtime、Camel、OPC UA、Cloud、Container）在同一台 Debian 13 ARM64 容器（本版发行集六组件 + 各自正式 sibling 包）上依次各做一轮：停 Kura → 独占 sibling 登记锁后只派发一次 `dpkg --purge` → 文件已移除、postrm 等锁超时返回 1（`purge ok half-installed`，登记表与 7 份原件不变，Agent READY）→ 正常 poweroff 后启动同一容器（Root inode/machine-id 不变，半安装态原样）→ `dpkg --purge` 续接退出 0 → 原包 `dpkg -i` 退出 0、载荷逐一相同、合法 Main。**六轮全部通过。**[R323](../20261201/sibling-purge-interrupt-r323/README.md)

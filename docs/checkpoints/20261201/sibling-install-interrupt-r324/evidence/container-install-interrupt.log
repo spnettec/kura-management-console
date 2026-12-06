@@ -1,0 +1,138 @@
++ set -euo pipefail
++ umask 077
++ cd /srv/yofc-r323
+++ hostname
++ test yofc-sibling-purge-interrupt-r323-20261206 = yofc-sibling-purge-interrupt-r323-20261206
+++ stat -c %i /
+++ cut -d: -f2 /srv/yofc-r323/root
++ test 13636433 = 13636433
++ sha256sum --status -c machine.sha256
++ pkg=kura-container
++ name=container
++ phase=install-interrupt
++ app=/opt/eclipse/kura
++ registry=/opt/eclipse/kura/framework/sibling-install-order
++ lock=/opt/eclipse/kura/framework/sibling-install-order.lock
++ dir=/opt/eclipse/kura/siblings/container
++ work=/srv/yofc-r323/kura-container
++ format='${Status}'
++ admin=/var/lib/kura-management-agent-admin
++ case "$phase" in
++ dpkg-query -W kura-container
++ stop_main
++ systemctl stop kura
+++ systemctl show -p MainPID --value kura
++ test 0 = 0
+++ systemctl show -p ActiveState --value kura
++ test inactive = inactive
++ originals
++ sha256sum /opt/eclipse/kura/user/snapshots/snapshot_0.xml /etc/kura/credentials/kura_encryption_key /var/lib/kura-management-agent-admin/initialization.json /var/lib/kura-management-agent-admin/kura-peer-current.json /var/lib/kura-management-agent-admin/material-current.json /var/lib/kura-management-agent-admin/kura-remote-switch-current.json /var/lib/kura-management-agent-runtime/remote-management.json
++ systemctl stop r323-registry-lock
++ true
++ unlink /srv/yofc-r323/kura-container/lock-held
++ systemd-run --unit=r323-registry-lock -- /bin/sh -ec 'exec 9</opt/eclipse/kura/framework/sibling-install-order.lock; flock -x 9; touch /srv/yofc-r323/kura-container/lock-held; exec sleep 150'
+Running as unit: r323-registry-lock.service; invocation ID: 445ded8777a9493f940b2ea723126b6f
+++ seq 1 50
++ for attempt in $(seq 1 50)
++ test -e /srv/yofc-r323/kura-container/lock-held
++ sleep 0.2
++ for attempt in $(seq 1 50)
++ test -e /srv/yofc-r323/kura-container/lock-held
++ break
++ test -f /srv/yofc-r323/kura-container/lock-held
++ rc=0
++ dpkg -i container.deb
++ rc=1
++ cat /srv/yofc-r323/kura-container/install-cycle/interrupt.dpkg
+Selecting previously unselected package kura-container.
+(Reading database ... 11646 files and directories currently installed.)
+Preparing to unpack container.deb ...
+Unpacking kura-container (3.0.0~git20261204232518.f5e7571-281) ...
+Setting up kura-container (3.0.0~git20261204232518.f5e7571-281) ...
+Installing Kura Container addon...
+Kura container addon installation failed.
+dpkg: error processing package kura-container (--install):
+ installed kura-container package post-installation script subprocess returned error exit status 1
+Processing triggers for kura-core (6.0.0+api2~git20261205025458.a04b2f5-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Errors were encountered while processing:
+ kura-container
++ systemctl stop r323-registry-lock
+++ dpkg-query -W '-f=${Status}' kura-container
++ printf 'installed-direct-install-held-lock=%s status=%s\n' 1 'install ok half-configured'
++ test 1 = 1
+installed-direct-install-held-lock=1 status=install ok half-configured
+++ dpkg-query -W '-f=${Status}' kura-container
++ status='install ok half-configured'
++ case "$status" in
++ printf 'interruption=%s\n' 'install ok half-configured'
++ payload
++ dpkg -L kura-container
+interruption=install ok half-configured
++ IFS=
++ read -r f
++ sort
++ test -L /opt
++ test -f /opt
++ IFS=
++ read -r f
++ test -L /opt/eclipse
++ test -f /opt/eclipse
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura
+++ readlink /opt/eclipse/kura
++ printf 'LINK %s -> %s\n' /opt/eclipse/kura /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings
++ test -f /opt/eclipse/kura/siblings
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/container
++ test -f /opt/eclipse/kura/siblings/container
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/container/4s
++ test -f /opt/eclipse/kura/siblings/container/4s
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/container/4s/org.eclipse.kura.container.provider-3.0.0-SNAPSHOT.jar
++ test -f /opt/eclipse/kura/siblings/container/4s/org.eclipse.kura.container.provider-3.0.0-SNAPSHOT.jar
++ sha256sum /opt/eclipse/kura/siblings/container/4s/org.eclipse.kura.container.provider-3.0.0-SNAPSHOT.jar
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/container/4s/org.eclipse.kura.container.orchestration.provider-3.0.0-SNAPSHOT.jar
++ test -f /opt/eclipse/kura/siblings/container/4s/org.eclipse.kura.container.orchestration.provider-3.0.0-SNAPSHOT.jar
++ sha256sum /opt/eclipse/kura/siblings/container/4s/org.eclipse.kura.container.orchestration.provider-3.0.0-SNAPSHOT.jar
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec
++ test -f /opt/eclipse/kura/libexec
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons
++ test -f /opt/eclipse/kura/libexec/addons
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons/container
++ test -f /opt/eclipse/kura/libexec/addons/container
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons/container/kura_container_install.sh
++ test -f /opt/eclipse/kura/libexec/addons/container/kura_container_install.sh
++ sha256sum /opt/eclipse/kura/libexec/addons/container/kura_container_install.sh
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons/container/sibling_registry.sh
++ test -f /opt/eclipse/kura/libexec/addons/container/sibling_registry.sh
++ sha256sum /opt/eclipse/kura/libexec/addons/container/sibling_registry.sh
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons/container/kura_container_uninstall.sh
++ test -f /opt/eclipse/kura/libexec/addons/container/kura_container_uninstall.sh
++ sha256sum /opt/eclipse/kura/libexec/addons/container/kura_container_uninstall.sh
++ IFS=
++ read -r f
++ cmp /srv/yofc-r323/kura-container/install-cycle/seed.payload /srv/yofc-r323/kura-container/install-cycle/unpacked.payload

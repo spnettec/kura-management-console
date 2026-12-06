@@ -1,0 +1,145 @@
++ set -euo pipefail
++ umask 077
++ cd /srv/yofc-r323
+++ hostname
++ test yofc-sibling-purge-interrupt-r323-20261206 = yofc-sibling-purge-interrupt-r323-20261206
+++ stat -c %i /
+++ cut -d: -f2 /srv/yofc-r323/root
++ test 13636433 = 13636433
++ sha256sum --status -c machine.sha256
++ pkg=kura-container
++ name=container
++ phase=install-cold-check
++ app=/opt/eclipse/kura
++ registry=/opt/eclipse/kura/framework/sibling-install-order
++ lock=/opt/eclipse/kura/framework/sibling-install-order.lock
++ dir=/opt/eclipse/kura/siblings/container
++ work=/srv/yofc-r323/kura-container
++ format='${Status}'
++ admin=/var/lib/kura-management-agent-admin
++ case "$phase" in
++ test -f /srv/yofc-r323/kura-container/install-cycle/interrupt.dpkg
+++ stat -c %d:%i /
+++ cat /srv/yofc-r323/root
++ printf 'Root now %s (before the cold boot %s)\n' 1048759:13636433 1048759:13636433
+Root now 1048759:13636433 (before the cold boot 1048759:13636433)
+++ dpkg-query -W '-f=${Status}' kura-container
+++ cat /srv/yofc-r323/kura-container/install-cycle/status.cold
+++ dpkg-query -W '-f=${Status}' kura-container
++ test 'install ok half-configured' = 'install ok half-configured'
++ case "$(dpkg-query -W -f="$format" "$pkg")" in
+++ dpkg-query -W '-f=${Status}' kura-container
++ dpkg-query -W '-f=${Status}' kura-container
++ dbus
++ busctl --json=short call org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus GetId
++ payload
++ dpkg -L kura-container
++ IFS=
++ read -r f
++ sort
++ test -L /opt
++ test -f /opt
++ IFS=
++ read -r f
++ test -L /opt/eclipse
++ test -f /opt/eclipse
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura
+++ readlink /opt/eclipse/kura
++ printf 'LINK %s -> %s\n' /opt/eclipse/kura /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings
++ test -f /opt/eclipse/kura/siblings
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/container
++ test -f /opt/eclipse/kura/siblings/container
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/container/4s
++ test -f /opt/eclipse/kura/siblings/container/4s
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/container/4s/org.eclipse.kura.container.provider-3.0.0-SNAPSHOT.jar
++ test -f /opt/eclipse/kura/siblings/container/4s/org.eclipse.kura.container.provider-3.0.0-SNAPSHOT.jar
++ sha256sum /opt/eclipse/kura/siblings/container/4s/org.eclipse.kura.container.provider-3.0.0-SNAPSHOT.jar
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/container/4s/org.eclipse.kura.container.orchestration.provider-3.0.0-SNAPSHOT.jar
++ test -f /opt/eclipse/kura/siblings/container/4s/org.eclipse.kura.container.orchestration.provider-3.0.0-SNAPSHOT.jar
++ sha256sum /opt/eclipse/kura/siblings/container/4s/org.eclipse.kura.container.orchestration.provider-3.0.0-SNAPSHOT.jar
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec
++ test -f /opt/eclipse/kura/libexec
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons
++ test -f /opt/eclipse/kura/libexec/addons
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons/container
++ test -f /opt/eclipse/kura/libexec/addons/container
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons/container/kura_container_install.sh
++ test -f /opt/eclipse/kura/libexec/addons/container/kura_container_install.sh
++ sha256sum /opt/eclipse/kura/libexec/addons/container/kura_container_install.sh
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons/container/sibling_registry.sh
++ test -f /opt/eclipse/kura/libexec/addons/container/sibling_registry.sh
++ sha256sum /opt/eclipse/kura/libexec/addons/container/sibling_registry.sh
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons/container/kura_container_uninstall.sh
++ test -f /opt/eclipse/kura/libexec/addons/container/kura_container_uninstall.sh
++ sha256sum /opt/eclipse/kura/libexec/addons/container/kura_container_uninstall.sh
++ IFS=
++ read -r f
++ cmp /srv/yofc-r323/kura-container/install-cycle/seed.payload /srv/yofc-r323/kura-container/install-cycle/cold.payload
++ grep -Fxq container /opt/eclipse/kura/framework/sibling-install-order
++ systemctl is-active --quiet kura
++ echo 'Kura active with the sibling not configured and not registered'
+Kura active with the sibling not configured and not registered
+++ journalctl -b --no-pager -u kura.service
+++ grep -c 'Debian sibling '\''container'\'' is not configured; deferring its bundles'
++ gate=10
++ test 10 -ge 1
++ journalctl -b --no-pager -u kura.service
++ grep 'Debian sibling '\''container'\'' is not configured; deferring its bundles'
++ tail -2
++ cut -c1-160
+Dec 06 00:30:31 yofc-sibling-purge-interrupt-r323-20261206 sh[2409]: Debian sibling 'container' is not configured; deferring its bundles
+Dec 06 00:30:38 yofc-sibling-purge-interrupt-r323-20261206 sh[500]: Debian sibling 'container' is not configured; deferring its bundles
++ dpkg --audit
+The following packages are only half configured, probably due to problems
+configuring them the first time.  The configuration should be retried using
+dpkg --configure <package> or the configure menu option in dselect:
+ kura-container       YOFC SMART IOT EDGE GATEWAY - Kura Container orchestratio
+
++ agent
++ systemctl is-active kura-management-agent-v2 NetworkManager kura-key-recovery
+active
+active
+active
++ local pid
+++ systemctl show -p MainPID --value kura-management-agent-v2
++ pid=879
++ test 879 -gt 1
+++ awk '/^Uid:/{print $2}' /proc/879/status
++ test 996 -gt 0
++ grep -Eq '^CapEff:[[:space:]]+0000000000000000$' /proc/879/status
++ grep -Eq '^NoNewPrivs:[[:space:]]+1$' /proc/879/status
++ awk '/^(Uid|CapEff|NoNewPrivs):/{print}' /proc/879/status
+Uid:	996	996	996	996
+CapEff:	0000000000000000
+NoNewPrivs:	1
++ local id
+++ python3 -c 'import json; print(json.load(open("/var/lib/kura-management-agent-admin/initialization.json"))["operationId"])'
++ id=86a4d407-c721-474a-b4eb-71cbad9b41de
++ python3 /usr/lib/kura-management-agent/runtime_setup.py status --request-id 86a4d407-c721-474a-b4eb-71cbad9b41de
++ python3 - /srv/yofc-r323/kura-container/status-install-cold-check.json
+Agent APPLIED READY

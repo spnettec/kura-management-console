@@ -1,0 +1,180 @@
++ set -euo pipefail
++ umask 077
++ cd /srv/yofc-r323
+++ hostname
++ test yofc-sibling-purge-interrupt-r323-20261206 = yofc-sibling-purge-interrupt-r323-20261206
+++ stat -c %i /
+++ cut -d: -f2 /srv/yofc-r323/root
++ test 13636433 = 13636433
++ sha256sum --status -c machine.sha256
++ pkg=kura-cloud
++ name=cloud
++ phase=verify-install
++ app=/opt/eclipse/kura
++ registry=/opt/eclipse/kura/framework/sibling-install-order
++ lock=/opt/eclipse/kura/framework/sibling-install-order.lock
++ dir=/opt/eclipse/kura/siblings/cloud
++ work=/srv/yofc-r323/kura-cloud
++ format='${Status}'
++ admin=/var/lib/kura-management-agent-admin
++ case "$phase" in
++ test -f /srv/yofc-r323/kura-cloud/install-cycle/interrupt.dpkg
++ case "$(dpkg-query -W -f="$format" "$pkg")" in
+++ dpkg-query -W '-f=${Status}' kura-cloud
++ grep -Fxq cloud /opt/eclipse/kura/framework/sibling-install-order
++ payload
++ dpkg -L kura-cloud
++ IFS=
++ read -r f
++ sort
++ test -L /opt
++ test -f /opt
++ IFS=
++ read -r f
++ test -L /opt/eclipse
++ test -f /opt/eclipse
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura
+++ readlink /opt/eclipse/kura
++ printf 'LINK %s -> %s\n' /opt/eclipse/kura /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings
++ test -f /opt/eclipse/kura/siblings
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/cloud
++ test -f /opt/eclipse/kura/siblings/cloud
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/cloud/1
++ test -f /opt/eclipse/kura/siblings/cloud/1
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/cloud/1/org.eclipse.kura.cloud.base.provider-3.0.0-SNAPSHOT.jar
++ test -f /opt/eclipse/kura/siblings/cloud/1/org.eclipse.kura.cloud.base.provider-3.0.0-SNAPSHOT.jar
++ sha256sum /opt/eclipse/kura/siblings/cloud/1/org.eclipse.kura.cloud.base.provider-3.0.0-SNAPSHOT.jar
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/cloud/4s
++ test -f /opt/eclipse/kura/siblings/cloud/4s
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/cloud/4s/org.eclipse.kura.cloudconnection.eclipseiot.mqtt.provider-3.0.0-SNAPSHOT.jar
++ test -f /opt/eclipse/kura/siblings/cloud/4s/org.eclipse.kura.cloudconnection.eclipseiot.mqtt.provider-3.0.0-SNAPSHOT.jar
++ sha256sum /opt/eclipse/kura/siblings/cloud/4s/org.eclipse.kura.cloudconnection.eclipseiot.mqtt.provider-3.0.0-SNAPSHOT.jar
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/cloud/4s/org.eclipse.kura.cloudconnection.kapua.mqtt.provider-3.0.0-SNAPSHOT.jar
++ test -f /opt/eclipse/kura/siblings/cloud/4s/org.eclipse.kura.cloudconnection.kapua.mqtt.provider-3.0.0-SNAPSHOT.jar
++ sha256sum /opt/eclipse/kura/siblings/cloud/4s/org.eclipse.kura.cloudconnection.kapua.mqtt.provider-3.0.0-SNAPSHOT.jar
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/cloud/4s/org.eclipse.kura.cloudconnection.raw.mqtt.provider-3.0.0-SNAPSHOT.jar
++ test -f /opt/eclipse/kura/siblings/cloud/4s/org.eclipse.kura.cloudconnection.raw.mqtt.provider-3.0.0-SNAPSHOT.jar
++ sha256sum /opt/eclipse/kura/siblings/cloud/4s/org.eclipse.kura.cloudconnection.raw.mqtt.provider-3.0.0-SNAPSHOT.jar
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/cloud/4s/org.eclipse.kura.cloudconnection.sparkplug.mqtt.provider-3.0.0-SNAPSHOT.jar
++ test -f /opt/eclipse/kura/siblings/cloud/4s/org.eclipse.kura.cloudconnection.sparkplug.mqtt.provider-3.0.0-SNAPSHOT.jar
++ sha256sum /opt/eclipse/kura/siblings/cloud/4s/org.eclipse.kura.cloudconnection.sparkplug.mqtt.provider-3.0.0-SNAPSHOT.jar
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/cloud/4s/org.eclipse.kura.core.cloud.factory-3.0.0-SNAPSHOT.jar
++ test -f /opt/eclipse/kura/siblings/cloud/4s/org.eclipse.kura.core.cloud.factory-3.0.0-SNAPSHOT.jar
++ sha256sum /opt/eclipse/kura/siblings/cloud/4s/org.eclipse.kura.core.cloud.factory-3.0.0-SNAPSHOT.jar
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/cloud/4s/org.eclipse.kura.misc.cloudcat-3.0.0-SNAPSHOT.jar
++ test -f /opt/eclipse/kura/siblings/cloud/4s/org.eclipse.kura.misc.cloudcat-3.0.0-SNAPSHOT.jar
++ sha256sum /opt/eclipse/kura/siblings/cloud/4s/org.eclipse.kura.misc.cloudcat-3.0.0-SNAPSHOT.jar
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/cloud/6s
++ test -f /opt/eclipse/kura/siblings/cloud/6s
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/cloud/6s/org.eclipse.kura.rest.cloudconnection.provider-3.0.0-SNAPSHOT.jar
++ test -f /opt/eclipse/kura/siblings/cloud/6s/org.eclipse.kura.rest.cloudconnection.provider-3.0.0-SNAPSHOT.jar
++ sha256sum /opt/eclipse/kura/siblings/cloud/6s/org.eclipse.kura.rest.cloudconnection.provider-3.0.0-SNAPSHOT.jar
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec
++ test -f /opt/eclipse/kura/libexec
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons
++ test -f /opt/eclipse/kura/libexec/addons
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons/cloud
++ test -f /opt/eclipse/kura/libexec/addons/cloud
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons/cloud/kura_cloud_install.sh
++ test -f /opt/eclipse/kura/libexec/addons/cloud/kura_cloud_install.sh
++ sha256sum /opt/eclipse/kura/libexec/addons/cloud/kura_cloud_install.sh
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons/cloud/sibling_registry.sh
++ test -f /opt/eclipse/kura/libexec/addons/cloud/sibling_registry.sh
++ sha256sum /opt/eclipse/kura/libexec/addons/cloud/sibling_registry.sh
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons/cloud/kura_cloud_capability.sh
++ test -f /opt/eclipse/kura/libexec/addons/cloud/kura_cloud_capability.sh
++ sha256sum /opt/eclipse/kura/libexec/addons/cloud/kura_cloud_capability.sh
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons/cloud/kura_cloud_uninstall.sh
++ test -f /opt/eclipse/kura/libexec/addons/cloud/kura_cloud_uninstall.sh
++ sha256sum /opt/eclipse/kura/libexec/addons/cloud/kura_cloud_uninstall.sh
++ IFS=
++ read -r f
++ cmp /srv/yofc-r323/kura-cloud/install-cycle/seed.payload /srv/yofc-r323/kura-cloud/install-cycle/unpacked.payload
++ echo 'payload on disk identical to the configured package; registry entry absent'
++ dpkg --audit
+payload on disk identical to the configured package; registry entry absent
+The following packages are only half configured, probably due to problems
+configuring them the first time.  The configuration should be retried using
+dpkg --configure <package> or the configure menu option in dselect:
+ kura-cloud           YOFC SMART IOT EDGE GATEWAY - Kura Cloud connection addon
+
++ state
++ dpkg-query -W '-f=kura-cloud ${Status} ${Version}\n' kura-cloud
+kura-cloud install ok half-configured 3.0.0+api2~git20261204232134.6344527-280
++ printf Registry=
++ paste -sd, /opt/eclipse/kura/framework/sibling-install-order
+Registry=networking,management-ui,deployment,wires,triton,yofc-runtime,container,camel,opcua
+++ dpkg --audit
+++ grep -c .
++ printf 'Audit-rows=%s\n' 4
+Audit-rows=4
++ systemctl show -p ActiveState -p MainPID kura
++ paste '-sd '
+MainPID=0 ActiveState=inactive
++ systemctl start kura
++ agent
++ systemctl is-active kura-management-agent-v2 NetworkManager kura-key-recovery
+active
+active
+active
++ local pid
+++ systemctl show -p MainPID --value kura-management-agent-v2
++ pid=872
++ test 872 -gt 1
+++ awk '/^Uid:/{print $2}' /proc/872/status
++ test 996 -gt 0
++ grep -Eq '^CapEff:[[:space:]]+0000000000000000$' /proc/872/status
++ grep -Eq '^NoNewPrivs:[[:space:]]+1$' /proc/872/status
++ awk '/^(Uid|CapEff|NoNewPrivs):/{print}' /proc/872/status
+Uid:	996	996	996	996
+CapEff:	0000000000000000
+NoNewPrivs:	1
++ local id
+++ python3 -c 'import json; print(json.load(open("/var/lib/kura-management-agent-admin/initialization.json"))["operationId"])'
++ id=86a4d407-c721-474a-b4eb-71cbad9b41de
++ python3 /usr/lib/kura-management-agent/runtime_setup.py status --request-id 86a4d407-c721-474a-b4eb-71cbad9b41de
++ python3 - /srv/yofc-r323/kura-cloud/status-verify-install.json
+Agent APPLIED READY

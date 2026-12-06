@@ -1,0 +1,130 @@
++ set -euo pipefail
++ umask 077
++ cd /srv/yofc-r323
+++ hostname
++ test yofc-sibling-purge-interrupt-r323-20261206 = yofc-sibling-purge-interrupt-r323-20261206
+++ stat -c %i /
+++ cut -d: -f2 /srv/yofc-r323/root
++ test 13636433 = 13636433
++ sha256sum --status -c machine.sha256
++ pkg=kura-container
++ name=container
++ phase=purge-clean
++ app=/opt/eclipse/kura
++ registry=/opt/eclipse/kura/framework/sibling-install-order
++ lock=/opt/eclipse/kura/framework/sibling-install-order.lock
++ dir=/opt/eclipse/kura/siblings/container
++ work=/srv/yofc-r323/kura-container
++ format='${Status}'
++ admin=/var/lib/kura-management-agent-admin
++ case "$phase" in
+++ dpkg-query -W '-f=${Status}' kura-container
++ test 'install ok installed' = 'install ok installed'
++ test '!' -e /srv/yofc-r323/kura-container/install-cycle
++ stop_main
++ systemctl stop kura
+++ systemctl show -p MainPID --value kura
++ test 0 = 0
+++ systemctl show -p ActiveState --value kura
++ test inactive = inactive
++ mkdir /srv/yofc-r323/kura-container/install-cycle
++ payload
++ dpkg -L kura-container
++ IFS=
++ read -r f
++ sort
++ test -L /opt
++ test -f /opt
++ IFS=
++ read -r f
++ test -L /opt/eclipse
++ test -f /opt/eclipse
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura
+++ readlink /opt/eclipse/kura
++ printf 'LINK %s -> %s\n' /opt/eclipse/kura /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings
++ test -f /opt/eclipse/kura/siblings
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/container
++ test -f /opt/eclipse/kura/siblings/container
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/container/4s
++ test -f /opt/eclipse/kura/siblings/container/4s
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/container/4s/org.eclipse.kura.container.provider-3.0.0-SNAPSHOT.jar
++ test -f /opt/eclipse/kura/siblings/container/4s/org.eclipse.kura.container.provider-3.0.0-SNAPSHOT.jar
++ sha256sum /opt/eclipse/kura/siblings/container/4s/org.eclipse.kura.container.provider-3.0.0-SNAPSHOT.jar
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/siblings/container/4s/org.eclipse.kura.container.orchestration.provider-3.0.0-SNAPSHOT.jar
++ test -f /opt/eclipse/kura/siblings/container/4s/org.eclipse.kura.container.orchestration.provider-3.0.0-SNAPSHOT.jar
++ sha256sum /opt/eclipse/kura/siblings/container/4s/org.eclipse.kura.container.orchestration.provider-3.0.0-SNAPSHOT.jar
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec
++ test -f /opt/eclipse/kura/libexec
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons
++ test -f /opt/eclipse/kura/libexec/addons
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons/container
++ test -f /opt/eclipse/kura/libexec/addons/container
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons/container/kura_container_install.sh
++ test -f /opt/eclipse/kura/libexec/addons/container/kura_container_install.sh
++ sha256sum /opt/eclipse/kura/libexec/addons/container/kura_container_install.sh
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons/container/sibling_registry.sh
++ test -f /opt/eclipse/kura/libexec/addons/container/sibling_registry.sh
++ sha256sum /opt/eclipse/kura/libexec/addons/container/sibling_registry.sh
++ IFS=
++ read -r f
++ test -L /opt/eclipse/kura/libexec/addons/container/kura_container_uninstall.sh
++ test -f /opt/eclipse/kura/libexec/addons/container/kura_container_uninstall.sh
++ sha256sum /opt/eclipse/kura/libexec/addons/container/kura_container_uninstall.sh
++ IFS=
++ read -r f
++ cmp /srv/yofc-r323/kura-container/seed.payload /srv/yofc-r323/kura-container/install-cycle/seed.payload
++ cp /opt/eclipse/kura/framework/sibling-install-order /srv/yofc-r323/kura-container/install-cycle/installed-registry
++ sed '/^container$/d' /opt/eclipse/kura/framework/sibling-install-order
++ rc=0
++ dpkg --purge kura-container
++ test 0 = 0
+++ dpkg --audit
++ test -z ''
++ dpkg-query -W kura-container
++ systemctl start kura
++ agent
++ systemctl is-active kura-management-agent-v2 NetworkManager kura-key-recovery
+active
+active
+active
++ local pid
+++ systemctl show -p MainPID --value kura-management-agent-v2
++ pid=683
++ test 683 -gt 1
+++ awk '/^Uid:/{print $2}' /proc/683/status
++ test 996 -gt 0
++ grep -Eq '^CapEff:[[:space:]]+0000000000000000$' /proc/683/status
++ grep -Eq '^NoNewPrivs:[[:space:]]+1$' /proc/683/status
++ awk '/^(Uid|CapEff|NoNewPrivs):/{print}' /proc/683/status
+Uid:	996	996	996	996
+CapEff:	0000000000000000
+NoNewPrivs:	1
++ local id
+++ python3 -c 'import json; print(json.load(open("/var/lib/kura-management-agent-admin/initialization.json"))["operationId"])'
++ id=86a4d407-c721-474a-b4eb-71cbad9b41de
++ python3 /usr/lib/kura-management-agent/runtime_setup.py status --request-id 86a4d407-c721-474a-b4eb-71cbad9b41de
++ python3 - /srv/yofc-r323/kura-container/status-purge-clean.json
+Agent APPLIED READY
