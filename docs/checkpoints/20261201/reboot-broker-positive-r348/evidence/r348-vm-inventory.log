@@ -1,0 +1,89 @@
+[
+  {
+    "id": "01M95YM6JKVCMXAPVXXV0MA57E",
+    "name": "yofc-gw-20",
+    "image": {
+      "distro": "debian",
+      "version": "trixie",
+      "arch": "arm64",
+      "variant": "default"
+    },
+    "config": {
+      "isolated": true,
+      "forward_ssh_agent": false,
+      "isolate_network": false,
+      "default_username": "heyoulin",
+      "http_port": 0,
+      "https_port": 0,
+      "memory_limit_mib": 3072,
+      "cpu_limit": 2
+    },
+    "os_release": {
+      "name": "Debian GNU/Linux",
+      "version_id": "13",
+      "pretty_name": "Debian GNU/Linux 13 (trixie)"
+    },
+    "builtin": false,
+    "state": "running"
+  },
+  {
+    "id": "01M8RG4NQQ4MX3X2VCGE9BRFWF",
+    "name": "yofc-publication-r21-20261201",
+    "image": {
+      "distro": "debian",
+      "version": "trixie",
+      "arch": "arm64",
+      "variant": "default"
+    },
+    "config": {
+      "isolated": true,
+      "forward_ssh_agent": false,
+      "isolate_network": false,
+      "default_username": "heyoulin",
+      "http_port": 0,
+      "https_port": 0,
+      "memory_limit_mib": 3072,
+      "cpu_limit": 2,
+      "disk_limit_bytes": 17179869184
+    },
+    "os_release": {
+      "name": "Debian GNU/Linux",
+      "version_id": "13",
+      "pretty_name": "Debian GNU/Linux 13 (trixie)"
+    },
+    "builtin": false,
+    "state": "running"
+  }
+]
+before-delete
+after-delete
+[
+  {
+    "id": "01M8RG4NQQ4MX3X2VCGE9BRFWF",
+    "name": "yofc-publication-r21-20261201",
+    "image": {
+      "distro": "debian",
+      "version": "trixie",
+      "arch": "arm64",
+      "variant": "default"
+    },
+    "config": {
+      "isolated": true,
+      "forward_ssh_agent": false,
+      "isolate_network": false,
+      "default_username": "heyoulin",
+      "http_port": 0,
+      "https_port": 0,
+      "memory_limit_mib": 3072,
+      "cpu_limit": 2,
+      "disk_limit_bytes": 17179869184
+    },
+    "os_release": {
+      "name": "Debian GNU/Linux",
+      "version_id": "13",
+      "pretty_name": "Debian GNU/Linux 13 (trixie)"
+    },
+    "builtin": false,
+    "state": "running"
+  }
+]

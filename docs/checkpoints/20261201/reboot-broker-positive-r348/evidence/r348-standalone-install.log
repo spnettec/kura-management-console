@@ -1,0 +1,29 @@
+== package relations
+core: Depends=systemd, kmod, python3-dbus, openjdk-21-jre-headless | temurin-21-jdk | openjdk-25-jre-headless | temurin-25-jdk, setserial, zip, gzip, unzip, procps, usbutils, socat, gawk, sed, inetutils-telnet, iputils-ping, ssh | openssh, openssl, busybox, openvpn, chrony, chronyc | chrony, cron | cronie, network-manager | networkmanager, bind9 | bind, dnsmasq | isc-dhcp-server, isc-dhcp-client | dhcpcd, iw, iptables, modemmanager, logrotate, gpsd  | Pre-Depends=python3, polkitd (>= 0.106) 
+networking: Depends=kura-core (>= 6.0.0~), kura-core (<< 7.0.0~), kura-core-firewall-forwarding-v1, kura-core-firewall-boot-step-v1, kura-core-firewall-boot-forwarding-v1, kura-core-networking-unit-v2, util-linux, python3, network-manager | networkmanager, bind9 | bind, dnsmasq, isc-dhcp-client | dhcpcd, iw, iptables, modemmanager  | Pre-Depends=kura-core-firewall-initialize-v1 
+agent references in the five packages: 0
+== install without the Agent
+kura-core installed 6.0.0+api2~git20261205025458.a04b2f5-1
+kura-networking installed 3.0.0~git20261205102111.729c661-297
+NOT-INSTALLED-CHECK dpkg-query: no packages found matching kura-management-agent
+NOT-INSTALLED-CHECK dpkg-query: no packages found matching kura-management-nm-observer
+audit rows: 0
+enabled enabled
+active
+https=404
+MainPID=12091 Result=success ExecMainStatus=0 ActiveState=active SubState=running
+Dec 06 23:16:05 yofc-gw-20 systemd[1]: /usr/lib/systemd/system/kura.service:41: PIDFile= references a path below legacy directory /var/run/, updating /var/run/kura.pid → /run/kura.pid; please update the unit file accordingly.
+Dec 06 23:16:06 yofc-gw-20 systemd[1]: /usr/lib/systemd/system/kura.service:41: PIDFile= references a path below legacy directory /var/run/, updating /var/run/kura.pid → /run/kura.pid; please update the unit file accordingly.
+Dec 06 23:16:06 yofc-gw-20 systemd[1]: /usr/lib/systemd/system/kura.service:41: PIDFile= references a path below legacy directory /var/run/, updating /var/run/kura.pid → /run/kura.pid; please update the unit file accordingly.
+Dec 06 23:16:06 yofc-gw-20 systemd[1]: /usr/lib/systemd/system/kura.service:41: PIDFile= references a path below legacy directory /var/run/, updating /var/run/kura.pid → /run/kura.pid; please update the unit file accordingly.
+Dec 06 23:16:06 yofc-gw-20 systemd[1]: /usr/lib/systemd/system/kura.service:41: PIDFile= references a path below legacy directory /var/run/, updating /var/run/kura.pid → /run/kura.pid; please update the unit file accordingly.
+Dec 06 23:16:14 yofc-gw-20 systemd[1]: /usr/lib/systemd/system/kura.service:41: PIDFile= references a path below legacy directory /var/run/, updating /var/run/kura.pid → /run/kura.pid; please update the unit file accordingly.
+Dec 06 23:16:14 yofc-gw-20 systemd[1]: /usr/lib/systemd/system/kura.service:41: PIDFile= references a path below legacy directory /var/run/, updating /var/run/kura.pid → /run/kura.pid; please update the unit file accordingly.
+Dec 06 23:16:15 yofc-gw-20 systemd[1]: /usr/lib/systemd/system/kura.service:41: PIDFile= references a path below legacy directory /var/run/, updating /var/run/kura.pid → /run/kura.pid; please update the unit file accordingly.
+Dec 06 23:16:25 yofc-gw-20 systemd[1]: /usr/lib/systemd/system/kura.service:41: PIDFile= references a path below legacy directory /var/run/, updating /var/run/kura.pid → /run/kura.pid; please update the unit file accordingly.
+Dec 06 23:16:25 yofc-gw-20 systemd[1]: /usr/lib/systemd/system/kura.service:41: PIDFile= references a path below legacy directory /var/run/, updating /var/run/kura.pid → /run/kura.pid; please update the unit file accordingly.
+Dec 06 23:16:26 yofc-gw-20 systemd[1]: /usr/lib/systemd/system/kura.service:41: PIDFile= references a path below legacy directory /var/run/, updating /var/run/kura.pid → /run/kura.pid; please update the unit file accordingly.
+Dec 06 23:16:26 yofc-gw-20 systemd[1]: Starting kura.service - Kura...
+Dec 06 23:16:26 yofc-gw-20 python3[11789]: Kura su PAM policy check-installed accepted.
+Dec 06 23:16:27 yofc-gw-20 systemd[1]: Started kura.service - Kura.
+snapshot_0.xml

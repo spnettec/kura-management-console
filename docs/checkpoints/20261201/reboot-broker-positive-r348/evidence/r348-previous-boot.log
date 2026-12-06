@@ -1,0 +1,45 @@
+== previous boot id: 1 lines; list-boots
+IDX BOOT ID                          FIRST ENTRY                 LAST ENTRY
+ -2 1fca8aec43b045c9b16588e3c2582d4a Sun 2026-12-06 23:13:22 CST Sun 2026-12-06 23:23:37 CST
+ -1 02fb9bca79c44d8d85f5d8105c83aaf5 Sun 2026-12-06 23:23:37 CST Sun 2026-12-06 23:39:34 CST
+  0 ffb7e54585d04e3da835bf5aeca1090d Sun 2026-12-06 23:39:37 CST Sun 2026-12-06 23:40:17 CST
+== Kura log around the request
+145:2026-12-06T23:16:31,326 [ConfigurationListener Event Queue] INFO  o.e.k.l.w.WatchdogServiceImpl - Watchdog configuration unchanged. Skipping update
+314:2026-12-06T23:18:25,824 [qtp1955878627-185] INFO  o.e.k.c.c.ConfigurationServiceImpl - Updating Configuration of ConfigurableComponent org.eclipse.kura.watchdog.WatchdogService ... Done.
+315:2026-12-06T23:18:25,825 [WatchdogServiceImpl] ERROR o.e.k.l.w.WatchdogServiceImpl - Watchdog device '/dev/watchdog' does not exist
+316:2026-12-06T23:18:25,825 [WatchdogServiceImpl] ERROR o.e.k.l.w.WatchdogServiceImpl - Watchdog device is unavailable and fail on unavailable device property is enabled. Checking for device recovery for 300000 ms
+317:2026-12-06T23:23:25,915 [WatchdogServiceImpl] ERROR o.e.k.l.w.WatchdogServiceImpl - Watchdog device is still unavailable after the grace period. Requesting reboot
+318:2026-12-06T23:23:25,923 [WatchdogServiceImpl] INFO  o.e.k.l.w.RebootCauseFileWriter - Writing reboot cause file...
+319:2026-12-06T23:23:25,927 [WatchdogServiceImpl] INFO  o.e.k.l.w.RebootCauseFileWriter - Writing reboot cause file...done
+876:2026-12-06T23:40:05,124 [qtp829355686-184] INFO  o.e.k.c.c.ConfigurationServiceImpl - Updating Configuration of ConfigurableComponent org.eclipse.kura.watchdog.WatchdogService ... Done.
+877:2026-12-06T23:40:05,125 [ConfigurationListener Event Queue] INFO  o.e.k.l.w.WatchdogServiceImpl - Watchdog configuration unchanged. Skipping update
+== broker journal, previous boot
+Dec 06 23:23:37.767881 yofc-gw-20 systemd[1]: Starting kura-reboot-broker.socket - YOFC Kura typed host reboot socket...
+Dec 06 23:23:37.770095 yofc-gw-20 systemd[1]: Listening on kura-reboot-broker.socket - YOFC Kura typed host reboot socket.
+Dec 06 23:39:34.225768 yofc-gw-20 systemd[1]: kura-reboot-broker.socket: Deactivated successfully.
+Dec 06 23:39:34.225840 yofc-gw-20 systemd[1]: Closed kura-reboot-broker.socket - YOFC Kura typed host reboot socket.
+== last lines of the previous boot (system shutdown)
+Dec 06 23:39:34.232281 yofc-gw-20 systemd[1]: Reached target umount.target - Unmount All Filesystems.
+Dec 06 23:39:34.232578 yofc-gw-20 systemd[1]: Reached target shutdown.target - System Shutdown.
+Dec 06 23:39:34.232594 yofc-gw-20 systemd[1]: Reached target final.target - Late Shutdown Services.
+Dec 06 23:39:34.232710 yofc-gw-20 systemd[1]: Reached target poweroff.target - System Power Off.
+== previous boot: the reboot target
+== new boot: guard and Kura start
+Dec 06 23:39:37.668870 yofc-gw-20 systemd[1]: Starting r348-guard.service - R348 snapshot guard (experiment fixture)...
+Dec 06 23:39:37.674064 yofc-gw-20 r348-guard.sh[156]: guard: copied snapshot_1796570292529.xml -> snapshot_1796571577672.xml
+Dec 06 23:39:37.674311 yofc-gw-20 systemd[1]: r348-guard.service: Deactivated successfully.
+Dec 06 23:39:37.674423 yofc-gw-20 systemd[1]: Finished r348-guard.service - R348 snapshot guard (experiment fixture).
+Dec 06 23:39:38.832149 yofc-gw-20 systemd[1]: Started kura.service - Kura.
+== reboot cause file
+1796570605922$
+Watchdog device '/dev/watchdog' does not exist$
+== snapshots
+total 200
+drwx------ 1 kurad kurad   236 2026-12-06 23:40:05.389051767 +0800 .
+drwx------ 1 kurad kurad    78 2026-12-06 23:16:14.807074098 +0800 ..
+-rw------- 1 kurad kurad 23712 2026-12-06 23:16:03.249890378 +0800 snapshot_0.xml
+-rw------- 1 kurad kurad 42572 2026-12-06 23:18:12.554235653 +0800 snapshot_1796570292529.xml
+-rw------- 1 kurad kurad 42572 2026-12-06 23:23:37.747710211 +0800 snapshot_1796570617748.xml
+-rw------- 1 kurad kurad 42572 2026-12-06 23:39:37.672263215 +0800 snapshot_1796571577672.xml
+-rw------- 1 kurad kurad 42572 2026-12-06 23:40:05.385051707 +0800 snapshot_1796571605363.xml
+== uptime of the guest kernel now: 718915.88s

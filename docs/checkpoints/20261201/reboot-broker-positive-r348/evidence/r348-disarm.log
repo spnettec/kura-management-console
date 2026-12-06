@@ -1,0 +1,58 @@
+LISTEN 0      50                 *:443             *:*    users:(("java",pid=1119,fd=145))
+gwt	404
+password-login	200
+xsrf	200
+get-off	200
+{'enabled': False, 'failOnUnavailableDevice': False, 'watchdogDevice': '/dev/watchdog', 'watchdogMode': 'direct'}
+LISTEN 0      50                 *:443             *:*    users:(("java",pid=1119,fd=145))
+gwt	404
+password-login	200
+xsrf	200
+put-disarm	200
+get-disarm	200
+after disarm: {'enabled': False, 'failOnUnavailableDevice': False}
+snapshot request status: get-snapshot	200
+snapshot _write 200
+{"id":1796571605363}
+guard flag removed, guard unit disabled
+[disarmed] boot=ffb7e545-85d0-4e3d-a835-bf5aeca1090d kura=active https=404 uptime=718901.90s
+watchdog device: ls: cannot access '/dev/watchdog': No such file or directory
+broker units: ActiveState=active SubState=listening  ActiveState=inactive SubState=dead
+broker unit identity: CapabilityBoundingSet= AmbientCapabilities= User=root NoNewPrivileges=no
+broker caps: 
+Main pid=1119 CapEff=0000000000000400 CapBnd=0000000000000400 NoNewPrivs=1
+broker state dir:
+drwx------ root:root 44 /var/lib/kura-reboot-broker/operations/fef591a5-aab3-4ac7-99c8-e8aa11532ec8
+drwx------ root:root 72 /var/lib/kura-reboot-broker/operations
+drwx------ root:root 76 /var/lib/kura-reboot-broker
+-rw------- root:root 0 /var/lib/kura-reboot-broker/admission.lock
+-rw------- root:root 262 /var/lib/kura-reboot-broker/operations/fef591a5-aab3-4ac7-99c8-e8aa11532ec8/intent.json
+-rw------- root:root 292 /var/lib/kura-reboot-broker/operations/fef591a5-aab3-4ac7-99c8-e8aa11532ec8/result.json
+-rw------- root:root 95 /var/lib/kura-reboot-broker/namespace.json
+reboot cause file: 1796570605922
+Watchdog device '/dev/watchdog' does not exist
+loaded snapshot: from: 1796571577672
+Kura log (watchdog/reboot):
+2026-12-06T23:23:42,609 [ConfigurationListener Event Queue] WARN  o.e.k.c.c.ConfigurationServiceImpl - non factory instance (service.pid): org.eclipse.kura.watchdog.WatchdogService is created before OCD registed
+2026-12-06T23:39:42,456 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - pid:org.eclipse.kura.watchdog.WatchdogService,servicePid:org.eclipse.kura.watchdog.Watchdog
+2026-12-06T23:39:42,456 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - org.eclipse.kura.watchdog.WatchdogService....Done
+2026-12-06T23:39:42,458 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.watchdog.WatchdogService ...
+2026-12-06T23:39:42,458 [ConfigurationListener Event Queue] WARN  o.e.k.c.c.ConfigurationServiceImpl - non factory instance (service.pid): org.eclipse.kura.watchdog.WatchdogService is created before OCD registed
+2026-12-06T23:40:05,019 [qtp829355686-184] INFO  o.e.k.c.c.ConfigurationServiceImpl - Merging configuration for pid: org.eclipse.kura.watchdog.WatchdogService
+2026-12-06T23:40:05,124 [qtp829355686-184] INFO  o.e.k.c.c.ConfigurationServiceImpl - Updating Configuration of ConfigurableComponent org.eclipse.kura.watchdog.WatchdogService ... Done.
+2026-12-06T23:40:05,125 [ConfigurationListener Event Queue] INFO  o.e.k.l.w.WatchdogServiceImpl - Watchdog configuration unchanged. Skipping update
+journal (broker):
+Dec 06 23:39:37 yofc-gw-20 systemd[1]: Starting r348-guard.service - R348 snapshot guard (experiment fixture)...
+Dec 06 23:39:37 yofc-gw-20 r348-guard.sh[156]: guard: copied snapshot_1796570292529.xml -> snapshot_1796571577672.xml
+Dec 06 23:39:37 yofc-gw-20 systemd[1]: r348-guard.service: Deactivated successfully.
+Dec 06 23:39:37 yofc-gw-20 systemd[1]: Finished r348-guard.service - R348 snapshot guard (experiment fixture).
+Dec 06 23:39:37 yofc-gw-20 systemd[1]: Starting kura-reboot-broker.socket - YOFC Kura typed host reboot socket...
+Dec 06 23:39:37 yofc-gw-20 systemd[1]: Listening on kura-reboot-broker.socket - YOFC Kura typed host reboot socket.
+broker records:
+namespace.json {"namespace":"51c645ae-207d-4655-ac82-99e9c222bd63","purpose":"kura-host-reboot-v1","schema":1}
+
+operations/fef591a5-aab3-4ac7-99c8-e8aa11532ec8/intent.json {"action":"reboot","bootId":"1fca8aec-43b0-45c9-b165-88e3c2582d4a","cohortSha256":"6cf38dd84de466d571fd33fa9f3241fff2c899b454c76c8ccf61610b58b20c5c","namespace":"51c645ae-207d-4655-ac82-99e9c222bd63","requestId":"fef591a5-aab3-4ac7-99c8-e8aa11532ec8","schema":1}
+
+operations/fef591a5-aab3-4ac7-99c8-e8aa11532ec8/result.json {"bootId":"1fca8aec-43b0-45c9-b165-88e3c2582d4a","namespace":"51c645ae-207d-4655-ac82-99e9c222bd63","reason":"MANAGER_ACCEPTED","requestId":"fef591a5-aab3-4ac7-99c8-e8aa11532ec8","requestSha256":"9995eb4d8154cfad589f93718c94c5dba592fb541201a3618c47cbd3f5d11736","schema":1,"state":"ACCEPTED"}
+
+snapshots: 5 newest=snapshot_1796571605363.xml

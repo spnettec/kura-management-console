@@ -1,3 +1,11 @@
+## 2026-12-06 R348 #3 reboot broker 正向核证通过；用户两项决定登记
+
+- **决定**（用户，同日）：reboot service 正向核证**要做**——本轮已做；跨平台部署回执按建议计——**“Ubuntu 单机独立安装（R346）+ Debian 四网关（R24/R294/R37）”**，不要求在 Ubuntu 上重做完整部署。
+- **正向**：读源码发现 Main 内的第二个调用方 `WatchdogService`（设备不可用且 `failOnUnavailableDevice=true`，5 分钟宽限后经同一个 `RebootBrokerClient` 请求重启），不需要云命令夹具。OrbStack 上只装发行标签 Core `a04b2f5` + Networking `729c661`、不装 Agent：经正式 REST 武装看门狗 → 宽限期满 `Requesting reboot` → broker 服务启动、对端校验通过 → logind `The system will reboot now!` → **来宾以新 boot id 起来** → 耐久回执 `state: ACCEPTED`、`reason: MANAGER_ACCEPTED`，重启原因文件已写；防循环守护让新 boot 里的看门狗保持关闭，全程只有 1 次请求；之后经 REST 关回。[R348](../20261201/reboot-broker-positive-r348/README.md)
+- 更正 R331：正向调用方不止云命令一处。回执 `ACCEPTED` 的含义是“系统管理器已接受重启作业”，重启完成由 boot id 变化证明。
+- 环境事项：来宾自己重启后 OrbStack 的管理代理没有回来，手动 `orbctl stop/start` 才重新连上（宿主侧时间线在证据里）；不是产品行为。`yofc-gw-20` 用后删除。
+- #3 剩余：modem（厂商限制）、新服务跨 Linux boot 核证（R224 登记项）、组合矩阵范围（见 R347）。完整 **6/12**。
+
 ## 2026-12-06 R347 剩余六项的本版范围提案（只读分诊，待核定）
 
 - 目的：#1、#3、#4、#7、#8、#9 的审计行末尾都是开放式条件，不先定范围无法判断还差什么。按现有证据把每个父项的缺口分成可补证、需定范围、外部延期、保留的历史缺口四类，并逐条给出**建议的本版范围**。[R347](../20261201/remaining-parents-scope-r347.md)

@@ -1,0 +1,46 @@
+LISTEN 0      50                 *:443             *:*    users:(("java",pid=12091,fd=143))
+gwt	404
+password-login	200
+xsrf	200
+get-read	200
+{'enabled': True, 'failOnUnavailableDevice': True, 'watchdogDevice': '/dev/watchdog', 'watchdogMode': 'direct'}
+static
+watchdog in the pre-experiment snapshot: {'pingInterval': ['10000'], 'rebootCauseFilePath': ['/opt/eclipse/kura/data/kura-reboot-cause'], 'watchdogDevice': ['/dev/watchdog'], 'failOnUnavailableDevice': ['false'], 'watchdogMode': ['direct'], 'enabled': ['false'], 'kura.service.pid': ['org.eclipse.kura.watchdog.WatchdogService'], 'service.pid': ['org.eclipse.kura.watchdog.WatchdogService']}
+-rw-r--r-- 1 root root    60 Dec  6 23:18 guard.flag
+-rw------- 1 root root 42572 Dec  6 23:18 pre-experiment.xml
+static
+[armed] boot=1fca8aec-43b0-45c9-b165-88e3c2582d4a kura=active https=404 uptime=717602.08s
+watchdog device: ls: cannot access '/dev/watchdog': No such file or directory
+broker units: ActiveState=active SubState=listening  ActiveState=inactive SubState=dead
+broker unit identity: CapabilityBoundingSet= AmbientCapabilities= User=root NoNewPrivileges=no
+broker caps: 
+Main pid=12091 CapEff=0000000000000400 CapBnd=0000000000000400 NoNewPrivs=1
+broker state dir:
+drwx------ root:root 0 /var/lib/kura-reboot-broker/operations
+drwx------ root:root 76 /var/lib/kura-reboot-broker
+-rw------- root:root 0 /var/lib/kura-reboot-broker/admission.lock
+-rw------- root:root 95 /var/lib/kura-reboot-broker/namespace.json
+reboot cause file: cat: /opt/eclipse/kura/data/kura-reboot-cause: No such file or directory
+loaded snapshot: from: 0
+Kura log (watchdog/reboot):
+2026-12-06T23:16:30,739 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - pid:org.eclipse.kura.watchdog.WatchdogService,servicePid:org.eclipse.kura.watchdog.Watchdog
+2026-12-06T23:16:30,739 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - org.eclipse.kura.watchdog.WatchdogService....Done
+2026-12-06T23:16:30,874 [Start Level: Equinox Container: 39ba8920-4ac5-461e-9a15-0c9fc3c54163] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.watchdog.WatchdogService ...
+2026-12-06T23:16:30,874 [Start Level: Equinox Container: 39ba8920-4ac5-461e-9a15-0c9fc3c54163] WARN  o.e.k.c.c.ConfigurationServiceImpl - non factory instance (service.pid): org.eclipse.kura.watchdog.WatchdogService is created bef
+2026-12-06T23:16:30,875 [Start Level: Equinox Container: 39ba8920-4ac5-461e-9a15-0c9fc3c54163] INFO  o.e.k.c.c.ConfigurationServiceImpl - Merging configuration for pid: org.eclipse.kura.watchdog.WatchdogService
+2026-12-06T23:16:30,877 [Start Level: Equinox Container: 39ba8920-4ac5-461e-9a15-0c9fc3c54163] INFO  o.e.k.c.c.ConfigurationServiceImpl - Seeding updated configuration for pid: org.eclipse.kura.watchdog.WatchdogService
+2026-12-06T23:16:31,326 [ConfigurationListener Event Queue] INFO  o.e.k.l.w.WatchdogServiceImpl - Watchdog configuration unchanged. Skipping update
+journal (broker):
+Dec 06 23:16:06 yofc-gw-20 systemd[1]: Starting kura-reboot-broker.socket - YOFC Kura typed host reboot socket...
+Dec 06 23:16:06 yofc-gw-20 systemd[1]: Listening on kura-reboot-broker.socket - YOFC Kura typed host reboot socket.
+broker records:
+namespace.json {"namespace":"51c645ae-207d-4655-ac82-99e9c222bd63","purpose":"kura-host-reboot-v1","schema":1}
+
+snapshots: 2 newest=snapshot_1796570292529.xml
+LISTEN 0      50                 *:443             *:*    users:(("java",pid=12091,fd=143))
+gwt	404
+password-login	200
+xsrf	200
+put-watchdog	200
+get-watchdog	200
+armed-at 2026-12-06T15:18:25Z

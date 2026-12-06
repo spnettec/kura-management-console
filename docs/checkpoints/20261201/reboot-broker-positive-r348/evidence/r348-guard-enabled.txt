@@ -1,0 +1,8 @@
+enabled
+lrwxrwxrwx 1 root root   38 Dec  6 23:18 r348-guard.service -> /etc/systemd/system/r348-guard.service
+1
+2026-12-06T23:18:25,819 [qtp1955878627-185] INFO  o.e.k.c.c.ConfigurationServiceImpl - Merging configuration for pid: org.eclipse.kura.watchdog.WatchdogService
+2026-12-06T23:18:25,824 [qtp1955878627-185] INFO  o.e.k.c.c.ConfigurationServiceImpl - Updating Configuration of ConfigurableComponent org.eclipse.kura.watchdog.WatchdogService ... Done.
+2026-12-06T23:18:25,825 [WatchdogServiceImpl] ERROR o.e.k.l.w.WatchdogServiceImpl - Watchdog device '/dev/watchdog' does not exist
+2026-12-06T23:18:25,825 [WatchdogServiceImpl] ERROR o.e.k.l.w.WatchdogServiceImpl - Watchdog device is unavailable and fail on unavailable device property is enabled. Checking for device recovery for 300000 ms
+15:18:38

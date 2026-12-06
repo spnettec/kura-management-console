@@ -1,0 +1,13 @@
+cat > /etc/systemd/system/r348-guard.service <<'UNIT'
+[Unit]
+Description=R348 snapshot guard (experiment fixture)
+DefaultDependencies=no
+After=local-fs.target
+Before=kura.service
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/r348-guard.sh
+[Install]
+WantedBy=multi-user.target
+UNIT
+systemctl daemon-reload; systemctl enable r348-guard.service >/dev/null 2>&1; systemctl is-enabled r348-guard.service
