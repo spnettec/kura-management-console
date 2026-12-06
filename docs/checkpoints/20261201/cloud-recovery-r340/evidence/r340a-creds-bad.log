@@ -1,0 +1,10 @@
+login	200
+xsrf	200
+configure	200
+disconnect	200
+connect	500
+connect -> 500 {"message":"\"Connection failed. Error connecting. Please review your configuration.\""}
+connected	200
+instances	200
+isConnected {"connected":false}
+{"cloudEndpointInstances":[{"cloudConnectionFactoryPid":"org.eclipse.kura.cloudconnection.raw.mqtt.cloud.RawMqttCloudEndpoint","cloudEndpointPid":"r340-raw","state":"DISCONNECTED","cloudEndpointType":"CLOUD_CONNECTION_MANAGER"},{"cloudConnectionFactoryPid":"org.eclipse.kura.cloud.CloudService","cloudEndpointPid":"org.eclipse.kura.cloud.CloudService","state":"DISCONNECTED","cloudEndpointType":"CLOU
