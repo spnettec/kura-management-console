@@ -1,0 +1,14 @@
+7 original records unchanged
+Running as unit: r323-registry-lock.service; invocation ID: a7b34adb53704b659046cd547a8a2782
+(Reading database ... 11652 files and directories currently installed.)
+Removing kura-camel (1.0.0+api2~git20261204225252.9ec44ad-278) ...
+Kura camel registry removal failed.
+dpkg: error processing package kura-camel (--purge):
+ installed kura-camel package post-removal script subprocess returned error exit status 1
+Processing triggers for kura-core (6.0.0+api2~git20261205025458.a04b2f5-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Errors were encountered while processing:
+ kura-camel
+installed-direct-purge-held-lock=1 status=purge ok half-installed
+interruption=postrm-registry-lock-timeout

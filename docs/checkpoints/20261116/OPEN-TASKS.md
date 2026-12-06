@@ -1,3 +1,9 @@
+## 2026-12-06 R323 六个 sibling 包的已装态 purge 中断、同 Root 冷续接与保留重装通过
+
+- 父项 #3/#12。R270/R271/R278–R281 登记“未做 dpkg 中断注入”的六个包（Triton、yofc-runtime、Camel、OPC UA、Cloud、Container）在同一台 Debian 13 ARM64 容器（本版发行集六组件 + 各自正式 sibling 包）上依次各做一轮：停 Kura → 独占 sibling 登记锁后只派发一次 `dpkg --purge` → 文件已移除、postrm 等锁超时返回 1（`purge ok half-installed`，登记表与 7 份原件不变，Agent READY）→ 正常 poweroff 后启动同一容器（Root inode/machine-id 不变，半安装态原样）→ `dpkg --purge` 续接退出 0 → 原包 `dpkg -i` 退出 0、载荷逐一相同、合法 Main。**六轮全部通过。**[R323](../20261201/sibling-purge-interrupt-r323/README.md)
+- 如实记录：OPC UA 那轮冷启后 `/` 的设备号由 `1048759` 变 `1048761`（inode 与 machine-id 不变，R241 现象），其后两轮恢复；重装把 sibling 追加到登记表末尾（条目集合不变、顺序重排），顺序影响未评估。
+- 未做：这些包的安装中断（unpacked/half-configured）与换版。容器停机，R21 常驻，完整 **5/12**。
+
 ## 2026-12-06 R322 R315 结论修正：设备晚于 Kura 出现后评审约 2 分钟内自行恢复，不需要重启 Kura
 
 - 在 R315 的同一台复现机 `yofc-gw-2-r314` 上受控复现：开机无 y289 设备 → `UNSUPPORTED: NM bus source unavailable`；relink 后 `INTERNAL` ×8（约 80 s）→ 瞬态 `CONFLICT` → **relink 后 104 s 通过，Kura 全程未重启**（R315 只观察了约 50 s）。另一个 boot 中 relink 紧跟开机，relink 后 4 s 即通过。relink 后重启 Agent 不改变 `INTERNAL`，恢复取决于 Kura 侧配置执行收敛（`NMConfigurationEnforcementHandler` Roll-back 与各接口 `Settings iface` 重处理）。[R322](../20261201/nm-r315-settle-r322/README.md)

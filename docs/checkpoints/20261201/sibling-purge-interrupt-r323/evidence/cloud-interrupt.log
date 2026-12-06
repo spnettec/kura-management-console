@@ -1,0 +1,14 @@
+7 original records unchanged
+Running as unit: r323-registry-lock.service; invocation ID: ccb021f37b54424aae32d8c331d0b872
+(Reading database ... 11652 files and directories currently installed.)
+Removing kura-cloud (3.0.0+api2~git20261204232134.6344527-280) ...
+Kura cloud registry removal failed.
+dpkg: error processing package kura-cloud (--purge):
+ installed kura-cloud package post-removal script subprocess returned error exit status 1
+Processing triggers for kura-core (6.0.0+api2~git20261205025458.a04b2f5-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Errors were encountered while processing:
+ kura-cloud
+installed-direct-purge-held-lock=1 status=purge ok half-installed
+interruption=postrm-registry-lock-timeout

@@ -1,0 +1,17 @@
+7 original records unchanged
+Running as unit: r323-registry-lock.service; invocation ID: 18a81dc7c35f4d5c9c510ed032924e15
+(Reading database ... 11652 files and directories currently installed.)
+Removing kura-triton (2.0.0~git20261204142426.7642e95-271) ...
+Kura triton registry removal failed.
+dpkg: error processing package kura-triton (--purge):
+ installed kura-triton package post-removal script subprocess returned error exit status 1
+Processing triggers for kura-core (6.0.0+api2~git20261205025458.a04b2f5-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Errors were encountered while processing:
+ kura-triton
+installed-direct-purge-held-lock=1 status=purge ok half-installed
+interruption=postrm-registry-lock-timeout
+status=purge ok half-installed
+7 original records unchanged
+/srv/yofc-r323/purge-guest.sh: line 48: Status: unbound variable

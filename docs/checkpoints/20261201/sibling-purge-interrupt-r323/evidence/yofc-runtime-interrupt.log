@@ -1,0 +1,14 @@
+7 original records unchanged
+Running as unit: r323-registry-lock.service; invocation ID: 916d192730904848abc442626b01def2
+(Reading database ... 11652 files and directories currently installed.)
+Removing kura-yofc-runtime (1.0.0~git20261204141751.b48f7ea-270) ...
+Kura yofc-runtime registry removal failed.
+dpkg: error processing package kura-yofc-runtime (--purge):
+ installed kura-yofc-runtime package post-removal script subprocess returned error exit status 1
+Processing triggers for kura-core (6.0.0+api2~git20261205025458.a04b2f5-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Errors were encountered while processing:
+ kura-yofc-runtime
+installed-direct-purge-held-lock=1 status=purge ok half-installed
+interruption=postrm-registry-lock-timeout
