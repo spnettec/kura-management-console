@@ -1,0 +1,13 @@
+--- the refusal, from the recorded apt log:
+Deployment Main maintenance: the installed Main must be inactive before changing Deployment code
+ new kura-deployment package pre-installation script subprocess returned error exit status 1
+dpkg-configure-three=0
+Installing Kura Deployment addon...
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-filemove.socket' -> '/usr/lib/systemd/system/kura-filemove.socket'.
+Kura Deployment addon installation completed.
+Processing triggers for kura-core (6.0.0+api2~git20261205025458.a04b2f5-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+apt-install-deployment-with-main-inactive=0
+registry: management-ui,networking,wires,deployment
+MainPID=67830 ActiveState=active

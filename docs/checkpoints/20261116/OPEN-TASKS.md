@@ -1,3 +1,13 @@
+## 2026-12-07 R360 发行集上 Core 的 remove → 冷启 → purge → 冷启 → 重装通过
+
+- **做法**：按 Core 自带脚本规定的顺序——先移除四个依赖包，`dpkg --remove kura-core` 到 config-files，冷启，`dpkg --purge kura-core`，再冷启，重装同一份发行 Core，再联合重装依赖包。这是 #3 里最后一格只有标签前文字记录的证据（原件已不在本机，见 R358）。[R360](../20261201/core-purge-r360/README.md)
+- **结果**：每一步退出 0，状态与脚本设计逐项相符——`remove` 时用户数据（含快照）封存到 `/var/lib/kura-retained`、维护围栏立起、Core 的服务单元撤掉；`purge` 清除封存数据、围栏不动、**加密钥逐字节不变**；重装的 `postinst` 结算围栏，Kura 以原加密钥启动为合法 Main。
+- **Agent**：全程 `APPLIED`；Core 不在时就绪状态 `REFUSED`，重装后**自动**回到 `READY`，不需要重新授权。
+- **purge 的语义**：用户数据与控制台身份全部清除（`admin/admin` 重新可登并要求改密），AES 凭据保留。
+- **两条产品规则各生效一次**：移除 sibling 包会停掉 Kura 且不自动重启；改 Deployment 代码要求 Main 停止（预装脚本拒绝了我第一次的联合重装）。都不是缺陷；2 条非 0 退出码由此而来，已按产品规定的做法重做取代。
+- **未做**：`remove` 后不 purge 直接重装（封存回填）；Core 的安装中断、unpacked、purge 中断；发布代/暂存恢复输入那条 purge 路径（标签前原件不在本机）。
+- 容器用后删除，其余环境不变。**#3 的包级矩阵里，“只有标签前证据”的格子已经清零**；剩下的是上面“未做”的几项与外部延期。完整 **6/12**。
+
 ## 2026-12-07 R359 发行 Core 自带的两个 H2 工厂在发行集上实证通过；三条观察待你判断
 
 - **做法**：发行集容器，经产品 REST 各建一个实例——`H2DbService` 的 `r359-mem`（`jdbc:h2:mem:r359`）和 `H2DbServer` 的 `r359-server`（默认 TCP，`-tcpPort 9123 -tcpAllowOthers -ifExists`）。两条独立路径验证：进程内由一个测试 bundle 取 `r359-mem` 的 `H2DbService` 建表写入；进程外用发行 Core 自带的 `h2-2.3.232.jar` 跑 H2 Shell 经 TCP 连同一个库。[R359](../20261201/h2-factories-r359/README.md)

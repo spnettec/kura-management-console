@@ -1,0 +1,21 @@
+D-Bus id changed across the cold boot
+Root 44:14015657 (inode must match)
+kura-core config-files 6.0.0+api2~git20261205025458.a04b2f5-1
+kura-deployment config-files 2.0.0+api2~git20261203142658.a893fa5-1
+kura-management-agent installed 0.1.0~r289.017f799-1
+kura-management-ui config-files 3.0.0+api2~git20261203075433.e03c807-1
+kura-networking config-files 3.0.0~git20261205102111.729c661-297
+kura-wires config-files 3.0.0+api2~git20261202191014.36b6aff-1
+kura.service: unit-file= load=not-found active=inactive mainpid=0
+encryption key: dbe8ac4225c4d87d…
+retained: present; entries: addon-data,console,data,encryption,framework,log,packages,removal-home.json,systemd,user
+retained record: {'operation': 'aa9042f0-eb0d-4b69-96a4-b5bd2b799972', 'name': 'kura_6.0.0-SNAPSHOT_linux', 'holder': '.kura-removed-packages-lplbcrrh'}
+retained trees: 132K; snapshots in retained: snapshot_0.xml
+fence: {'id': 'aa9042f0-eb0d-4b69-96a4-b5bd2b799972', 'state': 'MAINTENANCE', 'firstAction': 'remove'}
+/opt/eclipse: .kura-ownership.lock,.kura-removed-packages-lplbcrrh,kura-deployment-files,kura-deployment-main-gate,kura-filemove-approvals,kura-filemove-socket,kura-filemove-source-receipts,kura-filemove-state
+baseline file: /etc/kura/credentials/kura_encryption_key: OK
+baseline file: sha256sum: /opt/eclipse/kura/user/snapshots/snapshot_0.xml: No such file or directory
+baseline file: /opt/eclipse/kura/user/snapshots/snapshot_0.xml: FAILED open or read
+baseline file: sha256sum: WARNING: 1 listed file could not be read
+activating active
+Agent status: {'state': 'APPLIED', 'currentReadiness': 'REFUSED'}

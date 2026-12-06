@@ -1,0 +1,19 @@
+Purging configuration files for kura-core (6.0.0+api2~git20261205025458.a04b2f5-1) ...
+dpkg: warning: while removing kura-core, directory '/etc/kura' not empty so not removed
+dpkg-purge-core=0
+kura-core	
+the encryption key is byte-identical to the baseline
+kura-core not-installed 
+kura-deployment config-files 2.0.0+api2~git20261203142658.a893fa5-1
+kura-management-agent installed 0.1.0~r289.017f799-1
+kura-management-ui config-files 3.0.0+api2~git20261203075433.e03c807-1
+kura-networking config-files 3.0.0~git20261205102111.729c661-297
+kura-wires config-files 3.0.0+api2~git20261202191014.36b6aff-1
+kura.service: unit-file= load=not-found active=inactive mainpid=0
+encryption key: dbe8ac4225c4d87d…
+retained: absent
+fence: {'id': 'aa9042f0-eb0d-4b69-96a4-b5bd2b799972', 'state': 'MAINTENANCE', 'firstAction': 'remove'}
+/opt/eclipse: .kura-ownership.lock,kura-deployment-files,kura-deployment-main-gate,kura-filemove-approvals,kura-filemove-socket,kura-filemove-source-receipts,kura-filemove-state
+snapshot files anywhere under /var/lib or /opt: 
+activating active
+Agent status: {'state': 'APPLIED', 'currentReadiness': 'REFUSED'}
