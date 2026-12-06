@@ -1,0 +1,25 @@
+{"binding": {"bootId": "d6d044a2-99e5-4d56-9adf-8ae9616799ba", "confirmed": {"models": {"ipv4": "283b337e072f4dcdb972b95143bae8d58934b0b0db7dae3cc478c771f2e68138", "ipv6": "d68498306a972f2b0b594b6214158455ec35842d7165cfaef218f6e7434d4476"}, "rootScope": "198da3a6efe0893e9ceb1a45dbccc3acc84317947487853c06a55bf08f1b5fde"}, "helperSha256": "cecdac92a77eb81bce62b0fb5eb7b1a92e154718f62bb3d8a71fd073ee4a9ad8", "inputs": [null, null], "namespace": [5, 4026532394], "nativeReader": ["/usr/libexec/kura-firewall-publish/worker", [44, 22251, 33261, 0, 0, 1, 1650936, 318211200000000000, 1796552896634683913], "497364658bd21e9c4c0994e3ca4f4e03f4331439d5890e9468ec549034d887a7"], "operations": [], "profile": "networking", "root": [44, 257], "standard": {"commands": [["/usr/sbin/iptables", ["/usr/sbin/xtables-nft-multi", [44, 18180, 33261, 0, 0, 1, 269504, 1732093433000000000, 1796552871156586880], "365be3
+
+total 24
+drwx------ 1 root root  386 Dec  6 18:38 .
+drwxr-xr-x 1 root root   56 Dec  6 18:28 ..
+-rw------- 1 root root 2652 Dec  6 18:36 152e4ef0-66d6-49e2-a444-f9ca182f4f09.json
+-rw------- 1 root root 1965 Dec  6 18:29 27f81370-4a3d-4f5e-9705-d61b9579ffff.json
+-rw------- 1 root root 1965 Dec  6 18:28 43b54a8a-7283-412b-8d75-6fd86f32f00b.json
+-rw------- 1 root root 1965 Dec  6 18:29 fd85beb3-96f6-45db-aba5-40a21523ede1.json
+-rw------- 1 root root 2270 Dec  6 18:38 pending.json
+-rw------- 1 root root 2290 Dec  6 18:38 .restore-ck3ihq1x
+● firewall.service                         loaded    failed   failed Firewall configuration
+● kura-management-nm-firewall-boot.service not-found inactive dead   kura-management-nm-firewall-boot.service
+Dec 06 18:41:31 yofc-gw-15 setpriv[1317]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 06 18:41:31 yofc-gw-15 systemd[1]: kura-firewall-publish@9-1025-999.service: Main process exited, code=exited, status=1/FAILURE
+Dec 06 18:41:31 yofc-gw-15 systemd[1]: kura-firewall-publish@9-1025-999.service: Failed with result 'exit-code'.
+Dec 06 18:41:31 yofc-gw-15 systemd[1]: Starting kura-firewall-publish@10-1025-999.service - Kura firewall publication for the paired Main (PID 1025/UID 999)...
+Dec 06 18:41:31 yofc-gw-15 systemd[1]: Started kura-firewall-publish@10-1025-999.service - Kura firewall publication for the paired Main (PID 1025/UID 999).
+Dec 06 18:41:31 yofc-gw-15 systemd[1]: Starting kura-firewall-publish@11-1025-999.service - Kura firewall publication for the paired Main (PID 1025/UID 999)...
+Dec 06 18:41:31 yofc-gw-15 systemd[1]: kura-firewall-publish@10-1025-999.service: Deactivated successfully.
+Dec 06 18:41:31 yofc-gw-15 systemd[1]: Started kura-firewall-publish@11-1025-999.service - Kura firewall publication for the paired Main (PID 1025/UID 999).
+Dec 06 18:41:31 yofc-gw-15 setpriv[1420]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 06 18:41:31 yofc-gw-15 setpriv[1412]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 06 18:41:31 yofc-gw-15 systemd[1]: kura-firewall-publish@11-1025-999.service: Main process exited, code=exited, status=1/FAILURE
+Dec 06 18:41:31 yofc-gw-15 systemd[1]: kura-firewall-publish@11-1025-999.service: Failed with result 'exit-code'.

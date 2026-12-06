@@ -1,0 +1,21 @@
+Dec 06 18:41:22 yofc-gw-15 systemd[1]: Starting firewall.service - Firewall configuration...
+Dec 06 18:41:22 yofc-gw-15 firewall[185]: Cannot restore site firewall rules: Pending firewall restore belongs to different inputs, Root, boot or namespace
+Dec 06 18:41:22 yofc-gw-15 systemd[1]: firewall.service: Main process exited, code=exited, status=1/FAILURE
+Dec 06 18:41:22 yofc-gw-15 systemd[1]: firewall.service: Failed with result 'exit-code'.
+Dec 06 18:41:22 yofc-gw-15 systemd[1]: Failed to start firewall.service - Firewall configuration.
+== restart firewall.service
+rc=1
+Job for firewall.service failed because the control process exited with error code.
+See "systemctl status firewall.service" and "journalctl -xeu firewall.service" for details.
+failed
+Dec 06 18:44:27 yofc-gw-15 systemd[1]: Starting firewall.service - Firewall configuration...
+Dec 06 18:44:27 yofc-gw-15 firewall[2559]: Cannot restore site firewall rules: Pending firewall restore belongs to different inputs, Root, boot or namespace
+Dec 06 18:44:27 yofc-gw-15 systemd[1]: firewall.service: Main process exited, code=exited, status=1/FAILURE
+Dec 06 18:44:27 yofc-gw-15 systemd[1]: firewall.service: Failed with result 'exit-code'.
+Dec 06 18:44:27 yofc-gw-15 systemd[1]: Failed to start firewall.service - Firewall configuration.
+-rw------- 1 root root 1965 Dec  6 18:28 43b54a8a-7283-412b-8d75-6fd86f32f00b.json
+-rw------- 1 root root 1965 Dec  6 18:29 fd85beb3-96f6-45db-aba5-40a21523ede1.json
+-rw------- 1 root root 2270 Dec  6 18:38 pending.json
+-rw------- 1 root root 2290 Dec  6 18:38 .restore-ck3ihq1x
+0
+0

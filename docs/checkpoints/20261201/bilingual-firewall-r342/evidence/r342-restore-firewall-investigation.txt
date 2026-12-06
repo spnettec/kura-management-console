@@ -1,0 +1,47 @@
+snapshot_1796553669084.xml
+snapshot_1796553528985.xml
+snapshot_1796553518102.xml
+snapshot_1796553504862.xml
+snapshot_1796553502698.xml
+snapshot_1796553669084.xml masq=0 5353=1 67=1
+snapshot_1796553528985.xml masq=0 5353=0 67=0
+snapshot_1796553518102.xml masq=0 5353=0 67=0
+snapshot_1796553504862.xml masq=0 5353=0 67=0
+2302:2026-12-06T18:41:30,559 [Start Level: Equinox Container: dd0850cf-800e-42db-92c4-19d841bf8caa] INFO  o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Activating FirewallConfigurationService...
+2310:2026-12-06T18:41:31,206 [Start Level: Equinox Container: dd0850cf-800e-42db-92c4-19d841bf8caa] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to apply firewall configuration
+2315:	at org.eclipse.kura.net.admin.AbstractFirewallConfigurationServiceImpl.updated(AbstractFirewallConfigurationServiceImpl.java:92)
+2316:	at org.eclipse.kura.net.admin.AbstractFirewallConfigurationServiceImpl.activate(AbstractFirewallConfigurationServiceImpl.java:71)
+2394:Caused by: java.io.EOFException: Incomplete firewall publication response
+2401:2026-12-06T18:41:31,207 [Start Level: Equinox Container: dd0850cf-800e-42db-92c4-19d841bf8caa] INFO  o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Activating FirewallConfigurationService... Done.
+2403:2026-12-06T18:41:31,207 [Start Level: Equinox Container: dd0850cf-800e-42db-92c4-19d841bf8caa] INFO  o.e.k.i.f.FloodingProtectionConfigurator - Updating firewall configuration...
+2404:2026-12-06T18:41:31,386 [Start Level: Equinox Container: dd0850cf-800e-42db-92c4-19d841bf8caa] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to set Firewall Flooding Protection Configuration
+2408:	at org.eclipse.kura.net.admin.AbstractFirewallConfigurationServiceImpl.addFloodingProtectionRules(AbstractFirewallConfigurationServiceImpl.java:365)
+2473:Caused by: java.io.EOFException: Incomplete firewall publication response
+2480:2026-12-06T18:41:31,557 [Start Level: Equinox Container: dd0850cf-800e-42db-92c4-19d841bf8caa] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to set Firewall Flooding Protection Configuration
+2484:	at org.eclipse.kura.net.admin.AbstractFirewallConfigurationServiceImpl.addFloodingProtectionRules(AbstractFirewallConfigurationServiceImpl.java:365)
+2549:Caused by: java.io.EOFException: Incomplete firewall publication response
+2556:2026-12-06T18:41:31,558 [Start Level: Equinox Container: dd0850cf-800e-42db-92c4-19d841bf8caa] INFO  o.e.k.i.f.FloodingProtectionConfigurator - Updating firewall configuration... Done.
+965:2026-12-06T18:36:13,933 [pool-8-thread-1] INFO  o.e.k.c.c.ConfigurationServiceImpl - Loading init configurations from: 1796553355066...
+1009:2026-12-06T18:36:24,580 [pool-8-thread-1] INFO  o.e.k.c.c.ConfigurationServiceImpl - Loading init configurations from: 1796553373953...
+1090:2026-12-06T18:38:29,355 [Start Level: Equinox Container: 34613df3-e8d7-4a92-ae94-587892994d96] INFO  o.e.k.c.c.ConfigurationServiceImpl - Loading init conf
+1778:2026-12-06T18:38:38,081 [pool-8-thread-1] INFO  o.e.k.c.c.ConfigurationServiceImpl - Loading init configurations from: 1796553504862...
+1824:2026-12-06T18:38:48,968 [pool-8-thread-1] INFO  o.e.k.c.c.ConfigurationServiceImpl - Loading init configurations from: 1796553518102...
+1898:2026-12-06T18:41:26,525 [Start Level: Equinox Container: dd0850cf-800e-42db-92c4-19d841bf8caa] INFO  o.e.k.c.c.ConfigurationServiceImpl - Loading init conf
+/var/lib/kura-legacy-firewall/:
+total 0
+drwxr-xr-x 1 root  root    56 Dec  6 18:28 .
+drwxr-xr-x 1 root  root   952 Dec  6 18:29 ..
+drwx------ 1 root  root   386 Dec  6 18:38 boot-restore
+drwx------ 1 root  root  3612 Dec  6 18:36 publication
+drwx------ 1 kurad kurad   70 Dec  6 18:41 rules
+
+/var/lib/kura-legacy-firewall/boot-restore:
+total 24
+drwx------ 1 root root  386 Dec  6 18:38 .
+drwxr-xr-x 1 root root   56 Dec  6 18:28 ..
+-rw------- 1 root root 2652 Dec  6 18:36 152e4ef0-66d6-49e2-a444-f9ca182f4f09.json
+-rw------- 1 root root 1965 Dec  6 18:29 27f81370-4a3d-4f5e-9705-d61b9579ffff.json
+-rw------- 1 root root 1965 Dec  6 18:28 43b54a8a-7283-412b-8d75-6fd86f32f00b.json
+-rw------- 1 root root 1965 Dec  6 18:29 fd85beb3-96f6-45db-aba5-40a21523ede1.json
+-rw------- 1 root root 2270 Dec  6 18:38 pending.json
+-rw------- 1 root root 2290 Dec  6 18:38 .restore-ck3ihq1x

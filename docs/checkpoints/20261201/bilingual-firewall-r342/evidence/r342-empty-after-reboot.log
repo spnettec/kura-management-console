@@ -1,0 +1,9 @@
+[after-empty-snapshot-boot] kura=active https=000 activated-y289=5 dhcp=inactive dns53=2 nat/open=0/0 snapshots=['snapshot_1796553316208.xml', 'snapshot_1796553355066.xml', 'snapshot_1796553373953.xml', 'snapshot_1796553384594.xml'] newest=snapshot_1796553384594.xml
+  HTTPS not answering: REST read-backs skipped (session.sh would wait)
+== 9443 recovery endpoint
+active
+1
+recovery https=200
+{"error":"UNAVAILABLE","schema":1}
+
+Dec 06 18:36:00 yofc-gw-15 systemd[1]: Started kura-key-recovery.service - Kura original-key HTTPS recovery and fixed-operation handoff.

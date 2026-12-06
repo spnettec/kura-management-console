@@ -1,3 +1,12 @@
+## 2026-12-06 R342 #4 双语回读通过；#6/#1 新发现：启动期防火墙恢复被中断后站点防火墙跨 boot 失败，无产品内处置
+
+- **通过（#4 第 3 组）**：防火墙开放端口面板，真实 Chrome 中英文两份会话——英文新建 5353/udp 并应用，中文读到同一行；中文提交 99999 被表单拒绝并给出中文提示（英文同一提示），失败后英文读回不变；中文新建 8080，英文读到。REST 与内核规则同步一致。[R342](../20261201/bilingual-firewall-r342/README.md)
+- **#4 第 9 组补证**：全空活动快照的降级启动里，9443 恢复端点可达（200），但 `/api/inspect` 返回 `UNAVAILABLE`——它只管钥，不管配置；配置恢复只能文件级。
+- **新发现（#6/#1，待核定）**：一次启动在 `firewall.service` 恢复进行中被关机（该 boot 仅 1 秒）后留下 `boot-restore/pending.json` 与临时文件；之后每次启动 `Cannot restore site firewall rules: Pending firewall restore belongs to different inputs, Root, boot or namespace`，重启服务同样失败，Kura 的防火墙发布全部被拒（`UNKNOWN: unresolved original boot firewall restore`），防火墙策略与 DHCP 在**正确快照恢复后仍不生效**；`kura_firewall_boot.py`/`kura_firewall_maintenance.py` 没有处置入口。以 Root 移走未决记录再 reboot 后完全恢复。
+  - 触发这次中断的是夹具重复执行了一次 reboot 步骤；场景本身等价于“上电后约 1 秒断电/重启”，真实可发生。
+  - 建议：补一个 Root 授权的处置命令（核对该未决记录绑定的输入后明确完成或放弃并留回执），并写运维说明（症状、日志关键字、手工处置步骤）。这与“已发生的 UNKNOWN 不可绕过”原则一致，缺的是“可处置”。
+- `yofc-gw-15` 用后删除，只留 R21。完整 **6/12**。
+
 ## 2026-12-06 R341 #4 第 9 组：全空活动快照降级启动、外部 PID 保留、矛盾值经快照启动不校验
 
 - **全空活动快照**：最新快照为 0 条配置时真实 reboot，Kura 进程在但 HTTPS 不通（keystore 工厂实例随快照消失）、DHCP/DNS 未起、防火墙规则为 0；Core 在该次 boot 又写了两份快照。把真实快照复制成最新文件再 reboot 完全恢复。运行期经 REST 回滚到空快照：请求断连、进入同样降级态。快照即持久化——登记为运维说明，并待核对 R218 密钥恢复路径在此情形下是否可达。[R341](../20261201/cm-recovery-r341/README.md)
