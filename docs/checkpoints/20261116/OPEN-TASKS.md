@@ -1,3 +1,11 @@
+## 2026-12-07 R356 Artemis 在发行集上的换版、安装中断、unpacked、续配与降级通过；R357 按启动实例归属的“推迟”日志证据补齐
+
+- **R356**：发行集加 Artemis `29af8b9`（仓库 HEAD、无标签，R296 用的同一份正式包）。从同一提交构建后继包 `…175730.29af8b9-356`。安装中断（持登记锁，postinst 等锁超时，`install ok half-configured`）→ 冷启 → 续配；`dpkg --unpack` → 冷启 → 续配 → 原位降级（`warning: downgrading`）；停 Kura 后原位 `dpkg -i` 后继包（`over (…-1)`，退出 0，载荷路径相同、字节相同的 7/10、不同的都是 jar、原件不变）→ 冷启后逐项相同。两次完整运行各 41、40 条退出码全 0。[R356](../20261201/component-artemis-r356/README.md)
+- **R357（更正一类证据的读法）**：R324、R333、R355、R356 里“冷启后启动器仍在推迟”的日志是用 `journalctl -b` 取的，在这些容器里它是容器整个生命期的记录，不能证明那一行是在新启动里打的。改用 `_SYSTEMD_INVOCATION_ID` 只取当前这次 Main 启动的日志，对十一个 sibling 包各做一次“解包 → 真实冷启 → 取证 → 续配”：十个包的当前启动里恰有一行 `Debian sibling '<包>' is not configured; deferring its bundles`；Deployment 仍是门禁拒绝启动。两个现场 34、39 条退出码全 0。[R357](../20261201/launcher-boot-scope-r357/README.md)
+- **不受影响的**：那几轮里包状态跨冷启未变、新 MainPID 与 InvocationID、续配通过都有独立记录；Deployment 门禁一直按状态取证。R355 说明已补更正。没有发现产品缺陷：Artemis 升级并冷启之后没有任何推迟行。
+- **#3 包级矩阵现状**：十一个 sibling 类包（GWT、Deployment、Wires、Position、Artemis、Triton、yofc-runtime、Camel、OPC UA、Cloud、Container）的首装、换版、purge 中断、包缺席冷启、保留重装、安装中断、unpacked 与降级，现在都有发行集上的证据（Artemis 的 purge 中断与包缺席冷启为 R296，换版中断与安装中断为 R324/R333 同批六个包）。仍只有标签前证据的是 **Core 的 purge 与重装**。
+- 容器各建各删，其余环境不变。完整 **6/12**。
+
 ## 2026-12-07 R355 发行集上四个组件包的安装中断、unpacked 跨冷启、续配与原位降级通过
 
 - **做法**：与 R353 同类的容器，本版发行集加 Position，暂存 R354 的四个后继包。每包两轮：持登记锁 `dpkg -i` 在 postinst 阶段被打断（`install ok half-configured`）→ 冷启 → `dpkg --configure`；`dpkg --unpack`（`install ok unpacked`）→ 冷启 → 续配 → 原位降级（`warning: downgrading …-354 to …-1`）。[R355](../20261201/component-install-interrupt-r355/README.md)

@@ -1,0 +1,6 @@
+D-Bus id changed across the cold boot
+[Unit]
+AssertPathExists=!/
+Assertion failed on job for kura.service.
+kura.service with Deployment unpacked after the cold boot: ActiveState=inactive SubState=dead MainPID=0 ControlPID=0 NRestarts=0 AssertResult=no UnitFileState=enabled
+Agent APPLIED READY

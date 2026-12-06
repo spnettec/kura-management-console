@@ -1,0 +1,15 @@
+kura-artemis installed 1.0.0~git20261206175730.29af8b9-356
+Registry=networking,management-ui,deployment,wires,artemis
+registry entries unchanged after the upgrade and the cold boot
+original records unchanged after the cold boot
+payload identical to the state right after the upgrade
+Root now 44:13997560
+launcher deferring lines this boot: 4
+--- kura.service journal lines containing is-not-configured, this boot, verbatim:
+Dec 06 18:13:36.531925 yofc-component-artemis-r356e-20261207 sh[4883]: Debian sibling 'artemis' is not configured; deferring its bundles
+Dec 06 18:13:41.525936 yofc-component-artemis-r356e-20261207 sh[489]: Debian sibling 'artemis' is not configured; deferring its bundles
+Dec 06 18:13:50.838091 yofc-component-artemis-r356e-20261207 sh[2075]: Debian sibling 'artemis' is not configured; deferring its bundles
+Dec 06 18:13:56.042989 yofc-component-artemis-r356e-20261207 sh[303]: Debian sibling 'artemis' is not configured; deferring its bundles
+--- launcher deferring-its-bundles lines this boot: 4
+--- kura starts this boot: 0; generator invocations: 11
+MainPID=837 ActiveState=active

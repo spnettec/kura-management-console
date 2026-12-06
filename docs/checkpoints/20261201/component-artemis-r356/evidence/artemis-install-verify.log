@@ -1,0 +1,15 @@
+payload on disk identical to the configured package; registry entry absent
+The following packages are only half configured, probably due to problems
+configuring them the first time.  The configuration should be retried using
+dpkg --configure <package> or the configure menu option in dselect:
+ kura-artemis         Eclipse Kura MQTT broker based on Apache ActiveMQ Artemis
+
+kura-artemis install ok half-configured 1.0.0~git20261128175722.29af8b9-1
+Registry=networking,management-ui,deployment,wires
+Audit-rows=4
+MainPID=0 ActiveState=inactive
+launcher deferring artemis (in this boot, 1 lines)
+active
+active
+active
+Agent APPLIED READY

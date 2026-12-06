@@ -14,11 +14,11 @@
 | --- | --- | --- |
 | 干净 purge | 退出 0，audit 空，登记表去掉本包 | 同左 |
 | **安装中断** | 持锁 `dpkg -i` 退出 1，`install ok half-configured`；文件已在盘上且与配置完成后的包逐项相同；登记表无本包；audit 4 行；原件不变 | 同左 |
-| 未配置时启动 Kura | Kura 正常启动为合法 Main，启动器日志 `Debian sibling '<name>' is not configured; deferring its bundles` | **Kura 不启动**：保持 `enabled、inactive`，MainPID、ControlPID、NRestarts 都是 0；启动任务被断言拒绝（生成器写入 `AssertPathExists=!/`）；Agent 保持 READY |
-| 同 Root 冷启 | 仍为 half-configured，载荷不变，启动器仍推迟，合法 Main | 仍为 half-configured，门禁仍在，三个计数仍为 0 |
+| 未配置时启动 Kura | Kura 正常启动为合法 Main；启动器日志 `Debian sibling '<name>' is not configured; deferring its bundles`（取值范围见下方更正） | **Kura 不启动**：保持 `enabled、inactive`，MainPID、ControlPID、NRestarts 都是 0；启动任务被断言拒绝（生成器写入 `AssertPathExists=!/`）；Agent 保持 READY |
+| 同 Root 冷启 | 仍为 half-configured，载荷不变，合法 Main（“启动器仍推迟”的日志见下方更正） | 仍为 half-configured，门禁仍在，三个计数仍为 0 |
 | 续配 | `dpkg --configure` 退出 0；`install ok installed`，audit 空，登记表恢复；合法 Main | 同左，门禁断言随之消失 |
 | **只解包** | `dpkg --unpack` → `install ok unpacked`；Wires、Position 的文件逐项相同；**GWT 还缺 `console/skin/` 下四个图标文件**（由 Core 的 addon 代码策略在 postinst 阶段转存到规范路径），其余文件相同；登记表无本包；Kura 启动并推迟 | `install ok unpacked`；文件逐项相同；Kura 被门禁拒绝 |
-| 同 Root 冷启 | 仍为 unpacked，盘上文件与解包时相同，启动器仍推迟，合法 Main | 仍为 unpacked，门禁仍在 |
+| 同 Root 冷启 | 仍为 unpacked，盘上文件与解包时相同，合法 Main（同上） | 仍为 unpacked，门禁仍在 |
 | 续配 | 退出 0，登记表与轮前相同，合法 Main | 同左 |
 | **原位降级** | 先装后继包（`-354`），再 `dpkg -i` 原包：`warning: downgrading`，退出 0；回到发行版本，audit 空，登记表不变，载荷与原包相同；合法 Main | 同左 |
 
@@ -45,6 +45,7 @@
 
 ## 需要说明
 
+- **更正（2026-12-07，做 R356、R357 时发现）**：本轮“启动器推迟”的日志是用 `journalctl -b` 取的，在这些容器里它返回容器整个生命期的记录，所以表里“冷启后仍推迟”的**日志依据不成立**。成立的是状态依据：包状态跨冷启未变（每次都有记录）、Kura 在新启动里重新起来（新的 MainPID 与 InvocationID）、续配通过；按启动器代码，状态不是 `installed` 的包必然被跳过。按启动实例归属的日志证据见 [R357](../launcher-boot-scope-r357/README.md)，四个包都在内（取的是 `unpacked` 状态）。
 - **这一轮暴露了我沿用的脚本缺陷**：`! cmp -s a b` 这种被取反的命令在 bash 的 `set -e` 下不会让脚本退出，所以 R323、R353 以及本轮 GWT 那组里“D-Bus 换代”的断言实际上没有约束力。冷启本身在这些轮次里由脚本中被强制执行的 `poweroff → 确认 exited 0 → start` 证明；本轮各次冷启另外从来宾副本逐一确认了 D-Bus 标识变化。R353 的说明已补了更正。
 - 门禁证据的层级：启动器日志的“deferring”与登记表缺席、kura.service 的断言与计数；没有在 OSGi 运行时逐 bundle 核对类可见性。
 - 未做业务回读（GWT 页面、Wires 图、部署包功能、定位）；降级后没有再单独冷启（与 R354 换版后冷启是同一条路径）。

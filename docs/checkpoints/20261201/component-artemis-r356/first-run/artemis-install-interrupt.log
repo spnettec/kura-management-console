@@ -1,0 +1,22 @@
+kura-artemis	
+install-interrupt: original records unchanged
+Running as unit: r356-registry-lock.service; invocation ID: 90d812d2202e4f6fbdb7e58573cdabe6
+Selecting previously unselected package kura-artemis.
+(Reading database ... 11589 files and directories currently installed.)
+Preparing to unpack /srv/yofc-r356/artemis.deb ...
+Unpacking kura-artemis (1.0.0~git20261128175722.29af8b9-1) ...
+Setting up kura-artemis (1.0.0~git20261128175722.29af8b9-1) ...
+Installing Kura Artemis addon...
+Kura artemis addon installation failed.
+dpkg: error processing package kura-artemis (--install):
+ installed kura-artemis package post-installation script subprocess returned error exit status 1
+Processing triggers for kura-core (6.0.0+api2~git20261205025458.a04b2f5-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Errors were encountered while processing:
+ kura-artemis
+dpkg-i-with-registry-lock-held=1 status=install ok half-configured
+interruption=install ok half-configured
+payload on disk identical to the configured package
+registry entry absent; audit rows 4
+install-interrupt: original records unchanged
