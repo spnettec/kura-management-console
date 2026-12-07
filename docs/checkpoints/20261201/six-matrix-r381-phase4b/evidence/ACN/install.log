@@ -1,0 +1,70 @@
+18:16:38  == R376 subset ACN ==
+18:16:38  [1/5] apt dependencies and the two pinned dependency packages
+Selecting previously unselected package ssh.
+(Reading database ... 10685 files and directories currently installed.)
+Preparing to unpack deps-ssh.deb ...
+Unpacking ssh (1:10.0p1-7+deb13u4) ...
+Selecting previously unselected package nftables.
+Preparing to unpack deps-nft.deb ...
+Unpacking nftables (1.1.3-1) ...
+Setting up ssh (1:10.0p1-7+deb13u4) ...
+Setting up nftables (1.1.3-1) ...
+18:16:46  [2/5] verify the pinned packages
+core.deb: OK
+agent.deb: OK
+networking.deb: OK
+gwt.deb: OK
+deployment.deb: OK
+wires.deb: OK
+18:16:46  [3/5] install the subset
+Selecting previously unselected package kura-management-agent.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 10727 files and directories currently installed.)
+Preparing to unpack /srv/yofc-r376/agent.deb ...
+Unpacking kura-management-agent (0.1.0~r289.017f799-1) ...
+Setting up kura-management-agent (0.1.0~r289.017f799-1) ...
+Native payload configured. Initialize with the original request ID; remote management remains disabled.
+kura-management-agent installed 0.1.0~r289.017f799-1
+Selecting previously unselected package kura-core.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 10755 files and directories currently installed.)
+Preparing to unpack /srv/yofc-r376/core.deb ...
+Kura private encryption key is ready.
+
+Installing Kura...
+
+Unpacking kura-core (6.0.0+api2~git20261207045339.9b62139-1) ...
+Setting up kura-core (6.0.0+api2~git20261207045339.9b62139-1) ...
+
+Finished. KURA has been installed to /opt/eclipse/kura.
+
+Kura encryption key is provisioned privately; existing encrypted data was not reencrypted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+kura-core installed 6.0.0+api2~git20261207045339.9b62139-1
+Selecting previously unselected package kura-networking.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 11478 files and directories currently installed.)
+Preparing to unpack /srv/yofc-r376/networking.deb ...
+Unpacking kura-networking (3.0.0~git20261205102111.729c661-297) ...
+Setting up kura-networking (3.0.0~git20261205102111.729c661-297) ...
+Installing Kura networking...
+Configuring Kura networking...
+Kura networking installation completed.
+Processing triggers for kura-core (6.0.0+api2~git20261207045339.9b62139-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+kura-networking installed 3.0.0~git20261205102111.729c661-297
+18:17:00  recovery TLS 200; key recovery service active
+18:17:00  [4/5] agent initialization
+{"schemaVersion": 1, "requestId": "458b720a-a90a-4eaa-a837-3ac0329946e8", "initialized": true, "created": true, "remoteEnabled": false, "unitStarted": false}
+{"schemaVersion": 1, "requestId": "1abfe7a6-a9b6-4b06-ad5a-550cb7830f34", "state": "APPLIED", "unitStarted": false, "kuraUid": 993, "currentReadiness": "READY", "remoteEnabled": false, "replayed": false}
+{"schemaVersion": 1, "requestId": "39f8374d-8310-406c-b6d8-cfe0fbf38a52", "state": "APPLIED", "currentReadiness": "READY", "remoteEnabled": false, "unitStarted": false, "replayed": false}
+{"schemaVersion": 1, "requestId": "01ba6ad5-4976-4135-b2b3-6d2c7e2b1c71", "state": "APPLIED", "currentReadiness": "READY", "canControl": true, "unitStarted": false, "remoteEnabled": false, "replayed": false}
+18:17:04  [5/5] enable the local agent at boot and start Kura
+18:17:09  agent active
+18:17:09  kura active
+18:17:09  == install done ==
+W: Failed to fetch http://deb.debian.org/debian/dists/trixie/InRelease  Temporary failure resolving 'deb.debian.org'
+W: Failed to fetch http://deb.debian.org/debian/dists/trixie-updates/InRelease  Temporary failure resolving 'deb.debian.org'
+W: Failed to fetch http://deb.debian.org/debian-security/dists/trixie-security/InRelease  Temporary failure resolving 'deb.debian.org'
+W: Some index files failed to download. They have been ignored, or old ones used instead.
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-management-agent-enrollment.socket' → '/usr/lib/systemd/system/kura-management-agent-enrollment.socket'.
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-management-enrollment-reader.socket' → '/usr/lib/systemd/system/kura-management-enrollment-reader.socket'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/kura-management-agent-v2.service' → '/usr/lib/systemd/system/kura-management-agent-v2.service'.

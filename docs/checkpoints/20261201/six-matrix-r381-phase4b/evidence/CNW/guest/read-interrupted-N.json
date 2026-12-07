@@ -1,0 +1,32 @@
+{
+ "agent_active": null,
+ "audit": "The following packages are only half configured, probably due to problems\nconfiguring them the first time.  The configuration should be retried using\ndpkg --configure <package> or the configure menu option in dselect:\n kura-networking      Eclipse Kura Networking UI add-on",
+ "expect": "CNW",
+ "installed": "CNW",
+ "iptables_lines": 24,
+ "kura_active": "activating",
+ "kura_log": {
+  "error_lines": 2,
+  "failed_apply_firewall": 0,
+  "failed_nat": 0,
+  "incomplete_firewall_response": 0
+ },
+ "label": "interrupted-N",
+ "nft_lines": 361,
+ "root": "Root 44:15735102",
+ "sibling_bundles_not_active": {},
+ "sibling_dirs": [
+  "networking",
+  "wires"
+ ],
+ "status": {
+  "C": "installed",
+  "N": "half-configured",
+  "W": "installed"
+ },
+ "versions": {
+  "C": "6.0.0+api2~git20261207121054.1a23894-1",
+  "N": "3.0.0~git20261207142943.5f8d68f-380",
+  "W": "3.0.0+api2~git20261202191014.36b6aff-1"
+ }
+}

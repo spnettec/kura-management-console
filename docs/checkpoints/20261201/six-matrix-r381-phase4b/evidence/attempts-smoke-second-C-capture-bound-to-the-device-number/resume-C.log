@@ -1,0 +1,8 @@
+15:15:50  == core: resume ==
+Setting up kura-core (6.0.0+api2~git20261207121054.1a23894-1) ...
+Core configure refused: Deployment history requires the original upgrade capture
+dpkg: error processing package kura-core (--configure):
+ installed kura-core package post-installation script subprocess returned error exit status 1
+Errors were encountered while processing:
+ kura-core
+15:15:55  dpkg --configure exit 1; kura-core half-configured 6.0.0+api2~git20261207121054.1a23894-1

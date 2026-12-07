@@ -1,0 +1,52 @@
+{
+ "agent_active": "active",
+ "agent_journal_tail": [
+  "\u001b[2m2026-12-07T20:08:27.117222Z\u001b[0m \u001b[32m INFO\u001b[0m \u001b[2myofc_management_agent\u001b[0m\u001b[2m:\u001b[0m agent local control ready \u001b[3msocket\u001b[0m\u001b[2m=\u001b[0m/run/kura-management-agent-runtime/control.sock",
+  "\u001b[2m2026-12-07T20:08:56.376744Z\u001b[0m \u001b[33m WARN\u001b[0m \u001b[2myofc_management_agent::local\u001b[0m\u001b[2m:\u001b[0m local control peer rejected \u001b[3merror\u001b[0m\u001b[2m=\u001b[0munexpected end of file",
+  "\u001b[2m2026-12-07T20:09:28.076529Z\u001b[0m \u001b[33m WARN\u001b[0m \u001b[2myofc_management_agent::local\u001b[0m\u001b[2m:\u001b[0m local control peer rejected \u001b[3merror\u001b[0m\u001b[2m=\u001b[0munexpected end of file",
+  "\u001b[2m2026-12-07T20:10:03.459405Z\u001b[0m \u001b[32m INFO\u001b[0m \u001b[2myofc_management_agent\u001b[0m\u001b[2m:\u001b[0m agent local control ready \u001b[3msocket\u001b[0m\u001b[2m=\u001b[0m/run/kura-management-agent-runtime/control.sock"
+ ],
+ "agent_unit": [
+  "success",
+  "0",
+  "active",
+  "running"
+ ],
+ "audit": "The following packages are only half configured, probably due to problems\nconfiguring them the first time.  The configuration should be retried using\ndpkg --configure <package> or the configure menu option in dselect:\n kura-deployment      Kura addon for Deployment package",
+ "expect": "ACNGDW",
+ "installed": "ACNGDW",
+ "iptables_lines": 24,
+ "kura_active": "inactive",
+ "kura_log": {
+  "error_lines": 5,
+  "failed_apply_firewall": 0,
+  "failed_nat": 0,
+  "incomplete_firewall_response": 0
+ },
+ "label": "interrupted-D",
+ "nft_lines": 361,
+ "root": "Root 44:15724388",
+ "sibling_bundles_not_active": {},
+ "sibling_dirs": [
+  "deployment",
+  "management-ui",
+  "networking",
+  "wires"
+ ],
+ "status": {
+  "A": "installed",
+  "C": "installed",
+  "D": "half-configured",
+  "G": "installed",
+  "N": "installed",
+  "W": "installed"
+ },
+ "versions": {
+  "A": "0.1.0~r289.017f799-1",
+  "C": "6.0.0+api2~git20261207121054.1a23894-1",
+  "D": "2.0.0+api2~git20261206171743.a893fa5-354",
+  "G": "3.0.0+api2~git20261206171747.e03c807-354",
+  "N": "3.0.0~git20261207142943.5f8d68f-380",
+  "W": "3.0.0+api2~git20261202191014.36b6aff-1"
+ }
+}

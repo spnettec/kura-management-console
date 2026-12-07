@@ -1,0 +1,11 @@
+18:05:18  == agent: resume ==
+18:05:19  kura stopped
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/var/lib/dpkg/info/kura-management-agent.postinst", line 2961, in stopped
+    raise RuntimeError('Explicitly stop the selected original agent before changing its runtime profile')
+RuntimeError: Explicitly stop the selected original agent before changing its runtime profile
+dpkg: error processing package kura-management-agent (--configure):
+ installed kura-management-agent package post-installation script subprocess returned error exit status 1
+Errors were encountered while processing:
+ kura-management-agent
+18:05:20  dpkg --configure exit 1; kura-management-agent half-configured 0.1.0~r335.23508ca-1

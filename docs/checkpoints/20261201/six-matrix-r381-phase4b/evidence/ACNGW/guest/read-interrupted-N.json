@@ -1,0 +1,49 @@
+{
+ "agent_active": "activating",
+ "agent_journal_tail": [
+  "Native agent setup refused: Configured Networking package does not own the reviewed Core drop-in template",
+  "Native agent setup refused: Configured Networking package does not own the reviewed Core drop-in template",
+  "Native agent setup refused: Configured Networking package does not own the reviewed Core drop-in template",
+  "Native agent setup refused: Configured Networking package does not own the reviewed Core drop-in template"
+ ],
+ "agent_unit": [
+  "exit-code",
+  "8",
+  "activating",
+  "auto-restart"
+ ],
+ "audit": "The following packages are only half configured, probably due to problems\nconfiguring them the first time.  The configuration should be retried using\ndpkg --configure <package> or the configure menu option in dselect:\n kura-networking      Eclipse Kura Networking UI add-on",
+ "expect": "ACNGW",
+ "installed": "ACNGW",
+ "iptables_lines": 24,
+ "kura_active": "activating",
+ "kura_log": {
+  "error_lines": 2,
+  "failed_apply_firewall": 0,
+  "failed_nat": 0,
+  "incomplete_firewall_response": 0
+ },
+ "label": "interrupted-N",
+ "nft_lines": 361,
+ "root": "Root 44:15702168",
+ "sibling_bundles_not_active": {},
+ "sibling_dirs": [
+  "management-ui",
+  "networking",
+  "wires"
+ ],
+ "status": {
+  "A": "installed",
+  "C": "installed",
+  "G": "installed",
+  "N": "half-configured",
+  "W": "installed"
+ },
+ "versions": {
+  "A": "0.1.0~r289.017f799-1",
+  "C": "6.0.0+api2~git20261207121054.1a23894-1",
+  "G": "3.0.0+api2~git20261203075433.e03c807-1",
+  "N": "3.0.0~git20261207142943.5f8d68f-380",
+  "W": "3.0.0+api2~git20261202191014.36b6aff-1"
+ }
+}

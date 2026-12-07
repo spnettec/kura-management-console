@@ -1,0 +1,22 @@
+16:40:12  == networking: the upgrade stops in its maintainer scripts (subset CND) ==
+16:40:14  kura stopped
+16:40:14  sibling registry lock held by r381-registry-lock
+16:40:45  postinst output (tail):
+Kura networking installation failed.
+dpkg: error processing package kura-networking (--install):
+ installed kura-networking package post-installation script subprocess returned error exit status 1
+Processing triggers for kura-core (6.0.0+api2~git20261207121054.1a23894-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED upgrade /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Errors were encountered while processing:
+ kura-networking
+16:40:45  dpkg exit 1; kura-networking half-configured 3.0.0~git20261207142943.5f8d68f-380
+audit: 4 rows; names kura-networking: 1
+The following packages are only half configured, probably due to problems
+configuring them the first time.  The configuration should be retried using
+dpkg --configure <package> or the configure menu option in dselect:
+ kura-networking      Eclipse Kura Networking UI add-on
+
+kura: inactive; agent: inactive
+16:40:45  stopped as intended
+Running as unit: r381-registry-lock.service; invocation ID: 30b280f8c77546c188704e756831da74

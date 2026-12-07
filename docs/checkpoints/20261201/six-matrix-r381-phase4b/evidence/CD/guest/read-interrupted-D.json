@@ -1,0 +1,29 @@
+{
+ "agent_active": null,
+ "audit": "The following packages are only half configured, probably due to problems\nconfiguring them the first time.  The configuration should be retried using\ndpkg --configure <package> or the configure menu option in dselect:\n kura-deployment      Kura addon for Deployment package",
+ "expect": "CD",
+ "installed": "CD",
+ "iptables_lines": 3,
+ "kura_active": "inactive",
+ "kura_log": {
+  "error_lines": 0,
+  "failed_apply_firewall": 0,
+  "failed_nat": 0,
+  "incomplete_firewall_response": 0
+ },
+ "label": "interrupted-D",
+ "nft_lines": 0,
+ "root": "Root 44:15578160",
+ "sibling_bundles_not_active": {},
+ "sibling_dirs": [
+  "deployment"
+ ],
+ "status": {
+  "C": "installed",
+  "D": "half-configured"
+ },
+ "versions": {
+  "C": "6.0.0+api2~git20261207121054.1a23894-1",
+  "D": "2.0.0+api2~git20261206171743.a893fa5-354"
+ }
+}

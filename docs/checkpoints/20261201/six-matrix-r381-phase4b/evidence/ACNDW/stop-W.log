@@ -1,0 +1,22 @@
+19:51:38  == wires: the upgrade stops in its maintainer scripts (subset ACNDW) ==
+19:51:40  kura stopped
+19:51:41  sibling registry lock held by r381-registry-lock
+19:52:11  postinst output (tail):
+Kura wires addon installation failed.
+dpkg: error processing package kura-wires (--install):
+ installed kura-wires package post-installation script subprocess returned error exit status 1
+Processing triggers for kura-core (6.0.0+api2~git20261207121054.1a23894-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED upgrade /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Errors were encountered while processing:
+ kura-wires
+19:52:11  dpkg exit 1; kura-wires half-configured 3.0.0+api2~git20261206171917.36b6aff-354
+audit: 4 rows; names kura-wires: 1
+The following packages are only half configured, probably due to problems
+configuring them the first time.  The configuration should be retried using
+dpkg --configure <package> or the configure menu option in dselect:
+ kura-wires           YOFC SMART IOT EDGE GATEWAY - Kura Wires and Assets addon
+
+kura: inactive; agent: active
+19:52:11  stopped as intended
+Running as unit: r381-registry-lock.service; invocation ID: 46c65a7968e24c778b128113080b28e8

@@ -1,0 +1,22 @@
+16:35:49  == deployment: the upgrade stops in its maintainer scripts (subset CD) ==
+16:35:50  kura stopped
+16:35:51  sibling registry lock held by r381-registry-lock
+16:36:21  postinst output (tail):
+Kura deployment addon installation failed.
+dpkg: error processing package kura-deployment (--install):
+ installed kura-deployment package post-installation script subprocess returned error exit status 1
+Processing triggers for kura-core (6.0.0+api2~git20261207121054.1a23894-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED upgrade /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Errors were encountered while processing:
+ kura-deployment
+16:36:21  dpkg exit 1; kura-deployment half-configured 2.0.0+api2~git20261206171743.a893fa5-354
+audit: 4 rows; names kura-deployment: 1
+The following packages are only half configured, probably due to problems
+configuring them the first time.  The configuration should be retried using
+dpkg --configure <package> or the configure menu option in dselect:
+ kura-deployment      Kura addon for Deployment package
+
+kura: inactive; agent: inactive
+16:36:21  stopped as intended
+Running as unit: r381-registry-lock.service; invocation ID: a7b65d2d6a394620814867d40674a8e8

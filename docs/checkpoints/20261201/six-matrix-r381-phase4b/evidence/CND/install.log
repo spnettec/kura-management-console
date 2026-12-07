@@ -1,0 +1,67 @@
+16:37:58  == R376 subset CND ==
+16:37:58  [1/5] apt dependencies and the two pinned dependency packages
+Selecting previously unselected package ssh.
+(Reading database ... 10685 files and directories currently installed.)
+Preparing to unpack deps-ssh.deb ...
+Unpacking ssh (1:10.0p1-7+deb13u4) ...
+Selecting previously unselected package nftables.
+Preparing to unpack deps-nft.deb ...
+Unpacking nftables (1.1.3-1) ...
+Setting up ssh (1:10.0p1-7+deb13u4) ...
+Setting up nftables (1.1.3-1) ...
+16:38:06  [2/5] verify the pinned packages
+core.deb: OK
+agent.deb: OK
+networking.deb: OK
+gwt.deb: OK
+deployment.deb: OK
+wires.deb: OK
+16:38:06  [3/5] install the subset
+Selecting previously unselected package kura-core.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 10727 files and directories currently installed.)
+Preparing to unpack /srv/yofc-r376/core.deb ...
+Kura private encryption key is ready.
+
+Installing Kura...
+
+Unpacking kura-core (6.0.0+api2~git20261207045339.9b62139-1) ...
+Setting up kura-core (6.0.0+api2~git20261207045339.9b62139-1) ...
+
+Finished. KURA has been installed to /opt/eclipse/kura.
+
+Kura encryption key is provisioned privately; existing encrypted data was not reencrypted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+kura-core installed 6.0.0+api2~git20261207045339.9b62139-1
+Selecting previously unselected package kura-networking.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 11450 files and directories currently installed.)
+Preparing to unpack /srv/yofc-r376/networking.deb ...
+Unpacking kura-networking (3.0.0~git20261205102111.729c661-297) ...
+Setting up kura-networking (3.0.0~git20261205102111.729c661-297) ...
+Installing Kura networking...
+Configuring Kura networking...
+Kura networking installation completed.
+Processing triggers for kura-core (6.0.0+api2~git20261207045339.9b62139-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+kura-networking installed 3.0.0~git20261205102111.729c661-297
+Selecting previously unselected package kura-deployment.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 11511 files and directories currently installed.)
+Preparing to unpack /srv/yofc-r376/deployment.deb ...
+Unpacking kura-deployment (2.0.0+api2~git20261203142658.a893fa5-1) ...
+Setting up kura-deployment (2.0.0+api2~git20261203142658.a893fa5-1) ...
+Installing Kura Deployment addon...
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-filemove.socket' -> '/usr/lib/systemd/system/kura-filemove.socket'.
+Kura Deployment addon installation completed.
+Processing triggers for kura-core (6.0.0+api2~git20261207045339.9b62139-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+kura-deployment installed 2.0.0+api2~git20261203142658.a893fa5-1
+16:38:20  recovery TLS 200; key recovery service active
+16:38:20  [4/5] agent initialization
+16:38:20  [5/5] enable the local agent at boot and start Kura
+16:38:24  kura active
+16:38:24  == install done ==
+W: Failed to fetch http://deb.debian.org/debian/dists/trixie/InRelease  Temporary failure resolving 'deb.debian.org'
+W: Failed to fetch http://deb.debian.org/debian/dists/trixie-updates/InRelease  Temporary failure resolving 'deb.debian.org'
+W: Failed to fetch http://deb.debian.org/debian-security/dists/trixie-security/InRelease  Temporary failure resolving 'deb.debian.org'
+W: Some index files failed to download. They have been ignored, or old ones used instead.

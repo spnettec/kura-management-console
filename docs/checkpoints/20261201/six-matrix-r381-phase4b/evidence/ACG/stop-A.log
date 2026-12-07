@@ -1,0 +1,12 @@
+18:26:46  == agent: the upgrade stops in its maintainer scripts (subset ACG) ==
+18:26:48  kura stopped
+Maintenance prepared 6fddea74-a29e-4173-bd60-1ea9d8b7b756
+18:26:51  dpkg exit 0; kura-management-agent unpacked 0.1.0~r335.23508ca-1
+audit: 4 rows; names kura-management-agent: 1
+The following packages have been unpacked but not yet configured.
+They must be configured using dpkg --configure or the configure
+menu option in dselect for them to work:
+ kura-management-agent Independent YOFC Rust gateway management agent
+
+kura: inactive; agent: inactive
+18:26:51  stopped as intended

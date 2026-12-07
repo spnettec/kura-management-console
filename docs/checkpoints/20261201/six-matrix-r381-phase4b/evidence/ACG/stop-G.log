@@ -1,0 +1,22 @@
+18:25:10  == gwt: the upgrade stops in its maintainer scripts (subset ACG) ==
+18:25:12  kura stopped
+18:25:12  sibling registry lock held by r381-registry-lock
+18:25:43  postinst output (tail):
+Kura Management UI addon installation failed.
+dpkg: error processing package kura-management-ui (--install):
+ installed kura-management-ui package post-installation script subprocess returned error exit status 1
+Processing triggers for kura-core (6.0.0+api2~git20261207121054.1a23894-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED upgrade /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Errors were encountered while processing:
+ kura-management-ui
+18:25:43  dpkg exit 1; kura-management-ui half-configured 3.0.0+api2~git20261206171747.e03c807-354
+audit: 4 rows; names kura-management-ui: 1
+The following packages are only half configured, probably due to problems
+configuring them the first time.  The configuration should be retried using
+dpkg --configure <package> or the configure menu option in dselect:
+ kura-management-ui   YOFC SMART IOT EDGE GATEWAY - Management UI add-on
+
+kura: inactive; agent: active
+18:25:43  stopped as intended
+Running as unit: r381-registry-lock.service; invocation ID: c3b3ff293f154a56a0133bc1284b05b6

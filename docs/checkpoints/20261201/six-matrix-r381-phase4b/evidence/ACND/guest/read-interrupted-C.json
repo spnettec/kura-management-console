@@ -1,0 +1,42 @@
+{
+ "agent_active": "active",
+ "agent_journal_tail": [
+  "\u001b[2m2026-12-07T18:42:01.945499Z\u001b[0m \u001b[32m INFO\u001b[0m \u001b[2myofc_management_agent\u001b[0m\u001b[2m:\u001b[0m agent local control ready \u001b[3msocket\u001b[0m\u001b[2m=\u001b[0m/run/kura-management-agent-runtime/control.sock",
+  "\u001b[2m2026-12-07T18:42:35.125480Z\u001b[0m \u001b[33m WARN\u001b[0m \u001b[2myofc_management_agent::local\u001b[0m\u001b[2m:\u001b[0m local control peer rejected \u001b[3merror\u001b[0m\u001b[2m=\u001b[0munexpected end of file",
+  "\u001b[2m2026-12-07T18:42:47.128479Z\u001b[0m \u001b[32m INFO\u001b[0m \u001b[2myofc_management_agent\u001b[0m\u001b[2m:\u001b[0m agent local control ready \u001b[3msocket\u001b[0m\u001b[2m=\u001b[0m/run/kura-management-agent-runtime/control.sock"
+ ],
+ "agent_unit": [
+  "success",
+  "0",
+  "active",
+  "running"
+ ],
+ "audit": "The following packages have been unpacked but not yet configured.\nThey must be configured using dpkg --configure or the configure\nmenu option in dselect for them to work:\n kura-core            Open-source IoT edge framework based on Java/OSGi",
+ "expect": "ACND",
+ "installed": "ACND",
+ "iptables_lines": 3,
+ "kura_active": "inactive",
+ "kura_log": {
+  "error_lines": 1,
+  "failed_apply_firewall": 0,
+  "failed_nat": 0,
+  "incomplete_firewall_response": 0
+ },
+ "label": "interrupted-C",
+ "nft_lines": 0,
+ "root": "Root 44:15671489",
+ "sibling_bundles_not_active": {},
+ "sibling_dirs": [],
+ "status": {
+  "A": "installed",
+  "C": "unpacked",
+  "D": "installed",
+  "N": "installed"
+ },
+ "versions": {
+  "A": "0.1.0~r289.017f799-1",
+  "C": "6.0.0+api2~git20261207121054.1a23894-1",
+  "D": "2.0.0+api2~git20261203142658.a893fa5-1",
+  "N": "3.0.0~git20261205102111.729c661-297"
+ }
+}
