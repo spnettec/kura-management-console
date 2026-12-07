@@ -1,0 +1,91 @@
+boot 0a772a86-c508-404d-8e6a-5f2abbf021ce Root 44:15383707 kura active agent active
+--- restore unit of this boot:
+Result=success ExecMainStartTimestamp= ExecMainStatus=0
+-- No entries --
+--- /var/lib/kura-legacy-firewall/boot-restore:
+drwx------ root 13:50:15 .
+drwxr-xr-x root 13:46:30 ..
+-rw------- root 13:50:15 17d64e4d-34fc-4045-a3e0-ce6bae4fbad3.json
+-rw------- root 13:48:57 96343310-f474-4a9e-9e91-e01bc61ba279.json
+-rw------- root 13:46:38 9f71975e-a306-4009-b6a9-e02466dc279d.json
+drwx------ root 13:49:56 dispositions
+--- /var/lib/kura-legacy-firewall/boot-restore/dispositions:
+drwx------ root 13:49:56 .
+drwx------ root 13:50:15 ..
+-rw------- root 13:48:57 7ea2f92e-3651-4319-8822-b41b80d49354.json
+-rw------- root 13:47:21 7ea2f92e-3651-4319-8822-b41b80d49354.pending.json
+-rw------- root 13:49:56 bd5733d7-4f98-46fe-98c2-6eb6c00940b6.json
+-rw------- root 13:49:15 bd5733d7-4f98-46fe-98c2-6eb6c00940b6.pending.json
+--- closed-fallback.json:
+none
+--- publication: 40 files; by kind: intent=20 result=20
+--- kernel: iptables filter 24 lines (jumps to kura chains 21); ip6tables filter 58 lines; nat 25 lines; nft 361 lines
+[iptables -S]
+-P INPUT DROP
+-P FORWARD DROP
+-P OUTPUT ACCEPT
+-N forward-kura
+-N forward-kura-ipf
+-N forward-kura-pf
+-N input-kura
+-N output-kura
+-A INPUT -j input-kura
+-A FORWARD -j forward-kura
+-A OUTPUT -j output-kura
+-A forward-kura -j forward-kura-ipf
+-A forward-kura -j forward-kura-pf
+-A forward-kura -j RETURN
+-A forward-kura-ipf -j RETURN
+-A forward-kura-pf -j RETURN
+-A input-kura -i lo -j ACCEPT
+-A input-kura -m state --state RELATED,ESTABLISHED -j ACCEPT
+-A input-kura -p icmp -m icmp --icmp-type 8 -m state --state NEW,RELATED,ESTABLISHED -j ACCEPT
+-A input-kura -p tcp -m tcp --dport 22 -j ACCEPT
+-A input-kura -p tcp -m tcp --dport 443 -j ACCEPT
+-A input-kura -j RETURN
+-A output-kura -p icmp -m icmp --icmp-type 0 -m state --state RELATED,ESTABLISHED -j ACCEPT
+-A output-kura -j RETURN
+[ip6tables -S]
+-P INPUT DROP
+-P FORWARD DROP
+-P OUTPUT ACCEPT
+-N forward-kura
+-N forward-kura-ipf
+-N forward-kura-pf
+-N input-kura
+-N output-kura
+-A INPUT -j input-kura
+-A FORWARD -j forward-kura
+-A OUTPUT -j output-kura
+-A forward-kura -j forward-kura-ipf
+-A forward-kura -j forward-kura-pf
+-A forward-kura -p ipv6-icmp -m icmp6 --icmpv6-type 1 -j ACCEPT
+-A forward-kura -p ipv6-icmp -m icmp6 --icmpv6-type 2 -j ACCEPT
+-A forward-kura -p ipv6-icmp -m icmp6 --icmpv6-type 3/0 -j ACCEPT
+-A forward-kura -p ipv6-icmp -m icmp6 --icmpv6-type 3/1 -j ACCEPT
+-A forward-kura -p ipv6-icmp -m icmp6 --icmpv6-type 4/0 -j ACCEPT
+-A forward-kura -p ipv6-icmp -m icmp6 --icmpv6-type 4/1 -j ACCEPT
+-A forward-kura -p ipv6-icmp -m icmp6 --icmpv6-type 4/2 -j ACCEPT
+-A forward-kura -p ipv6-icmp -m icmp6 --icmpv6-type 144 -j ACCEPT
+-A forward-kura -p ipv6-icmp -m icmp6 --icmpv6-type 145 -j ACCEPT
+-A forward-kura -p ipv6-icmp -m icmp6 --icmpv6-type 146 -j ACCEPT
+-A forward-kura -p ipv6-icmp -m icmp6 --icmpv6-type 147 -j ACCEPT
+-A forward-kura -j RETURN
+-A forward-kura-ipf -j RETURN
+-A forward-kura-pf -j RETURN
+-A input-kura -i lo -j ACCEPT
+-A input-kura -m state --state RELATED,ESTABLISHED -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 1 -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 2 -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 3/0 -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 3/1 -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 4/0 -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 4/1 -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 4/2 -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 128 -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 129 -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 144 -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 145 -j ACCEPT
+--- disposition status (Root):
+exit 0
+{"boot": "0a772a86-c508-404d-8e6a-5f2abbf021ce", "closedFallback": null, "pendingPublication": false, "pendingRestore": null, "schema": 1}

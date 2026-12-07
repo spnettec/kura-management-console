@@ -1,0 +1,40 @@
+kura.log lines 436 -> 1332 (label closed-a)
+--- publication failures among the new kura.log lines:
+236:2026-12-07T14:13:05,529 [Start Level: Equinox Container: c86e8e75-d55d-4039-a4bf-e16aacad955c] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to apply firewall configuration
+326:Caused by: java.io.EOFException: Incomplete firewall publication response
+339:2026-12-07T14:13:06,407 [Start Level: Equinox Container: c86e8e75-d55d-4039-a4bf-e16aacad955c] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to set Firewall Flooding Protection
+414:Caused by: java.io.EOFException: Incomplete firewall publication response
+436:2026-12-07T14:13:07,564 [Start Level: Equinox Container: c86e8e75-d55d-4039-a4bf-e16aacad955c] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to apply firewall configuration
+520:Caused by: java.io.EOFException: Incomplete firewall publication response
+530:2026-12-07T14:13:07,791 [Start Level: Equinox Container: c86e8e75-d55d-4039-a4bf-e16aacad955c] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to set Firewall Flooding Protection
+599:Caused by: java.io.EOFException: Incomplete firewall publication response
+606:2026-12-07T14:13:07,974 [Start Level: Equinox Container: c86e8e75-d55d-4039-a4bf-e16aacad955c] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to set Firewall Flooding Protection
+675:Caused by: java.io.EOFException: Incomplete firewall publication response
+705:2026-12-07T14:13:08,329 [Start Level: Equinox Container: c86e8e75-d55d-4039-a4bf-e16aacad955c] ERROR o.e.k.n.c.NMConfigurationServiceImpl - Failed to apply network configuration
+706:org.eclipse.kura.KuraException: Configuration Error: Failed to replace all NAT rules with new ones for interfaces: []
+--- publication completions among the new kura.log lines: 5
+--- refused reasons among the new kura.log lines:
+--- journal of this container life, firewall publication worker and related units:
+Dec 07 14:12:55.769075 yofc-firewall-disposition-r380-20261207 firewall[86]: Cannot restore site firewall rules: Original firewall publication is pending
+Dec 07 14:13:05.518923 yofc-firewall-disposition-r380-20261207 setpriv[851]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 14:13:05.519397 yofc-firewall-disposition-r380-20261207 setpriv[847]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 14:13:06.326681 yofc-firewall-disposition-r380-20261207 setpriv[889]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 14:13:06.327240 yofc-firewall-disposition-r380-20261207 setpriv[870]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 14:13:07.557780 yofc-firewall-disposition-r380-20261207 setpriv[945]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 14:13:07.557975 yofc-firewall-disposition-r380-20261207 setpriv[936]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 14:13:07.785426 yofc-firewall-disposition-r380-20261207 setpriv[989]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 14:13:07.785631 yofc-firewall-disposition-r380-20261207 setpriv[970]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 14:13:07.968507 yofc-firewall-disposition-r380-20261207 setpriv[1009]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 14:13:07.969921 yofc-firewall-disposition-r380-20261207 setpriv[1001]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 14:13:08.323525 yofc-firewall-disposition-r380-20261207 setpriv[1067]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 14:13:08.323923 yofc-firewall-disposition-r380-20261207 setpriv[1059]: Kura firewall publication refused: NO_FIREWALL_RESULT
+--- journal: worker service results (this life):
+--- this container life in the journal:
+Dec 07 14:12:55.769075 yofc-firewall-disposition-r380-20261207 firewall[86]: Cannot restore site firewall rules: Original firewall publication is pending
+Dec 07 14:12:55.871182 yofc-firewall-disposition-r380-20261207 firewall[86]: Closed fallback rules applied until the site rules can be restored again: {'iptables': 5, 'ip6tables': 6}
+--- effective rules: nft lines 29; iptables filter lines 8; nat lines 4
+-P PREROUTING ACCEPT
+-P INPUT ACCEPT
+-P OUTPUT ACCEPT
+-P POSTROUTING ACCEPT
+--- units: active active inactive active

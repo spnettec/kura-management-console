@@ -1,0 +1,39 @@
+kura.log lines 393 -> 1302 (label closed-a)
+--- publication failures among the new kura.log lines:
+249:2026-12-07T13:47:33,882 [Start Level: Equinox Container: a0fa3e4d-0088-4314-9d8b-ff6f6225e75b] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to apply firewall configuration
+339:Caused by: java.io.EOFException: Incomplete firewall publication response
+349:2026-12-07T13:47:34,701 [Start Level: Equinox Container: a0fa3e4d-0088-4314-9d8b-ff6f6225e75b] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to set Firewall Flooding Protection
+424:Caused by: java.io.EOFException: Incomplete firewall publication response
+449:2026-12-07T13:47:36,293 [Start Level: Equinox Container: a0fa3e4d-0088-4314-9d8b-ff6f6225e75b] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to apply firewall configuration
+533:Caused by: java.io.EOFException: Incomplete firewall publication response
+543:2026-12-07T13:47:36,467 [Start Level: Equinox Container: a0fa3e4d-0088-4314-9d8b-ff6f6225e75b] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to set Firewall Flooding Protection
+612:Caused by: java.io.EOFException: Incomplete firewall publication response
+619:2026-12-07T13:47:36,620 [Start Level: Equinox Container: a0fa3e4d-0088-4314-9d8b-ff6f6225e75b] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to set Firewall Flooding Protection
+688:Caused by: java.io.EOFException: Incomplete firewall publication response
+718:2026-12-07T13:47:36,964 [Start Level: Equinox Container: a0fa3e4d-0088-4314-9d8b-ff6f6225e75b] ERROR o.e.k.n.c.NMConfigurationServiceImpl - Failed to apply network configuration
+719:org.eclipse.kura.KuraException: Configuration Error: Failed to replace all NAT rules with new ones for interfaces: []
+--- publication completions among the new kura.log lines: 5
+--- refused reasons among the new kura.log lines:
+--- journal of this container life, firewall publication worker and related units:
+Dec 07 13:47:33.801842 yofc-firewall-disposition-r380-20261207 setpriv[854]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 13:47:33.803635 yofc-firewall-disposition-r380-20261207 setpriv[846]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 13:47:34.691333 yofc-firewall-disposition-r380-20261207 setpriv[898]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 13:47:34.692910 yofc-firewall-disposition-r380-20261207 setpriv[879]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 13:47:36.287334 yofc-firewall-disposition-r380-20261207 setpriv[960]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 13:47:36.287548 yofc-firewall-disposition-r380-20261207 setpriv[940]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 13:47:36.460960 yofc-firewall-disposition-r380-20261207 setpriv[992]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 13:47:36.461176 yofc-firewall-disposition-r380-20261207 setpriv[978]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 13:47:36.614221 yofc-firewall-disposition-r380-20261207 setpriv[1012]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 13:47:36.614400 yofc-firewall-disposition-r380-20261207 setpriv[1004]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 13:47:36.958358 yofc-firewall-disposition-r380-20261207 setpriv[1069]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 13:47:36.958926 yofc-firewall-disposition-r380-20261207 setpriv[1061]: Kura firewall publication refused: NO_FIREWALL_RESULT
+--- journal: worker service results (this life):
+--- this container life in the journal:
+Dec 07 13:47:24.148592 yofc-firewall-disposition-r380-20261207 firewall[86]: Cannot restore site firewall rules: Pending firewall restore belongs to different inputs, Root, boot or namespace
+Dec 07 13:47:24.273655 yofc-firewall-disposition-r380-20261207 firewall[86]: Closed fallback rules applied until the site rules can be restored again: {'iptables': 5, 'ip6tables': 6}
+--- effective rules: nft lines 29; iptables filter lines 8; nat lines 4
+-P PREROUTING ACCEPT
+-P INPUT ACCEPT
+-P OUTPUT ACCEPT
+-P POSTROUTING ACCEPT
+--- units: active active inactive active

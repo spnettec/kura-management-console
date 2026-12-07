@@ -1,0 +1,42 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---< org.eclipse.kura:org.eclipse.kura.rest.configuration.provider >----
+[INFO] Building org.eclipse.kura.rest.configuration.provider 2.0.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.rest.configuration.provider ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/kura/kura/org.eclipse.kura.rest.configuration.provider/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/kura/kura/org.eclipse.kura.rest.configuration.provider/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.rest.configuration.provider ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/kura/kura/org.eclipse.kura.rest.configuration.provider/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 3 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.rest.configuration.provider ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 23 source files with javac [debug parameters release 21] to target/classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /Users/heyoulin/iot-kura-develop/git/kura/kura/org.eclipse.kura.rest.configuration.provider/src/main/java/org/eclipse/kura/internal/rest/configuration/ConfigurationRestService.java:[494,33] unreported exception org.eclipse.kura.KuraException; must be caught or declared to be thrown
+[INFO] 1 error
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[ERROR] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.443 s
+[INFO] Finished at: 2026-12-07T19:38:16+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.15.0:compile (default-compile) on project org.eclipse.kura.rest.configuration.provider: Compilation failure
+[ERROR] /Users/heyoulin/iot-kura-develop/git/kura/kura/org.eclipse.kura.rest.configuration.provider/src/main/java/org/eclipse/kura/internal/rest/configuration/ConfigurationRestService.java:[494,33] unreported exception org.eclipse.kura.KuraException; must be caught or declared to be thrown
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

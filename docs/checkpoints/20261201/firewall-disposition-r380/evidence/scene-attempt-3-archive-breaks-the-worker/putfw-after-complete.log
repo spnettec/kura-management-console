@@ -1,0 +1,18 @@
+[after-complete] PUT firewall.open.ports add udp/5354 -> 200  (0.1 s); rows 3 -> 4
+[after-complete] kernel rules with dport 5354: 0 after 53 s -> NOT APPLIED
+[after-complete] stored rows: 4; the row: 5354,udp,192.0.2.0/24,,,,,#
+    2026-12-07T14:14:45,706 [qtp1839124497-137] INFO  o.e.k.c.c.ConfigurationServiceImpl - Updating Configuration of ConfigurableComponent org.eclipse.kura.net.admin.FirewallConfigurationService ... Done.
+    2026-12-07T14:14:45,717 [ConfigurationListener Event Queue] INFO  o.e.k.n.a.FirewallConfigurationServiceImpl - firewall.open.ports absent from configuration; applying IPv4 safety default: 22,tcp,,,,,,#;443,tcp,,,,,,#;
+    2026-12-07T14:14:45,717 [ConfigurationListener Event Queue] INFO  o.e.k.n.a.FirewallConfigurationServiceImpl - firewall.open.ports absent from configuration; applying IPv4 safety default: 22,tcp,,,,,,#;443,tcp,,,,,,#;
+    2026-12-07T14:14:45,933 [ConfigurationListener Event Queue] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to apply firewall configuration
+    	at org.eclipse.kura.linux.net.iptables.AbstractLinuxFirewall.publishRules(AbstractLinuxFirewall.java:525)
+    	at org.eclipse.kura.linux.net.iptables.AbstractLinuxFirewall.publishCandidate(AbstractLinuxFirewall.java:499)
+    	at org.eclipse.kura.linux.net.iptables.AbstractLinuxFirewall.replaceConfiguredRules(AbstractLinuxFirewall.java:477)
+    	at org.eclipse.kura.net.admin.AbstractFirewallConfigurationServiceImpl.updated(AbstractFirewallConfigurationServiceImpl.java:111)
+    Caused by: java.io.EOFException: Incomplete firewall publication response
+    	at org.eclipse.kura.linux.net.iptables.FirewallPublicationSocket.transfer(FirewallPublicationSocket.java:74)
+    	at org.eclipse.kura.linux.net.iptables.FirewallPublicationSocket.exchange(FirewallPublicationSocket.java:89)
+    	at org.eclipse.kura.linux.net.iptables.ManagedFirewallPublication.publish(ManagedFirewallPublication.java:158)
+    	at org.eclipse.kura.linux.net.iptables.ManagedFirewallPublication.publish(ManagedFirewallPublication.java:109)
+    	at org.eclipse.kura.linux.net.iptables.AbstractLinuxFirewall.publishRules(AbstractLinuxFirewall.java:516)
+RESULT after-complete NOT-APPLIED

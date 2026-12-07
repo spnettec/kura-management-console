@@ -35,6 +35,7 @@ kura `9b62139d88` 从两份出厂快照里去掉了 `DataService`、`CloudServic
 - **值矛盾**：经带校验的入口（`networkConfiguration/v1`、GWT 事务）会被拒绝；经通用 Core 配置 REST 写入或经快照启动则**原样装入、不校验**。
 - **整份快照读不出**：改名 `.bad`，回退到上一份，之后每次启动都会重试它。连续多份读不出、IPv6/DHCP/DNS 属性缺失没有覆盖。
 - **最新快照为空**：Kura 进程在，但 HTTPS 不通、DHCP/DNS 不起、防火墙规则为 0（降级启动）。恢复只能是把真实快照复制成最新文件再重启；9443 恢复端点可达但 `/api/inspect` 只管钥，不管配置。
+- **更新一个没有定义的 pid**（kura `1a23894fa9`，分支头，随下一次标签移动生效）：通用配置 REST 回 **404** `No configuration definition for pid …; nothing was updated`，整批不落；此前是回 200 然后静默忽略。包卸载后留在快照里的实例同样 404；启动装载快照的路径不受影响。[R379](../../checkpoints/20261201/write-path-r379/README.md)
 
 实测范围：[R341](../../checkpoints/20261201/cm-recovery-r341/README.md)、[R345](../../checkpoints/20261201/cm-partial-r345/README.md)。
 
@@ -42,28 +43,29 @@ kura `9b62139d88` 从两份出厂快照里去掉了 `DataService`、`CloudServic
 
 - **现场规则**：网络与防火墙配置只经 `networkConfiguration/v1` 或 GWT 事务路径修改。通用 Core 配置 REST（`services/configuration/v2/configurableComponents/configurations/_update`）对网络与防火墙 pid **不做值校验**，会回 200 并把值写进配置存储。
 - 用户 2026-12-07 接受为本版状态：**坏值会进配置存储，但不生效**。防火墙服务对读不出的规则属性沿用上次生效的值，不会关掉管理端口；接口类坏值（前缀、状态名）由 NetworkManager 自己拒绝。修正方法是通过带校验的入口显式提交正确值。
-- **v4 防火墙读回窗口（处置待定）**：PUT 之后约 0.5–1 秒内 GET 仍是旧规则；这段时间里把读到的内容原样写回，会把刚提交的规则回退。现场做法：读改写之前等配置事件，或至少等 1–2 秒。快照与重启不受影响。
+- **v4 防火墙读回窗口**：此前 PUT 之后约 0.5–1 秒内 GET 仍是旧规则，这段时间里原样写回会把刚提交的规则回退（R337 量到 +1.086 秒）。kura `1a23894fa9`（分支头，随下一次标签移动生效）让写入方在服务锁之外等自配置组件报出提交的键（最多两秒）：PUT 返回后 0.03 秒的第一次 GET 已含新规则，原样写回不再回退。[R379](../../checkpoints/20261201/write-path-r379/README.md)
 
-实测范围：[R338](../../checkpoints/20261201/config-entry-r338/README.md)、[R344](../../checkpoints/20261201/firewall-selfguard-r344/README.md)、[R337](../../checkpoints/20261201/firewall-readback-r337/README.md)。
+实测范围：[R338](../../checkpoints/20261201/config-entry-r338/README.md)、[R344](../../checkpoints/20261201/firewall-selfguard-r344/README.md)、[R337](../../checkpoints/20261201/firewall-readback-r337/README.md)、[R379](../../checkpoints/20261201/write-path-r379/README.md)。
 
-## 6. 启动期站点防火墙恢复被中断之后（处置待定）
+## 6. 启动期站点防火墙恢复被中断之后（处置命令已提供）
 
-- **症状**：一次启动在防火墙恢复进行中被关机或重启后，之后每次启动 Kura 日志都有 `Cannot restore site firewall rules: Pending firewall restore belongs to different inputs, Root, boot or namespace`，防火墙发布全部被拒，站点防火墙策略与 DHCP **在正确快照恢复后仍不生效**。
-- **手工处置**：以 Root 把 `/var/lib/kura-legacy-firewall/boot-restore/` 下的未决记录移走，再重启；R342 的现场这样做之后完全恢复。
-- **产品内处置命令待定**：是否补一个 Root 授权的处置命令（核对未决记录绑定的输入后明确完成或放弃并留回执）。
+- **症状**：一次启动在防火墙恢复进行中被关机或重启后，之后每次启动 journal 与 Kura 日志都有 `Cannot restore site firewall rules: Pending firewall restore belongs to different inputs, Root, boot or namespace`，防火墙发布全部被拒，站点防火墙策略与 DHCP **在正确快照恢复后仍不生效**。
+- **这种启动现在是封闭的**（kura-networking `5f8d68f`，分支头，随下一次标签移动生效）：见第 8 节的封闭规则——loopback、网关自己发起的连接的回包、ICMP、DHCP 客户端、SSH 22 放行，其余入站丢弃。
+- **处置**（Root）：`/opt/eclipse/kura/bin/firewall --disposition status` 看有没有待处置的恢复记录；`--disposition complete-restore` 核对记录后归档并**当场恢复**站点规则；`--disposition abandon-restore` 只归档，把规则留给下一次启动。每一步都在 `/var/lib/kura-legacy-firewall/boot-restore/dispositions/` 留回执，记录不删除。Kura 在封闭期间被拒的那次防火墙更新留在配置里，恢复之后下一次更新或重启才会带出来。
+- **仍然手工的情况**：记录本身不是合法的恢复记录（命令会拒绝并保持原样）。
 
-实测范围：[R342](../../checkpoints/20261201/bilingual-firewall-r342/README.md)。
+实测范围：[R342](../../checkpoints/20261201/bilingual-firewall-r342/README.md)（发现）、[R380](../../checkpoints/20261201/firewall-disposition-r380/README.md)（处置命令）。
 
 ## 7. 云连接：broker 中断后不自动重连
 
 Raw MQTT 栈在 broker 中断后不会自己重连，需要做一次 `connect`；口令错误与地址不可达会被拒绝且状态可见，修正后可恢复。[R340](../../checkpoints/20261201/cloud-recovery-r340/README.md)
 
-## 8. 冷启后站点防火墙不恢复、Kura 的防火墙与 NAT 也不发布（原因已定位，处置待定）
+## 8. 冷启后站点防火墙不恢复、Kura 的防火墙与 NAT 也不发布（原因已定位；产品不改，这种启动改为封闭）
 
-- **症状**：某一次启动的 journal 里有 `Cannot restore site firewall rules: Original firewall publication is pending`，之后 `Firewall publication failed: UNPAIRED: original firewall request` 与 `Kura firewall publication refused: NO_FIREWALL_RESULT` 成对出现；Kura 日志里是 `Failed to apply firewall configuration`、`Failed to set Firewall Flooding Protection`、`Failed to replace all NAT rules`，原因都是 `Incomplete firewall publication response`。**那一次启动里内核没有 Kura 的规则**（`nft list ruleset` 为空，`iptables -S` 只剩三条默认链、策略 ACCEPT），站点自己的防火墙规则与 Kura 的开放端口、NAT 都不生效。Kura 进程、HTTPS、Agent 照常。
+- **症状**：某一次启动的 journal 里有 `Cannot restore site firewall rules: Original firewall publication is pending`，之后 `Firewall publication failed: UNPAIRED: original firewall request` 与 `Kura firewall publication refused: NO_FIREWALL_RESULT` 成对出现；Kura 日志里是 `Failed to apply firewall configuration`、`Failed to set Firewall Flooding Protection`、`Failed to replace all NAT rules`，原因都是 `Incomplete firewall publication response`。**那一次启动里内核没有 Kura 的规则**，站点自己的防火墙规则与 Kura 的开放端口、NAT 都不生效。Kura 进程、Agent 照常。标签里的包此时是内核默认 ACCEPT（不过滤）；**kura-networking `5f8d68f`（分支头，随下一次标签移动生效）把这种启动改为封闭**：IPv4、IPv6 的 INPUT、FORWARD 为 DROP，只放行 loopback、网关自己发起的连接的回包、ICMP 与邻居发现、DHCP 客户端和 SSH 22；本机的 Kura REST、恢复端点和 Agent 的管理通道都正常，LAN 侧的 DHCP 服务端、DNS、443 不可达，`/var/lib/kura-legacy-firewall/boot-restore/closed-fallback.json` 记着原因。
 - **原因**：防火墙发布的 Root 作用域把根文件系统的**设备号**算在内。此前每次发布都记录在设备号 X 下；某次启动根设备号变成 Y，这次启动就把它们全部当成“另一个 Root 的发布”，拒绝恢复也拒绝发布。
 - **什么时候发生**：在 OrbStack/Docker 容器里，overlay 根的设备号大多数启动是 44，偶尔是 49、54（宿主有负载时更容易出现）。实体机与 VM 的根设备号由主次设备号决定，目前只在容器里见到过；在真实设备上是否可能变化（换过存储、设备号重新编号）没有实测。
-- **现场做法**：启动后核对两样——`stat -c '%d:%i' /` 的设备号是否与平时相同，以及 `nft list ruleset | wc -l`、`iptables -S | wc -l` 是否有 Kura 的规则。设备号变了且规则不在，就**再重启一次**；设备号回到原值后下一次启动自己恢复。失败的启动不留下新的发布记录，所以设备号一直回不去的话会一直失败。
-- **产品处置待定**：作用域是否不再把设备号算进去；配不上 Root 的那次启动是否应该拒绝启动网络服务或落到封闭的默认规则（现在是内核默认 ACCEPT）；与第 6 节的处置命令是否一并考虑。
+- **现场做法**：`/opt/eclipse/kura/bin/firewall --disposition status` 报 `pendingPublication: true`（或看 `stat -c '%d:%i' /` 的设备号是否与平时相同）就是这种启动：网关封闭但可经 SSH 与管理通道到达，**再重启一次**；设备号回到原值后那一次启动自己恢复、封闭记录自动删除。封闭期间 `dpkg` 维护 Networking 包会被拒（`Cannot maintain Networking packages: Original firewall publication is pending`），等恢复后再做。
+- **用户 2026-12-07 决定产品不改**（记为容器环境限制）：作用域照旧含设备号。给这类启动做 Root 处置的三种做法都在实证中被否决（原生 worker 只认它自己作用域下的记录，见 R380），所以**没有**它的处置命令。产品里不含设备号的 `kernel-fh-v2` Root 域在 OverlayFS 上不受支持。实体机与 VM 的根设备号由主次设备号决定，目前只在容器里见到过。
 
-实测范围：[R369](../../checkpoints/20261201/dp-install-r369/README.md)（首次出现）、[R370](../../checkpoints/20261201/firewall-boot-r370/README.md)、[R371](../../checkpoints/20261201/firewall-dp-boot-r371/README.md)、[R372](../../checkpoints/20261201/firewall-cold-stress-r372/README.md)、[R374](../../checkpoints/20261201/firewall-cold-catch-r374/README.md)（定位）。
+实测范围：[R369](../../checkpoints/20261201/dp-install-r369/README.md)（首次出现）、[R370](../../checkpoints/20261201/firewall-boot-r370/README.md)、[R371](../../checkpoints/20261201/firewall-dp-boot-r371/README.md)、[R372](../../checkpoints/20261201/firewall-cold-stress-r372/README.md)、[R374](../../checkpoints/20261201/firewall-cold-catch-r374/README.md)（定位）、[R380](../../checkpoints/20261201/firewall-disposition-r380/README.md)（封闭规则与处置命令）。

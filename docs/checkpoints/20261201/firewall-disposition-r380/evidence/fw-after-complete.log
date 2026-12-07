@@ -1,0 +1,37 @@
+kura.log lines 1319 -> 1363 (label after-complete)
+--- publication failures among the new kura.log lines:
+15:2026-12-07T14:37:12,947 [ConfigurationListener Event Queue] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to apply firewall configuration
+38:Caused by: java.io.EOFException: Incomplete firewall publication response
+--- publication completions among the new kura.log lines: 0
+--- refused reasons among the new kura.log lines:
+--- journal of this container life, firewall publication worker and related units:
+Dec 07 14:33:38.282434 yofc-firewall-disposition-r380-20261207 setpriv[853]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 14:33:38.283357 yofc-firewall-disposition-r380-20261207 setpriv[840]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 14:33:39.577953 yofc-firewall-disposition-r380-20261207 setpriv[879]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 14:33:39.581932 yofc-firewall-disposition-r380-20261207 setpriv[866]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 14:33:41.780556 yofc-firewall-disposition-r380-20261207 setpriv[928]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 14:33:41.783971 yofc-firewall-disposition-r380-20261207 setpriv[911]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 14:33:42.712683 yofc-firewall-disposition-r380-20261207 setpriv[974]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 14:33:42.712928 yofc-firewall-disposition-r380-20261207 setpriv[960]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 14:33:42.918209 yofc-firewall-disposition-r380-20261207 setpriv[1012]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 14:33:42.918315 yofc-firewall-disposition-r380-20261207 setpriv[993]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 14:33:43.368638 yofc-firewall-disposition-r380-20261207 setpriv[1071]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 14:33:43.370431 yofc-firewall-disposition-r380-20261207 setpriv[1063]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 14:37:12.940637 yofc-firewall-disposition-r380-20261207 setpriv[2013]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 14:37:12.941820 yofc-firewall-disposition-r380-20261207 setpriv[2005]: Kura firewall publication refused: NO_FIREWALL_RESULT
+--- journal: worker service results (this life):
+--- this container life in the journal:
+Dec 07 14:33:28.784606 yofc-firewall-disposition-r380-20261207 firewall[86]: Cannot restore site firewall rules: Pending firewall restore belongs to different inputs, Root, boot or namespace
+Dec 07 14:33:28.885381 yofc-firewall-disposition-r380-20261207 firewall[86]: Closed fallback rules applied until the site rules can be restored again: {'iptables': 5, 'ip6tables': 6}
+--- effective rules: nft lines 373; iptables filter lines 30; nat lines 25
+-P PREROUTING ACCEPT
+-P INPUT ACCEPT
+-P OUTPUT ACCEPT
+-P POSTROUTING ACCEPT
+-N input-kura
+-N output-kura
+-N postrouting-kura
+-N postrouting-kura-ipf
+-N postrouting-kura-pf
+-N prerouting-kura
+--- units: active active inactive active

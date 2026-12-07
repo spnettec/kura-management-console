@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/srv/yofc-r379/verify.py", line 134, in <module>
+    st, raw, dt = put(CORE, [{'pid': 'no.such.pid', 'properties': {'r379.marker': {'value': 'x', 'type': 'STRING'}}}])
+                  ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/yofc-r379/verify.py", line 120, in put
+    st, _, raw = s.call('PUT', route + '/_update', {'configs': configs, 'takeSnapshot': snapshot})
+                 ^
+NameError: name 's' is not defined. Did you mean: 'os'?

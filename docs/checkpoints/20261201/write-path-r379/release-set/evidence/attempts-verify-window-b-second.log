@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/srv/yofc-r379/verify.py", line 199, in <module>
+    assert st == 200 and first_has and st2 == 200 and '5353' in after_writeback and kernel()['5353'] == '1', result
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'label': 'window-b', 'variant': 'b', 'put': 400, 'put_seconds': 0.014, 'first_get_after_seconds': 0.027, 'first_get_has_new_port': False, 'write_back': 200, 'port_after_writeback': False, 'kernel_before': {'67': '0', '5353': '0', '8080': '0'}, 'kernel_after': {'67': '0', '5353': '0', '8080': '0'}}

@@ -1,0 +1,718 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------< org.eclipse.kura:org.eclipse.kura.core.configuration >--------
+[INFO] Building org.eclipse.kura.core.configuration 3.0.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.core.configuration ---
+[INFO] Executing tasks
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/kura/kura/org.eclipse.kura.core.configuration/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.core.configuration ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/kura/kura/org.eclipse.kura.core.configuration/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 5 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.core.configuration ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 43 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.core.configuration ---
+[INFO] Copying 5 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.core.configuration ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 53 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] /Users/heyoulin/iot-kura-develop/git/kura/kura/org.eclipse.kura.core.configuration/src/test/java/org/eclipse/kura/core/configuration/CloudConfigurationHandlerFailureTest.java: /Users/heyoulin/iot-kura-develop/git/kura/kura/org.eclipse.kura.core.configuration/src/test/java/org/eclipse/kura/core/configuration/CloudConfigurationHandlerFailureTest.java uses or overrides a deprecated API.
+[INFO] /Users/heyoulin/iot-kura-develop/git/kura/kura/org.eclipse.kura.core.configuration/src/test/java/org/eclipse/kura/core/configuration/CloudConfigurationHandlerFailureTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] /Users/heyoulin/iot-kura-develop/git/kura/kura/org.eclipse.kura.core.configuration/src/test/java/org/eclipse/kura/core/configuration/MetadataRefreshTest.java: Some input files use unchecked or unsafe operations.
+[INFO] /Users/heyoulin/iot-kura-develop/git/kura/kura/org.eclipse.kura.core.configuration/src/test/java/org/eclipse/kura/core/configuration/MetadataRefreshTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.core.configuration ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.eclipse.kura.core.configuration.RollbackConvergenceTest
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-native-handback-r137/maven/net/bytebuddy/byte-buddy-agent/1.18.10/byte-buddy-agent-1.18.10.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-07T11:21:42.681536Z main ERROR Log4j API could not find a logging provider.
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.740 s -- in org.eclipse.kura.core.configuration.RollbackConvergenceTest
+[INFO] Running org.eclipse.kura.core.configuration.ProviderCoreReadReentryTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in org.eclipse.kura.core.configuration.ProviderCoreReadReentryTest
+[INFO] Running org.eclipse.kura.core.configuration.FactoryRollbackRegistrationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in org.eclipse.kura.core.configuration.FactoryRollbackRegistrationTest
+[INFO] Running org.eclipse.kura.core.configuration.ProviderConfigurationReadsTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.147 s -- in org.eclipse.kura.core.configuration.ProviderConfigurationReadsTest
+[INFO] Running org.eclipse.kura.core.configuration.ExternalConfigurationRoutingTest
+[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.135 s -- in org.eclipse.kura.core.configuration.ExternalConfigurationRoutingTest
+[INFO] Running org.eclipse.kura.core.configuration.util.ComponentMetadataDiscoveryTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.082 s -- in org.eclipse.kura.core.configuration.util.ComponentMetadataDiscoveryTest
+[INFO] Running org.eclipse.kura.core.configuration.util.ComponentUtilTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.eclipse.kura.core.configuration.util.ComponentUtilTest
+[INFO] Running org.eclipse.kura.core.configuration.CloudConfigurationHandlerFailureTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.047 s -- in org.eclipse.kura.core.configuration.CloudConfigurationHandlerFailureTest
+[INFO] Running org.eclipse.kura.core.configuration.ProviderReadBoundsTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.167 s -- in org.eclipse.kura.core.configuration.ProviderReadBoundsTest
+[INFO] Running org.eclipse.kura.core.configuration.ConfigurationConstraintsTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.053 s -- in org.eclipse.kura.core.configuration.ConfigurationConstraintsTest
+[INFO] Running org.eclipse.kura.core.configuration.SnapshotFactoryRestoreTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in org.eclipse.kura.core.configuration.SnapshotFactoryRestoreTest
+[INFO] Running org.eclipse.kura.core.configuration.ConfigurationRevisionTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.045 s -- in org.eclipse.kura.core.configuration.ConfigurationRevisionTest
+[INFO] Running org.eclipse.kura.core.configuration.SelfConfiguringServiceSelectionTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.055 s -- in org.eclipse.kura.core.configuration.SelfConfiguringServiceSelectionTest
+[INFO] Running org.eclipse.kura.core.configuration.PasswordCollectionTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in org.eclipse.kura.core.configuration.PasswordCollectionTest
+[INFO] Running org.eclipse.kura.core.configuration.ProviderPasswordRepresentationTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.029 s -- in org.eclipse.kura.core.configuration.ProviderPasswordRepresentationTest
+[INFO] Running org.eclipse.kura.core.configuration.ConditionalWriteOutcomeTest
+[ERROR] Tests run: 4, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.016 s <<< FAILURE! -- in org.eclipse.kura.core.configuration.ConditionalWriteOutcomeTest
+[ERROR] org.eclipse.kura.core.configuration.ConditionalWriteOutcomeTest.aFatalBatchFailureStillWithholdsAllAdmittedRevisionsBeforePropagating -- Time elapsed: 0.004 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.AssertionError> but was: <org.eclipse.kura.KuraException>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:67)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)
+	at org.eclipse.kura.core.configuration.ConditionalWriteOutcomeTest.aFatalBatchFailureStillWithholdsAllAdmittedRevisionsBeforePropagating(ConditionalWriteOutcomeTest.java:68)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: org.eclipse.kura.KuraException: Error updating Configuration of ConfigurableComponent {0}
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$updateConfigurationsIfUnchanged$1(ConfigurationServiceImpl.java:720)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$withProviderValidation$5(ConfigurationServiceImpl.java:1343)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.validateProviders(ConfigurationServiceImpl.java:1376)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.withProviderValidation(ConfigurationServiceImpl.java:1339)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.withProviderValidation(ConfigurationServiceImpl.java:1333)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.updateConfigurationsIfUnchanged(ConfigurationServiceImpl.java:712)
+	at org.eclipse.kura.core.configuration.ConditionalWriteOutcomeTest.lambda$aFatalBatchFailureStillWithholdsAllAdmittedRevisionsBeforePropagating$0(ConditionalWriteOutcomeTest.java:68)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:53)
+	... 6 more
+Caused by: java.lang.NullPointerException: Cannot invoke "org.eclipse.kura.system.SystemService.getKuraSnapshotsDirectory()" because "this.systemService" is null
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.getSnapshotsDirectory(ConfigurationServiceImpl.java:2495)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.getSnapshotsInternal(ConfigurationServiceImpl.java:2463)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.getSnapshots(ConfigurationServiceImpl.java:1662)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.loadLatestSnapshotConfigurations(ConfigurationServiceImpl.java:2655)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.buildCurrentConfiguration(ConfigurationServiceImpl.java:3070)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.buildCurrentConfiguration(ConfigurationServiceImpl.java:3022)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.updateConfigurationsInternal(ConfigurationServiceImpl.java:1957)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$dispatchUpdate$4(ConfigurationServiceImpl.java:1298)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$withProviderValidation$5(ConfigurationServiceImpl.java:1343)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.validateProviders(ConfigurationServiceImpl.java:1376)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.withProviderValidation(ConfigurationServiceImpl.java:1339)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.withProviderValidation(ConfigurationServiceImpl.java:1333)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.dispatchUpdate(ConfigurationServiceImpl.java:1287)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$updateConfigurationsIfUnchanged$1(ConfigurationServiceImpl.java:715)
+	... 13 more
+
+[INFO] Running org.eclipse.kura.core.configuration.JournalReleaseHandoffTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.168 s -- in org.eclipse.kura.core.configuration.JournalReleaseHandoffTest
+[INFO] Running org.eclipse.kura.core.configuration.ConfigurationDeletionClosureTest
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.095 s -- in org.eclipse.kura.core.configuration.ConfigurationDeletionClosureTest
+[INFO] Running org.eclipse.kura.core.configuration.ConfigurationOperationReceiptTest
+[ERROR] Tests run: 15, Failures: 0, Errors: 2, Skipped: 0, Time elapsed: 0.904 s <<< FAILURE! -- in org.eclipse.kura.core.configuration.ConfigurationOperationReceiptTest
+[ERROR] org.eclipse.kura.core.configuration.ConfigurationOperationReceiptTest.legacyWriterReenteredDuringPreflightCannotConsumeTheClientIntent -- Time elapsed: 0.036 s <<< ERROR!
+org.eclipse.kura.KuraException: Error updating Configuration of ConfigurableComponent {0}
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$applyConfigurationPlan$2(ConfigurationServiceImpl.java:886)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$withProviderValidation$5(ConfigurationServiceImpl.java:1343)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.validateProviders(ConfigurationServiceImpl.java:1376)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.withProviderValidation(ConfigurationServiceImpl.java:1339)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.applyConfigurationPlan(ConfigurationServiceImpl.java:853)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.applyRecordedConfigurationPlan(ConfigurationServiceImpl.java:923)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.applyConfigurationPlanIfUnchanged(ConfigurationServiceImpl.java:901)
+	at org.eclipse.kura.core.configuration.ConfigurationOperationReceiptTest.legacyWriterReenteredDuringPreflightCannotConsumeTheClientIntent(ConfigurationOperationReceiptTest.java:382)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: java.lang.NullPointerException: Cannot invoke "org.eclipse.kura.system.SystemService.getKuraSnapshotsDirectory()" because "this.systemService" is null
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.getSnapshotsDirectory(ConfigurationServiceImpl.java:2495)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.getSnapshotsInternal(ConfigurationServiceImpl.java:2463)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.getSnapshots(ConfigurationServiceImpl.java:1662)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.loadLatestSnapshotConfigurations(ConfigurationServiceImpl.java:2655)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.buildCurrentConfiguration(ConfigurationServiceImpl.java:3070)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.buildCurrentConfiguration(ConfigurationServiceImpl.java:3022)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.updateConfigurationsInternal(ConfigurationServiceImpl.java:1957)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$dispatchUpdate$4(ConfigurationServiceImpl.java:1298)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$withProviderValidation$5(ConfigurationServiceImpl.java:1343)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.validateProviders(ConfigurationServiceImpl.java:1376)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.withProviderValidation(ConfigurationServiceImpl.java:1339)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.withProviderValidation(ConfigurationServiceImpl.java:1333)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.dispatchUpdate(ConfigurationServiceImpl.java:1287)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$applyConfigurationPlan$2(ConfigurationServiceImpl.java:881)
+	... 10 more
+
+[ERROR] org.eclipse.kura.core.configuration.ConfigurationOperationReceiptTest.committedPlanHasValueFreeDurableReceiptAndCannotReplayAfterRestart -- Time elapsed: 0.033 s <<< ERROR!
+org.eclipse.kura.KuraException: Error updating Configuration of ConfigurableComponent {0}
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$applyConfigurationPlan$2(ConfigurationServiceImpl.java:886)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$withProviderValidation$5(ConfigurationServiceImpl.java:1343)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.validateProviders(ConfigurationServiceImpl.java:1376)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.withProviderValidation(ConfigurationServiceImpl.java:1339)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.applyConfigurationPlan(ConfigurationServiceImpl.java:853)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.applyRecordedConfigurationPlan(ConfigurationServiceImpl.java:923)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.applyConfigurationPlanIfUnchanged(ConfigurationServiceImpl.java:901)
+	at org.eclipse.kura.core.configuration.ConfigurationOperationReceiptTest.committedPlanHasValueFreeDurableReceiptAndCannotReplayAfterRestart(ConfigurationOperationReceiptTest.java:70)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: java.lang.NullPointerException: Cannot invoke "org.eclipse.kura.system.SystemService.getKuraSnapshotsDirectory()" because "this.systemService" is null
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.getSnapshotsDirectory(ConfigurationServiceImpl.java:2495)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.getSnapshotsInternal(ConfigurationServiceImpl.java:2463)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.getSnapshots(ConfigurationServiceImpl.java:1662)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.loadLatestSnapshotConfigurations(ConfigurationServiceImpl.java:2655)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.buildCurrentConfiguration(ConfigurationServiceImpl.java:3070)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.buildCurrentConfiguration(ConfigurationServiceImpl.java:3022)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.updateConfigurationsInternal(ConfigurationServiceImpl.java:1957)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$dispatchUpdate$4(ConfigurationServiceImpl.java:1298)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$withProviderValidation$5(ConfigurationServiceImpl.java:1343)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.validateProviders(ConfigurationServiceImpl.java:1376)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.withProviderValidation(ConfigurationServiceImpl.java:1339)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.withProviderValidation(ConfigurationServiceImpl.java:1333)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.dispatchUpdate(ConfigurationServiceImpl.java:1287)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$applyConfigurationPlan$2(ConfigurationServiceImpl.java:881)
+	... 10 more
+
+[INFO] Running org.eclipse.kura.core.configuration.SnapshotLogicalPasswordBoundaryTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in org.eclipse.kura.core.configuration.SnapshotLogicalPasswordBoundaryTest
+[INFO] Running org.eclipse.kura.core.configuration.ProviderDefinitionTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.159 s -- in org.eclipse.kura.core.configuration.ProviderDefinitionTest
+[INFO] Running org.eclipse.kura.core.configuration.SnapshotPersistenceTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.095 s -- in org.eclipse.kura.core.configuration.SnapshotPersistenceTest
+[INFO] Running org.eclipse.kura.core.configuration.PasswordTypePreservationTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.061 s -- in org.eclipse.kura.core.configuration.PasswordTypePreservationTest
+[INFO] Running org.eclipse.kura.core.configuration.ConfigurationRevisionAdmissionTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.039 s -- in org.eclipse.kura.core.configuration.ConfigurationRevisionAdmissionTest
+[INFO] Running org.eclipse.kura.core.configuration.MetaTypeProviderLifecycleTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.239 s -- in org.eclipse.kura.core.configuration.MetaTypeProviderLifecycleTest
+[INFO] Running org.eclipse.kura.core.configuration.ConfigurationIntentJournalTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.287 s -- in org.eclipse.kura.core.configuration.ConfigurationIntentJournalTest
+[INFO] Running org.eclipse.kura.core.configuration.ProviderDeletionReadBudgetTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.322 s -- in org.eclipse.kura.core.configuration.ProviderDeletionReadBudgetTest
+[INFO] Running org.eclipse.kura.core.configuration.ConfigurationDeletionGuardPackagedLinkageTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in org.eclipse.kura.core.configuration.ConfigurationDeletionGuardPackagedLinkageTest
+[INFO] Running org.eclipse.kura.core.configuration.ProviderValidationReadBudgetTest
+[ERROR] Tests run: 2, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 1.035 s <<< FAILURE! -- in org.eclipse.kura.core.configuration.ProviderValidationReadBudgetTest
+[ERROR] org.eclipse.kura.core.configuration.ProviderValidationReadBudgetTest.aDispatchedWriterDoesNotInheritTheSpentValidationReadBudget -- Time elapsed: 0.725 s <<< ERROR!
+org.eclipse.kura.KuraException: Error updating Configuration of ConfigurableComponent {0}
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$applyConfigurationPlan$2(ConfigurationServiceImpl.java:886)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$withProviderValidation$5(ConfigurationServiceImpl.java:1343)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.validateProviders(ConfigurationServiceImpl.java:1376)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$validateProviders$6(ConfigurationServiceImpl.java:1371)
+	at org.eclipse.kura.core.configuration.ProviderDefinition.withValidatedProperties(ProviderDefinition.java:147)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$validateProviders$7(ConfigurationServiceImpl.java:1371)
+	at org.eclipse.kura.core.configuration.ProviderDefinition.withSource(ProviderDefinition.java:124)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.validateProviders(ConfigurationServiceImpl.java:1359)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.withProviderValidation(ConfigurationServiceImpl.java:1339)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.applyConfigurationPlan(ConfigurationServiceImpl.java:853)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.applyConfigurationPlanIfUnchanged(ConfigurationServiceImpl.java:758)
+	at org.eclipse.kura.core.configuration.ProviderValidationReadBudgetTest.aDispatchedWriterDoesNotInheritTheSpentValidationReadBudget(ProviderValidationReadBudgetTest.java:58)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: org.eclipse.kura.KuraException: Configuration Error: Error getting configuration for component first.provider
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.getComponentConfigurationsInternal(ConfigurationServiceImpl.java:2027)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.getComponentConfigurationsInternal(ConfigurationServiceImpl.java:2010)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.buildCurrentConfiguration(ConfigurationServiceImpl.java:3033)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.buildCurrentConfiguration(ConfigurationServiceImpl.java:3022)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.updateConfigurationsInternal(ConfigurationServiceImpl.java:1957)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$dispatchUpdate$4(ConfigurationServiceImpl.java:1298)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$withProviderValidation$5(ConfigurationServiceImpl.java:1343)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.validateProviders(ConfigurationServiceImpl.java:1376)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$validateProviders$6(ConfigurationServiceImpl.java:1371)
+	at org.eclipse.kura.core.configuration.ProviderDefinition.withValidatedProperties(ProviderDefinition.java:147)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$validateProviders$7(ConfigurationServiceImpl.java:1371)
+	at org.eclipse.kura.core.configuration.ProviderDefinition.withSource(ProviderDefinition.java:124)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.validateProviders(ConfigurationServiceImpl.java:1359)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.withProviderValidation(ConfigurationServiceImpl.java:1339)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.withProviderValidation(ConfigurationServiceImpl.java:1333)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.dispatchUpdate(ConfigurationServiceImpl.java:1287)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$applyConfigurationPlan$2(ConfigurationServiceImpl.java:881)
+	... 14 more
+Caused by: org.eclipse.kura.core.configuration.ProviderConfigurationReads$Unavailable: Configuration Error: Provider read deadline expired
+	at org.eclipse.kura.core.configuration.ProviderConfigurationReads.read(ProviderConfigurationReads.java:83)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.getSelfConfiguringComponentConfiguration(ConfigurationServiceImpl.java:2334)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.getComponentConfigurationInternal(ConfigurationServiceImpl.java:2044)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.getComponentConfigurationsInternal(ConfigurationServiceImpl.java:2019)
+	... 30 more
+
+[INFO] Running org.eclipse.kura.core.configuration.SnapshotPasswordSourcesTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.071 s -- in org.eclipse.kura.core.configuration.SnapshotPasswordSourcesTest
+[INFO] Running org.eclipse.kura.core.configuration.ConfigurationPlanAdmissionTest
+[ERROR] Tests run: 16, Failures: 1, Errors: 3, Skipped: 0, Time elapsed: 0.018 s <<< FAILURE! -- in org.eclipse.kura.core.configuration.ConfigurationPlanAdmissionTest
+[ERROR] org.eclipse.kura.core.configuration.ConfigurationPlanAdmissionTest.twoCompetingPlansCannotBothPassTheSameGuard -- Time elapsed: 0.001 s <<< ERROR!
+java.util.concurrent.ExecutionException: org.eclipse.kura.KuraException: Error updating Configuration of ConfigurableComponent {0}
+	at java.base/java.util.concurrent.FutureTask.report(FutureTask.java:122)
+	at java.base/java.util.concurrent.FutureTask.get(FutureTask.java:205)
+	at org.eclipse.kura.core.configuration.ConfigurationPlanAdmissionTest.twoCompetingPlansCannotBothPassTheSameGuard(ConfigurationPlanAdmissionTest.java:269)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: org.eclipse.kura.KuraException: Error updating Configuration of ConfigurableComponent {0}
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$applyConfigurationPlan$2(ConfigurationServiceImpl.java:886)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$withProviderValidation$5(ConfigurationServiceImpl.java:1343)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.validateProviders(ConfigurationServiceImpl.java:1376)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.withProviderValidation(ConfigurationServiceImpl.java:1339)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.applyConfigurationPlan(ConfigurationServiceImpl.java:853)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.applyConfigurationPlanIfUnchanged(ConfigurationServiceImpl.java:758)
+	at org.eclipse.kura.core.configuration.ConfigurationPlanAdmissionTest.lambda$twoCompetingPlansCannotBothPassTheSameGuard$15(ConfigurationPlanAdmissionTest.java:266)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: java.lang.NullPointerException: Cannot invoke "org.eclipse.kura.system.SystemService.getKuraSnapshotsDirectory()" because "<local2>.systemService" is null
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.getSnapshotsDirectory(ConfigurationServiceImpl.java:2495)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.getSnapshotsInternal(ConfigurationServiceImpl.java:2463)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.getSnapshots(ConfigurationServiceImpl.java:1662)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.loadLatestSnapshotConfigurations(ConfigurationServiceImpl.java:2655)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.buildCurrentConfiguration(ConfigurationServiceImpl.java:3070)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.buildCurrentConfiguration(ConfigurationServiceImpl.java:3022)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.updateConfigurationsInternal(ConfigurationServiceImpl.java:1957)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$dispatchUpdate$4(ConfigurationServiceImpl.java:1298)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$withProviderValidation$5(ConfigurationServiceImpl.java:1343)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.validateProviders(ConfigurationServiceImpl.java:1376)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.withProviderValidation(ConfigurationServiceImpl.java:1339)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.withProviderValidation(ConfigurationServiceImpl.java:1333)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.dispatchUpdate(ConfigurationServiceImpl.java:1287)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$applyConfigurationPlan$2(ConfigurationServiceImpl.java:881)
+	... 10 more
+
+[ERROR] org.eclipse.kura.core.configuration.ConfigurationPlanAdmissionTest.snapshotFailureWithholdsUnchangedReadGuardsAsWellAsWrittenTargets -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <submitted> but was: <second>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at org.eclipse.kura.core.configuration.ConfigurationPlanAdmissionTest.snapshotFailureWithholdsUnchangedReadGuardsAsWellAsWrittenTargets(ConfigurationPlanAdmissionTest.java:213)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] org.eclipse.kura.core.configuration.ConfigurationPlanAdmissionTest.deletionCreationAndUpdatesUseOneAdmissionAndOneFinalSnapshot -- Time elapsed: 0 s <<< ERROR!
+org.eclipse.kura.KuraException: Error updating Configuration of ConfigurableComponent {0}
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$applyConfigurationPlan$2(ConfigurationServiceImpl.java:886)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$withProviderValidation$5(ConfigurationServiceImpl.java:1343)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.validateProviders(ConfigurationServiceImpl.java:1376)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.withProviderValidation(ConfigurationServiceImpl.java:1339)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.applyConfigurationPlan(ConfigurationServiceImpl.java:853)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.applyConfigurationPlanIfUnchanged(ConfigurationServiceImpl.java:758)
+	at org.eclipse.kura.core.configuration.ConfigurationPlanAdmissionTest.deletionCreationAndUpdatesUseOneAdmissionAndOneFinalSnapshot(ConfigurationPlanAdmissionTest.java:135)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: java.lang.NullPointerException: Cannot invoke "org.eclipse.kura.system.SystemService.getKuraSnapshotsDirectory()" because "<local2>.systemService" is null
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.getSnapshotsDirectory(ConfigurationServiceImpl.java:2495)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.getSnapshotsInternal(ConfigurationServiceImpl.java:2463)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.getSnapshots(ConfigurationServiceImpl.java:1662)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.loadLatestSnapshotConfigurations(ConfigurationServiceImpl.java:2655)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.buildCurrentConfiguration(ConfigurationServiceImpl.java:3070)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.buildCurrentConfiguration(ConfigurationServiceImpl.java:3022)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.updateConfigurationsInternal(ConfigurationServiceImpl.java:1957)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$dispatchUpdate$4(ConfigurationServiceImpl.java:1298)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$withProviderValidation$5(ConfigurationServiceImpl.java:1343)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.validateProviders(ConfigurationServiceImpl.java:1376)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.withProviderValidation(ConfigurationServiceImpl.java:1339)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.withProviderValidation(ConfigurationServiceImpl.java:1333)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.dispatchUpdate(ConfigurationServiceImpl.java:1287)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$applyConfigurationPlan$2(ConfigurationServiceImpl.java:881)
+	... 9 more
+
+[ERROR] org.eclipse.kura.core.configuration.ConfigurationPlanAdmissionTest.delayedUpdatesWithholdFreshViewsAndAnIdenticalPlanCannotReplay -- Time elapsed: 0 s <<< ERROR!
+org.eclipse.kura.KuraException: Error updating Configuration of ConfigurableComponent {0}
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$applyConfigurationPlan$2(ConfigurationServiceImpl.java:886)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$withProviderValidation$5(ConfigurationServiceImpl.java:1343)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.validateProviders(ConfigurationServiceImpl.java:1376)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.withProviderValidation(ConfigurationServiceImpl.java:1339)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.applyConfigurationPlan(ConfigurationServiceImpl.java:853)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.applyConfigurationPlanIfUnchanged(ConfigurationServiceImpl.java:758)
+	at org.eclipse.kura.core.configuration.ConfigurationPlanAdmissionTest.delayedUpdatesWithholdFreshViewsAndAnIdenticalPlanCannotReplay(ConfigurationPlanAdmissionTest.java:186)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: java.lang.NullPointerException: Cannot invoke "org.eclipse.kura.system.SystemService.getKuraSnapshotsDirectory()" because "<local2>.systemService" is null
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.getSnapshotsDirectory(ConfigurationServiceImpl.java:2495)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.getSnapshotsInternal(ConfigurationServiceImpl.java:2463)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.getSnapshots(ConfigurationServiceImpl.java:1662)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.loadLatestSnapshotConfigurations(ConfigurationServiceImpl.java:2655)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.buildCurrentConfiguration(ConfigurationServiceImpl.java:3070)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.buildCurrentConfiguration(ConfigurationServiceImpl.java:3022)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.updateConfigurationsInternal(ConfigurationServiceImpl.java:1957)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$dispatchUpdate$4(ConfigurationServiceImpl.java:1298)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$withProviderValidation$5(ConfigurationServiceImpl.java:1343)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.validateProviders(ConfigurationServiceImpl.java:1376)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.withProviderValidation(ConfigurationServiceImpl.java:1339)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.withProviderValidation(ConfigurationServiceImpl.java:1333)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.dispatchUpdate(ConfigurationServiceImpl.java:1287)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$applyConfigurationPlan$2(ConfigurationServiceImpl.java:881)
+	... 9 more
+
+[INFO] Running org.eclipse.kura.core.configuration.DefaultComponentConfigurationTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in org.eclipse.kura.core.configuration.DefaultComponentConfigurationTest
+[INFO] Running org.eclipse.kura.core.configuration.SelfConfiguringContainerMetadataTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in org.eclipse.kura.core.configuration.SelfConfiguringContainerMetadataTest
+[INFO] Running org.eclipse.kura.core.configuration.StartupPasswordConvergenceTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in org.eclipse.kura.core.configuration.StartupPasswordConvergenceTest
+[INFO] Running org.eclipse.kura.core.configuration.ProviderPlanReadBudgetTest
+[ERROR] Tests run: 3, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.319 s <<< FAILURE! -- in org.eclipse.kura.core.configuration.ProviderPlanReadBudgetTest
+[ERROR] org.eclipse.kura.core.configuration.ProviderPlanReadBudgetTest.aProviderDeadlineAfterDispatchRemainsUncertainAndDoesNotAuthorizeASecondWrite -- Time elapsed: 0.008 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <1> but was: <0>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:145)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:531)
+	at org.eclipse.kura.core.configuration.ProviderPlanReadBudgetTest.aProviderDeadlineAfterDispatchRemainsUncertainAndDoesNotAuthorizeASecondWrite(ProviderPlanReadBudgetTest.java:95)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] Running org.eclipse.kura.core.configuration.SelfConfiguringComponentRegistrationTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in org.eclipse.kura.core.configuration.SelfConfiguringComponentRegistrationTest
+[INFO] Running org.eclipse.kura.core.configuration.ExternalConfirmedCohortTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in org.eclipse.kura.core.configuration.ExternalConfirmedCohortTest
+[INFO] Running org.eclipse.kura.core.configuration.MetadataRefreshTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.eclipse.kura.core.configuration.MetadataRefreshTest
+[INFO] Running org.eclipse.kura.core.configuration.ControlledRecoveryTest
+[ERROR] Tests run: 3, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 0.507 s <<< FAILURE! -- in org.eclipse.kura.core.configuration.ControlledRecoveryTest
+[ERROR] org.eclipse.kura.core.configuration.ControlledRecoveryTest.guardedNormalLoadRetainsOrdinaryPathAndNeverPermitsFallbackOrWrite -- Time elapsed: 0.176 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+2026-12-07T11:21:50.640635Z main ERROR Log4j API could not find a logging provider.
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+Exception in thread "main" org.eclipse.kura.KuraException: Not found.
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.requireDefinitions(ConfigurationServiceImpl.java:1275)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.updateConfigurations(ConfigurationServiceImpl.java:1244)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.updateConfiguration(ConfigurationServiceImpl.java:1232)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.updateConfiguration(ConfigurationServiceImpl.java:1223)
+	at org.eclipse.kura.core.configuration.ControlledRecoveryProbe.lambda$main$1(ControlledRecoveryProbe.java:23)
+	at org.eclipse.kura.core.configuration.ControlledRecoveryProbe.blocked(ControlledRecoveryProbe.java:14)
+	at org.eclipse.kura.core.configuration.ControlledRecoveryProbe.main(ControlledRecoveryProbe.java:23)
+ ==> expected: <0> but was: <1>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:563)
+	at org.eclipse.kura.core.configuration.ControlledRecoveryTest.guardedNormalLoadRetainsOrdinaryPathAndNeverPermitsFallbackOrWrite(ControlledRecoveryTest.java:18)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] org.eclipse.kura.core.configuration.ControlledRecoveryTest.emptyCompensationIsPinnedDoesNotFallbackAndNeverReleasesOrdinaryWrites -- Time elapsed: 0.165 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+2026-12-07T11:21:50.808702Z main ERROR Log4j API could not find a logging provider.
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+Exception in thread "main" org.eclipse.kura.KuraException: Not found.
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.requireDefinitions(ConfigurationServiceImpl.java:1275)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.updateConfigurations(ConfigurationServiceImpl.java:1244)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.updateConfiguration(ConfigurationServiceImpl.java:1232)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.updateConfiguration(ConfigurationServiceImpl.java:1223)
+	at org.eclipse.kura.core.configuration.ControlledRecoveryProbe.lambda$main$1(ControlledRecoveryProbe.java:23)
+	at org.eclipse.kura.core.configuration.ControlledRecoveryProbe.blocked(ControlledRecoveryProbe.java:14)
+	at org.eclipse.kura.core.configuration.ControlledRecoveryProbe.main(ControlledRecoveryProbe.java:23)
+ ==> expected: <0> but was: <1>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:563)
+	at org.eclipse.kura.core.configuration.ControlledRecoveryTest.emptyCompensationIsPinnedDoesNotFallbackAndNeverReleasesOrdinaryWrites(ControlledRecoveryTest.java:13)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] org.eclipse.kura.core.configuration.ControlledRecoveryTest.recoveryAdmissionPinsSourceBlocksOrdinaryWritesAndCannotFallbackOrResetInProcess -- Time elapsed: 0.165 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+2026-12-07T11:21:50.974326Z main ERROR Log4j API could not find a logging provider.
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+Exception in thread "main" org.eclipse.kura.KuraException: Not found.
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.requireDefinitions(ConfigurationServiceImpl.java:1275)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.updateConfigurations(ConfigurationServiceImpl.java:1244)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.updateConfiguration(ConfigurationServiceImpl.java:1232)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.updateConfiguration(ConfigurationServiceImpl.java:1223)
+	at org.eclipse.kura.core.configuration.ControlledRecoveryProbe.lambda$main$1(ControlledRecoveryProbe.java:23)
+	at org.eclipse.kura.core.configuration.ControlledRecoveryProbe.blocked(ControlledRecoveryProbe.java:14)
+	at org.eclipse.kura.core.configuration.ControlledRecoveryProbe.main(ControlledRecoveryProbe.java:23)
+ ==> expected: <0> but was: <1>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:563)
+	at org.eclipse.kura.core.configuration.ControlledRecoveryTest.recoveryAdmissionPinsSourceBlocksOrdinaryWritesAndCannotFallbackOrResetInProcess(ControlledRecoveryTest.java:23)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] Running org.eclipse.kura.core.configuration.RollbackPreflightTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.365 s -- in org.eclipse.kura.core.configuration.RollbackPreflightTest
+[INFO] Running org.eclipse.kura.core.configuration.MultiValuedServicePidTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in org.eclipse.kura.core.configuration.MultiValuedServicePidTest
+[INFO] Running org.eclipse.kura.core.configuration.LazyBundleMetadataTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.931 s -- in org.eclipse.kura.core.configuration.LazyBundleMetadataTest
+[INFO] Running org.eclipse.kura.core.configuration.UndefinedPidUpdateTest
+[ERROR] Tests run: 2, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.005 s <<< FAILURE! -- in org.eclipse.kura.core.configuration.UndefinedPidUpdateTest
+[ERROR] org.eclipse.kura.core.configuration.UndefinedPidUpdateTest.aPidWithoutDefinitionIsRefusedWithNotFoundBeforeAnythingIsDispatched -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:31)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:183)
+	at org.eclipse.kura.core.configuration.UndefinedPidUpdateTest.aPidWithoutDefinitionIsRefusedWithNotFoundBeforeAnythingIsDispatched(UndefinedPidUpdateTest.java:53)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] Running org.eclipse.kura.core.configuration.ConfigurationRestoreTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in org.eclipse.kura.core.configuration.ConfigurationRestoreTest
+[INFO] Running org.eclipse.kura.core.configuration.ConfigurationEditorAdmissionTest
+[ERROR] Tests run: 6, Failures: 1, Errors: 4, Skipped: 0, Time elapsed: 0.006 s <<< FAILURE! -- in org.eclipse.kura.core.configuration.ConfigurationEditorAdmissionTest
+[ERROR] org.eclipse.kura.core.configuration.ConfigurationEditorAdmissionTest.twoEditorsCannotBothSubmitTheSameBaseline -- Time elapsed: 0.001 s <<< ERROR!
+java.util.concurrent.ExecutionException: org.eclipse.kura.KuraException: Error updating Configuration of ConfigurableComponent {0}
+	at java.base/java.util.concurrent.FutureTask.report(FutureTask.java:122)
+	at java.base/java.util.concurrent.FutureTask.get(FutureTask.java:205)
+	at org.eclipse.kura.core.configuration.ConfigurationEditorAdmissionTest.twoEditorsCannotBothSubmitTheSameBaseline(ConfigurationEditorAdmissionTest.java:82)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: org.eclipse.kura.KuraException: Error updating Configuration of ConfigurableComponent {0}
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$updateConfigurationsIfUnchanged$1(ConfigurationServiceImpl.java:720)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$withProviderValidation$5(ConfigurationServiceImpl.java:1343)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.validateProviders(ConfigurationServiceImpl.java:1376)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.withProviderValidation(ConfigurationServiceImpl.java:1339)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.withProviderValidation(ConfigurationServiceImpl.java:1333)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.updateConfigurationsIfUnchanged(ConfigurationServiceImpl.java:712)
+	at org.eclipse.kura.core.configuration.ConfigurationEditorAdmissionTest.lambda$twoEditorsCannotBothSubmitTheSameBaseline$4(ConfigurationEditorAdmissionTest.java:78)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: java.lang.NullPointerException: Cannot invoke "org.eclipse.kura.system.SystemService.getKuraSnapshotsDirectory()" because "<local2>.systemService" is null
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.getSnapshotsDirectory(ConfigurationServiceImpl.java:2495)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.getSnapshotsInternal(ConfigurationServiceImpl.java:2463)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.getSnapshots(ConfigurationServiceImpl.java:1662)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.loadLatestSnapshotConfigurations(ConfigurationServiceImpl.java:2655)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.buildCurrentConfiguration(ConfigurationServiceImpl.java:3070)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.buildCurrentConfiguration(ConfigurationServiceImpl.java:3022)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.updateConfigurationsInternal(ConfigurationServiceImpl.java:1957)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$dispatchUpdate$4(ConfigurationServiceImpl.java:1298)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$withProviderValidation$5(ConfigurationServiceImpl.java:1343)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.validateProviders(ConfigurationServiceImpl.java:1376)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.withProviderValidation(ConfigurationServiceImpl.java:1339)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.withProviderValidation(ConfigurationServiceImpl.java:1333)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.dispatchUpdate(ConfigurationServiceImpl.java:1287)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$updateConfigurationsIfUnchanged$1(ConfigurationServiceImpl.java:715)
+	... 10 more
+
+[ERROR] org.eclipse.kura.core.configuration.ConfigurationEditorAdmissionTest.aLostReplyCannotReplayEvenAnIdenticalValueSubmission -- Time elapsed: 0 s <<< ERROR!
+org.eclipse.kura.KuraException: Error updating Configuration of ConfigurableComponent {0}
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$updateConfigurationsIfUnchanged$1(ConfigurationServiceImpl.java:720)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$withProviderValidation$5(ConfigurationServiceImpl.java:1343)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.validateProviders(ConfigurationServiceImpl.java:1376)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.withProviderValidation(ConfigurationServiceImpl.java:1339)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.withProviderValidation(ConfigurationServiceImpl.java:1333)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.updateConfigurationsIfUnchanged(ConfigurationServiceImpl.java:712)
+	at org.eclipse.kura.core.configuration.ConfigurationEditorAdmissionTest.aLostReplyCannotReplayEvenAnIdenticalValueSubmission(ConfigurationEditorAdmissionTest.java:90)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: java.lang.NullPointerException: Cannot invoke "org.eclipse.kura.system.SystemService.getKuraSnapshotsDirectory()" because "<local2>.systemService" is null
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.getSnapshotsDirectory(ConfigurationServiceImpl.java:2495)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.getSnapshotsInternal(ConfigurationServiceImpl.java:2463)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.getSnapshots(ConfigurationServiceImpl.java:1662)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.loadLatestSnapshotConfigurations(ConfigurationServiceImpl.java:2655)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.buildCurrentConfiguration(ConfigurationServiceImpl.java:3070)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.buildCurrentConfiguration(ConfigurationServiceImpl.java:3022)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.updateConfigurationsInternal(ConfigurationServiceImpl.java:1957)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$dispatchUpdate$4(ConfigurationServiceImpl.java:1298)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$withProviderValidation$5(ConfigurationServiceImpl.java:1343)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.validateProviders(ConfigurationServiceImpl.java:1376)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.withProviderValidation(ConfigurationServiceImpl.java:1339)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.withProviderValidation(ConfigurationServiceImpl.java:1333)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.dispatchUpdate(ConfigurationServiceImpl.java:1287)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$updateConfigurationsIfUnchanged$1(ConfigurationServiceImpl.java:715)
+	... 9 more
+
+[ERROR] org.eclipse.kura.core.configuration.ConfigurationEditorAdmissionTest.pendingCallbacksCannotMintFreshEditableOldViews -- Time elapsed: 0.001 s <<< ERROR!
+org.eclipse.kura.KuraException: Error updating Configuration of ConfigurableComponent {0}
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$updateConfigurationsIfUnchanged$1(ConfigurationServiceImpl.java:720)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$withProviderValidation$5(ConfigurationServiceImpl.java:1343)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.validateProviders(ConfigurationServiceImpl.java:1376)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.withProviderValidation(ConfigurationServiceImpl.java:1339)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.withProviderValidation(ConfigurationServiceImpl.java:1333)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.updateConfigurationsIfUnchanged(ConfigurationServiceImpl.java:712)
+	at org.eclipse.kura.core.configuration.ConfigurationEditorAdmissionTest.pendingCallbacksCannotMintFreshEditableOldViews(ConfigurationEditorAdmissionTest.java:69)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: java.lang.NullPointerException: Cannot invoke "org.eclipse.kura.system.SystemService.getKuraSnapshotsDirectory()" because "<local2>.systemService" is null
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.getSnapshotsDirectory(ConfigurationServiceImpl.java:2495)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.getSnapshotsInternal(ConfigurationServiceImpl.java:2463)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.getSnapshots(ConfigurationServiceImpl.java:1662)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.loadLatestSnapshotConfigurations(ConfigurationServiceImpl.java:2655)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.buildCurrentConfiguration(ConfigurationServiceImpl.java:3070)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.buildCurrentConfiguration(ConfigurationServiceImpl.java:3022)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.updateConfigurationsInternal(ConfigurationServiceImpl.java:1957)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$dispatchUpdate$4(ConfigurationServiceImpl.java:1298)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$withProviderValidation$5(ConfigurationServiceImpl.java:1343)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.validateProviders(ConfigurationServiceImpl.java:1376)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.withProviderValidation(ConfigurationServiceImpl.java:1339)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.withProviderValidation(ConfigurationServiceImpl.java:1333)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.dispatchUpdate(ConfigurationServiceImpl.java:1287)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$updateConfigurationsIfUnchanged$1(ConfigurationServiceImpl.java:715)
+	... 9 more
+
+[ERROR] org.eclipse.kura.core.configuration.ConfigurationEditorAdmissionTest.localEditorKeepsLegacyPropertyCoverageBeyondRemotePatchLimits -- Time elapsed: 0.001 s <<< ERROR!
+org.eclipse.kura.KuraException: Error updating Configuration of ConfigurableComponent {0}
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$updateConfigurationsIfUnchanged$1(ConfigurationServiceImpl.java:720)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$withProviderValidation$5(ConfigurationServiceImpl.java:1343)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.validateProviders(ConfigurationServiceImpl.java:1376)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.withProviderValidation(ConfigurationServiceImpl.java:1339)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.withProviderValidation(ConfigurationServiceImpl.java:1333)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.updateConfigurationsIfUnchanged(ConfigurationServiceImpl.java:712)
+	at org.eclipse.kura.core.configuration.ConfigurationEditorAdmissionTest.localEditorKeepsLegacyPropertyCoverageBeyondRemotePatchLimits(ConfigurationEditorAdmissionTest.java:53)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: java.lang.NullPointerException: Cannot invoke "org.eclipse.kura.system.SystemService.getKuraSnapshotsDirectory()" because "<local2>.systemService" is null
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.getSnapshotsDirectory(ConfigurationServiceImpl.java:2495)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.getSnapshotsInternal(ConfigurationServiceImpl.java:2463)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.getSnapshots(ConfigurationServiceImpl.java:1662)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.loadLatestSnapshotConfigurations(ConfigurationServiceImpl.java:2655)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.buildCurrentConfiguration(ConfigurationServiceImpl.java:3070)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.buildCurrentConfiguration(ConfigurationServiceImpl.java:3022)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.updateConfigurationsInternal(ConfigurationServiceImpl.java:1957)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$dispatchUpdate$4(ConfigurationServiceImpl.java:1298)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$withProviderValidation$5(ConfigurationServiceImpl.java:1343)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.validateProviders(ConfigurationServiceImpl.java:1376)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.withProviderValidation(ConfigurationServiceImpl.java:1339)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.withProviderValidation(ConfigurationServiceImpl.java:1333)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.dispatchUpdate(ConfigurationServiceImpl.java:1287)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.lambda$updateConfigurationsIfUnchanged$1(ConfigurationServiceImpl.java:715)
+	... 9 more
+
+[ERROR] org.eclipse.kura.core.configuration.ConfigurationEditorAdmissionTest.aPartialBatchFailureWithholdsEveryParticipatingRevision -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <1> but was: <0>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:145)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:531)
+	at org.eclipse.kura.core.configuration.ConfigurationEditorAdmissionTest.aPartialBatchFailureWithholdsEveryParticipatingRevision(ConfigurationEditorAdmissionTest.java:63)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] Running org.eclipse.kura.core.configuration.ConfigurationAuditEventTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in org.eclipse.kura.core.configuration.ConfigurationAuditEventTest
+[INFO] Running org.eclipse.kura.core.configuration.SnapshotKeyGenerationTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.045 s -- in org.eclipse.kura.core.configuration.SnapshotKeyGenerationTest
+[INFO] Running org.eclipse.kura.core.configuration.StoredConfigurationViewTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in org.eclipse.kura.core.configuration.StoredConfigurationViewTest
+[INFO] Running org.eclipse.kura.core.test.ComponentConfigurationImplTest
+abc
+def
+124
+qwer, ty
+ed
+  spa ce 
+789
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.eclipse.kura.core.test.ComponentConfigurationImplTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   ConditionalWriteOutcomeTest.aFatalBatchFailureStillWithholdsAllAdmittedRevisionsBeforePropagating:68 Unexpected exception type thrown, expected: <java.lang.AssertionError> but was: <org.eclipse.kura.KuraException>
+[ERROR]   ConfigurationEditorAdmissionTest.aPartialBatchFailureWithholdsEveryParticipatingRevision:63 expected: <1> but was: <0>
+[ERROR]   ConfigurationPlanAdmissionTest.snapshotFailureWithholdsUnchangedReadGuardsAsWellAsWrittenTargets:213 expected: <submitted> but was: <second>
+[ERROR]   ControlledRecoveryTest.emptyCompensationIsPinnedDoesNotFallbackAndNeverReleasesOrdinaryWrites:13 2026-12-07T11:21:50.808702Z main ERROR Log4j API could not find a logging provider.
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+Exception in thread "main" org.eclipse.kura.KuraException: Not found.
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.requireDefinitions(ConfigurationServiceImpl.java:1275)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.updateConfigurations(ConfigurationServiceImpl.java:1244)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.updateConfiguration(ConfigurationServiceImpl.java:1232)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.updateConfiguration(ConfigurationServiceImpl.java:1223)
+	at org.eclipse.kura.core.configuration.ControlledRecoveryProbe.lambda$main$1(ControlledRecoveryProbe.java:23)
+	at org.eclipse.kura.core.configuration.ControlledRecoveryProbe.blocked(ControlledRecoveryProbe.java:14)
+	at org.eclipse.kura.core.configuration.ControlledRecoveryProbe.main(ControlledRecoveryProbe.java:23)
+ ==> expected: <0> but was: <1>
+[ERROR]   ControlledRecoveryTest.guardedNormalLoadRetainsOrdinaryPathAndNeverPermitsFallbackOrWrite:18 2026-12-07T11:21:50.640635Z main ERROR Log4j API could not find a logging provider.
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+Exception in thread "main" org.eclipse.kura.KuraException: Not found.
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.requireDefinitions(ConfigurationServiceImpl.java:1275)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.updateConfigurations(ConfigurationServiceImpl.java:1244)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.updateConfiguration(ConfigurationServiceImpl.java:1232)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.updateConfiguration(ConfigurationServiceImpl.java:1223)
+	at org.eclipse.kura.core.configuration.ControlledRecoveryProbe.lambda$main$1(ControlledRecoveryProbe.java:23)
+	at org.eclipse.kura.core.configuration.ControlledRecoveryProbe.blocked(ControlledRecoveryProbe.java:14)
+	at org.eclipse.kura.core.configuration.ControlledRecoveryProbe.main(ControlledRecoveryProbe.java:23)
+ ==> expected: <0> but was: <1>
+[ERROR]   ControlledRecoveryTest.recoveryAdmissionPinsSourceBlocksOrdinaryWritesAndCannotFallbackOrResetInProcess:23 2026-12-07T11:21:50.974326Z main ERROR Log4j API could not find a logging provider.
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+Exception in thread "main" org.eclipse.kura.KuraException: Not found.
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.requireDefinitions(ConfigurationServiceImpl.java:1275)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.updateConfigurations(ConfigurationServiceImpl.java:1244)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.updateConfiguration(ConfigurationServiceImpl.java:1232)
+	at org.eclipse.kura.core.configuration.ConfigurationServiceImpl.updateConfiguration(ConfigurationServiceImpl.java:1223)
+	at org.eclipse.kura.core.configuration.ControlledRecoveryProbe.lambda$main$1(ControlledRecoveryProbe.java:23)
+	at org.eclipse.kura.core.configuration.ControlledRecoveryProbe.blocked(ControlledRecoveryProbe.java:14)
+	at org.eclipse.kura.core.configuration.ControlledRecoveryProbe.main(ControlledRecoveryProbe.java:23)
+ ==> expected: <0> but was: <1>
+[ERROR]   ProviderPlanReadBudgetTest.aProviderDeadlineAfterDispatchRemainsUncertainAndDoesNotAuthorizeASecondWrite:95 expected: <1> but was: <0>
+[ERROR]   UndefinedPidUpdateTest.aPidWithoutDefinitionIsRefusedWithNotFoundBeforeAnythingIsDispatched:53 expected: <true> but was: <false>
+[ERROR] Errors: 
+[ERROR]   ConfigurationEditorAdmissionTest.aLostReplyCannotReplayEvenAnIdenticalValueSubmission:90 » Kura Error updating Configuration of ConfigurableComponent {0}
+[ERROR]   ConfigurationEditorAdmissionTest.localEditorKeepsLegacyPropertyCoverageBeyondRemotePatchLimits:53 » Kura Error updating Configuration of ConfigurableComponent {0}
+[ERROR]   ConfigurationEditorAdmissionTest.pendingCallbacksCannotMintFreshEditableOldViews:69 » Kura Error updating Configuration of ConfigurableComponent {0}
+[ERROR]   ConfigurationEditorAdmissionTest.twoEditorsCannotBothSubmitTheSameBaseline:82 » Execution org.eclipse.kura.KuraException: Error updating Configuration of ConfigurableComponent {0}
+[ERROR]   ConfigurationOperationReceiptTest.committedPlanHasValueFreeDurableReceiptAndCannotReplayAfterRestart:70 » Kura Error updating Configuration of ConfigurableComponent {0}
+[ERROR]   ConfigurationOperationReceiptTest.legacyWriterReenteredDuringPreflightCannotConsumeTheClientIntent:382 » Kura Error updating Configuration of ConfigurableComponent {0}
+[ERROR]   ConfigurationPlanAdmissionTest.delayedUpdatesWithholdFreshViewsAndAnIdenticalPlanCannotReplay:186 » Kura Error updating Configuration of ConfigurableComponent {0}
+[ERROR]   ConfigurationPlanAdmissionTest.deletionCreationAndUpdatesUseOneAdmissionAndOneFinalSnapshot:135 » Kura Error updating Configuration of ConfigurableComponent {0}
+[ERROR]   ConfigurationPlanAdmissionTest.twoCompetingPlansCannotBothPassTheSameGuard:269 » Execution org.eclipse.kura.KuraException: Error updating Configuration of ConfigurableComponent {0}
+[ERROR]   ProviderValidationReadBudgetTest.aDispatchedWriterDoesNotInheritTheSpentValidationReadBudget:58 » Kura Error updating Configuration of ConfigurableComponent {0}
+[INFO] 
+[ERROR] Tests run: 315, Failures: 8, Errors: 10, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[ERROR] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  14.718 s
+[INFO] Finished at: 2026-12-07T19:21:52+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.6.0:test (default-test) on project org.eclipse.kura.core.configuration: There are test failures.
+[ERROR] 
+[ERROR] See /Users/heyoulin/iot-kura-develop/git/kura/kura/org.eclipse.kura.core.configuration/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

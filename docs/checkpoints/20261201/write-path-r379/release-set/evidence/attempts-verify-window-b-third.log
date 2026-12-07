@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/srv/yofc-r379/verify.py", line 185, in <module>
+    body = {'pid': FW_PID, 'properties': {'firewall.open.ports': {'value': base + extra, 'type': 'STRING'}}}
+                                                                           ^^^^
+NameError: name 'base' is not defined. Did you mean: 'phase'?

@@ -1,0 +1,13 @@
+--- not Root:
+/bin/bash: /opt/eclipse/kura/bin/firewall: Permission denied
+exit 126
+--- unknown disposition:
+Invalid firewall disposition
+exit 1
+--- abandon-restore with nothing pending:
+Cannot restore site firewall rules: No pending boot restore to dispose of
+exit 1
+--- adopt-publication with the history under the current scope:
+{"action": "adopt-publication", "alreadyCurrent": true, "count": 12, "schema": 1}
+exit 0
+--- closed-fallback.json: none; pending.json: none

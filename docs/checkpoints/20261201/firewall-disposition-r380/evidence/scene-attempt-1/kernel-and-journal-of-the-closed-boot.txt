@@ -1,0 +1,77 @@
+boot 0a772a86-c508-404d-8e6a-5f2abbf021ce Root 147:15379532
+--- nft ruleset (complete)
+table ip filter { # handle 1
+	chain INPUT { # handle 1
+		type filter hook input priority filter; policy drop;
+		ip daddr 127.0.0.1 tcp dport 9443 meta nftrace set 1 # handle 9
+		iifname "lo" counter packets 34 bytes 2016 # handle 4
+		ct state related,established counter packets 0 bytes 0 # handle 5
+		ip protocol icmp counter packets 0 bytes 0 # handle 6
+		udp dport 68 counter packets 0 bytes 0 # handle 7
+		tcp dport 22 counter packets 0 bytes 0 # handle 8
+	}
+
+	chain FORWARD { # handle 2
+		type filter hook forward priority filter; policy drop;
+	}
+}
+table ip6 filter { # handle 2
+	chain INPUT { # handle 1
+		type filter hook input priority filter; policy drop;
+		meta l4proto ipv6-icmp counter packets 0 bytes 0 # handle 4
+		iifname "lo" counter packets 31 bytes 2456 # handle 5
+		ct state related,established counter packets 0 bytes 0 # handle 6
+		meta l4proto icmp counter packets 0 bytes 0 # handle 7
+		udp dport 68 counter packets 0 bytes 0 # handle 8
+		tcp dport 22 counter packets 0 bytes 0 # handle 9
+	}
+
+	chain FORWARD { # handle 2
+		type filter hook forward priority filter; policy drop;
+	}
+}
+--- iptables -v -L INPUT
+# Warning: iptables-legacy tables present, use iptables-legacy to see them
+Chain INPUT (policy DROP 34 packets, 2016 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 TRACE      tcp  --  *      *       0.0.0.0/0            127.0.0.1            tcp dpt:9443
+   34  2016            all  --  lo     *       0.0.0.0/0            0.0.0.0/0           
+    0     0            all  --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED
+    0     0            icmp --  *      *       0.0.0.0/0            0.0.0.0/0           
+    0     0            udp  --  *      *       0.0.0.0/0            0.0.0.0/0            udp dpt:68
+    0     0            tcp  --  *      *       0.0.0.0/0            0.0.0.0/0            tcp dpt:22
+--- ip6tables -v -L INPUT
+Chain INPUT (policy DROP 31 packets, 2456 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0            ipv6-icmp --  *      *       ::/0                 ::/0                
+   31  2456            all  --  lo     *       ::/0                 ::/0                
+    0     0            all  --  *      *       ::/0                 ::/0                 ctstate RELATED,ESTABLISHED
+    0     0            icmp --  *      *       ::/0                 ::/0                
+    0     0            udp  --  *      *       ::/0                 ::/0                 udp dpt:68
+    0     0            tcp  --  *      *       ::/0                 ::/0                 tcp dpt:22
+--- one SYN traced (rule with nftrace added by the diagnosis, removed afterwards)
+trace id 882b7699 ip filter INPUT packet: iif "lo" ip saddr 127.0.0.1 ip daddr 127.0.0.1 ip dscp cs0 ip ecn not-ect ip ttl 64 ip id 31355 ip length 60 tcp sport 53900 tcp dport 9443 tcp flags == syn tcp window 65495 
+trace id 882b7699 ip filter INPUT rule ip daddr 127.0.0.1 tcp dport 9443 meta nftrace set 1 (verdict continue)
+trace id 882b7699 ip filter INPUT rule ip daddr 127.0.0.1 tcp dport 9443 meta nftrace set 1 (verdict continue)
+# Warning: table ip filter is managed by iptables-nft, do not touch!
+Error: Could not process rule: No such file or directory
+delete rule ip filter INPUT handle 1
+                                   ^
+# Warning: iptables-legacy tables present, use iptables-legacy to see them
+-P INPUT DROP
+-A INPUT -d 127.0.0.1/32 -p tcp -m tcp --dport 9443 -j TRACE
+-A INPUT -d 127.0.0.1/32 -p tcp -m tcp --dport 9443 -j TRACE
+-A INPUT -i lo
+--- restore unit of this boot
+Dec 07 13:30:07.591300 yofc-firewall-disposition-r380-20261207 firewall[2717]: 0 0
+Dec 07 13:30:52.902894 yofc-firewall-disposition-r380-20261207 firewall[86]: Cannot restore site firewall rules: Original firewall publication is pending
+Dec 07 13:30:52.983911 yofc-firewall-disposition-r380-20261207 firewall[86]: Closed fallback rules applied until the site rules can be restored again: {'iptables': 5, 'ip6tables': 6}
+Dec 07 13:30:52.902894 yofc-firewall-disposition-r380-20261207 firewall[86]: Cannot restore site firewall rules: Original firewall publication is pending
+Dec 07 13:30:52.983911 yofc-firewall-disposition-r380-20261207 firewall[86]: Closed fallback rules applied until the site rules can be restored again: {'iptables': 5, 'ip6tables': 6}
+--- pending.json written by the driver
+total 12
+drwx------ 1 root root  146 Dec  7 13:30 .
+drwxr-xr-x 1 root root   56 Dec  7 13:29 ..
+-rw------- 1 root root  633 Dec  7 13:30 closed-fallback.json
+-rw------- 1 root root 2004 Dec  7 13:30 dceb85b9-f234-4145-a31f-f08651e05c13.json
+-rw------- 1 root root 1912 Dec  7 13:30 pending.json

@@ -1,0 +1,14 @@
+upload through POST /services/deploy/v2/_upload: HTTP 200 "REQUEST_RECEIVED"
+awaited: the package listed again
+awaited: the DP bundle ACTIVE again
+awaited: the driver factory registered again
+awaited: the Driver instance back
+awaited: the Asset instance back
+package yofc-iot-apps-abplc 0.0.1.20261203134722, bundle ACTIVE, driver factory True; both instances tracked again from the retained configuration: True
+driver instance: {'hostIp': '127.0.0.1', 'port': 44818, 'slot': 0, 'kura.service.pid': 'r379-ab'}
+asset instance: {'driver.pid': 'r379-ab', 'kura.service.pid': 'r379-ab-asset'}
+    2026-12-07T12:32:34,648 [Refresh Thread: Equinox Container: 84c4dbd2-3f15-417e-b8cb-58e50f42f946] INFO  e.d.ABPlcDriver - Activating AB-PLC Driver... Done
+    2026-12-07T12:32:34,648 [Refresh Thread: Equinox Container: 84c4dbd2-3f15-417e-b8cb-58e50f42f946] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - pid:r379-ab,servicePid:etherip.driver.ABPlc
+    2026-12-07T12:32:34,648 [Refresh Thread: Equinox Container: 84c4dbd2-3f15-417e-b8cb-58e50f42f946] INFO  o.e.k.c.c.ConfigurationServiceImpl - factoryPidByPid:etherip.driver.ABPlcDriver reCreated,PID is:r379-ab
+    2026-12-07T12:32:34,683 [kura-metatype-refresh] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: etherip.driver.ABPlcDriver ...
+done reinstall

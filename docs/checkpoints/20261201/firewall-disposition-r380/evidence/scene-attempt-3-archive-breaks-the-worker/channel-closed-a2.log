@@ -1,0 +1,15 @@
+kura before the link: MainPID=674 NRestarts=0 ActiveEnterTimestamp=Mon 2026-12-07 14:15:42 UTC InvocationID=40b6272e93e2459abc0d4755596d2e98
+kura 20 s after the link appeared: MainPID=674 NRestarts=0 ActiveEnterTimestamp=Mon 2026-12-07 14:15:42 UTC InvocationID=40b6272e93e2459abc0d4755596d2e98
+kura did not restart
+listeners on the gateway: *:443 0.0.0.0:22 0.0.0.0:9443 [::]:22
+--- outbound from the gateway (ICMP echo to the peer; the reply belongs to the gateway's own connection):
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 0.051/0.061/0.072/0.010 ms
+--- unsolicited inbound TCP from the peer (124 = no answer in 6 s: dropped; anything else = the gateway answered):
+peer -> gateway tcp/22: exit 0 after 0 s
+peer -> gateway tcp/443: exit 124 after 6 s
+peer -> gateway tcp/9443: exit 124 after 6 s
+--- unsolicited inbound ICMP echo from the peer:
+2 packets transmitted, 2 received, 0% packet loss, time 1015ms
+rtt min/avg/max/mdev = 0.059/0.072/0.086/0.013 ms
+pair left: 0

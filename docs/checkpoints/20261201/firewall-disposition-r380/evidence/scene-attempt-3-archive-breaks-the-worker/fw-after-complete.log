@@ -1,0 +1,38 @@
+kura.log lines 1332 -> 1375 (label after-complete)
+--- publication failures among the new kura.log lines:
+14:2026-12-07T14:13:35,678 [ConfigurationListener Event Queue] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to apply firewall configuration
+37:Caused by: java.io.EOFException: Incomplete firewall publication response
+--- publication completions among the new kura.log lines: 0
+--- refused reasons among the new kura.log lines:
+--- journal of this container life, firewall publication worker and related units:
+Dec 07 14:12:55.769075 yofc-firewall-disposition-r380-20261207 firewall[86]: Cannot restore site firewall rules: Original firewall publication is pending
+Dec 07 14:13:05.518923 yofc-firewall-disposition-r380-20261207 setpriv[851]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 14:13:05.519397 yofc-firewall-disposition-r380-20261207 setpriv[847]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 14:13:06.326681 yofc-firewall-disposition-r380-20261207 setpriv[889]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 14:13:06.327240 yofc-firewall-disposition-r380-20261207 setpriv[870]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 14:13:07.557780 yofc-firewall-disposition-r380-20261207 setpriv[945]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 14:13:07.557975 yofc-firewall-disposition-r380-20261207 setpriv[936]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 14:13:07.785426 yofc-firewall-disposition-r380-20261207 setpriv[989]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 14:13:07.785631 yofc-firewall-disposition-r380-20261207 setpriv[970]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 14:13:07.968507 yofc-firewall-disposition-r380-20261207 setpriv[1009]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 14:13:07.969921 yofc-firewall-disposition-r380-20261207 setpriv[1001]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 14:13:08.323525 yofc-firewall-disposition-r380-20261207 setpriv[1067]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 14:13:08.323923 yofc-firewall-disposition-r380-20261207 setpriv[1059]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 14:13:35.672586 yofc-firewall-disposition-r380-20261207 setpriv[1398]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 14:13:35.675460 yofc-firewall-disposition-r380-20261207 setpriv[1390]: Kura firewall publication refused: NO_FIREWALL_RESULT
+--- journal: worker service results (this life):
+--- this container life in the journal:
+Dec 07 14:12:55.769075 yofc-firewall-disposition-r380-20261207 firewall[86]: Cannot restore site firewall rules: Original firewall publication is pending
+Dec 07 14:12:55.871182 yofc-firewall-disposition-r380-20261207 firewall[86]: Closed fallback rules applied until the site rules can be restored again: {'iptables': 5, 'ip6tables': 6}
+--- effective rules: nft lines 249; iptables filter lines 18; nat lines 18
+-P PREROUTING ACCEPT
+-P INPUT ACCEPT
+-P OUTPUT ACCEPT
+-P POSTROUTING ACCEPT
+-N input-kura
+-N output-kura
+-N postrouting-kura
+-N postrouting-kura-ipf
+-N postrouting-kura-pf
+-N prerouting-kura
+--- units: active active inactive active

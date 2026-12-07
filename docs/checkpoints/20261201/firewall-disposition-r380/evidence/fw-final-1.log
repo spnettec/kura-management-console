@@ -1,0 +1,55 @@
+kura.log lines 5241 -> 5606 (label final-1)
+--- publication failures among the new kura.log lines:
+--- publication completions among the new kura.log lines: 5
+--- refused reasons among the new kura.log lines:
+--- journal of this container life, firewall publication worker and related units:
+Dec 07 14:38:40.618761 yofc-firewall-disposition-r380-20261207 setpriv[1013]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 14:38:40.619973 yofc-firewall-disposition-r380-20261207 setpriv[1005]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 14:38:40.983048 yofc-firewall-disposition-r380-20261207 setpriv[1071]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 14:38:40.984891 yofc-firewall-disposition-r380-20261207 setpriv[1063]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 14:39:49.709941 yofc-firewall-disposition-r380-20261207 firewall[86]: Cannot restore site firewall rules: Original firewall publication is pending
+Dec 07 14:39:59.871480 yofc-firewall-disposition-r380-20261207 setpriv[857]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 14:39:59.874899 yofc-firewall-disposition-r380-20261207 setpriv[847]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 14:40:00.773255 yofc-firewall-disposition-r380-20261207 setpriv[899]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 14:40:00.773700 yofc-firewall-disposition-r380-20261207 setpriv[889]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 14:40:01.576934 yofc-firewall-disposition-r380-20261207 setpriv[962]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 14:40:01.577207 yofc-firewall-disposition-r380-20261207 setpriv[948]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 14:40:01.765014 yofc-firewall-disposition-r380-20261207 setpriv[997]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 14:40:01.766936 yofc-firewall-disposition-r380-20261207 setpriv[989]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 14:40:01.928880 yofc-firewall-disposition-r380-20261207 setpriv[1017]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 14:40:01.929099 yofc-firewall-disposition-r380-20261207 setpriv[1009]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 14:40:02.347774 yofc-firewall-disposition-r380-20261207 setpriv[1074]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 14:40:02.350893 yofc-firewall-disposition-r380-20261207 setpriv[1066]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 14:40:31.132449 yofc-firewall-disposition-r380-20261207 firewall[86]: Cannot restore site firewall rules: Original firewall publication is pending
+Dec 07 14:40:40.931574 yofc-firewall-disposition-r380-20261207 setpriv[851]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 14:40:40.932554 yofc-firewall-disposition-r380-20261207 setpriv[843]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 14:40:41.904628 yofc-firewall-disposition-r380-20261207 setpriv[894]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 14:40:41.905172 yofc-firewall-disposition-r380-20261207 setpriv[870]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 14:40:42.854450 yofc-firewall-disposition-r380-20261207 setpriv[957]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 14:40:42.854695 yofc-firewall-disposition-r380-20261207 setpriv[937]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 14:40:43.062233 yofc-firewall-disposition-r380-20261207 setpriv[989]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 14:40:43.062470 yofc-firewall-disposition-r380-20261207 setpriv[977]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 14:40:43.229756 yofc-firewall-disposition-r380-20261207 setpriv[1009]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 14:40:43.232893 yofc-firewall-disposition-r380-20261207 setpriv[1001]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 14:40:43.681795 yofc-firewall-disposition-r380-20261207 setpriv[1069]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 14:40:43.682021 yofc-firewall-disposition-r380-20261207 setpriv[1061]: Kura firewall publication refused: NO_FIREWALL_RESULT
+--- journal: worker service results (this life):
+--- this container life in the journal:
+Dec 07 14:38:26.813323 yofc-firewall-disposition-r380-20261207 firewall[86]: Cannot restore site firewall rules: Pending firewall restore belongs to different inputs, Root, boot or namespace
+Dec 07 14:38:26.915942 yofc-firewall-disposition-r380-20261207 firewall[86]: Closed fallback rules applied until the site rules can be restored again: {'iptables': 5, 'ip6tables': 6}
+Dec 07 14:39:49.709941 yofc-firewall-disposition-r380-20261207 firewall[86]: Cannot restore site firewall rules: Original firewall publication is pending
+Dec 07 14:39:49.810897 yofc-firewall-disposition-r380-20261207 firewall[86]: Closed fallback rules applied until the site rules can be restored again: {'iptables': 5, 'ip6tables': 6}
+Dec 07 14:40:31.132449 yofc-firewall-disposition-r380-20261207 firewall[86]: Cannot restore site firewall rules: Original firewall publication is pending
+Dec 07 14:40:31.231740 yofc-firewall-disposition-r380-20261207 firewall[86]: Closed fallback rules applied until the site rules can be restored again: {'iptables': 5, 'ip6tables': 6}
+--- effective rules: nft lines 361; iptables filter lines 24; nat lines 25
+-P PREROUTING ACCEPT
+-P INPUT ACCEPT
+-P OUTPUT ACCEPT
+-P POSTROUTING ACCEPT
+-N input-kura
+-N output-kura
+-N postrouting-kura
+-N postrouting-kura-ipf
+-N postrouting-kura-pf
+-N prerouting-kura
+--- units: active active inactive active

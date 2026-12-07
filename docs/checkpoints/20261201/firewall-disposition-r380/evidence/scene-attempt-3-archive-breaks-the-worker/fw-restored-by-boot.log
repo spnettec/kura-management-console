@@ -1,0 +1,79 @@
+kura.log lines 1375 -> 3221 (label restored-by-boot)
+--- publication failures among the new kura.log lines:
+15:2026-12-07T14:14:45,933 [ConfigurationListener Event Queue] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to apply firewall configuration
+38:Caused by: java.io.EOFException: Incomplete firewall publication response
+237:2026-12-07T14:15:50,793 [Start Level: Equinox Container: f4df2f70-cdcd-4ba7-a9c5-38f1fc1f1342] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to apply firewall configuration
+327:Caused by: java.io.EOFException: Incomplete firewall publication response
+362:2026-12-07T14:15:51,393 [Start Level: Equinox Container: f4df2f70-cdcd-4ba7-a9c5-38f1fc1f1342] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to set Firewall Flooding Protection
+437:Caused by: java.io.EOFException: Incomplete firewall publication response
+455:2026-12-07T14:15:52,009 [Start Level: Equinox Container: f4df2f70-cdcd-4ba7-a9c5-38f1fc1f1342] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to apply firewall configuration
+539:Caused by: java.io.EOFException: Incomplete firewall publication response
+556:2026-12-07T14:15:52,879 [Start Level: Equinox Container: f4df2f70-cdcd-4ba7-a9c5-38f1fc1f1342] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to set Firewall Flooding Protection
+625:Caused by: java.io.EOFException: Incomplete firewall publication response
+632:2026-12-07T14:15:53,084 [Start Level: Equinox Container: f4df2f70-cdcd-4ba7-a9c5-38f1fc1f1342] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to set Firewall Flooding Protection
+701:Caused by: java.io.EOFException: Incomplete firewall publication response
+731:2026-12-07T14:15:53,552 [Start Level: Equinox Container: f4df2f70-cdcd-4ba7-a9c5-38f1fc1f1342] ERROR o.e.k.n.c.NMConfigurationServiceImpl - Failed to apply network configuration
+732:org.eclipse.kura.KuraException: Configuration Error: Failed to replace all NAT rules with new ones for interfaces: []
+1161:2026-12-07T14:16:49,299 [Start Level: Equinox Container: e951eb92-70c7-47ba-85da-5dca38678bc7] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to apply firewall configuration
+1251:Caused by: java.io.EOFException: Incomplete firewall publication response
+1264:2026-12-07T14:16:50,168 [Start Level: Equinox Container: e951eb92-70c7-47ba-85da-5dca38678bc7] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to set Firewall Flooding Protectio
+1339:Caused by: java.io.EOFException: Incomplete firewall publication response
+1386:2026-12-07T14:16:51,790 [Start Level: Equinox Container: e951eb92-70c7-47ba-85da-5dca38678bc7] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to apply firewall configuration
+1470:Caused by: java.io.EOFException: Incomplete firewall publication response
+1480:2026-12-07T14:16:51,968 [Start Level: Equinox Container: e951eb92-70c7-47ba-85da-5dca38678bc7] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to set Firewall Flooding Protectio
+1549:Caused by: java.io.EOFException: Incomplete firewall publication response
+1556:2026-12-07T14:16:52,119 [Start Level: Equinox Container: e951eb92-70c7-47ba-85da-5dca38678bc7] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to set Firewall Flooding Protectio
+1625:Caused by: java.io.EOFException: Incomplete firewall publication response
+1655:2026-12-07T14:16:52,497 [Start Level: Equinox Container: e951eb92-70c7-47ba-85da-5dca38678bc7] ERROR o.e.k.n.c.NMConfigurationServiceImpl - Failed to apply network configuration
+1656:org.eclipse.kura.KuraException: Configuration Error: Failed to replace all NAT rules with new ones for interfaces: []
+--- publication completions among the new kura.log lines: 10
+--- refused reasons among the new kura.log lines:
+--- journal of this container life, firewall publication worker and related units:
+Dec 07 14:13:08.323525 yofc-firewall-disposition-r380-20261207 setpriv[1067]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 14:13:08.323923 yofc-firewall-disposition-r380-20261207 setpriv[1059]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 14:13:35.672586 yofc-firewall-disposition-r380-20261207 setpriv[1398]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 14:13:35.675460 yofc-firewall-disposition-r380-20261207 setpriv[1390]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 14:14:45.926651 yofc-firewall-disposition-r380-20261207 setpriv[2079]: Firewall publication failed: CONFLICT: managed rule 1 missing or out of order (ipv4/filter/input-kura)
+Dec 07 14:14:45.926980 yofc-firewall-disposition-r380-20261207 setpriv[2071]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 14:15:50.784042 yofc-firewall-disposition-r380-20261207 setpriv[851]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 14:15:50.784568 yofc-firewall-disposition-r380-20261207 setpriv[831]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 14:15:51.383403 yofc-firewall-disposition-r380-20261207 setpriv[874]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 14:15:51.384791 yofc-firewall-disposition-r380-20261207 setpriv[866]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 14:15:52.000201 yofc-firewall-disposition-r380-20261207 setpriv[905]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 14:15:52.000464 yofc-firewall-disposition-r380-20261207 setpriv[892]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 14:15:52.827928 yofc-firewall-disposition-r380-20261207 setpriv[969]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 14:15:52.828064 yofc-firewall-disposition-r380-20261207 setpriv[950]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 14:15:53.078619 yofc-firewall-disposition-r380-20261207 setpriv[1003]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 14:15:53.080264 yofc-firewall-disposition-r380-20261207 setpriv[993]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 14:15:53.546044 yofc-firewall-disposition-r380-20261207 setpriv[1070]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 14:15:53.546884 yofc-firewall-disposition-r380-20261207 setpriv[1062]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 14:16:49.286101 yofc-firewall-disposition-r380-20261207 setpriv[997]: Firewall publication failed: CONFLICT: managed rule 1 missing or out of order (ipv4/filter/input-kura)
+Dec 07 14:16:49.286764 yofc-firewall-disposition-r380-20261207 setpriv[993]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 14:16:50.080129 yofc-firewall-disposition-r380-20261207 setpriv[1041]: Firewall publication failed: CONFLICT: managed rule 1 missing or out of order (ipv4/filter/input-kura)
+Dec 07 14:16:50.080956 yofc-firewall-disposition-r380-20261207 setpriv[1024]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 14:16:51.783700 yofc-firewall-disposition-r380-20261207 setpriv[1103]: Firewall publication failed: CONFLICT: managed rule 1 missing or out of order (ipv6/filter/input-kura)
+Dec 07 14:16:51.786893 yofc-firewall-disposition-r380-20261207 setpriv[1084]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 14:16:51.962122 yofc-firewall-disposition-r380-20261207 setpriv[1134]: Firewall publication failed: CONFLICT: managed rule 1 missing or out of order (ipv4/filter/input-kura)
+Dec 07 14:16:51.962367 yofc-firewall-disposition-r380-20261207 setpriv[1126]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 14:16:52.113301 yofc-firewall-disposition-r380-20261207 setpriv[1154]: Firewall publication failed: CONFLICT: managed rule 1 missing or out of order (ipv6/filter/input-kura)
+Dec 07 14:16:52.113530 yofc-firewall-disposition-r380-20261207 setpriv[1146]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 14:16:52.490926 yofc-firewall-disposition-r380-20261207 setpriv[1212]: Firewall publication failed: CONFLICT: managed rule 1 missing or out of order (ipv4/filter/input-kura)
+Dec 07 14:16:52.491757 yofc-firewall-disposition-r380-20261207 setpriv[1204]: Kura firewall publication refused: NO_FIREWALL_RESULT
+--- journal: worker service results (this life):
+--- this container life in the journal:
+Dec 07 14:12:55.769075 yofc-firewall-disposition-r380-20261207 firewall[86]: Cannot restore site firewall rules: Original firewall publication is pending
+Dec 07 14:12:55.871182 yofc-firewall-disposition-r380-20261207 firewall[86]: Closed fallback rules applied until the site rules can be restored again: {'iptables': 5, 'ip6tables': 6}
+Dec 07 14:15:41.698131 yofc-firewall-disposition-r380-20261207 firewall[86]: Cannot restore site firewall rules: Pending firewall restore belongs to different inputs, Root, boot or namespace
+Dec 07 14:15:41.794749 yofc-firewall-disposition-r380-20261207 firewall[86]: Closed fallback rules applied until the site rules can be restored again: {'iptables': 5, 'ip6tables': 6}
+--- effective rules: nft lines 238; iptables filter lines 13; nat lines 18
+-P PREROUTING ACCEPT
+-P INPUT ACCEPT
+-P OUTPUT ACCEPT
+-P POSTROUTING ACCEPT
+-N input-kura
+-N output-kura
+-N postrouting-kura
+-N postrouting-kura-ipf
+-N postrouting-kura-pf
+-N prerouting-kura
+--- units: active active inactive active

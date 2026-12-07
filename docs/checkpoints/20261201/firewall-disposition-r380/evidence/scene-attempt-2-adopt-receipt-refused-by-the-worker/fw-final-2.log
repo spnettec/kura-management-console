@@ -1,0 +1,61 @@
+kura.log lines 5393 -> 6286 (label final-2)
+--- publication failures among the new kura.log lines:
+233:2026-12-07T13:53:32,949 [Start Level: Equinox Container: 2b40be83-089f-45bf-8ee3-0a0c6cb92e4a] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to apply firewall configuration
+323:Caused by: java.io.EOFException: Incomplete firewall publication response
+336:2026-12-07T13:53:34,231 [Start Level: Equinox Container: 2b40be83-089f-45bf-8ee3-0a0c6cb92e4a] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to set Firewall Flooding Protection
+411:Caused by: java.io.EOFException: Incomplete firewall publication response
+433:2026-12-07T13:53:35,330 [Start Level: Equinox Container: 2b40be83-089f-45bf-8ee3-0a0c6cb92e4a] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to apply firewall configuration
+517:Caused by: java.io.EOFException: Incomplete firewall publication response
+527:2026-12-07T13:53:35,543 [Start Level: Equinox Container: 2b40be83-089f-45bf-8ee3-0a0c6cb92e4a] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to set Firewall Flooding Protection
+596:Caused by: java.io.EOFException: Incomplete firewall publication response
+603:2026-12-07T13:53:35,709 [Start Level: Equinox Container: 2b40be83-089f-45bf-8ee3-0a0c6cb92e4a] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to set Firewall Flooding Protection
+672:Caused by: java.io.EOFException: Incomplete firewall publication response
+702:2026-12-07T13:53:36,139 [Start Level: Equinox Container: 2b40be83-089f-45bf-8ee3-0a0c6cb92e4a] ERROR o.e.k.n.c.NMConfigurationServiceImpl - Failed to apply network configuration
+703:org.eclipse.kura.KuraException: Configuration Error: Failed to replace all NAT rules with new ones for interfaces: []
+--- publication completions among the new kura.log lines: 5
+--- refused reasons among the new kura.log lines:
+--- journal of this container life, firewall publication worker and related units:
+Dec 07 13:52:46.409589 yofc-firewall-disposition-r380-20261207 setpriv[2794]: Firewall publication failed: UNPAIRED: unexpected firewall journal entry
+Dec 07 13:52:46.409928 yofc-firewall-disposition-r380-20261207 setpriv[2786]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 13:52:58.144267 yofc-firewall-disposition-r380-20261207 firewall[121]: Firewall publication failed: UNPAIRED: unexpected firewall journal entry
+Dec 07 13:52:58.144484 yofc-firewall-disposition-r380-20261207 firewall[86]: Cannot restore site firewall rules: Command '[PosixPath('/usr/libexec/kura-firewall-publish/worker'), '--boot-model']' returned non-zero exit status 1.
+Dec 07 13:53:07.403819 yofc-firewall-disposition-r380-20261207 setpriv[851]: Firewall publication failed: UNPAIRED: unexpected firewall journal entry
+Dec 07 13:53:07.404475 yofc-firewall-disposition-r380-20261207 setpriv[832]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 13:53:08.111683 yofc-firewall-disposition-r380-20261207 setpriv[874]: Firewall publication failed: UNPAIRED: unexpected firewall journal entry
+Dec 07 13:53:08.112270 yofc-firewall-disposition-r380-20261207 setpriv[866]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 13:53:09.608386 yofc-firewall-disposition-r380-20261207 setpriv[921]: Firewall publication failed: UNPAIRED: unexpected firewall journal entry
+Dec 07 13:53:09.612952 yofc-firewall-disposition-r380-20261207 setpriv[906]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 13:53:10.261602 yofc-firewall-disposition-r380-20261207 setpriv[979]: Firewall publication failed: UNPAIRED: unexpected firewall journal entry
+Dec 07 13:53:10.261819 yofc-firewall-disposition-r380-20261207 setpriv[959]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 13:53:10.471974 yofc-firewall-disposition-r380-20261207 setpriv[1011]: Firewall publication failed: UNPAIRED: unexpected firewall journal entry
+Dec 07 13:53:10.473274 yofc-firewall-disposition-r380-20261207 setpriv[995]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 13:53:10.889294 yofc-firewall-disposition-r380-20261207 setpriv[1069]: Firewall publication failed: UNPAIRED: unexpected firewall journal entry
+Dec 07 13:53:10.891930 yofc-firewall-disposition-r380-20261207 setpriv[1061]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 13:53:23.215059 yofc-firewall-disposition-r380-20261207 firewall[121]: Firewall publication failed: UNPAIRED: unexpected firewall journal entry
+Dec 07 13:53:23.215381 yofc-firewall-disposition-r380-20261207 firewall[86]: Cannot restore site firewall rules: Command '[PosixPath('/usr/libexec/kura-firewall-publish/worker'), '--boot-model']' returned non-zero exit status 1.
+Dec 07 13:53:32.940162 yofc-firewall-disposition-r380-20261207 setpriv[851]: Firewall publication failed: UNPAIRED: unexpected firewall journal entry
+Dec 07 13:53:32.940487 yofc-firewall-disposition-r380-20261207 setpriv[843]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 13:53:34.127174 yofc-firewall-disposition-r380-20261207 setpriv[888]: Firewall publication failed: UNPAIRED: unexpected firewall journal entry
+Dec 07 13:53:34.128117 yofc-firewall-disposition-r380-20261207 setpriv[871]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 13:53:35.323875 yofc-firewall-disposition-r380-20261207 setpriv[945]: Firewall publication failed: UNPAIRED: unexpected firewall journal entry
+Dec 07 13:53:35.324049 yofc-firewall-disposition-r380-20261207 setpriv[936]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 13:53:35.537066 yofc-firewall-disposition-r380-20261207 setpriv[989]: Firewall publication failed: UNPAIRED: unexpected firewall journal entry
+Dec 07 13:53:35.537276 yofc-firewall-disposition-r380-20261207 setpriv[970]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 13:53:35.703717 yofc-firewall-disposition-r380-20261207 setpriv[1009]: Firewall publication failed: UNPAIRED: unexpected firewall journal entry
+Dec 07 13:53:35.703904 yofc-firewall-disposition-r380-20261207 setpriv[1001]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 13:53:36.132700 yofc-firewall-disposition-r380-20261207 setpriv[1067]: Firewall publication failed: UNPAIRED: unexpected firewall journal entry
+Dec 07 13:53:36.133936 yofc-firewall-disposition-r380-20261207 setpriv[1059]: Kura firewall publication refused: NO_FIREWALL_RESULT
+--- journal: worker service results (this life):
+--- this container life in the journal:
+Dec 07 13:52:34.584503 yofc-firewall-disposition-r380-20261207 firewall[2026]: Cannot restore site firewall rules: Command '[PosixPath('/usr/libexec/kura-firewall-publish/worker'), '--boot-model']' returned non-zero exit status 1.
+Dec 07 13:52:34.680132 yofc-firewall-disposition-r380-20261207 firewall[2026]: Closed fallback rules applied until the site rules can be restored again: {'iptables': 5, 'ip6tables': 6}
+Dec 07 13:52:58.144484 yofc-firewall-disposition-r380-20261207 firewall[86]: Cannot restore site firewall rules: Command '[PosixPath('/usr/libexec/kura-firewall-publish/worker'), '--boot-model']' returned non-zero exit status 1.
+Dec 07 13:52:58.245134 yofc-firewall-disposition-r380-20261207 firewall[86]: Closed fallback rules applied until the site rules can be restored again: {'iptables': 5, 'ip6tables': 6}
+Dec 07 13:53:23.215381 yofc-firewall-disposition-r380-20261207 firewall[86]: Cannot restore site firewall rules: Command '[PosixPath('/usr/libexec/kura-firewall-publish/worker'), '--boot-model']' returned non-zero exit status 1.
+Dec 07 13:53:23.313934 yofc-firewall-disposition-r380-20261207 firewall[86]: Closed fallback rules applied until the site rules can be restored again: {'iptables': 5, 'ip6tables': 6}
+--- effective rules: nft lines 29; iptables filter lines 8; nat lines 4
+-P PREROUTING ACCEPT
+-P INPUT ACCEPT
+-P OUTPUT ACCEPT
+-P POSTROUTING ACCEPT
+--- units: active active inactive active

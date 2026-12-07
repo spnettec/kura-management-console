@@ -1,0 +1,9 @@
+DELETE /services/deploy/v2/yofc-iot-apps-abplc: HTTP 200 "REQUEST_RECEIVED"
+awaited: the package gone
+awaited: the DP bundle gone
+packages: {}; the DP bundle present: False; driver factory registered: False
+instances still tracked (components deregistered with the package): {'r379-ab-asset'}
+latest snapshot snapshot_1796646750424.xml still holds the Driver configuration: True, the Asset configuration: True
+    2026-12-07T12:32:33,978 [DeploymentAgent] INFO  o.e.k.d.a.i.DeploymentAgent - About to uninstall package yofc-iot-apps-abplc
+    2026-12-07T12:32:33,993 [DeploymentAgent] INFO  o.e.k.d.a.i.DeploymentAgent - Posting UNINSTALLED event for package yofc-iot-apps-abplc: successful
+done uninstall

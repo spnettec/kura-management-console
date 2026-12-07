@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/srv/yofc-r379/verify.py", line 145, in <module>
+    assert st == 404 and result['batch']['h2_after'] == before, result['batch']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'status': 400, 'h2_before': 900, 'h2_after': 900}

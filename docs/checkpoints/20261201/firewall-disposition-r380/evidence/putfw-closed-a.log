@@ -1,0 +1,17 @@
+[closed-a] PUT firewall.open.ports add udp/5353 -> 200  (0.1 s); rows 3 -> 4
+[closed-a] kernel rules with dport 5353: 0 after 53 s -> NOT APPLIED
+[closed-a] stored rows: 4; the row: 5353,udp,192.0.2.0/24,,,,,#
+    2026-12-07T14:37:12,788 [qtp244876339-181] INFO  o.e.k.c.c.ConfigurationServiceImpl - Merging configuration for pid: org.eclipse.kura.net.admin.FirewallConfigurationService
+    2026-12-07T14:37:12,791 [qtp244876339-181] INFO  o.e.k.c.c.ConfigurationServiceImpl - Updating Configuration of ConfigurableComponent org.eclipse.kura.net.admin.FirewallConfigurationService ... Done.
+    2026-12-07T14:37:12,947 [ConfigurationListener Event Queue] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to apply firewall configuration
+    	at org.eclipse.kura.linux.net.iptables.AbstractLinuxFirewall.publishRules(AbstractLinuxFirewall.java:525)
+    	at org.eclipse.kura.linux.net.iptables.AbstractLinuxFirewall.publishCandidate(AbstractLinuxFirewall.java:499)
+    	at org.eclipse.kura.linux.net.iptables.AbstractLinuxFirewall.replaceConfiguredRules(AbstractLinuxFirewall.java:477)
+    	at org.eclipse.kura.net.admin.AbstractFirewallConfigurationServiceImpl.updated(AbstractFirewallConfigurationServiceImpl.java:111)
+    Caused by: java.io.EOFException: Incomplete firewall publication response
+    	at org.eclipse.kura.linux.net.iptables.FirewallPublicationSocket.transfer(FirewallPublicationSocket.java:74)
+    	at org.eclipse.kura.linux.net.iptables.FirewallPublicationSocket.exchange(FirewallPublicationSocket.java:89)
+    	at org.eclipse.kura.linux.net.iptables.ManagedFirewallPublication.publish(ManagedFirewallPublication.java:158)
+    	at org.eclipse.kura.linux.net.iptables.ManagedFirewallPublication.publish(ManagedFirewallPublication.java:109)
+    	at org.eclipse.kura.linux.net.iptables.AbstractLinuxFirewall.publishRules(AbstractLinuxFirewall.java:516)
+RESULT closed-a NOT-APPLIED

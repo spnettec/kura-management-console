@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/srv/yofc-r379/verify.py", line 185, in <module>
+    before_kernel = kernel()
+  File "/srv/yofc-r379/verify.py", line 115, in kernel
+    return {port: sh('bash', '-c', 'iptables -S | grep -c "dport %s"' % port).decode().strip() for port in ('67', '5353', '8080')}
+                  ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/yofc-r379/verify.py", line 97, in sh
+    return subprocess.run(a, capture_output=True, check=True, **k).stdout
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '('bash', '-c', 'iptables -S | grep -c "dport 67"')' returned non-zero exit status 1.

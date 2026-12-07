@@ -1,0 +1,55 @@
+boot 0a772a86-c508-404d-8e6a-5f2abbf021ce Root 44:15389369 kura active agent active
+--- restore unit of this boot:
+Result=success ExecMainStartTimestamp= ExecMainStatus=0
+-- No entries --
+--- /var/lib/kura-legacy-firewall/boot-restore:
+drwx------ root 14:16:39 .
+drwxr-xr-x root 14:13:34 ..
+-rw------- root 14:16:39 20c15edf-861f-4008-8db6-bafb83b54574.json
+-rw------- root 14:12:10 a6c97751-8ac6-40f5-8fe7-03cc3e1d5251.json
+-rw------- root 14:14:28 b49f7967-ef26-4aa6-8b8d-412001da8028.json
+drwx------ root 14:16:20 dispositions
+--- /var/lib/kura-legacy-firewall/boot-restore/dispositions:
+drwx------ root 14:16:20 .
+drwx------ root 14:16:39 ..
+-rw------- root 14:14:28 b8c44d20-8af5-42c8-9667-76c644012bda.json
+-rw------- root 14:12:53 b8c44d20-8af5-42c8-9667-76c644012bda.pending.json
+-rw------- root 14:16:20 ba3ddfa3-bae7-4bd3-a49c-967f97d78e00.json
+-rw------- root 14:15:39 ba3ddfa3-bae7-4bd3-a49c-967f97d78e00.pending.json
+--- closed-fallback.json:
+none
+--- publication: 0 files; by kind: 
+--- publication-history (archived by Root dispositions): 1 archive(s)
+archive e2f69b9c-77f5-42e4-b2ce-65715a9e9f44: 19 files; {"action": "adopt-publication", "boot": "0a772a86-c508-404d-8e6a-5f2abbf021ce", "count": 9, "fromScopes": ["b5b67ba1587bb36e8b76515103f0d11b1605b50a40ff26b599037a1f277504cf"], "records": ["28947871-4d6d-4226-8c36-ec98b055274d.intent", "28947871-4d6d-4226-8c36-ec98b055274d.result", "2a29a95d-5bff-42df-a541-2209e3ce8df0.intent", "2a29a95d-5bff-42df-a541-2209e3ce8df0.result", "381ec8e8-1878-48a0-a131-4585d6afe4a9.intent", "381ec8e8-1878-48a0-a131-4585d6afe4a9.result", "760d4170-0351-4d6e-b8d4-6c65b3e18da3.intent", "76
+--- kernel: iptables filter 13 lines (jumps to kura chains 10); ip6tables filter 13 lines; nat 18 lines; nft 238 lines
+[iptables -S]
+-P INPUT DROP
+-P FORWARD DROP
+-P OUTPUT ACCEPT
+-N forward-kura
+-N forward-kura-ipf
+-N forward-kura-pf
+-N input-kura
+-N output-kura
+-A INPUT -j input-kura
+-A FORWARD -j forward-kura
+-A OUTPUT -j output-kura
+-A forward-kura -j forward-kura-ipf
+-A forward-kura -j forward-kura-pf
+[ip6tables -S]
+-P INPUT DROP
+-P FORWARD DROP
+-P OUTPUT ACCEPT
+-N forward-kura
+-N forward-kura-ipf
+-N forward-kura-pf
+-N input-kura
+-N output-kura
+-A INPUT -j input-kura
+-A FORWARD -j forward-kura
+-A OUTPUT -j output-kura
+-A forward-kura -j forward-kura-ipf
+-A forward-kura -j forward-kura-pf
+--- disposition status (Root):
+exit 0
+{"boot": "0a772a86-c508-404d-8e6a-5f2abbf021ce", "closedFallback": null, "pendingPublication": false, "pendingRestore": null, "schema": 1}

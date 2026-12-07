@@ -1,0 +1,38 @@
+boot 0a772a86-c508-404d-8e6a-5f2abbf021ce Root 44:15389369 kura active agent active
+--- restore unit of this boot:
+Result=success ExecMainStartTimestamp= ExecMainStatus=0
+-- No entries --
+--- /var/lib/kura-legacy-firewall/boot-restore:
+drwx------ root 14:12:55 .
+drwxr-xr-x root 14:12:02 ..
+-rw------- root 14:12:10 a6c97751-8ac6-40f5-8fe7-03cc3e1d5251.json
+-rw------- root 14:12:55 closed-fallback.json
+-rw------- root 14:12:53 pending.json
+--- /var/lib/kura-legacy-firewall/boot-restore/dispositions:
+--- closed-fallback.json:
+{"applied": {"ip6tables": [["INPUT", "-p", "ipv6-icmp", "-j", "ACCEPT"], ["INPUT", "-i", "lo", "-j", "ACCEPT"], ["INPUT", "-m", "conntrack", "--ctstate", "ESTABLISHED,RELATED", "-j", "ACCEPT"], ["INPUT", "-p", "icmp", "-j", "ACCEPT"], ["INPUT", "-p", "udp", "--dport", "68", "-j", "ACCEPT"], ["INPUT", "-p", "tcp", "--dport", "22", "-j", "ACCEPT"]], "iptables": [["INPUT", "-i", "lo", "-j", "ACCEPT"], ["INPUT", "-m", "conntrack", "--ctstate", "ESTABLISHED,RELATED", "-j", "ACCEPT"], ["INPUT", "-p", "icmp", "-j", "ACCEPT"], ["INPUT", "-p", "udp", "--dport", "68", "-j", "ACCEPT"], ["INPUT", "-p", "tcp", "--dport", "22", "-j", "ACCEPT"]]}, "forwarding": {"/proc/sys/net/ipv4/ip_forward": "1", "/proc/sys/net/ipv6/conf/all/forwarding": "0"}, "reason": "Original firewall publication is pending", "schema": 1}
+--- publication: 18 files; by kind: intent=9 result=9
+--- publication-history: none
+--- kernel: iptables filter 8 lines (jumps to kura chains 0); ip6tables filter 9 lines; nat 4 lines; nft 29 lines
+[iptables -S]
+-P INPUT DROP
+-P FORWARD DROP
+-P OUTPUT ACCEPT
+-A INPUT -i lo -j ACCEPT
+-A INPUT -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+-A INPUT -p icmp -j ACCEPT
+-A INPUT -p udp -m udp --dport 68 -j ACCEPT
+-A INPUT -p tcp -m tcp --dport 22 -j ACCEPT
+[ip6tables -S]
+-P INPUT DROP
+-P FORWARD DROP
+-P OUTPUT ACCEPT
+-A INPUT -p ipv6-icmp -j ACCEPT
+-A INPUT -i lo -j ACCEPT
+-A INPUT -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+-A INPUT -p icmp -j ACCEPT
+-A INPUT -p udp -m udp --dport 68 -j ACCEPT
+-A INPUT -p tcp -m tcp --dport 22 -j ACCEPT
+--- disposition status (Root):
+exit 0
+{"boot": "0a772a86-c508-404d-8e6a-5f2abbf021ce", "closedFallback": {"applied": {"ip6tables": [["INPUT", "-p", "ipv6-icmp", "-j", "ACCEPT"], ["INPUT", "-i", "lo", "-j", "ACCEPT"], ["INPUT", "-m", "conntrack", "--ctstate", "ESTABLISHED,RELATED", "-j", "ACCEPT"], ["INPUT", "-p", "icmp", "-j", "ACCEPT"], ["INPUT", "-p", "udp", "--dport", "68", "-j", "ACCEPT"], ["INPUT", "-p", "tcp", "--dport", "22", "-j", "ACCEPT"]], "iptables": [["INPUT", "-i", "lo", "-j", "ACCEPT"], ["INPUT", "-m", "conntrack", "--ctstate", "ESTABLISHED,RELATED", "-j", "ACCEPT"], ["INPUT", "-p", "icmp", "-j", "ACCEPT"], ["INPUT", "-p", "udp", "--dport", "68", "-j", "ACCEPT"], ["INPUT", "-p", "tcp", "--dport", "22", "-j", "ACCEPT"]]}, "forwarding": {"/proc/sys/net/ipv4/ip_forward": "1", "/proc/sys/net/ipv6/conf/all/forwarding": "0"}, "reason": "Original firewall publication is pending", "schema": 1}, "pendingPublication": true, "pendingRestore": {"binding": {"bootId": "f5d4e399-f180-40d7-a8c2-bcf9617722ca", "helperSha256": "8bec2f527cd54e9041c2a0f3da4c2711c7964b35ac8aeba326cfbc2004ff8a6d", "inputs": [null, null], "namespace": [5, 4026532393], "nativeReader": ["/usr/libexec/kura-firewall-publish/worker", [54, 15389786, 33261, 0, 0, 1, 1650936, 318211200000000000, 1796652716574897820], "497364658bd21e9c4c0994e3ca4f4e03f4331439d5890e9468ec549034d887a7"], "operations": [], "profile": "networking", "root": [54, 15389369], "standard": {"commands": [["/usr/sbin/iptables", ["/usr/sbin/xtables-nft-multi", [54, 11051683, 33261, 0, 0, 1, 269504, 1732093433000000000, 1796132087003541656], "365be324f3dda1d5fd856df084dbe2b43454dbb77195cb24e0ba1130b6158233"]], ["/usr/sbin/ip6tables", ["/usr/sbin/xtables-nft-multi", [54, 11051683, 33261, 0, 0, 1, 269504, 1732093433000000000, 1796132087003541656], "365be324f3dda1d5fd856df084dbe2b43454dbb77195cb24e0ba1130b6158233"]]], "extension": null, "launcher": ["/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/firewall", [54, 15390773, 33216, 0, 0, 1, 5240, 318211200000000000, 1796652722236685955], "17df7abc0ce0f2ee2e5f38ac37c728b035cd6bc2af5bb203c20ded3a8c108d6f"], "readbacks": [["/usr/sbin/iptables-save", ["/usr/sbin/xtables-nft-multi", [54, 11051683, 33261, 0, 0, 1, 269504, 1732093433000000000, 1796132087003541656], "365be324f3dda1d5fd856df084dbe2b43454dbb77195cb24e0ba1130b6158233"]], ["/usr/sbin/ip6tables-save", ["/usr/sbin/xtables-nft-multi", [54, 11051683, 33261, 0, 0, 1, 269504, 1732093433000000000, 1796132087003541656], "365be324f3dda1d5fd856df084dbe2b43454dbb77195cb24e0ba1130b6158233"]]], "shell": ["/usr/bin/bash", [54, 3680975, 33261, 0, 0, 1, 1412096, 1783875498000000000, 1794979807122013440], "ccbd5106945d1095474e5ee47317266f5918aa37fc671829192a007918b1413a"]}, "state": [54, 15390792]}, "completed": {}, "issued": null, "operationId": "e97d6f92-db69-4f91-baaa-df51551e2f84", "schema": 1}, "schema": 1}

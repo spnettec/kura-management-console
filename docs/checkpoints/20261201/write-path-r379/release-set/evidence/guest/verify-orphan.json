@@ -1,0 +1,38 @@
+{
+ "applied": null,
+ "asset": {
+  "applied": true,
+  "status": 200
+ },
+ "asset_marker": false,
+ "body": "{\"message\":\"No configuration definition for pid r379-ab; nothing was updated\"}",
+ "label": "orphan",
+ "root": "Root 140:15322467",
+ "seconds": 0.017,
+ "status": 404,
+ "tracked": [
+  "org.eclipse.kura.deployment.agent",
+  "org.eclipse.kura.clock.ClockService",
+  "org.eclipse.kura.net.admin.NetworkConfigurationService",
+  "r379-ab-asset",
+  "org.eclipse.kura.internal.useradmin.store.RoleRepositoryStoreImpl",
+  "HttpsKeystore",
+  "org.eclipse.kura.core.token.jwt.issuer.JwtIssuingService",
+  "filesystem-kura-audit-log",
+  "org.eclipse.kura.watchdog.WatchdogService",
+  "filesystem-kura-log",
+  "org.eclipse.kura.identity.PasswordStrengthVerificationService",
+  "org.eclipse.kura.net.admin.ipv6.FirewallConfigurationServiceIPv6",
+  "org.eclipse.kura.web.Console",
+  "org.eclipse.kura.net.admin.FirewallConfigurationService",
+  "org.eclipse.kura.identity.LoginBannerService",
+  "SSLKeystore",
+  "org.eclipse.kura.wire.graph.WireGraphService",
+  "org.eclipse.kura.ssl.SslManagerService",
+  "org.eclipse.kura.internal.rest.provider.RestService",
+  "org.eclipse.kura.internal.floodingprotection.FloodingProtectionConfigurator",
+  "org.eclipse.kura.core.token.jwt.verifier.JwtVerificationService",
+  "org.eclipse.kura.http.server.manager.HttpService",
+  "org.eclipse.kura.db.H2DbService"
+ ]
+}

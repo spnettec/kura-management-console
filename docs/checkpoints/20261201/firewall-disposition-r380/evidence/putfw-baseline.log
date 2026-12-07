@@ -1,0 +1,7 @@
+first login: administrator password changed to a fixture password
+[baseline] PUT firewall.open.ports add udp/5352 -> 200  (0.1 s); rows 2 -> 3
+[baseline] kernel rules with dport 5352: 1 after 5 s -> APPLIED
+[baseline] stored rows: 3; the row: 5352,udp,192.0.2.0/24,,,,,#
+    2026-12-07T14:33:21,067 [qtp1471135889-200] INFO  o.e.k.c.c.ConfigurationServiceImpl - Merging configuration for pid: org.eclipse.kura.net.admin.FirewallConfigurationService
+    2026-12-07T14:33:21,070 [qtp1471135889-200] INFO  o.e.k.c.c.ConfigurationServiceImpl - Updating Configuration of ConfigurableComponent org.eclipse.kura.net.admin.FirewallConfigurationService ... Done.
+RESULT baseline APPLIED
