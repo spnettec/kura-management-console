@@ -1,6 +1,6 @@
 # R376 · 六组件任意组合的矩阵：范围定义与进度（用户 2026-12-07 决定“要求”）
 
-审计行 #3 的开放式条件原文：“全部 typed broker、provider、launcher 与**六组件组合**的首装、换版、移除、独立 purge、保留重装及中断矩阵”。[R347](remaining-parents-scope-r347.md) 曾建议不要求任意组合；用户 2026-12-07 决定**要求**。本文件先把这个条件钉成可执行的清单，再按阶段跑；第一阶段已完成，进度表在末尾，签收数字不因本文件变化（**8/12**）。
+审计行 #3 的开放式条件原文：“全部 typed broker、provider、launcher 与**六组件组合**的首装、换版、移除、独立 purge、保留重装及中断矩阵”。[R347](remaining-parents-scope-r347.md) 曾建议不要求任意组合；用户 2026-12-07 决定**要求**。本文件先把这个条件钉成可执行的清单，再按阶段跑；第一、二阶段已完成，第三阶段进行中，进度表在末尾，签收数字不因本文件变化（**8/12**）。
 
 ## 1. 什么叫“六组件”与“任意组合”
 
@@ -45,15 +45,31 @@
 - **含 N 的 16 个组合共 30 次冷启，把 [R374](firewall-cold-catch-r374/README.md) 的机制从正面验到底**：根设备号与安装启动相同的 11 次全部发布（nft 361 行）；根设备号变了的 19 次全部被拒（nft 0 行、Kura 日志有失败行）。三台并行时设备号变化很常见（见到 44、45、49、53、54、55、62、63、70、72、78、87、142、146、148、149、151、162），所以这 19 次不是特例。**这 19 次启动里网关没有 Kura 防火墙规则**，是 R374 待定事项的规模数据。
 - 如实登记：读数脚本的前三次试跑是我的脚本错误（`s` 未定义、遮蔽了同名的辅助函数、只有 Agent 的组合去等 443 监听、两个 REST 入口的路径与返回码），原记录留在证据的 `attempts/` 里；`ACNGDW`、`A` 两个组合按修正后的脚本重跑取代。每次读数在 Kura 成为 active 之后 25 秒，安装启动那一次有 16 格读到了完整的 361 行、其余 17 格本来就没有发布。
 
-## 5. 进度
+## 5. 第二阶段结果（2026-12-07）：换版 + 冷启，33 个组合里 32 个通过，1 个被产品拒绝
+
+证据与核对在 [six-matrix-r376-phase2](six-matrix-r376-phase2/)（`python3 -B verify.py` 退出 0；逐格读数 [phase2-analysis.md](six-matrix-r376-phase2/evidence/phase2-analysis.md)）。
+
+**后继包**（[原件与摘要](six-matrix-r376-phase2/evidence/successors/successors-sha256.txt) 在工作区 `matrix-successors-r377`）：Core、Networking 从发行提交重建（只换构建时间戳与修订号；与发行包逐文件对照，659/52 个文件清单相同，只有 jar 的 `MANIFEST.MF` 时间戳与随包摘要不同）；GWT、Deployment、Wires 用 R354 的后继包；**Agent 必须是另一个源码代**——同源重建被产品的保留升级拒绝（`The same native source cohort is not a new update`），所以用分支最新提交 `23508ca` 的 R335 包（绑定输入与发行包相同：loader `547a54ef…`、bridge `55d185…`、`native-nonroot-v1`）。
+
+**换版按产品自己的顺序做**（三次试跑才走对，原记录在证据的 `attempts*` 里）：一次 `dpkg -i` 六个包会被拒（addon 的 Pre-Depends 要求 Core 已配置；Agent 要求显式停），产品的顺序是——停 Kura、停 Agent → Core 单独 → addon 一起 → Agent 走保留升级（`prepare-material-kura-source-update` 维护请求 → `dpkg -i` → 维护状态 `APPLIED`）。
+
+| 项 | 结果 |
+| --- | --- |
+| 32 个含 Core 的组合 | 换版退出 0；换版后与冷启后的读数都 PASS；六个包的版本都是后继版 |
+| 只有 Agent 的组合 `A` | **被产品拒绝**：普通 `dpkg -i` 回 `Retained native profile requires original upgrade/removal maintenance; preserve all data`；保留升级的维护请求回 `An original local Kura grant is required for this joint source action`——没有装 Kura 的网关，已初始化的 Agent 两条升级路径都走不通 |
+| 含 N 的 16 个组合的 29 次冷启 | 根设备号与安装启动相同的 11 次全部发布；变了的 18 次全部被拒（R374 机制，与第一阶段 11/11、19/19 一致） |
+
+**附带发现（待你定）**：不装 Kura 时 Agent 无法升级。这与“Agent 不依赖 Kura 是否先装后装”的边界不一致——Kura 没装、被清掉或起不来时，Agent 自己的升级被挡住。本版的处置可以是写进运维说明（先 purge 再装会丢初始化），也可以改产品。
+
+## 6. 进度
 
 | 阶段 | 状态 |
 | --- | --- |
 | 1 首装 + 冷启 | **完成**：33/33 通过 |
-| 2 换版 + 冷启 | 未开始（需要 N、A 两个包的同源后继包；Core、G、D、W 的后继包已有） |
+| 2 换版 + 冷启 | **完成**：32/33 通过；只有 Agent 的组合被产品拒绝（见第 5 节） |
 | 3 逐个 purge → 包缺席冷启 → 保留重装 | 未开始 |
 | 4 换版中断 → 冷启 → 续配 | 未开始 |
 
-## 6. 没有做的事
+## 7. 没有做的事
 
 没有新增 typed broker、provider、launcher 的组合（它们的清单在 [R349](scope-lists-r349/README.md)、[R352](scope-lists-r352/README.md)，均已逐项有实证）；modem broker（厂商限制）、amd64 与物理硬件仍是外部延期。#3 不因本文件改判。

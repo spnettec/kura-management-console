@@ -1,0 +1,28 @@
+(Reading database ... 10755 files and directories currently installed.)
+Preparing to unpack ./agent.deb ...
+Traceback (most recent call last):
+  File "/var/lib/dpkg/info/kura-management-agent.prerm", line 8558, in <module>
+    lifecycle(SCRIPT_NAME, sys.argv[1] if len(sys.argv) > 1 else '')
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/dpkg/info/kura-management-agent.prerm", line 8543, in lifecycle
+    admitted = native_admission(setup, PACKAGE_NATIVE_PAIR if action == 'upgrade' else None,target)
+  File "/var/lib/dpkg/info/kura-management-agent.prerm", line 8482, in native_admission
+    raise RuntimeError('Retained native profile requires original upgrade/removal maintenance; preserve all data')
+RuntimeError: Retained native profile requires original upgrade/removal maintenance; preserve all data
+dpkg: warning: old kura-management-agent package pre-removal script subprocess returned error exit status 1
+dpkg: trying script from the new package instead ...
+dpkg: ... it looks like that went OK
+Traceback (most recent call last):
+  File "/var/lib/dpkg/tmp.ci/preinst", line 8558, in <module>
+    lifecycle(SCRIPT_NAME, sys.argv[1] if len(sys.argv) > 1 else '')
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/dpkg/tmp.ci/preinst", line 8526, in lifecycle
+    native_admission(setup, PACKAGE_NATIVE_PAIR)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/dpkg/tmp.ci/preinst", line 8482, in native_admission
+    raise RuntimeError('Retained native profile requires original upgrade/removal maintenance; preserve all data')
+RuntimeError: Retained native profile requires original upgrade/removal maintenance; preserve all data
+dpkg: error processing archive ./agent.deb (--install):
+ new kura-management-agent package pre-installation script subprocess returned error exit status 1
+Errors were encountered while processing:
+ ./agent.deb

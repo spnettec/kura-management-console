@@ -1,0 +1,103 @@
+08:55:44  == upgrade subset ACNGDW: core networking gwt deployment wires agent ==
+08:55:44  before: kura-core 6.0.0+api2~git20261207045339.9b62139-1;kura-deployment 2.0.0+api2~git20261203142658.a893fa5-1;kura-management-agent 0.1.0~r289.017f799-1;kura-management-ui 3.0.0+api2~git20261203075433.e03c807-1;kura-networking 3.0.0~git20261205102111.729c661-297;kura-wires 3.0.0+api2~git20261202191014.36b6aff-1
+08:55:45  kura stopped
+(Reading database ... 11589 files and directories currently installed.)
+Preparing to unpack /srv/yofc-r376/succ-core.deb ...
+Kura private encryption key is ready.
+Upgrading KURA: stopping the running instance; snapshots, deployment packages and keys are preserved.
+Kura private encryption key is ready.
+
+Upgrade install of kura-core (in place). Snapshots, deployment packages (.dp) and security keys are preserved.
+Installing Kura...
+
+Unpacking kura-core (6.0.0+api2~git20261207065049.9b62139-1) over (6.0.0+api2~git20261207045339.9b62139-1) ...
+Preparing to unpack /srv/yofc-r376/succ-agent.deb ...
+Setting up kura-core (6.0.0+api2~git20261207065049.9b62139-1) ...
+
+Finished. KURA has been UPGRADED in place at /opt/eclipse/kura; existing service enablement is preserved.
+Snapshots, deployment packages and security keys were preserved.
+Other Kura package versions and dpkg states during Core configuration
+    kura-artemis not-installed 
+    kura-camel not-installed 
+    kura-cloud not-installed 
+    kura-core-firewall-boot-forwarding-v1 not-installed 
+    kura-core-firewall-boot-model-v1 not-installed 
+    kura-core-firewall-boot-step-v1 not-installed 
+    kura-core-firewall-forwarding-v1 not-installed 
+    kura-core-firewall-initialize-v1 not-installed 
+    kura-core-firewall-readback-v1 not-installed 
+    kura-core-networking-unit-v2 not-installed 
+    kura-core-osgi-api2 not-installed 
+    kura-core-wire-script-engine-v1 not-installed 
+    kura-deployment 2.0.0+api2~git20261203142658.a893fa5-1 installed
+    kura-firewall-only not-installed 
+    kura-management-agent 0.1.0~r289.017f799-1 installed
+    kura-management-ui 3.0.0+api2~git20261203075433.e03c807-1 installed
+    kura-networking 3.0.0~git20261205102111.729c661-297 installed
+    kura-opcua not-installed 
+    kura-position not-installed 
+    kura-triton not-installed 
+    kura-wires 3.0.0+api2~git20261202191014.36b6aff-1 installed
+
+Kura encryption key is provisioned privately; existing encrypted data was not reencrypted.
+CONFIGURED upgrade /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+dpkg: regarding .../yofc-r376/succ-networking.deb containing kura-networking, pre-dependency problem:
+ kura-networking pre-depends on kura-core-firewall-initialize-v1
+  kura-core provides kura-core-firewall-initialize-v1 but is unpacked but not configured.
+
+dpkg: error processing archive /srv/yofc-r376/succ-networking.deb (--install):
+ pre-dependency problem - not installing kura-networking
+dpkg: regarding /srv/yofc-r376/succ-gwt.deb containing kura-management-ui, pre-dependency problem:
+ kura-management-ui pre-depends on kura-core-osgi-api2
+  kura-core provides kura-core-osgi-api2 but is unpacked but not configured.
+
+dpkg: error processing archive /srv/yofc-r376/succ-gwt.deb (--install):
+ pre-dependency problem - not installing kura-management-ui
+dpkg: regarding .../yofc-r376/succ-deployment.deb containing kura-deployment, pre-dependency problem:
+ kura-deployment pre-depends on kura-core-osgi-api2
+  kura-core provides kura-core-osgi-api2 but is unpacked but not configured.
+
+dpkg: error processing archive /srv/yofc-r376/succ-deployment.deb (--install):
+ pre-dependency problem - not installing kura-deployment
+dpkg: regarding /srv/yofc-r376/succ-wires.deb containing kura-wires, pre-dependency problem:
+ kura-wires pre-depends on kura-core-osgi-api2
+  kura-core provides kura-core-osgi-api2 but is unpacked but not configured.
+
+dpkg: error processing archive /srv/yofc-r376/succ-wires.deb (--install):
+ pre-dependency problem - not installing kura-wires
+Traceback (most recent call last):
+  File "/var/lib/dpkg/info/kura-management-agent.prerm", line 8558, in <module>
+    lifecycle(SCRIPT_NAME, sys.argv[1] if len(sys.argv) > 1 else '')
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/dpkg/info/kura-management-agent.prerm", line 8543, in lifecycle
+    admitted = native_admission(setup, PACKAGE_NATIVE_PAIR if action == 'upgrade' else None,target)
+  File "/var/lib/dpkg/info/kura-management-agent.prerm", line 8478, in native_admission
+    profile.stopped(V2_UNIT)
+    ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/var/lib/dpkg/info/kura-management-agent.prerm", line 2961, in stopped
+    raise RuntimeError('Explicitly stop the selected original agent before changing its runtime profile')
+RuntimeError: Explicitly stop the selected original agent before changing its runtime profile
+dpkg: warning: old kura-management-agent package pre-removal script subprocess returned error exit status 1
+dpkg: trying script from the new package instead ...
+dpkg: ... it looks like that went OK
+Traceback (most recent call last):
+  File "/var/lib/dpkg/tmp.ci/preinst", line 8558, in <module>
+    lifecycle(SCRIPT_NAME, sys.argv[1] if len(sys.argv) > 1 else '')
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/dpkg/tmp.ci/preinst", line 8526, in lifecycle
+    native_admission(setup, PACKAGE_NATIVE_PAIR)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/dpkg/tmp.ci/preinst", line 8478, in native_admission
+    profile.stopped(V2_UNIT)
+    ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/var/lib/dpkg/tmp.ci/preinst", line 2961, in stopped
+    raise RuntimeError('Explicitly stop the selected original agent before changing its runtime profile')
+RuntimeError: Explicitly stop the selected original agent before changing its runtime profile
+dpkg: error processing archive /srv/yofc-r376/succ-agent.deb (--install):
+ new kura-management-agent package pre-installation script subprocess returned error exit status 1
+Errors were encountered while processing:
+ /srv/yofc-r376/succ-networking.deb
+ /srv/yofc-r376/succ-gwt.deb
+ /srv/yofc-r376/succ-deployment.deb
+ /srv/yofc-r376/succ-wires.deb
+ /srv/yofc-r376/succ-agent.deb

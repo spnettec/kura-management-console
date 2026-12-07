@@ -1,0 +1,44 @@
+{
+  "package": "/artifacts/agent-deb/kura-management-agent_0.1.0~r377.017f799-1_arm64.deb",
+  "sha256": "7ff09e6abc1103ff88e671febeed44cb54ca68bf961ac3d0e5d0ae966a2bc412",
+  "binarySha256": "b31547e4bfdd65b138369223a098a396b68f787cda15ff77fa5f871ea76936de",
+  "architecture": "arm64",
+  "maximumGlibc": "2.34",
+  "sourceManifestSha256": "8f86e64fe2f2ec14504e207c4c46d52d67eb925e27475ee69c5eba74a2988a09",
+  "javaBridge": {
+    "symbolicName": "org.eclipse.kura.management.bridge",
+    "version": "1.0.0.202612020942",
+    "sha256": "55d18528083ba60bb3e5aaa6030e53c923133e49db1a305004ad2ecc6eb03f6b",
+    "path": "/usr/share/kura-management-agent/java/org.eclipse.kura.management.bridge.jar",
+    "coreLoaderProtocol": 1,
+    "coreLoaderSha256": "547a54ef690cb38f4895bfd659883c32a0003addb53bd633a236daffc706b033"
+  },
+  "enrollmentReader": {
+    "schemaVersion": 1,
+    "protocolVersion": 1,
+    "user": "kurad",
+    "socket": "/run/kura-management-enrollment-reader.sock",
+    "sourceRoot": "/opt/eclipse/kura/data/management-enrollment",
+    "files": {
+      "/usr/lib/kura-management-agent/enrollment_reader.py": "a263cd6c7df865956e657eac0a3e93a13dd15724d75aa5ebefcfe9b97573a506",
+      "/usr/lib/systemd/system/kura-management-enrollment-reader.socket": "da8c9d50f047b224d03be59ef1cd9d5ec580e3fb12c8f41044ed6934fb86f3ad",
+      "/usr/lib/systemd/system/kura-management-enrollment-reader@.service": "722b2eb5f6e5c2e2a7693f5d933c82e59bad1bcab366fc4c896c4e6530a3b120"
+    }
+  },
+  "runtimeProfile": "native-nonroot-v1",
+  "nativeProfile": {
+    "schemaVersion": 1,
+    "profile": "native-nonroot-v1",
+    "files": {
+      "/usr/lib/kura-management-agent/enrollment_reader.py": "a263cd6c7df865956e657eac0a3e93a13dd15724d75aa5ebefcfe9b97573a506",
+      "/usr/lib/systemd/system/kura-management-enrollment-reader.socket": "da8c9d50f047b224d03be59ef1cd9d5ec580e3fb12c8f41044ed6934fb86f3ad",
+      "/usr/lib/systemd/system/kura-management-enrollment-reader@.service": "722b2eb5f6e5c2e2a7693f5d933c82e59bad1bcab366fc4c896c4e6530a3b120",
+      "/usr/lib/kura-management-agent/runtime_setup.py": "90a498f20d584f1f862c26a8aa944151093458dfdb3765d54b7f477199e37353",
+      "/usr/lib/kura-management-agent/enrollment_relay.py": "a59d6901d9c5eefa35223079283bd73866cee64fca3ce549cfbd1282161b85d8",
+      "/usr/lib/systemd/system/kura-management-agent-v2.service": "1292acb990bb33332a478e8ac48dcf1a7cf4efbb6b43bbb45e424fb6475363dc",
+      "/usr/lib/systemd/system/kura-management-agent-enrollment.socket": "fcef15c7eedf450ada15343f803b4519536f7ae7b6e505010a79288878bda4a0",
+      "/usr/lib/systemd/system/kura-management-agent-enrollment@.service": "3794c366580e12d985e41edf3af191d86f404d51fdd2b00ae31f707cf49b46db",
+      "/usr/lib/kura-management-agent/setup.py": "89b9bb6ea89e1137e3f6123bd0d0cb77e35cfd960b8f2ca8166ed06e83cb193e"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+09:13:17  == upgrade subset CG: core gwt ==
+09:13:17  before: kura-core 6.0.0+api2~git20261207045339.9b62139-1;kura-deployment ;kura-management-ui 3.0.0+api2~git20261203075433.e03c807-1;kura-networking ;kura-wires 
+09:13:18  kura stopped
+(Reading database ... 11464 files and directories currently installed.)
+Preparing to unpack /srv/yofc-r376/succ-core.deb ...
+Kura private encryption key is ready.
+Upgrading KURA: stopping the running instance; snapshots, deployment packages and keys are preserved.
+Kura private encryption key is ready.
+
+Upgrade install of kura-core (in place). Snapshots, deployment packages (.dp) and security keys are preserved.
+Installing Kura...
+
+Unpacking kura-core (6.0.0+api2~git20261207065049.9b62139-1) over (6.0.0+api2~git20261207045339.9b62139-1) ...
+Setting up kura-core (6.0.0+api2~git20261207065049.9b62139-1) ...
+
+Finished. KURA has been UPGRADED in place at /opt/eclipse/kura; existing service enablement is preserved.
+Snapshots, deployment packages and security keys were preserved.
+Other Kura package versions and dpkg states during Core configuration
+    kura-artemis not-installed 
+    kura-camel not-installed 
+    kura-cloud not-installed 
+    kura-core-firewall-boot-forwarding-v1 not-installed 
+    kura-core-firewall-boot-model-v1 not-installed 
+    kura-core-firewall-boot-step-v1 not-installed 
+    kura-core-firewall-forwarding-v1 not-installed 
+    kura-core-firewall-initialize-v1 not-installed 
+    kura-core-firewall-readback-v1 not-installed 
+    kura-core-networking-unit-v2 not-installed 
+    kura-core-osgi-api2 not-installed 
+    kura-core-wire-script-engine-v1 not-installed 
+    kura-deployment not-installed 
+    kura-firewall-only not-installed 
+    kura-management-ui 3.0.0+api2~git20261203075433.e03c807-1 installed
+    kura-networking not-installed 
+    kura-opcua not-installed 
+    kura-position not-installed 
+    kura-triton not-installed 
+    kura-wires not-installed 
+
+Kura encryption key is provisioned privately; existing encrypted data was not reencrypted.
+CONFIGURED upgrade /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+(Reading database ... 11464 files and directories currently installed.)
+Preparing to unpack /srv/yofc-r376/succ-gwt.deb ...
+Unpacking kura-management-ui (3.0.0+api2~git20261206171747.e03c807-354) over (3.0.0+api2~git20261203075433.e03c807-1) ...
+Setting up kura-management-ui (3.0.0+api2~git20261206171747.e03c807-354) ...
+Installing Kura Management UI addon...
+Kura Management UI addon installation completed.
+Processing triggers for kura-core (6.0.0+api2~git20261207065049.9b62139-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED upgrade /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+kura-core installed 6.0.0+api2~git20261207065049.9b62139-1
+kura-management-ui installed 3.0.0+api2~git20261206171747.e03c807-354
+09:13:38  kura started
+09:13:38  == upgrade done ==

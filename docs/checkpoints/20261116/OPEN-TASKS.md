@@ -1,3 +1,11 @@
+## 2026-12-07 R377/R376 六组件矩阵·第二阶段（换版）：32 个组合通过，只有 Agent 的组合被产品拒绝（待你定）
+
+- **后继包（R377）**：Core、Networking 从发行提交重建（同源、只差构建时间戳与修订号；与发行包逐文件对照，清单相同、只有 jar 的 `MANIFEST.MF` 时间戳与随包摘要不同）；GWT、Deployment、Wires 用 R354 的后继包；Agent 用分支最新提交 `23508ca` 的 R335 包——同源重建被保留升级拒绝（`The same native source cohort is not a new update`），它的绑定输入与发行包相同（loader `547a54ef…`、bridge `55d185…`、`native-nonroot-v1`）。
+- **换版要按产品自己的顺序**：一次 `dpkg -i` 六个包会被拒（addon 的 Pre-Depends 要求 Core 已配置；Agent 要求显式停）。顺序是停 Kura、停 Agent → Core 单独 → addon 一起 → Agent 走保留升级（维护请求 `prepare-material-kura-source-update` → `dpkg -i` → 维护状态 `APPLIED`）。[R376 第 5 节](../20261201/six-component-matrix-r376.md) · [原件与核对](../20261201/six-matrix-r376-phase2/)
+- **结果**：32 个含 Core 的组合换版退出 0，换版后与冷启后的读数都 PASS，六个包都是后继版。**只有 Agent 的组合 `A` 被产品拒绝**：普通 `dpkg -i` 回 `Retained native profile requires original upgrade/removal maintenance; preserve all data`，保留升级的维护请求回 `An original local Kura grant is required for this joint source action`——**没装 Kura 的网关，已初始化的 Agent 两条升级路径都走不通**。这与“Agent 不依赖 Kura 是否先装后装”的边界不一致，待你定（写进运维说明，还是改产品）。
+- 含 N 的组合换版后的 29 次冷启：根设备号相同的 11 次全部发布、变了的 18 次全部被拒（R374 机制再次一致）。
+- **如实登记**：换版步骤试跑了四次才走对（管道里的 `dpkg-query` 让脚本静默退出、一次 dpkg 六个包、Agent 未走维护请求、Agent 同源重建不是新代），原记录都在证据的 `attempts*` 里；`C`、`A` 两格因一次误重启覆盖了证据，按最终脚本重跑取代。第三阶段（逐个 purge → 包缺席冷启 → 保留重装）进行中：试跑已经看到 **Networking 的 purge 在根设备号变化后的启动里被拒**（`Cannot maintain Networking packages: Original firewall publication is pending`），驱动改为“包操作前等到设备号回到安装启动那一次的值”；Agent 的 purge 要先走保留移除（`prepare-retained-*-removal`，要求停用 Agent 与两个 socket，有 Kura 时还要停 Kura）。不改签收，完整 **8/12**。
+
 ## 2026-12-07 R376 六组件任意组合矩阵·第一阶段：33 个依赖闭合的组合全部首装通过；含 Networking 的 30 次冷启把 R374 的机制验到底
 
 - **范围**（用户同日决定“要求”）：六组件 = 发行集六包 Agent、Core、Networking、GWT、Deployment、Wires；按 `Depends` 取依赖闭合的子集——N/G/D/W 都依赖 Core，Agent 独立——**合法组合 33 个**（含 Core 的 32 个 + 只有 Agent 的 1 个）。每个组合五类操作：首装、换版、移除、独立 purge、保留重装、中断。定义与进度见 [R376](../20261201/six-component-matrix-r376.md)。
