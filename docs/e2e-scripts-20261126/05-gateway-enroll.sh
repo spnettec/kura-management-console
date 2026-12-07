@@ -28,16 +28,6 @@ if [ -n "$GWT_LOCAL_PORT" ] && [ "$(gw_kind "$gw")" = orb ]; then
     export GWT_CONNECT="127.0.0.1:$port"
     note "GWT 经 ssh 转发 127.0.0.1:$port → $address:443"
 fi
-# The Main's HTTPS front answers before its web console registers (Jetty up at +4 s, the console at +9 s after the start);
-# a browser that loads /admin/auth in between gets no login form and the step waits for nothing (R391 attempt 1).
-# Wait for the login page itself, through the same path the browser will take.
-base="${GWT_CONNECT:-$address}"
-for attempt in $(seq 1 60); do
-    curl --silent --insecure --max-time 5 "https://$base/admin/auth" 2>/dev/null | grep -q 'login-user' && break
-    sleep 2
-done
-curl --silent --insecure --max-time 5 "https://$base/admin/auth" 2>/dev/null | grep -q 'login-user' || die "登录页在 120 秒内没有出现（https://$base/admin/auth）"
-note "登录页已就绪 https://$base/admin/auth"
 node "$SCRIPT_DIR/enroll-gwt.mjs" > "$work/browser.log" 2>&1
 [ -z "$forward" ] || kill "$forward" 2>/dev/null || true
 record OK "enroll-$gw" "Kura CSR $(cat "$work/request-id") · $(cat "$work/bind.txt")"
