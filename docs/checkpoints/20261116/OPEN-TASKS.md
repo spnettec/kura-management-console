@@ -24,6 +24,7 @@
 - **消费者取走服务后**：H2 provider `ACTIVE`，两个 H2 定义登记（38/38），出厂 H2 实例的修改生效并带出默认值；三个幽灵配置不变。
 - **结论**：缺陷在框架这一层（定义的登记取决于包有没有碰巧被用过），所以修登记而不是改 H2 的组件声明；“配置了实例就应该激活”对 `H2DbService` 不成立且是上游的设计（`H2DbServer` 才是 immediate）。修复见 R367。
 - **仍需你定**：三个幽灵配置删不删；“没有定义的更新仍回 200”要不要改成回错误。
+- **幽灵配置的来源（2026-12-07 只读定位，未改）**：三个 pid 各有一段 `<esf:configuration>`，在 kura 仓库出厂快照的两个文件里——`kura/distrib/src/main/resources/unfiltered/pkg/user/snapshots/snapshot_0.xml` 与 `kura/distrib/src/main/resources/variants/linux-shared/unfiltered/pkg/install/snapshot_0.xml`；本分支已把 cloud/data 的实现移出单仓（仓库里只剩 API 接口），`kura/distrib/pom.xml` 虽然在 `plugins/4s` 的清单里列了 `org.eclipse.kura.cloud.base.provider`，发行 Core 包里并没有这个 bundle；上游 develop 的同名快照里没有这三个 pid。要删就是从这两个文件里去掉这三段，再出 Core 包。
 - **如实登记**：两条非 0 退出码是我的脚本问题（把自签证书当 CA、给探针的实例名带点号），已重做取代。容器用后删除，其余环境不变。不改签收，完整 **6/12**。
 
 ## 2026-12-07 R365 发行集上 Core 的首装在 postinst 进行中被整组杀掉（到 `PREPARED`）：冷启后续配通过
