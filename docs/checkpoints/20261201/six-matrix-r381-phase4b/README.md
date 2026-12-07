@@ -1,6 +1,6 @@
 # R381 · 六组件矩阵·第四阶段：逐包换版中断 → 冷启 → 续配，33 个组合 112 个包步骤全部通过
 
-接 [R376 的定义](../20261201/six-component-matrix-r376.md)，后继包与 [第二阶段重跑](six-matrix-r381-phase2b/README.md)相同（六个都取分支头）。每个组合一台全新发行集环境的容器；子集里每个包的换版在维护脚本进行中被停下、**在那个状态冷启一次**、读一次，再 `dpkg --configure` 续配、读一次；最后一次冷启时全部包都在后继版。原件与核对在 [evidence](evidence)（`python3 -B verify.py` 退出 0；逐格读数 [phase4b-analysis.md](evidence/phase4b-analysis.md)）。
+接 [R376 的定义](../six-component-matrix-r376.md)，后继包与 [第二阶段重跑](../six-matrix-r381-phase2b/README.md)相同（六个都取分支头）。每个组合一台全新发行集环境的容器；子集里每个包的换版在维护脚本进行中被停下、**在那个状态冷启一次**、读一次，再 `dpkg --configure` 续配、读一次；最后一次冷启时全部包都在后继版。原件与核对在 [evidence](evidence)（`python3 -B verify.py` 退出 0；逐格读数 [phase4b-analysis.md](evidence/phase4b-analysis.md)）。
 
 ## 做法按包分
 
