@@ -1,6 +1,6 @@
 # R376 · 六组件任意组合的矩阵：范围定义与进度（用户 2026-12-07 决定“要求”）
 
-审计行 #3 的开放式条件原文：“全部 typed broker、provider、launcher 与**六组件组合**的首装、换版、移除、独立 purge、保留重装及中断矩阵”。[R347](remaining-parents-scope-r347.md) 曾建议不要求任意组合；用户 2026-12-07 决定**要求**。本文件先把这个条件钉成可执行的清单，再按阶段跑；进度表在末尾，签收数字不因本文件变化（**8/12**）。
+审计行 #3 的开放式条件原文：“全部 typed broker、provider、launcher 与**六组件组合**的首装、换版、移除、独立 purge、保留重装及中断矩阵”。[R347](remaining-parents-scope-r347.md) 曾建议不要求任意组合；用户 2026-12-07 决定**要求**。本文件先把这个条件钉成可执行的清单，再按阶段跑；第一阶段已完成，进度表在末尾，签收数字不因本文件变化（**8/12**）。
 
 ## 1. 什么叫“六组件”与“任意组合”
 
@@ -30,18 +30,30 @@
 
 ## 3. 阶段
 
-1. **首装 + 冷启，33 个组合**——进行中（本轮已启动）。驱动与读数脚本在工作区 `.management-restart-20261201/six-matrix-r376/control/`（`driver.py`、`install-subset.sh`、`read.py`、`main.sh`、`fw.sh`）。
+1. **首装 + 冷启，33 个组合**——已完成（见第 4 节）。驱动与读数脚本在工作区 `.management-restart-20261201/six-matrix-r376/control/`（`driver.py`、`install-subset.sh`、`read.py`、`main.sh`、`fw.sh`）。
 2. 换版 + 冷启。
 3. 逐个 purge → 包缺席冷启 → 保留重装。
 4. 换版中断 → 冷启 → 续配。
 
-## 4. 进度
+## 4. 第一阶段结果（2026-12-07）：首装 + 冷启，33 个组合全部通过
+
+证据与驱动在 [six-matrix-r376](six-matrix-r376/)（`python3 -B verify.py` 退出 0；逐格读数见 [phase1-analysis.md](six-matrix-r376/evidence/phase1-analysis.md)）。三台并行，每格一台全新容器，用后删除；入场与退场的 Docker、OrbStack、Parallels 清单相同。
+
+- **33 个组合的安装退出码都是 0**；安装启动后与冷启后的每一次读数都是 PASS：已装集合恰为该组合、`dpkg --audit` 空；Core 在则 Kura 起、合法 Main、恢复端点 200；在装的 sibling 包的 bundle 全部 `ACTIVE`（惰性包 `STARTING`）、REST 入口 200（GWT 首页回 302 到登录页）；不在装的组件目录不存在、bundle 不出现、入口 404；Agent 在则服务 active。
+- **只有 Agent 的组合（`A`）**：不装 Kura 时只做本地初始化——`initialize` 退出 0（`initialized: true`、`created: true`、`remoteEnabled: false`），Agent 服务 active，冷启后相同；没有 Kura，所以没有 443、没有 bundle、没有防火墙发布。
+- **防火墙与 NAT 只随 Networking 包发布**：17 个不含 N 的组合在任何启动里都是 nft 0 行、0 次失败——Core 自身不发布防火墙，GWT/Deployment/Wires 也不。
+- **含 N 的 16 个组合共 30 次冷启，把 [R374](firewall-cold-catch-r374/README.md) 的机制从正面验到底**：根设备号与安装启动相同的 11 次全部发布（nft 361 行）；根设备号变了的 19 次全部被拒（nft 0 行、Kura 日志有失败行）。三台并行时设备号变化很常见（见到 44、45、49、53、54、55、62、63、70、72、78、87、142、146、148、149、151、162），所以这 19 次不是特例。**这 19 次启动里网关没有 Kura 防火墙规则**，是 R374 待定事项的规模数据。
+- 如实登记：读数脚本的前三次试跑是我的脚本错误（`s` 未定义、遮蔽了同名的辅助函数、只有 Agent 的组合去等 443 监听、两个 REST 入口的路径与返回码），原记录留在证据的 `attempts/` 里；`ACNGDW`、`A` 两个组合按修正后的脚本重跑取代。每次读数在 Kura 成为 active 之后 25 秒，安装启动那一次有 16 格读到了完整的 361 行、其余 17 格本来就没有发布。
+
+## 5. 进度
 
 | 阶段 | 状态 |
 | --- | --- |
-| 1 首装 + 冷启 | 进行中；结果逐格记在本文件末尾与工作区 `evidence/results.jsonl` |
-| 2–4 | 未开始 |
+| 1 首装 + 冷启 | **完成**：33/33 通过 |
+| 2 换版 + 冷启 | 未开始（需要 N、A 两个包的同源后继包；Core、G、D、W 的后继包已有） |
+| 3 逐个 purge → 包缺席冷启 → 保留重装 | 未开始 |
+| 4 换版中断 → 冷启 → 续配 | 未开始 |
 
-## 5. 没有做的事
+## 6. 没有做的事
 
-没有新增 typed broker、provider、launcher 的组合（它们的清单在 [R349](scope-lists-r349/README.md)、[R352](scope-lists-r352/README.md)，均已逐项有实证）；modem broker（厂商限制）、amd64 与物理硬件仍是外部延期。
+没有新增 typed broker、provider、launcher 的组合（它们的清单在 [R349](scope-lists-r349/README.md)、[R352](scope-lists-r352/README.md)，均已逐项有实证）；modem broker（厂商限制）、amd64 与物理硬件仍是外部延期。#3 不因本文件改判。

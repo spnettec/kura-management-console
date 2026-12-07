@@ -1,0 +1,714 @@
+2026-12-07T06:09:53,441 [UdevHotplugThread] INFO  o.e.k.l.u.LinuxUdevNative - Starting LinuxUdevNative Thread ...
+2026-12-07T06:09:53,607 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.l.e.p.PrivilegedExecutorServiceImpl - activate...
+2026-12-07T06:09:53,635 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.l.e.u.UnprivilegedExecutorServiceImpl - activate...
+2026-12-07T06:09:53,637 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.l.e.u.UnprivilegedExecutorServiceImpl - Loaded URL kura.properties: file:/opt/eclipse/kura/framework/kura.properties
+2026-12-07T06:09:53,637 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.l.e.u.UnprivilegedExecutorServiceImpl - Loaded URL kura_custom.properties: file:/opt/eclipse/kura/user/kura_custom.properties
+2026-12-07T06:09:53,660 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.s.SystemServiceImpl - Loaded URL kura.properties: file:/opt/eclipse/kura/framework/kura.properties
+2026-12-07T06:09:53,660 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.s.SystemServiceImpl - Loaded URL kura_custom.properties: file:/opt/eclipse/kura/user/kura_custom.properties
+2026-12-07T06:09:53,660 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.s.SystemServiceImpl - Kura has net admin? true
+2026-12-07T06:09:53,660 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.s.SystemServiceImpl - Is Kura web interface enabled? true
+2026-12-07T06:09:53,660 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.s.SystemServiceImpl - Kura version? YOFC SMART IOT EDGE GATEWAY V6.0.0-SNAPSHOT
+2026-12-07T06:09:53,660 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.s.SystemServiceImpl - Kura home directory is /opt/eclipse/kura
+2026-12-07T06:09:53,660 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.s.SystemServiceImpl - Kura framework configuration directory is /opt/eclipse/kura/framework
+2026-12-07T06:09:53,660 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.s.SystemServiceImpl - Kura user configuration directory is /opt/eclipse/kura/user
+2026-12-07T06:09:53,660 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.s.SystemServiceImpl - Kura snapshots directory is /opt/eclipse/kura/user/snapshots
+2026-12-07T06:09:53,660 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.s.SystemServiceImpl - Kura tmp directory is /tmp/.kura
+2026-12-07T06:09:53,660 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.s.SystemServiceImpl - Kura version YOFC SMART IOT EDGE GATEWAY V6.0.0-SNAPSHOT is starting
+2026-12-07T06:09:53,765 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - activate...
+2026-12-07T06:09:53,829 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Loading init configurations from: 0...
+2026-12-07T06:09:53,845 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Creating configuration with pid: org.eclipse.kura.db.H2DbService and factory pid: org.eclipse.kura.core.db.H2DbService
+2026-12-07T06:09:53,845 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Creating new configuration for factory pid org.eclipse.kura.core.db.H2DbService and pid org.eclipse.kura.db.H2DbService
+2026-12-07T06:09:53,848 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Updating newly created configuration for pid org.eclipse.kura.db.H2DbService
+2026-12-07T06:09:53,851 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering New Factory ConfigurableComponent - org.eclipse.kura.db.H2DbService....
+2026-12-07T06:09:53,851 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering New Factory ConfigurableComponent - org.eclipse.kura.db.H2DbService....Done
+2026-12-07T06:09:53,851 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - pid:org.eclipse.kura.watchdog.WatchdogService,servicePid:org.eclipse.kura.watchdog.WatchdogService,factoryPid:null ....
+2026-12-07T06:09:53,851 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - org.eclipse.kura.watchdog.WatchdogService....Done
+2026-12-07T06:09:53,853 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Creating configuration with pid: org.eclipse.kura.ssl.SslManagerService and factory pid: org.eclipse.kura.ssl.SslManagerService
+2026-12-07T06:09:53,853 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Creating new configuration for factory pid org.eclipse.kura.ssl.SslManagerService and pid org.eclipse.kura.ssl.SslManagerService
+2026-12-07T06:09:53,853 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Updating newly created configuration for pid org.eclipse.kura.ssl.SslManagerService
+2026-12-07T06:09:53,855 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering New Factory ConfigurableComponent - org.eclipse.kura.ssl.SslManagerService....
+2026-12-07T06:09:53,856 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering New Factory ConfigurableComponent - org.eclipse.kura.ssl.SslManagerService....Done
+2026-12-07T06:09:53,860 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Creating configuration with pid: HttpsKeystore and factory pid: org.eclipse.kura.core.keystore.FilesystemKeystoreServiceImpl
+2026-12-07T06:09:53,860 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Creating new configuration for factory pid org.eclipse.kura.core.keystore.FilesystemKeystoreServiceImpl and pid HttpsKeystore
+2026-12-07T06:09:53,860 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Updating newly created configuration for pid HttpsKeystore
+2026-12-07T06:09:53,863 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering New Factory ConfigurableComponent - HttpsKeystore....
+2026-12-07T06:09:53,863 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering New Factory ConfigurableComponent - HttpsKeystore....Done
+2026-12-07T06:09:53,863 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Creating configuration with pid: SSLKeystore and factory pid: org.eclipse.kura.core.keystore.FilesystemKeystoreServiceImpl
+2026-12-07T06:09:53,863 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Creating new configuration for factory pid org.eclipse.kura.core.keystore.FilesystemKeystoreServiceImpl and pid SSLKeystore
+2026-12-07T06:09:53,864 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Updating newly created configuration for pid SSLKeystore
+2026-12-07T06:09:53,866 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering New Factory ConfigurableComponent - SSLKeystore....
+2026-12-07T06:09:53,866 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering New Factory ConfigurableComponent - SSLKeystore....Done
+2026-12-07T06:09:53,866 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Creating configuration with pid: filesystem-kura-log and factory pid: org.eclipse.kura.log.filesystem.provider.FilesystemLogProvider
+2026-12-07T06:09:53,866 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Creating new configuration for factory pid org.eclipse.kura.log.filesystem.provider.FilesystemLogProvider and pid filesystem-kura-log
+2026-12-07T06:09:53,866 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Updating newly created configuration for pid filesystem-kura-log
+2026-12-07T06:09:53,868 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering New Factory ConfigurableComponent - filesystem-kura-log....
+2026-12-07T06:09:53,868 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering New Factory ConfigurableComponent - filesystem-kura-log....Done
+2026-12-07T06:09:53,868 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Creating configuration with pid: filesystem-kura-audit-log and factory pid: org.eclipse.kura.log.filesystem.provider.FilesystemLogProvider
+2026-12-07T06:09:53,868 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Creating new configuration for factory pid org.eclipse.kura.log.filesystem.provider.FilesystemLogProvider and pid filesystem-kura-audit-log
+2026-12-07T06:09:53,868 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Updating newly created configuration for pid filesystem-kura-audit-log
+2026-12-07T06:09:53,869 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering New Factory ConfigurableComponent - filesystem-kura-audit-log....
+2026-12-07T06:09:53,869 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering New Factory ConfigurableComponent - filesystem-kura-audit-log....Done
+2026-12-07T06:09:53,921 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - pid:org.eclipse.kura.clock.ClockService,servicePid:org.eclipse.kura.clock.ClockService,factoryPid:null ....
+2026-12-07T06:09:53,921 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - org.eclipse.kura.clock.ClockService....Done
+2026-12-07T06:09:53,930 [ConfigurationListener Event Queue] INFO  o.e.k.l.c.ClockServiceImpl - Activate. Current Time: 2026-12-07T06:09:53.929+0000
+2026-12-07T06:09:53,930 [kura-metatype-refresh] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.apache.felix.scr.ScrService ...
+2026-12-07T06:09:53,931 [kura-metatype-refresh] INFO  o.e.k.c.c.ConfigurationServiceImpl - Merging configuration for pid: org.apache.felix.scr.ScrService
+2026-12-07T06:09:53,933 [kura-metatype-refresh] INFO  o.e.k.c.c.ConfigurationServiceImpl - Seeding updated configuration for pid: org.apache.felix.scr.ScrService
+2026-12-07T06:09:53,934 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.apache.felix.scr.ScrService ...
+2026-12-07T06:09:53,934 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - pid:org.eclipse.kura.db.H2DbService,servicePid:org.eclipse.kura.core.db.H2DbService-1796623793845-0,factoryPid:org.eclipse.kura.core.db.H2DbService ....
+2026-12-07T06:09:53,934 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - org.eclipse.kura.db.H2DbService....Done
+2026-12-07T06:09:53,935 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - pid:org.eclipse.kura.ssl.SslManagerService,servicePid:org.eclipse.kura.ssl.SslManagerService-1796623793853-1,factoryPid:org.eclipse.kura.ssl.SslManagerService ....
+2026-12-07T06:09:53,935 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - org.eclipse.kura.ssl.SslManagerService....Done
+2026-12-07T06:09:53,937 [ConfigurationListener Event Queue] INFO  o.e.k.c.s.SslManagerServiceImpl - activate...
+2026-12-07T06:09:53,942 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.internal.useradmin.store.RoleRepositoryStoreImpl ...
+2026-12-07T06:09:53,943 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Merging configuration for pid: org.eclipse.kura.internal.useradmin.store.RoleRepositoryStoreImpl
+2026-12-07T06:09:53,944 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Seeding updated configuration for pid: org.eclipse.kura.internal.useradmin.store.RoleRepositoryStoreImpl
+2026-12-07T06:09:53,946 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.clock.ClockService ...
+2026-12-07T06:09:53,946 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] WARN  o.e.k.c.c.ConfigurationServiceImpl - non factory instance (service.pid): org.eclipse.kura.clock.ClockService is created before OCD registed
+2026-12-07T06:09:53,946 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Merging configuration for pid: org.eclipse.kura.clock.ClockService
+2026-12-07T06:09:53,947 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Seeding updated configuration for pid: org.eclipse.kura.clock.ClockService
+2026-12-07T06:09:53,948 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.watchdog.WatchdogService ...
+2026-12-07T06:09:53,948 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] WARN  o.e.k.c.c.ConfigurationServiceImpl - non factory instance (service.pid): org.eclipse.kura.watchdog.WatchdogService is created before OCD registed
+2026-12-07T06:09:53,948 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Merging configuration for pid: org.eclipse.kura.watchdog.WatchdogService
+2026-12-07T06:09:53,950 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Seeding updated configuration for pid: org.eclipse.kura.watchdog.WatchdogService
+2026-12-07T06:09:53,951 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.asset ...
+2026-12-07T06:09:53,952 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.configuration.change.manager.ConfigurationChangeManager ...
+2026-12-07T06:09:53,953 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.ssl.SslManagerService ...
+2026-12-07T06:09:53,953 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Merging configuration for pid: org.eclipse.kura.ssl.SslManagerService
+2026-12-07T06:09:53,954 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Seeding updated configuration for pid: org.eclipse.kura.ssl.SslManagerService
+2026-12-07T06:09:53,956 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.identity.PasswordStrengthVerificationService ...
+2026-12-07T06:09:53,956 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Merging configuration for pid: org.eclipse.kura.identity.PasswordStrengthVerificationService
+2026-12-07T06:09:53,957 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Seeding updated configuration for pid: org.eclipse.kura.identity.PasswordStrengthVerificationService
+2026-12-07T06:09:53,957 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.identity.LoginBannerService ...
+2026-12-07T06:09:53,957 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Merging configuration for pid: org.eclipse.kura.identity.LoginBannerService
+2026-12-07T06:09:53,958 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Seeding updated configuration for pid: org.eclipse.kura.identity.LoginBannerService
+2026-12-07T06:09:53,960 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.core.keystore.PKCS11KeystoreServiceImpl ...
+2026-12-07T06:09:53,961 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.core.keystore.FilesystemKeystoreServiceImpl ...
+2026-12-07T06:09:53,969 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Merging configuration for pid: org.eclipse.kura.core.keystore.FilesystemKeystoreServiceImpl
+2026-12-07T06:09:53,971 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Seeding updated configuration for pid: HttpsKeystore
+2026-12-07T06:09:53,971 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Merging configuration for pid: org.eclipse.kura.core.keystore.FilesystemKeystoreServiceImpl
+2026-12-07T06:09:53,973 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Seeding updated configuration for pid: SSLKeystore
+2026-12-07T06:09:53,975 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.core.db.H2DbService ...
+2026-12-07T06:09:53,975 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Merging configuration for pid: org.eclipse.kura.core.db.H2DbService
+2026-12-07T06:09:53,976 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Seeding updated configuration for pid: org.eclipse.kura.db.H2DbService
+2026-12-07T06:09:54,021 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.core.db.H2DbServer ...
+2026-12-07T06:09:54,031 [ConfigurationListener Event Queue] INFO  o.e.k.i.u.s.RoleRepositoryStoreImpl - activating...
+2026-12-07T06:09:54,031 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.CertificatesManager - Bundle org.eclipse.kura.core.certificates.CertificatesManager has started!
+2026-12-07T06:09:54,034 [ConfigurationListener Event Queue] INFO  o.e.k.i.u.s.RoleRepositoryStoreImpl - activating...done
+2026-12-07T06:09:54,034 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - pid:org.eclipse.kura.internal.useradmin.store.RoleRepositoryStoreImpl,servicePid:org.eclipse.kura.internal.useradmin.store.RoleRepositoryStoreImpl,factoryPid:null ....
+2026-12-07T06:09:54,034 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - org.eclipse.kura.internal.useradmin.store.RoleRepositoryStoreImpl....Done
+2026-12-07T06:09:54,040 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.i.InventoryHandlerV1 - Inventory v1 is starting
+2026-12-07T06:09:54,043 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.core.token.jwt.issuer.JwtIssuingService ...
+2026-12-07T06:09:54,043 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Merging configuration for pid: org.eclipse.kura.core.token.jwt.issuer.JwtIssuingService
+2026-12-07T06:09:54,046 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Seeding updated configuration for pid: org.eclipse.kura.core.token.jwt.issuer.JwtIssuingService
+2026-12-07T06:09:54,046 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.core.token.jwt.verifier.JwtVerificationService ...
+2026-12-07T06:09:54,046 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Merging configuration for pid: org.eclipse.kura.core.token.jwt.verifier.JwtVerificationService
+2026-12-07T06:09:54,048 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Seeding updated configuration for pid: org.eclipse.kura.core.token.jwt.verifier.JwtVerificationService
+2026-12-07T06:09:54,131 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - pid:filesystem-kura-audit-log,servicePid:org.eclipse.kura.log.filesystem.provider.FilesystemLogProvider-1796623793868-5,factoryPid:org.eclipse.kura.log.filesystem.provider.FilesystemLogProvider ....
+2026-12-07T06:09:54,131 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - filesystem-kura-audit-log....Done
+2026-12-07T06:09:54,138 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.l.f.p.FilesystemLogProvider - Activating FilesystemLogProvider...
+2026-12-07T06:09:54,138 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.l.f.p.FilesystemLogProvider - Updated FilesystemLogProvider...
+2026-12-07T06:09:54,138 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.l.f.p.FilesystemLogProvider - Updated FilesystemLogProvider... Done.
+2026-12-07T06:09:54,138 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.l.f.p.FilesystemLogProvider - Activating FilesystemLogProvider... Done.
+2026-12-07T06:09:54,139 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - pid:filesystem-kura-log,servicePid:org.eclipse.kura.log.filesystem.provider.FilesystemLogProvider-1796623793866-4,factoryPid:org.eclipse.kura.log.filesystem.provider.FilesystemLogProvider ....
+2026-12-07T06:09:54,139 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - filesystem-kura-log....Done
+2026-12-07T06:09:54,139 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.l.f.p.FilesystemLogProvider - Activating FilesystemLogProvider...
+2026-12-07T06:09:54,139 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.l.f.p.FilesystemLogProvider - Updated FilesystemLogProvider...
+2026-12-07T06:09:54,139 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.l.f.p.FilesystemLogProvider - Updated FilesystemLogProvider... Done.
+2026-12-07T06:09:54,139 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.l.f.p.FilesystemLogProvider - Activating FilesystemLogProvider... Done.
+2026-12-07T06:09:54,140 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.log.filesystem.provider.FilesystemLogProvider ...
+2026-12-07T06:09:54,241 [kura-metatype-refresh] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.internal.rest.provider.RestService ...
+2026-12-07T06:09:54,241 [kura-metatype-refresh] INFO  o.e.k.c.c.ConfigurationServiceImpl - Merging configuration for pid: org.eclipse.kura.internal.rest.provider.RestService
+2026-12-07T06:09:54,244 [kura-metatype-refresh] INFO  o.e.k.c.c.ConfigurationServiceImpl - Seeding updated configuration for pid: org.eclipse.kura.internal.rest.provider.RestService
+2026-12-07T06:09:54,347 [ConfigurationListener Event Queue] INFO  o.e.k.c.k.FilesystemKeystoreServiceImpl - Bundle HttpsKeystore is starting!
+2026-12-07T06:09:54,456 [ConfigurationListener Event Queue] INFO  o.e.k.c.k.FilesystemKeystoreServiceImpl - Bundle HttpsKeystore has started!
+2026-12-07T06:09:54,456 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - pid:HttpsKeystore,servicePid:org.eclipse.kura.core.keystore.FilesystemKeystoreServiceImpl-1796623793860-2,factoryPid:org.eclipse.kura.core.keystore.FilesystemKeystoreServiceImpl ....
+2026-12-07T06:09:54,456 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - HttpsKeystore....Done
+2026-12-07T06:09:54,457 [ConfigurationListener Event Queue] INFO  o.e.k.c.k.FilesystemKeystoreServiceImpl - Bundle SSLKeystore is starting!
+2026-12-07T06:09:54,458 [ConfigurationListener Event Queue] INFO  o.e.k.c.k.FilesystemKeystoreServiceImpl - Bundle SSLKeystore has started!
+2026-12-07T06:09:54,458 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - pid:SSLKeystore,servicePid:org.eclipse.kura.core.keystore.FilesystemKeystoreServiceImpl-1796623793864-3,factoryPid:org.eclipse.kura.core.keystore.FilesystemKeystoreServiceImpl ....
+2026-12-07T06:09:54,458 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - SSLKeystore....Done
+2026-12-07T06:09:54,460 [ConfigurationListener Event Queue] INFO  o.e.k.i.u.s.RoleRepositoryStoreImpl - updating...
+2026-12-07T06:09:54,519 [ConfigurationListener Event Queue] INFO  o.e.k.i.u.s.RoleRepositoryStoreImpl - updating...done
+2026-12-07T06:09:54,520 [ConfigurationListener Event Queue] INFO  o.e.k.l.c.ClockServiceImpl - Updated...
+2026-12-07T06:09:54,523 [ConfigurationListener Event Queue] INFO  o.e.k.l.w.WatchdogServiceImpl - Watchdog configuration unchanged. Skipping update
+2026-12-07T06:09:54,523 [ConfigurationListener Event Queue] INFO  o.e.k.c.s.SslManagerServiceImpl - updated...
+2026-12-07T06:09:54,525 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - pid:org.eclipse.kura.identity.PasswordStrengthVerificationService,servicePid:org.eclipse.kura.identity.PasswordStrengthVerificationService,factoryPid:null ....
+2026-12-07T06:09:54,525 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - org.eclipse.kura.identity.PasswordStrengthVerificationService....Done
+2026-12-07T06:09:54,642 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - pid:org.eclipse.kura.identity.LoginBannerService,servicePid:org.eclipse.kura.identity.LoginBannerService,factoryPid:null ....
+2026-12-07T06:09:54,643 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - org.eclipse.kura.identity.LoginBannerService....Done
+2026-12-07T06:09:54,643 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - pid:org.eclipse.kura.internal.rest.provider.RestService,servicePid:org.eclipse.kura.internal.rest.provider.RestService,factoryPid:null ....
+2026-12-07T06:09:54,643 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - org.eclipse.kura.internal.rest.provider.RestService....Done
+2026-12-07T06:09:54,653 [ConfigurationListener Event Queue] INFO  o.e.k.i.r.p.RestService - activating...
+2026-12-07T06:09:54,725 [ConfigurationListener Event Queue] INFO  o.e.k.i.r.p.RestService - updating...
+2026-12-07T06:09:54,726 [ConfigurationListener Event Queue] INFO  o.e.k.i.r.p.RestService - updating...done
+2026-12-07T06:09:54,846 [ConfigurationListener Event Queue] INFO  o.e.k.i.r.p.RestService - activating...done
+2026-12-07T06:09:54,848 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - pid:org.eclipse.kura.core.token.jwt.issuer.JwtIssuingService,servicePid:org.eclipse.kura.core.token.jwt.issuer.JwtIssuingService,factoryPid:null ....
+2026-12-07T06:09:54,848 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - org.eclipse.kura.core.token.jwt.issuer.JwtIssuingService....Done
+2026-12-07T06:09:54,854 [ConfigurationListener Event Queue] INFO  o.e.k.c.t.j.i.JwtIssuingService - Rebuilding JWT issuing service state
+2026-12-07T06:09:54,854 [ConfigurationListener Event Queue] INFO  o.e.k.c.t.j.i.JwtIssuingService - Rebuilding JWT issuing service state
+2026-12-07T06:09:54,858 [ConfigurationListener Event Queue] WARN  o.e.k.c.t.j.i.JwtIssuingService - Signing key 'jwt-signing-key' is not available, token issuing is not available
+2026-12-07T06:09:54,859 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - pid:org.eclipse.kura.core.token.jwt.verifier.JwtVerificationService,servicePid:org.eclipse.kura.core.token.jwt.verifier.JwtVerificationService,factoryPid:null ....
+2026-12-07T06:09:54,859 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - org.eclipse.kura.core.token.jwt.verifier.JwtVerificationService....Done
+2026-12-07T06:09:54,859 [ConfigurationListener Event Queue] INFO  o.e.k.c.t.j.v.JwtVerificationService - Rebuilding JWT verification service state
+2026-12-07T06:09:54,860 [ConfigurationListener Event Queue] INFO  o.e.k.c.t.j.v.JwtVerificationService - Rebuilding JWT verification service state
+2026-12-07T06:09:54,928 [ConfigurationListener Event Queue] INFO  o.e.k.c.t.j.v.JwtVerificationService - JWT verification service state rebuilt, 1 trusted certificate(s) loaded
+2026-12-07T06:09:56,593 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.a.a.s.BaseActivator - Registered provider org.eclipse.kura.script.provider.GraalPythonScriptEngineFactory of service javax.script.ScriptEngineFactory in bundle org.eclipse.kura.script.provider
+2026-12-07T06:09:56,594 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.a.a.s.BaseActivator - Registered provider org.eclipse.kura.script.provider.GraalWasmScriptEngineFactory of service javax.script.ScriptEngineFactory in bundle org.eclipse.kura.script.provider
+2026-12-07T06:09:56,594 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.a.a.s.BaseActivator - Registered provider com.oracle.truffle.js.scriptengine.GraalJSEngineFactory of service javax.script.ScriptEngineFactory in bundle org.eclipse.kura.script.provider
+2026-12-07T06:09:56,594 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.a.a.s.BaseActivator - Registered provider org.codehaus.groovy.jsr223.GroovyScriptEngineFactory of service javax.script.ScriptEngineFactory in bundle org.eclipse.kura.script.provider
+2026-12-07T06:09:56,641 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.core.deployment.CloudDeploymentHandlerV2 ...
+2026-12-07T06:09:56,641 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Merging configuration for pid: org.eclipse.kura.core.deployment.CloudDeploymentHandlerV2
+2026-12-07T06:09:56,643 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Seeding updated configuration for pid: org.eclipse.kura.core.deployment.CloudDeploymentHandlerV2
+2026-12-07T06:09:56,727 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.Join ...
+2026-12-07T06:09:56,744 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.CloudSubscriber ...
+2026-12-07T06:09:56,746 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.Logger ...
+2026-12-07T06:09:56,749 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.RegexFilter ...
+2026-12-07T06:09:56,752 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.WireAsset ...
+2026-12-07T06:09:56,755 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.Fifo ...
+2026-12-07T06:09:56,758 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.Timer ...
+2026-12-07T06:09:56,761 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.CloudPublisher ...
+2026-12-07T06:09:56,777 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.WireRecordStore ...
+2026-12-07T06:09:56,780 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.DbWireRecordFilter ...
+2026-12-07T06:09:56,784 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.WireRecordQuery ...
+2026-12-07T06:09:56,788 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.DbWireRecordStore ...
+2026-12-07T06:09:56,822 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.H2DbWireRecordStore ...
+2026-12-07T06:09:56,826 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.H2DbWireRecordFilter ...
+2026-12-07T06:09:56,833 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.graph.WireGraphService ...
+2026-12-07T06:09:56,838 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Merging configuration for pid: org.eclipse.kura.wire.graph.WireGraphService
+2026-12-07T06:09:56,943 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Seeding updated configuration for pid: org.eclipse.kura.wire.graph.WireGraphService
+2026-12-07T06:09:56,944 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - pid:org.eclipse.kura.wire.graph.WireGraphService,servicePid:org.eclipse.kura.wire.graph.WireGraphService,factoryPid:null ....
+2026-12-07T06:09:56,944 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - org.eclipse.kura.wire.graph.WireGraphService....Done
+2026-12-07T06:09:56,946 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.script.tools.ConditionalComponent ...
+2026-12-07T06:09:56,951 [ConfigurationListener Event Queue] INFO  o.e.k.i.w.WireGraphServiceImpl - Activating Wire Service...
+2026-12-07T06:09:56,951 [ConfigurationListener Event Queue] INFO  o.e.k.i.w.WireGraphServiceImpl - Updating Wire Graph Service Component...
+2026-12-07T06:09:56,951 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.script.tools.FilterComponent ...
+2026-12-07T06:09:56,952 [ConfigurationListener Event Queue] INFO  o.e.k.i.w.WireGraphServiceImpl - Opening Wire Component Service tracker...
+2026-12-07T06:09:56,955 [ConfigurationListener Event Queue] INFO  o.e.k.i.w.WireGraphServiceImpl - Opening Wire Component Service tracker...done
+2026-12-07T06:09:56,955 [ConfigurationListener Event Queue] INFO  o.e.k.i.w.WireGraphServiceImpl - Updating Wire Service Component...Done
+2026-12-07T06:09:56,955 [ConfigurationListener Event Queue] INFO  o.e.k.i.w.WireGraphServiceImpl - Activating Wire Service...Done
+2026-12-07T06:09:56,987 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.a.f.http - Started bridged http services
+2026-12-07T06:09:56,995 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.event.publisher.EventPublisher ...
+2026-12-07T06:09:57,001 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - pid:org.eclipse.kura.http.server.manager.HttpService,servicePid:org.eclipse.kura.http.server.manager.HttpService,factoryPid:null ....
+2026-12-07T06:09:57,007 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - org.eclipse.kura.http.server.manager.HttpService....Done
+2026-12-07T06:09:57,029 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.h.s.m.HttpService - Activating HttpService
+2026-12-07T06:09:57,035 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.h.s.m.HttpService - Activating... Done.
+2026-12-07T06:09:57,040 [pool-14-thread-1] INFO  o.e.k.h.s.m.HttpService - starting Jetty instance...
+2026-12-07T06:09:57,041 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.http.server.manager.HttpService ...
+2026-12-07T06:09:57,045 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] WARN  o.e.k.c.c.ConfigurationServiceImpl - non factory instance (service.pid): org.eclipse.kura.http.server.manager.HttpService is created before OCD registed
+2026-12-07T06:09:57,048 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Merging configuration for pid: org.eclipse.kura.http.server.manager.HttpService
+2026-12-07T06:09:57,375 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Seeding updated configuration for pid: org.eclipse.kura.http.server.manager.HttpService
+2026-12-07T06:09:57,423 [ConfigurationListener Event Queue] INFO  o.e.k.h.s.m.HttpService - Updating HttpService
+2026-12-07T06:09:57,426 [ConfigurationListener Event Queue] INFO  o.e.k.h.s.m.HttpService - Updating... Done.
+2026-12-07T06:09:57,434 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.a.a.s.BaseActivator - Registered provider org.eclipse.osgitech.rest.provider.jakartars.RuntimeDelegateService of service jakarta.ws.rs.ext.RuntimeDelegate in bundle org.eclipse.osgitech.rest
+2026-12-07T06:09:57,534 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  r.check - Registered Jersey runtime condition
+2026-12-07T06:09:57,630 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering SelfConfiguringComponent - org.eclipse.kura.net.admin.FirewallConfigurationService....
+2026-12-07T06:09:57,631 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering SelfConfiguringComponent - org.eclipse.kura.net.admin.FirewallConfigurationService....Done
+2026-12-07T06:09:57,635 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering SelfConfiguringComponent - org.eclipse.kura.internal.floodingprotection.FloodingProtectionConfigurator....
+2026-12-07T06:09:57,641 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering SelfConfiguringComponent - org.eclipse.kura.internal.floodingprotection.FloodingProtectionConfigurator....Done
+2026-12-07T06:09:57,759 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Activating FirewallConfigurationService...
+2026-12-07T06:09:57,842 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.l.n.i.LinuxFirewall - Seeded minimal iptables config with SSH (22) + HTTPS (443) safety rules
+2026-12-07T06:09:57,944 [pool-14-thread-1] INFO  o.e.j.s.Server - jetty-12.1.8; built: 2026-04-01T01:09:18.991Z; git: c9cdc9aaa434a3665b8a53b4d1cc3684992da649; jvm 21.0.13.1+2-1-deb13u1-Debian
+2026-12-07T06:09:58,031 [pool-14-thread-1] INFO  o.e.j.s.h.ContextHandler - Started oeje10s.ServletContextHandler@7e9dde90{ROOT,/,b=null,a=AVAILABLE,h=oejshg.GzipHandler@1f1ad0aa{STARTED,min=32,inflate=-1}}
+2026-12-07T06:09:58,132 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_116 to application .default class org.eclipse.kura.internal.rest.provider.IncomingPortCheckFilter
+2026-12-07T06:09:58,132 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_117 to application .default class org.eclipse.kura.internal.rest.provider.AuthenticationFilter
+2026-12-07T06:09:58,132 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_118 to application .default class org.eclipse.kura.internal.rest.provider.AuthorizationFilter
+2026-12-07T06:09:58,132 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_119 to application .default class org.eclipse.kura.internal.rest.provider.AuditFilter
+2026-12-07T06:09:58,132 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_120 to application .default class org.eclipse.kura.internal.rest.provider.GsonSerializer
+2026-12-07T06:09:58,132 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_121 to application .default class org.eclipse.kura.internal.rest.body.RequestBodySizeLimiter
+2026-12-07T06:09:58,132 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_123 to application .default class org.eclipse.kura.internal.rest.provider.RestExceptionMapper
+2026-12-07T06:09:58,230 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_116 to application .default class org.eclipse.kura.internal.rest.provider.IncomingPortCheckFilter
+2026-12-07T06:09:58,230 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_117 to application .default class org.eclipse.kura.internal.rest.provider.AuthenticationFilter
+2026-12-07T06:09:58,230 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_118 to application .default class org.eclipse.kura.internal.rest.provider.AuthorizationFilter
+2026-12-07T06:09:58,231 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_119 to application .default class org.eclipse.kura.internal.rest.provider.AuditFilter
+2026-12-07T06:09:58,231 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_120 to application .default class org.eclipse.kura.internal.rest.provider.GsonSerializer
+2026-12-07T06:09:58,231 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_121 to application .default class org.eclipse.kura.internal.rest.body.RequestBodySizeLimiter
+2026-12-07T06:09:58,231 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_123 to application .default class org.eclipse.kura.internal.rest.provider.RestExceptionMapper
+2026-12-07T06:09:58,231 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_139 to application .default class org.eclipse.kura.internal.rest.deployment.agent.MultipartRequestBodySizeLimiter
+2026-12-07T06:09:58,320 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_116 to application .default class org.eclipse.kura.internal.rest.provider.IncomingPortCheckFilter
+2026-12-07T06:09:58,325 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_117 to application .default class org.eclipse.kura.internal.rest.provider.AuthenticationFilter
+2026-12-07T06:09:58,331 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_118 to application .default class org.eclipse.kura.internal.rest.provider.AuthorizationFilter
+2026-12-07T06:09:58,333 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_119 to application .default class org.eclipse.kura.internal.rest.provider.AuditFilter
+2026-12-07T06:09:58,337 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_120 to application .default class org.eclipse.kura.internal.rest.provider.GsonSerializer
+2026-12-07T06:09:58,339 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_121 to application .default class org.eclipse.kura.internal.rest.body.RequestBodySizeLimiter
+2026-12-07T06:09:58,342 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_123 to application .default class org.eclipse.kura.internal.rest.provider.RestExceptionMapper
+2026-12-07T06:09:58,346 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_139 to application .default class org.eclipse.kura.internal.rest.deployment.agent.MultipartRequestBodySizeLimiter
+2026-12-07T06:09:58,349 [pool-15-thread-1] INFO  J.serviceRuntime - Added content OptionalResponse Filter to application .default class org.eclipse.osgitech.rest.util.OptionalResponseFilter
+2026-12-07T06:09:58,371 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_116 to application .default class org.eclipse.kura.internal.rest.provider.IncomingPortCheckFilter
+2026-12-07T06:09:58,374 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_117 to application .default class org.eclipse.kura.internal.rest.provider.AuthenticationFilter
+2026-12-07T06:09:58,377 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_118 to application .default class org.eclipse.kura.internal.rest.provider.AuthorizationFilter
+2026-12-07T06:09:58,380 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_119 to application .default class org.eclipse.kura.internal.rest.provider.AuditFilter
+2026-12-07T06:09:58,382 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_120 to application .default class org.eclipse.kura.internal.rest.provider.GsonSerializer
+2026-12-07T06:09:58,385 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_121 to application .default class org.eclipse.kura.internal.rest.body.RequestBodySizeLimiter
+2026-12-07T06:09:58,387 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_123 to application .default class org.eclipse.kura.internal.rest.provider.RestExceptionMapper
+2026-12-07T06:09:58,389 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_139 to application .default class org.eclipse.kura.internal.rest.deployment.agent.MultipartRequestBodySizeLimiter
+2026-12-07T06:09:58,393 [pool-15-thread-1] INFO  J.serviceRuntime - Added content OptionalResponse Filter to application .default class org.eclipse.osgitech.rest.util.OptionalResponseFilter
+2026-12-07T06:09:58,396 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_100 to application .default class org.eclipse.kura.internal.rest.configuration.ConfigurationRestService
+2026-12-07T06:09:58,419 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_101 to application .default class org.eclipse.kura.internal.rest.inventory.InventoryRestService
+2026-12-07T06:09:58,421 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_102 to application .default class org.eclipse.kura.internal.rest.keystore.provider.KeystoreRestServiceV1
+2026-12-07T06:09:58,423 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_104 to application .default class org.eclipse.kura.internal.rest.keystore.provider.KeystoreRestServiceV2
+2026-12-07T06:09:58,425 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.n.a.FirewallConfigurationServiceImpl - firewall.open.ports absent from configuration; applying IPv4 safety default: 22,tcp,,,,,,#;443,tcp,,,,,,#;
+2026-12-07T06:09:58,425 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_106 to application .default class org.eclipse.kura.internal.rest.security.provider.SecurityRestServiceV1
+2026-12-07T06:09:58,435 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_110 to application .default class org.eclipse.kura.internal.rest.identity.provider.IdentityRestServiceV1
+2026-12-07T06:09:58,437 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_111 to application .default class org.eclipse.kura.internal.rest.security.provider.SecurityRestServiceV2
+2026-12-07T06:09:58,441 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_112 to application .default class org.eclipse.kura.internal.rest.identity.provider.IdentityRestServiceV2
+2026-12-07T06:09:58,444 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_115 to application .default class org.eclipse.kura.internal.rest.service.listing.provider.RestServiceListingProvider
+2026-12-07T06:09:58,447 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_122 to application .default class org.eclipse.kura.internal.rest.auth.SessionRestService
+2026-12-07T06:09:58,449 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_124 to application .default class org.eclipse.kura.internal.rest.auth.jwt.JwtRestService
+2026-12-07T06:09:58,450 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_125 to application .default class org.eclipse.kura.rest.system.SystemRestService
+2026-12-07T06:09:58,453 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_126 to application .default class org.eclipse.kura.internal.rest.tamper.detection.TamperDetectionRestService
+2026-12-07T06:09:58,455 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_135 to application .default class org.eclipse.kura.internal.rest.network.configuration.NetworkTransactionRestService
+2026-12-07T06:09:58,456 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_136 to application .default class org.eclipse.kura.internal.rest.network.configuration.NetworkConfigurationRestService
+2026-12-07T06:09:58,458 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_141 to application .default class org.eclipse.kura.internal.rest.asset.AssetRestService
+2026-12-07T06:09:59,530 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Activating FirewallConfigurationService... Done.
+2026-12-07T06:09:59,624 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.i.f.FloodingProtectionConfigurator - Activating FloodingConfigurator...
+2026-12-07T06:09:59,624 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.i.f.FloodingProtectionConfigurator - Updating firewall configuration...
+2026-12-07T06:09:59,726 [pool-14-thread-1] INFO  o.e.j.e.s.ServletContextHandler - Started oeje10s.ServletContextHandler@7e9dde90{ROOT,/,b=null,a=AVAILABLE,h=oejshg.GzipHandler@1f1ad0aa{STARTED,min=32,inflate=-1}}
+2026-12-07T06:09:59,727 [pool-14-thread-1] INFO  o.e.j.s.DefaultSessionIdManager - Session workerName=node0
+2026-12-07T06:09:59,738 [pool-14-thread-1] INFO  o.e.j.s.AbstractConnector - Started oejs.ServerConnector@631896ca{HTTP/1.1, (http/1.1)}{0.0.0.0:80}
+2026-12-07T06:10:00,046 [pool-14-thread-1] INFO  o.e.j.s.AbstractConnector - Started oejs.ServerConnector@4ac9daaa{SSL, (ssl, http/1.1)}{0.0.0.0:443}
+2026-12-07T06:10:00,421 [pool-14-thread-1] INFO  o.e.j.s.AbstractConnector - Started oejs.ServerConnector@7a504bae{SSL, (ssl, http/1.1)}{0.0.0.0:4443}
+2026-12-07T06:10:00,423 [pool-14-thread-1] INFO  o.e.j.s.Server - Started oejs.Server@3ec30f7d{STARTING}[12.1.8,sto=5000] @2477ms
+2026-12-07T06:10:00,423 [pool-14-thread-1] INFO  o.e.k.h.s.m.HttpService - starting Jetty instance...done
+2026-12-07T06:10:00,664 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] WARN  o.e.k.i.f.FloodingProtectionConfigurator - This device does not support IPv6.
+2026-12-07T06:10:00,664 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.i.f.FloodingProtectionConfigurator - Updating firewall configuration... Done.
+2026-12-07T06:10:00,664 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.i.f.FloodingProtectionConfigurator - Activating FloodingConfigurator... Done.
+2026-12-07T06:10:00,665 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering SelfConfiguringComponent - org.eclipse.kura.net.admin.ipv6.FirewallConfigurationServiceIPv6....
+2026-12-07T06:10:00,665 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering SelfConfiguringComponent - org.eclipse.kura.net.admin.ipv6.FirewallConfigurationServiceIPv6....Done
+2026-12-07T06:10:00,665 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Removing component configuration for pid org.eclipse.kura.internal.floodingprotection.FloodingProtectionConfigurator
+2026-12-07T06:10:00,666 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.i.f.FloodingProtectionConfigurator - Deactivating FloodingConfigurator...
+2026-12-07T06:10:00,666 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.i.f.FloodingProtectionConfigurator - Deactivating FloodingConfigurator... Done.
+2026-12-07T06:10:00,666 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering SelfConfiguringComponent - org.eclipse.kura.internal.floodingprotection.FloodingProtectionConfigurator....
+2026-12-07T06:10:00,666 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering SelfConfiguringComponent - org.eclipse.kura.internal.floodingprotection.FloodingProtectionConfigurator....Done
+2026-12-07T06:10:00,672 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Activating FirewallConfigurationService...
+2026-12-07T06:10:01,110 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Activating FirewallConfigurationService... Done.
+2026-12-07T06:10:01,110 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.i.f.FloodingProtectionConfigurator - Activating FloodingConfigurator...
+2026-12-07T06:10:01,110 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.i.f.FloodingProtectionConfigurator - Updating firewall configuration...
+2026-12-07T06:10:01,513 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.i.f.FloodingProtectionConfigurator - Updating firewall configuration... Done.
+2026-12-07T06:10:01,514 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.i.f.FloodingProtectionConfigurator - Activating FloodingConfigurator... Done.
+2026-12-07T06:10:01,519 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering SelfConfiguringComponent - org.eclipse.kura.net.admin.NetworkConfigurationService....
+2026-12-07T06:10:01,519 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering SelfConfiguringComponent - org.eclipse.kura.net.admin.NetworkConfigurationService....Done
+2026-12-07T06:10:01,541 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.f.d.c.t.TransportBuilder - Using transport dbus-java-transport-jnr-unixsocket for address unix:path=/var/run/dbus/system_bus_socket
+2026-12-07T06:10:01,663 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.n.c.NMConfigurationServiceImpl - Activate NetworkConfigurationService...
+2026-12-07T06:10:01,686 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.n.c.NMConfigurationServiceImpl - Update NetworkConfigurationService...
+2026-12-07T06:10:01,758 [] INFO  o.e.k.n.NMDbusConnector - Applying configuration using NetworkManager Dbus connector
+2026-12-07T06:10:01,762 [] ERROR o.e.k.n.NMDbusConnector - Unable to apply configuration to the device lo
+java.util.NoSuchElementException: The "net.interfaces" key contains an empty string value.
+	at org.eclipse.kura.nm.NetworkProperties.get(NetworkProperties.java:68)
+	at org.eclipse.kura.nm.NetworkProperties.getStringList(NetworkProperties.java:111)
+	at org.eclipse.kura.nm.NMDbusConnector.doApply(NMDbusConnector.java:666)
+	at org.eclipse.kura.nm.NMDbusConnector.lambda$doApply$1(NMDbusConnector.java:656)
+	at java.base/java.lang.Iterable.forEach(Iterable.java:75)
+	at org.eclipse.kura.nm.NMDbusConnector.doApply(NMDbusConnector.java:654)
+	at org.eclipse.kura.nm.NMDbusConnector.applyLegacy(NMDbusConnector.java:588)
+	at org.eclipse.kura.nm.NMDbusConnector.apply(NMDbusConnector.java:580)
+	at org.eclipse.kura.nm.NMDbusConnector.lambda$asyncApply$0(NMDbusConnector.java:638)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncRun.run(CompletableFuture.java:1804)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.VirtualThread.run(VirtualThread.java:329)
+2026-12-07T06:10:01,973 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.n.c.NMConfigurationServiceImpl - Update NetworkConfigurationService... Done.
+2026-12-07T06:10:01,973 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.n.c.NMConfigurationServiceImpl - Activate NetworkConfigurationService... Done.
+2026-12-07T06:10:01,976 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.n.s.NMStatusServiceImpl - Activate NMStatusService...
+2026-12-07T06:10:01,976 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.n.s.NMStatusServiceImpl - Activate NMStatusService... Done.
+2026-12-07T06:10:01,987 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_116 to application .default class org.eclipse.kura.internal.rest.provider.IncomingPortCheckFilter
+2026-12-07T06:10:01,987 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_117 to application .default class org.eclipse.kura.internal.rest.provider.AuthenticationFilter
+2026-12-07T06:10:01,987 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_118 to application .default class org.eclipse.kura.internal.rest.provider.AuthorizationFilter
+2026-12-07T06:10:01,987 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_119 to application .default class org.eclipse.kura.internal.rest.provider.AuditFilter
+2026-12-07T06:10:01,988 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_120 to application .default class org.eclipse.kura.internal.rest.provider.GsonSerializer
+2026-12-07T06:10:01,988 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_121 to application .default class org.eclipse.kura.internal.rest.body.RequestBodySizeLimiter
+2026-12-07T06:10:01,988 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_123 to application .default class org.eclipse.kura.internal.rest.provider.RestExceptionMapper
+2026-12-07T06:10:01,988 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_139 to application .default class org.eclipse.kura.internal.rest.deployment.agent.MultipartRequestBodySizeLimiter
+2026-12-07T06:10:01,988 [pool-15-thread-1] INFO  J.serviceRuntime - Added content OptionalResponse Filter to application .default class org.eclipse.osgitech.rest.util.OptionalResponseFilter
+2026-12-07T06:10:01,988 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_100 to application .default class org.eclipse.kura.internal.rest.configuration.ConfigurationRestService
+2026-12-07T06:10:01,988 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_101 to application .default class org.eclipse.kura.internal.rest.inventory.InventoryRestService
+2026-12-07T06:10:01,988 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_102 to application .default class org.eclipse.kura.internal.rest.keystore.provider.KeystoreRestServiceV1
+2026-12-07T06:10:01,988 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_104 to application .default class org.eclipse.kura.internal.rest.keystore.provider.KeystoreRestServiceV2
+2026-12-07T06:10:01,988 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_106 to application .default class org.eclipse.kura.internal.rest.security.provider.SecurityRestServiceV1
+2026-12-07T06:10:01,988 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_110 to application .default class org.eclipse.kura.internal.rest.identity.provider.IdentityRestServiceV1
+2026-12-07T06:10:01,988 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_111 to application .default class org.eclipse.kura.internal.rest.security.provider.SecurityRestServiceV2
+2026-12-07T06:10:01,988 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_112 to application .default class org.eclipse.kura.internal.rest.identity.provider.IdentityRestServiceV2
+2026-12-07T06:10:01,988 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_115 to application .default class org.eclipse.kura.internal.rest.service.listing.provider.RestServiceListingProvider
+2026-12-07T06:10:01,988 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_122 to application .default class org.eclipse.kura.internal.rest.auth.SessionRestService
+2026-12-07T06:10:01,988 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.deployment.agent ...
+2026-12-07T06:10:01,988 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_124 to application .default class org.eclipse.kura.internal.rest.auth.jwt.JwtRestService
+2026-12-07T06:10:01,988 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Merging configuration for pid: org.eclipse.kura.deployment.agent
+2026-12-07T06:10:01,988 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_125 to application .default class org.eclipse.kura.rest.system.SystemRestService
+2026-12-07T06:10:01,988 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_126 to application .default class org.eclipse.kura.internal.rest.tamper.detection.TamperDetectionRestService
+2026-12-07T06:10:01,988 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_135 to application .default class org.eclipse.kura.internal.rest.network.configuration.NetworkTransactionRestService
+2026-12-07T06:10:01,989 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_136 to application .default class org.eclipse.kura.internal.rest.network.configuration.NetworkConfigurationRestService
+2026-12-07T06:10:01,989 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_141 to application .default class org.eclipse.kura.internal.rest.asset.AssetRestService
+2026-12-07T06:10:01,989 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_170 to application .default class org.eclipse.kura.internal.network.status.provider.NetworkStatusRestServiceImpl
+2026-12-07T06:10:01,991 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Seeding updated configuration for pid: org.eclipse.kura.deployment.agent
+2026-12-07T06:10:01,995 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - pid:org.eclipse.kura.deployment.agent,servicePid:org.eclipse.kura.deployment.agent,factoryPid:null ....
+2026-12-07T06:10:01,995 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - org.eclipse.kura.deployment.agent....Done
+2026-12-07T06:10:02,224 [Start Level: Equinox Container: 48b26d09-ab84-4d50-b92e-79dc56e0f06d] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.AIComponent ...
+2026-12-07T06:10:02,434 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_116 to application .default class org.eclipse.kura.internal.rest.provider.IncomingPortCheckFilter
+2026-12-07T06:10:02,434 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_117 to application .default class org.eclipse.kura.internal.rest.provider.AuthenticationFilter
+2026-12-07T06:10:02,434 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_118 to application .default class org.eclipse.kura.internal.rest.provider.AuthorizationFilter
+2026-12-07T06:10:02,435 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_119 to application .default class org.eclipse.kura.internal.rest.provider.AuditFilter
+2026-12-07T06:10:02,435 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_120 to application .default class org.eclipse.kura.internal.rest.provider.GsonSerializer
+2026-12-07T06:10:02,435 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_121 to application .default class org.eclipse.kura.internal.rest.body.RequestBodySizeLimiter
+2026-12-07T06:10:02,435 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_123 to application .default class org.eclipse.kura.internal.rest.provider.RestExceptionMapper
+2026-12-07T06:10:02,435 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_139 to application .default class org.eclipse.kura.internal.rest.deployment.agent.MultipartRequestBodySizeLimiter
+2026-12-07T06:10:02,435 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_173 to application .default class org.eclipse.kura.internal.rest.deployment.agent.ConcurrentUploadLimiter
+2026-12-07T06:10:02,435 [pool-15-thread-1] INFO  J.serviceRuntime - Added content OptionalResponse Filter to application .default class org.eclipse.osgitech.rest.util.OptionalResponseFilter
+2026-12-07T06:10:02,436 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_100 to application .default class org.eclipse.kura.internal.rest.configuration.ConfigurationRestService
+2026-12-07T06:10:02,436 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_101 to application .default class org.eclipse.kura.internal.rest.inventory.InventoryRestService
+2026-12-07T06:10:02,436 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_102 to application .default class org.eclipse.kura.internal.rest.keystore.provider.KeystoreRestServiceV1
+2026-12-07T06:10:02,436 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_104 to application .default class org.eclipse.kura.internal.rest.keystore.provider.KeystoreRestServiceV2
+2026-12-07T06:10:02,436 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_106 to application .default class org.eclipse.kura.internal.rest.security.provider.SecurityRestServiceV1
+2026-12-07T06:10:02,436 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_110 to application .default class org.eclipse.kura.internal.rest.identity.provider.IdentityRestServiceV1
+2026-12-07T06:10:02,436 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_111 to application .default class org.eclipse.kura.internal.rest.security.provider.SecurityRestServiceV2
+2026-12-07T06:10:02,436 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_112 to application .default class org.eclipse.kura.internal.rest.identity.provider.IdentityRestServiceV2
+2026-12-07T06:10:02,436 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_115 to application .default class org.eclipse.kura.internal.rest.service.listing.provider.RestServiceListingProvider
+2026-12-07T06:10:02,436 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_122 to application .default class org.eclipse.kura.internal.rest.auth.SessionRestService
+2026-12-07T06:10:02,436 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_124 to application .default class org.eclipse.kura.internal.rest.auth.jwt.JwtRestService
+2026-12-07T06:10:02,436 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_125 to application .default class org.eclipse.kura.rest.system.SystemRestService
+2026-12-07T06:10:02,436 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_126 to application .default class org.eclipse.kura.internal.rest.tamper.detection.TamperDetectionRestService
+2026-12-07T06:10:02,436 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_135 to application .default class org.eclipse.kura.internal.rest.network.configuration.NetworkTransactionRestService
+2026-12-07T06:10:02,436 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_136 to application .default class org.eclipse.kura.internal.rest.network.configuration.NetworkConfigurationRestService
+2026-12-07T06:10:02,436 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_141 to application .default class org.eclipse.kura.internal.rest.asset.AssetRestService
+2026-12-07T06:10:02,436 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_170 to application .default class org.eclipse.kura.internal.network.status.provider.NetworkStatusRestServiceImpl
+2026-12-07T06:10:02,436 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_174 to application .default class org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService
+2026-12-07T06:10:02,437 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_176 to application .default class org.eclipse.kura.internal.rest.wire.WireRestService
+2026-12-07T06:10:18,998 [qtp1781774228-131] INFO  o.e.k.c.c.ConfigurationServiceImpl - Loading init configurations from: 0...
+2026-12-07T06:10:19,001 [qtp1781774228-131] INFO  o.e.k.c.c.ConfigurationServiceImpl - Merging configuration for pid: org.eclipse.kura.internal.useradmin.store.RoleRepositoryStoreImpl
+2026-12-07T06:10:19,026 [qtp1781774228-131] INFO  o.e.k.c.c.ConfigurationServiceImpl - Updating Configuration of ConfigurableComponent org.eclipse.kura.internal.useradmin.store.RoleRepositoryStoreImpl ... Done.
+2026-12-07T06:10:19,027 [ConfigurationListener Event Queue] INFO  o.e.k.i.u.s.RoleRepositoryStoreImpl - Ignoring self update
+2026-12-07T06:10:29,690 [UdevHotplugThread] INFO  o.e.k.l.u.LinuxUdevNative - Starting LinuxUdevNative Thread ...
+2026-12-07T06:10:29,806 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.l.e.p.PrivilegedExecutorServiceImpl - activate...
+2026-12-07T06:10:29,824 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.l.e.u.UnprivilegedExecutorServiceImpl - activate...
+2026-12-07T06:10:29,826 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.l.e.u.UnprivilegedExecutorServiceImpl - Loaded URL kura.properties: file:/opt/eclipse/kura/framework/kura.properties
+2026-12-07T06:10:29,826 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.l.e.u.UnprivilegedExecutorServiceImpl - Loaded URL kura_custom.properties: file:/opt/eclipse/kura/user/kura_custom.properties
+2026-12-07T06:10:29,903 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.s.SystemServiceImpl - Loaded URL kura.properties: file:/opt/eclipse/kura/framework/kura.properties
+2026-12-07T06:10:29,903 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.s.SystemServiceImpl - Loaded URL kura_custom.properties: file:/opt/eclipse/kura/user/kura_custom.properties
+2026-12-07T06:10:29,968 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.s.SystemServiceImpl - Kura has net admin? true
+2026-12-07T06:10:29,968 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.s.SystemServiceImpl - Is Kura web interface enabled? true
+2026-12-07T06:10:29,968 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.s.SystemServiceImpl - Kura version? YOFC SMART IOT EDGE GATEWAY V6.0.0-SNAPSHOT
+2026-12-07T06:10:29,969 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.s.SystemServiceImpl - Kura home directory is /opt/eclipse/kura
+2026-12-07T06:10:29,969 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.s.SystemServiceImpl - Kura framework configuration directory is /opt/eclipse/kura/framework
+2026-12-07T06:10:29,969 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.s.SystemServiceImpl - Kura user configuration directory is /opt/eclipse/kura/user
+2026-12-07T06:10:29,969 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.s.SystemServiceImpl - Kura snapshots directory is /opt/eclipse/kura/user/snapshots
+2026-12-07T06:10:29,969 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.s.SystemServiceImpl - Kura tmp directory is /tmp/.kura
+2026-12-07T06:10:29,969 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.s.SystemServiceImpl - Kura version YOFC SMART IOT EDGE GATEWAY V6.0.0-SNAPSHOT is starting
+2026-12-07T06:10:30,005 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - activate...
+2026-12-07T06:10:30,006 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Loading init configurations from: 1796623819027...
+2026-12-07T06:10:30,106 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - pid:org.eclipse.kura.clock.ClockService,servicePid:org.eclipse.kura.clock.ClockService,factoryPid:null ....
+2026-12-07T06:10:30,106 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Creating configuration with pid: HttpsKeystore and factory pid: org.eclipse.kura.core.keystore.FilesystemKeystoreServiceImpl
+2026-12-07T06:10:30,106 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - org.eclipse.kura.clock.ClockService....Done
+2026-12-07T06:10:30,107 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Creating new configuration for factory pid org.eclipse.kura.core.keystore.FilesystemKeystoreServiceImpl and pid HttpsKeystore
+2026-12-07T06:10:30,111 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Updating newly created configuration for pid HttpsKeystore
+2026-12-07T06:10:30,113 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering New Factory ConfigurableComponent - HttpsKeystore....
+2026-12-07T06:10:30,114 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering New Factory ConfigurableComponent - HttpsKeystore....Done
+2026-12-07T06:10:30,115 [ConfigurationListener Event Queue] INFO  o.e.k.l.c.ClockServiceImpl - Activate. Current Time: 2026-12-07T06:10:30.115+0000
+2026-12-07T06:10:30,116 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Creating configuration with pid: filesystem-kura-audit-log and factory pid: org.eclipse.kura.log.filesystem.provider.FilesystemLogProvider
+2026-12-07T06:10:30,116 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Creating new configuration for factory pid org.eclipse.kura.log.filesystem.provider.FilesystemLogProvider and pid filesystem-kura-audit-log
+2026-12-07T06:10:30,117 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Updating newly created configuration for pid filesystem-kura-audit-log
+2026-12-07T06:10:30,176 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering New Factory ConfigurableComponent - filesystem-kura-audit-log....
+2026-12-07T06:10:30,176 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering New Factory ConfigurableComponent - filesystem-kura-audit-log....Done
+2026-12-07T06:10:30,178 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Creating configuration with pid: filesystem-kura-log and factory pid: org.eclipse.kura.log.filesystem.provider.FilesystemLogProvider
+2026-12-07T06:10:30,178 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Creating new configuration for factory pid org.eclipse.kura.log.filesystem.provider.FilesystemLogProvider and pid filesystem-kura-log
+2026-12-07T06:10:30,178 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Updating newly created configuration for pid filesystem-kura-log
+2026-12-07T06:10:30,179 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering New Factory ConfigurableComponent - filesystem-kura-log....
+2026-12-07T06:10:30,179 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering New Factory ConfigurableComponent - filesystem-kura-log....Done
+2026-12-07T06:10:30,185 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Creating configuration with pid: SSLKeystore and factory pid: org.eclipse.kura.core.keystore.FilesystemKeystoreServiceImpl
+2026-12-07T06:10:30,185 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Creating new configuration for factory pid org.eclipse.kura.core.keystore.FilesystemKeystoreServiceImpl and pid SSLKeystore
+2026-12-07T06:10:30,185 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Updating newly created configuration for pid SSLKeystore
+2026-12-07T06:10:30,186 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering New Factory ConfigurableComponent - SSLKeystore....
+2026-12-07T06:10:30,186 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering New Factory ConfigurableComponent - SSLKeystore....Done
+2026-12-07T06:10:30,188 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Creating configuration with pid: org.eclipse.kura.ssl.SslManagerService and factory pid: org.eclipse.kura.ssl.SslManagerService
+2026-12-07T06:10:30,188 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Creating new configuration for factory pid org.eclipse.kura.ssl.SslManagerService and pid org.eclipse.kura.ssl.SslManagerService
+2026-12-07T06:10:30,188 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Updating newly created configuration for pid org.eclipse.kura.ssl.SslManagerService
+2026-12-07T06:10:30,189 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering New Factory ConfigurableComponent - org.eclipse.kura.ssl.SslManagerService....
+2026-12-07T06:10:30,189 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering New Factory ConfigurableComponent - org.eclipse.kura.ssl.SslManagerService....Done
+2026-12-07T06:10:30,194 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Creating configuration with pid: org.eclipse.kura.db.H2DbService and factory pid: org.eclipse.kura.core.db.H2DbService
+2026-12-07T06:10:30,194 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Creating new configuration for factory pid org.eclipse.kura.core.db.H2DbService and pid org.eclipse.kura.db.H2DbService
+2026-12-07T06:10:30,195 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Updating newly created configuration for pid org.eclipse.kura.db.H2DbService
+2026-12-07T06:10:30,196 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering New Factory ConfigurableComponent - org.eclipse.kura.db.H2DbService....
+2026-12-07T06:10:30,196 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering New Factory ConfigurableComponent - org.eclipse.kura.db.H2DbService....Done
+2026-12-07T06:10:30,202 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.apache.felix.scr.ScrService ...
+2026-12-07T06:10:30,203 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Merging configuration for pid: org.apache.felix.scr.ScrService
+2026-12-07T06:10:30,205 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Seeding updated configuration for pid: org.apache.felix.scr.ScrService
+2026-12-07T06:10:30,205 [kura-metatype-refresh] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.apache.felix.scr.ScrService ...
+2026-12-07T06:10:30,213 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.internal.useradmin.store.RoleRepositoryStoreImpl ...
+2026-12-07T06:10:30,214 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.clock.ClockService ...
+2026-12-07T06:10:30,214 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] WARN  o.e.k.c.c.ConfigurationServiceImpl - non factory instance (service.pid): org.eclipse.kura.clock.ClockService is created before OCD registed
+2026-12-07T06:10:30,215 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.asset ...
+2026-12-07T06:10:30,216 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.configuration.change.manager.ConfigurationChangeManager ...
+2026-12-07T06:10:30,217 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.ssl.SslManagerService ...
+2026-12-07T06:10:30,221 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.identity.PasswordStrengthVerificationService ...
+2026-12-07T06:10:30,221 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.identity.LoginBannerService ...
+2026-12-07T06:10:30,225 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.core.keystore.PKCS11KeystoreServiceImpl ...
+2026-12-07T06:10:30,225 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.core.keystore.FilesystemKeystoreServiceImpl ...
+2026-12-07T06:10:30,227 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.core.db.H2DbService ...
+2026-12-07T06:10:30,228 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.core.db.H2DbServer ...
+2026-12-07T06:10:30,228 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.watchdog.WatchdogService ...
+2026-12-07T06:10:30,235 [ConfigurationListener Event Queue] INFO  o.e.k.i.u.s.RoleRepositoryStoreImpl - activating...
+2026-12-07T06:10:30,268 [ConfigurationListener Event Queue] INFO  o.e.k.i.u.s.RoleRepositoryStoreImpl - activating...done
+2026-12-07T06:10:30,268 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - pid:org.eclipse.kura.internal.useradmin.store.RoleRepositoryStoreImpl,servicePid:org.eclipse.kura.internal.useradmin.store.RoleRepositoryStoreImpl,factoryPid:null ....
+2026-12-07T06:10:30,268 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - org.eclipse.kura.internal.useradmin.store.RoleRepositoryStoreImpl....Done
+2026-12-07T06:10:30,272 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - pid:HttpsKeystore,servicePid:org.eclipse.kura.core.keystore.FilesystemKeystoreServiceImpl-1796623830107-0,factoryPid:org.eclipse.kura.core.keystore.FilesystemKeystoreServiceImpl ....
+2026-12-07T06:10:30,272 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - HttpsKeystore....Done
+2026-12-07T06:10:30,272 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - pid:org.eclipse.kura.watchdog.WatchdogService,servicePid:org.eclipse.kura.watchdog.WatchdogService,factoryPid:null ....
+2026-12-07T06:10:30,272 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - org.eclipse.kura.watchdog.WatchdogService....Done
+2026-12-07T06:10:30,283 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - pid:org.eclipse.kura.identity.PasswordStrengthVerificationService,servicePid:org.eclipse.kura.identity.PasswordStrengthVerificationService,factoryPid:null ....
+2026-12-07T06:10:30,284 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - org.eclipse.kura.identity.PasswordStrengthVerificationService....Done
+2026-12-07T06:10:30,379 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - pid:org.eclipse.kura.identity.LoginBannerService,servicePid:org.eclipse.kura.identity.LoginBannerService,factoryPid:null ....
+2026-12-07T06:10:30,379 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - org.eclipse.kura.identity.LoginBannerService....Done
+2026-12-07T06:10:30,414 [ConfigurationListener Event Queue] INFO  o.e.k.c.k.FilesystemKeystoreServiceImpl - Bundle SSLKeystore is starting!
+2026-12-07T06:10:30,414 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.k.FilesystemKeystoreServiceImpl - Bundle HttpsKeystore is starting!
+2026-12-07T06:10:30,415 [ConfigurationListener Event Queue] INFO  o.e.k.c.k.FilesystemKeystoreServiceImpl - Bundle SSLKeystore has started!
+2026-12-07T06:10:30,416 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - pid:SSLKeystore,servicePid:org.eclipse.kura.core.keystore.FilesystemKeystoreServiceImpl-1796623830185-3,factoryPid:org.eclipse.kura.core.keystore.FilesystemKeystoreServiceImpl ....
+2026-12-07T06:10:30,416 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - SSLKeystore....Done
+2026-12-07T06:10:30,473 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - pid:org.eclipse.kura.ssl.SslManagerService,servicePid:org.eclipse.kura.ssl.SslManagerService-1796623830188-4,factoryPid:org.eclipse.kura.ssl.SslManagerService ....
+2026-12-07T06:10:30,473 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - org.eclipse.kura.ssl.SslManagerService....Done
+2026-12-07T06:10:30,476 [ConfigurationListener Event Queue] INFO  o.e.k.c.s.SslManagerServiceImpl - activate...
+2026-12-07T06:10:30,477 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - pid:org.eclipse.kura.db.H2DbService,servicePid:org.eclipse.kura.core.db.H2DbService-1796623830195-5,factoryPid:org.eclipse.kura.core.db.H2DbService ....
+2026-12-07T06:10:30,478 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - org.eclipse.kura.db.H2DbService....Done
+2026-12-07T06:10:30,582 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.k.FilesystemKeystoreServiceImpl - Bundle HttpsKeystore has started!
+2026-12-07T06:10:30,582 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.CertificatesManager - Bundle org.eclipse.kura.core.certificates.CertificatesManager has started!
+2026-12-07T06:10:30,594 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.i.InventoryHandlerV1 - Inventory v1 is starting
+2026-12-07T06:10:30,674 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - pid:org.eclipse.kura.core.token.jwt.issuer.JwtIssuingService,servicePid:org.eclipse.kura.core.token.jwt.issuer.JwtIssuingService,factoryPid:null ....
+2026-12-07T06:10:30,674 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - org.eclipse.kura.core.token.jwt.issuer.JwtIssuingService....Done
+2026-12-07T06:10:30,682 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.t.j.i.JwtIssuingService - Rebuilding JWT issuing service state
+2026-12-07T06:10:30,682 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.t.j.i.JwtIssuingService - Rebuilding JWT issuing service state
+2026-12-07T06:10:30,686 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] WARN  o.e.k.c.t.j.i.JwtIssuingService - Signing key 'jwt-signing-key' is not available, token issuing is not available
+2026-12-07T06:10:30,687 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - pid:org.eclipse.kura.core.token.jwt.verifier.JwtVerificationService,servicePid:org.eclipse.kura.core.token.jwt.verifier.JwtVerificationService,factoryPid:null ....
+2026-12-07T06:10:30,687 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - org.eclipse.kura.core.token.jwt.verifier.JwtVerificationService....Done
+2026-12-07T06:10:30,687 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.t.j.v.JwtVerificationService - Rebuilding JWT verification service state
+2026-12-07T06:10:30,688 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.t.j.v.JwtVerificationService - Rebuilding JWT verification service state
+2026-12-07T06:10:30,699 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.t.j.v.JwtVerificationService - JWT verification service state rebuilt, 1 trusted certificate(s) loaded
+2026-12-07T06:10:30,701 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.core.token.jwt.issuer.JwtIssuingService ...
+2026-12-07T06:10:30,701 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] WARN  o.e.k.c.c.ConfigurationServiceImpl - non factory instance (service.pid): org.eclipse.kura.core.token.jwt.issuer.JwtIssuingService is created before OCD registed
+2026-12-07T06:10:30,701 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.core.token.jwt.verifier.JwtVerificationService ...
+2026-12-07T06:10:30,701 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] WARN  o.e.k.c.c.ConfigurationServiceImpl - non factory instance (service.pid): org.eclipse.kura.core.token.jwt.verifier.JwtVerificationService is created before OCD registed
+2026-12-07T06:10:30,780 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - pid:filesystem-kura-audit-log,servicePid:org.eclipse.kura.log.filesystem.provider.FilesystemLogProvider-1796623830117-1,factoryPid:org.eclipse.kura.log.filesystem.provider.FilesystemLogProvider ....
+2026-12-07T06:10:30,780 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - filesystem-kura-audit-log....Done
+2026-12-07T06:10:30,786 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.l.f.p.FilesystemLogProvider - Activating FilesystemLogProvider...
+2026-12-07T06:10:30,786 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.l.f.p.FilesystemLogProvider - Updated FilesystemLogProvider...
+2026-12-07T06:10:30,787 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.l.f.p.FilesystemLogProvider - Updated FilesystemLogProvider... Done.
+2026-12-07T06:10:30,787 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.l.f.p.FilesystemLogProvider - Activating FilesystemLogProvider... Done.
+2026-12-07T06:10:30,787 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - pid:filesystem-kura-log,servicePid:org.eclipse.kura.log.filesystem.provider.FilesystemLogProvider-1796623830178-2,factoryPid:org.eclipse.kura.log.filesystem.provider.FilesystemLogProvider ....
+2026-12-07T06:10:30,787 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - filesystem-kura-log....Done
+2026-12-07T06:10:30,787 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.l.f.p.FilesystemLogProvider - Activating FilesystemLogProvider...
+2026-12-07T06:10:30,787 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.l.f.p.FilesystemLogProvider - Updated FilesystemLogProvider...
+2026-12-07T06:10:30,788 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.l.f.p.FilesystemLogProvider - Updated FilesystemLogProvider... Done.
+2026-12-07T06:10:30,788 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.l.f.p.FilesystemLogProvider - Activating FilesystemLogProvider... Done.
+2026-12-07T06:10:30,789 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.log.filesystem.provider.FilesystemLogProvider ...
+2026-12-07T06:10:30,901 [kura-metatype-refresh] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.internal.rest.provider.RestService ...
+2026-12-07T06:10:30,902 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - pid:org.eclipse.kura.internal.rest.provider.RestService,servicePid:org.eclipse.kura.internal.rest.provider.RestService,factoryPid:null ....
+2026-12-07T06:10:30,902 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - org.eclipse.kura.internal.rest.provider.RestService....Done
+2026-12-07T06:10:30,909 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.i.r.p.RestService - activating...
+2026-12-07T06:10:30,912 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.i.r.p.RestService - updating...
+2026-12-07T06:10:30,913 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.i.r.p.RestService - updating...done
+2026-12-07T06:10:30,979 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.i.r.p.RestService - activating...done
+2026-12-07T06:10:30,980 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.internal.rest.provider.RestService ...
+2026-12-07T06:10:30,980 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] WARN  o.e.k.c.c.ConfigurationServiceImpl - non factory instance (service.pid): org.eclipse.kura.internal.rest.provider.RestService is created before OCD registed
+2026-12-07T06:10:32,913 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.a.a.s.BaseActivator - Registered provider org.eclipse.kura.script.provider.GraalPythonScriptEngineFactory of service javax.script.ScriptEngineFactory in bundle org.eclipse.kura.script.provider
+2026-12-07T06:10:32,913 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.a.a.s.BaseActivator - Registered provider org.eclipse.kura.script.provider.GraalWasmScriptEngineFactory of service javax.script.ScriptEngineFactory in bundle org.eclipse.kura.script.provider
+2026-12-07T06:10:32,914 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.a.a.s.BaseActivator - Registered provider com.oracle.truffle.js.scriptengine.GraalJSEngineFactory of service javax.script.ScriptEngineFactory in bundle org.eclipse.kura.script.provider
+2026-12-07T06:10:32,914 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.a.a.s.BaseActivator - Registered provider org.codehaus.groovy.jsr223.GroovyScriptEngineFactory of service javax.script.ScriptEngineFactory in bundle org.eclipse.kura.script.provider
+2026-12-07T06:10:32,934 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.core.deployment.CloudDeploymentHandlerV2 ...
+2026-12-07T06:10:32,934 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Merging configuration for pid: org.eclipse.kura.core.deployment.CloudDeploymentHandlerV2
+2026-12-07T06:10:32,940 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Seeding updated configuration for pid: org.eclipse.kura.core.deployment.CloudDeploymentHandlerV2
+2026-12-07T06:10:32,952 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.Join ...
+2026-12-07T06:10:32,975 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.CloudSubscriber ...
+2026-12-07T06:10:32,975 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.Logger ...
+2026-12-07T06:10:32,975 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.RegexFilter ...
+2026-12-07T06:10:32,975 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.WireAsset ...
+2026-12-07T06:10:32,975 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.Fifo ...
+2026-12-07T06:10:32,975 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.Timer ...
+2026-12-07T06:10:32,975 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.CloudPublisher ...
+2026-12-07T06:10:32,978 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.WireRecordStore ...
+2026-12-07T06:10:32,978 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.DbWireRecordFilter ...
+2026-12-07T06:10:32,978 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.WireRecordQuery ...
+2026-12-07T06:10:32,978 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.DbWireRecordStore ...
+2026-12-07T06:10:32,980 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.H2DbWireRecordStore ...
+2026-12-07T06:10:32,980 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.H2DbWireRecordFilter ...
+2026-12-07T06:10:32,982 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - pid:org.eclipse.kura.wire.graph.WireGraphService,servicePid:org.eclipse.kura.wire.graph.WireGraphService,factoryPid:null ....
+2026-12-07T06:10:32,982 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - org.eclipse.kura.wire.graph.WireGraphService....Done
+2026-12-07T06:10:32,988 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.i.w.WireGraphServiceImpl - Activating Wire Service...
+2026-12-07T06:10:32,988 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.i.w.WireGraphServiceImpl - Updating Wire Graph Service Component...
+2026-12-07T06:10:32,989 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.i.w.WireGraphServiceImpl - Opening Wire Component Service tracker...
+2026-12-07T06:10:32,989 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.i.w.WireGraphServiceImpl - Opening Wire Component Service tracker...done
+2026-12-07T06:10:32,990 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.i.w.WireGraphServiceImpl - Updating Wire Service Component...Done
+2026-12-07T06:10:32,990 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.i.w.WireGraphServiceImpl - Activating Wire Service...Done
+2026-12-07T06:10:32,990 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.graph.WireGraphService ...
+2026-12-07T06:10:32,990 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] WARN  o.e.k.c.c.ConfigurationServiceImpl - non factory instance (service.pid): org.eclipse.kura.wire.graph.WireGraphService is created before OCD registed
+2026-12-07T06:10:32,992 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.script.tools.ConditionalComponent ...
+2026-12-07T06:10:32,992 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.script.tools.FilterComponent ...
+2026-12-07T06:10:33,003 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.a.f.http - Started bridged http services
+2026-12-07T06:10:33,005 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.event.publisher.EventPublisher ...
+2026-12-07T06:10:33,006 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - pid:org.eclipse.kura.http.server.manager.HttpService,servicePid:org.eclipse.kura.http.server.manager.HttpService,factoryPid:null ....
+2026-12-07T06:10:33,006 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - org.eclipse.kura.http.server.manager.HttpService....Done
+2026-12-07T06:10:33,010 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.h.s.m.HttpService - Activating HttpService
+2026-12-07T06:10:33,011 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.h.s.m.HttpService - Activating... Done.
+2026-12-07T06:10:33,011 [pool-14-thread-1] INFO  o.e.k.h.s.m.HttpService - starting Jetty instance...
+2026-12-07T06:10:33,012 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.http.server.manager.HttpService ...
+2026-12-07T06:10:33,012 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] WARN  o.e.k.c.c.ConfigurationServiceImpl - non factory instance (service.pid): org.eclipse.kura.http.server.manager.HttpService is created before OCD registed
+2026-12-07T06:10:33,076 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.a.a.s.BaseActivator - Registered provider org.eclipse.osgitech.rest.provider.jakartars.RuntimeDelegateService of service jakarta.ws.rs.ext.RuntimeDelegate in bundle org.eclipse.osgitech.rest
+2026-12-07T06:10:33,086 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  r.check - Registered Jersey runtime condition
+2026-12-07T06:10:33,091 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering SelfConfiguringComponent - org.eclipse.kura.net.admin.FirewallConfigurationService....
+2026-12-07T06:10:33,091 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering SelfConfiguringComponent - org.eclipse.kura.net.admin.FirewallConfigurationService....Done
+2026-12-07T06:10:33,091 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering SelfConfiguringComponent - org.eclipse.kura.internal.floodingprotection.FloodingProtectionConfigurator....
+2026-12-07T06:10:33,091 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering SelfConfiguringComponent - org.eclipse.kura.internal.floodingprotection.FloodingProtectionConfigurator....Done
+2026-12-07T06:10:33,111 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Activating FirewallConfigurationService...
+2026-12-07T06:10:33,994 [pool-14-thread-1] INFO  o.e.j.s.Server - jetty-12.1.8; built: 2026-04-01T01:09:18.991Z; git: c9cdc9aaa434a3665b8a53b4d1cc3684992da649; jvm 21.0.13.1+2-1-deb13u1-Debian
+2026-12-07T06:10:34,070 [pool-14-thread-1] INFO  o.e.j.s.h.ContextHandler - Started oeje10s.ServletContextHandler@1e7dc659{ROOT,/,b=null,a=AVAILABLE,h=oejshg.GzipHandler@7b914e54{STARTED,min=32,inflate=-1}}
+2026-12-07T06:10:34,177 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_115 to application .default class org.eclipse.kura.internal.rest.provider.IncomingPortCheckFilter
+2026-12-07T06:10:34,178 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_116 to application .default class org.eclipse.kura.internal.rest.provider.AuthenticationFilter
+2026-12-07T06:10:34,178 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_117 to application .default class org.eclipse.kura.internal.rest.provider.AuthorizationFilter
+2026-12-07T06:10:34,178 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_118 to application .default class org.eclipse.kura.internal.rest.provider.AuditFilter
+2026-12-07T06:10:34,178 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_119 to application .default class org.eclipse.kura.internal.rest.provider.GsonSerializer
+2026-12-07T06:10:34,178 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_120 to application .default class org.eclipse.kura.internal.rest.body.RequestBodySizeLimiter
+2026-12-07T06:10:34,178 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_122 to application .default class org.eclipse.kura.internal.rest.provider.RestExceptionMapper
+2026-12-07T06:10:34,178 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_140 to application .default class org.eclipse.kura.internal.rest.deployment.agent.MultipartRequestBodySizeLimiter
+2026-12-07T06:10:34,178 [pool-15-thread-1] INFO  J.serviceRuntime - Added content OptionalResponse Filter to application .default class org.eclipse.osgitech.rest.util.OptionalResponseFilter
+2026-12-07T06:10:34,180 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_108 to application .default class org.eclipse.kura.internal.rest.configuration.ConfigurationRestService
+2026-12-07T06:10:34,180 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_109 to application .default class org.eclipse.kura.internal.rest.identity.provider.IdentityRestServiceV1
+2026-12-07T06:10:34,181 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_110 to application .default class org.eclipse.kura.internal.rest.identity.provider.IdentityRestServiceV2
+2026-12-07T06:10:34,181 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_111 to application .default class org.eclipse.kura.internal.rest.inventory.InventoryRestService
+2026-12-07T06:10:34,181 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_112 to application .default class org.eclipse.kura.internal.rest.keystore.provider.KeystoreRestServiceV1
+2026-12-07T06:10:34,181 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_121 to application .default class org.eclipse.kura.internal.rest.auth.SessionRestService
+2026-12-07T06:10:34,181 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_123 to application .default class org.eclipse.kura.internal.rest.auth.jwt.JwtRestService
+2026-12-07T06:10:34,181 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_124 to application .default class org.eclipse.kura.internal.rest.keystore.provider.KeystoreRestServiceV2
+2026-12-07T06:10:34,181 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_125 to application .default class org.eclipse.kura.internal.rest.security.provider.SecurityRestServiceV1
+2026-12-07T06:10:34,181 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_126 to application .default class org.eclipse.kura.internal.rest.security.provider.SecurityRestServiceV2
+2026-12-07T06:10:34,181 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_127 to application .default class org.eclipse.kura.internal.rest.service.listing.provider.RestServiceListingProvider
+2026-12-07T06:10:34,196 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Activating FirewallConfigurationService... Done.
+2026-12-07T06:10:34,207 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.i.f.FloodingProtectionConfigurator - Activating FloodingConfigurator...
+2026-12-07T06:10:34,207 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.i.f.FloodingProtectionConfigurator - Updating firewall configuration...
+2026-12-07T06:10:34,279 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_115 to application .default class org.eclipse.kura.internal.rest.provider.IncomingPortCheckFilter
+2026-12-07T06:10:34,279 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_116 to application .default class org.eclipse.kura.internal.rest.provider.AuthenticationFilter
+2026-12-07T06:10:34,279 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_117 to application .default class org.eclipse.kura.internal.rest.provider.AuthorizationFilter
+2026-12-07T06:10:34,279 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_118 to application .default class org.eclipse.kura.internal.rest.provider.AuditFilter
+2026-12-07T06:10:34,280 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_119 to application .default class org.eclipse.kura.internal.rest.provider.GsonSerializer
+2026-12-07T06:10:34,280 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_120 to application .default class org.eclipse.kura.internal.rest.body.RequestBodySizeLimiter
+2026-12-07T06:10:34,280 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_122 to application .default class org.eclipse.kura.internal.rest.provider.RestExceptionMapper
+2026-12-07T06:10:34,280 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_140 to application .default class org.eclipse.kura.internal.rest.deployment.agent.MultipartRequestBodySizeLimiter
+2026-12-07T06:10:34,281 [pool-15-thread-1] INFO  J.serviceRuntime - Added content OptionalResponse Filter to application .default class org.eclipse.osgitech.rest.util.OptionalResponseFilter
+2026-12-07T06:10:34,281 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_108 to application .default class org.eclipse.kura.internal.rest.configuration.ConfigurationRestService
+2026-12-07T06:10:34,281 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_109 to application .default class org.eclipse.kura.internal.rest.identity.provider.IdentityRestServiceV1
+2026-12-07T06:10:34,281 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_110 to application .default class org.eclipse.kura.internal.rest.identity.provider.IdentityRestServiceV2
+2026-12-07T06:10:34,281 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_111 to application .default class org.eclipse.kura.internal.rest.inventory.InventoryRestService
+2026-12-07T06:10:34,281 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_112 to application .default class org.eclipse.kura.internal.rest.keystore.provider.KeystoreRestServiceV1
+2026-12-07T06:10:34,281 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_121 to application .default class org.eclipse.kura.internal.rest.auth.SessionRestService
+2026-12-07T06:10:34,281 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_123 to application .default class org.eclipse.kura.internal.rest.auth.jwt.JwtRestService
+2026-12-07T06:10:34,281 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_124 to application .default class org.eclipse.kura.internal.rest.keystore.provider.KeystoreRestServiceV2
+2026-12-07T06:10:34,281 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_125 to application .default class org.eclipse.kura.internal.rest.security.provider.SecurityRestServiceV1
+2026-12-07T06:10:34,282 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_126 to application .default class org.eclipse.kura.internal.rest.security.provider.SecurityRestServiceV2
+2026-12-07T06:10:34,282 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_127 to application .default class org.eclipse.kura.internal.rest.service.listing.provider.RestServiceListingProvider
+2026-12-07T06:10:34,282 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_128 to application .default class org.eclipse.kura.rest.system.SystemRestService
+2026-12-07T06:10:34,282 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_129 to application .default class org.eclipse.kura.internal.rest.tamper.detection.TamperDetectionRestService
+2026-12-07T06:10:34,282 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_136 to application .default class org.eclipse.kura.internal.rest.network.configuration.NetworkTransactionRestService
+2026-12-07T06:10:34,282 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_137 to application .default class org.eclipse.kura.internal.rest.network.configuration.NetworkConfigurationRestService
+2026-12-07T06:10:34,282 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_142 to application .default class org.eclipse.kura.internal.rest.asset.AssetRestService
+2026-12-07T06:10:34,910 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] WARN  o.e.k.i.f.FloodingProtectionConfigurator - This device does not support IPv6.
+2026-12-07T06:10:34,911 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.i.f.FloodingProtectionConfigurator - Updating firewall configuration... Done.
+2026-12-07T06:10:34,911 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.i.f.FloodingProtectionConfigurator - Activating FloodingConfigurator... Done.
+2026-12-07T06:10:34,912 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering SelfConfiguringComponent - org.eclipse.kura.net.admin.ipv6.FirewallConfigurationServiceIPv6....
+2026-12-07T06:10:34,912 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering SelfConfiguringComponent - org.eclipse.kura.net.admin.ipv6.FirewallConfigurationServiceIPv6....Done
+2026-12-07T06:10:34,912 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Removing component configuration for pid org.eclipse.kura.internal.floodingprotection.FloodingProtectionConfigurator
+2026-12-07T06:10:34,913 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.i.f.FloodingProtectionConfigurator - Deactivating FloodingConfigurator...
+2026-12-07T06:10:34,913 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.i.f.FloodingProtectionConfigurator - Deactivating FloodingConfigurator... Done.
+2026-12-07T06:10:34,913 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering SelfConfiguringComponent - org.eclipse.kura.internal.floodingprotection.FloodingProtectionConfigurator....
+2026-12-07T06:10:34,913 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering SelfConfiguringComponent - org.eclipse.kura.internal.floodingprotection.FloodingProtectionConfigurator....Done
+2026-12-07T06:10:34,977 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Activating FirewallConfigurationService...
+2026-12-07T06:10:35,375 [pool-14-thread-1] INFO  o.e.j.e.s.ServletContextHandler - Started oeje10s.ServletContextHandler@1e7dc659{ROOT,/,b=null,a=AVAILABLE,h=oejshg.GzipHandler@7b914e54{STARTED,min=32,inflate=-1}}
+2026-12-07T06:10:35,376 [pool-14-thread-1] INFO  o.e.j.s.DefaultSessionIdManager - Session workerName=node0
+2026-12-07T06:10:35,388 [pool-14-thread-1] INFO  o.e.j.s.AbstractConnector - Started oejs.ServerConnector@78d4cc69{HTTP/1.1, (http/1.1)}{0.0.0.0:80}
+2026-12-07T06:10:35,795 [pool-14-thread-1] INFO  o.e.j.s.AbstractConnector - Started oejs.ServerConnector@47795738{SSL, (ssl, http/1.1)}{0.0.0.0:443}
+2026-12-07T06:10:36,381 [pool-14-thread-1] INFO  o.e.j.s.AbstractConnector - Started oejs.ServerConnector@5f085f8f{SSL, (ssl, http/1.1)}{0.0.0.0:4443}
+2026-12-07T06:10:36,382 [pool-14-thread-1] INFO  o.e.j.s.Server - Started oejs.Server@394181c6{STARTING}[12.1.8,sto=5000] @2387ms
+2026-12-07T06:10:36,383 [pool-14-thread-1] INFO  o.e.k.h.s.m.HttpService - starting Jetty instance...done
+2026-12-07T06:10:36,785 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Activating FirewallConfigurationService... Done.
+2026-12-07T06:10:36,786 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.i.f.FloodingProtectionConfigurator - Activating FloodingConfigurator...
+2026-12-07T06:10:36,786 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.i.f.FloodingProtectionConfigurator - Updating firewall configuration...
+2026-12-07T06:10:37,243 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.i.f.FloodingProtectionConfigurator - Updating firewall configuration... Done.
+2026-12-07T06:10:37,243 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.i.f.FloodingProtectionConfigurator - Activating FloodingConfigurator... Done.
+2026-12-07T06:10:37,248 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering SelfConfiguringComponent - org.eclipse.kura.net.admin.NetworkConfigurationService....
+2026-12-07T06:10:37,248 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering SelfConfiguringComponent - org.eclipse.kura.net.admin.NetworkConfigurationService....Done
+2026-12-07T06:10:37,269 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.f.d.c.t.TransportBuilder - Using transport dbus-java-transport-jnr-unixsocket for address unix:path=/var/run/dbus/system_bus_socket
+2026-12-07T06:10:37,394 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.n.c.NMConfigurationServiceImpl - Activate NetworkConfigurationService...
+2026-12-07T06:10:37,419 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.n.c.NMConfigurationServiceImpl - Update NetworkConfigurationService...
+2026-12-07T06:10:37,513 [] INFO  o.e.k.n.NMDbusConnector - Applying configuration using NetworkManager Dbus connector
+2026-12-07T06:10:37,519 [] ERROR o.e.k.n.NMDbusConnector - Unable to apply configuration to the device lo
+java.util.NoSuchElementException: The "net.interfaces" key contains an empty string value.
+	at org.eclipse.kura.nm.NetworkProperties.get(NetworkProperties.java:68)
+	at org.eclipse.kura.nm.NetworkProperties.getStringList(NetworkProperties.java:111)
+	at org.eclipse.kura.nm.NMDbusConnector.doApply(NMDbusConnector.java:666)
+	at org.eclipse.kura.nm.NMDbusConnector.lambda$doApply$1(NMDbusConnector.java:656)
+	at java.base/java.lang.Iterable.forEach(Iterable.java:75)
+	at org.eclipse.kura.nm.NMDbusConnector.doApply(NMDbusConnector.java:654)
+	at org.eclipse.kura.nm.NMDbusConnector.applyLegacy(NMDbusConnector.java:588)
+	at org.eclipse.kura.nm.NMDbusConnector.apply(NMDbusConnector.java:580)
+	at org.eclipse.kura.nm.NMDbusConnector.lambda$asyncApply$0(NMDbusConnector.java:638)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncRun.run(CompletableFuture.java:1804)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.VirtualThread.run(VirtualThread.java:329)
+2026-12-07T06:10:37,731 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.n.c.NMConfigurationServiceImpl - Update NetworkConfigurationService... Done.
+2026-12-07T06:10:37,731 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.n.c.NMConfigurationServiceImpl - Activate NetworkConfigurationService... Done.
+2026-12-07T06:10:37,736 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.n.s.NMStatusServiceImpl - Activate NMStatusService...
+2026-12-07T06:10:37,736 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.n.s.NMStatusServiceImpl - Activate NMStatusService... Done.
+2026-12-07T06:10:37,748 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_115 to application .default class org.eclipse.kura.internal.rest.provider.IncomingPortCheckFilter
+2026-12-07T06:10:37,748 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_116 to application .default class org.eclipse.kura.internal.rest.provider.AuthenticationFilter
+2026-12-07T06:10:37,748 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_117 to application .default class org.eclipse.kura.internal.rest.provider.AuthorizationFilter
+2026-12-07T06:10:37,748 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_118 to application .default class org.eclipse.kura.internal.rest.provider.AuditFilter
+2026-12-07T06:10:37,748 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_119 to application .default class org.eclipse.kura.internal.rest.provider.GsonSerializer
+2026-12-07T06:10:37,748 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_120 to application .default class org.eclipse.kura.internal.rest.body.RequestBodySizeLimiter
+2026-12-07T06:10:37,749 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_122 to application .default class org.eclipse.kura.internal.rest.provider.RestExceptionMapper
+2026-12-07T06:10:37,749 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_140 to application .default class org.eclipse.kura.internal.rest.deployment.agent.MultipartRequestBodySizeLimiter
+2026-12-07T06:10:37,749 [pool-15-thread-1] INFO  J.serviceRuntime - Added content OptionalResponse Filter to application .default class org.eclipse.osgitech.rest.util.OptionalResponseFilter
+2026-12-07T06:10:37,752 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - pid:org.eclipse.kura.deployment.agent,servicePid:org.eclipse.kura.deployment.agent,factoryPid:null ....
+2026-12-07T06:10:37,752 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - org.eclipse.kura.deployment.agent....Done
+2026-12-07T06:10:37,753 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_108 to application .default class org.eclipse.kura.internal.rest.configuration.ConfigurationRestService
+2026-12-07T06:10:37,753 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_109 to application .default class org.eclipse.kura.internal.rest.identity.provider.IdentityRestServiceV1
+2026-12-07T06:10:37,754 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_110 to application .default class org.eclipse.kura.internal.rest.identity.provider.IdentityRestServiceV2
+2026-12-07T06:10:37,754 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_111 to application .default class org.eclipse.kura.internal.rest.inventory.InventoryRestService
+2026-12-07T06:10:37,754 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_112 to application .default class org.eclipse.kura.internal.rest.keystore.provider.KeystoreRestServiceV1
+2026-12-07T06:10:37,754 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_121 to application .default class org.eclipse.kura.internal.rest.auth.SessionRestService
+2026-12-07T06:10:37,755 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_123 to application .default class org.eclipse.kura.internal.rest.auth.jwt.JwtRestService
+2026-12-07T06:10:37,755 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_124 to application .default class org.eclipse.kura.internal.rest.keystore.provider.KeystoreRestServiceV2
+2026-12-07T06:10:37,755 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_125 to application .default class org.eclipse.kura.internal.rest.security.provider.SecurityRestServiceV1
+2026-12-07T06:10:37,756 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_126 to application .default class org.eclipse.kura.internal.rest.security.provider.SecurityRestServiceV2
+2026-12-07T06:10:37,756 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_127 to application .default class org.eclipse.kura.internal.rest.service.listing.provider.RestServiceListingProvider
+2026-12-07T06:10:37,756 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_128 to application .default class org.eclipse.kura.rest.system.SystemRestService
+2026-12-07T06:10:37,757 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_129 to application .default class org.eclipse.kura.internal.rest.tamper.detection.TamperDetectionRestService
+2026-12-07T06:10:37,757 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_136 to application .default class org.eclipse.kura.internal.rest.network.configuration.NetworkTransactionRestService
+2026-12-07T06:10:37,758 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_137 to application .default class org.eclipse.kura.internal.rest.network.configuration.NetworkConfigurationRestService
+2026-12-07T06:10:37,758 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_142 to application .default class org.eclipse.kura.internal.rest.asset.AssetRestService
+2026-12-07T06:10:37,758 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_174 to application .default class org.eclipse.kura.internal.network.status.provider.NetworkStatusRestServiceImpl
+2026-12-07T06:10:37,789 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.deployment.agent ...
+2026-12-07T06:10:37,789 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] WARN  o.e.k.c.c.ConfigurationServiceImpl - non factory instance (service.pid): org.eclipse.kura.deployment.agent is created before OCD registed
+2026-12-07T06:10:37,985 [Start Level: Equinox Container: d91829e3-cb8e-4006-a16c-62080a17f105] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.AIComponent ...
+2026-12-07T06:10:38,396 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_115 to application .default class org.eclipse.kura.internal.rest.provider.IncomingPortCheckFilter
+2026-12-07T06:10:38,396 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_116 to application .default class org.eclipse.kura.internal.rest.provider.AuthenticationFilter
+2026-12-07T06:10:38,396 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_117 to application .default class org.eclipse.kura.internal.rest.provider.AuthorizationFilter
+2026-12-07T06:10:38,396 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_118 to application .default class org.eclipse.kura.internal.rest.provider.AuditFilter
+2026-12-07T06:10:38,396 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_119 to application .default class org.eclipse.kura.internal.rest.provider.GsonSerializer
+2026-12-07T06:10:38,396 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_120 to application .default class org.eclipse.kura.internal.rest.body.RequestBodySizeLimiter
+2026-12-07T06:10:38,396 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_122 to application .default class org.eclipse.kura.internal.rest.provider.RestExceptionMapper
+2026-12-07T06:10:38,397 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_140 to application .default class org.eclipse.kura.internal.rest.deployment.agent.MultipartRequestBodySizeLimiter
+2026-12-07T06:10:38,397 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_177 to application .default class org.eclipse.kura.internal.rest.deployment.agent.ConcurrentUploadLimiter
+2026-12-07T06:10:38,397 [pool-15-thread-1] INFO  J.serviceRuntime - Added content OptionalResponse Filter to application .default class org.eclipse.osgitech.rest.util.OptionalResponseFilter
+2026-12-07T06:10:38,397 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_108 to application .default class org.eclipse.kura.internal.rest.configuration.ConfigurationRestService
+2026-12-07T06:10:38,398 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_109 to application .default class org.eclipse.kura.internal.rest.identity.provider.IdentityRestServiceV1
+2026-12-07T06:10:38,398 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_110 to application .default class org.eclipse.kura.internal.rest.identity.provider.IdentityRestServiceV2
+2026-12-07T06:10:38,398 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_111 to application .default class org.eclipse.kura.internal.rest.inventory.InventoryRestService
+2026-12-07T06:10:38,398 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_112 to application .default class org.eclipse.kura.internal.rest.keystore.provider.KeystoreRestServiceV1
+2026-12-07T06:10:38,398 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_121 to application .default class org.eclipse.kura.internal.rest.auth.SessionRestService
+2026-12-07T06:10:38,398 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_123 to application .default class org.eclipse.kura.internal.rest.auth.jwt.JwtRestService
+2026-12-07T06:10:38,398 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_124 to application .default class org.eclipse.kura.internal.rest.keystore.provider.KeystoreRestServiceV2
+2026-12-07T06:10:38,398 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_125 to application .default class org.eclipse.kura.internal.rest.security.provider.SecurityRestServiceV1
+2026-12-07T06:10:38,398 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_126 to application .default class org.eclipse.kura.internal.rest.security.provider.SecurityRestServiceV2
+2026-12-07T06:10:38,398 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_127 to application .default class org.eclipse.kura.internal.rest.service.listing.provider.RestServiceListingProvider
+2026-12-07T06:10:38,399 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_128 to application .default class org.eclipse.kura.rest.system.SystemRestService
+2026-12-07T06:10:38,399 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_129 to application .default class org.eclipse.kura.internal.rest.tamper.detection.TamperDetectionRestService
+2026-12-07T06:10:38,399 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_136 to application .default class org.eclipse.kura.internal.rest.network.configuration.NetworkTransactionRestService
+2026-12-07T06:10:38,399 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_137 to application .default class org.eclipse.kura.internal.rest.network.configuration.NetworkConfigurationRestService
+2026-12-07T06:10:38,399 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_142 to application .default class org.eclipse.kura.internal.rest.asset.AssetRestService
+2026-12-07T06:10:38,399 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_174 to application .default class org.eclipse.kura.internal.network.status.provider.NetworkStatusRestServiceImpl
+2026-12-07T06:10:38,399 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_178 to application .default class org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService
+2026-12-07T06:10:38,474 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_180 to application .default class org.eclipse.kura.internal.rest.wire.WireRestService
