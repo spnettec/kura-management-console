@@ -176,3 +176,21 @@ async fn expired_client_certificate_is_rejected() {
         );
     }
 }
+
+// User decision of 2026-12-07 (#8): an old center need not be supported; an incompatible peer is refused outright.
+// The center answers a Hello with another protocol major with PROTOCOL_MISMATCH and never sends a Welcome.
+#[tokio::test]
+#[ignore = "requires the isolated E2E center and a registered gateway certificate"]
+async fn a_hello_with_another_protocol_major_is_refused_as_protocol_mismatch() {
+    let gateway = std::env::var("KURA_MTLS_GATEWAY").expect("KURA_MTLS_GATEWAY");
+    let cert_name = std::env::var("KURA_MTLS_CERT_NAME").unwrap_or_else(|_| gateway.clone());
+    let error = probe(&cert_name, &gateway, yofc_management_protocol::PROTOCOL_MAJOR + 1)
+        .await
+        .expect_err("a Hello with another protocol major must be refused");
+    assert_eq!(error.code(), Code::FailedPrecondition);
+    assert_eq!(error.message(), "PROTOCOL_MISMATCH");
+    // Control: the same certificate and the current major are admitted (the stream is opened; the Welcome follows).
+    probe(&cert_name, &gateway, yofc_management_protocol::PROTOCOL_MAJOR)
+        .await
+        .expect("the same certificate with the current major is admitted");
+}

@@ -1,3 +1,10 @@
+## 2026-12-07 R378 #8“不兼容直接报错”的实证通过：主版本不符的 Hello 被 `PROTOCOL_MISMATCH` 拒绝
+
+- **用户决定（同日，#8）**：不需要兼容旧中心，不兼容直接报错。本轮用四网关终验的同一套脚本在隔离的 compose 项目里起**发行标签的中心镜像**（`1263304…`，与 manifest 相同）和独立的 PostgreSQL，完成首次配置；用 E2E 的 client CA 签一张网关叶子证书并经中心 REST 登记（`bindingGeneration=1`）。[R378](../20261201/protocol-mismatch-r378/README.md)
+- **结果**：中心仓库新增一条 `#[ignore]` 契约测试（`crates/console/tests/mtls.rs`），以这张证书建 mTLS gRPC 连接——Hello `protocol_major=2`：中心回 `FailedPrecondition` / `PROTOCOL_MISMATCH`，不发 Welcome；对照：同一张证书 `=1`：中心接受这条流。1 passed。产品代码没有改。
+- **两条观察**：(1) 中心容器默认日志级别下这次拒绝不留任何日志行，现场只能从 Agent 一侧看到错误；(2) Agent 一侧（固定发 `protocol_major: 1`，被拒后记 `control disconnected; reconnect scheduled` 并退避重连）只有代码核对，没有用改过主版本的 Agent 实测。
+- 容器、卷、网络用后删除；测试 CA 私钥与管理员会话留在工作区现场，不入库。不改签收，完整 **8/12**。
+
 ## 2026-12-07 R377/R376 六组件矩阵·第二阶段（换版）：32 个组合通过，只有 Agent 的组合被产品拒绝（待你定）
 
 - **后继包（R377）**：Core、Networking 从发行提交重建（同源、只差构建时间戳与修订号；与发行包逐文件对照，清单相同、只有 jar 的 `MANIFEST.MF` 时间戳与随包摘要不同）；GWT、Deployment、Wires 用 R354 的后继包；Agent 用分支最新提交 `23508ca` 的 R335 包——同源重建被保留升级拒绝（`The same native source cohort is not a new update`），它的绑定输入与发行包相同（loader `547a54ef…`、bridge `55d185…`、`native-nonroot-v1`）。

@@ -17,7 +17,7 @@
 两处标签不在仓库当前 HEAD，均为有意：
 
 - **agent** 打在 R300 实装的 `017f79922f`。其后 `757e1205518`（removal allowance 识别两种 Networking drop-in 摘要）是发布后修复，尚未构建发行包，不属于本版。
-- **console** 打在与运行镜像配对的 `fd1f9063b5`。其后 110 个提交只改 `docs/` 与 `packaging/`（宿主侧安装器，不在 `docker/Dockerfile` 的 COPY 内），镜像构建输入（`frontend/react`、`crates`、`migrations`、`Cargo.*`、`docs/openapi-v1.json`、`docker/`）0 文件变化（[核对](../../checkpoints/20261201/release-tag-r300/evidence/console-image-inputs-check.txt)）。
+- **console** 打在与运行镜像配对的 `fd1f9063b5`。其后 110 个提交只改 `docs/` 与 `packaging/`（宿主侧安装器，不在 `docker/Dockerfile` 的 COPY 内），镜像构建输入（`frontend/react`、`crates`、`migrations`、`Cargo.*`、`docs/openapi-v1.json`、`docker/`）0 文件变化；2026-12-07 另有一个提交在 `crates/console/tests/` 新增一条 `#[ignore]` 的契约测试（不参与镜像二进制的构建，[R378](../../checkpoints/20261201/protocol-mismatch-r378/README.md)）（[核对](../../checkpoints/20261201/release-tag-r300/evidence/console-image-inputs-check.txt)）。
 
 ## 2026-12-07 更正：Core 的标签移动
 
