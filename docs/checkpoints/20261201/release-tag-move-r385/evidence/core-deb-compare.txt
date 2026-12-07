@@ -1,0 +1,22 @@
+# deb comparison: kura_6.0.0+api2~git20261207121054.1a23894-1_arm64.deb (new) against kura_6.0.0+api2~git20261207045339.9b62139-1_arm64.deb (release)
+
+## File counts: new 659, release 659; only in new 0; only in release 0
+
+## Byte comparison: identical files 612; differing files 47 (jar 45); mode/owner differences 0
+   non-jar differing: ./opt/eclipse/kura_6.0.0-SNAPSHOT_linux/libexec/clock-broker/cohort.json (new 76cba5345d9fd6d9, release 5c2dd361309f581a)
+   non-jar differing: ./opt/eclipse/kura_6.0.0-SNAPSHOT_linux/libexec/key-backup/manifest.json (new a6b8bdccbb052b14, release 379526ce2cbb1ee2)
+
+## Class-level comparison of the differing jars
+  ./opt/eclipse/kura_6.0.0-SNAPSHOT_linux/libexec/key-recovery/lib/org.eclipse.kura.core.configuration-3.0.0-SNAPSHOT.jar
+    entries only in new: ['org/eclipse/kura/core/configuration/ConfigurationServiceImpl$AdmittedUpdate.class']
+    entries only in release: []
+    entries whose bytes differ (excluding MANIFEST.MF): ['org/eclipse/kura/core/configuration/ConfigurationServiceImpl$1.class', 'org/eclipse/kura/core/configuration/ConfigurationServiceImpl$2.class', 'org/eclipse/kura/core/configuration/ConfigurationServiceImpl$3.class', 'org/eclipse/kura/core/configuration/ConfigurationServiceImpl$ByteBufferInputStream.class', 'org/eclipse/kura/core/configuration/ConfigurationServiceImpl$ConfigurationUpdate.class', 'org/eclipse/kura/core/configuration/ConfigurationServiceImpl$RollbackPreparation.class', 'org/eclipse/kura/core/configuration/ConfigurationServiceImpl$SelfConfigurationRead.class', 'org/eclipse/kura/core/configuration/ConfigurationServiceImpl$TrackedComponentFactory.class', 'org/eclipse/kura/core/configuration/ConfigurationServiceImpl.class']
+  ./opt/eclipse/kura_6.0.0-SNAPSHOT_linux/plugins/4s/org.eclipse.kura.core.configuration-3.0.0-SNAPSHOT.jar
+    entries only in new: ['org/eclipse/kura/core/configuration/ConfigurationServiceImpl$AdmittedUpdate.class']
+    entries only in release: []
+    entries whose bytes differ (excluding MANIFEST.MF): ['org/eclipse/kura/core/configuration/ConfigurationServiceImpl$1.class', 'org/eclipse/kura/core/configuration/ConfigurationServiceImpl$2.class', 'org/eclipse/kura/core/configuration/ConfigurationServiceImpl$3.class', 'org/eclipse/kura/core/configuration/ConfigurationServiceImpl$ByteBufferInputStream.class', 'org/eclipse/kura/core/configuration/ConfigurationServiceImpl$ConfigurationUpdate.class', 'org/eclipse/kura/core/configuration/ConfigurationServiceImpl$RollbackPreparation.class', 'org/eclipse/kura/core/configuration/ConfigurationServiceImpl$SelfConfigurationRead.class', 'org/eclipse/kura/core/configuration/ConfigurationServiceImpl$TrackedComponentFactory.class', 'org/eclipse/kura/core/configuration/ConfigurationServiceImpl.class']
+  ./opt/eclipse/kura_6.0.0-SNAPSHOT_linux/plugins/4s/org.eclipse.kura.rest.configuration.provider-2.0.0-SNAPSHOT.jar
+    entries only in new: []
+    entries only in release: []
+    entries whose bytes differ (excluding MANIFEST.MF): ['org/eclipse/kura/internal/rest/configuration/ConfigurationRestService.class']
+jars whose entries differ beyond MANIFEST.MF: 3 of 45

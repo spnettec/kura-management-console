@@ -1,0 +1,27 @@
+# deb comparison: networking-r380.deb (new) against networking-r297.deb (release)
+
+## File counts: new 52, release 52; only in new 0; only in release 0
+
+## Byte comparison: identical files 31; differing files 21 (jar 10); mode/owner differences 0
+   non-jar differing: ./opt/eclipse/kura/bin/firewall (new 1a121fb47abceb02, release f6441d043db0d9d0)
+   non-jar differing: ./opt/eclipse/kura/libexec/addons/networking/kura_firewall_boot.py (new 53b4b54415ba93e2, release cecdac92a77eb81b)
+   non-jar differing: ./usr/share/kura-networking/bind-config-provider.json (new 0652f695638ced7c, release ed05901a4fa91f3e)
+   non-jar differing: ./usr/share/kura-networking/bind-outcome-provider.json (new bb56bcd611162b05, release b76130151f6895f0)
+   non-jar differing: ./usr/share/kura-networking/bind-provider.json (new ed95d1a7ba404047, release 952e1bebd5563d27)
+   non-jar differing: ./usr/share/kura-networking/dhcp-nm-provider.json (new fe37e8c918578bb8, release 5bfc100e385d50d5)
+   non-jar differing: ./usr/share/kura-networking/dhcp-provider.json (new ce24152d9bcfb633, release 77e5a9f3263c841e)
+   non-jar differing: ./usr/share/kura-networking/modem-location-provider.json (new 6deb30deabac21b7, release 808bc82f5d32c566)
+   non-jar differing: ./usr/share/kura-networking/modem-provider.json (new a7b38b330f1e6899, release 4915106aee48f37d)
+   non-jar differing: ./usr/share/kura-networking/modem-reset-provider.json (new 8aa356095c83aacf, release 76bf0992762e1d59)
+   non-jar differing: ./usr/share/kura-networking/wifi-nm-provider.json (new 89da478e030469eb, release 790c2150cbef4009)
+
+## Class-level comparison of the differing jars
+  ./opt/eclipse/kura/siblings/networking/4s/org.eclipse.kura.rest.network.configuration.provider-3.0.0-SNAPSHOT.jar
+    entries only in new: []
+    entries only in release: []
+    entries whose bytes differ (excluding MANIFEST.MF): ['org/eclipse/kura/internal/rest/network/configuration/NetworkConfigurationRestService.class']
+  ./opt/eclipse/kura/siblings/networking/5s/org.eclipse.kura.net.admin.firewall-3.0.0-SNAPSHOT.jar
+    entries only in new: []
+    entries only in release: []
+    entries whose bytes differ (excluding MANIFEST.MF): ['org/eclipse/kura/net/admin/AbstractFirewallConfigurationServiceImpl.class']
+jars whose entries differ beyond MANIFEST.MF: 2 of 10

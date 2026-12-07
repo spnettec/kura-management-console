@@ -1,0 +1,678 @@
+Dec 07 21:01:11.905927 yofc-release-set-r384-20261208 systemd-journald[38]: Journal started
+Dec 07 21:01:11.905950 yofc-release-set-r384-20261208 systemd-journald[38]: Runtime Journal (/run/log/journal/6175ab1c43f0006b015db6e8359e148e) is 8M, max 449.8M, 441.8M free.
+Dec 07 21:01:11.910877 yofc-release-set-r384-20261208 systemd-journald[38]: Time spent on flushing to /var/log/journal/6175ab1c43f0006b015db6e8359e148e is 373us for 2 entries.
+Dec 07 21:01:11.910877 yofc-release-set-r384-20261208 systemd-journald[38]: System Journal (/var/log/journal/6175ab1c43f0006b015db6e8359e148e) is 8M, max 4G, 3.9G free.
+Dec 07 21:01:11.921257 yofc-release-set-r384-20261208 systemd-tmpfiles[59]: /usr/lib/tmpfiles.d/legacy.conf:14: Duplicate line for path "/run/lock", ignoring.
+Dec 07 21:01:11.956529 yofc-release-set-r384-20261208 cron[70]: (CRON) INFO (pidfile fd = 3)
+Dec 07 21:01:11.956726 yofc-release-set-r384-20261208 cron[70]: (CRON) INFO (Running @reboot jobs)
+Dec 07 21:01:11.965514 yofc-release-set-r384-20261208 setserial[74]: Loading the saved-state of the serial devices...
+Dec 07 21:01:11.976907 yofc-release-set-r384-20261208 NetworkManager[85]: <info>  [1796677271.9768] NetworkManager (version 1.52.1) is starting... (boot:0a772a86-c508-404d-8e6a-5f2abbf021ce)
+Dec 07 21:01:11.976917 yofc-release-set-r384-20261208 NetworkManager[85]: <info>  [1796677271.9769] Read config: /etc/NetworkManager/NetworkManager.conf
+Dec 07 21:01:11.978136 yofc-release-set-r384-20261208 NetworkManager[85]: <info>  [1796677271.9781] manager[0xaaaacb67c870]: monitoring kernel firmware directory '/lib/firmware'.
+Dec 07 21:01:11.978188 yofc-release-set-r384-20261208 NetworkManager[85]: <info>  [1796677271.9781] monitoring ifupdown state file '/run/network/ifstate'.
+Dec 07 21:01:11.978475 yofc-release-set-r384-20261208 dbus-daemon[71]: [system] Activating via systemd: service name='org.freedesktop.hostname1' unit='dbus-org.freedesktop.hostname1.service' requested by ':1.1' (uid=0 pid=85 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 21:01:12.003806 yofc-release-set-r384-20261208 systemd-logind[77]: New seat seat0.
+Dec 07 21:01:12.004201 yofc-release-set-r384-20261208 polkitd[73]: Started polkitd version 126
+Dec 07 21:01:12.005469 yofc-release-set-r384-20261208 polkitd[73]: Loading rules from directory /etc/polkit-1/rules.d
+Dec 07 21:01:12.005493 yofc-release-set-r384-20261208 polkitd[73]: Loading rules from directory /run/polkit-1/rules.d
+Dec 07 21:01:12.005507 yofc-release-set-r384-20261208 polkitd[73]: Error opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 21:01:12.005535 yofc-release-set-r384-20261208 polkitd[73]: Loading rules from directory /usr/local/share/polkit-1/rules.d
+Dec 07 21:01:12.005542 yofc-release-set-r384-20261208 polkitd[73]: Error opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 21:01:12.005555 yofc-release-set-r384-20261208 polkitd[73]: Loading rules from directory /usr/share/polkit-1/rules.d
+Dec 07 21:01:12.005866 yofc-release-set-r384-20261208 polkitd[73]: Finished loading, compiling and executing 3 rules
+Dec 07 21:01:12.006605 yofc-release-set-r384-20261208 polkitd[73]: Acquired the name org.freedesktop.PolicyKit1 on the system bus
+Dec 07 21:01:12.019209 yofc-release-set-r384-20261208 dbus-daemon[71]: [system] Successfully activated service 'org.freedesktop.hostname1'
+Dec 07 21:01:12.019699 yofc-release-set-r384-20261208 NetworkManager[85]: <info>  [1796677272.0196] hostname: hostname: using hostnamed
+Dec 07 21:01:12.019712 yofc-release-set-r384-20261208 NetworkManager[85]: <info>  [1796677272.0197] hostname: static hostname changed from (none) to "yofc-release-set-r384-20261208"
+Dec 07 21:01:12.019944 yofc-release-set-r384-20261208 NetworkManager[85]: <info>  [1796677272.0199] dns-mgr: init: dns=default,systemd-resolved rc-manager=symlink (auto)
+Dec 07 21:01:12.020791 yofc-release-set-r384-20261208 NetworkManager[85]: <info>  [1796677272.0207] Loaded device plugin: NMAtmManager (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-adsl.so)
+Dec 07 21:01:12.021708 yofc-release-set-r384-20261208 NetworkManager[85]: <info>  [1796677272.0217] Loaded device plugin: NMBluezManager (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-bluetooth.so)
+Dec 07 21:01:12.022083 yofc-release-set-r384-20261208 NetworkManager[85]: <info>  [1796677272.0220] Loaded device plugin: NMTeamFactory (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-team.so)
+Dec 07 21:01:12.022263 yofc-release-set-r384-20261208 NetworkManager[85]: <info>  [1796677272.0222] Loaded device plugin: NMWifiFactory (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-wifi.so)
+Dec 07 21:01:12.022502 yofc-release-set-r384-20261208 dbus-daemon[71]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.1' (uid=0 pid=85 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 21:01:12.022335 yofc-release-set-r384-20261208 NetworkManager[85]: <info>  [1796677272.0223] Loaded device plugin: NMWwanFactory (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-wwan.so)
+Dec 07 21:01:12.022402 yofc-release-set-r384-20261208 NetworkManager[85]: <info>  [1796677272.0224] manager: rfkill: Wi-Fi enabled by radio killswitch; enabled by state file
+Dec 07 21:01:12.022412 yofc-release-set-r384-20261208 NetworkManager[85]: <info>  [1796677272.0224] manager: rfkill: WWAN enabled by radio killswitch; enabled by state file
+Dec 07 21:01:12.022420 yofc-release-set-r384-20261208 NetworkManager[85]: <info>  [1796677272.0224] manager: Networking is enabled by state file
+Dec 07 21:01:12.022527 yofc-release-set-r384-20261208 NetworkManager[85]: <info>  [1796677272.0225] settings: Loaded settings plugin: ifupdown ("/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-settings-plugin-ifupdown.so")
+Dec 07 21:01:12.022533 yofc-release-set-r384-20261208 NetworkManager[85]: <info>  [1796677272.0225] settings: Loaded settings plugin: keyfile (internal)
+Dec 07 21:01:12.022537 yofc-release-set-r384-20261208 NetworkManager[85]: <info>  [1796677272.0225] ifupdown: management mode: unmanaged
+Dec 07 21:01:12.022551 yofc-release-set-r384-20261208 NetworkManager[85]: <info>  [1796677272.0225] ifupdown: interfaces file /etc/network/interfaces doesn't exist
+Dec 07 21:01:12.022823 yofc-release-set-r384-20261208 NetworkManager[85]: <info>  [1796677272.0228] dhcp: init: Using DHCP client 'internal'
+Dec 07 21:01:12.022882 yofc-release-set-r384-20261208 NetworkManager[85]: <info>  [1796677272.0228] manager: (lo): new Loopback device (/org/freedesktop/NetworkManager/Devices/1)
+Dec 07 21:01:12.023485 yofc-release-set-r384-20261208 NetworkManager[85]: <info>  [1796677272.0234] device (lo): state change: unmanaged -> unavailable (reason 'connection-assumed', managed-type: 'external')
+Dec 07 21:01:12.023593 yofc-release-set-r384-20261208 NetworkManager[85]: <info>  [1796677272.0235] device (lo): state change: unavailable -> disconnected (reason 'connection-assumed', managed-type: 'external')
+Dec 07 21:01:12.023781 yofc-release-set-r384-20261208 NetworkManager[85]: <info>  [1796677272.0237] device (lo): Activation: starting connection 'lo' (446122e8-14ca-48a5-a42e-01f91b17e377)
+Dec 07 21:01:12.023839 yofc-release-set-r384-20261208 NetworkManager[85]: <info>  [1796677272.0238] failed to open /run/network/ifstate
+Dec 07 21:01:12.023995 yofc-release-set-r384-20261208 NetworkManager[85]: <info>  [1796677272.0239] bus-manager: acquired D-Bus service "org.freedesktop.NetworkManager"
+Dec 07 21:01:12.024602 yofc-release-set-r384-20261208 NetworkManager[85]: <info>  [1796677272.0245] device (lo): state change: disconnected -> prepare (reason 'none', managed-type: 'external')
+Dec 07 21:01:12.024774 yofc-release-set-r384-20261208 NetworkManager[85]: <info>  [1796677272.0247] device (lo): state change: prepare -> config (reason 'none', managed-type: 'external')
+Dec 07 21:01:12.024879 yofc-release-set-r384-20261208 NetworkManager[85]: <info>  [1796677272.0248] device (lo): state change: config -> ip-config (reason 'none', managed-type: 'external')
+Dec 07 21:01:12.024950 yofc-release-set-r384-20261208 NetworkManager[85]: <info>  [1796677272.0249] modem-manager: oFono is not available
+Dec 07 21:01:12.024993 yofc-release-set-r384-20261208 NetworkManager[85]: <info>  [1796677272.0249] device (lo): state change: ip-config -> ip-check (reason 'none', managed-type: 'external')
+Dec 07 21:01:12.032291 yofc-release-set-r384-20261208 dbus-daemon[71]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 07 21:01:12.033869 yofc-release-set-r384-20261208 NetworkManager[85]: <info>  [1796677272.0338] device (lo): state change: ip-check -> secondaries (reason 'none', managed-type: 'external')
+Dec 07 21:01:12.034110 yofc-release-set-r384-20261208 NetworkManager[85]: <info>  [1796677272.0341] device (lo): state change: secondaries -> activated (reason 'none', managed-type: 'external')
+Dec 07 21:01:12.034088 yofc-release-set-r384-20261208 named[109]: starting BIND 9.20.30-1~deb13u1-Debian (Stable Release) <id:>
+Dec 07 21:01:12.034472 yofc-release-set-r384-20261208 NetworkManager[85]: <info>  [1796677272.0344] device (lo): Activation: successful, device activated.
+Dec 07 21:01:12.034099 yofc-release-set-r384-20261208 named[109]: running on Linux aarch64 7.2.12-orbstack-00394-gbecdd6130068 #1 SMP PREEMPT Thu Oct 22 22:17:17 UTC 2026 (Debian GNU/Linux 13 (trixie))
+Dec 07 21:01:12.034663 yofc-release-set-r384-20261208 NetworkManager[85]: <info>  [1796677272.0346] manager: startup complete
+Dec 07 21:01:12.034106 yofc-release-set-r384-20261208 named[109]: built with  '--build=aarch64-linux-gnu' '--prefix=/usr' '--includedir=${prefix}/include' '--mandir=${prefix}/share/man' '--infodir=${prefix}/share/info' '--sysconfdir=/etc' '--localstatedir=/var' '--disable-option-checking' '--disable-silent-rules' '--libdir=${prefix}/lib/aarch64-linux-gnu' '--runstatedir=/run' '--disable-maintainer-mode' '--disable-dependency-tracking' '--libdir=/usr/lib/aarch64-linux-gnu' '--sysconfdir=/etc/bind' '--with-python=python3' '--localstatedir=/' '--enable-threads' '--enable-largefile' '--with-libtool' '--enable-shared' '--disable-static' '--with-gost=no' '--with-openssl=/usr' '--with-gssapi=yes' '--with-libidn2' '--with-json-c' '--with-lmdb=/usr' '--with-gnu-ld' '--with-maxminddb' '--with-atf=no' '--enable-ipv6' '--enable-rrl' '--enable-filter-aaaa' '--disable-native-pkcs11' '--enable-dnstap' 'build_alias=aarch64-linux-gnu' 'CFLAGS=-g -O2 -Werror=implicit-function-declaration -ffile-prefix-map=/build/reproducible-path/bind9-9.20.30=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -mbranch-protection=standard -fno-strict-aliasing -fno-delete-null-pointer-checks -DNO_VERSION_DATE -DDIG_SIGCHASE' 'LDFLAGS=-Wl,-z,relro -Wl,-z,now' 'CPPFLAGS=-Wdate-time -D_FORTIFY_SOURCE=2'
+Dec 07 21:01:12.034107 yofc-release-set-r384-20261208 named[109]: running as: named -f -u bind
+Dec 07 21:01:12.034108 yofc-release-set-r384-20261208 named[109]: compiled by GCC 14.2.0
+Dec 07 21:01:12.034109 yofc-release-set-r384-20261208 named[109]: compiled with OpenSSL version: OpenSSL 3.5.7 9 Jun 2026
+Dec 07 21:01:12.034110 yofc-release-set-r384-20261208 named[109]: linked to OpenSSL version: OpenSSL 3.5.9 29 Sep 2026
+Dec 07 21:01:12.034111 yofc-release-set-r384-20261208 named[109]: compiled with libuv version: 1.50.0
+Dec 07 21:01:12.034127 yofc-release-set-r384-20261208 named[109]: linked to libuv version: 1.50.0
+Dec 07 21:01:12.034128 yofc-release-set-r384-20261208 named[109]: compiled with liburcu version: 0.15.2
+Dec 07 21:01:12.034129 yofc-release-set-r384-20261208 named[109]: compiled with jemalloc version: 5.3.0
+Dec 07 21:01:12.034130 yofc-release-set-r384-20261208 named[109]: compiled with libnghttp2 version: 1.64.0
+Dec 07 21:01:12.034149 yofc-release-set-r384-20261208 named[109]: linked to libnghttp2 version: 1.64.0
+Dec 07 21:01:12.034149 yofc-release-set-r384-20261208 named[109]: compiled with libxml2 version: 2.9.14
+Dec 07 21:01:12.034168 yofc-release-set-r384-20261208 named[109]: linked to libxml2 version: 20914
+Dec 07 21:01:12.034169 yofc-release-set-r384-20261208 named[109]: compiled with json-c version: 0.18
+Dec 07 21:01:12.034170 yofc-release-set-r384-20261208 named[109]: linked to json-c version: 0.18
+Dec 07 21:01:12.034171 yofc-release-set-r384-20261208 named[109]: compiled with zlib version: 1.3.1
+Dec 07 21:01:12.034174 yofc-release-set-r384-20261208 named[109]: linked to zlib version: 1.3.1
+Dec 07 21:01:12.034176 yofc-release-set-r384-20261208 named[109]: linked to maxminddb version: 1.12.2
+Dec 07 21:01:12.034177 yofc-release-set-r384-20261208 named[109]: compiled with protobuf-c version: 1.5.1
+Dec 07 21:01:12.034178 yofc-release-set-r384-20261208 named[109]: linked to protobuf-c version: 1.5.1
+Dec 07 21:01:12.034179 yofc-release-set-r384-20261208 named[109]: ----------------------------------------------------
+Dec 07 21:01:12.034180 yofc-release-set-r384-20261208 named[109]: BIND 9 is maintained by Internet Systems Consortium,
+Dec 07 21:01:12.034181 yofc-release-set-r384-20261208 named[109]: Inc. (ISC), a non-profit 501(c)(3) public-benefit
+Dec 07 21:01:12.034182 yofc-release-set-r384-20261208 named[109]: corporation.  Support and training for BIND 9 are
+Dec 07 21:01:12.034183 yofc-release-set-r384-20261208 named[109]: available at https://www.isc.org/support
+Dec 07 21:01:12.034186 yofc-release-set-r384-20261208 named[109]: ----------------------------------------------------
+Dec 07 21:01:12.034188 yofc-release-set-r384-20261208 named[109]: adjusted limit on open files from 1024 to 1048576
+Dec 07 21:01:12.034189 yofc-release-set-r384-20261208 named[109]: found 12 CPUs, using 12 worker threads
+Dec 07 21:01:12.035828 yofc-release-set-r384-20261208 named[109]: DNSSEC algorithms: RSASHA1 NSEC3RSASHA1 RSASHA256 RSASHA512 ECDSAP256SHA256 ECDSAP384SHA384 ED25519 ED448
+Dec 07 21:01:12.035854 yofc-release-set-r384-20261208 named[109]: DS algorithms: SHA-1 SHA-256 SHA-384
+Dec 07 21:01:12.035856 yofc-release-set-r384-20261208 named[109]: HMAC algorithms: HMAC-MD5 HMAC-SHA1 HMAC-SHA224 HMAC-SHA256 HMAC-SHA384 HMAC-SHA512
+Dec 07 21:01:12.035857 yofc-release-set-r384-20261208 named[109]: TKEY mode 2 support (Diffie-Hellman): no
+Dec 07 21:01:12.035858 yofc-release-set-r384-20261208 named[109]: TKEY mode 3 support (GSS-API): yes
+Dec 07 21:01:12.040109 yofc-release-set-r384-20261208 named[109]: the initial working directory is '/'
+Dec 07 21:01:12.040112 yofc-release-set-r384-20261208 named[109]: loading configuration from '/etc/bind/named.conf'
+Dec 07 21:01:12.040167 yofc-release-set-r384-20261208 named[109]: the working directory is now '/var/cache/bind'
+Dec 07 21:01:12.040218 yofc-release-set-r384-20261208 named[109]: looking for GeoIP2 databases in '/usr/share/GeoIP'
+Dec 07 21:01:12.040303 yofc-release-set-r384-20261208 named[109]: using default UDP/IPv4 port range: [32768, 60999]
+Dec 07 21:01:12.040363 yofc-release-set-r384-20261208 named[109]: using default UDP/IPv6 port range: [32768, 60999]
+Dec 07 21:01:12.040635 yofc-release-set-r384-20261208 named[109]: listening on IPv4 interface lo, 127.0.0.1#53
+Dec 07 21:01:12.041172 yofc-release-set-r384-20261208 named[109]: IPv6 socket API is incomplete; explicitly binding to each IPv6 address separately
+Dec 07 21:01:12.041174 yofc-release-set-r384-20261208 named[109]: listening on IPv6 interface lo, ::1#53
+Dec 07 21:01:12.041515 yofc-release-set-r384-20261208 named[109]: Disabling periodic interface re-scans timer
+Dec 07 21:01:12.041550 yofc-release-set-r384-20261208 named[109]: generating session key for dynamic DNS
+Dec 07 21:01:12.042086 yofc-release-set-r384-20261208 named[109]: none:98: 'max-cache-size 90%' - setting to 8097MB (out of 8997MB)
+Dec 07 21:01:12.042322 yofc-release-set-r384-20261208 named[109]: using built-in root key for view _default
+Dec 07 21:01:12.042401 yofc-release-set-r384-20261208 named[109]: set up managed keys zone for view _default, file 'managed-keys.bind'
+Dec 07 21:01:12.042442 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 10.IN-ADDR.ARPA
+Dec 07 21:01:12.042458 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 16.172.IN-ADDR.ARPA
+Dec 07 21:01:12.042471 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 17.172.IN-ADDR.ARPA
+Dec 07 21:01:12.042475 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 18.172.IN-ADDR.ARPA
+Dec 07 21:01:12.042483 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 19.172.IN-ADDR.ARPA
+Dec 07 21:01:12.042486 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 20.172.IN-ADDR.ARPA
+Dec 07 21:01:12.042489 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 21.172.IN-ADDR.ARPA
+Dec 07 21:01:12.042493 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 22.172.IN-ADDR.ARPA
+Dec 07 21:01:12.042496 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 23.172.IN-ADDR.ARPA
+Dec 07 21:01:12.042502 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 24.172.IN-ADDR.ARPA
+Dec 07 21:01:12.042595 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 25.172.IN-ADDR.ARPA
+Dec 07 21:01:12.042599 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 26.172.IN-ADDR.ARPA
+Dec 07 21:01:12.042609 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 27.172.IN-ADDR.ARPA
+Dec 07 21:01:12.042614 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 28.172.IN-ADDR.ARPA
+Dec 07 21:01:12.042617 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 29.172.IN-ADDR.ARPA
+Dec 07 21:01:12.042620 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 30.172.IN-ADDR.ARPA
+Dec 07 21:01:12.042623 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 31.172.IN-ADDR.ARPA
+Dec 07 21:01:12.042630 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 168.192.IN-ADDR.ARPA
+Dec 07 21:01:12.042633 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 64.100.IN-ADDR.ARPA
+Dec 07 21:01:12.042637 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 65.100.IN-ADDR.ARPA
+Dec 07 21:01:12.042644 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 66.100.IN-ADDR.ARPA
+Dec 07 21:01:12.042646 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 67.100.IN-ADDR.ARPA
+Dec 07 21:01:12.042652 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 68.100.IN-ADDR.ARPA
+Dec 07 21:01:12.042737 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 69.100.IN-ADDR.ARPA
+Dec 07 21:01:12.042741 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 70.100.IN-ADDR.ARPA
+Dec 07 21:01:12.042744 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 71.100.IN-ADDR.ARPA
+Dec 07 21:01:12.042748 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 72.100.IN-ADDR.ARPA
+Dec 07 21:01:12.042751 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 73.100.IN-ADDR.ARPA
+Dec 07 21:01:12.042760 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 74.100.IN-ADDR.ARPA
+Dec 07 21:01:12.042764 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 75.100.IN-ADDR.ARPA
+Dec 07 21:01:12.042767 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 76.100.IN-ADDR.ARPA
+Dec 07 21:01:12.042771 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 77.100.IN-ADDR.ARPA
+Dec 07 21:01:12.042774 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 78.100.IN-ADDR.ARPA
+Dec 07 21:01:12.042777 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 79.100.IN-ADDR.ARPA
+Dec 07 21:01:12.042780 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 80.100.IN-ADDR.ARPA
+Dec 07 21:01:12.042784 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 81.100.IN-ADDR.ARPA
+Dec 07 21:01:12.042790 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 82.100.IN-ADDR.ARPA
+Dec 07 21:01:12.042793 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 83.100.IN-ADDR.ARPA
+Dec 07 21:01:12.042796 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 84.100.IN-ADDR.ARPA
+Dec 07 21:01:12.042879 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 85.100.IN-ADDR.ARPA
+Dec 07 21:01:12.042883 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 86.100.IN-ADDR.ARPA
+Dec 07 21:01:12.042893 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 87.100.IN-ADDR.ARPA
+Dec 07 21:01:12.042900 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 88.100.IN-ADDR.ARPA
+Dec 07 21:01:12.042903 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 89.100.IN-ADDR.ARPA
+Dec 07 21:01:12.042911 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 90.100.IN-ADDR.ARPA
+Dec 07 21:01:12.042914 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 91.100.IN-ADDR.ARPA
+Dec 07 21:01:12.042917 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 92.100.IN-ADDR.ARPA
+Dec 07 21:01:12.042920 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 93.100.IN-ADDR.ARPA
+Dec 07 21:01:12.042924 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 94.100.IN-ADDR.ARPA
+Dec 07 21:01:12.042927 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 95.100.IN-ADDR.ARPA
+Dec 07 21:01:12.042931 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 96.100.IN-ADDR.ARPA
+Dec 07 21:01:12.042933 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 97.100.IN-ADDR.ARPA
+Dec 07 21:01:12.042940 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 98.100.IN-ADDR.ARPA
+Dec 07 21:01:12.042943 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 99.100.IN-ADDR.ARPA
+Dec 07 21:01:12.042946 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 100.100.IN-ADDR.ARPA
+Dec 07 21:01:12.043028 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 101.100.IN-ADDR.ARPA
+Dec 07 21:01:12.043031 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 102.100.IN-ADDR.ARPA
+Dec 07 21:01:12.043034 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 103.100.IN-ADDR.ARPA
+Dec 07 21:01:12.043037 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 104.100.IN-ADDR.ARPA
+Dec 07 21:01:12.043044 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 105.100.IN-ADDR.ARPA
+Dec 07 21:01:12.043051 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 106.100.IN-ADDR.ARPA
+Dec 07 21:01:12.043057 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 107.100.IN-ADDR.ARPA
+Dec 07 21:01:12.043061 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 108.100.IN-ADDR.ARPA
+Dec 07 21:01:12.043063 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 109.100.IN-ADDR.ARPA
+Dec 07 21:01:12.043066 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 110.100.IN-ADDR.ARPA
+Dec 07 21:01:12.043070 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 111.100.IN-ADDR.ARPA
+Dec 07 21:01:12.043076 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 112.100.IN-ADDR.ARPA
+Dec 07 21:01:12.043079 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 113.100.IN-ADDR.ARPA
+Dec 07 21:01:12.043088 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 114.100.IN-ADDR.ARPA
+Dec 07 21:01:12.043091 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 115.100.IN-ADDR.ARPA
+Dec 07 21:01:12.043093 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 116.100.IN-ADDR.ARPA
+Dec 07 21:01:12.043176 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 117.100.IN-ADDR.ARPA
+Dec 07 21:01:12.043179 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 118.100.IN-ADDR.ARPA
+Dec 07 21:01:12.043182 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 119.100.IN-ADDR.ARPA
+Dec 07 21:01:12.043184 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 120.100.IN-ADDR.ARPA
+Dec 07 21:01:12.043188 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 121.100.IN-ADDR.ARPA
+Dec 07 21:01:12.043194 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 122.100.IN-ADDR.ARPA
+Dec 07 21:01:12.043197 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 123.100.IN-ADDR.ARPA
+Dec 07 21:01:12.043200 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 124.100.IN-ADDR.ARPA
+Dec 07 21:01:12.043203 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 125.100.IN-ADDR.ARPA
+Dec 07 21:01:12.043206 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 126.100.IN-ADDR.ARPA
+Dec 07 21:01:12.043209 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 127.100.IN-ADDR.ARPA
+Dec 07 21:01:12.043213 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 0.IN-ADDR.ARPA
+Dec 07 21:01:12.043218 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 127.IN-ADDR.ARPA
+Dec 07 21:01:12.043224 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 254.169.IN-ADDR.ARPA
+Dec 07 21:01:12.043228 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 2.0.192.IN-ADDR.ARPA
+Dec 07 21:01:12.043231 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 100.51.198.IN-ADDR.ARPA
+Dec 07 21:01:12.043234 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 113.0.203.IN-ADDR.ARPA
+Dec 07 21:01:12.043240 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 255.255.255.255.IN-ADDR.ARPA
+Dec 07 21:01:12.043324 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.IP6.ARPA
+Dec 07 21:01:12.043328 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.IP6.ARPA
+Dec 07 21:01:12.043331 yofc-release-set-r384-20261208 named[109]: automatic empty zone: D.F.IP6.ARPA
+Dec 07 21:01:12.043338 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 8.E.F.IP6.ARPA
+Dec 07 21:01:12.043344 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 9.E.F.IP6.ARPA
+Dec 07 21:01:12.043348 yofc-release-set-r384-20261208 named[109]: automatic empty zone: A.E.F.IP6.ARPA
+Dec 07 21:01:12.043350 yofc-release-set-r384-20261208 named[109]: automatic empty zone: B.E.F.IP6.ARPA
+Dec 07 21:01:12.043353 yofc-release-set-r384-20261208 named[109]: automatic empty zone: 8.B.D.0.1.0.0.2.IP6.ARPA
+Dec 07 21:01:12.043357 yofc-release-set-r384-20261208 named[109]: automatic empty zone: EMPTY.AS112.ARPA
+Dec 07 21:01:12.043360 yofc-release-set-r384-20261208 named[109]: automatic empty zone: HOME.ARPA
+Dec 07 21:01:12.043362 yofc-release-set-r384-20261208 named[109]: automatic empty zone: RESOLVER.ARPA
+Dec 07 21:01:12.044105 yofc-release-set-r384-20261208 named[109]: configuring command channel from '/etc/bind/rndc.key'
+Dec 07 21:01:12.044263 yofc-release-set-r384-20261208 named[109]: command channel listening on 127.0.0.1#953
+Dec 07 21:01:12.044294 yofc-release-set-r384-20261208 named[109]: configuring command channel from '/etc/bind/rndc.key'
+Dec 07 21:01:12.044332 yofc-release-set-r384-20261208 named[109]: command channel listening on ::1#953
+Dec 07 21:01:12.044695 yofc-release-set-r384-20261208 named[109]: managed-keys-zone: loaded serial 0
+Dec 07 21:01:12.044906 yofc-release-set-r384-20261208 sshd[169]: Server listening on 0.0.0.0 port 22.
+Dec 07 21:01:12.044924 yofc-release-set-r384-20261208 sshd[169]: Server listening on :: port 22.
+Dec 07 21:01:12.051103 yofc-release-set-r384-20261208 systemd-helper[181]: dnsmasq: failed to create listening socket for port 53: Address already in use
+Dec 07 21:01:12.051006 yofc-release-set-r384-20261208 dnsmasq[181]: failed to create listening socket for port 53: Address already in use
+Dec 07 21:01:12.051008 yofc-release-set-r384-20261208 dnsmasq[181]: FAILED to start up
+Dec 07 21:01:12.105188 yofc-release-set-r384-20261208 named[109]: all zones loaded
+Dec 07 21:01:12.107617 yofc-release-set-r384-20261208 named[109]: FIPS mode is disabled
+Dec 07 21:01:12.107623 yofc-release-set-r384-20261208 named[109]: running
+Dec 07 21:01:12.107778 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 2001:503:ba3e::2:30#53
+Dec 07 21:01:12.107876 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 2001:503:c27::2:30#53
+Dec 07 21:01:12.107910 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './NS/IN': 2001:503:c27::2:30#53
+Dec 07 21:01:12.107932 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 2001:500:9f::42#53
+Dec 07 21:01:12.107951 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './NS/IN': 2001:500:9f::42#53
+Dec 07 21:01:12.107961 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 2001:500:2f::f#53
+Dec 07 21:01:12.107969 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './NS/IN': 2001:500:2f::f#53
+Dec 07 21:01:12.107977 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 2001:500:12::d0d#53
+Dec 07 21:01:12.107991 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './NS/IN': 2001:500:12::d0d#53
+Dec 07 21:01:12.108007 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 2001:7fe::53#53
+Dec 07 21:01:12.108016 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './NS/IN': 2001:7fe::53#53
+Dec 07 21:01:12.108024 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 2001:500:1::53#53
+Dec 07 21:01:12.108033 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './NS/IN': 2001:500:1::53#53
+Dec 07 21:01:12.108040 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 2001:500:2::c#53
+Dec 07 21:01:12.108048 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './NS/IN': 2001:500:2::c#53
+Dec 07 21:01:12.108056 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 2001:7fd::1#53
+Dec 07 21:01:12.108063 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './NS/IN': 2001:7fd::1#53
+Dec 07 21:01:12.108071 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 2001:500:2d::d#53
+Dec 07 21:01:12.108078 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './NS/IN': 2001:500:2d::d#53
+Dec 07 21:01:12.108084 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 2801:1b8:10::b#53
+Dec 07 21:01:12.108092 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './NS/IN': 2001:500:a8::e#53
+Dec 07 21:01:12.108099 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 2001:500:a8::e#53
+Dec 07 21:01:12.108106 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './NS/IN': 2801:1b8:10::b#53
+Dec 07 21:01:12.108113 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 2001:dc3::35#53
+Dec 07 21:01:12.108128 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './NS/IN': 2001:dc3::35#53
+Dec 07 21:01:12.108135 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 192.5.5.241#53
+Dec 07 21:01:12.108143 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './NS/IN': 2001:503:ba3e::2:30#53
+Dec 07 21:01:12.108158 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 192.33.4.12#53
+Dec 07 21:01:12.108167 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './NS/IN': 192.5.5.241#53
+Dec 07 21:01:12.108174 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 192.203.230.10#53
+Dec 07 21:01:12.108180 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './NS/IN': 192.33.4.12#53
+Dec 07 21:01:12.108188 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 192.58.128.30#53
+Dec 07 21:01:12.108195 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './NS/IN': 192.203.230.10#53
+Dec 07 21:01:12.108201 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 192.36.148.17#53
+Dec 07 21:01:12.108208 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './NS/IN': 192.58.128.30#53
+Dec 07 21:01:12.108215 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 198.97.190.53#53
+Dec 07 21:01:12.108223 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './NS/IN': 192.36.148.17#53
+Dec 07 21:01:12.108230 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 170.247.170.2#53
+Dec 07 21:01:12.108236 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './NS/IN': 198.97.190.53#53
+Dec 07 21:01:12.108242 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 199.7.91.13#53
+Dec 07 21:01:12.108249 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './NS/IN': 170.247.170.2#53
+Dec 07 21:01:12.108256 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 199.7.83.42#53
+Dec 07 21:01:12.108266 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './NS/IN': 199.7.91.13#53
+Dec 07 21:01:12.108273 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 192.112.36.4#53
+Dec 07 21:01:12.108279 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './NS/IN': 199.7.83.42#53
+Dec 07 21:01:12.108286 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 202.12.27.33#53
+Dec 07 21:01:12.108292 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './NS/IN': 192.112.36.4#53
+Dec 07 21:01:12.108299 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 198.41.0.4#53
+Dec 07 21:01:12.108307 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './NS/IN': 202.12.27.33#53
+Dec 07 21:01:12.108312 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 193.0.14.129#53
+Dec 07 21:01:12.108361 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './NS/IN': 198.41.0.4#53
+Dec 07 21:01:12.108375 yofc-release-set-r384-20261208 named[109]: managed-keys-zone: Unable to fetch DNSKEY set '.': failure
+Dec 07 21:01:12.110085 yofc-release-set-r384-20261208 named[109]: network unreachable resolving './NS/IN': 193.0.14.129#53
+Dec 07 21:01:12.110142 yofc-release-set-r384-20261208 named[109]: resolver priming query complete: failure
+Dec 07 21:01:14.607880 yofc-release-set-r384-20261208 python3[343]: 127.0.0.1 - - [07/Dec/2026 21:01:14] "GET /packages/8810f8721669bab6e3703280d4a7ddc199a170aedaa3de8457d558ecde46350a.deb HTTP/1.1" 200 -
+Dec 07 21:01:14.627236 yofc-release-set-r384-20261208 python3[343]: 127.0.0.1 - - [07/Dec/2026 21:01:14] "GET /packages/fcf4e2fc96c678d4d614e87bd3e4f63e06d2bd450ce34a0df1aac02bf0417535.deb HTTP/1.1" 200 -
+Dec 07 21:01:14.828517 yofc-release-set-r384-20261208 python3[343]: 127.0.0.1 - - [07/Dec/2026 21:01:14] "GET /packages/b0dbb2d85ae2f36739ca0f393c5eb92d7c61a1e2137ef6d49cf4bb28bede31b3.deb HTTP/1.1" 200 -
+Dec 07 21:01:14.845142 yofc-release-set-r384-20261208 python3[343]: 127.0.0.1 - - [07/Dec/2026 21:01:14] "GET /packages/6ee7203d6325328878b66aca4c2f064b127d4467dc7f54e381695062a2b54176.deb HTTP/1.1" 200 -
+Dec 07 21:01:14.887379 yofc-release-set-r384-20261208 python3[343]: 127.0.0.1 - - [07/Dec/2026 21:01:14] "GET /packages/38a8dc7f073f29a845ce2647e25804be38d9a19feb6ccaf9c671be44a6171ff9.deb HTTP/1.1" 200 -
+Dec 07 21:01:14.895533 yofc-release-set-r384-20261208 python3[343]: 127.0.0.1 - - [07/Dec/2026 21:01:14] "GET /packages/55bf27ddc9e02ab323266b13783078ec10b0ff8d5093f7e8216ee232e8c6b706.deb HTTP/1.1" 200 -
+Dec 07 21:01:15.542106 yofc-release-set-r384-20261208 groupadd[502]: group added to /etc/group: name=kura-management, GID=995
+Dec 07 21:01:15.543989 yofc-release-set-r384-20261208 groupadd[502]: group added to /etc/gshadow: name=kura-management
+Dec 07 21:01:15.544272 yofc-release-set-r384-20261208 groupadd[502]: new group: name=kura-management, GID=995
+Dec 07 21:01:15.550149 yofc-release-set-r384-20261208 groupadd[506]: group added to /etc/group: name=kura-management-agent, GID=993
+Dec 07 21:01:15.552639 yofc-release-set-r384-20261208 groupadd[506]: group added to /etc/gshadow: name=kura-management-agent
+Dec 07 21:01:15.553300 yofc-release-set-r384-20261208 groupadd[506]: new group: name=kura-management-agent, GID=993
+Dec 07 21:01:15.561962 yofc-release-set-r384-20261208 useradd[510]: new user: name=kura-management-agent, UID=996, GID=993, home=/nonexistent, shell=/usr/sbin/nologin, from=none
+Dec 07 21:01:24.192536 yofc-release-set-r384-20261208 useradd[906]: new group: name=kura, GID=1000
+Dec 07 21:01:24.192590 yofc-release-set-r384-20261208 useradd[906]: new user: name=kura, UID=1000, GID=1000, home=/home/kura, shell=/bin/sh, from=none
+Dec 07 21:01:24.243591 yofc-release-set-r384-20261208 passwd[911]: password for 'kura' changed by 'root'
+Dec 07 21:01:24.256097 yofc-release-set-r384-20261208 useradd[916]: new group: name=kurad, GID=990
+Dec 07 21:01:24.256137 yofc-release-set-r384-20261208 useradd[916]: new user: name=kurad, UID=993, GID=990, home=/home/kurad, shell=/bin/sh, from=none
+Dec 07 21:01:24.300021 yofc-release-set-r384-20261208 passwd[925]: password for 'kurad' changed by 'root'
+Dec 07 21:01:24.321001 yofc-release-set-r384-20261208 gpasswd[930]: user kurad added by root to group dialout
+Dec 07 21:01:24.324963 yofc-release-set-r384-20261208 polkitd[73]: Reloading rules
+Dec 07 21:01:24.324997 yofc-release-set-r384-20261208 polkitd[73]: Collecting garbage unconditionally...
+Dec 07 21:01:24.325002 yofc-release-set-r384-20261208 polkitd[73]: Loading rules from directory /etc/polkit-1/rules.d
+Dec 07 21:01:24.325038 yofc-release-set-r384-20261208 polkitd[73]: Loading rules from directory /run/polkit-1/rules.d
+Dec 07 21:01:24.325056 yofc-release-set-r384-20261208 polkitd[73]: Error opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 21:01:24.325070 yofc-release-set-r384-20261208 polkitd[73]: Loading rules from directory /usr/local/share/polkit-1/rules.d
+Dec 07 21:01:24.325109 yofc-release-set-r384-20261208 polkitd[73]: Error opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 21:01:24.325122 yofc-release-set-r384-20261208 polkitd[73]: Loading rules from directory /usr/share/polkit-1/rules.d
+Dec 07 21:01:24.325629 yofc-release-set-r384-20261208 polkitd[73]: Finished loading, compiling and executing 4 rules
+Dec 07 21:01:24.325679 yofc-release-set-r384-20261208 polkitd[73]: Reloading rules
+Dec 07 21:01:24.325694 yofc-release-set-r384-20261208 polkitd[73]: Collecting garbage unconditionally...
+Dec 07 21:01:24.325702 yofc-release-set-r384-20261208 polkitd[73]: Loading rules from directory /etc/polkit-1/rules.d
+Dec 07 21:01:24.325712 yofc-release-set-r384-20261208 polkitd[73]: Loading rules from directory /run/polkit-1/rules.d
+Dec 07 21:01:24.325718 yofc-release-set-r384-20261208 polkitd[73]: Error opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 21:01:24.325723 yofc-release-set-r384-20261208 polkitd[73]: Loading rules from directory /usr/local/share/polkit-1/rules.d
+Dec 07 21:01:24.325727 yofc-release-set-r384-20261208 polkitd[73]: Error opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 21:01:24.325731 yofc-release-set-r384-20261208 polkitd[73]: Loading rules from directory /usr/share/polkit-1/rules.d
+Dec 07 21:01:24.326172 yofc-release-set-r384-20261208 polkitd[73]: Finished loading, compiling and executing 4 rules
+Dec 07 21:01:24.337541 yofc-release-set-r384-20261208 polkitd[73]: Reloading rules
+Dec 07 21:01:24.337569 yofc-release-set-r384-20261208 polkitd[73]: Collecting garbage unconditionally...
+Dec 07 21:01:24.337572 yofc-release-set-r384-20261208 polkitd[73]: Loading rules from directory /etc/polkit-1/rules.d
+Dec 07 21:01:24.337593 yofc-release-set-r384-20261208 polkitd[73]: Loading rules from directory /run/polkit-1/rules.d
+Dec 07 21:01:24.337602 yofc-release-set-r384-20261208 polkitd[73]: Error opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 21:01:24.337608 yofc-release-set-r384-20261208 polkitd[73]: Loading rules from directory /usr/local/share/polkit-1/rules.d
+Dec 07 21:01:24.337614 yofc-release-set-r384-20261208 polkitd[73]: Error opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 21:01:24.337618 yofc-release-set-r384-20261208 polkitd[73]: Loading rules from directory /usr/share/polkit-1/rules.d
+Dec 07 21:01:24.338147 yofc-release-set-r384-20261208 polkitd[73]: Finished loading, compiling and executing 5 rules
+Dec 07 21:01:24.499161 yofc-release-set-r384-20261208 useradd[963]: new group: name=kura-key-recovery, GID=989
+Dec 07 21:01:24.499220 yofc-release-set-r384-20261208 useradd[963]: new user: name=kura-key-recovery, UID=990, GID=989, home=/nonexistent, shell=/usr/sbin/nologin, from=none
+Dec 07 21:01:24.536197 yofc-release-set-r384-20261208 groupadd[969]: group added to /etc/group: name=kura-key-control, GID=988
+Dec 07 21:01:24.544264 yofc-release-set-r384-20261208 groupadd[969]: group added to /etc/gshadow: name=kura-key-control
+Dec 07 21:01:24.544612 yofc-release-set-r384-20261208 groupadd[969]: new group: name=kura-key-control, GID=988
+Dec 07 21:01:24.557439 yofc-release-set-r384-20261208 gpasswd[973]: user kura-key-recovery added by root to group kura-key-control
+Dec 07 21:01:24.576448 yofc-release-set-r384-20261208 gpasswd[977]: user kurad added by root to group kura-key-control
+Dec 07 21:01:24.914241 yofc-release-set-r384-20261208 groupadd[993]: group added to /etc/group: name=kura-clock, GID=987
+Dec 07 21:01:24.920410 yofc-release-set-r384-20261208 groupadd[993]: group added to /etc/gshadow: name=kura-clock
+Dec 07 21:01:24.920711 yofc-release-set-r384-20261208 groupadd[993]: new group: name=kura-clock, GID=987
+Dec 07 21:01:24.944658 yofc-release-set-r384-20261208 useradd[997]: new user: name=kura-clock, UID=989, GID=987, home=/nonexistent, shell=/usr/sbin/nologin, from=none
+Dec 07 21:01:25.165212 yofc-release-set-r384-20261208 polkitd[73]: Reloading rules
+Dec 07 21:01:25.165417 yofc-release-set-r384-20261208 polkitd[73]: Collecting garbage unconditionally...
+Dec 07 21:01:25.165425 yofc-release-set-r384-20261208 polkitd[73]: Loading rules from directory /etc/polkit-1/rules.d
+Dec 07 21:01:25.165467 yofc-release-set-r384-20261208 polkitd[73]: Loading rules from directory /run/polkit-1/rules.d
+Dec 07 21:01:25.165481 yofc-release-set-r384-20261208 polkitd[73]: Error opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 21:01:25.165493 yofc-release-set-r384-20261208 polkitd[73]: Loading rules from directory /usr/local/share/polkit-1/rules.d
+Dec 07 21:01:25.165504 yofc-release-set-r384-20261208 polkitd[73]: Error opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 21:01:25.165513 yofc-release-set-r384-20261208 polkitd[73]: Loading rules from directory /usr/share/polkit-1/rules.d
+Dec 07 21:01:25.166409 yofc-release-set-r384-20261208 polkitd[73]: Finished loading, compiling and executing 6 rules
+Dec 07 21:01:25.166494 yofc-release-set-r384-20261208 polkitd[73]: Reloading rules
+Dec 07 21:01:25.166505 yofc-release-set-r384-20261208 polkitd[73]: Collecting garbage unconditionally...
+Dec 07 21:01:25.166511 yofc-release-set-r384-20261208 polkitd[73]: Loading rules from directory /etc/polkit-1/rules.d
+Dec 07 21:01:25.166537 yofc-release-set-r384-20261208 polkitd[73]: Loading rules from directory /run/polkit-1/rules.d
+Dec 07 21:01:25.166550 yofc-release-set-r384-20261208 polkitd[73]: Error opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 21:01:25.166561 yofc-release-set-r384-20261208 polkitd[73]: Loading rules from directory /usr/local/share/polkit-1/rules.d
+Dec 07 21:01:25.166569 yofc-release-set-r384-20261208 polkitd[73]: Error opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 21:01:25.166578 yofc-release-set-r384-20261208 polkitd[73]: Loading rules from directory /usr/share/polkit-1/rules.d
+Dec 07 21:01:25.167368 yofc-release-set-r384-20261208 polkitd[73]: Finished loading, compiling and executing 6 rules
+Dec 07 21:01:25.198279 yofc-release-set-r384-20261208 dbus-daemon[71]: [system] Reloaded configuration
+Dec 07 21:01:25.415615 yofc-release-set-r384-20261208 dbus-daemon[71]: [system] Activating via systemd: service name='org.freedesktop.timedate1' unit='dbus-org.freedesktop.timedate1.service' requested by ':1.11' (uid=0 pid=1061 comm="timedatectl set-ntp false")
+Dec 07 21:01:25.436764 yofc-release-set-r384-20261208 dbus-daemon[71]: [system] Successfully activated service 'org.freedesktop.timedate1'
+Dec 07 21:01:25.439696 yofc-release-set-r384-20261208 systemd-timedated[1062]: Set NTP to be disabled.
+Dec 07 21:01:26.341189 yofc-release-set-r384-20261208 polkitd[73]: Reloading rules
+Dec 07 21:01:26.341225 yofc-release-set-r384-20261208 polkitd[73]: Collecting garbage unconditionally...
+Dec 07 21:01:26.341229 yofc-release-set-r384-20261208 polkitd[73]: Loading rules from directory /etc/polkit-1/rules.d
+Dec 07 21:01:26.341260 yofc-release-set-r384-20261208 polkitd[73]: Loading rules from directory /run/polkit-1/rules.d
+Dec 07 21:01:26.341270 yofc-release-set-r384-20261208 polkitd[73]: Error opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 21:01:26.341276 yofc-release-set-r384-20261208 polkitd[73]: Loading rules from directory /usr/local/share/polkit-1/rules.d
+Dec 07 21:01:26.341282 yofc-release-set-r384-20261208 polkitd[73]: Error opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 21:01:26.341287 yofc-release-set-r384-20261208 polkitd[73]: Loading rules from directory /usr/share/polkit-1/rules.d
+Dec 07 21:01:26.342010 yofc-release-set-r384-20261208 polkitd[73]: Finished loading, compiling and executing 6 rules
+Dec 07 21:01:33.580137 yofc-release-set-r384-20261208 polkitd[73]: Reloading rules
+Dec 07 21:01:33.580171 yofc-release-set-r384-20261208 polkitd[73]: Collecting garbage unconditionally...
+Dec 07 21:01:33.580175 yofc-release-set-r384-20261208 polkitd[73]: Loading rules from directory /etc/polkit-1/rules.d
+Dec 07 21:01:33.580202 yofc-release-set-r384-20261208 polkitd[73]: Loading rules from directory /run/polkit-1/rules.d
+Dec 07 21:01:33.580212 yofc-release-set-r384-20261208 polkitd[73]: Error opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 21:01:33.580218 yofc-release-set-r384-20261208 polkitd[73]: Loading rules from directory /usr/local/share/polkit-1/rules.d
+Dec 07 21:01:33.580224 yofc-release-set-r384-20261208 polkitd[73]: Error opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 21:01:33.580231 yofc-release-set-r384-20261208 polkitd[73]: Loading rules from directory /usr/share/polkit-1/rules.d
+Dec 07 21:01:33.580984 yofc-release-set-r384-20261208 polkitd[73]: Finished loading, compiling and executing 7 rules
+Dec 07 21:01:33.581026 yofc-release-set-r384-20261208 polkitd[73]: Reloading rules
+Dec 07 21:01:33.581033 yofc-release-set-r384-20261208 polkitd[73]: Collecting garbage unconditionally...
+Dec 07 21:01:33.581036 yofc-release-set-r384-20261208 polkitd[73]: Loading rules from directory /etc/polkit-1/rules.d
+Dec 07 21:01:33.581047 yofc-release-set-r384-20261208 polkitd[73]: Loading rules from directory /run/polkit-1/rules.d
+Dec 07 21:01:33.581053 yofc-release-set-r384-20261208 polkitd[73]: Error opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 21:01:33.581059 yofc-release-set-r384-20261208 polkitd[73]: Loading rules from directory /usr/local/share/polkit-1/rules.d
+Dec 07 21:01:33.581063 yofc-release-set-r384-20261208 polkitd[73]: Error opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 21:01:33.581068 yofc-release-set-r384-20261208 polkitd[73]: Loading rules from directory /usr/share/polkit-1/rules.d
+Dec 07 21:01:33.581544 yofc-release-set-r384-20261208 polkitd[73]: Finished loading, compiling and executing 7 rules
+Dec 07 21:01:33.770342 yofc-release-set-r384-20261208 runuser[1620]: pam_unix(runuser:session): session opened for user kurad(uid=993) by (uid=0)
+Dec 07 21:01:33.789690 yofc-release-set-r384-20261208 runuser[1620]: pam_unix(runuser:session): session closed for user kurad
+Dec 07 21:01:33.803926 yofc-release-set-r384-20261208 Kura[1564]: Kura networking code installed; system networking and snapshots preserved.
+Dec 07 21:01:34.387076 yofc-release-set-r384-20261208 Kura[1707]: Kura management-ui addon install completed.
+Dec 07 21:01:34.989462 yofc-release-set-r384-20261208 Kura[1869]: Kura deployment addon install completed.
+Dec 07 21:01:35.650291 yofc-release-set-r384-20261208 Kura[2050]: Kura wires addon install completed.
+Dec 07 21:01:37.509386 yofc-release-set-r384-20261208 gpasswd[2183]: user kurad added by root to group kura-management
+Dec 07 21:01:42.232162 yofc-release-set-r384-20261208 yofc-management-agent[2693]: 2026-12-07T21:01:42.232128Z  INFO yofc_management_agent: agent local control ready socket=/run/kura-management-agent-runtime/control.sock
+Dec 07 21:01:42.234950 yofc-release-set-r384-20261208 firewall[2706]: 0 0
+Dec 07 21:01:42.418903 yofc-release-set-r384-20261208 python3[2906]: Kura su PAM policy check-installed accepted.
+Dec 07 21:01:42.877353 yofc-release-set-r384-20261208 sh[2948]: [gen_config_ini] duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+Dec 07 21:01:57.154928 yofc-release-set-r384-20261208 named[109]: received control channel command 'stop'
+Dec 07 21:01:57.155763 yofc-release-set-r384-20261208 named[109]: no longer listening on 127.0.0.1#53
+Dec 07 21:02:16.958209 yofc-release-set-r384-20261208 systemd-logind[77]: The system will power off now!
+Dec 07 21:02:16.959218 yofc-release-set-r384-20261208 systemd-logind[77]: System is powering down.
+Dec 07 21:02:16.967711 yofc-release-set-r384-20261208 sshd[169]: Received signal 15; terminating.
+Dec 07 21:02:18.611257 yofc-release-set-r384-20261208 NetworkManager[85]: <info>  [1796677338.6112] caught SIGTERM, shutting down normally.
+Dec 07 21:02:18.614290 yofc-release-set-r384-20261208 NetworkManager[85]: <info>  [1796677338.6142] exiting (success)
+Dec 07 21:02:18.640184 yofc-release-set-r384-20261208 systemd-journald[38]: Journal stopped
+Dec 07 21:02:19.356360 yofc-release-set-r384-20261208 systemd-journald[38]: Journal started
+Dec 07 21:02:19.356386 yofc-release-set-r384-20261208 systemd-journald[38]: Runtime Journal (/run/log/journal/6175ab1c43f0006b015db6e8359e148e) is 8M, max 449.8M, 441.8M free.
+Dec 07 21:02:19.361784 yofc-release-set-r384-20261208 systemd-journald[38]: Time spent on flushing to /var/log/journal/6175ab1c43f0006b015db6e8359e148e is 458us for 2 entries.
+Dec 07 21:02:19.361784 yofc-release-set-r384-20261208 systemd-journald[38]: System Journal (/var/log/journal/6175ab1c43f0006b015db6e8359e148e) is 8M, max 4G, 3.9G free.
+Dec 07 21:02:19.371324 yofc-release-set-r384-20261208 systemd-tmpfiles[56]: /usr/lib/tmpfiles.d/legacy.conf:14: Duplicate line for path "/run/lock", ignoring.
+Dec 07 21:02:19.395821 yofc-release-set-r384-20261208 cron[83]: (CRON) INFO (pidfile fd = 3)
+Dec 07 21:02:19.396164 yofc-release-set-r384-20261208 cron[83]: (CRON) INFO (Running @reboot jobs)
+Dec 07 21:02:19.443556 yofc-release-set-r384-20261208 setserial[89]: Loading the saved-state of the serial devices...
+Dec 07 21:02:19.457551 yofc-release-set-r384-20261208 polkitd[88]: Started polkitd version 126
+Dec 07 21:02:19.458992 yofc-release-set-r384-20261208 polkitd[88]: Loading rules from directory /etc/polkit-1/rules.d
+Dec 07 21:02:19.459022 yofc-release-set-r384-20261208 polkitd[88]: Loading rules from directory /run/polkit-1/rules.d
+Dec 07 21:02:19.459033 yofc-release-set-r384-20261208 polkitd[88]: Error opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 21:02:19.459043 yofc-release-set-r384-20261208 polkitd[88]: Loading rules from directory /usr/local/share/polkit-1/rules.d
+Dec 07 21:02:19.459047 yofc-release-set-r384-20261208 polkitd[88]: Error opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 21:02:19.459059 yofc-release-set-r384-20261208 polkitd[88]: Loading rules from directory /usr/share/polkit-1/rules.d
+Dec 07 21:02:19.460092 yofc-release-set-r384-20261208 systemd-logind[91]: New seat seat0.
+Dec 07 21:02:19.460220 yofc-release-set-r384-20261208 polkitd[88]: Finished loading, compiling and executing 7 rules
+Dec 07 21:02:19.460824 yofc-release-set-r384-20261208 polkitd[88]: Acquired the name org.freedesktop.PolicyKit1 on the system bus
+Dec 07 21:02:19.658057 yofc-release-set-r384-20261208 firewall[86]: 0 0
+Dec 07 21:02:19.676693 yofc-release-set-r384-20261208 NetworkManager[319]: <info>  [1796677339.6766] NetworkManager (version 1.52.1) is starting... (boot:0a772a86-c508-404d-8e6a-5f2abbf021ce)
+Dec 07 21:02:19.676884 yofc-release-set-r384-20261208 NetworkManager[319]: <info>  [1796677339.6768] Read config: /etc/NetworkManager/NetworkManager.conf
+Dec 07 21:02:19.677937 yofc-release-set-r384-20261208 NetworkManager[319]: <info>  [1796677339.6779] manager[0xaaaaf1887800]: monitoring kernel firmware directory '/lib/firmware'.
+Dec 07 21:02:19.677945 yofc-release-set-r384-20261208 NetworkManager[319]: <info>  [1796677339.6779] monitoring ifupdown state file '/run/network/ifstate'.
+Dec 07 21:02:19.678165 yofc-release-set-r384-20261208 dbus-daemon[84]: [system] Activating via systemd: service name='org.freedesktop.hostname1' unit='dbus-org.freedesktop.hostname1.service' requested by ':1.3' (uid=0 pid=319 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 21:02:19.697725 yofc-release-set-r384-20261208 dbus-daemon[84]: [system] Successfully activated service 'org.freedesktop.hostname1'
+Dec 07 21:02:19.698261 yofc-release-set-r384-20261208 NetworkManager[319]: <info>  [1796677339.6982] hostname: hostname: using hostnamed
+Dec 07 21:02:19.698307 yofc-release-set-r384-20261208 NetworkManager[319]: <info>  [1796677339.6983] hostname: static hostname changed from (none) to "yofc-release-set-r384-20261208"
+Dec 07 21:02:19.698419 yofc-release-set-r384-20261208 NetworkManager[319]: <info>  [1796677339.6984] dns-mgr: init: dns=default,systemd-resolved rc-manager=symlink (auto)
+Dec 07 21:02:19.699480 yofc-release-set-r384-20261208 NetworkManager[319]: <info>  [1796677339.6994] Loaded device plugin: NMAtmManager (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-adsl.so)
+Dec 07 21:02:19.702654 yofc-release-set-r384-20261208 NetworkManager[319]: <info>  [1796677339.7026] Loaded device plugin: NMBluezManager (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-bluetooth.so)
+Dec 07 21:02:19.703850 yofc-release-set-r384-20261208 NetworkManager[319]: <info>  [1796677339.7038] Loaded device plugin: NMTeamFactory (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-team.so)
+Dec 07 21:02:19.704679 yofc-release-set-r384-20261208 NetworkManager[319]: <info>  [1796677339.7046] Loaded device plugin: NMWifiFactory (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-wifi.so)
+Dec 07 21:02:19.705082 yofc-release-set-r384-20261208 NetworkManager[319]: <info>  [1796677339.7050] Loaded device plugin: NMWwanFactory (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-wwan.so)
+Dec 07 21:02:19.705211 yofc-release-set-r384-20261208 NetworkManager[319]: <info>  [1796677339.7052] manager: rfkill: Wi-Fi enabled by radio killswitch; enabled by state file
+Dec 07 21:02:19.705251 yofc-release-set-r384-20261208 NetworkManager[319]: <info>  [1796677339.7052] manager: rfkill: WWAN enabled by radio killswitch; enabled by state file
+Dec 07 21:02:19.705280 yofc-release-set-r384-20261208 NetworkManager[319]: <info>  [1796677339.7052] manager: Networking is enabled by state file
+Dec 07 21:02:19.705361 yofc-release-set-r384-20261208 dbus-daemon[84]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.3' (uid=0 pid=319 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 21:02:19.705735 yofc-release-set-r384-20261208 NetworkManager[319]: <info>  [1796677339.7057] settings: Loaded settings plugin: ifupdown ("/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-settings-plugin-ifupdown.so")
+Dec 07 21:02:19.705771 yofc-release-set-r384-20261208 NetworkManager[319]: <info>  [1796677339.7057] settings: Loaded settings plugin: keyfile (internal)
+Dec 07 21:02:19.705795 yofc-release-set-r384-20261208 NetworkManager[319]: <info>  [1796677339.7057] ifupdown: management mode: unmanaged
+Dec 07 21:02:19.705837 yofc-release-set-r384-20261208 NetworkManager[319]: <info>  [1796677339.7058] ifupdown: interfaces file /etc/network/interfaces doesn't exist
+Dec 07 21:02:19.706147 yofc-release-set-r384-20261208 NetworkManager[319]: <info>  [1796677339.7061] dhcp: init: Using DHCP client 'internal'
+Dec 07 21:02:19.706231 yofc-release-set-r384-20261208 NetworkManager[319]: <info>  [1796677339.7062] manager: (lo): new Loopback device (/org/freedesktop/NetworkManager/Devices/1)
+Dec 07 21:02:19.706708 yofc-release-set-r384-20261208 NetworkManager[319]: <info>  [1796677339.7067] device (lo): state change: unmanaged -> unavailable (reason 'connection-assumed', managed-type: 'external')
+Dec 07 21:02:19.706844 yofc-release-set-r384-20261208 NetworkManager[319]: <info>  [1796677339.7068] device (lo): state change: unavailable -> disconnected (reason 'connection-assumed', managed-type: 'external')
+Dec 07 21:02:19.707036 yofc-release-set-r384-20261208 NetworkManager[319]: <info>  [1796677339.7070] device (lo): Activation: starting connection 'lo' (de236dfc-f60c-44e2-8e13-e7325fb53a64)
+Dec 07 21:02:19.707131 yofc-release-set-r384-20261208 NetworkManager[319]: <info>  [1796677339.7071] failed to open /run/network/ifstate
+Dec 07 21:02:19.707439 yofc-release-set-r384-20261208 NetworkManager[319]: <info>  [1796677339.7074] bus-manager: acquired D-Bus service "org.freedesktop.NetworkManager"
+Dec 07 21:02:19.707897 yofc-release-set-r384-20261208 NetworkManager[319]: <info>  [1796677339.7078] device (lo): state change: disconnected -> prepare (reason 'none', managed-type: 'external')
+Dec 07 21:02:19.707973 yofc-release-set-r384-20261208 NetworkManager[319]: <info>  [1796677339.7079] device (lo): state change: prepare -> config (reason 'none', managed-type: 'external')
+Dec 07 21:02:19.708043 yofc-release-set-r384-20261208 NetworkManager[319]: <info>  [1796677339.7080] device (lo): state change: config -> ip-config (reason 'none', managed-type: 'external')
+Dec 07 21:02:19.708088 yofc-release-set-r384-20261208 NetworkManager[319]: <info>  [1796677339.7080] device (lo): state change: ip-config -> ip-check (reason 'none', managed-type: 'external')
+Dec 07 21:02:19.708912 yofc-release-set-r384-20261208 NetworkManager[319]: <info>  [1796677339.7089] modem-manager: oFono is not available
+Dec 07 21:02:19.714029 yofc-release-set-r384-20261208 dbus-daemon[84]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 07 21:02:19.716141 yofc-release-set-r384-20261208 NetworkManager[319]: <info>  [1796677339.7161] device (lo): state change: ip-check -> secondaries (reason 'none', managed-type: 'external')
+Dec 07 21:02:19.716501 yofc-release-set-r384-20261208 NetworkManager[319]: <info>  [1796677339.7164] device (lo): state change: secondaries -> activated (reason 'none', managed-type: 'external')
+Dec 07 21:02:19.717260 yofc-release-set-r384-20261208 NetworkManager[319]: <info>  [1796677339.7172] device (lo): Activation: successful, device activated.
+Dec 07 21:02:19.717392 yofc-release-set-r384-20261208 NetworkManager[319]: <info>  [1796677339.7173] manager: startup complete
+Dec 07 21:02:19.722224 yofc-release-set-r384-20261208 named[333]: starting BIND 9.20.30-1~deb13u1-Debian (Stable Release) <id:>
+Dec 07 21:02:19.722406 yofc-release-set-r384-20261208 named[333]: running on Linux aarch64 7.2.12-orbstack-00394-gbecdd6130068 #1 SMP PREEMPT Thu Oct 22 22:17:17 UTC 2026 (Debian GNU/Linux 13 (trixie))
+Dec 07 21:02:19.722412 yofc-release-set-r384-20261208 named[333]: built with  '--build=aarch64-linux-gnu' '--prefix=/usr' '--includedir=${prefix}/include' '--mandir=${prefix}/share/man' '--infodir=${prefix}/share/info' '--sysconfdir=/etc' '--localstatedir=/var' '--disable-option-checking' '--disable-silent-rules' '--libdir=${prefix}/lib/aarch64-linux-gnu' '--runstatedir=/run' '--disable-maintainer-mode' '--disable-dependency-tracking' '--libdir=/usr/lib/aarch64-linux-gnu' '--sysconfdir=/etc/bind' '--with-python=python3' '--localstatedir=/' '--enable-threads' '--enable-largefile' '--with-libtool' '--enable-shared' '--disable-static' '--with-gost=no' '--with-openssl=/usr' '--with-gssapi=yes' '--with-libidn2' '--with-json-c' '--with-lmdb=/usr' '--with-gnu-ld' '--with-maxminddb' '--with-atf=no' '--enable-ipv6' '--enable-rrl' '--enable-filter-aaaa' '--disable-native-pkcs11' '--enable-dnstap' 'build_alias=aarch64-linux-gnu' 'CFLAGS=-g -O2 -Werror=implicit-function-declaration -ffile-prefix-map=/build/reproducible-path/bind9-9.20.30=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -mbranch-protection=standard -fno-strict-aliasing -fno-delete-null-pointer-checks -DNO_VERSION_DATE -DDIG_SIGCHASE' 'LDFLAGS=-Wl,-z,relro -Wl,-z,now' 'CPPFLAGS=-Wdate-time -D_FORTIFY_SOURCE=2'
+Dec 07 21:02:19.722413 yofc-release-set-r384-20261208 named[333]: running as: named -f -u bind
+Dec 07 21:02:19.722414 yofc-release-set-r384-20261208 named[333]: compiled by GCC 14.2.0
+Dec 07 21:02:19.722415 yofc-release-set-r384-20261208 named[333]: compiled with OpenSSL version: OpenSSL 3.5.7 9 Jun 2026
+Dec 07 21:02:19.722417 yofc-release-set-r384-20261208 named[333]: linked to OpenSSL version: OpenSSL 3.5.9 29 Sep 2026
+Dec 07 21:02:19.722418 yofc-release-set-r384-20261208 named[333]: compiled with libuv version: 1.50.0
+Dec 07 21:02:19.722420 yofc-release-set-r384-20261208 named[333]: linked to libuv version: 1.50.0
+Dec 07 21:02:19.722421 yofc-release-set-r384-20261208 named[333]: compiled with liburcu version: 0.15.2
+Dec 07 21:02:19.722422 yofc-release-set-r384-20261208 named[333]: compiled with jemalloc version: 5.3.0
+Dec 07 21:02:19.722423 yofc-release-set-r384-20261208 named[333]: compiled with libnghttp2 version: 1.64.0
+Dec 07 21:02:19.722430 yofc-release-set-r384-20261208 named[333]: linked to libnghttp2 version: 1.64.0
+Dec 07 21:02:19.722431 yofc-release-set-r384-20261208 named[333]: compiled with libxml2 version: 2.9.14
+Dec 07 21:02:19.722435 yofc-release-set-r384-20261208 named[333]: linked to libxml2 version: 20914
+Dec 07 21:02:19.722436 yofc-release-set-r384-20261208 named[333]: compiled with json-c version: 0.18
+Dec 07 21:02:19.722437 yofc-release-set-r384-20261208 named[333]: linked to json-c version: 0.18
+Dec 07 21:02:19.722438 yofc-release-set-r384-20261208 named[333]: compiled with zlib version: 1.3.1
+Dec 07 21:02:19.722442 yofc-release-set-r384-20261208 named[333]: linked to zlib version: 1.3.1
+Dec 07 21:02:19.722443 yofc-release-set-r384-20261208 named[333]: linked to maxminddb version: 1.12.2
+Dec 07 21:02:19.722444 yofc-release-set-r384-20261208 named[333]: compiled with protobuf-c version: 1.5.1
+Dec 07 21:02:19.722445 yofc-release-set-r384-20261208 named[333]: linked to protobuf-c version: 1.5.1
+Dec 07 21:02:19.722446 yofc-release-set-r384-20261208 named[333]: ----------------------------------------------------
+Dec 07 21:02:19.722447 yofc-release-set-r384-20261208 named[333]: BIND 9 is maintained by Internet Systems Consortium,
+Dec 07 21:02:19.722448 yofc-release-set-r384-20261208 named[333]: Inc. (ISC), a non-profit 501(c)(3) public-benefit
+Dec 07 21:02:19.722448 yofc-release-set-r384-20261208 named[333]: corporation.  Support and training for BIND 9 are
+Dec 07 21:02:19.722449 yofc-release-set-r384-20261208 named[333]: available at https://www.isc.org/support
+Dec 07 21:02:19.722450 yofc-release-set-r384-20261208 named[333]: ----------------------------------------------------
+Dec 07 21:02:19.722451 yofc-release-set-r384-20261208 named[333]: adjusted limit on open files from 1024 to 1048576
+Dec 07 21:02:19.722453 yofc-release-set-r384-20261208 named[333]: found 12 CPUs, using 12 worker threads
+Dec 07 21:02:19.723426 yofc-release-set-r384-20261208 named[333]: DNSSEC algorithms: RSASHA1 NSEC3RSASHA1 RSASHA256 RSASHA512 ECDSAP256SHA256 ECDSAP384SHA384 ED25519 ED448
+Dec 07 21:02:19.723428 yofc-release-set-r384-20261208 named[333]: DS algorithms: SHA-1 SHA-256 SHA-384
+Dec 07 21:02:19.723430 yofc-release-set-r384-20261208 named[333]: HMAC algorithms: HMAC-MD5 HMAC-SHA1 HMAC-SHA224 HMAC-SHA256 HMAC-SHA384 HMAC-SHA512
+Dec 07 21:02:19.723431 yofc-release-set-r384-20261208 named[333]: TKEY mode 2 support (Diffie-Hellman): no
+Dec 07 21:02:19.723432 yofc-release-set-r384-20261208 named[333]: TKEY mode 3 support (GSS-API): yes
+Dec 07 21:02:19.747350 yofc-release-set-r384-20261208 named[333]: the initial working directory is '/'
+Dec 07 21:02:19.747357 yofc-release-set-r384-20261208 named[333]: loading configuration from '/etc/bind/named.conf'
+Dec 07 21:02:19.747413 yofc-release-set-r384-20261208 named[333]: the working directory is now '/var/cache/bind'
+Dec 07 21:02:19.747488 yofc-release-set-r384-20261208 named[333]: looking for GeoIP2 databases in '/usr/share/GeoIP'
+Dec 07 21:02:19.747582 yofc-release-set-r384-20261208 named[333]: using default UDP/IPv4 port range: [32768, 60999]
+Dec 07 21:02:19.747643 yofc-release-set-r384-20261208 named[333]: using default UDP/IPv6 port range: [32768, 60999]
+Dec 07 21:02:19.748607 yofc-release-set-r384-20261208 named[333]: listening on IPv4 interface lo, 127.0.0.1#53
+Dec 07 21:02:19.749564 yofc-release-set-r384-20261208 named[333]: IPv6 socket API is incomplete; explicitly binding to each IPv6 address separately
+Dec 07 21:02:19.749618 yofc-release-set-r384-20261208 named[333]: listening on IPv6 interface lo, ::1#53
+Dec 07 21:02:19.751083 yofc-release-set-r384-20261208 named[333]: Disabling periodic interface re-scans timer
+Dec 07 21:02:19.751320 yofc-release-set-r384-20261208 named[333]: generating session key for dynamic DNS
+Dec 07 21:02:19.752096 yofc-release-set-r384-20261208 named[333]: none:98: 'max-cache-size 90%' - setting to 8097MB (out of 8997MB)
+Dec 07 21:02:19.752362 yofc-release-set-r384-20261208 named[333]: using built-in root key for view _default
+Dec 07 21:02:19.752454 yofc-release-set-r384-20261208 named[333]: set up managed keys zone for view _default, file 'managed-keys.bind'
+Dec 07 21:02:19.752490 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 10.IN-ADDR.ARPA
+Dec 07 21:02:19.752517 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 16.172.IN-ADDR.ARPA
+Dec 07 21:02:19.752531 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 17.172.IN-ADDR.ARPA
+Dec 07 21:02:19.752550 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 18.172.IN-ADDR.ARPA
+Dec 07 21:02:19.752565 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 19.172.IN-ADDR.ARPA
+Dec 07 21:02:19.752581 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 20.172.IN-ADDR.ARPA
+Dec 07 21:02:19.752597 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 21.172.IN-ADDR.ARPA
+Dec 07 21:02:19.752612 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 22.172.IN-ADDR.ARPA
+Dec 07 21:02:19.752628 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 23.172.IN-ADDR.ARPA
+Dec 07 21:02:19.752642 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 24.172.IN-ADDR.ARPA
+Dec 07 21:02:19.752655 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 25.172.IN-ADDR.ARPA
+Dec 07 21:02:19.752669 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 26.172.IN-ADDR.ARPA
+Dec 07 21:02:19.752678 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 27.172.IN-ADDR.ARPA
+Dec 07 21:02:19.752684 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 28.172.IN-ADDR.ARPA
+Dec 07 21:02:19.752687 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 29.172.IN-ADDR.ARPA
+Dec 07 21:02:19.752690 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 30.172.IN-ADDR.ARPA
+Dec 07 21:02:19.752693 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 31.172.IN-ADDR.ARPA
+Dec 07 21:02:19.752701 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 168.192.IN-ADDR.ARPA
+Dec 07 21:02:19.752704 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 64.100.IN-ADDR.ARPA
+Dec 07 21:02:19.752708 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 65.100.IN-ADDR.ARPA
+Dec 07 21:02:19.752712 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 66.100.IN-ADDR.ARPA
+Dec 07 21:02:19.752715 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 67.100.IN-ADDR.ARPA
+Dec 07 21:02:19.752719 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 68.100.IN-ADDR.ARPA
+Dec 07 21:02:19.752724 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 69.100.IN-ADDR.ARPA
+Dec 07 21:02:19.752727 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 70.100.IN-ADDR.ARPA
+Dec 07 21:02:19.752731 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 71.100.IN-ADDR.ARPA
+Dec 07 21:02:19.752734 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 72.100.IN-ADDR.ARPA
+Dec 07 21:02:19.752737 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 73.100.IN-ADDR.ARPA
+Dec 07 21:02:19.752742 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 74.100.IN-ADDR.ARPA
+Dec 07 21:02:19.752746 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 75.100.IN-ADDR.ARPA
+Dec 07 21:02:19.752749 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 76.100.IN-ADDR.ARPA
+Dec 07 21:02:19.752753 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 77.100.IN-ADDR.ARPA
+Dec 07 21:02:19.752873 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 78.100.IN-ADDR.ARPA
+Dec 07 21:02:19.752959 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 79.100.IN-ADDR.ARPA
+Dec 07 21:02:19.752976 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 80.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753005 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 81.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753046 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 82.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753050 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 83.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753053 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 84.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753057 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 85.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753060 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 86.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753064 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 87.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753068 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 88.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753072 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 89.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753076 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 90.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753079 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 91.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753083 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 92.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753086 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 93.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753090 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 94.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753094 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 95.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753098 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 96.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753101 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 97.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753105 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 98.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753108 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 99.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753111 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 100.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753115 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 101.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753117 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 102.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753120 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 103.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753123 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 104.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753127 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 105.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753132 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 106.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753138 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 107.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753142 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 108.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753145 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 109.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753148 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 110.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753151 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 111.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753156 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 112.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753159 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 113.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753164 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 114.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753167 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 115.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753170 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 116.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753173 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 117.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753176 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 118.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753179 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 119.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753183 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 120.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753186 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 121.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753191 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 122.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753194 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 123.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753197 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 124.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753201 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 125.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753204 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 126.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753207 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 127.100.IN-ADDR.ARPA
+Dec 07 21:02:19.753211 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 0.IN-ADDR.ARPA
+Dec 07 21:02:19.753214 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 127.IN-ADDR.ARPA
+Dec 07 21:02:19.753221 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 254.169.IN-ADDR.ARPA
+Dec 07 21:02:19.753225 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 2.0.192.IN-ADDR.ARPA
+Dec 07 21:02:19.753228 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 100.51.198.IN-ADDR.ARPA
+Dec 07 21:02:19.753231 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 113.0.203.IN-ADDR.ARPA
+Dec 07 21:02:19.753235 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 255.255.255.255.IN-ADDR.ARPA
+Dec 07 21:02:19.753240 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.IP6.ARPA
+Dec 07 21:02:19.753244 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.IP6.ARPA
+Dec 07 21:02:19.753247 yofc-release-set-r384-20261208 named[333]: automatic empty zone: D.F.IP6.ARPA
+Dec 07 21:02:19.753252 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 8.E.F.IP6.ARPA
+Dec 07 21:02:19.753256 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 9.E.F.IP6.ARPA
+Dec 07 21:02:19.753260 yofc-release-set-r384-20261208 named[333]: automatic empty zone: A.E.F.IP6.ARPA
+Dec 07 21:02:19.753263 yofc-release-set-r384-20261208 named[333]: automatic empty zone: B.E.F.IP6.ARPA
+Dec 07 21:02:19.753266 yofc-release-set-r384-20261208 named[333]: automatic empty zone: 8.B.D.0.1.0.0.2.IP6.ARPA
+Dec 07 21:02:19.753273 yofc-release-set-r384-20261208 named[333]: automatic empty zone: EMPTY.AS112.ARPA
+Dec 07 21:02:19.753276 yofc-release-set-r384-20261208 named[333]: automatic empty zone: HOME.ARPA
+Dec 07 21:02:19.753279 yofc-release-set-r384-20261208 named[333]: automatic empty zone: RESOLVER.ARPA
+Dec 07 21:02:19.754392 yofc-release-set-r384-20261208 named[333]: configuring command channel from '/etc/bind/rndc.key'
+Dec 07 21:02:19.754521 yofc-release-set-r384-20261208 named[333]: command channel listening on 127.0.0.1#953
+Dec 07 21:02:19.754550 yofc-release-set-r384-20261208 named[333]: configuring command channel from '/etc/bind/rndc.key'
+Dec 07 21:02:19.754596 yofc-release-set-r384-20261208 named[333]: command channel listening on ::1#953
+Dec 07 21:02:19.755189 yofc-release-set-r384-20261208 named[333]: managed-keys-zone: loaded serial 2
+Dec 07 21:02:19.756178 yofc-release-set-r384-20261208 named[333]: all zones loaded
+Dec 07 21:02:19.756396 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './DNSKEY/IN': 2001:500:12::d0d#53
+Dec 07 21:02:19.756434 yofc-release-set-r384-20261208 named[333]: FIPS mode is disabled
+Dec 07 21:02:19.756446 yofc-release-set-r384-20261208 named[333]: running
+Dec 07 21:02:19.756651 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './DNSKEY/IN': 2001:500:2::c#53
+Dec 07 21:02:19.756785 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './NS/IN': 2001:500:2::c#53
+Dec 07 21:02:19.756918 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './DNSKEY/IN': 2001:500:1::53#53
+Dec 07 21:02:19.756998 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './NS/IN': 2001:500:1::53#53
+Dec 07 21:02:19.757073 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './DNSKEY/IN': 2001:500:2f::f#53
+Dec 07 21:02:19.757148 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './NS/IN': 2001:500:2f::f#53
+Dec 07 21:02:19.757193 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './DNSKEY/IN': 2001:7fd::1#53
+Dec 07 21:02:19.758440 yofc-release-set-r384-20261208 systemd-helper[405]: dnsmasq: failed to create listening socket for port 53: Address already in use
+Dec 07 21:02:19.757223 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './NS/IN': 2001:7fd::1#53
+Dec 07 21:02:19.757253 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './DNSKEY/IN': 2001:503:ba3e::2:30#53
+Dec 07 21:02:19.757279 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './NS/IN': 2001:7fe::53#53
+Dec 07 21:02:19.757295 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './DNSKEY/IN': 2001:7fe::53#53
+Dec 07 21:02:19.757323 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './NS/IN': 2001:503:ba3e::2:30#53
+Dec 07 21:02:19.757354 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './DNSKEY/IN': 2001:500:9f::42#53
+Dec 07 21:02:19.757369 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './NS/IN': 2001:500:9f::42#53
+Dec 07 21:02:19.757386 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './DNSKEY/IN': 2001:dc3::35#53
+Dec 07 21:02:19.757412 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './NS/IN': 2001:dc3::35#53
+Dec 07 21:02:19.757438 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './DNSKEY/IN': 2001:500:2d::d#53
+Dec 07 21:02:19.757454 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './NS/IN': 2001:500:2d::d#53
+Dec 07 21:02:19.757467 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './DNSKEY/IN': 2801:1b8:10::b#53
+Dec 07 21:02:19.757492 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './NS/IN': 2801:1b8:10::b#53
+Dec 07 21:02:19.757519 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './DNSKEY/IN': 2001:503:c27::2:30#53
+Dec 07 21:02:19.757534 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './NS/IN': 2001:503:c27::2:30#53
+Dec 07 21:02:19.757564 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './DNSKEY/IN': 2001:500:a8::e#53
+Dec 07 21:02:19.757604 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './NS/IN': 2001:500:a8::e#53
+Dec 07 21:02:19.757620 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './DNSKEY/IN': 192.58.128.30#53
+Dec 07 21:02:19.757634 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './NS/IN': 192.58.128.30#53
+Dec 07 21:02:19.757671 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './DNSKEY/IN': 199.7.91.13#53
+Dec 07 21:02:19.757686 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './NS/IN': 199.7.91.13#53
+Dec 07 21:02:19.757699 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './DNSKEY/IN': 170.247.170.2#53
+Dec 07 21:02:19.757726 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './NS/IN': 170.247.170.2#53
+Dec 07 21:02:19.757742 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './DNSKEY/IN': 192.33.4.12#53
+Dec 07 21:02:19.757756 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './NS/IN': 192.33.4.12#53
+Dec 07 21:02:19.757788 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './DNSKEY/IN': 198.41.0.4#53
+Dec 07 21:02:19.757814 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './NS/IN': 198.41.0.4#53
+Dec 07 21:02:19.757828 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './DNSKEY/IN': 192.112.36.4#53
+Dec 07 21:02:19.757841 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './NS/IN': 192.112.36.4#53
+Dec 07 21:02:19.757865 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './DNSKEY/IN': 192.5.5.241#53
+Dec 07 21:02:19.757879 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './NS/IN': 192.5.5.241#53
+Dec 07 21:02:19.757911 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './DNSKEY/IN': 193.0.14.129#53
+Dec 07 21:02:19.757923 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './NS/IN': 198.97.190.53#53
+Dec 07 21:02:19.757947 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './DNSKEY/IN': 198.97.190.53#53
+Dec 07 21:02:19.757992 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './NS/IN': 193.0.14.129#53
+Dec 07 21:02:19.758008 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './DNSKEY/IN': 199.7.83.42#53
+Dec 07 21:02:19.758031 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './NS/IN': 202.12.27.33#53
+Dec 07 21:02:19.758046 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './DNSKEY/IN': 202.12.27.33#53
+Dec 07 21:02:19.758059 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './NS/IN': 199.7.83.42#53
+Dec 07 21:02:19.758088 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './DNSKEY/IN': 192.203.230.10#53
+Dec 07 21:02:19.758112 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './NS/IN': 192.203.230.10#53
+Dec 07 21:02:19.758141 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './DNSKEY/IN': 192.36.148.17#53
+Dec 07 21:02:19.758245 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './NS/IN': 192.36.148.17#53
+Dec 07 21:02:19.758278 yofc-release-set-r384-20261208 named[333]: managed-keys-zone: Unable to fetch DNSKEY set '.': failure
+Dec 07 21:02:19.758401 yofc-release-set-r384-20261208 dnsmasq[405]: failed to create listening socket for port 53: Address already in use
+Dec 07 21:02:19.758403 yofc-release-set-r384-20261208 dnsmasq[405]: FAILED to start up
+Dec 07 21:02:19.759574 yofc-release-set-r384-20261208 sshd[401]: Server listening on 0.0.0.0 port 22.
+Dec 07 21:02:19.759598 yofc-release-set-r384-20261208 sshd[401]: Server listening on :: port 22.
+Dec 07 21:02:19.762639 yofc-release-set-r384-20261208 named[333]: network unreachable resolving './NS/IN': 2001:500:12::d0d#53
+Dec 07 21:02:19.762803 yofc-release-set-r384-20261208 named[333]: resolver priming query complete: failure
+Dec 07 21:02:20.080727 yofc-release-set-r384-20261208 python3[430]: Kura su PAM policy check-installed accepted.
+Dec 07 21:02:20.618299 yofc-release-set-r384-20261208 sh[508]: [gen_config_ini] duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+Dec 07 21:02:20.958389 yofc-release-set-r384-20261208 yofc-management-agent[834]: 2026-12-07T21:02:20.958312Z  INFO yofc_management_agent: agent local control ready socket=/run/kura-management-agent-runtime/control.sock
+Dec 07 21:02:35.636262 yofc-release-set-r384-20261208 named[333]: received control channel command 'stop'
+Dec 07 21:02:35.636723 yofc-release-set-r384-20261208 named[333]: no longer listening on 127.0.0.1#53

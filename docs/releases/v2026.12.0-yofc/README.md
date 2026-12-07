@@ -6,15 +6,15 @@
 
 | 仓库 | 远端 | 标签指向 | 发行包 / 镜像 | SHA-256 |
 | --- | --- | --- | --- | --- |
-| kura（Core） | `heyoulin` | `9b62139d88`（2026-12-07 移动，原 `a04b2f533a`，见下节） | `kura_6.0.0+api2~git20261207045339.9b62139-1_arm64.deb` | `afbe0446562a398f52bc28ca8955083a9123655ae8949a3122d8de052248e6d2` |
-| kura-networking | `heyoulin` | `729c66146d` | `networking-r297.deb`（arm64） | `ba1e18b5dd10c285d8e8c91ef7ae38e5a8ef573be08960342af787b862ff36d3` |
+| kura（Core） | `heyoulin` | `1a23894fa9`（2026-12-08 再移动，原 `9b62139d88`、最初 `a04b2f533a`，见下两节） | `kura_6.0.0+api2~git20261207121054.1a23894-1_arm64.deb` | `fcf4e2fc96c678d4d614e87bd3e4f63e06d2bd450ce34a0df1aac02bf0417535` |
+| kura-networking | `heyoulin` | `5f8d68f861`（2026-12-08 移动，原 `729c66146d`） | `networking-r380.deb`（all） | `b0dbb2d85ae2f36739ca0f393c5eb92d7c61a1e2137ef6d49cf4bb28bede31b3` |
 | kura-management-agent | `heyoulin` | `017f79922f` | `kura-management-agent_0.1.0~r289.017f799-1_arm64.deb` | `8810f8721669bab6e3703280d4a7ddc199a170aedaa3de8457d558ecde46350a` |
 | kura-management-ui（GWT） | `heyoulin` | `e03c807426` | `kura-management-ui_3.0.0+api2~git20261203075433.e03c807-1_all.deb` | `6ee7203d6325328878b66aca2c2f064b127d4467dc7f54e381695062a2b54176` |
 | kura-deployment | `heyoulin` | `a893fa5dfc` | `deployment-successor.deb`（arm64） | `38a8dc7f073f29a845ce2647e25804be38d9a19feb6ccaf9c671be44a6171ff9` |
 | kura-wires | `heyoulin` | `36b6aff110` | `kura-wires_3.0.0+api2~git20261202191014.36b6aff-1_all.deb` | `55bf27ddc9e02ab323266b13783078ec10b0ff8d5093f7e8216ee232e8c6b706` |
 | kura-management-console | `origin` | `fd1f9063b5` | 中心镜像 `sha256:1263304717f839d1c402990bc950ca9774fa90820117e81c587b1c3456ca1c1e` | 见镜像 ID |
 
-两处标签不在仓库当前 HEAD，均为有意：
+其余五个标签不在仓库当前 HEAD，均为有意（Core、Networking 的标签自 12-08 起就在各自仓库的 HEAD 上）：
 
 - **agent** 打在 R300 实装的 `017f79922f`。其后 `757e1205518`（removal allowance 识别两种 Networking drop-in 摘要）是发布后修复，尚未构建发行包，不属于本版。
 - **console** 打在与运行镜像配对的 `fd1f9063b5`。其后 110 个提交只改 `docs/` 与 `packaging/`（宿主侧安装器，不在 `docker/Dockerfile` 的 COPY 内），镜像构建输入（`frontend/react`、`crates`、`migrations`、`Cargo.*`、`docs/openapi-v1.json`、`docker/`）0 文件变化；2026-12-07 另有一个提交在 `crates/console/tests/` 新增一条 `#[ignore]` 的契约测试（不参与镜像二进制的构建，[R378](../../checkpoints/20261201/protocol-mismatch-r378/README.md)）（[核对](../../checkpoints/20261201/release-tag-r300/evidence/console-image-inputs-check.txt)）。
@@ -30,8 +30,18 @@
 
 本版“按现状发布、写明即可”的行为集中在 [运维说明](operations-notes-zh.md)。
 
+## 2026-12-08 更正：Core 与 Networking 的标签再移动
+
+用户 2026-12-08 决定：R379、R380 两项修复随本标签发行——**移动标签**（只推送到 fork `heyoulin`，上游 `origin` 没有这个标签）。其余五个组件的标签与制品不变。
+
+- **kura**：`v2026.12.0-yofc` 从 `9b62139d88` 移到 `1a23894fa9`，新标签对象 `2710be499b87b54dc5892c17261271311cbc9107`。多出来的提交 `1a23894fa9`：没有定义的 pid 的更新在派发前被拒（REST 404、整批不落）；写入方在服务锁之外等自配置组件报出提交的键，最多两秒（[R379](../../checkpoints/20261201/write-path-r379/README.md)）。发行包换成 `kura_6.0.0+api2~git20261207121054.1a23894-1_arm64.deb`（SHA-256 `fcf4e2fc…`），用与 R291 相同的三个 Maven 步骤与缓存链构建。与 12-07 的包逐文件对照：659 个文件清单相同、612 个逐字节相同；45 个 jar 里 42 个只差 `MANIFEST.MF` 的构建时间戳，只有配置 bundle（含 key-recovery 里的那份）的 `ConfigurationServiceImpl` 与 REST 配置入口的 `ConfigurationRestService` 不同，另有随包摘要两份。[对照](../../checkpoints/20261201/release-tag-move-r385/evidence/core-deb-compare.txt)
+- **kura-networking**：从 `729c66146d` 移到 `5f8d68f861`，新标签对象 `9744f7f0710ffb2952cf7a2d57ce3d01ba1c19ed`。多出来的提交：`3b05b49` 放行“无地址地址族”的 `-1` 前缀（[R336](../../checkpoints/20261201/rest-roundtrip-r336/README.md)）；`41e6397` 读不出的防火墙规则属性保留生效规则（[R344](../../checkpoints/20261201/firewall-selfguard-r344/README.md)）；`5f8d68f` 及其前的两个更正提交：启动恢复被拒的那次启动落到封闭规则，Root 的 `--disposition status|abandon-restore|complete-restore` 处置未决恢复（[R380](../../checkpoints/20261201/firewall-disposition-r380/README.md)）。发行包换成 `networking-r380.deb`（SHA-256 `b0dbb2d8…`，正式测试 2,299 项 0 失败）。与 12-05 的包逐文件对照：52 个文件清单相同、31 个逐字节相同；10 个 jar 里 8 个只差构建时间戳，网络配置 REST 与防火墙配置两个 bundle 各有一个 class 不同；启动器 `bin/firewall` 与 `kura_firewall_boot.py` 是 R380 的改动，另有 9 份随包摘要。[对照](../../checkpoints/20261201/release-tag-move-r385/evidence/networking-deb-compare.txt)
+- **本组制品上的实证**：[R384](../../checkpoints/20261201/release-set-r384/README.md) 以这两个新包加其余四包做全新首装与冷启——两次读数 PASS、防火墙都发布（5 项完成、0 失败、规则 361 行），没有定义的更新 404 且整批不落，PUT 之后 0.027 秒的第一次 GET 已含新规则，处置入口应答。下文 R300 的四网关终验是在 `a04b2f5` 上做的，**没有在这组制品上重跑四网关**。
+- 逐仓元数据与两次原标签的记录见 `manifest.json` 的 `amendments`。
+
 ## 验收
 
+- **R384**（2026-12-08，现标签的 Core 与 Networking）：发行集六包全新首装、冷启，读数 PASS，防火墙发布；见上节。
 - **R300**（`.management-restart-20261201/four-gateway-r300/root-run2`）：`00-run-all.sh` 12 步 12 OK；4/4 网关 `online=True` 且 `kuraAvailable=True`；日志扫描 0 条错误类命中；四份安装回执与六组件摘要、中心镜像与源码配对、四个独立 CSR/证书/绑定回执逐项核对。环境为 OrbStack Debian 13 ARM64 来宾 ×4（用户核定可接受；宿主路由覆盖 OrbStack 网段，GWT 登记经 `ssh <gw>@orb -L` 转发）。
 - **R294**：同组 Core/Agent/GWT/Deployment/Wires 与中心镜像在 Networking `9ef768b` 下的上一轮四机终验；R300 以含 R297 修复的 Networking `729c661` 复验。
 - **R293**：已提交树全盘冷读 190 个检查点目录（SHA256SUMS 全通过）与 86 个 `verify.py`（全通过）。

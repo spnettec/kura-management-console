@@ -22,15 +22,15 @@
       "remoteUrl": "https://github.com/spnettec/kura.git",
       "branch": "heyoulin-kura",
       "tag": "v2026.12.0-yofc",
-      "tagObject": "ce94e3dd706786d9863578f158d0d62d76e771a1",
-      "revision": "9b62139d88609a667d60f661d5be66bef8db03c2",
-      "repositoryHeadAtTagging": "9b62139d88609a667d60f661d5be66bef8db03c2",
+      "tagObject": "2710be499b87b54dc5892c17261271311cbc9107",
+      "revision": "1a23894fa9157b809fbe60a3d2e139d47ef68e6d",
+      "repositoryHeadAtTagging": "1a23894fa9157b809fbe60a3d2e139d47ef68e6d",
       "deb": {
-        "file": "kura_6.0.0+api2~git20261207045339.9b62139-1_arm64.deb",
-        "sha256": "afbe0446562a398f52bc28ca8955083a9123655ae8949a3122d8de052248e6d2",
+        "file": "kura_6.0.0+api2~git20261207121054.1a23894-1_arm64.deb",
+        "sha256": "fcf4e2fc96c678d4d614e87bd3e4f63e06d2bd450ce34a0df1aac02bf0417535",
         "arch": "arm64",
-        "artifactSource": "/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/phantom-snapshot-r373/artifacts/kura_6.0.0+api2~git20261207045339.9b62139-1_arm64.deb",
-        "builtWith": "与 R291 发行包相同的三个 Maven 步骤与缓存链（R373）"
+        "artifactSource": "/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/undefined-pid-r379/artifacts/kura_6.0.0+api2~git20261207121054.1a23894-1_arm64.deb",
+        "builtWith": "与 R291 发行包相同的三个 Maven 步骤与缓存链（R379）"
       }
     },
     "agent": {
@@ -55,14 +55,15 @@
       "remoteUrl": "https://github.com/spnettec/kura-networking.git",
       "branch": "heyoulin-kura",
       "tag": "v2026.12.0-yofc",
-      "tagObject": "0b009e5b51f322ee1637654d897f5df064cee2e6",
-      "revision": "729c66146d911cda1d5c35573c3cdc13fa49c740",
-      "repositoryHeadAtTagging": "729c66146d911cda1d5c35573c3cdc13fa49c740",
+      "tagObject": "9744f7f0710ffb2952cf7a2d57ce3d01ba1c19ed",
+      "revision": "5f8d68f86163e27791d58cfd80fcd79e92f9502d",
+      "repositoryHeadAtTagging": "5f8d68f86163e27791d58cfd80fcd79e92f9502d",
       "deb": {
-        "file": "networking-r297.deb",
-        "sha256": "ba1e18b5dd10c285d8e8c91ef7ae38e5a8ef573be08960342af787b862ff36d3",
+        "file": "networking-r380.deb",
+        "sha256": "b0dbb2d85ae2f36739ca0f393c5eb92d7c61a1e2137ef6d49cf4bb28bede31b3",
         "arch": "all",
-        "artifactSource": "/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-owned-services-r297/artifacts/networking-r297.deb"
+        "artifactSource": "/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/firewall-disposition-r380/artifacts/networking-r380.deb",
+        "builtWith": "与 R297 发行包相同的配方与缓存链，正式测试 2,299 项 0 失败（R380）"
       }
     },
     "gwt": {
@@ -182,9 +183,10 @@
   "notes": [
     "发行包未复制入库；以本清单的 SHA-256 在工作区现场冷读（artifactSource）",
     "pki、中心凭据与 GWT 管理员口令为私密原件，只留在 E2E_ROOT，不入库",
-    "2026-12-07：Core 的标签从 a04b2f533a 移到 9b62139d88（用户决定），发行包随之为 kura_6.0.0+api2~git20261207045339.9b62139-1_arm64.deb；其余六个组件的标签与制品不变，见 amendments。"
+    "2026-12-07：Core 的标签从 a04b2f533a 移到 9b62139d88（用户决定），发行包随之为 kura_6.0.0+api2~git20261207045339.9b62139-1_arm64.deb；其余六个组件的标签与制品不变，见 amendments。",
+    "2026-12-08：Core 的标签从 9b62139d88 移到 1a23894fa9、Networking 的标签从 729c66146d 移到 5f8d68f86（用户决定），发行包随之为 kura_6.0.0+api2~git20261207121054.1a23894-1_arm64.deb 与 networking-r380.deb；其余五个组件的标签与制品不变，见 amendments。"
   ],
-  "lastAmended": "2026-12-07",
+  "lastAmended": "2026-12-08",
   "amendments": [
     {
       "date": "2026-12-07",
@@ -208,6 +210,55 @@
         "9b62139d88 Drop the three factory configurations of components this branch does not ship（R366 留下的决定，用户选删除；R373 出包并在发行集全新首装复验）"
       ],
       "debComparison": "docs/checkpoints/20261201/phantom-snapshot-r373/deb-build/evidence/deb-compare.txt：与原发行包 659 个文件清单相同，610 个逐字节相同；45 个 jar 里 43 个只差 MANIFEST.MF 的构建时间戳，只有 org.eclipse.kura.core.configuration 的三个 tracker class 不同"
+    },
+    {
+      "date": "2026-12-08",
+      "repository": "kura",
+      "kind": "tag-moved",
+      "decision": "用户 2026-12-08 决定：R379 的配置写路径修复随本标签发行——移动标签",
+      "tag": "v2026.12.0-yofc",
+      "previous": {
+        "tagObject": "ce94e3dd706786d9863578f158d0d62d76e771a1",
+        "revision": "9b62139d88609a667d60f661d5be66bef8db03c2",
+        "repositoryHeadAtTagging": "9b62139d88609a667d60f661d5be66bef8db03c2",
+        "deb": {
+          "file": "kura_6.0.0+api2~git20261207045339.9b62139-1_arm64.deb",
+          "sha256": "afbe0446562a398f52bc28ca8955083a9123655ae8949a3122d8de052248e6d2",
+          "arch": "arm64",
+          "artifactSource": "/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/phantom-snapshot-r373/artifacts/kura_6.0.0+api2~git20261207045339.9b62139-1_arm64.deb",
+          "builtWith": "与 R291 发行包相同的三个 Maven 步骤与缓存链（R373）"
+        }
+      },
+      "reason": [
+        "1a23894fa9 Refuse an update for a pid without a definition; wait for a self-configuring component to take its update（#4 的两条决定，R379；发行集上原位换 Core 实证）"
+      ],
+      "debComparison": "docs/checkpoints/20261201/release-tag-move-r385/evidence/core-deb-compare.txt：与 12-07 的发行包 659 个文件清单相同，612 个逐字节相同；45 个 jar 里 42 个只差 MANIFEST.MF 的构建时间戳，只有配置 bundle（含 key-recovery 里的那份）的 ConfigurationServiceImpl 与 REST 配置入口的 ConfigurationRestService 不同，另有随包摘要两份",
+      "verification": "R384：Core 1a23894 + Networking 5f8d68f 的发行集全新首装、冷启读数 PASS，防火墙发布；没有定义的更新 404、读回窗口 +0.027 秒（docs/checkpoints/20261201/release-set-r384/README.md）"
+    },
+    {
+      "date": "2026-12-08",
+      "repository": "kura-networking",
+      "kind": "tag-moved",
+      "decision": "用户 2026-12-08 决定：R380 的封闭规则与处置命令随本标签发行——移动标签",
+      "tag": "v2026.12.0-yofc",
+      "previous": {
+        "tagObject": "0b009e5b51f322ee1637654d897f5df064cee2e6",
+        "revision": "729c66146d911cda1d5c35573c3cdc13fa49c740",
+        "repositoryHeadAtTagging": "729c66146d911cda1d5c35573c3cdc13fa49c740",
+        "deb": {
+          "file": "networking-r297.deb",
+          "sha256": "ba1e18b5dd10c285d8e8c91ef7ae38e5a8ef573be08960342af787b862ff36d3",
+          "arch": "all",
+          "artifactSource": "/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-owned-services-r297/artifacts/networking-r297.deb"
+        }
+      },
+      "reason": [
+        "3b05b49 Accept the unset prefix of an address family without an address（R336）",
+        "41e6397 Keep the rules in effect for a firewall property the parser cannot read（R344）",
+        "5f8d68f 及其前的两个更正提交：a refused site restore leaves the gateway closed; Root dispositions for a pending restore（用户 12-07 的三项决定，R380）"
+      ],
+      "debComparison": "docs/checkpoints/20261201/release-tag-move-r385/evidence/networking-deb-compare.txt：与 12-05 的发行包 52 个文件清单相同，31 个逐字节相同；10 个 jar 里 8 个只差 MANIFEST.MF 的构建时间戳，网络配置 REST 与防火墙配置两个 bundle 各有一个 class 不同；启动器 bin/firewall 与 kura_firewall_boot.py 是 R380 的改动，另有 9 份随包摘要",
+      "verification": "R380（封闭规则与处置命令，发行集实证）与 R384（候选发行集全新首装与冷启）"
     }
   ]
 }

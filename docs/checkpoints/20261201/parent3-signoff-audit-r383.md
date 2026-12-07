@@ -13,7 +13,7 @@
 | launcher | 签名启动器与原号冷续配（[R46](core-tls-endpoint-identity-current.md)）；未配置包的推迟与门禁按当前 Main 启动实例核对 [R357](launcher-boot-scope-r357/README.md) | 通过 |
 | 六组件组合的首装、换版、移除、purge、重装、中断 | 首装 33/33（[R376 第 4 节](six-component-matrix-r376.md)）；换版 32/33（分支头后继包，[R381](six-matrix-r381-phase2b/README.md)）；purge/重装 83 个包步骤（[第三阶段](six-matrix-r376-phase3/README.md)）；中断/续配 112 个包步骤（[第四阶段](six-matrix-r381-phase4b/README.md)） | 通过；**只有 Agent 的组合无法升级，待你定**（见下） |
 | Main 的最小权限 | 每一轮的 `main.sh` 都在核对：Kura 以专用用户 `kurad` 运行、有效能力只有 `net_bind_service`（`CapEff 0000000000000400`）、bounding set 只有它、`NoNewPrivs 1`、写租约在 `/run/kura-key-service/writers/lease.lock`（如 [R380](firewall-disposition-r380/evidence/main-closed-a.log)）；Debian 与 Ubuntu 两平台的 Main 权限与写租约（[R343](boundary-gate-r343/README.md)、[R346](clock-broker-parallels-r346/README.md)） | **比冻结时更窄，请确认按现状签收**：冻结原文记的是 11 ambient / 13 bounding、NNP=0；本版是 1 个有效能力、NNP=1 |
-| 完整当前源码六组件发行、包配对 | 标签 `v2026.12.0-yofc` 与 [manifest](../../releases/v2026.12.0-yofc/manifest.json)（[R300](release-tag-r300/README.md)，12-07 移动一次，[R375](../20261116/OPEN-TASKS.md)）；每次安装日志里的 `PACKAGE-PAYLOAD` / `PACKAGE-SET` / `PACKAGE-PAIR` 回执（[R300](release-tag-r300/README.md)、[R380](firewall-disposition-r380/evidence/install.log)） | 通过；**R379、R380 的修复在标签之后，标签要不要移待你定** |
+| 完整当前源码六组件发行、包配对 | 标签 `v2026.12.0-yofc` 与 [manifest](../../releases/v2026.12.0-yofc/manifest.json)（[R300](release-tag-r300/README.md)；12-07 Core 移动一次，[R375](../20261116/OPEN-TASKS.md)；12-08 Core 与 Networking 再移动到 R379、R380 的提交，[R385](release-tag-move-r385/README.md)）；每次安装日志里的 `PACKAGE-PAYLOAD` / `PACKAGE-SET` / `PACKAGE-PAIR` 回执（[R300](release-tag-r300/README.md)、[R384](release-set-r384/evidence/install.log)） | 通过 |
 | 安装、升级、卸载 | 四网关首装与冷启（[R300](release-tag-r300/README.md)）；原位换版 [R302](../20261116/OPEN-TASKS.md)、[R354](component-upgrade-r354/README.md)、[R356](component-artemis-r356/README.md)、[R325](sibling-upgrade-r325/README.md)；Core 的 remove/purge/重装 [R360](core-purge-r360/README.md)、[R368](core-purge-interrupt-r368/README.md)；矩阵四个阶段（上两行） | 通过 |
 | 凭据连续性 | Core remove → 重装与 unpacked → 续配：加密钥与 HTTPS 证书不变、封存数据逐字节回填（[R361](core-restore-r361/README.md)、[R362](core-unpacked-r362/README.md)）；四网关四个独立 CSR/证书/绑定（[R300](release-tag-r300/README.md)） | 通过 |
 | 全平台门禁 | Debian 13 ARM64（OrbStack 来宾，四网关 4/4）；Ubuntu 26.04 ARM64（Parallels，Kura 独立安装、冷启、时钟 broker，不装 Agent） | **amd64 与物理硬件为外部延期**；Ubuntu 上没有带中心与 Agent 的完整四网关部署（按 R347 的建议以“Ubuntu 单机独立安装 + Debian 四网关”为跨平台回执，请你确认） |
@@ -22,7 +22,7 @@
 
 1. **只有 Agent 的组合无法升级**（没装 Kura 的网关，已初始化的 Agent 两条升级路径都被产品拒绝：[R377/R381](six-matrix-r381-phase2b/README.md)）。写进运维说明，还是改产品？这与“Agent 不依赖 Kura 是否先装后装”的边界不一致。
 2. **R238 的常驻缺口**（Agent 在 Networking 缺席的那次启动上拒绝原 peer）：按原记录保留，还是本版把拒绝改成有名目的原因？
-3. **标签要不要移**到 Core `1a23894` / Networking `5f8d68f`（R379、R380 随本版发行）。
+3. ~~标签要不要移到 Core `1a23894` / Networking `5f8d68f`~~——用户 12-08 决定移，已移（[R385](release-tag-move-r385/README.md)）。
 4. Main 的最小权限按“1 个能力、NNP=1”的更窄现状签收；跨平台回执按“Ubuntu 单机 + Debian 四网关”。
 
 ## 保留与不做
