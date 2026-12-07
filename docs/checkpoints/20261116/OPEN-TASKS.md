@@ -8,7 +8,8 @@
 
 - **第二阶段重跑**（[R381](../20261201/six-matrix-r381-phase2b/README.md)）：Core 用 R379 的包、Networking 用 R380 的包、Agent 用分支头 `23508ca` 的 R335 包、GWT/Deployment/Wires 用 R354 的包（分支头即标签提交）。33 个组合首装全过；含 Core 的 32 个换版退出 0，换版后与冷启后的读数全过，六个包的版本都是分支头。**只有 Agent 的组合 `A` 仍被拒绝**（与 R377 相同，待你定）。含 Networking 的 16 个组合：换版后规则都在（361 行、0 失败）；冷启里根设备号相同的 9 次全部发布，变了的 7 次全部落到 **R380 的封闭规则**（不再是内核默认 ACCEPT）——其中 1 次再冷启后配对并发布，6 次在三台并行的负载下 6 次内没回去，这 6 个“配对后发布”的证据由第四阶段补。
 - **第三阶段**（[原件](../20261201/six-matrix-r376-phase3/README.md)）：33 个组合 83 个包步骤，逐包 purge → 包缺席冷启 → 保留重装：purge 与重装各 83 次退出 0；包缺席时剩下的集合照常工作；装回后回到首装状态；最后一次冷启 97 次读数全 PASS。166 次读数里 158 次 PASS，其余 8 次是上面 R382 的已知缺口。
-- **如实登记**：第三阶段的驱动试跑了四轮才对（Agent 的保留移除要先停用单元和 socket、只有 Agent 的组合重装不能停 Kura、无 Core 的读数接受 Agent 处于 `activating`、宿主有负载时设备号回不去），原记录在证据的 `attempts-*`。第四阶段进行中：做法按包分（Core 与 Agent `dpkg --unpack`；addon 由临时单元占住 sibling 登记锁让 postinst 放弃），**中断与续配必须在设备号相同的两次启动之间做**（Core 的升级捕获也记着设备号：冒烟时 `dpkg --configure` 报 `Deployment history requires the original upgrade capture`），所以只能单并行。不改签收，完整 **8/12**。
+- **如实登记**：第三阶段的驱动试跑了四轮才对（Agent 的保留移除要先停用单元和 socket、只有 Agent 的组合重装不能停 Kura、无 Core 的读数接受 Agent 处于 `activating`、宿主有负载时设备号回不去），原记录在证据的 `attempts-*`。不改签收，完整 **8/12**。
+- **第四阶段进行中**（2026-12-08 00:05 起，单并行、脱离会话的驱动，结果追加在工作区 `six-matrix-r376/evidence/phase4b/results-interrupt.jsonl`，可续跑）：做法按包分——Core 与 Agent `dpkg --unpack` 停在 postinst 之前；addon 由临时单元占住 sibling 登记锁、postinst 等锁 30 秒后放弃（半配置态）。三条只有冒烟才看清的规则：**中断与续配必须在设备号相同的两次启动之间做**（Core 的升级捕获也记着设备号，冒烟时 `dpkg --configure` 报 `Deployment history requires the original upgrade capture`）；Core 解包后 addon 目录被收起，读数不能判为缺失；**Networking 半配置时 Kura 被启动器门禁拦住**（`Cannot start or replace Kura Main: install the paired typed Networking providers. Networking package is not in a settled state`），读数不走 REST、续配后恢复。`C`（Core 解包→冷启→续配）与 `CN`（再加 Networking 占锁中断→冷启→续配）两格冒烟已过。
 
 ## 2026-12-07 R380 配不上 Root 的那次启动落到封闭规则；R342 的处置命令通过实证；R374 在本版没有可用的处置
 
