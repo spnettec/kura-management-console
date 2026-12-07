@@ -1,0 +1,6 @@
+[c1-add] PUT firewall.open.ports add udp/5390 -> 200  (0.4 s); rows 2 -> 3
+[c1-add] kernel rules with dport 5390: 1 after 3 s -> APPLIED
+[c1-add] stored rows: 3; the row: 5390,udp,192.0.2.0/24,,,,,#
+    2026-12-07T22:19:02,750 [qtp210093512-195] INFO  o.e.k.c.c.ConfigurationServiceImpl - Merging configuration for pid: org.eclipse.kura.net.admin.FirewallConfigurationService
+    2026-12-07T22:19:02,757 [qtp210093512-195] INFO  o.e.k.c.c.ConfigurationServiceImpl - Updating Configuration of ConfigurableComponent org.eclipse.kura.net.admin.FirewallConfigurationService ... Done.
+RESULT c1-add APPLIED

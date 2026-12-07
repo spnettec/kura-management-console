@@ -1,0 +1,56 @@
++ set -euo pipefail
++ umask 077
++ b=.management-restart-20261201
++ r=.management-restart-20261201/kura-restart-r390b
++ d=(docker --context orbstack)
+++ cat .management-restart-20261201/kura-restart-r390b/evidence/id
++ id=33232ffb0dc261d4878d27680cfc94c07ce1f214d1a7308fce57577e2adb9628
++ g=("${d[@]}" exec -i "$id")
++ M=("${d[@]}" exec "$id" bash /srv/yofc-r390b/main.sh)
++ R=("${d[@]}" exec "$id" python3 /srv/yofc-r390b/read.py)
++ K=("${d[@]}" exec "$id" bash /srv/yofc-r390b/kura-id.sh)
++ putfw hog-remove 5450 remove
++ record putfw-hog-remove docker --context orbstack exec 33232ffb0dc261d4878d27680cfc94c07ce1f214d1a7308fce57577e2adb9628 python3 /srv/yofc-r390b/putfw.py hog-remove 5450 remove
++ .management-restart-20261201/kura-restart-r390b/control/record.sh putfw-hog-remove docker --context orbstack exec 33232ffb0dc261d4878d27680cfc94c07ce1f214d1a7308fce57577e2adb9628 python3 /srv/yofc-r390b/putfw.py hog-remove 5450 remove
++ record kura-id-hog-removed docker --context orbstack exec 33232ffb0dc261d4878d27680cfc94c07ce1f214d1a7308fce57577e2adb9628 bash /srv/yofc-r390b/kura-id.sh
++ .management-restart-20261201/kura-restart-r390b/control/record.sh kura-id-hog-removed docker --context orbstack exec 33232ffb0dc261d4878d27680cfc94c07ce1f214d1a7308fce57577e2adb9628 bash /srv/yofc-r390b/kura-id.sh
++ wait_kura
+++ seq 1 120
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 33232ffb0dc261d4878d27680cfc94c07ce1f214d1a7308fce57577e2adb9628 systemctl is-active --quiet kura
++ break
++ sleep 20
++ record read-after-hog docker --context orbstack exec 33232ffb0dc261d4878d27680cfc94c07ce1f214d1a7308fce57577e2adb9628 python3 /srv/yofc-r390b/read.py after-hog ACNGDW
++ .management-restart-20261201/kura-restart-r390b/control/record.sh read-after-hog docker --context orbstack exec 33232ffb0dc261d4878d27680cfc94c07ce1f214d1a7308fce57577e2adb9628 python3 /srv/yofc-r390b/read.py after-hog ACNGDW
++ record jvm-files docker --context orbstack exec -i 33232ffb0dc261d4878d27680cfc94c07ce1f214d1a7308fce57577e2adb9628 bash -c 'ls -la /opt/eclipse/kura/log/ 2>&1 | head -20; echo "--- heap dumps or JVM error files anywhere under /opt/eclipse/kura:"; find /opt/eclipse/kura -name "*.hprof" -o -name "kura-error.log" -o -name "hs_err_pid*" 2>/dev/null | head; echo "--- journal lines about the kura unit (this container life):"; journalctl --no-pager -o short-precise 2>/dev/null | grep -E "kura.service|kura\[|Watchdog|oom|Killed|Main process exited|Scheduled restart" | cut -c1-220 | tail -20'
++ .management-restart-20261201/kura-restart-r390b/control/record.sh jvm-files docker --context orbstack exec -i 33232ffb0dc261d4878d27680cfc94c07ce1f214d1a7308fce57577e2adb9628 bash -c 'ls -la /opt/eclipse/kura/log/ 2>&1 | head -20; echo "--- heap dumps or JVM error files anywhere under /opt/eclipse/kura:"; find /opt/eclipse/kura -name "*.hprof" -o -name "kura-error.log" -o -name "hs_err_pid*" 2>/dev/null | head; echo "--- journal lines about the kura unit (this container life):"; journalctl --no-pager -o short-precise 2>/dev/null | grep -E "kura.service|kura\[|Watchdog|oom|Killed|Main process exited|Scheduled restart" | cut -c1-220 | tail -20'
++ docker --context orbstack exec -i 33232ffb0dc261d4878d27680cfc94c07ce1f214d1a7308fce57577e2adb9628 bash -c 'journalctl --no-pager -o short-precise > /srv/yofc-r390b/journal.txt; wc -l /srv/yofc-r390b/journal.txt'
++ tee .management-restart-20261201/kura-restart-r390b/evidence/journal-lines.txt
+1044 /srv/yofc-r390b/journal.txt
++ mkdir -p .management-restart-20261201/kura-restart-r390b/evidence/guest
++ docker --context orbstack cp 33232ffb0dc261d4878d27680cfc94c07ce1f214d1a7308fce57577e2adb9628:/var/log/kura.log .management-restart-20261201/kura-restart-r390b/evidence/kura.log
++ docker --context orbstack exec -i 33232ffb0dc261d4878d27680cfc94c07ce1f214d1a7308fce57577e2adb9628 tar -cf - --exclude=./packages '--exclude=./*.deb' '--exclude=*password*' '--exclude=https-*.pem' -C /srv/yofc-r390b .
++ tar -xf - -C .management-restart-20261201/kura-restart-r390b/evidence/guest
++ record park bash .management-restart-20261201/kura-restart-r390b/control/scene.sh park
++ .management-restart-20261201/kura-restart-r390b/control/record.sh park bash .management-restart-20261201/kura-restart-r390b/control/scene.sh park
++ record protected-after bash .management-restart-20261201/nm-handback-publication-r229/control/protected.sh
++ .management-restart-20261201/kura-restart-r390b/control/record.sh protected-after bash .management-restart-20261201/nm-handback-publication-r229/control/protected.sh
+++ docker --context orbstack inspect -f '{{.State.Status}} {{index .Config.Labels "org.yofc.kura.fixture"}} {{json .Mounts}}' 33232ffb0dc261d4878d27680cfc94c07ce1f214d1a7308fce57577e2adb9628
++ test 'exited r390b-kura-restart []' = 'exited r390b-kura-restart []'
++ docker --context orbstack rm 33232ffb0dc261d4878d27680cfc94c07ce1f214d1a7308fce57577e2adb9628
+33232ffb0dc261d4878d27680cfc94c07ce1f214d1a7308fce57577e2adb9628
++ echo 'removed container yofc-kura-restart-r390b-20261208 after the round; evidence archived'
++ orbctl list --running
++ diff .management-restart-20261201/kura-restart-r390b/evidence/before-orb -
++ echo 'orbstack VMs identical'
++ tee -a .management-restart-20261201/kura-restart-r390b/evidence/container-removed.log
+orbstack VMs identical
++ prlctl list -o uuid --no-header
++ diff .management-restart-20261201/kura-restart-r390b/evidence/before-parallels -
++ echo 'parallels VMs identical'
++ tee -a .management-restart-20261201/kura-restart-r390b/evidence/container-removed.log
+parallels VMs identical
++ df -k .
+++ date +%H:%M:%S
++ echo '=== r390b done 06:44:16'
+=== r390b done 06:44:16

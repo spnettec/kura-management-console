@@ -1,0 +1,33 @@
++ set -euo pipefail
++ umask 077
++ cd /Users/heyoulin/iot-kura-develop/git
++ b=.management-restart-20261201
++ r=.management-restart-20261201/kura-restart-r390
++ d=(docker --context orbstack)
++ record protected-before bash .management-restart-20261201/nm-handback-publication-r229/control/protected.sh
++ .management-restart-20261201/kura-restart-r390/control/record.sh protected-before bash .management-restart-20261201/nm-handback-publication-r229/control/protected.sh
++ df -k .
++ record create bash .management-restart-20261201/kura-restart-r390/control/scene.sh create
++ .management-restart-20261201/kura-restart-r390/control/record.sh create bash .management-restart-20261201/kura-restart-r390/control/scene.sh create
+++ cat .management-restart-20261201/kura-restart-r390/evidence/id
++ id=ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74
++ g=("${d[@]}" exec -i "$id")
++ record stage python3 .management-restart-20261201/kura-restart-r390/control/stage.py
++ .management-restart-20261201/kura-restart-r390/control/record.sh stage python3 .management-restart-20261201/kura-restart-r390/control/stage.py
++ for f in vm-install.sh main.sh read.py kura-id.sh putfw.py veth.sh
++ docker --context orbstack cp .management-restart-20261201/kura-restart-r390/control/vm-install.sh ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74:/srv/yofc-r390/vm-install.sh
++ for f in vm-install.sh main.sh read.py kura-id.sh putfw.py veth.sh
++ docker --context orbstack cp .management-restart-20261201/kura-restart-r390/control/main.sh ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74:/srv/yofc-r390/main.sh
++ for f in vm-install.sh main.sh read.py kura-id.sh putfw.py veth.sh
++ docker --context orbstack cp .management-restart-20261201/kura-restart-r390/control/read.py ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74:/srv/yofc-r390/read.py
++ for f in vm-install.sh main.sh read.py kura-id.sh putfw.py veth.sh
++ docker --context orbstack cp .management-restart-20261201/kura-restart-r390/control/kura-id.sh ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74:/srv/yofc-r390/kura-id.sh
++ for f in vm-install.sh main.sh read.py kura-id.sh putfw.py veth.sh
++ docker --context orbstack cp .management-restart-20261201/kura-restart-r390/control/putfw.py ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74:/srv/yofc-r390/putfw.py
++ for f in vm-install.sh main.sh read.py kura-id.sh putfw.py veth.sh
++ docker --context orbstack cp .management-restart-20261201/kura-restart-r390/control/veth.sh ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74:/srv/yofc-r390/veth.sh
++ record install docker --context orbstack exec -i ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash -s
++ .management-restart-20261201/kura-restart-r390/control/record.sh install docker --context orbstack exec -i ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash -s
++ record identity-anchor docker --context orbstack exec -i ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash -ec 'cd /srv/yofc-r390; test ! -e root; stat -c "%d:%i" /" > root; cat root'
++ .management-restart-20261201/kura-restart-r390/control/record.sh identity-anchor docker --context orbstack exec -i ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash -ec 'cd /srv/yofc-r390; test ! -e root; stat -c "%d:%i" /" > root; cat root'
+bash: -c: line 1: unexpected EOF while looking for matching `"'

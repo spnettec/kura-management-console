@@ -1,0 +1,1044 @@
+Dec 07 22:26:41.538669 yofc-kura-restart-r390bb-20261208 systemd-journald[38]: Journal started
+Dec 07 22:26:41.538692 yofc-kura-restart-r390bb-20261208 systemd-journald[38]: Runtime Journal (/run/log/journal/54be4df9e4a1b2d003ea18f68230166a) is 8M, max 449.8M, 441.8M free.
+Dec 07 22:26:41.543929 yofc-kura-restart-r390bb-20261208 systemd-journald[38]: Time spent on flushing to /var/log/journal/54be4df9e4a1b2d003ea18f68230166a is 360us for 2 entries.
+Dec 07 22:26:41.543929 yofc-kura-restart-r390bb-20261208 systemd-journald[38]: System Journal (/var/log/journal/54be4df9e4a1b2d003ea18f68230166a) is 8M, max 4G, 3.9G free.
+Dec 07 22:26:41.554241 yofc-kura-restart-r390bb-20261208 systemd-tmpfiles[59]: /usr/lib/tmpfiles.d/legacy.conf:14: Duplicate line for path "/run/lock", ignoring.
+Dec 07 22:26:41.598330 yofc-kura-restart-r390bb-20261208 cron[70]: (CRON) INFO (pidfile fd = 3)
+Dec 07 22:26:41.598529 yofc-kura-restart-r390bb-20261208 cron[70]: (CRON) INFO (Running @reboot jobs)
+Dec 07 22:26:41.607785 yofc-kura-restart-r390bb-20261208 setserial[74]: Loading the saved-state of the serial devices...
+Dec 07 22:26:41.644773 yofc-kura-restart-r390bb-20261208 NetworkManager[80]: <info>  [1796682401.6447] NetworkManager (version 1.52.1) is starting... (boot:0a772a86-c508-404d-8e6a-5f2abbf021ce)
+Dec 07 22:26:41.644781 yofc-kura-restart-r390bb-20261208 NetworkManager[80]: <info>  [1796682401.6447] Read config: /etc/NetworkManager/NetworkManager.conf
+Dec 07 22:26:41.646213 yofc-kura-restart-r390bb-20261208 NetworkManager[80]: <info>  [1796682401.6462] manager[0xaaaaff64c430]: monitoring kernel firmware directory '/lib/firmware'.
+Dec 07 22:26:41.646225 yofc-kura-restart-r390bb-20261208 NetworkManager[80]: <info>  [1796682401.6462] monitoring ifupdown state file '/run/network/ifstate'.
+Dec 07 22:26:41.646501 yofc-kura-restart-r390bb-20261208 dbus-daemon[71]: [system] Activating via systemd: service name='org.freedesktop.hostname1' unit='dbus-org.freedesktop.hostname1.service' requested by ':1.1' (uid=0 pid=80 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 22:26:41.647155 yofc-kura-restart-r390bb-20261208 polkitd[73]: Started polkitd version 126
+Dec 07 22:26:41.648541 yofc-kura-restart-r390bb-20261208 systemd-logind[76]: New seat seat0.
+Dec 07 22:26:41.648726 yofc-kura-restart-r390bb-20261208 polkitd[73]: Loading rules from directory /etc/polkit-1/rules.d
+Dec 07 22:26:41.648759 yofc-kura-restart-r390bb-20261208 polkitd[73]: Loading rules from directory /run/polkit-1/rules.d
+Dec 07 22:26:41.648773 yofc-kura-restart-r390bb-20261208 polkitd[73]: Error opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 22:26:41.648800 yofc-kura-restart-r390bb-20261208 polkitd[73]: Loading rules from directory /usr/local/share/polkit-1/rules.d
+Dec 07 22:26:41.648805 yofc-kura-restart-r390bb-20261208 polkitd[73]: Error opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 22:26:41.648816 yofc-kura-restart-r390bb-20261208 polkitd[73]: Loading rules from directory /usr/share/polkit-1/rules.d
+Dec 07 22:26:41.649194 yofc-kura-restart-r390bb-20261208 polkitd[73]: Finished loading, compiling and executing 3 rules
+Dec 07 22:26:41.649684 yofc-kura-restart-r390bb-20261208 polkitd[73]: Acquired the name org.freedesktop.PolicyKit1 on the system bus
+Dec 07 22:26:41.665305 yofc-kura-restart-r390bb-20261208 dbus-daemon[71]: [system] Successfully activated service 'org.freedesktop.hostname1'
+Dec 07 22:26:41.665828 yofc-kura-restart-r390bb-20261208 NetworkManager[80]: <info>  [1796682401.6658] hostname: hostname: using hostnamed
+Dec 07 22:26:41.665834 yofc-kura-restart-r390bb-20261208 NetworkManager[80]: <info>  [1796682401.6658] hostname: static hostname changed from (none) to "yofc-kura-restart-r390bb-20261208"
+Dec 07 22:26:41.665953 yofc-kura-restart-r390bb-20261208 NetworkManager[80]: <info>  [1796682401.6659] dns-mgr: init: dns=default,systemd-resolved rc-manager=symlink (auto)
+Dec 07 22:26:41.666904 yofc-kura-restart-r390bb-20261208 NetworkManager[80]: <info>  [1796682401.6669] Loaded device plugin: NMAtmManager (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-adsl.so)
+Dec 07 22:26:41.667791 yofc-kura-restart-r390bb-20261208 NetworkManager[80]: <info>  [1796682401.6677] Loaded device plugin: NMBluezManager (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-bluetooth.so)
+Dec 07 22:26:41.668176 yofc-kura-restart-r390bb-20261208 NetworkManager[80]: <info>  [1796682401.6681] Loaded device plugin: NMTeamFactory (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-team.so)
+Dec 07 22:26:41.668365 yofc-kura-restart-r390bb-20261208 NetworkManager[80]: <info>  [1796682401.6683] Loaded device plugin: NMWifiFactory (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-wifi.so)
+Dec 07 22:26:41.668437 yofc-kura-restart-r390bb-20261208 NetworkManager[80]: <info>  [1796682401.6684] Loaded device plugin: NMWwanFactory (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-wwan.so)
+Dec 07 22:26:41.668514 yofc-kura-restart-r390bb-20261208 NetworkManager[80]: <info>  [1796682401.6685] manager: rfkill: Wi-Fi enabled by radio killswitch; enabled by state file
+Dec 07 22:26:41.668525 yofc-kura-restart-r390bb-20261208 NetworkManager[80]: <info>  [1796682401.6685] manager: rfkill: WWAN enabled by radio killswitch; enabled by state file
+Dec 07 22:26:41.668533 yofc-kura-restart-r390bb-20261208 NetworkManager[80]: <info>  [1796682401.6685] manager: Networking is enabled by state file
+Dec 07 22:26:41.668636 yofc-kura-restart-r390bb-20261208 dbus-daemon[71]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.1' (uid=0 pid=80 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 22:26:41.668642 yofc-kura-restart-r390bb-20261208 NetworkManager[80]: <info>  [1796682401.6686] settings: Loaded settings plugin: ifupdown ("/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-settings-plugin-ifupdown.so")
+Dec 07 22:26:41.668647 yofc-kura-restart-r390bb-20261208 NetworkManager[80]: <info>  [1796682401.6686] settings: Loaded settings plugin: keyfile (internal)
+Dec 07 22:26:41.668651 yofc-kura-restart-r390bb-20261208 NetworkManager[80]: <info>  [1796682401.6686] ifupdown: management mode: unmanaged
+Dec 07 22:26:41.668662 yofc-kura-restart-r390bb-20261208 NetworkManager[80]: <info>  [1796682401.6686] ifupdown: interfaces file /etc/network/interfaces doesn't exist
+Dec 07 22:26:41.668967 yofc-kura-restart-r390bb-20261208 NetworkManager[80]: <info>  [1796682401.6689] dhcp: init: Using DHCP client 'internal'
+Dec 07 22:26:41.669025 yofc-kura-restart-r390bb-20261208 NetworkManager[80]: <info>  [1796682401.6690] manager: (lo): new Loopback device (/org/freedesktop/NetworkManager/Devices/1)
+Dec 07 22:26:41.669483 yofc-kura-restart-r390bb-20261208 NetworkManager[80]: <info>  [1796682401.6694] device (lo): state change: unmanaged -> unavailable (reason 'connection-assumed', managed-type: 'external')
+Dec 07 22:26:41.669585 yofc-kura-restart-r390bb-20261208 NetworkManager[80]: <info>  [1796682401.6695] device (lo): state change: unavailable -> disconnected (reason 'connection-assumed', managed-type: 'external')
+Dec 07 22:26:41.669737 yofc-kura-restart-r390bb-20261208 NetworkManager[80]: <info>  [1796682401.6697] device (lo): Activation: starting connection 'lo' (a2f86f92-4254-437e-b24b-a32a57f31f70)
+Dec 07 22:26:41.669819 yofc-kura-restart-r390bb-20261208 NetworkManager[80]: <info>  [1796682401.6698] failed to open /run/network/ifstate
+Dec 07 22:26:41.670135 yofc-kura-restart-r390bb-20261208 NetworkManager[80]: <info>  [1796682401.6701] bus-manager: acquired D-Bus service "org.freedesktop.NetworkManager"
+Dec 07 22:26:41.671064 yofc-kura-restart-r390bb-20261208 NetworkManager[80]: <info>  [1796682401.6710] device (lo): state change: disconnected -> prepare (reason 'none', managed-type: 'external')
+Dec 07 22:26:41.671261 yofc-kura-restart-r390bb-20261208 NetworkManager[80]: <info>  [1796682401.6712] device (lo): state change: prepare -> config (reason 'none', managed-type: 'external')
+Dec 07 22:26:41.671331 yofc-kura-restart-r390bb-20261208 NetworkManager[80]: <info>  [1796682401.6713] device (lo): state change: config -> ip-config (reason 'none', managed-type: 'external')
+Dec 07 22:26:41.671372 yofc-kura-restart-r390bb-20261208 NetworkManager[80]: <info>  [1796682401.6713] modem-manager: oFono is not available
+Dec 07 22:26:41.671401 yofc-kura-restart-r390bb-20261208 NetworkManager[80]: <info>  [1796682401.6714] device (lo): state change: ip-config -> ip-check (reason 'none', managed-type: 'external')
+Dec 07 22:26:41.676696 yofc-kura-restart-r390bb-20261208 dbus-daemon[71]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 07 22:26:41.678482 yofc-kura-restart-r390bb-20261208 NetworkManager[80]: <info>  [1796682401.6784] device (lo): state change: ip-check -> secondaries (reason 'none', managed-type: 'external')
+Dec 07 22:26:41.678566 yofc-kura-restart-r390bb-20261208 NetworkManager[80]: <info>  [1796682401.6785] device (lo): state change: secondaries -> activated (reason 'none', managed-type: 'external')
+Dec 07 22:26:41.679212 yofc-kura-restart-r390bb-20261208 NetworkManager[80]: <info>  [1796682401.6792] device (lo): Activation: successful, device activated.
+Dec 07 22:26:41.679463 yofc-kura-restart-r390bb-20261208 NetworkManager[80]: <info>  [1796682401.6794] manager: startup complete
+Dec 07 22:26:41.680893 yofc-kura-restart-r390bb-20261208 named[109]: starting BIND 9.20.30-1~deb13u1-Debian (Stable Release) <id:>
+Dec 07 22:26:41.680993 yofc-kura-restart-r390bb-20261208 named[109]: running on Linux aarch64 7.2.12-orbstack-00394-gbecdd6130068 #1 SMP PREEMPT Thu Oct 22 22:17:17 UTC 2026 (Debian GNU/Linux 13 (trixie))
+Dec 07 22:26:41.681013 yofc-kura-restart-r390bb-20261208 named[109]: built with  '--build=aarch64-linux-gnu' '--prefix=/usr' '--includedir=${prefix}/include' '--mandir=${prefix}/share/man' '--infodir=${prefix}/share/info' '--sysconfdir=/etc' '--localstatedir=/var' '--disable-option-checking' '--disable-silent-rules' '--libdir=${prefix}/lib/aarch64-linux-gnu' '--runstatedir=/run' '--disable-maintainer-mode' '--disable-dependency-tracking' '--libdir=/usr/lib/aarch64-linux-gnu' '--sysconfdir=/etc/bind' '--with-python=python3' '--localstatedir=/' '--enable-threads' '--enable-largefile' '--with-libtool' '--enable-shared' '--disable-static' '--with-gost=no' '--with-openssl=/usr' '--with-gssapi=yes' '--with-libidn2' '--with-json-c' '--with-lmdb=/usr' '--with-gnu-ld' '--with-maxminddb' '--with-atf=no' '--enable-ipv6' '--enable-rrl' '--enable-filter-aaaa' '--disable-native-pkcs11' '--enable-dnstap' 'build_alias=aarch64-linux-gnu' 'CFLAGS=-g -O2 -Werror=implicit-function-declaration -ffile-prefix-map=/build/reproducible-path/bind9-9.20.30=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -mbranch-protection=standard -fno-strict-aliasing -fno-delete-null-pointer-checks -DNO_VERSION_DATE -DDIG_SIGCHASE' 'LDFLAGS=-Wl,-z,relro -Wl,-z,now' 'CPPFLAGS=-Wdate-time -D_FORTIFY_SOURCE=2'
+Dec 07 22:26:41.681113 yofc-kura-restart-r390bb-20261208 named[109]: running as: named -f -u bind
+Dec 07 22:26:41.681129 yofc-kura-restart-r390bb-20261208 named[109]: compiled by GCC 14.2.0
+Dec 07 22:26:41.681139 yofc-kura-restart-r390bb-20261208 named[109]: compiled with OpenSSL version: OpenSSL 3.5.7 9 Jun 2026
+Dec 07 22:26:41.681149 yofc-kura-restart-r390bb-20261208 named[109]: linked to OpenSSL version: OpenSSL 3.5.9 29 Sep 2026
+Dec 07 22:26:41.681158 yofc-kura-restart-r390bb-20261208 named[109]: compiled with libuv version: 1.50.0
+Dec 07 22:26:41.681183 yofc-kura-restart-r390bb-20261208 named[109]: linked to libuv version: 1.50.0
+Dec 07 22:26:41.681193 yofc-kura-restart-r390bb-20261208 named[109]: compiled with liburcu version: 0.15.2
+Dec 07 22:26:41.681201 yofc-kura-restart-r390bb-20261208 named[109]: compiled with jemalloc version: 5.3.0
+Dec 07 22:26:41.681210 yofc-kura-restart-r390bb-20261208 named[109]: compiled with libnghttp2 version: 1.64.0
+Dec 07 22:26:41.681247 yofc-kura-restart-r390bb-20261208 named[109]: linked to libnghttp2 version: 1.64.0
+Dec 07 22:26:41.681258 yofc-kura-restart-r390bb-20261208 named[109]: compiled with libxml2 version: 2.9.14
+Dec 07 22:26:41.681288 yofc-kura-restart-r390bb-20261208 named[109]: linked to libxml2 version: 20914
+Dec 07 22:26:41.681297 yofc-kura-restart-r390bb-20261208 named[109]: compiled with json-c version: 0.18
+Dec 07 22:26:41.681306 yofc-kura-restart-r390bb-20261208 named[109]: linked to json-c version: 0.18
+Dec 07 22:26:41.681315 yofc-kura-restart-r390bb-20261208 named[109]: compiled with zlib version: 1.3.1
+Dec 07 22:26:41.681325 yofc-kura-restart-r390bb-20261208 named[109]: linked to zlib version: 1.3.1
+Dec 07 22:26:41.681336 yofc-kura-restart-r390bb-20261208 named[109]: linked to maxminddb version: 1.12.2
+Dec 07 22:26:41.681345 yofc-kura-restart-r390bb-20261208 named[109]: compiled with protobuf-c version: 1.5.1
+Dec 07 22:26:41.681354 yofc-kura-restart-r390bb-20261208 named[109]: linked to protobuf-c version: 1.5.1
+Dec 07 22:26:41.681362 yofc-kura-restart-r390bb-20261208 named[109]: ----------------------------------------------------
+Dec 07 22:26:41.681371 yofc-kura-restart-r390bb-20261208 named[109]: BIND 9 is maintained by Internet Systems Consortium,
+Dec 07 22:26:41.681379 yofc-kura-restart-r390bb-20261208 named[109]: Inc. (ISC), a non-profit 501(c)(3) public-benefit
+Dec 07 22:26:41.681388 yofc-kura-restart-r390bb-20261208 named[109]: corporation.  Support and training for BIND 9 are
+Dec 07 22:26:41.681398 yofc-kura-restart-r390bb-20261208 named[109]: available at https://www.isc.org/support
+Dec 07 22:26:41.681407 yofc-kura-restart-r390bb-20261208 named[109]: ----------------------------------------------------
+Dec 07 22:26:41.681416 yofc-kura-restart-r390bb-20261208 named[109]: adjusted limit on open files from 1024 to 1048576
+Dec 07 22:26:41.681426 yofc-kura-restart-r390bb-20261208 named[109]: found 12 CPUs, using 12 worker threads
+Dec 07 22:26:41.683706 yofc-kura-restart-r390bb-20261208 named[109]: DNSSEC algorithms: RSASHA1 NSEC3RSASHA1 RSASHA256 RSASHA512 ECDSAP256SHA256 ECDSAP384SHA384 ED25519 ED448
+Dec 07 22:26:41.683794 yofc-kura-restart-r390bb-20261208 named[109]: DS algorithms: SHA-1 SHA-256 SHA-384
+Dec 07 22:26:41.683817 yofc-kura-restart-r390bb-20261208 named[109]: HMAC algorithms: HMAC-MD5 HMAC-SHA1 HMAC-SHA224 HMAC-SHA256 HMAC-SHA384 HMAC-SHA512
+Dec 07 22:26:41.683838 yofc-kura-restart-r390bb-20261208 named[109]: TKEY mode 2 support (Diffie-Hellman): no
+Dec 07 22:26:41.683864 yofc-kura-restart-r390bb-20261208 named[109]: TKEY mode 3 support (GSS-API): yes
+Dec 07 22:26:41.688328 yofc-kura-restart-r390bb-20261208 named[109]: the initial working directory is '/'
+Dec 07 22:26:41.688394 yofc-kura-restart-r390bb-20261208 named[109]: loading configuration from '/etc/bind/named.conf'
+Dec 07 22:26:41.688464 yofc-kura-restart-r390bb-20261208 named[109]: the working directory is now '/var/cache/bind'
+Dec 07 22:26:41.688532 yofc-kura-restart-r390bb-20261208 named[109]: looking for GeoIP2 databases in '/usr/share/GeoIP'
+Dec 07 22:26:41.688631 yofc-kura-restart-r390bb-20261208 named[109]: using default UDP/IPv4 port range: [32768, 60999]
+Dec 07 22:26:41.688705 yofc-kura-restart-r390bb-20261208 named[109]: using default UDP/IPv6 port range: [32768, 60999]
+Dec 07 22:26:41.689140 yofc-kura-restart-r390bb-20261208 named[109]: listening on IPv4 interface lo, 127.0.0.1#53
+Dec 07 22:26:41.689337 yofc-kura-restart-r390bb-20261208 sshd[131]: Server listening on 0.0.0.0 port 22.
+Dec 07 22:26:41.689514 yofc-kura-restart-r390bb-20261208 sshd[131]: Server listening on :: port 22.
+Dec 07 22:26:41.695151 yofc-kura-restart-r390bb-20261208 dnsmasq[186]: started, version 2.91 cachesize 150
+Dec 07 22:26:41.743309 yofc-kura-restart-r390bb-20261208 dnsmasq[186]: DNS service limited to local subnets
+Dec 07 22:26:41.743362 yofc-kura-restart-r390bb-20261208 dnsmasq[186]: compile time options: IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset nftset auth DNSSEC loop-detect inotify dumpfile
+Dec 07 22:26:41.743405 yofc-kura-restart-r390bb-20261208 dnsmasq[186]: reading /etc/resolv.conf
+Dec 07 22:26:41.743433 yofc-kura-restart-r390bb-20261208 dnsmasq[186]: using nameserver 0.250.250.200#53
+Dec 07 22:26:41.743474 yofc-kura-restart-r390bb-20261208 dnsmasq[186]: read /etc/hosts - 8 names
+Dec 07 22:26:41.743642 yofc-kura-restart-r390bb-20261208 named[109]: creating TCP socket: address in use
+Dec 07 22:26:41.743651 yofc-kura-restart-r390bb-20261208 named[109]: IPv6 socket API is incomplete; explicitly binding to each IPv6 address separately
+Dec 07 22:26:41.743653 yofc-kura-restart-r390bb-20261208 named[109]: listening on IPv6 interface lo, ::1#53
+Dec 07 22:26:41.744295 yofc-kura-restart-r390bb-20261208 named[109]: creating TCP socket: address in use
+Dec 07 22:26:41.744542 yofc-kura-restart-r390bb-20261208 named[109]: Disabling periodic interface re-scans timer
+Dec 07 22:26:41.744614 yofc-kura-restart-r390bb-20261208 named[109]: generating session key for dynamic DNS
+Dec 07 22:26:41.744940 yofc-kura-restart-r390bb-20261208 named[109]: none:98: 'max-cache-size 90%' - setting to 8097MB (out of 8997MB)
+Dec 07 22:26:41.745142 yofc-kura-restart-r390bb-20261208 named[109]: using built-in root key for view _default
+Dec 07 22:26:41.745204 yofc-kura-restart-r390bb-20261208 named[109]: set up managed keys zone for view _default, file 'managed-keys.bind'
+Dec 07 22:26:41.745232 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 10.IN-ADDR.ARPA
+Dec 07 22:26:41.745238 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 16.172.IN-ADDR.ARPA
+Dec 07 22:26:41.745242 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 17.172.IN-ADDR.ARPA
+Dec 07 22:26:41.745246 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 18.172.IN-ADDR.ARPA
+Dec 07 22:26:41.745253 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 19.172.IN-ADDR.ARPA
+Dec 07 22:26:41.745256 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 20.172.IN-ADDR.ARPA
+Dec 07 22:26:41.745259 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 21.172.IN-ADDR.ARPA
+Dec 07 22:26:41.745263 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 22.172.IN-ADDR.ARPA
+Dec 07 22:26:41.745266 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 23.172.IN-ADDR.ARPA
+Dec 07 22:26:41.745271 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 24.172.IN-ADDR.ARPA
+Dec 07 22:26:41.745274 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 25.172.IN-ADDR.ARPA
+Dec 07 22:26:41.745277 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 26.172.IN-ADDR.ARPA
+Dec 07 22:26:41.745284 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 27.172.IN-ADDR.ARPA
+Dec 07 22:26:41.745289 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 28.172.IN-ADDR.ARPA
+Dec 07 22:26:41.745292 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 29.172.IN-ADDR.ARPA
+Dec 07 22:26:41.745295 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 30.172.IN-ADDR.ARPA
+Dec 07 22:26:41.745298 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 31.172.IN-ADDR.ARPA
+Dec 07 22:26:41.745305 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 168.192.IN-ADDR.ARPA
+Dec 07 22:26:41.745308 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 64.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745312 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 65.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745318 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 66.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745321 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 67.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745324 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 68.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745330 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 69.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745333 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 70.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745338 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 71.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745341 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 72.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745344 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 73.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745354 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 74.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745357 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 75.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745360 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 76.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745363 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 77.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745366 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 78.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745369 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 79.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745372 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 80.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745375 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 81.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745381 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 82.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745384 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 83.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745387 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 84.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745389 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 85.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745392 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 86.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745395 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 87.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745401 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 88.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745404 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 89.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745409 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 90.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745412 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 91.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745415 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 92.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745418 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 93.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745422 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 94.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745425 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 95.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745428 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 96.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745431 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 97.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745436 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 98.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745439 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 99.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745442 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 100.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745445 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 101.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745448 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 102.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745451 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 103.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745455 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 104.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745463 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 105.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745470 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 106.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745476 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 107.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745479 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 108.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745482 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 109.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745485 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 110.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745488 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 111.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745494 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 112.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745497 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 113.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745504 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 114.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745507 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 115.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745510 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 116.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745513 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 117.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745516 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 118.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745519 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 119.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745522 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 120.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745525 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 121.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745531 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 122.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745534 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 123.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745536 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 124.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745540 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 125.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745543 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 126.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745546 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 127.100.IN-ADDR.ARPA
+Dec 07 22:26:41.745549 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 0.IN-ADDR.ARPA
+Dec 07 22:26:41.745552 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 127.IN-ADDR.ARPA
+Dec 07 22:26:41.745558 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 254.169.IN-ADDR.ARPA
+Dec 07 22:26:41.745561 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 2.0.192.IN-ADDR.ARPA
+Dec 07 22:26:41.745567 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 100.51.198.IN-ADDR.ARPA
+Dec 07 22:26:41.745569 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 113.0.203.IN-ADDR.ARPA
+Dec 07 22:26:41.745578 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 255.255.255.255.IN-ADDR.ARPA
+Dec 07 22:26:41.745583 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.IP6.ARPA
+Dec 07 22:26:41.745587 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.IP6.ARPA
+Dec 07 22:26:41.745591 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: D.F.IP6.ARPA
+Dec 07 22:26:41.745597 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 8.E.F.IP6.ARPA
+Dec 07 22:26:41.745603 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 9.E.F.IP6.ARPA
+Dec 07 22:26:41.745606 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: A.E.F.IP6.ARPA
+Dec 07 22:26:41.745609 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: B.E.F.IP6.ARPA
+Dec 07 22:26:41.745613 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: 8.B.D.0.1.0.0.2.IP6.ARPA
+Dec 07 22:26:41.745616 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: EMPTY.AS112.ARPA
+Dec 07 22:26:41.745619 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: HOME.ARPA
+Dec 07 22:26:41.745622 yofc-kura-restart-r390bb-20261208 named[109]: automatic empty zone: RESOLVER.ARPA
+Dec 07 22:26:41.745936 yofc-kura-restart-r390bb-20261208 named[109]: configuring command channel from '/etc/bind/rndc.key'
+Dec 07 22:26:41.745997 yofc-kura-restart-r390bb-20261208 named[109]: command channel listening on 127.0.0.1#953
+Dec 07 22:26:41.745999 yofc-kura-restart-r390bb-20261208 named[109]: configuring command channel from '/etc/bind/rndc.key'
+Dec 07 22:26:41.746040 yofc-kura-restart-r390bb-20261208 named[109]: command channel listening on ::1#953
+Dec 07 22:26:41.746321 yofc-kura-restart-r390bb-20261208 named[109]: managed-keys-zone: loaded serial 0
+Dec 07 22:26:41.747257 yofc-kura-restart-r390bb-20261208 named[109]: all zones loaded
+Dec 07 22:26:41.749643 yofc-kura-restart-r390bb-20261208 named[109]: FIPS mode is disabled
+Dec 07 22:26:41.749673 yofc-kura-restart-r390bb-20261208 named[109]: running
+Dec 07 22:26:41.749941 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 2001:500:2f::f#53
+Dec 07 22:26:41.750010 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 2001:500:2::c#53
+Dec 07 22:26:41.750035 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './NS/IN': 2001:500:2::c#53
+Dec 07 22:26:41.750054 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 2001:500:2d::d#53
+Dec 07 22:26:41.750075 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './NS/IN': 2001:500:2d::d#53
+Dec 07 22:26:41.750096 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 2001:500:12::d0d#53
+Dec 07 22:26:41.750105 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './NS/IN': 2001:500:12::d0d#53
+Dec 07 22:26:41.750125 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 2001:503:c27::2:30#53
+Dec 07 22:26:41.750146 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './NS/IN': 2001:503:c27::2:30#53
+Dec 07 22:26:41.750168 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 2801:1b8:10::b#53
+Dec 07 22:26:41.750186 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './NS/IN': 2801:1b8:10::b#53
+Dec 07 22:26:41.750207 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 2001:dc3::35#53
+Dec 07 22:26:41.750225 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './NS/IN': 2001:dc3::35#53
+Dec 07 22:26:41.750234 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 2001:500:1::53#53
+Dec 07 22:26:41.750247 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './NS/IN': 2001:500:1::53#53
+Dec 07 22:26:41.750265 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 2001:500:9f::42#53
+Dec 07 22:26:41.750283 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './NS/IN': 2001:500:9f::42#53
+Dec 07 22:26:41.750301 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 2001:503:ba3e::2:30#53
+Dec 07 22:26:41.750318 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './NS/IN': 2001:503:ba3e::2:30#53
+Dec 07 22:26:41.750327 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 2001:7fe::53#53
+Dec 07 22:26:41.750346 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './NS/IN': 2001:7fe::53#53
+Dec 07 22:26:41.750354 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 2001:7fd::1#53
+Dec 07 22:26:41.750362 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './NS/IN': 2001:7fd::1#53
+Dec 07 22:26:41.750369 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 2001:500:a8::e#53
+Dec 07 22:26:41.750390 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './NS/IN': 2001:500:a8::e#53
+Dec 07 22:26:41.750399 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 198.97.190.53#53
+Dec 07 22:26:41.750422 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './NS/IN': 198.97.190.53#53
+Dec 07 22:26:41.750438 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 198.41.0.4#53
+Dec 07 22:26:41.750445 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './NS/IN': 198.41.0.4#53
+Dec 07 22:26:41.750452 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 192.5.5.241#53
+Dec 07 22:26:41.750469 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './NS/IN': 192.5.5.241#53
+Dec 07 22:26:41.750487 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 192.33.4.12#53
+Dec 07 22:26:41.750495 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './NS/IN': 192.33.4.12#53
+Dec 07 22:26:41.750502 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 192.58.128.30#53
+Dec 07 22:26:41.750508 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './NS/IN': 192.58.128.30#53
+Dec 07 22:26:41.750525 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 202.12.27.33#53
+Dec 07 22:26:41.750541 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './NS/IN': 202.12.27.33#53
+Dec 07 22:26:41.750549 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 192.36.148.17#53
+Dec 07 22:26:41.750565 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './NS/IN': 192.36.148.17#53
+Dec 07 22:26:41.750573 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 192.203.230.10#53
+Dec 07 22:26:41.750579 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './NS/IN': 192.203.230.10#53
+Dec 07 22:26:41.750587 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 170.247.170.2#53
+Dec 07 22:26:41.750593 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './NS/IN': 170.247.170.2#53
+Dec 07 22:26:41.750599 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 199.7.91.13#53
+Dec 07 22:26:41.750605 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './NS/IN': 199.7.83.42#53
+Dec 07 22:26:41.750610 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 199.7.83.42#53
+Dec 07 22:26:41.750616 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './NS/IN': 199.7.91.13#53
+Dec 07 22:26:41.750622 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 192.112.36.4#53
+Dec 07 22:26:41.750637 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './NS/IN': 192.112.36.4#53
+Dec 07 22:26:41.750645 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './DNSKEY/IN': 193.0.14.129#53
+Dec 07 22:26:41.750692 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './NS/IN': 193.0.14.129#53
+Dec 07 22:26:41.750716 yofc-kura-restart-r390bb-20261208 named[109]: managed-keys-zone: Unable to fetch DNSKEY set '.': failure
+Dec 07 22:26:41.752399 yofc-kura-restart-r390bb-20261208 named[109]: network unreachable resolving './NS/IN': 2001:500:2f::f#53
+Dec 07 22:26:41.752471 yofc-kura-restart-r390bb-20261208 named[109]: resolver priming query complete: failure
+Dec 07 22:26:44.121220 yofc-kura-restart-r390bb-20261208 python3[351]: 127.0.0.1 - - [07/Dec/2026 22:26:44] "GET /packages/8018aa2e215f9f3efdbacdb06e9f155fb18959d6e3cd7f8406d921a392cbf3e3.deb HTTP/1.1" 200 -
+Dec 07 22:26:44.137754 yofc-kura-restart-r390bb-20261208 python3[351]: 127.0.0.1 - - [07/Dec/2026 22:26:44] "GET /packages/fcf4e2fc96c678d4d614e87bd3e4f63e06d2bd450ce34a0df1aac02bf0417535.deb HTTP/1.1" 200 -
+Dec 07 22:26:44.308024 yofc-kura-restart-r390bb-20261208 python3[351]: 127.0.0.1 - - [07/Dec/2026 22:26:44] "GET /packages/6a984efe62d61ba7ce6c37a19f0aefca62016dbbde360a55026e3baef3a95a68.deb HTTP/1.1" 200 -
+Dec 07 22:26:44.321398 yofc-kura-restart-r390bb-20261208 python3[351]: 127.0.0.1 - - [07/Dec/2026 22:26:44] "GET /packages/6ee7203d6325328878b66aca4c2f064b127d4467dc7f54e381695062a2b54176.deb HTTP/1.1" 200 -
+Dec 07 22:26:44.357351 yofc-kura-restart-r390bb-20261208 python3[351]: 127.0.0.1 - - [07/Dec/2026 22:26:44] "GET /packages/38a8dc7f073f29a845ce2647e25804be38d9a19feb6ccaf9c671be44a6171ff9.deb HTTP/1.1" 200 -
+Dec 07 22:26:44.363361 yofc-kura-restart-r390bb-20261208 python3[351]: 127.0.0.1 - - [07/Dec/2026 22:26:44] "GET /packages/55bf27ddc9e02ab323266b13783078ec10b0ff8d5093f7e8216ee232e8c6b706.deb HTTP/1.1" 200 -
+Dec 07 22:26:44.945917 yofc-kura-restart-r390bb-20261208 groupadd[510]: group added to /etc/group: name=kura-management, GID=995
+Dec 07 22:26:44.948254 yofc-kura-restart-r390bb-20261208 groupadd[510]: group added to /etc/gshadow: name=kura-management
+Dec 07 22:26:44.948555 yofc-kura-restart-r390bb-20261208 groupadd[510]: new group: name=kura-management, GID=995
+Dec 07 22:26:44.952565 yofc-kura-restart-r390bb-20261208 groupadd[514]: group added to /etc/group: name=kura-management-agent, GID=993
+Dec 07 22:26:44.954285 yofc-kura-restart-r390bb-20261208 groupadd[514]: group added to /etc/gshadow: name=kura-management-agent
+Dec 07 22:26:44.954553 yofc-kura-restart-r390bb-20261208 groupadd[514]: new group: name=kura-management-agent, GID=993
+Dec 07 22:26:44.960306 yofc-kura-restart-r390bb-20261208 useradd[518]: new user: name=kura-management-agent, UID=996, GID=993, home=/nonexistent, shell=/usr/sbin/nologin, from=none
+Dec 07 22:26:53.535981 yofc-kura-restart-r390bb-20261208 useradd[914]: new group: name=kura, GID=1000
+Dec 07 22:26:53.536219 yofc-kura-restart-r390bb-20261208 useradd[914]: new user: name=kura, UID=1000, GID=1000, home=/home/kura, shell=/bin/sh, from=none
+Dec 07 22:26:53.551088 yofc-kura-restart-r390bb-20261208 passwd[919]: password for 'kura' changed by 'root'
+Dec 07 22:26:53.555699 yofc-kura-restart-r390bb-20261208 useradd[924]: new group: name=kurad, GID=990
+Dec 07 22:26:53.555724 yofc-kura-restart-r390bb-20261208 useradd[924]: new user: name=kurad, UID=993, GID=990, home=/home/kurad, shell=/bin/sh, from=none
+Dec 07 22:26:53.568211 yofc-kura-restart-r390bb-20261208 passwd[933]: password for 'kurad' changed by 'root'
+Dec 07 22:26:53.574982 yofc-kura-restart-r390bb-20261208 gpasswd[938]: user kurad added by root to group dialout
+Dec 07 22:26:53.577290 yofc-kura-restart-r390bb-20261208 polkitd[73]: Reloading rules
+Dec 07 22:26:53.577314 yofc-kura-restart-r390bb-20261208 polkitd[73]: Collecting garbage unconditionally...
+Dec 07 22:26:53.577317 yofc-kura-restart-r390bb-20261208 polkitd[73]: Loading rules from directory /etc/polkit-1/rules.d
+Dec 07 22:26:53.577336 yofc-kura-restart-r390bb-20261208 polkitd[73]: Loading rules from directory /run/polkit-1/rules.d
+Dec 07 22:26:53.577343 yofc-kura-restart-r390bb-20261208 polkitd[73]: Error opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 22:26:53.577350 yofc-kura-restart-r390bb-20261208 polkitd[73]: Loading rules from directory /usr/local/share/polkit-1/rules.d
+Dec 07 22:26:53.577356 yofc-kura-restart-r390bb-20261208 polkitd[73]: Error opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 22:26:53.577360 yofc-kura-restart-r390bb-20261208 polkitd[73]: Loading rules from directory /usr/share/polkit-1/rules.d
+Dec 07 22:26:53.577707 yofc-kura-restart-r390bb-20261208 polkitd[73]: Finished loading, compiling and executing 4 rules
+Dec 07 22:26:53.577747 yofc-kura-restart-r390bb-20261208 polkitd[73]: Reloading rules
+Dec 07 22:26:53.577754 yofc-kura-restart-r390bb-20261208 polkitd[73]: Collecting garbage unconditionally...
+Dec 07 22:26:53.577757 yofc-kura-restart-r390bb-20261208 polkitd[73]: Loading rules from directory /etc/polkit-1/rules.d
+Dec 07 22:26:53.577767 yofc-kura-restart-r390bb-20261208 polkitd[73]: Loading rules from directory /run/polkit-1/rules.d
+Dec 07 22:26:53.577782 yofc-kura-restart-r390bb-20261208 polkitd[73]: Error opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 22:26:53.577788 yofc-kura-restart-r390bb-20261208 polkitd[73]: Loading rules from directory /usr/local/share/polkit-1/rules.d
+Dec 07 22:26:53.577792 yofc-kura-restart-r390bb-20261208 polkitd[73]: Error opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 22:26:53.577797 yofc-kura-restart-r390bb-20261208 polkitd[73]: Loading rules from directory /usr/share/polkit-1/rules.d
+Dec 07 22:26:53.578163 yofc-kura-restart-r390bb-20261208 polkitd[73]: Finished loading, compiling and executing 4 rules
+Dec 07 22:26:53.588514 yofc-kura-restart-r390bb-20261208 polkitd[73]: Reloading rules
+Dec 07 22:26:53.588604 yofc-kura-restart-r390bb-20261208 polkitd[73]: Collecting garbage unconditionally...
+Dec 07 22:26:53.588608 yofc-kura-restart-r390bb-20261208 polkitd[73]: Loading rules from directory /etc/polkit-1/rules.d
+Dec 07 22:26:53.588629 yofc-kura-restart-r390bb-20261208 polkitd[73]: Loading rules from directory /run/polkit-1/rules.d
+Dec 07 22:26:53.588637 yofc-kura-restart-r390bb-20261208 polkitd[73]: Error opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 22:26:53.588644 yofc-kura-restart-r390bb-20261208 polkitd[73]: Loading rules from directory /usr/local/share/polkit-1/rules.d
+Dec 07 22:26:53.588649 yofc-kura-restart-r390bb-20261208 polkitd[73]: Error opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 22:26:53.588653 yofc-kura-restart-r390bb-20261208 polkitd[73]: Loading rules from directory /usr/share/polkit-1/rules.d
+Dec 07 22:26:53.589076 yofc-kura-restart-r390bb-20261208 polkitd[73]: Finished loading, compiling and executing 5 rules
+Dec 07 22:26:53.726707 yofc-kura-restart-r390bb-20261208 useradd[971]: new group: name=kura-key-recovery, GID=989
+Dec 07 22:26:53.726877 yofc-kura-restart-r390bb-20261208 useradd[971]: new user: name=kura-key-recovery, UID=990, GID=989, home=/nonexistent, shell=/usr/sbin/nologin, from=none
+Dec 07 22:26:53.744571 yofc-kura-restart-r390bb-20261208 groupadd[977]: group added to /etc/group: name=kura-key-control, GID=988
+Dec 07 22:26:53.746118 yofc-kura-restart-r390bb-20261208 groupadd[977]: group added to /etc/gshadow: name=kura-key-control
+Dec 07 22:26:53.746355 yofc-kura-restart-r390bb-20261208 groupadd[977]: new group: name=kura-key-control, GID=988
+Dec 07 22:26:53.753324 yofc-kura-restart-r390bb-20261208 gpasswd[981]: user kura-key-recovery added by root to group kura-key-control
+Dec 07 22:26:53.762209 yofc-kura-restart-r390bb-20261208 gpasswd[985]: user kurad added by root to group kura-key-control
+Dec 07 22:26:54.070124 yofc-kura-restart-r390bb-20261208 groupadd[1001]: group added to /etc/group: name=kura-clock, GID=987
+Dec 07 22:26:54.072251 yofc-kura-restart-r390bb-20261208 groupadd[1001]: group added to /etc/gshadow: name=kura-clock
+Dec 07 22:26:54.072515 yofc-kura-restart-r390bb-20261208 groupadd[1001]: new group: name=kura-clock, GID=987
+Dec 07 22:26:54.086085 yofc-kura-restart-r390bb-20261208 useradd[1005]: new user: name=kura-clock, UID=989, GID=987, home=/nonexistent, shell=/usr/sbin/nologin, from=none
+Dec 07 22:26:54.163194 yofc-kura-restart-r390bb-20261208 polkitd[73]: Reloading rules
+Dec 07 22:26:54.163227 yofc-kura-restart-r390bb-20261208 polkitd[73]: Collecting garbage unconditionally...
+Dec 07 22:26:54.163230 yofc-kura-restart-r390bb-20261208 polkitd[73]: Loading rules from directory /etc/polkit-1/rules.d
+Dec 07 22:26:54.163257 yofc-kura-restart-r390bb-20261208 polkitd[73]: Loading rules from directory /run/polkit-1/rules.d
+Dec 07 22:26:54.163266 yofc-kura-restart-r390bb-20261208 polkitd[73]: Error opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 22:26:54.163273 yofc-kura-restart-r390bb-20261208 polkitd[73]: Loading rules from directory /usr/local/share/polkit-1/rules.d
+Dec 07 22:26:54.163278 yofc-kura-restart-r390bb-20261208 polkitd[73]: Error opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 22:26:54.163283 yofc-kura-restart-r390bb-20261208 polkitd[73]: Loading rules from directory /usr/share/polkit-1/rules.d
+Dec 07 22:26:54.163922 yofc-kura-restart-r390bb-20261208 polkitd[73]: Finished loading, compiling and executing 6 rules
+Dec 07 22:26:54.163960 yofc-kura-restart-r390bb-20261208 polkitd[73]: Reloading rules
+Dec 07 22:26:54.163968 yofc-kura-restart-r390bb-20261208 polkitd[73]: Collecting garbage unconditionally...
+Dec 07 22:26:54.163971 yofc-kura-restart-r390bb-20261208 polkitd[73]: Loading rules from directory /etc/polkit-1/rules.d
+Dec 07 22:26:54.163982 yofc-kura-restart-r390bb-20261208 polkitd[73]: Loading rules from directory /run/polkit-1/rules.d
+Dec 07 22:26:54.163988 yofc-kura-restart-r390bb-20261208 polkitd[73]: Error opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 22:26:54.163993 yofc-kura-restart-r390bb-20261208 polkitd[73]: Loading rules from directory /usr/local/share/polkit-1/rules.d
+Dec 07 22:26:54.163998 yofc-kura-restart-r390bb-20261208 polkitd[73]: Error opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 22:26:54.164002 yofc-kura-restart-r390bb-20261208 polkitd[73]: Loading rules from directory /usr/share/polkit-1/rules.d
+Dec 07 22:26:54.164490 yofc-kura-restart-r390bb-20261208 polkitd[73]: Finished loading, compiling and executing 6 rules
+Dec 07 22:26:54.184439 yofc-kura-restart-r390bb-20261208 dbus-daemon[71]: [system] Reloaded configuration
+Dec 07 22:26:54.353069 yofc-kura-restart-r390bb-20261208 dbus-daemon[71]: [system] Activating via systemd: service name='org.freedesktop.timedate1' unit='dbus-org.freedesktop.timedate1.service' requested by ':1.11' (uid=0 pid=1069 comm="timedatectl set-ntp false")
+Dec 07 22:26:54.372628 yofc-kura-restart-r390bb-20261208 dbus-daemon[71]: [system] Successfully activated service 'org.freedesktop.timedate1'
+Dec 07 22:26:54.375960 yofc-kura-restart-r390bb-20261208 systemd-timedated[1070]: Set NTP to be disabled.
+Dec 07 22:26:55.589022 yofc-kura-restart-r390bb-20261208 polkitd[73]: Reloading rules
+Dec 07 22:26:55.589059 yofc-kura-restart-r390bb-20261208 polkitd[73]: Collecting garbage unconditionally...
+Dec 07 22:26:55.589063 yofc-kura-restart-r390bb-20261208 polkitd[73]: Loading rules from directory /etc/polkit-1/rules.d
+Dec 07 22:26:55.589092 yofc-kura-restart-r390bb-20261208 polkitd[73]: Loading rules from directory /run/polkit-1/rules.d
+Dec 07 22:26:55.589103 yofc-kura-restart-r390bb-20261208 polkitd[73]: Error opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 22:26:55.589109 yofc-kura-restart-r390bb-20261208 polkitd[73]: Loading rules from directory /usr/local/share/polkit-1/rules.d
+Dec 07 22:26:55.589115 yofc-kura-restart-r390bb-20261208 polkitd[73]: Error opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 22:26:55.589120 yofc-kura-restart-r390bb-20261208 polkitd[73]: Loading rules from directory /usr/share/polkit-1/rules.d
+Dec 07 22:26:55.589844 yofc-kura-restart-r390bb-20261208 polkitd[73]: Finished loading, compiling and executing 6 rules
+Dec 07 22:26:58.024575 yofc-kura-restart-r390bb-20261208 polkitd[73]: Reloading rules
+Dec 07 22:26:58.024605 yofc-kura-restart-r390bb-20261208 polkitd[73]: Collecting garbage unconditionally...
+Dec 07 22:26:58.024609 yofc-kura-restart-r390bb-20261208 polkitd[73]: Loading rules from directory /etc/polkit-1/rules.d
+Dec 07 22:26:58.024633 yofc-kura-restart-r390bb-20261208 polkitd[73]: Loading rules from directory /run/polkit-1/rules.d
+Dec 07 22:26:58.024642 yofc-kura-restart-r390bb-20261208 polkitd[73]: Error opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 22:26:58.024649 yofc-kura-restart-r390bb-20261208 polkitd[73]: Loading rules from directory /usr/local/share/polkit-1/rules.d
+Dec 07 22:26:58.024654 yofc-kura-restart-r390bb-20261208 polkitd[73]: Error opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 22:26:58.024658 yofc-kura-restart-r390bb-20261208 polkitd[73]: Loading rules from directory /usr/share/polkit-1/rules.d
+Dec 07 22:26:58.025347 yofc-kura-restart-r390bb-20261208 polkitd[73]: Finished loading, compiling and executing 7 rules
+Dec 07 22:26:58.025384 yofc-kura-restart-r390bb-20261208 polkitd[73]: Reloading rules
+Dec 07 22:26:58.025389 yofc-kura-restart-r390bb-20261208 polkitd[73]: Collecting garbage unconditionally...
+Dec 07 22:26:58.025391 yofc-kura-restart-r390bb-20261208 polkitd[73]: Loading rules from directory /etc/polkit-1/rules.d
+Dec 07 22:26:58.025401 yofc-kura-restart-r390bb-20261208 polkitd[73]: Loading rules from directory /run/polkit-1/rules.d
+Dec 07 22:26:58.025406 yofc-kura-restart-r390bb-20261208 polkitd[73]: Error opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 22:26:58.025411 yofc-kura-restart-r390bb-20261208 polkitd[73]: Loading rules from directory /usr/local/share/polkit-1/rules.d
+Dec 07 22:26:58.025415 yofc-kura-restart-r390bb-20261208 polkitd[73]: Error opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 22:26:58.025419 yofc-kura-restart-r390bb-20261208 polkitd[73]: Loading rules from directory /usr/share/polkit-1/rules.d
+Dec 07 22:26:58.025847 yofc-kura-restart-r390bb-20261208 polkitd[73]: Finished loading, compiling and executing 7 rules
+Dec 07 22:26:58.204656 yofc-kura-restart-r390bb-20261208 runuser[1626]: pam_unix(runuser:session): session opened for user kurad(uid=993) by (uid=0)
+Dec 07 22:26:58.222814 yofc-kura-restart-r390bb-20261208 runuser[1626]: pam_unix(runuser:session): session closed for user kurad
+Dec 07 22:26:58.235947 yofc-kura-restart-r390bb-20261208 Kura[1570]: Kura networking code installed; system networking and snapshots preserved.
+Dec 07 22:26:58.814556 yofc-kura-restart-r390bb-20261208 Kura[1713]: Kura management-ui addon install completed.
+Dec 07 22:26:59.379066 yofc-kura-restart-r390bb-20261208 Kura[1875]: Kura deployment addon install completed.
+Dec 07 22:27:00.016430 yofc-kura-restart-r390bb-20261208 Kura[2056]: Kura wires addon install completed.
+Dec 07 22:27:01.855607 yofc-kura-restart-r390bb-20261208 gpasswd[2189]: user kurad added by root to group kura-management
+Dec 07 22:27:06.369338 yofc-kura-restart-r390bb-20261208 firewall[2711]: 0 0
+Dec 07 22:27:06.370511 yofc-kura-restart-r390bb-20261208 yofc-management-agent[2696]: 2026-12-07T22:27:06.370487Z  INFO yofc_management_agent: agent local control ready socket=/run/kura-management-agent-runtime/control.sock
+Dec 07 22:27:06.547422 yofc-kura-restart-r390bb-20261208 python3[2909]: Kura su PAM policy check-installed accepted.
+Dec 07 22:27:06.977647 yofc-kura-restart-r390bb-20261208 sh[2951]: [gen_config_ini] duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+Dec 07 22:27:22.302545 yofc-kura-restart-r390bb-20261208 named[109]: received control channel command 'stop'
+Dec 07 22:27:33.110243 yofc-kura-restart-r390bb-20261208 systemd-logind[76]: The system will power off now!
+Dec 07 22:27:33.111002 yofc-kura-restart-r390bb-20261208 systemd-logind[76]: System is powering down.
+Dec 07 22:27:33.120059 yofc-kura-restart-r390bb-20261208 sshd[131]: Received signal 15; terminating.
+Dec 07 22:27:33.133305 yofc-kura-restart-r390bb-20261208 dnsmasq[186]: exiting on receipt of SIGTERM
+Dec 07 22:27:34.902105 yofc-kura-restart-r390bb-20261208 NetworkManager[80]: <info>  [1796682454.9020] caught SIGTERM, shutting down normally.
+Dec 07 22:27:34.906812 yofc-kura-restart-r390bb-20261208 NetworkManager[80]: <info>  [1796682454.9068] exiting (success)
+Dec 07 22:27:34.932156 yofc-kura-restart-r390bb-20261208 systemd-journald[38]: Journal stopped
+Dec 07 22:27:35.466256 yofc-kura-restart-r390bb-20261208 systemd-journald[38]: Journal started
+Dec 07 22:27:35.466278 yofc-kura-restart-r390bb-20261208 systemd-journald[38]: Runtime Journal (/run/log/journal/54be4df9e4a1b2d003ea18f68230166a) is 8M, max 449.8M, 441.8M free.
+Dec 07 22:27:35.470956 yofc-kura-restart-r390bb-20261208 systemd-journald[38]: Time spent on flushing to /var/log/journal/54be4df9e4a1b2d003ea18f68230166a is 439us for 2 entries.
+Dec 07 22:27:35.470956 yofc-kura-restart-r390bb-20261208 systemd-journald[38]: System Journal (/var/log/journal/54be4df9e4a1b2d003ea18f68230166a) is 8M, max 4G, 3.9G free.
+Dec 07 22:27:35.484475 yofc-kura-restart-r390bb-20261208 systemd-tmpfiles[56]: /usr/lib/tmpfiles.d/legacy.conf:14: Duplicate line for path "/run/lock", ignoring.
+Dec 07 22:27:35.507612 yofc-kura-restart-r390bb-20261208 cron[83]: (CRON) INFO (pidfile fd = 3)
+Dec 07 22:27:35.507868 yofc-kura-restart-r390bb-20261208 cron[83]: (CRON) INFO (Running @reboot jobs)
+Dec 07 22:27:35.519998 yofc-kura-restart-r390bb-20261208 setserial[89]: Loading the saved-state of the serial devices...
+Dec 07 22:27:35.556475 yofc-kura-restart-r390bb-20261208 polkitd[87]: Started polkitd version 126
+Dec 07 22:27:35.557774 yofc-kura-restart-r390bb-20261208 polkitd[87]: Loading rules from directory /etc/polkit-1/rules.d
+Dec 07 22:27:35.557797 yofc-kura-restart-r390bb-20261208 polkitd[87]: Loading rules from directory /run/polkit-1/rules.d
+Dec 07 22:27:35.557811 yofc-kura-restart-r390bb-20261208 polkitd[87]: Error opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 22:27:35.557821 yofc-kura-restart-r390bb-20261208 polkitd[87]: Loading rules from directory /usr/local/share/polkit-1/rules.d
+Dec 07 22:27:35.557825 yofc-kura-restart-r390bb-20261208 polkitd[87]: Error opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 22:27:35.557835 yofc-kura-restart-r390bb-20261208 polkitd[87]: Loading rules from directory /usr/share/polkit-1/rules.d
+Dec 07 22:27:35.558768 yofc-kura-restart-r390bb-20261208 polkitd[87]: Finished loading, compiling and executing 7 rules
+Dec 07 22:27:35.559199 yofc-kura-restart-r390bb-20261208 polkitd[87]: Acquired the name org.freedesktop.PolicyKit1 on the system bus
+Dec 07 22:27:35.560528 yofc-kura-restart-r390bb-20261208 systemd-logind[91]: New seat seat0.
+Dec 07 22:27:35.754978 yofc-kura-restart-r390bb-20261208 firewall[86]: 0 0
+Dec 07 22:27:35.769731 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682455.7697] NetworkManager (version 1.52.1) is starting... (boot:0a772a86-c508-404d-8e6a-5f2abbf021ce)
+Dec 07 22:27:35.769738 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682455.7697] Read config: /etc/NetworkManager/NetworkManager.conf
+Dec 07 22:27:35.770742 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682455.7707] manager[0xaaaad95ecca0]: monitoring kernel firmware directory '/lib/firmware'.
+Dec 07 22:27:35.770798 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682455.7707] monitoring ifupdown state file '/run/network/ifstate'.
+Dec 07 22:27:35.771052 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Activating via systemd: service name='org.freedesktop.hostname1' unit='dbus-org.freedesktop.hostname1.service' requested by ':1.3' (uid=0 pid=319 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 22:27:35.790294 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Successfully activated service 'org.freedesktop.hostname1'
+Dec 07 22:27:35.790956 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682455.7909] hostname: hostname: using hostnamed
+Dec 07 22:27:35.791016 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682455.7910] hostname: static hostname changed from (none) to "yofc-kura-restart-r390bb-20261208"
+Dec 07 22:27:35.791145 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682455.7911] dns-mgr: init: dns=default,systemd-resolved rc-manager=symlink (auto)
+Dec 07 22:27:35.792105 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682455.7921] Loaded device plugin: NMAtmManager (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-adsl.so)
+Dec 07 22:27:35.793203 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682455.7932] Loaded device plugin: NMBluezManager (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-bluetooth.so)
+Dec 07 22:27:35.793647 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682455.7936] Loaded device plugin: NMTeamFactory (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-team.so)
+Dec 07 22:27:35.793811 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682455.7938] Loaded device plugin: NMWifiFactory (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-wifi.so)
+Dec 07 22:27:35.793903 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682455.7939] Loaded device plugin: NMWwanFactory (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-wwan.so)
+Dec 07 22:27:35.794071 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682455.7940] manager: rfkill: Wi-Fi enabled by radio killswitch; enabled by state file
+Dec 07 22:27:35.794120 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682455.7941] manager: rfkill: WWAN enabled by radio killswitch; enabled by state file
+Dec 07 22:27:35.794163 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682455.7941] manager: Networking is enabled by state file
+Dec 07 22:27:35.794234 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.3' (uid=0 pid=319 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 22:27:35.794332 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682455.7943] settings: Loaded settings plugin: ifupdown ("/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-settings-plugin-ifupdown.so")
+Dec 07 22:27:35.794376 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682455.7943] settings: Loaded settings plugin: keyfile (internal)
+Dec 07 22:27:35.794422 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682455.7944] ifupdown: management mode: unmanaged
+Dec 07 22:27:35.794452 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682455.7944] ifupdown: interfaces file /etc/network/interfaces doesn't exist
+Dec 07 22:27:35.794771 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682455.7947] dhcp: init: Using DHCP client 'internal'
+Dec 07 22:27:35.794865 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682455.7948] manager: (lo): new Loopback device (/org/freedesktop/NetworkManager/Devices/1)
+Dec 07 22:27:35.795390 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682455.7953] device (lo): state change: unmanaged -> unavailable (reason 'connection-assumed', managed-type: 'external')
+Dec 07 22:27:35.795568 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682455.7955] device (lo): state change: unavailable -> disconnected (reason 'connection-assumed', managed-type: 'external')
+Dec 07 22:27:35.795799 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682455.7957] device (lo): Activation: starting connection 'lo' (674f8f07-7541-4d25-a13c-1cf4377c2316)
+Dec 07 22:27:35.795871 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682455.7958] failed to open /run/network/ifstate
+Dec 07 22:27:35.796110 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682455.7961] bus-manager: acquired D-Bus service "org.freedesktop.NetworkManager"
+Dec 07 22:27:35.796418 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682455.7964] device (lo): state change: disconnected -> prepare (reason 'none', managed-type: 'external')
+Dec 07 22:27:35.796552 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682455.7965] device (lo): state change: prepare -> config (reason 'none', managed-type: 'external')
+Dec 07 22:27:35.796756 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682455.7967] device (lo): state change: config -> ip-config (reason 'none', managed-type: 'external')
+Dec 07 22:27:35.797026 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682455.7970] modem-manager: oFono is not available
+Dec 07 22:27:35.797080 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682455.7970] device (lo): state change: ip-config -> ip-check (reason 'none', managed-type: 'external')
+Dec 07 22:27:35.803736 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 07 22:27:35.805413 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682455.8053] device (lo): state change: ip-check -> secondaries (reason 'none', managed-type: 'external')
+Dec 07 22:27:35.806570 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682455.8065] device (lo): state change: secondaries -> activated (reason 'none', managed-type: 'external')
+Dec 07 22:27:35.806684 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682455.8066] device (lo): Activation: successful, device activated.
+Dec 07 22:27:35.807001 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682455.8069] manager: startup complete
+Dec 07 22:27:35.809173 yofc-kura-restart-r390bb-20261208 named[329]: starting BIND 9.20.30-1~deb13u1-Debian (Stable Release) <id:>
+Dec 07 22:27:35.809364 yofc-kura-restart-r390bb-20261208 named[329]: running on Linux aarch64 7.2.12-orbstack-00394-gbecdd6130068 #1 SMP PREEMPT Thu Oct 22 22:17:17 UTC 2026 (Debian GNU/Linux 13 (trixie))
+Dec 07 22:27:35.809383 yofc-kura-restart-r390bb-20261208 named[329]: built with  '--build=aarch64-linux-gnu' '--prefix=/usr' '--includedir=${prefix}/include' '--mandir=${prefix}/share/man' '--infodir=${prefix}/share/info' '--sysconfdir=/etc' '--localstatedir=/var' '--disable-option-checking' '--disable-silent-rules' '--libdir=${prefix}/lib/aarch64-linux-gnu' '--runstatedir=/run' '--disable-maintainer-mode' '--disable-dependency-tracking' '--libdir=/usr/lib/aarch64-linux-gnu' '--sysconfdir=/etc/bind' '--with-python=python3' '--localstatedir=/' '--enable-threads' '--enable-largefile' '--with-libtool' '--enable-shared' '--disable-static' '--with-gost=no' '--with-openssl=/usr' '--with-gssapi=yes' '--with-libidn2' '--with-json-c' '--with-lmdb=/usr' '--with-gnu-ld' '--with-maxminddb' '--with-atf=no' '--enable-ipv6' '--enable-rrl' '--enable-filter-aaaa' '--disable-native-pkcs11' '--enable-dnstap' 'build_alias=aarch64-linux-gnu' 'CFLAGS=-g -O2 -Werror=implicit-function-declaration -ffile-prefix-map=/build/reproducible-path/bind9-9.20.30=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -mbranch-protection=standard -fno-strict-aliasing -fno-delete-null-pointer-checks -DNO_VERSION_DATE -DDIG_SIGCHASE' 'LDFLAGS=-Wl,-z,relro -Wl,-z,now' 'CPPFLAGS=-Wdate-time -D_FORTIFY_SOURCE=2'
+Dec 07 22:27:35.809457 yofc-kura-restart-r390bb-20261208 named[329]: running as: named -f -u bind
+Dec 07 22:27:35.809481 yofc-kura-restart-r390bb-20261208 named[329]: compiled by GCC 14.2.0
+Dec 07 22:27:35.809494 yofc-kura-restart-r390bb-20261208 named[329]: compiled with OpenSSL version: OpenSSL 3.5.7 9 Jun 2026
+Dec 07 22:27:35.809510 yofc-kura-restart-r390bb-20261208 named[329]: linked to OpenSSL version: OpenSSL 3.5.9 29 Sep 2026
+Dec 07 22:27:35.809521 yofc-kura-restart-r390bb-20261208 named[329]: compiled with libuv version: 1.50.0
+Dec 07 22:27:35.809535 yofc-kura-restart-r390bb-20261208 named[329]: linked to libuv version: 1.50.0
+Dec 07 22:27:35.809544 yofc-kura-restart-r390bb-20261208 named[329]: compiled with liburcu version: 0.15.2
+Dec 07 22:27:35.809555 yofc-kura-restart-r390bb-20261208 named[329]: compiled with jemalloc version: 5.3.0
+Dec 07 22:27:35.809567 yofc-kura-restart-r390bb-20261208 named[329]: compiled with libnghttp2 version: 1.64.0
+Dec 07 22:27:35.809586 yofc-kura-restart-r390bb-20261208 named[329]: linked to libnghttp2 version: 1.64.0
+Dec 07 22:27:35.809601 yofc-kura-restart-r390bb-20261208 named[329]: compiled with libxml2 version: 2.9.14
+Dec 07 22:27:35.809615 yofc-kura-restart-r390bb-20261208 named[329]: linked to libxml2 version: 20914
+Dec 07 22:27:35.809626 yofc-kura-restart-r390bb-20261208 named[329]: compiled with json-c version: 0.18
+Dec 07 22:27:35.809639 yofc-kura-restart-r390bb-20261208 named[329]: linked to json-c version: 0.18
+Dec 07 22:27:35.809650 yofc-kura-restart-r390bb-20261208 named[329]: compiled with zlib version: 1.3.1
+Dec 07 22:27:35.809666 yofc-kura-restart-r390bb-20261208 named[329]: linked to zlib version: 1.3.1
+Dec 07 22:27:35.809681 yofc-kura-restart-r390bb-20261208 named[329]: linked to maxminddb version: 1.12.2
+Dec 07 22:27:35.809692 yofc-kura-restart-r390bb-20261208 named[329]: compiled with protobuf-c version: 1.5.1
+Dec 07 22:27:35.809704 yofc-kura-restart-r390bb-20261208 named[329]: linked to protobuf-c version: 1.5.1
+Dec 07 22:27:35.809715 yofc-kura-restart-r390bb-20261208 named[329]: ----------------------------------------------------
+Dec 07 22:27:35.809726 yofc-kura-restart-r390bb-20261208 named[329]: BIND 9 is maintained by Internet Systems Consortium,
+Dec 07 22:27:35.809736 yofc-kura-restart-r390bb-20261208 named[329]: Inc. (ISC), a non-profit 501(c)(3) public-benefit
+Dec 07 22:27:35.809750 yofc-kura-restart-r390bb-20261208 named[329]: corporation.  Support and training for BIND 9 are
+Dec 07 22:27:35.809759 yofc-kura-restart-r390bb-20261208 named[329]: available at https://www.isc.org/support
+Dec 07 22:27:35.809769 yofc-kura-restart-r390bb-20261208 named[329]: ----------------------------------------------------
+Dec 07 22:27:35.809780 yofc-kura-restart-r390bb-20261208 named[329]: adjusted limit on open files from 1024 to 1048576
+Dec 07 22:27:35.809790 yofc-kura-restart-r390bb-20261208 named[329]: found 12 CPUs, using 12 worker threads
+Dec 07 22:27:35.811574 yofc-kura-restart-r390bb-20261208 named[329]: DNSSEC algorithms: RSASHA1 NSEC3RSASHA1 RSASHA256 RSASHA512 ECDSAP256SHA256 ECDSAP384SHA384 ED25519 ED448
+Dec 07 22:27:35.811672 yofc-kura-restart-r390bb-20261208 named[329]: DS algorithms: SHA-1 SHA-256 SHA-384
+Dec 07 22:27:35.811707 yofc-kura-restart-r390bb-20261208 named[329]: HMAC algorithms: HMAC-MD5 HMAC-SHA1 HMAC-SHA224 HMAC-SHA256 HMAC-SHA384 HMAC-SHA512
+Dec 07 22:27:35.811728 yofc-kura-restart-r390bb-20261208 named[329]: TKEY mode 2 support (Diffie-Hellman): no
+Dec 07 22:27:35.811751 yofc-kura-restart-r390bb-20261208 named[329]: TKEY mode 3 support (GSS-API): yes
+Dec 07 22:27:35.850825 yofc-kura-restart-r390bb-20261208 named[329]: the initial working directory is '/'
+Dec 07 22:27:35.850829 yofc-kura-restart-r390bb-20261208 named[329]: loading configuration from '/etc/bind/named.conf'
+Dec 07 22:27:35.850882 yofc-kura-restart-r390bb-20261208 named[329]: the working directory is now '/var/cache/bind'
+Dec 07 22:27:35.850949 yofc-kura-restart-r390bb-20261208 named[329]: looking for GeoIP2 databases in '/usr/share/GeoIP'
+Dec 07 22:27:35.851122 yofc-kura-restart-r390bb-20261208 named[329]: using default UDP/IPv4 port range: [32768, 60999]
+Dec 07 22:27:35.851220 yofc-kura-restart-r390bb-20261208 named[329]: using default UDP/IPv6 port range: [32768, 60999]
+Dec 07 22:27:35.851779 yofc-kura-restart-r390bb-20261208 named[329]: listening on IPv4 interface lo, 127.0.0.1#53
+Dec 07 22:27:35.852435 yofc-kura-restart-r390bb-20261208 named[329]: IPv6 socket API is incomplete; explicitly binding to each IPv6 address separately
+Dec 07 22:27:35.852440 yofc-kura-restart-r390bb-20261208 named[329]: listening on IPv6 interface lo, ::1#53
+Dec 07 22:27:35.853183 yofc-kura-restart-r390bb-20261208 named[329]: Disabling periodic interface re-scans timer
+Dec 07 22:27:35.853274 yofc-kura-restart-r390bb-20261208 named[329]: generating session key for dynamic DNS
+Dec 07 22:27:35.853927 yofc-kura-restart-r390bb-20261208 named[329]: none:98: 'max-cache-size 90%' - setting to 8097MB (out of 8997MB)
+Dec 07 22:27:35.854210 yofc-kura-restart-r390bb-20261208 named[329]: using built-in root key for view _default
+Dec 07 22:27:35.854358 yofc-kura-restart-r390bb-20261208 named[329]: set up managed keys zone for view _default, file 'managed-keys.bind'
+Dec 07 22:27:35.854408 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 10.IN-ADDR.ARPA
+Dec 07 22:27:35.854431 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 16.172.IN-ADDR.ARPA
+Dec 07 22:27:35.854449 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 17.172.IN-ADDR.ARPA
+Dec 07 22:27:35.854468 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 18.172.IN-ADDR.ARPA
+Dec 07 22:27:35.854487 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 19.172.IN-ADDR.ARPA
+Dec 07 22:27:35.854499 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 20.172.IN-ADDR.ARPA
+Dec 07 22:27:35.854518 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 21.172.IN-ADDR.ARPA
+Dec 07 22:27:35.854536 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 22.172.IN-ADDR.ARPA
+Dec 07 22:27:35.854551 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 23.172.IN-ADDR.ARPA
+Dec 07 22:27:35.854567 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 24.172.IN-ADDR.ARPA
+Dec 07 22:27:35.854583 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 25.172.IN-ADDR.ARPA
+Dec 07 22:27:35.854597 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 26.172.IN-ADDR.ARPA
+Dec 07 22:27:35.854619 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 27.172.IN-ADDR.ARPA
+Dec 07 22:27:35.854638 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 28.172.IN-ADDR.ARPA
+Dec 07 22:27:35.854651 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 29.172.IN-ADDR.ARPA
+Dec 07 22:27:35.854662 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 30.172.IN-ADDR.ARPA
+Dec 07 22:27:35.854676 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 31.172.IN-ADDR.ARPA
+Dec 07 22:27:35.854689 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 168.192.IN-ADDR.ARPA
+Dec 07 22:27:35.854704 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 64.100.IN-ADDR.ARPA
+Dec 07 22:27:35.854718 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 65.100.IN-ADDR.ARPA
+Dec 07 22:27:35.854731 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 66.100.IN-ADDR.ARPA
+Dec 07 22:27:35.854744 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 67.100.IN-ADDR.ARPA
+Dec 07 22:27:35.854759 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 68.100.IN-ADDR.ARPA
+Dec 07 22:27:35.854775 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 69.100.IN-ADDR.ARPA
+Dec 07 22:27:35.854789 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 70.100.IN-ADDR.ARPA
+Dec 07 22:27:35.854802 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 71.100.IN-ADDR.ARPA
+Dec 07 22:27:35.854816 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 72.100.IN-ADDR.ARPA
+Dec 07 22:27:35.854829 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 73.100.IN-ADDR.ARPA
+Dec 07 22:27:35.854843 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 74.100.IN-ADDR.ARPA
+Dec 07 22:27:35.854856 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 75.100.IN-ADDR.ARPA
+Dec 07 22:27:35.854869 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 76.100.IN-ADDR.ARPA
+Dec 07 22:27:35.854883 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 77.100.IN-ADDR.ARPA
+Dec 07 22:27:35.854912 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 78.100.IN-ADDR.ARPA
+Dec 07 22:27:35.854924 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 79.100.IN-ADDR.ARPA
+Dec 07 22:27:35.854938 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 80.100.IN-ADDR.ARPA
+Dec 07 22:27:35.854953 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 81.100.IN-ADDR.ARPA
+Dec 07 22:27:35.854966 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 82.100.IN-ADDR.ARPA
+Dec 07 22:27:35.854979 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 83.100.IN-ADDR.ARPA
+Dec 07 22:27:35.854993 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 84.100.IN-ADDR.ARPA
+Dec 07 22:27:35.855007 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 85.100.IN-ADDR.ARPA
+Dec 07 22:27:35.855022 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 86.100.IN-ADDR.ARPA
+Dec 07 22:27:35.855033 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 87.100.IN-ADDR.ARPA
+Dec 07 22:27:35.855048 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 88.100.IN-ADDR.ARPA
+Dec 07 22:27:35.855061 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 89.100.IN-ADDR.ARPA
+Dec 07 22:27:35.855079 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 90.100.IN-ADDR.ARPA
+Dec 07 22:27:35.855265 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 91.100.IN-ADDR.ARPA
+Dec 07 22:27:35.855326 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 92.100.IN-ADDR.ARPA
+Dec 07 22:27:35.855355 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 93.100.IN-ADDR.ARPA
+Dec 07 22:27:35.855400 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 94.100.IN-ADDR.ARPA
+Dec 07 22:27:35.855431 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 95.100.IN-ADDR.ARPA
+Dec 07 22:27:35.855459 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 96.100.IN-ADDR.ARPA
+Dec 07 22:27:35.855489 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 97.100.IN-ADDR.ARPA
+Dec 07 22:27:35.855526 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 98.100.IN-ADDR.ARPA
+Dec 07 22:27:35.855555 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 99.100.IN-ADDR.ARPA
+Dec 07 22:27:35.855581 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 100.100.IN-ADDR.ARPA
+Dec 07 22:27:35.855613 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 101.100.IN-ADDR.ARPA
+Dec 07 22:27:35.855641 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 102.100.IN-ADDR.ARPA
+Dec 07 22:27:35.855678 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 103.100.IN-ADDR.ARPA
+Dec 07 22:27:35.855709 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 104.100.IN-ADDR.ARPA
+Dec 07 22:27:35.855825 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 105.100.IN-ADDR.ARPA
+Dec 07 22:27:35.855872 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 106.100.IN-ADDR.ARPA
+Dec 07 22:27:35.855920 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 107.100.IN-ADDR.ARPA
+Dec 07 22:27:35.855964 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 108.100.IN-ADDR.ARPA
+Dec 07 22:27:35.855998 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 109.100.IN-ADDR.ARPA
+Dec 07 22:27:35.856029 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 110.100.IN-ADDR.ARPA
+Dec 07 22:27:35.856066 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 111.100.IN-ADDR.ARPA
+Dec 07 22:27:35.856104 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 112.100.IN-ADDR.ARPA
+Dec 07 22:27:35.856135 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 113.100.IN-ADDR.ARPA
+Dec 07 22:27:35.856177 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 114.100.IN-ADDR.ARPA
+Dec 07 22:27:35.856215 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 115.100.IN-ADDR.ARPA
+Dec 07 22:27:35.856240 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 116.100.IN-ADDR.ARPA
+Dec 07 22:27:35.856271 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 117.100.IN-ADDR.ARPA
+Dec 07 22:27:35.856407 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 118.100.IN-ADDR.ARPA
+Dec 07 22:27:35.856480 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 119.100.IN-ADDR.ARPA
+Dec 07 22:27:35.856514 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 120.100.IN-ADDR.ARPA
+Dec 07 22:27:35.856549 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 121.100.IN-ADDR.ARPA
+Dec 07 22:27:35.856584 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 122.100.IN-ADDR.ARPA
+Dec 07 22:27:35.856617 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 123.100.IN-ADDR.ARPA
+Dec 07 22:27:35.856648 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 124.100.IN-ADDR.ARPA
+Dec 07 22:27:35.856680 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 125.100.IN-ADDR.ARPA
+Dec 07 22:27:35.856707 yofc-kura-restart-r390bb-20261208 sshd[381]: Server listening on 0.0.0.0 port 22.
+Dec 07 22:27:35.856722 yofc-kura-restart-r390bb-20261208 sshd[381]: Server listening on :: port 22.
+Dec 07 22:27:35.857092 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 126.100.IN-ADDR.ARPA
+Dec 07 22:27:35.857121 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 127.100.IN-ADDR.ARPA
+Dec 07 22:27:35.857143 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 0.IN-ADDR.ARPA
+Dec 07 22:27:35.857161 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 127.IN-ADDR.ARPA
+Dec 07 22:27:35.857186 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 254.169.IN-ADDR.ARPA
+Dec 07 22:27:35.857199 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 2.0.192.IN-ADDR.ARPA
+Dec 07 22:27:35.857214 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 100.51.198.IN-ADDR.ARPA
+Dec 07 22:27:35.857218 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 113.0.203.IN-ADDR.ARPA
+Dec 07 22:27:35.857224 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 255.255.255.255.IN-ADDR.ARPA
+Dec 07 22:27:35.857230 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.IP6.ARPA
+Dec 07 22:27:35.857234 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.IP6.ARPA
+Dec 07 22:27:35.857237 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: D.F.IP6.ARPA
+Dec 07 22:27:35.857246 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 8.E.F.IP6.ARPA
+Dec 07 22:27:35.857251 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 9.E.F.IP6.ARPA
+Dec 07 22:27:35.857255 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: A.E.F.IP6.ARPA
+Dec 07 22:27:35.857258 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: B.E.F.IP6.ARPA
+Dec 07 22:27:35.857261 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: 8.B.D.0.1.0.0.2.IP6.ARPA
+Dec 07 22:27:35.857265 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: EMPTY.AS112.ARPA
+Dec 07 22:27:35.857268 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: HOME.ARPA
+Dec 07 22:27:35.857271 yofc-kura-restart-r390bb-20261208 named[329]: automatic empty zone: RESOLVER.ARPA
+Dec 07 22:27:35.857572 yofc-kura-restart-r390bb-20261208 named[329]: configuring command channel from '/etc/bind/rndc.key'
+Dec 07 22:27:35.857619 yofc-kura-restart-r390bb-20261208 named[329]: command channel listening on 127.0.0.1#953
+Dec 07 22:27:35.857621 yofc-kura-restart-r390bb-20261208 named[329]: configuring command channel from '/etc/bind/rndc.key'
+Dec 07 22:27:35.857636 yofc-kura-restart-r390bb-20261208 named[329]: command channel listening on ::1#953
+Dec 07 22:27:35.858044 yofc-kura-restart-r390bb-20261208 named[329]: managed-keys-zone: loaded serial 2
+Dec 07 22:27:35.862065 yofc-kura-restart-r390bb-20261208 named[329]: all zones loaded
+Dec 07 22:27:35.862324 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './DNSKEY/IN': 2001:500:12::d0d#53
+Dec 07 22:27:35.862421 yofc-kura-restart-r390bb-20261208 named[329]: FIPS mode is disabled
+Dec 07 22:27:35.862617 yofc-kura-restart-r390bb-20261208 named[329]: running
+Dec 07 22:27:35.862735 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './DNSKEY/IN': 2001:dc3::35#53
+Dec 07 22:27:35.862770 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './NS/IN': 2001:dc3::35#53
+Dec 07 22:27:35.862801 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './DNSKEY/IN': 2001:7fd::1#53
+Dec 07 22:27:35.862832 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './NS/IN': 2801:1b8:10::b#53
+Dec 07 22:27:35.862862 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './DNSKEY/IN': 2801:1b8:10::b#53
+Dec 07 22:27:35.862897 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './NS/IN': 2001:7fd::1#53
+Dec 07 22:27:35.862917 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './DNSKEY/IN': 2001:503:c27::2:30#53
+Dec 07 22:27:35.863055 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './NS/IN': 2001:503:c27::2:30#53
+Dec 07 22:27:35.863191 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './DNSKEY/IN': 2001:500:1::53#53
+Dec 07 22:27:35.863238 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './NS/IN': 2001:500:1::53#53
+Dec 07 22:27:35.863271 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './DNSKEY/IN': 2001:500:2::c#53
+Dec 07 22:27:35.863305 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './NS/IN': 2001:500:2::c#53
+Dec 07 22:27:35.863317 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './DNSKEY/IN': 2001:500:2f::f#53
+Dec 07 22:27:35.863325 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './NS/IN': 2001:500:2f::f#53
+Dec 07 22:27:35.863341 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './DNSKEY/IN': 2001:500:a8::e#53
+Dec 07 22:27:35.863350 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './NS/IN': 2001:500:a8::e#53
+Dec 07 22:27:35.863366 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './DNSKEY/IN': 2001:500:9f::42#53
+Dec 07 22:27:35.863374 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './NS/IN': 2001:500:9f::42#53
+Dec 07 22:27:35.863390 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './DNSKEY/IN': 2001:503:ba3e::2:30#53
+Dec 07 22:27:35.863406 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './NS/IN': 2001:503:ba3e::2:30#53
+Dec 07 22:27:35.863423 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './DNSKEY/IN': 2001:500:2d::d#53
+Dec 07 22:27:35.863431 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './NS/IN': 2001:500:2d::d#53
+Dec 07 22:27:35.863438 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './DNSKEY/IN': 2001:7fe::53#53
+Dec 07 22:27:35.863456 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './NS/IN': 2001:7fe::53#53
+Dec 07 22:27:35.863465 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './DNSKEY/IN': 199.7.83.42#53
+Dec 07 22:27:35.863473 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './NS/IN': 199.7.83.42#53
+Dec 07 22:27:35.863482 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './DNSKEY/IN': 192.203.230.10#53
+Dec 07 22:27:35.863489 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './NS/IN': 198.41.0.4#53
+Dec 07 22:27:35.863508 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './DNSKEY/IN': 198.41.0.4#53
+Dec 07 22:27:35.863517 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './NS/IN': 192.203.230.10#53
+Dec 07 22:27:35.863537 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './DNSKEY/IN': 192.5.5.241#53
+Dec 07 22:27:35.863545 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './NS/IN': 192.5.5.241#53
+Dec 07 22:27:35.863552 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './DNSKEY/IN': 170.247.170.2#53
+Dec 07 22:27:35.863571 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './NS/IN': 170.247.170.2#53
+Dec 07 22:27:35.863581 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './DNSKEY/IN': 202.12.27.33#53
+Dec 07 22:27:35.863590 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './NS/IN': 202.12.27.33#53
+Dec 07 22:27:35.863604 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './DNSKEY/IN': 193.0.14.129#53
+Dec 07 22:27:35.863616 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './NS/IN': 193.0.14.129#53
+Dec 07 22:27:35.863632 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './DNSKEY/IN': 199.7.91.13#53
+Dec 07 22:27:35.863640 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './NS/IN': 199.7.91.13#53
+Dec 07 22:27:35.863648 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './DNSKEY/IN': 192.36.148.17#53
+Dec 07 22:27:35.863654 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './NS/IN': 192.36.148.17#53
+Dec 07 22:27:35.863660 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './DNSKEY/IN': 198.97.190.53#53
+Dec 07 22:27:35.863671 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './NS/IN': 192.112.36.4#53
+Dec 07 22:27:35.863677 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './DNSKEY/IN': 192.112.36.4#53
+Dec 07 22:27:35.863684 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './NS/IN': 198.97.190.53#53
+Dec 07 22:27:35.863691 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './DNSKEY/IN': 192.33.4.12#53
+Dec 07 22:27:35.863711 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './NS/IN': 192.33.4.12#53
+Dec 07 22:27:35.863719 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './DNSKEY/IN': 192.58.128.30#53
+Dec 07 22:27:35.863785 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './NS/IN': 192.58.128.30#53
+Dec 07 22:27:35.863802 yofc-kura-restart-r390bb-20261208 named[329]: managed-keys-zone: Unable to fetch DNSKEY set '.': failure
+Dec 07 22:27:35.866579 yofc-kura-restart-r390bb-20261208 named[329]: network unreachable resolving './NS/IN': 2001:500:12::d0d#53
+Dec 07 22:27:35.866757 yofc-kura-restart-r390bb-20261208 named[329]: resolver priming query complete: failure
+Dec 07 22:27:35.867323 yofc-kura-restart-r390bb-20261208 systemd-helper[407]: dnsmasq: failed to create listening socket for port 53: Address already in use
+Dec 07 22:27:35.867375 yofc-kura-restart-r390bb-20261208 dnsmasq[407]: failed to create listening socket for port 53: Address already in use
+Dec 07 22:27:35.867403 yofc-kura-restart-r390bb-20261208 dnsmasq[407]: FAILED to start up
+Dec 07 22:27:36.180530 yofc-kura-restart-r390bb-20261208 python3[429]: Kura su PAM policy check-installed accepted.
+Dec 07 22:27:36.706376 yofc-kura-restart-r390bb-20261208 sh[508]: [gen_config_ini] duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+Dec 07 22:27:36.991615 yofc-kura-restart-r390bb-20261208 yofc-management-agent[834]: 2026-12-07T22:27:36.991550Z  INFO yofc_management_agent: agent local control ready socket=/run/kura-management-agent-runtime/control.sock
+Dec 07 22:27:52.002870 yofc-kura-restart-r390bb-20261208 named[329]: received control channel command 'stop'
+Dec 07 22:28:13.825290 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682493.8252] manager: (test-r390b): new Veth device (/org/freedesktop/NetworkManager/Devices/2)
+Dec 07 22:28:13.825654 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682493.8256] settings: (test-r390b): created default wired connection 'Wired connection 1'
+Dec 07 22:28:13.825697 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682493.8256] device (test-r390b): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+Dec 07 22:28:13.830464 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682493.8304] device (test-r390b): carrier: link connected
+Dec 07 22:28:13.830750 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682493.8307] device (test-r390b): state change: unavailable -> disconnected (reason 'connection-assumed', managed-type: 'external')
+Dec 07 22:28:13.830918 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.3' (uid=0 pid=319 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 22:28:13.830874 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682493.8308] device (test-r390b): Activation: starting connection 'test-r390b' (21fb54fc-0e1d-43a2-8708-2574acd31733)
+Dec 07 22:28:13.830899 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682493.8308] device (test-r390b): state change: disconnected -> prepare (reason 'none', managed-type: 'external')
+Dec 07 22:28:13.830936 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682493.8309] device (test-r390b): state change: prepare -> config (reason 'none', managed-type: 'external')
+Dec 07 22:28:13.830964 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682493.8309] device (test-r390b): state change: config -> ip-config (reason 'none', managed-type: 'external')
+Dec 07 22:28:13.830994 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682493.8309] device (test-r390b): state change: ip-config -> ip-check (reason 'none', managed-type: 'external')
+Dec 07 22:28:13.842291 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 07 22:28:13.844202 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682493.8441] device (test-r390b): state change: ip-check -> secondaries (reason 'none', managed-type: 'external')
+Dec 07 22:28:13.844341 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682493.8443] device (test-r390b): state change: secondaries -> activated (reason 'none', managed-type: 'external')
+Dec 07 22:28:13.844536 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682493.8445] manager: NetworkManager state is now CONNECTED_LOCAL
+Dec 07 22:28:13.844652 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682493.8446] device (test-r390b): Activation: successful, device activated.
+Dec 07 22:28:16.904066 yofc-kura-restart-r390bb-20261208 sshd-session[1641]: Connection closed by 192.0.2.2 port 36828
+Dec 07 22:28:25.935920 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682505.9359] device (test-r390b): state change: activated -> unmanaged (reason 'unmanaged', managed-type: 'removed')
+Dec 07 22:28:25.936098 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682505.9360] manager: NetworkManager state is now DISCONNECTED
+Dec 07 22:28:25.936733 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.3' (uid=0 pid=319 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 22:28:25.952704 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 07 22:28:44.690371 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682524.6903] manager: (test-r390b): new Veth device (/org/freedesktop/NetworkManager/Devices/3)
+Dec 07 22:28:44.690696 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682524.6906] settings: (test-r390b): created default wired connection 'Wired connection 1'
+Dec 07 22:28:44.690741 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682524.6907] device (test-r390b): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+Dec 07 22:28:44.696449 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682524.6964] device (test-r390b): carrier: link connected
+Dec 07 22:28:44.696475 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.3' (uid=0 pid=319 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 22:28:44.696740 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682524.6967] device (test-r390b): state change: unavailable -> disconnected (reason 'connection-assumed', managed-type: 'external')
+Dec 07 22:28:44.696865 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682524.6968] device (test-r390b): Activation: starting connection 'test-r390b' (d7208dc0-705d-4c3c-b5a2-6fb140574cd0)
+Dec 07 22:28:44.696881 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682524.6968] device (test-r390b): state change: disconnected -> prepare (reason 'none', managed-type: 'external')
+Dec 07 22:28:44.696925 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682524.6969] device (test-r390b): state change: prepare -> config (reason 'none', managed-type: 'external')
+Dec 07 22:28:44.696953 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682524.6969] device (test-r390b): state change: config -> ip-config (reason 'none', managed-type: 'external')
+Dec 07 22:28:44.696982 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682524.6969] device (test-r390b): state change: ip-config -> ip-check (reason 'none', managed-type: 'external')
+Dec 07 22:28:44.705704 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 07 22:28:44.706917 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682524.7069] device (test-r390b): state change: ip-check -> secondaries (reason 'none', managed-type: 'external')
+Dec 07 22:28:44.706985 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682524.7069] device (test-r390b): state change: secondaries -> activated (reason 'none', managed-type: 'external')
+Dec 07 22:28:44.707077 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682524.7070] manager: NetworkManager state is now CONNECTED_LOCAL
+Dec 07 22:28:44.707157 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682524.7071] device (test-r390b): Activation: successful, device activated.
+Dec 07 22:29:05.396797 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682545.3967] device (test-r390b): state change: activated -> unmanaged (reason 'unmanaged', managed-type: 'removed')
+Dec 07 22:29:05.397168 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682545.3971] manager: NetworkManager state is now DISCONNECTED
+Dec 07 22:29:05.397377 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.3' (uid=0 pid=319 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 22:29:05.404119 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 07 22:29:39.537463 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682579.5374] manager: (test-r390b): new Veth device (/org/freedesktop/NetworkManager/Devices/4)
+Dec 07 22:29:39.537836 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682579.5378] settings: (test-r390b): created default wired connection 'Wired connection 1'
+Dec 07 22:29:39.537881 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682579.5378] device (test-r390b): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+Dec 07 22:29:39.543441 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682579.5434] device (test-r390b): carrier: link connected
+Dec 07 22:29:39.543767 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682579.5437] device (test-r390b): state change: unavailable -> disconnected (reason 'connection-assumed', managed-type: 'external')
+Dec 07 22:29:39.543791 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.3' (uid=0 pid=319 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 22:29:39.544084 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682579.5440] device (test-r390b): Activation: starting connection 'test-r390b' (c53664bf-02e7-4787-8ec8-3721b1ff241f)
+Dec 07 22:29:39.544140 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682579.5441] device (test-r390b): state change: disconnected -> prepare (reason 'none', managed-type: 'external')
+Dec 07 22:29:39.544207 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682579.5442] device (test-r390b): state change: prepare -> config (reason 'none', managed-type: 'external')
+Dec 07 22:29:39.544261 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682579.5442] device (test-r390b): state change: config -> ip-config (reason 'none', managed-type: 'external')
+Dec 07 22:29:39.544316 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682579.5443] device (test-r390b): state change: ip-config -> ip-check (reason 'none', managed-type: 'external')
+Dec 07 22:29:39.552168 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 07 22:29:39.553233 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682579.5532] device (test-r390b): state change: ip-check -> secondaries (reason 'none', managed-type: 'external')
+Dec 07 22:29:39.553348 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682579.5533] device (test-r390b): state change: secondaries -> activated (reason 'none', managed-type: 'external')
+Dec 07 22:29:39.553422 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682579.5534] manager: NetworkManager state is now CONNECTED_LOCAL
+Dec 07 22:29:39.553477 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682579.5534] device (test-r390b): Activation: successful, device activated.
+Dec 07 22:29:42.603342 yofc-kura-restart-r390bb-20261208 sshd-session[2324]: Connection closed by 192.0.2.2 port 40928
+Dec 07 22:29:51.631632 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682591.6316] device (test-r390b): state change: activated -> unmanaged (reason 'unmanaged', managed-type: 'removed')
+Dec 07 22:29:51.632402 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682591.6323] manager: NetworkManager state is now DISCONNECTED
+Dec 07 22:29:51.634591 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.3' (uid=0 pid=319 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 22:29:51.649452 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 07 22:30:01.532004 yofc-kura-restart-r390bb-20261208 CRON[2477]: pam_env(cron:session): Unable to open env file: /etc/default/locale
+Dec 07 22:30:01.532084 yofc-kura-restart-r390bb-20261208 CRON[2477]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+Dec 07 22:30:01.532541 yofc-kura-restart-r390bb-20261208 CRON[2479]: (root) CMD (/usr/sbin/logrotate --state /var/log/logrotate-kura.status /etc/logrotate-kura.conf)
+Dec 07 22:30:01.542777 yofc-kura-restart-r390bb-20261208 CRON[2477]: pam_unix(cron:session): session closed for user root
+Dec 07 22:30:10.303830 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682610.3038] manager: (test-r390b): new Veth device (/org/freedesktop/NetworkManager/Devices/5)
+Dec 07 22:30:10.304145 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682610.3041] settings: (test-r390b): created default wired connection 'Wired connection 1'
+Dec 07 22:30:10.304184 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682610.3041] device (test-r390b): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+Dec 07 22:30:10.305272 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.3' (uid=0 pid=319 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 22:30:10.306251 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682610.3062] device (test-r390b): carrier: link connected
+Dec 07 22:30:10.306403 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682610.3064] device (test-r390b): state change: unavailable -> disconnected (reason 'carrier-changed', managed-type: 'full')
+Dec 07 22:30:10.306516 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682610.3065] policy: auto-activating connection 'Wired connection 1' (145ebaed-0c3f-3adf-8a68-665fc41ee93b)
+Dec 07 22:30:10.307183 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682610.3071] device (test-r390b): Activation: starting connection 'Wired connection 1' (145ebaed-0c3f-3adf-8a68-665fc41ee93b)
+Dec 07 22:30:10.307199 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682610.3071] device (test-r390b): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+Dec 07 22:30:10.307268 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682610.3072] manager: NetworkManager state is now CONNECTING
+Dec 07 22:30:10.307319 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682610.3073] device (test-r390b): state change: prepare -> config (reason 'none', managed-type: 'full')
+Dec 07 22:30:10.307657 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682610.3076] device (test-r390b): state change: config -> ip-config (reason 'none', managed-type: 'full')
+Dec 07 22:30:10.307767 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682610.3077] dhcp4 (test-r390b): activation: beginning transaction (timeout in 45 seconds)
+Dec 07 22:30:10.312351 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 07 22:30:30.969249 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682630.9692] dhcp4 (test-r390b): canceled DHCP transaction
+Dec 07 22:30:30.969255 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682630.9692] dhcp4 (test-r390b): state changed no lease
+Dec 07 22:30:30.970185 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682630.9701] device (test-r390b): state change: ip-config -> unmanaged (reason 'unmanaged', managed-type: 'removed')
+Dec 07 22:30:30.970254 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682630.9702] manager: NetworkManager state is now DISCONNECTED
+Dec 07 22:30:30.971154 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.3' (uid=0 pid=319 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 22:30:30.977829 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 07 22:31:05.139907 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682665.1398] manager: (test-r390b): new Veth device (/org/freedesktop/NetworkManager/Devices/6)
+Dec 07 22:31:05.141449 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682665.1414] settings: (test-r390b): created default wired connection 'Wired connection 1'
+Dec 07 22:31:05.141502 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682665.1414] device (test-r390b): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+Dec 07 22:31:05.146167 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682665.1461] device (test-r390b): carrier: link connected
+Dec 07 22:31:05.146433 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.3' (uid=0 pid=319 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 22:31:05.146501 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682665.1464] device (test-r390b): state change: unavailable -> disconnected (reason 'connection-assumed', managed-type: 'external')
+Dec 07 22:31:05.146633 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682665.1466] device (test-r390b): Activation: starting connection 'test-r390b' (dff5dc3d-26ac-4979-b3be-7ea7c2720c4e)
+Dec 07 22:31:05.146651 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682665.1466] device (test-r390b): state change: disconnected -> prepare (reason 'none', managed-type: 'external')
+Dec 07 22:31:05.146689 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682665.1466] device (test-r390b): state change: prepare -> config (reason 'none', managed-type: 'external')
+Dec 07 22:31:05.146717 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682665.1467] device (test-r390b): state change: config -> ip-config (reason 'none', managed-type: 'external')
+Dec 07 22:31:05.146748 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682665.1467] device (test-r390b): state change: ip-config -> ip-check (reason 'none', managed-type: 'external')
+Dec 07 22:31:05.156041 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 07 22:31:05.156991 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682665.1569] device (test-r390b): state change: ip-check -> secondaries (reason 'none', managed-type: 'external')
+Dec 07 22:31:05.157049 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682665.1570] device (test-r390b): state change: secondaries -> activated (reason 'none', managed-type: 'external')
+Dec 07 22:31:05.157124 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682665.1571] manager: NetworkManager state is now CONNECTED_LOCAL
+Dec 07 22:31:05.157181 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682665.1571] device (test-r390b): Activation: successful, device activated.
+Dec 07 22:31:08.231033 yofc-kura-restart-r390bb-20261208 sshd-session[3044]: Connection closed by 192.0.2.2 port 56340
+Dec 07 22:31:17.270731 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682677.2707] device (test-r390b): state change: activated -> unmanaged (reason 'unmanaged', managed-type: 'removed')
+Dec 07 22:31:17.271267 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682677.2712] manager: NetworkManager state is now DISCONNECTED
+Dec 07 22:31:17.272231 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.3' (uid=0 pid=319 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 22:31:17.288599 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 07 22:31:35.968895 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682695.9688] manager: (test-r390b): new Veth device (/org/freedesktop/NetworkManager/Devices/7)
+Dec 07 22:31:35.969225 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682695.9692] settings: (test-r390b): created default wired connection 'Wired connection 1'
+Dec 07 22:31:35.969265 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682695.9692] device (test-r390b): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+Dec 07 22:31:35.970915 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.3' (uid=0 pid=319 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 22:31:35.971191 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682695.9711] device (test-r390b): carrier: link connected
+Dec 07 22:31:35.971282 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682695.9712] device (test-r390b): state change: unavailable -> disconnected (reason 'carrier-changed', managed-type: 'full')
+Dec 07 22:31:35.971405 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682695.9714] policy: auto-activating connection 'Wired connection 1' (3cd81325-8f9b-3a07-aa06-52d4b09a94db)
+Dec 07 22:31:35.972504 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682695.9724] device (test-r390b): Activation: starting connection 'Wired connection 1' (3cd81325-8f9b-3a07-aa06-52d4b09a94db)
+Dec 07 22:31:35.972575 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682695.9725] device (test-r390b): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+Dec 07 22:31:35.972653 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682695.9726] manager: NetworkManager state is now CONNECTING
+Dec 07 22:31:35.972719 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682695.9727] device (test-r390b): state change: prepare -> config (reason 'none', managed-type: 'full')
+Dec 07 22:31:35.972830 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682695.9728] device (test-r390b): state change: config -> ip-config (reason 'none', managed-type: 'full')
+Dec 07 22:31:35.972942 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682695.9729] dhcp4 (test-r390b): activation: beginning transaction (timeout in 45 seconds)
+Dec 07 22:31:35.978478 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 07 22:31:56.633631 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682716.6336] dhcp4 (test-r390b): canceled DHCP transaction
+Dec 07 22:31:56.633637 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682716.6336] dhcp4 (test-r390b): state changed no lease
+Dec 07 22:31:56.633742 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682716.6337] device (test-r390b): state change: ip-config -> unmanaged (reason 'unmanaged', managed-type: 'removed')
+Dec 07 22:31:56.633811 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682716.6338] manager: NetworkManager state is now DISCONNECTED
+Dec 07 22:31:56.634458 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.3' (uid=0 pid=319 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 22:31:56.640804 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 07 22:32:30.731192 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682750.7311] manager: (test-r390b): new Veth device (/org/freedesktop/NetworkManager/Devices/8)
+Dec 07 22:32:30.731553 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682750.7315] settings: (test-r390b): created default wired connection 'Wired connection 1'
+Dec 07 22:32:30.731602 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682750.7315] device (test-r390b): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+Dec 07 22:32:30.737357 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682750.7373] device (test-r390b): carrier: link connected
+Dec 07 22:32:30.737609 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.3' (uid=0 pid=319 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 22:32:30.738429 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682750.7384] device (test-r390b): state change: unavailable -> disconnected (reason 'connection-assumed', managed-type: 'external')
+Dec 07 22:32:30.739054 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682750.7390] device (test-r390b): Activation: starting connection 'test-r390b' (1477f465-f5f9-4892-8c5d-161dab6e5502)
+Dec 07 22:32:30.739092 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682750.7390] device (test-r390b): state change: disconnected -> prepare (reason 'none', managed-type: 'external')
+Dec 07 22:32:30.739141 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682750.7391] device (test-r390b): state change: prepare -> config (reason 'none', managed-type: 'external')
+Dec 07 22:32:30.739177 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682750.7391] device (test-r390b): state change: config -> ip-config (reason 'none', managed-type: 'external')
+Dec 07 22:32:30.739217 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682750.7392] device (test-r390b): state change: ip-config -> ip-check (reason 'none', managed-type: 'external')
+Dec 07 22:32:30.749206 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 07 22:32:30.750025 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682750.7500] device (test-r390b): state change: ip-check -> secondaries (reason 'none', managed-type: 'external')
+Dec 07 22:32:30.750073 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682750.7500] device (test-r390b): state change: secondaries -> activated (reason 'none', managed-type: 'external')
+Dec 07 22:32:30.750148 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682750.7501] manager: NetworkManager state is now CONNECTED_LOCAL
+Dec 07 22:32:30.750203 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682750.7502] device (test-r390b): Activation: successful, device activated.
+Dec 07 22:32:33.802927 yofc-kura-restart-r390bb-20261208 sshd-session[3757]: Connection closed by 192.0.2.2 port 46022
+Dec 07 22:32:42.832983 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682762.8329] device (test-r390b): state change: activated -> unmanaged (reason 'unmanaged', managed-type: 'removed')
+Dec 07 22:32:42.833135 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682762.8331] manager: NetworkManager state is now DISCONNECTED
+Dec 07 22:32:42.836326 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.3' (uid=0 pid=319 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 22:32:42.851311 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 07 22:33:01.528969 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682781.5289] manager: (test-r390b): new Veth device (/org/freedesktop/NetworkManager/Devices/9)
+Dec 07 22:33:01.529280 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682781.5292] settings: (test-r390b): created default wired connection 'Wired connection 1'
+Dec 07 22:33:01.529318 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682781.5293] device (test-r390b): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+Dec 07 22:33:01.530471 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682781.5304] device (test-r390b): carrier: link connected
+Dec 07 22:33:01.530564 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682781.5305] device (test-r390b): state change: unavailable -> disconnected (reason 'carrier-changed', managed-type: 'full')
+Dec 07 22:33:01.530603 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.3' (uid=0 pid=319 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 22:33:01.530658 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682781.5306] policy: auto-activating connection 'Wired connection 1' (1f16336c-bdd4-3540-9f9a-86c8043e0424)
+Dec 07 22:33:01.531284 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682781.5312] device (test-r390b): Activation: starting connection 'Wired connection 1' (1f16336c-bdd4-3540-9f9a-86c8043e0424)
+Dec 07 22:33:01.531301 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682781.5312] device (test-r390b): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+Dec 07 22:33:01.531345 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682781.5313] manager: NetworkManager state is now CONNECTING
+Dec 07 22:33:01.531377 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682781.5313] device (test-r390b): state change: prepare -> config (reason 'none', managed-type: 'full')
+Dec 07 22:33:01.531461 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682781.5314] device (test-r390b): state change: config -> ip-config (reason 'none', managed-type: 'full')
+Dec 07 22:33:01.531548 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682781.5315] dhcp4 (test-r390b): activation: beginning transaction (timeout in 45 seconds)
+Dec 07 22:33:01.538515 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 07 22:33:22.353342 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682802.3533] dhcp4 (test-r390b): canceled DHCP transaction
+Dec 07 22:33:22.353348 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682802.3533] dhcp4 (test-r390b): state changed no lease
+Dec 07 22:33:22.353988 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682802.3539] device (test-r390b): state change: ip-config -> unmanaged (reason 'unmanaged', managed-type: 'removed')
+Dec 07 22:33:22.354539 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.3' (uid=0 pid=319 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 22:33:22.354075 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682802.3540] manager: NetworkManager state is now DISCONNECTED
+Dec 07 22:33:22.361578 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 07 22:33:56.536634 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682836.5366] manager: (test-r390b): new Veth device (/org/freedesktop/NetworkManager/Devices/10)
+Dec 07 22:33:56.536964 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682836.5369] settings: (test-r390b): created default wired connection 'Wired connection 1'
+Dec 07 22:33:56.537060 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682836.5370] device (test-r390b): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+Dec 07 22:33:56.541380 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682836.5413] device (test-r390b): carrier: link connected
+Dec 07 22:33:56.541669 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.3' (uid=0 pid=319 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 22:33:56.542467 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682836.5424] device (test-r390b): state change: unavailable -> disconnected (reason 'connection-assumed', managed-type: 'external')
+Dec 07 22:33:56.542595 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682836.5425] device (test-r390b): Activation: starting connection 'test-r390b' (d2b82c22-d865-4daf-bbc6-f9a6ed8e2c6a)
+Dec 07 22:33:56.542611 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682836.5426] device (test-r390b): state change: disconnected -> prepare (reason 'none', managed-type: 'external')
+Dec 07 22:33:56.542649 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682836.5426] device (test-r390b): state change: prepare -> config (reason 'none', managed-type: 'external')
+Dec 07 22:33:56.542678 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682836.5426] device (test-r390b): state change: config -> ip-config (reason 'none', managed-type: 'external')
+Dec 07 22:33:56.542707 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682836.5427] device (test-r390b): state change: ip-config -> ip-check (reason 'none', managed-type: 'external')
+Dec 07 22:33:56.550362 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 07 22:33:56.551244 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682836.5512] device (test-r390b): state change: ip-check -> secondaries (reason 'none', managed-type: 'external')
+Dec 07 22:33:56.551349 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682836.5513] device (test-r390b): state change: secondaries -> activated (reason 'none', managed-type: 'external')
+Dec 07 22:33:56.551418 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682836.5514] manager: NetworkManager state is now CONNECTED_LOCAL
+Dec 07 22:33:56.551469 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682836.5514] device (test-r390b): Activation: successful, device activated.
+Dec 07 22:33:59.629120 yofc-kura-restart-r390bb-20261208 sshd-session[4470]: Connection closed by 192.0.2.2 port 33698
+Dec 07 22:34:08.663499 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682848.6634] device (test-r390b): state change: activated -> unmanaged (reason 'unmanaged', managed-type: 'removed')
+Dec 07 22:34:08.663640 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682848.6636] manager: NetworkManager state is now DISCONNECTED
+Dec 07 22:34:08.665850 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.3' (uid=0 pid=319 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 22:34:08.687708 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 07 22:34:27.409432 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682867.4094] manager: (test-r390b): new Veth device (/org/freedesktop/NetworkManager/Devices/11)
+Dec 07 22:34:27.409760 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682867.4097] settings: (test-r390b): created default wired connection 'Wired connection 1'
+Dec 07 22:34:27.409807 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682867.4098] device (test-r390b): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+Dec 07 22:34:27.415124 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682867.4151] device (test-r390b): carrier: link connected
+Dec 07 22:34:27.415173 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.3' (uid=0 pid=319 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 22:34:27.415745 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682867.4157] device (test-r390b): state change: unavailable -> disconnected (reason 'connection-assumed', managed-type: 'external')
+Dec 07 22:34:27.415891 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682867.4158] device (test-r390b): Activation: starting connection 'test-r390b' (597358b0-32bd-49a7-953d-651e5b3555c5)
+Dec 07 22:34:27.415909 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682867.4159] device (test-r390b): state change: disconnected -> prepare (reason 'none', managed-type: 'external')
+Dec 07 22:34:27.415946 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682867.4159] device (test-r390b): state change: prepare -> config (reason 'none', managed-type: 'external')
+Dec 07 22:34:27.415981 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682867.4159] device (test-r390b): state change: config -> ip-config (reason 'none', managed-type: 'external')
+Dec 07 22:34:27.416013 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682867.4160] device (test-r390b): state change: ip-config -> ip-check (reason 'none', managed-type: 'external')
+Dec 07 22:34:27.423221 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 07 22:34:27.424772 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682867.4247] device (test-r390b): state change: ip-check -> secondaries (reason 'none', managed-type: 'external')
+Dec 07 22:34:27.424826 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682867.4248] device (test-r390b): state change: secondaries -> activated (reason 'none', managed-type: 'external')
+Dec 07 22:34:27.424911 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682867.4249] manager: NetworkManager state is now CONNECTED_LOCAL
+Dec 07 22:34:27.424964 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682867.4249] device (test-r390b): Activation: successful, device activated.
+Dec 07 22:34:48.078653 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682888.0786] device (test-r390b): state change: activated -> unmanaged (reason 'unmanaged', managed-type: 'removed')
+Dec 07 22:34:48.078726 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682888.0787] manager: NetworkManager state is now DISCONNECTED
+Dec 07 22:34:48.079675 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.3' (uid=0 pid=319 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 22:34:48.086991 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 07 22:35:01.579416 yofc-kura-restart-r390bb-20261208 CRON[4952]: pam_env(cron:session): Unable to open env file: /etc/default/locale
+Dec 07 22:35:01.579488 yofc-kura-restart-r390bb-20261208 CRON[4952]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+Dec 07 22:35:01.581474 yofc-kura-restart-r390bb-20261208 CRON[4954]: (root) CMD (/usr/sbin/logrotate --state /var/log/logrotate-kura.status /etc/logrotate-kura.conf)
+Dec 07 22:35:01.597201 yofc-kura-restart-r390bb-20261208 CRON[4952]: pam_unix(cron:session): session closed for user root
+Dec 07 22:35:22.212823 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682922.2128] manager: (test-r390b): new Veth device (/org/freedesktop/NetworkManager/Devices/12)
+Dec 07 22:35:22.213322 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682922.2133] settings: (test-r390b): created default wired connection 'Wired connection 1'
+Dec 07 22:35:22.213364 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682922.2133] device (test-r390b): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+Dec 07 22:35:22.218442 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682922.2184] device (test-r390b): carrier: link connected
+Dec 07 22:35:22.218690 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.3' (uid=0 pid=319 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 22:35:22.219646 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682922.2196] device (test-r390b): state change: unavailable -> disconnected (reason 'connection-assumed', managed-type: 'external')
+Dec 07 22:35:22.220030 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682922.2200] device (test-r390b): Activation: starting connection 'test-r390b' (287e3b5a-2587-4fdd-9901-8b325caa47c2)
+Dec 07 22:35:22.220060 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682922.2200] device (test-r390b): state change: disconnected -> prepare (reason 'none', managed-type: 'external')
+Dec 07 22:35:22.220133 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682922.2201] device (test-r390b): state change: prepare -> config (reason 'none', managed-type: 'external')
+Dec 07 22:35:22.220169 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682922.2201] device (test-r390b): state change: config -> ip-config (reason 'none', managed-type: 'external')
+Dec 07 22:35:22.220206 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682922.2202] device (test-r390b): state change: ip-config -> ip-check (reason 'none', managed-type: 'external')
+Dec 07 22:35:22.226800 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 07 22:35:22.228214 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682922.2282] device (test-r390b): state change: ip-check -> secondaries (reason 'none', managed-type: 'external')
+Dec 07 22:35:22.228269 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682922.2282] device (test-r390b): state change: secondaries -> activated (reason 'none', managed-type: 'external')
+Dec 07 22:35:22.228343 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682922.2283] manager: NetworkManager state is now CONNECTED_LOCAL
+Dec 07 22:35:22.228393 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682922.2283] device (test-r390b): Activation: successful, device activated.
+Dec 07 22:35:25.321079 yofc-kura-restart-r390bb-20261208 sshd-session[5204]: Connection closed by 192.0.2.2 port 33512
+Dec 07 22:35:34.355675 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682934.3556] device (test-r390b): state change: activated -> unmanaged (reason 'unmanaged', managed-type: 'removed')
+Dec 07 22:35:34.355815 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682934.3558] manager: NetworkManager state is now DISCONNECTED
+Dec 07 22:35:34.360231 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.3' (uid=0 pid=319 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 22:35:34.382417 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 07 22:35:53.051262 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682953.0512] manager: (test-r390b): new Veth device (/org/freedesktop/NetworkManager/Devices/13)
+Dec 07 22:35:53.051598 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682953.0515] settings: (test-r390b): created default wired connection 'Wired connection 1'
+Dec 07 22:35:53.051698 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682953.0516] device (test-r390b): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+Dec 07 22:35:53.056542 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682953.0565] device (test-r390b): carrier: link connected
+Dec 07 22:35:53.056881 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682953.0568] device (test-r390b): state change: unavailable -> disconnected (reason 'connection-assumed', managed-type: 'external')
+Dec 07 22:35:53.057018 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682953.0570] device (test-r390b): Activation: starting connection 'test-r390b' (934df10a-acb8-47c4-9dd1-8f6a80573594)
+Dec 07 22:35:53.057035 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682953.0570] device (test-r390b): state change: disconnected -> prepare (reason 'none', managed-type: 'external')
+Dec 07 22:35:53.057075 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682953.0570] device (test-r390b): state change: prepare -> config (reason 'none', managed-type: 'external')
+Dec 07 22:35:53.057105 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682953.0571] device (test-r390b): state change: config -> ip-config (reason 'none', managed-type: 'external')
+Dec 07 22:35:53.057137 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682953.0571] device (test-r390b): state change: ip-config -> ip-check (reason 'none', managed-type: 'external')
+Dec 07 22:35:53.057714 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.3' (uid=0 pid=319 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 22:35:53.064909 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 07 22:35:53.066011 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682953.0660] device (test-r390b): state change: ip-check -> secondaries (reason 'none', managed-type: 'external')
+Dec 07 22:35:53.066129 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682953.0661] device (test-r390b): state change: secondaries -> activated (reason 'none', managed-type: 'external')
+Dec 07 22:35:53.066241 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682953.0662] manager: NetworkManager state is now CONNECTED_LOCAL
+Dec 07 22:35:53.066327 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682953.0663] device (test-r390b): Activation: successful, device activated.
+Dec 07 22:36:13.731640 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682973.7316] device (test-r390b): state change: activated -> unmanaged (reason 'unmanaged', managed-type: 'removed')
+Dec 07 22:36:13.731718 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796682973.7317] manager: NetworkManager state is now DISCONNECTED
+Dec 07 22:36:13.732597 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.3' (uid=0 pid=319 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 22:36:13.741282 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 07 22:36:47.908065 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683007.9080] manager: (test-r390b): new Veth device (/org/freedesktop/NetworkManager/Devices/14)
+Dec 07 22:36:47.908403 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683007.9083] settings: (test-r390b): created default wired connection 'Wired connection 1'
+Dec 07 22:36:47.908444 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683007.9084] device (test-r390b): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+Dec 07 22:36:47.913145 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683007.9131] device (test-r390b): carrier: link connected
+Dec 07 22:36:47.913574 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.3' (uid=0 pid=319 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 22:36:47.913462 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683007.9134] device (test-r390b): state change: unavailable -> disconnected (reason 'connection-assumed', managed-type: 'external')
+Dec 07 22:36:47.913605 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683007.9136] device (test-r390b): Activation: starting connection 'test-r390b' (fe4be5cc-938b-451f-8b57-04794b05ba0c)
+Dec 07 22:36:47.913628 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683007.9136] device (test-r390b): state change: disconnected -> prepare (reason 'none', managed-type: 'external')
+Dec 07 22:36:47.913666 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683007.9136] device (test-r390b): state change: prepare -> config (reason 'none', managed-type: 'external')
+Dec 07 22:36:47.913701 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683007.9136] device (test-r390b): state change: config -> ip-config (reason 'none', managed-type: 'external')
+Dec 07 22:36:47.913735 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683007.9137] device (test-r390b): state change: ip-config -> ip-check (reason 'none', managed-type: 'external')
+Dec 07 22:36:47.920154 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 07 22:36:47.920920 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683007.9209] device (test-r390b): state change: ip-check -> secondaries (reason 'none', managed-type: 'external')
+Dec 07 22:36:47.920968 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683007.9209] device (test-r390b): state change: secondaries -> activated (reason 'none', managed-type: 'external')
+Dec 07 22:36:47.921035 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683007.9210] manager: NetworkManager state is now CONNECTED_LOCAL
+Dec 07 22:36:47.921094 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683007.9210] device (test-r390b): Activation: successful, device activated.
+Dec 07 22:36:51.019951 yofc-kura-restart-r390bb-20261208 sshd-session[5934]: Connection closed by 192.0.2.2 port 42818
+Dec 07 22:37:00.053012 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683020.0529] device (test-r390b): state change: activated -> unmanaged (reason 'unmanaged', managed-type: 'removed')
+Dec 07 22:37:00.053772 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683020.0537] manager: NetworkManager state is now DISCONNECTED
+Dec 07 22:37:00.055402 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.3' (uid=0 pid=319 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 22:37:00.073995 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 07 22:37:18.877647 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683038.8776] manager: (test-r390b): new Veth device (/org/freedesktop/NetworkManager/Devices/15)
+Dec 07 22:37:18.878010 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683038.8780] settings: (test-r390b): created default wired connection 'Wired connection 1'
+Dec 07 22:37:18.878053 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683038.8780] device (test-r390b): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+Dec 07 22:37:18.883439 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683038.8834] device (test-r390b): carrier: link connected
+Dec 07 22:37:18.883674 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.3' (uid=0 pid=319 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 22:37:18.884117 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683038.8841] device (test-r390b): state change: unavailable -> disconnected (reason 'connection-assumed', managed-type: 'external')
+Dec 07 22:37:18.884316 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683038.8843] device (test-r390b): Activation: starting connection 'test-r390b' (fa47d4ec-82e7-43d5-9e19-24f0dcccfda8)
+Dec 07 22:37:18.884338 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683038.8843] device (test-r390b): state change: disconnected -> prepare (reason 'none', managed-type: 'external')
+Dec 07 22:37:18.884378 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683038.8843] device (test-r390b): state change: prepare -> config (reason 'none', managed-type: 'external')
+Dec 07 22:37:18.884463 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683038.8844] device (test-r390b): state change: config -> ip-config (reason 'none', managed-type: 'external')
+Dec 07 22:37:18.884505 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683038.8845] device (test-r390b): state change: ip-config -> ip-check (reason 'none', managed-type: 'external')
+Dec 07 22:37:18.891676 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 07 22:37:18.892627 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683038.8926] device (test-r390b): state change: ip-check -> secondaries (reason 'none', managed-type: 'external')
+Dec 07 22:37:18.892748 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683038.8927] device (test-r390b): state change: secondaries -> activated (reason 'none', managed-type: 'external')
+Dec 07 22:37:18.892834 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683038.8928] manager: NetworkManager state is now CONNECTED_LOCAL
+Dec 07 22:37:18.892899 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683038.8928] device (test-r390b): Activation: successful, device activated.
+Dec 07 22:37:39.582091 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683059.5820] device (test-r390b): state change: activated -> unmanaged (reason 'unmanaged', managed-type: 'removed')
+Dec 07 22:37:39.582358 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683059.5823] manager: NetworkManager state is now DISCONNECTED
+Dec 07 22:37:39.582956 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.3' (uid=0 pid=319 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 22:37:39.589696 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 07 22:38:13.706265 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683093.7062] manager: (test-r390b): new Veth device (/org/freedesktop/NetworkManager/Devices/16)
+Dec 07 22:38:13.706598 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683093.7065] settings: (test-r390b): created default wired connection 'Wired connection 1'
+Dec 07 22:38:13.711678 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.3' (uid=0 pid=319 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 22:38:13.706643 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683093.7066] device (test-r390b): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+Dec 07 22:38:13.710572 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683093.7105] device (test-r390b): carrier: link connected
+Dec 07 22:38:13.710898 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683093.7108] device (test-r390b): state change: unavailable -> disconnected (reason 'connection-assumed', managed-type: 'external')
+Dec 07 22:38:13.711028 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683093.7110] device (test-r390b): Activation: starting connection 'test-r390b' (18b036d9-13d1-4f78-a037-7fbaafec7c51)
+Dec 07 22:38:13.711044 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683093.7110] device (test-r390b): state change: disconnected -> prepare (reason 'none', managed-type: 'external')
+Dec 07 22:38:13.711080 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683093.7110] device (test-r390b): state change: prepare -> config (reason 'none', managed-type: 'external')
+Dec 07 22:38:13.711107 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683093.7111] device (test-r390b): state change: config -> ip-config (reason 'none', managed-type: 'external')
+Dec 07 22:38:13.711137 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683093.7111] device (test-r390b): state change: ip-config -> ip-check (reason 'none', managed-type: 'external')
+Dec 07 22:38:13.718581 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 07 22:38:13.719645 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683093.7196] device (test-r390b): state change: ip-check -> secondaries (reason 'none', managed-type: 'external')
+Dec 07 22:38:13.719766 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683093.7197] device (test-r390b): state change: secondaries -> activated (reason 'none', managed-type: 'external')
+Dec 07 22:38:13.719952 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683093.7199] manager: NetworkManager state is now CONNECTED_LOCAL
+Dec 07 22:38:13.720079 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683093.7200] device (test-r390b): Activation: successful, device activated.
+Dec 07 22:38:16.774509 yofc-kura-restart-r390bb-20261208 sshd-session[6632]: Connection closed by 192.0.2.2 port 38598
+Dec 07 22:38:25.814671 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683105.8146] device (test-r390b): state change: activated -> unmanaged (reason 'unmanaged', managed-type: 'removed')
+Dec 07 22:38:25.814806 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683105.8148] manager: NetworkManager state is now DISCONNECTED
+Dec 07 22:38:25.816371 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.3' (uid=0 pid=319 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 22:38:25.833838 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 07 22:38:44.514061 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683124.5140] manager: (test-r390b): new Veth device (/org/freedesktop/NetworkManager/Devices/17)
+Dec 07 22:38:44.514419 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683124.5144] settings: (test-r390b): created default wired connection 'Wired connection 1'
+Dec 07 22:38:44.514461 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683124.5144] device (test-r390b): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+Dec 07 22:38:44.520211 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683124.5201] device (test-r390b): carrier: link connected
+Dec 07 22:38:44.520561 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683124.5205] device (test-r390b): state change: unavailable -> disconnected (reason 'connection-assumed', managed-type: 'external')
+Dec 07 22:38:44.520689 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683124.5206] device (test-r390b): Activation: starting connection 'test-r390b' (db237ad9-4693-4684-91e1-67362d4d7c6d)
+Dec 07 22:38:44.520705 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683124.5207] device (test-r390b): state change: disconnected -> prepare (reason 'none', managed-type: 'external')
+Dec 07 22:38:44.520744 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683124.5207] device (test-r390b): state change: prepare -> config (reason 'none', managed-type: 'external')
+Dec 07 22:38:44.520773 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683124.5207] device (test-r390b): state change: config -> ip-config (reason 'none', managed-type: 'external')
+Dec 07 22:38:44.520804 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683124.5208] device (test-r390b): state change: ip-config -> ip-check (reason 'none', managed-type: 'external')
+Dec 07 22:38:44.521257 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.3' (uid=0 pid=319 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 22:38:44.531503 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 07 22:38:44.532574 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683124.5325] device (test-r390b): state change: ip-check -> secondaries (reason 'none', managed-type: 'external')
+Dec 07 22:38:44.532626 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683124.5326] device (test-r390b): state change: secondaries -> activated (reason 'none', managed-type: 'external')
+Dec 07 22:38:44.532713 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683124.5327] manager: NetworkManager state is now CONNECTED_LOCAL
+Dec 07 22:38:44.532776 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683124.5327] device (test-r390b): Activation: successful, device activated.
+Dec 07 22:39:05.167084 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683145.1670] device (test-r390b): state change: activated -> unmanaged (reason 'unmanaged', managed-type: 'removed')
+Dec 07 22:39:05.167154 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683145.1671] manager: NetworkManager state is now DISCONNECTED
+Dec 07 22:39:05.167466 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.3' (uid=0 pid=319 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 22:39:05.174552 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 07 22:39:47.652315 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683187.6523] manager: (test-r390b): new Veth device (/org/freedesktop/NetworkManager/Devices/18)
+Dec 07 22:39:47.652762 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683187.6527] settings: (test-r390b): created default wired connection 'Wired connection 1'
+Dec 07 22:39:47.652818 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683187.6528] device (test-r390b): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+Dec 07 22:39:47.658372 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683187.6583] device (test-r390b): carrier: link connected
+Dec 07 22:39:47.658927 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.3' (uid=0 pid=319 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 22:39:47.659141 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683187.6591] device (test-r390b): state change: unavailable -> disconnected (reason 'connection-assumed', managed-type: 'external')
+Dec 07 22:39:47.659287 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683187.6592] device (test-r390b): Activation: starting connection 'test-r390b' (b0459bb5-6d67-4b3e-af79-bf38add5c0cd)
+Dec 07 22:39:47.659310 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683187.6593] device (test-r390b): state change: disconnected -> prepare (reason 'none', managed-type: 'external')
+Dec 07 22:39:47.659352 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683187.6593] device (test-r390b): state change: prepare -> config (reason 'none', managed-type: 'external')
+Dec 07 22:39:47.659392 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683187.6593] device (test-r390b): state change: config -> ip-config (reason 'none', managed-type: 'external')
+Dec 07 22:39:47.659441 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683187.6594] device (test-r390b): state change: ip-config -> ip-check (reason 'none', managed-type: 'external')
+Dec 07 22:39:47.667119 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 07 22:39:47.668237 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683187.6682] device (test-r390b): state change: ip-check -> secondaries (reason 'none', managed-type: 'external')
+Dec 07 22:39:47.668405 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683187.6684] device (test-r390b): state change: secondaries -> activated (reason 'none', managed-type: 'external')
+Dec 07 22:39:47.668640 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683187.6686] manager: NetworkManager state is now CONNECTED_LOCAL
+Dec 07 22:39:47.668752 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683187.6687] device (test-r390b): Activation: successful, device activated.
+Dec 07 22:39:50.728939 yofc-kura-restart-r390bb-20261208 sshd-session[7513]: Connection closed by 192.0.2.2 port 37178
+Dec 07 22:39:59.767201 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683199.7671] device (test-r390b): state change: activated -> unmanaged (reason 'unmanaged', managed-type: 'removed')
+Dec 07 22:39:59.770507 yofc-kura-restart-r390bb-20261208 NetworkManager[319]: <info>  [1796683199.7704] manager: NetworkManager state is now DISCONNECTED
+Dec 07 22:39:59.772107 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.3' (uid=0 pid=319 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 22:39:59.794579 yofc-kura-restart-r390bb-20261208 dbus-daemon[84]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 07 22:40:01.611323 yofc-kura-restart-r390bb-20261208 CRON[7581]: pam_env(cron:session): Unable to open env file: /etc/default/locale
+Dec 07 22:40:01.611435 yofc-kura-restart-r390bb-20261208 CRON[7581]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+Dec 07 22:40:01.612068 yofc-kura-restart-r390bb-20261208 CRON[7583]: (root) CMD (/usr/sbin/logrotate --state /var/log/logrotate-kura.status /etc/logrotate-kura.conf)
+Dec 07 22:40:01.619287 yofc-kura-restart-r390bb-20261208 CRON[7581]: pam_unix(cron:session): session closed for user root
+Dec 07 22:42:45.831472 yofc-kura-restart-r390bb-20261208 systemd-tmpfiles[8053]: /usr/lib/tmpfiles.d/legacy.conf:14: Duplicate line for path "/run/lock", ignoring.

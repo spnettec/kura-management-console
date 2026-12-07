@@ -1,0 +1,6 @@
+[c4-remove] PUT firewall.open.ports remove udp/5393 -> 200  (0.3 s); rows 3 -> 2
+[c4-remove] kernel rules with dport 5393: 0 after 3 s -> APPLIED
+[c4-remove] stored rows: 2; the row: (removed)
+    2026-12-07T22:22:18,121 [qtp210093512-196] INFO  o.e.k.c.c.ConfigurationServiceImpl - Merging configuration for pid: org.eclipse.kura.net.admin.FirewallConfigurationService
+    2026-12-07T22:22:18,131 [qtp210093512-196] INFO  o.e.k.c.c.ConfigurationServiceImpl - Updating Configuration of ConfigurableComponent org.eclipse.kura.net.admin.FirewallConfigurationService ... Done.
+RESULT c4-remove APPLIED

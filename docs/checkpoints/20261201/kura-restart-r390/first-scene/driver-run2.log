@@ -1,0 +1,191 @@
++ set -euo pipefail
++ umask 077
++ cd /Users/heyoulin/iot-kura-develop/git
++ b=.management-restart-20261201
++ r=.management-restart-20261201/kura-restart-r390
++ d=(docker --context orbstack)
+++ cat .management-restart-20261201/kura-restart-r390/evidence/id
++ id=ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74
++ g=("${d[@]}" exec -i "$id")
++ record identity-anchor-2 docker --context orbstack exec -i ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash -ec 'cd /srv/yofc-r390; test ! -e root; stat -c "%d:%i" / > root; cat root'
++ .management-restart-20261201/kura-restart-r390/control/record.sh identity-anchor-2 docker --context orbstack exec -i ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash -ec 'cd /srv/yofc-r390; test ! -e root; stat -c "%d:%i" / > root; cat root'
++ docker --context orbstack exec -i ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 stat -c %d /
++ M=("${d[@]}" exec "$id" bash /srv/yofc-r390/main.sh)
++ R=("${d[@]}" exec "$id" python3 /srv/yofc-r390/read.py)
++ K=("${d[@]}" exec "$id" bash /srv/yofc-r390/kura-id.sh)
++ C=("${d[@]}" exec "$id" bash /srv/yofc-r390/veth.sh)
++ wait_kura
+++ seq 1 120
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 systemctl is-active --quiet kura
++ break
++ sleep 20
++ record installed-main docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash /srv/yofc-r390/main.sh
++ .management-restart-20261201/kura-restart-r390/control/record.sh installed-main docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash /srv/yofc-r390/main.sh
++ record read-install-boot docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 python3 /srv/yofc-r390/read.py install-boot ACNGDW
++ .management-restart-20261201/kura-restart-r390/control/record.sh read-install-boot docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 python3 /srv/yofc-r390/read.py install-boot ACNGDW
++ record kura-id-0 docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash /srv/yofc-r390/kura-id.sh
++ .management-restart-20261201/kura-restart-r390/control/record.sh kura-id-0 docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash /srv/yofc-r390/kura-id.sh
++ port=5390
++ for cycle in 1 2 3 4 5 6 7 8
++ case $cycle in
++ delay=12
++ putfw c1-add 5390 add
++ record putfw-c1-add docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 python3 /srv/yofc-r390/putfw.py c1-add 5390 add
++ .management-restart-20261201/kura-restart-r390/control/record.sh putfw-c1-add docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 python3 /srv/yofc-r390/putfw.py c1-add 5390 add
++ sleep 12
++ record veth-c1 docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash /srv/yofc-r390/veth.sh
++ .management-restart-20261201/kura-restart-r390/control/record.sh veth-c1 docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash /srv/yofc-r390/veth.sh
++ record kura-id-c1 docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash /srv/yofc-r390/kura-id.sh
++ .management-restart-20261201/kura-restart-r390/control/record.sh kura-id-c1 docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash /srv/yofc-r390/kura-id.sh
++ sleep 20
++ putfw c1-remove 5390 remove
++ record putfw-c1-remove docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 python3 /srv/yofc-r390/putfw.py c1-remove 5390 remove
++ .management-restart-20261201/kura-restart-r390/control/record.sh putfw-c1-remove docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 python3 /srv/yofc-r390/putfw.py c1-remove 5390 remove
++ port=5391
++ for cycle in 1 2 3 4 5 6 7 8
++ case $cycle in
++ delay=6
++ putfw c2-add 5391 add
++ record putfw-c2-add docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 python3 /srv/yofc-r390/putfw.py c2-add 5391 add
++ .management-restart-20261201/kura-restart-r390/control/record.sh putfw-c2-add docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 python3 /srv/yofc-r390/putfw.py c2-add 5391 add
++ sleep 6
++ record veth-c2 docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash /srv/yofc-r390/veth.sh
++ .management-restart-20261201/kura-restart-r390/control/record.sh veth-c2 docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash /srv/yofc-r390/veth.sh
++ record kura-id-c2 docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash /srv/yofc-r390/kura-id.sh
++ .management-restart-20261201/kura-restart-r390/control/record.sh kura-id-c2 docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash /srv/yofc-r390/kura-id.sh
++ sleep 20
++ putfw c2-remove 5391 remove
++ record putfw-c2-remove docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 python3 /srv/yofc-r390/putfw.py c2-remove 5391 remove
++ .management-restart-20261201/kura-restart-r390/control/record.sh putfw-c2-remove docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 python3 /srv/yofc-r390/putfw.py c2-remove 5391 remove
++ port=5392
++ for cycle in 1 2 3 4 5 6 7 8
++ case $cycle in
++ delay=3
++ putfw c3-add 5392 add
++ record putfw-c3-add docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 python3 /srv/yofc-r390/putfw.py c3-add 5392 add
++ .management-restart-20261201/kura-restart-r390/control/record.sh putfw-c3-add docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 python3 /srv/yofc-r390/putfw.py c3-add 5392 add
++ sleep 3
++ record veth-c3 docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash /srv/yofc-r390/veth.sh
++ .management-restart-20261201/kura-restart-r390/control/record.sh veth-c3 docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash /srv/yofc-r390/veth.sh
++ record kura-id-c3 docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash /srv/yofc-r390/kura-id.sh
++ .management-restart-20261201/kura-restart-r390/control/record.sh kura-id-c3 docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash /srv/yofc-r390/kura-id.sh
++ sleep 20
++ putfw c3-remove 5392 remove
++ record putfw-c3-remove docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 python3 /srv/yofc-r390/putfw.py c3-remove 5392 remove
++ .management-restart-20261201/kura-restart-r390/control/record.sh putfw-c3-remove docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 python3 /srv/yofc-r390/putfw.py c3-remove 5392 remove
++ port=5393
++ for cycle in 1 2 3 4 5 6 7 8
++ case $cycle in
++ delay=20
++ putfw c4-add 5393 add
++ record putfw-c4-add docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 python3 /srv/yofc-r390/putfw.py c4-add 5393 add
++ .management-restart-20261201/kura-restart-r390/control/record.sh putfw-c4-add docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 python3 /srv/yofc-r390/putfw.py c4-add 5393 add
++ sleep 20
++ record veth-c4 docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash /srv/yofc-r390/veth.sh
++ .management-restart-20261201/kura-restart-r390/control/record.sh veth-c4 docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash /srv/yofc-r390/veth.sh
++ record kura-id-c4 docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash /srv/yofc-r390/kura-id.sh
++ .management-restart-20261201/kura-restart-r390/control/record.sh kura-id-c4 docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash /srv/yofc-r390/kura-id.sh
++ sleep 20
++ putfw c4-remove 5393 remove
++ record putfw-c4-remove docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 python3 /srv/yofc-r390/putfw.py c4-remove 5393 remove
++ .management-restart-20261201/kura-restart-r390/control/record.sh putfw-c4-remove docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 python3 /srv/yofc-r390/putfw.py c4-remove 5393 remove
++ port=5394
++ for cycle in 1 2 3 4 5 6 7 8
++ case $cycle in
++ delay=12
++ putfw c5-add 5394 add
++ record putfw-c5-add docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 python3 /srv/yofc-r390/putfw.py c5-add 5394 add
++ .management-restart-20261201/kura-restart-r390/control/record.sh putfw-c5-add docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 python3 /srv/yofc-r390/putfw.py c5-add 5394 add
++ sleep 12
++ record veth-c5 docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash /srv/yofc-r390/veth.sh
++ .management-restart-20261201/kura-restart-r390/control/record.sh veth-c5 docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash /srv/yofc-r390/veth.sh
++ record kura-id-c5 docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash /srv/yofc-r390/kura-id.sh
++ .management-restart-20261201/kura-restart-r390/control/record.sh kura-id-c5 docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash /srv/yofc-r390/kura-id.sh
++ sleep 20
++ putfw c5-remove 5394 remove
++ record putfw-c5-remove docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 python3 /srv/yofc-r390/putfw.py c5-remove 5394 remove
++ .management-restart-20261201/kura-restart-r390/control/record.sh putfw-c5-remove docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 python3 /srv/yofc-r390/putfw.py c5-remove 5394 remove
++ port=5395
++ for cycle in 1 2 3 4 5 6 7 8
++ case $cycle in
++ delay=6
++ putfw c6-add 5395 add
++ record putfw-c6-add docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 python3 /srv/yofc-r390/putfw.py c6-add 5395 add
++ .management-restart-20261201/kura-restart-r390/control/record.sh putfw-c6-add docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 python3 /srv/yofc-r390/putfw.py c6-add 5395 add
++ sleep 6
++ record veth-c6 docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash /srv/yofc-r390/veth.sh
++ .management-restart-20261201/kura-restart-r390/control/record.sh veth-c6 docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash /srv/yofc-r390/veth.sh
++ record kura-id-c6 docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash /srv/yofc-r390/kura-id.sh
++ .management-restart-20261201/kura-restart-r390/control/record.sh kura-id-c6 docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash /srv/yofc-r390/kura-id.sh
++ sleep 20
++ putfw c6-remove 5395 remove
++ record putfw-c6-remove docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 python3 /srv/yofc-r390/putfw.py c6-remove 5395 remove
++ .management-restart-20261201/kura-restart-r390/control/record.sh putfw-c6-remove docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 python3 /srv/yofc-r390/putfw.py c6-remove 5395 remove
++ port=5396
++ for cycle in 1 2 3 4 5 6 7 8
++ case $cycle in
++ delay=3
++ putfw c7-add 5396 add
++ record putfw-c7-add docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 python3 /srv/yofc-r390/putfw.py c7-add 5396 add
++ .management-restart-20261201/kura-restart-r390/control/record.sh putfw-c7-add docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 python3 /srv/yofc-r390/putfw.py c7-add 5396 add
++ sleep 3
++ record veth-c7 docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash /srv/yofc-r390/veth.sh
++ .management-restart-20261201/kura-restart-r390/control/record.sh veth-c7 docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash /srv/yofc-r390/veth.sh
++ record kura-id-c7 docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash /srv/yofc-r390/kura-id.sh
++ .management-restart-20261201/kura-restart-r390/control/record.sh kura-id-c7 docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash /srv/yofc-r390/kura-id.sh
++ sleep 20
++ putfw c7-remove 5396 remove
++ record putfw-c7-remove docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 python3 /srv/yofc-r390/putfw.py c7-remove 5396 remove
++ .management-restart-20261201/kura-restart-r390/control/record.sh putfw-c7-remove docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 python3 /srv/yofc-r390/putfw.py c7-remove 5396 remove
++ port=5397
++ for cycle in 1 2 3 4 5 6 7 8
++ case $cycle in
++ delay=20
++ putfw c8-add 5397 add
++ record putfw-c8-add docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 python3 /srv/yofc-r390/putfw.py c8-add 5397 add
++ .management-restart-20261201/kura-restart-r390/control/record.sh putfw-c8-add docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 python3 /srv/yofc-r390/putfw.py c8-add 5397 add
++ sleep 20
++ record veth-c8 docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash /srv/yofc-r390/veth.sh
++ .management-restart-20261201/kura-restart-r390/control/record.sh veth-c8 docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash /srv/yofc-r390/veth.sh
++ record kura-id-c8 docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash /srv/yofc-r390/kura-id.sh
++ .management-restart-20261201/kura-restart-r390/control/record.sh kura-id-c8 docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash /srv/yofc-r390/kura-id.sh
++ sleep 20
++ putfw c8-remove 5397 remove
++ record putfw-c8-remove docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 python3 /srv/yofc-r390/putfw.py c8-remove 5397 remove
++ .management-restart-20261201/kura-restart-r390/control/record.sh putfw-c8-remove docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 python3 /srv/yofc-r390/putfw.py c8-remove 5397 remove
++ port=5398
++ record read-final docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 python3 /srv/yofc-r390/read.py final ACNGDW
++ .management-restart-20261201/kura-restart-r390/control/record.sh read-final docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 python3 /srv/yofc-r390/read.py final ACNGDW
++ record kura-id-final docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash /srv/yofc-r390/kura-id.sh
++ .management-restart-20261201/kura-restart-r390/control/record.sh kura-id-final docker --context orbstack exec ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash /srv/yofc-r390/kura-id.sh
++ docker --context orbstack exec -i ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 bash -c 'journalctl --no-pager -o short-precise > /srv/yofc-r390/journal.txt; wc -l /srv/yofc-r390/journal.txt'
++ tee .management-restart-20261201/kura-restart-r390/evidence/journal-lines.txt
+569 /srv/yofc-r390/journal.txt
++ mkdir -p .management-restart-20261201/kura-restart-r390/evidence/guest
++ docker --context orbstack cp ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74:/var/log/kura.log .management-restart-20261201/kura-restart-r390/evidence/kura.log
++ docker --context orbstack exec -i ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74 tar -cf - --exclude=./packages '--exclude=./*.deb' '--exclude=*password*' '--exclude=https-*.pem' -C /srv/yofc-r390 .
++ tar -xf - -C .management-restart-20261201/kura-restart-r390/evidence/guest
++ record park bash .management-restart-20261201/kura-restart-r390/control/scene.sh park
++ .management-restart-20261201/kura-restart-r390/control/record.sh park bash .management-restart-20261201/kura-restart-r390/control/scene.sh park
++ record protected-after bash .management-restart-20261201/nm-handback-publication-r229/control/protected.sh
++ .management-restart-20261201/kura-restart-r390/control/record.sh protected-after bash .management-restart-20261201/nm-handback-publication-r229/control/protected.sh
+++ docker --context orbstack inspect -f '{{.State.Status}} {{index .Config.Labels "org.yofc.kura.fixture"}} {{json .Mounts}}' ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74
++ test 'exited r390-kura-restart []' = 'exited r390-kura-restart []'
++ docker --context orbstack rm ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74
+ef281c3c79e4f9e28762151cb1b209766d6e5be1f6ffca473885bce2efa5be74
++ echo 'removed container yofc-kura-restart-r390-20261208 after the round; evidence archived'
++ orbctl list --running
++ diff .management-restart-20261201/kura-restart-r390/evidence/before-orb -
++ echo 'orbstack VMs identical'
++ tee -a .management-restart-20261201/kura-restart-r390/evidence/container-removed.log
+orbstack VMs identical
++ prlctl list -o uuid --no-header
++ diff .management-restart-20261201/kura-restart-r390/evidence/before-parallels -
++ echo 'parallels VMs identical'
++ tee -a .management-restart-20261201/kura-restart-r390/evidence/container-removed.log
+parallels VMs identical
++ df -k .
+++ date +%H:%M:%S
++ echo '=== r390 done 06:25:43'
+=== r390 done 06:25:43

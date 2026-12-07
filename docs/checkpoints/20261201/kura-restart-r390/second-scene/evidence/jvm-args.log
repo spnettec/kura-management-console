@@ -1,0 +1,8 @@
+pid 3253
+460532 java -Xms256m -Xmx1024m -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=log/kura-heapdump.hprof -XX:ErrorFile=log/kura-error.log -XX:+IgnoreUnrecognizedVMOptions --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED --add-modules=ALL-SYSTEM -Dkura.os.version=debian -Dkura.arch=aarch64 -Dtarget.device=linux -Dorg.eclipse.kura.core.crypto.secretKey= -Declipse.ignoreApp=true -Dkura.home=/opt/eclipse/kura -Dkura.configuration=file:/opt/eclipse/kura/framework/kura.properties -Dkura.custom.configuration=file:/opt/eclipse/kura/user/kura_custom.properties -Ddpa.configuration=/opt/eclipse/kura/packages/dpa.properties -Dlog4j.configurationFile=file:/opt/eclipse/kura/log4j/log4j.xml -Dlog4j2.disable.jmx=true -Djdk.tls.trustNameService=false -Dtruffle.UseFallbackRuntime=true -Dosgi.console=5002 -Declipse.consoleLog=true -jar /opt/eclipse/kura/plugins/org.eclipse.equinox.launcher-1.7.100.jar -configuration /var/cache/kura-main-framework/configuration
+
+limits of the kura unit:
+MemoryCurrent=1153482752
+MemoryHigh=infinity
+MemoryMax=infinity
+TasksMax=10833
