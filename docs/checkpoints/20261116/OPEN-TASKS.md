@@ -1,3 +1,10 @@
+## 2026-12-07 R368 发行集上 Core 的 purge 在删除封存数据时被整组杀掉：冷启后原样、重装被拒、续 purge 与重装通过
+
+- **做法**：先在运行数据目录放 40 万个小文件，把“删除封存数据”这一步拉长到秒级；按 R360 的顺序移除四个依赖包和 Core（封存副本里 400,021 个文件）；`dpkg --purge kura-core` 在临时单元里跑，待删目录 `.kura-retained.purging-*` 一出现就整组 SIGKILL。随后同 Root 冷启、尝试重装、续 purge、重装 Core 与依赖包、再冷启。[R368](../20261201/core-purge-interrupt-r368/README.md)
+- **结果**：27 步退出码全 0。杀在 purge 开始后 3.4 秒：待删目录里还剩 399,884 个文件（快照仍在其中），封存目录已改名，包仍 `config-files`，audit 空，围栏与加密钥不变，Agent `APPLIED/REFUSED`。冷启后待删目录里的文件数一个不差，没有东西替操作者续 purge。此时 `dpkg -i` 发行 Core 被拒（`Core purge is incomplete. Resume the original removal before installing.`），状态不变。续 purge 退出 0：待删目录清除、无快照残留、围栏仍在、加密钥不变。重装 Core 退出 0，围栏结算、合法 Main、`admin/admin` 重新可登（用户数据与控制台身份确已清除）；依赖包按“先停 Main”一次装回；Agent 自动回 `APPLIED/READY`；再冷启相同。
+- **#3 包级矩阵**：Core 的三条移除/清除路径在发行集上都有实证——remove → purge → 重装（R360）、remove → 不 purge → 重装（R361）、purge 被打断 → 冷启 → 续 purge → 重装（本轮）。包级矩阵里不依赖你决定的格子已经做完；剩下的是发布代/暂存恢复输入那条路径（标签前原件不在本机）和六组件任意组合的矩阵（待你定）。
+- **如实登记**：Agent 状态在 Core 重装后的第一次读数不可用（Agent 服务正在 `activating`，状态命令回 BUSY），之后的读数都是 READY——读取时机，不是缺陷。没有试在更早的时刻（删 holder 目录途中）被杀。容器用后删除，其余环境不变。不改签收，完整 **6/12**。
+
 ## 2026-12-07 R367 缺陷修复：惰性包停在“启动中”时也登记它的组件定义（kura `9896e3e8`，未入标签），出包、发行集原位升级复验通过
 
 - **修法**：只动本分支自己的 `ComponentMetaTypeBundleTracker`。惰性包一进入“启动中”就登记它的 XML 定义（打开 tracker 时扫一遍已在等待的包；之后靠框架的 `LAZY_ACTIVATION` 事件——它只发给同步监听器，所以用一个只做转交的同步监听器把包交给 tracker 自己的线程）；等待期间被更新就重新登记，被卸载就撤回；包真正激活后走原路径、不重复登记。组件声明不动（没有把 `H2DbService` 改成 immediate，那是上游的延迟组件设计），上游的写路径也不动。[R367](../20261201/lazy-metatype-fix-r367/README.md)

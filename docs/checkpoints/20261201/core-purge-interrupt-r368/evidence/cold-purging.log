@@ -1,0 +1,17 @@
+D-Bus id changed across the cold boot
+staged purge directory: present (/var/lib/.kura-retained.purging-d65518e5a664021b03b36e2258e36d8d30588a9268d9c275ddc6a69950fce16d); files left: 399884; entries: data,user
+the staged directory is exactly as the kill left it
+kura-core config-files 6.0.0+api2~git20261205025458.a04b2f5-1
+kura-deployment config-files 2.0.0+api2~git20261203142658.a893fa5-1
+kura-management-agent installed 0.1.0~r289.017f799-1
+kura-management-ui config-files 3.0.0+api2~git20261203075433.e03c807-1
+kura-networking config-files 3.0.0~git20261205102111.729c661-297
+kura-wires config-files 3.0.0+api2~git20261202191014.36b6aff-1
+audit:
+fence: {'id': '8f850857-1b15-4b31-8aa9-3aef6bf19914', 'state': 'MAINTENANCE', 'firstAction': 'remove'}
+the encryption key is byte-identical to the baseline
+/opt/eclipse: .kura-ownership.lock,kura-deployment-files,kura-deployment-main-gate,kura-filemove-approvals,kura-filemove-socket,kura-filemove-source-receipts,kura-filemove-state
+holder: none
+snapshot files anywhere under /var/lib or /opt: /var/lib/.kura-retained.purging-d65518e5a664021b03b36e2258e36d8d30588a9268d9c275ddc6a69950fce16d/user/snapshots/snapshot_0.xml
+activating active
+Agent status: {'state': 'APPLIED', 'currentReadiness': 'REFUSED'}

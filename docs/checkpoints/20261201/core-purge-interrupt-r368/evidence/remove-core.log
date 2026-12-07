@@ -1,0 +1,18 @@
+dpkg-remove-core=0
+kura-core config-files 6.0.0+api2~git20261205025458.a04b2f5-1
+kura-deployment config-files 2.0.0+api2~git20261203142658.a893fa5-1
+kura-management-agent installed 0.1.0~r289.017f799-1
+kura-management-ui config-files 3.0.0+api2~git20261203075433.e03c807-1
+kura-networking config-files 3.0.0~git20261205102111.729c661-297
+kura-wires config-files 3.0.0+api2~git20261202191014.36b6aff-1
+kura.service: unit-file= load=not-found active=inactive mainpid=0
+encryption key: 6e57b64e85d9d2e2…
+retained: present; entries: addon-data,console,data,encryption,framework,log,packages,removal-home.json,systemd,user
+retained record: {'operation': '8f850857-1b15-4b31-8aa9-3aef6bf19914', 'name': 'kura_6.0.0-SNAPSHOT_linux', 'holder': '.kura-removed-packages-itvbm9h3'}
+retained trees: 132K; files in retained: 400021; snapshots in retained: snapshot_0.xml
+fence: {'id': '8f850857-1b15-4b31-8aa9-3aef6bf19914', 'state': 'MAINTENANCE', 'firstAction': 'remove'}
+/opt/eclipse: .kura-ownership.lock,.kura-removed-packages-itvbm9h3,kura-deployment-files,kura-deployment-main-gate,kura-filemove-approvals,kura-filemove-socket,kura-filemove-source-receipts,kura-filemove-state
+holder: /opt/eclipse/.kura-removed-packages-itvbm9h3
+the encryption key is byte-identical to the baseline
+active active
+Agent status: {'state': 'APPLIED', 'currentReadiness': 'REFUSED'}

@@ -1,0 +1,41 @@
+Kura su PAM policy check accepted.
+Kura private encryption key is ready.
+Created symlink '/etc/systemd/system/multi-user.target.wants/kura.service' → '/usr/lib/systemd/system/kura.service'.
+INSTALLER install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Kura su PAM policy check accepted.
+useradd: user 'kura' already exists
+passwd: password changed.
+useradd: user 'kurad' already exists
+passwd: password changed.
+Adding user kurad to group dialout
+Kura su PAM policy install accepted.
+Kura root code and private runtime data ownership accepted.
+Kura credential injection is available; fallback not applied.
+INSTALLER install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+[customize_snapshot.py] 2026-12-07 03:36:27 INFO /opt/eclipse/kura/user/snapshots/snapshot_0.xml : successfully edited
+[customize_kura_properties.py] 2026-12-07 03:36:27 INFO Found ethernet interfaces: []
+[customize_kura_properties.py] 2026-12-07 03:36:27 INFO Found wireless interfaces: []
+[customize_kura_properties.py] 2026-12-07 03:36:27 INFO /opt/eclipse/kura/framework/kura.properties : starting editing
+[customize_kura_properties.py] 2026-12-07 03:36:27 INFO /opt/eclipse/kura/framework/kura.properties : successfully edited
+Setting kura RAM to -Xms256m -Xmx1024m
+Updating RAM values for start_kura.sh
+Updating RAM values for start_kura_debug.sh
+Updating RAM values for start_kura_background.sh
+INSTALLER install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Generating 2,048 bit RSA key pair and self-signed certificate (SHA384withRSA) with a validity of 1,000 days
+	for: CN=YOFC, OU=???????????????, O=????????????????????????????????????, L=??????, ST=??????, C=??????
+INSTALLER install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Kura root code and private runtime data ownership accepted.
+INSTALLER install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+PREPARED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Kura root code and private runtime data ownership accepted.
+READY install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+READY install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-clock-broker.socket' -> '/usr/lib/systemd/system/kura-clock-broker.socket'.
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-clock-chrony-step.socket' -> '/usr/lib/systemd/system/kura-clock-chrony-step.socket'.
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-clock-chrony-config.socket' -> '/usr/lib/systemd/system/kura-clock-chrony-config.socket'.
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-clock-rtc-devices.socket' -> '/usr/lib/systemd/system/kura-clock-rtc-devices.socket'.
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-reboot-broker.socket' -> '/usr/lib/systemd/system/kura-reboot-broker.socket'.
+READY install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-key-service.socket' → '/usr/lib/systemd/system/kura-key-service.socket'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/kura-key-recovery.service' → '/usr/lib/systemd/system/kura-key-recovery.service'.
