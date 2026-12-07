@@ -1,0 +1,10 @@
+12:32:52  == purge kura-deployment (subset ACNGD) ==
+Removing kura-deployment (2.0.0+api2~git20261203142658.a893fa5-1) ...
+Removed '/etc/systemd/system/sockets.target.wants/kura-filemove.socket'.
+Purging configuration files for kura-deployment (2.0.0+api2~git20261203142658.a893fa5-1) ...
+Processing triggers for kura-core (6.0.0+api2~git20261207045339.9b62139-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+12:32:55  dpkg --purge kura-deployment exit 0; kura-deployment not-installed 
+kura-deployment	
+12:32:55  purged; audit empty

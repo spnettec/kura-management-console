@@ -1,0 +1,18 @@
+AGENT_RUNTIME_IDENTITY=/etc/kura-management-runtime/agent.json
+AGENT_STATE_DB=/var/lib/kura-management-agent-runtime/results.sqlite
+AGENT_SOCKET=/run/kura-management-agent-runtime/control.sock
+AGENT_KURA_UID=993
+AGENT_ADMIN_UID=0
+AGENT_REMOTE_ENABLED=0
+AGENT_KURA_REMOTE_MANAGEMENT=1
+AGENT_NETWORK_INTERFACES=
+AGENT_KURA_NETWORK_INTERFACES=
+AGENT_NETWORK_ALLOW_VIRTUAL_FIXTURE=0
+AGENT_FIREWALL_WRITE=0
+AGENT_SYSTEM_CONTROL_REMOTE=0
+RUST_LOG=info
+---
+NRestarts=0
+ExecMainStatus=0
+Environment=
+EnvironmentFiles=/etc/kura-management-agent-runtime/agent.env (ignore_errors=no)

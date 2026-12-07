@@ -1,0 +1,14 @@
+Result=exit-code
+NRestarts=4
+ExecMainStatus=1
+ActiveState=activating
+SubState=auto-restart
+active
+Root 95:15424189
+Dec 07 14:52:30.452505 yofc-r382-agent-without-networking-20261207 yofc-management-agent[2130]: 2026-12-07T14:52:30.452437Z  INFO yofc_management_agent: agent local control ready socket=/run/kura-management-agent-runtime/control.sock
+Dec 07 14:53:04.157117 yofc-r382-agent-without-networking-20261207 yofc-management-agent[2130]: 2026-12-07T14:53:04.156980Z  WARN yofc_management_agent::local: local control peer rejected error=unexpected end of file
+Dec 07 14:53:31.138945 yofc-r382-agent-without-networking-20261207 yofc-management-agent[618]: Error: No such file or directory (os error 2)
+Dec 07 14:53:38.224979 yofc-r382-agent-without-networking-20261207 yofc-management-agent[797]: Error: No such file or directory (os error 2)
+Dec 07 14:53:45.773524 yofc-r382-agent-without-networking-20261207 yofc-management-agent[1014]: Error: No such file or directory (os error 2)
+Dec 07 14:53:50.245554 yofc-r382-agent-without-networking-20261207 yofc-management-agent[1118]: Error: No such file or directory (os error 2)
+Dec 07 14:53:54.641127 yofc-r382-agent-without-networking-20261207 yofc-management-agent[1224]: Error: No such file or directory (os error 2)

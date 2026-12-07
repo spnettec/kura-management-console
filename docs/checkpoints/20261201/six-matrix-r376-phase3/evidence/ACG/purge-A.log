@@ -1,0 +1,8 @@
+12:02:53  == purge kura-management-agent (subset ACG) ==
+Removal prepared: {'phase': 'PREPARED', 'requestId': '0e24d597-491e-4ddd-8fa5-d0e8afe90756', 'unitStarted': False}
+{"schemaVersion": 1, "requestId": "0e24d597-491e-4ddd-8fa5-d0e8afe90756", "phase": "PREPARED", "unitStarted": false}
+Removing kura-management-agent (0.1.0~r289.017f799-1) ...
+Purging configuration files for kura-management-agent (0.1.0~r289.017f799-1) ...
+12:02:57  dpkg --purge kura-management-agent exit 0; dpkg-query: no packages found matching kura-management-agent
+12:02:57  the agent package and its setup tool are gone; the removal ticket is read again by the reinstall
+12:02:57  purged; audit empty

@@ -1,0 +1,14 @@
+11:20:03  == reinstall kura-management-agent from the staged release package ==
+    self.stopped(payload_present)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/var/lib/dpkg/tmp.ci/preinst", line 7499, in stopped
+    self.profile.stopped(unit)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/var/lib/dpkg/tmp.ci/preinst", line 2961, in stopped
+    raise RuntimeError('Explicitly stop the selected original agent before changing its runtime profile')
+RuntimeError: Explicitly stop the selected original agent before changing its runtime profile
+dpkg: error processing archive agent.deb (--install):
+ new kura-management-agent package pre-installation script subprocess returned error exit status 1
+Errors were encountered while processing:
+ agent.deb
+11:20:03  dpkg -i agent.deb exit 1; kura-management-agent not-installed 

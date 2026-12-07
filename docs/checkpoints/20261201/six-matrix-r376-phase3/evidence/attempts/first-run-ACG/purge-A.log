@@ -1,0 +1,7 @@
+11:11:33  == purge kura-management-agent (subset ACG) ==
+Removal prepared: {'state': None, 'requestId': '29f63a61-55d4-42e2-bf35-bd07afd86f17', 'initializationId': None}
+Removing kura-management-agent (0.1.0~r289.017f799-1) ...
+Purging configuration files for kura-management-agent (0.1.0~r289.017f799-1) ...
+11:11:37  dpkg --purge kura-management-agent exit 0; dpkg-query: no packages found matching kura-management-agent
+/srv/yofc-r376/cycle-one.sh: line 41: /usr/sbin/kura-agent-setup: No such file or directory
+11:11:37  purged; audit empty

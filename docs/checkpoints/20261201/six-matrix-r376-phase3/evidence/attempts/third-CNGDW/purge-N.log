@@ -1,0 +1,8 @@
+09:38:53  == purge kura-networking (subset CNGDW) ==
+Removing kura-networking (3.0.0~git20261205102111.729c661-297) ...
+Cannot maintain Networking packages: Original firewall publication is pending
+dpkg: error processing package kura-networking (--purge):
+ installed kura-networking package pre-removal script subprocess returned error exit status 1
+Errors were encountered while processing:
+ kura-networking
+09:38:55  dpkg --purge kura-networking exit 1; kura-networking installed 3.0.0~git20261205102111.729c661-297

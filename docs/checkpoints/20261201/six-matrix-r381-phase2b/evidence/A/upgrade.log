@@ -1,0 +1,13 @@
+14:46:22  == upgrade subset A: agent ==
+14:46:22  before: kura-management-agent 0.1.0~r289.017f799-1
+14:46:22  agent stopped
+14:46:23  agent-only gateway: plain dpkg -i of the newer agent exited 1
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/dpkg/tmp.ci/preinst", line 8482, in native_admission
+    raise RuntimeError('Retained native profile requires original upgrade/removal maintenance; preserve all data')
+RuntimeError: Retained native profile requires original upgrade/removal maintenance; preserve all data
+dpkg: error processing archive ./agent.deb (--install):
+ new kura-management-agent package pre-installation script subprocess returned error exit status 1
+Errors were encountered while processing:
+ ./agent.deb
+14:46:23  agent-only gateway: kura-management-agent now installed 0.1.0~r289.017f799-1

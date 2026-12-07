@@ -1,3 +1,15 @@
+## 2026-12-07 R382 矩阵第三阶段那 8 格的定性：清掉 Networking 后的那次启动，Agent 以一句没有说明的 ENOENT 退出（已知的 R238 缺口）
+
+- **现象**（做成可控）：Agent、Core、Networking、GWT 的发行集上 `dpkg --purge kura-networking` 之后，正在运行的 Agent 保持 active；**冷启之后** Agent 以 `Error: No such file or directory (os error 2)` 退出，systemd 每 3 秒重启，Kura 照常。[R382](../20261201/agent-without-networking-r382/README.md)
+- **原因（读源码）**：`runtime_identity.rs` 在启动时核验对端授权里记下的 Core Networking drop-in（`/usr/lib/systemd/system/kura.service.d/kura-networking.conf`）。purge 把它删了；代码里有“Networking 已移除”的豁免分支（要 Root 在预启动阶段发布的证明），这次 purge 没走到，于是对缺失文件求摘要，抛出原始的 I/O 错误。
+- **登记**：这就是 R238 的“常驻缺口”（已初始化的 Agent 在 Networking 完全缺席的启动上拒绝原 peer，装回后自行恢复——矩阵里 8/8 恢复）。不改产品。两点留给后续：拒绝应当报出有名目的原因；设计上 Agent 应能在 Kura 的 Networking 损坏时继续可用（后续版本的方向）。
+
+## 2026-12-07 R381/R376 矩阵第二阶段重跑（后继包六个都取分支头）与第三阶段完成
+
+- **第二阶段重跑**（[R381](../20261201/six-matrix-r381-phase2b/README.md)）：Core 用 R379 的包、Networking 用 R380 的包、Agent 用分支头 `23508ca` 的 R335 包、GWT/Deployment/Wires 用 R354 的包（分支头即标签提交）。33 个组合首装全过；含 Core 的 32 个换版退出 0，换版后与冷启后的读数全过，六个包的版本都是分支头。**只有 Agent 的组合 `A` 仍被拒绝**（与 R377 相同，待你定）。含 Networking 的 16 个组合：换版后规则都在（361 行、0 失败）；冷启里根设备号相同的 9 次全部发布，变了的 7 次全部落到 **R380 的封闭规则**（不再是内核默认 ACCEPT）——其中 1 次再冷启后配对并发布，6 次在三台并行的负载下 6 次内没回去，这 6 个“配对后发布”的证据由第四阶段补。
+- **第三阶段**（[原件](../20261201/six-matrix-r376-phase3/README.md)）：33 个组合 83 个包步骤，逐包 purge → 包缺席冷启 → 保留重装：purge 与重装各 83 次退出 0；包缺席时剩下的集合照常工作；装回后回到首装状态；最后一次冷启 97 次读数全 PASS。166 次读数里 158 次 PASS，其余 8 次是上面 R382 的已知缺口。
+- **如实登记**：第三阶段的驱动试跑了四轮才对（Agent 的保留移除要先停用单元和 socket、只有 Agent 的组合重装不能停 Kura、无 Core 的读数接受 Agent 处于 `activating`、宿主有负载时设备号回不去），原记录在证据的 `attempts-*`。第四阶段进行中：做法按包分（Core 与 Agent `dpkg --unpack`；addon 由临时单元占住 sibling 登记锁让 postinst 放弃），**中断与续配必须在设备号相同的两次启动之间做**（Core 的升级捕获也记着设备号：冒烟时 `dpkg --configure` 报 `Deployment history requires the original upgrade capture`），所以只能单并行。不改签收，完整 **8/12**。
+
 ## 2026-12-07 R380 配不上 Root 的那次启动落到封闭规则；R342 的处置命令通过实证；R374 在本版没有可用的处置
 
 - **用户决定（同日）**：R374 产品不改（环境限制）；配不上 Root 的那次启动应落到封闭的默认规则——是；与 R342 的处置命令一并考虑——是。

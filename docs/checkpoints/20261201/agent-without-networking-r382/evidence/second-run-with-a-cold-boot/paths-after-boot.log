@@ -1,0 +1,54 @@
+present AGENT_RUNTIME_IDENTITY /etc/kura-management-runtime/agent.json
+present AGENT_STATE_DB /var/lib/kura-management-agent-runtime/results.sqlite
+MISSING AGENT_SOCKET /run/kura-management-agent-runtime/control.sock
+value AGENT_KURA_UID=993
+value AGENT_ADMIN_UID=0
+value AGENT_REMOTE_ENABLED=0
+value AGENT_KURA_REMOTE_MANAGEMENT=1
+value AGENT_NETWORK_INTERFACES=
+value AGENT_KURA_NETWORK_INTERFACES=
+value AGENT_NETWORK_ALLOW_VIRTUAL_FIXTURE=0
+value AGENT_FIREWALL_WRITE=0
+value AGENT_SYSTEM_CONTROL_REMOTE=0
+value RUST_LOG=info
+--- what the agent's unit and setup name outside their own directories:
+absent /etc/kura-management-agent/transfer-signer.pem
+absent /etc/kura-startup/nm-owner.jvm.args
+absent /etc/netplan/90-yofc-managed.yaml
+absent /etc/systemd/system.control
+absent /etc/systemd/system/kura-management-agent.service
+absent /etc/systemd/system/kura-netplan.service.d/agent-authorization.conf
+absent /etc/systemd/system/kura.service.d/40-kura-key-generations.conf
+absent /etc/systemd/system/kura.service.d/60-kura-nm-startup.conf
+absent /etc/systemd/system/kura.service.d/agent-authorization.conf
+absent /opt/eclipse/.kura-preserve
+absent /opt/eclipse/kura-deployment-main-gate/transition.json
+absent /opt/eclipse/kura/data/management-enrollment
+absent /opt/eclipse/kura/libexec/addons/networking/kura-networking.conf
+absent /opt/eclipse/kura_
+absent /opt/homebrew/bin/openssl
+absent /run/kura-enrollment-relay-grant.json
+absent /run/kura-enrollment-stage-input
+absent /run/kura-management-agent-runtime/control.sock
+absent /run/kura-management-agent/control.sock
+absent /run/systemd/generator.early
+absent /run/systemd/generator.early/kura.service.d/90-kura-deployment-maintenance.conf
+absent /run/systemd/generator.late
+absent /run/systemd/system.control
+absent /run/systemd/system/service.d/zzz-lxc-service.conf
+absent /run/systemd/transient
+absent /usr/lib/systemd/system/kura-management-agent-enrollment
+absent /usr/lib/systemd/system/kura-management-enrollment-reader
+absent /usr/lib/systemd/system/kura.service.d/kura-networking.conf
+absent /usr/local/bin/openssl
+absent /usr/local/lib/systemd/system
+absent /usr/share/kura-management-agent/firewall-boot.json
+absent /usr/share/kura-management-agent/package-v1
+absent /usr/share/kura-management-agent/root-fence-reader.json
+absent /usr/share/kura-management-agent/root-fence.json
+absent /var/lib/dpkg/info/kura-core.
+absent /var/lib/dpkg/info/kura-management-agent.
+absent /var/lib/kura-management-agent
+absent /var/lib/kura-management-nm-writer
+absent /var/lib/kura-retained
+absent /var/log/kura-management-agent

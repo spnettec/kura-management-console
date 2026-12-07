@@ -1,0 +1,43 @@
+present AGENT_RUNTIME_IDENTITY /etc/kura-management-runtime/agent.json
+present AGENT_STATE_DB /var/lib/kura-management-agent-runtime/results.sqlite
+present AGENT_SOCKET /run/kura-management-agent-runtime/control.sock
+--- tools: strace none, ltrace none
+--- directories:
+drwx------ 1 root                  root             614 Dec  7 14:47 /etc/kura
+drwx------ 1 root                  root              72 Dec  7 14:48 /etc/kura-management-agent-runtime
+drwxr-x--- 1 root                  kura-key-control  26 Dec  7 14:48 /opt/eclipse/kura/siblings
+drwx------ 1 root                  root             272 Dec  7 14:48 /var/lib/kura-management-agent-admin
+drwx------ 1 kura-management-agent kura-management  308 Dec  7 14:48 /var/lib/kura-management-agent-runtime
+total 112
+drwx------ 1 kura-management-agent kura-management   308 Dec  7 14:48 .
+drwxr-xr-x 1 root                  root              554 Dec  7 14:48 ..
+-rw------- 1 kura-management-agent kura-management    73 Dec  7 14:48 .native-profile-v1
+drwx------ 1 kura-management-agent kura-management     0 Dec  7 14:48 firewall
+drwx------ 1 kura-management-agent kura-management    32 Dec  7 14:48 network
+drwx------ 1 kura-management-agent kura-management    44 Dec  7 14:48 recovery
+-rw------- 1 kura-management-agent kura-management   102 Dec  7 14:48 remote-management.json
+-rw------- 1 kura-management-agent kura-management 69632 Dec  7 14:48 results.sqlite
+-rw------- 1 kura-management-agent kura-management 32768 Dec  7 14:48 results.sqlite-shm
+-rw------- 1 kura-management-agent kura-management     0 Dec  7 14:48 results.sqlite-wal
+-rw------- 1 kura-management-agent kura-management    32 Dec  7 14:48 results.sqlite.plan-key
+-rw------- 1 kura-management-agent kura-management     0 Dec  7 14:48 system-change.lock
+--- networking-owned paths that exist elsewhere in the set (if any):
+ls: cannot access '/run/kura-management-nm-writer': No such file or directory
+ls: cannot access '/run/kura-firewall-publish': No such file or directory
+ls: cannot access '/run/kura-firewall-tables': No such file or directory
+/usr/libexec/kura-firewall-publish:
+total 1788
+drwxr-xr-x 1 root root     506 Dec  7 14:47 .
+drwxr-xr-x 1 root root     374 Dec  7 14:47 ..
+-rw-r--r-- 1 root root    1119 Feb  1  1980 cohort.json
+-rw-r--r-- 1 root root     232 Feb  1  1980 kura-firewall-publish.socket
+-rw-r--r-- 1 root root    1001 Feb  1  1980 kura-firewall-publish@.service
+-rw-r--r-- 1 root root   65508 Feb  1  1980 kura_clock_broker.py
+-rw-r--r-- 1 root root   17061 Feb  1  1980 kura_clock_journal.py
+-rw-r--r-- 1 root root   11128 Feb  1  1980 kura_firewall_publish.py
+-rw-r--r-- 1 root root   14671 Feb  1  1980 kura_journal_export.py
+-rw-r--r-- 1 root root    5138 Feb  1  1980 kura_ownership_markers.py
+-rw-r--r-- 1 root root   20216 Feb  1  1980 kura_reboot_broker.py
+-rw-r--r-- 1 root root    9041 Feb  1  1980 kura_reboot_journal.py
+-rw-r--r-- 1 root root    6512 Feb  1  1980 kura_reboot_protocol.py
+-rwxr-xr-x 1 root root 1650936 Feb  1  1980 worker

@@ -1,0 +1,37 @@
+{
+ "agent_active": "activating",
+ "agent_journal_tail": [
+  "Native agent setup refused: Configured Core required for local peer authorization",
+  "Native agent setup refused: Configured Core required for local peer authorization",
+  "Native agent setup refused: Configured Core required for local peer authorization",
+  "Native agent setup refused: Configured Core required for local peer authorization"
+ ],
+ "agent_unit": [
+  "exit-code",
+  "8",
+  "activating",
+  "auto-restart"
+ ],
+ "audit": "",
+ "expect": "A",
+ "installed": "A",
+ "iptables_lines": 3,
+ "kura_active": null,
+ "kura_log": {
+  "error_lines": 0,
+  "failed_apply_firewall": 0,
+  "failed_nat": 0,
+  "incomplete_firewall_response": 0
+ },
+ "label": "purged-C",
+ "nft_lines": 0,
+ "root": "Root 44:15538371",
+ "sibling_bundles_not_active": {},
+ "sibling_dirs": [],
+ "status": {
+  "A": "installed"
+ },
+ "versions": {
+  "A": "0.1.0~r289.017f799-1"
+ }
+}

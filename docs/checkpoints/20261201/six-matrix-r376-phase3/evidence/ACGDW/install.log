@@ -1,0 +1,92 @@
+13:15:48  == R376 subset ACGDW ==
+13:15:48  [1/5] apt dependencies and the two pinned dependency packages
+Selecting previously unselected package ssh.
+(Reading database ... 10685 files and directories currently installed.)
+Preparing to unpack deps-ssh.deb ...
+Unpacking ssh (1:10.0p1-7+deb13u4) ...
+Selecting previously unselected package nftables.
+Preparing to unpack deps-nft.deb ...
+Unpacking nftables (1.1.3-1) ...
+Setting up ssh (1:10.0p1-7+deb13u4) ...
+Setting up nftables (1.1.3-1) ...
+13:15:56  [2/5] verify the pinned packages
+core.deb: OK
+agent.deb: OK
+networking.deb: OK
+gwt.deb: OK
+deployment.deb: OK
+wires.deb: OK
+13:15:57  [3/5] install the subset
+Selecting previously unselected package kura-management-agent.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 10727 files and directories currently installed.)
+Preparing to unpack /srv/yofc-r376/agent.deb ...
+Unpacking kura-management-agent (0.1.0~r289.017f799-1) ...
+Setting up kura-management-agent (0.1.0~r289.017f799-1) ...
+Native payload configured. Initialize with the original request ID; remote management remains disabled.
+kura-management-agent installed 0.1.0~r289.017f799-1
+Selecting previously unselected package kura-core.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 10755 files and directories currently installed.)
+Preparing to unpack /srv/yofc-r376/core.deb ...
+Kura private encryption key is ready.
+
+Installing Kura...
+
+Unpacking kura-core (6.0.0+api2~git20261207045339.9b62139-1) ...
+Setting up kura-core (6.0.0+api2~git20261207045339.9b62139-1) ...
+
+Finished. KURA has been installed to /opt/eclipse/kura.
+
+Kura encryption key is provisioned privately; existing encrypted data was not reencrypted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+kura-core installed 6.0.0+api2~git20261207045339.9b62139-1
+Selecting previously unselected package kura-management-ui.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 11478 files and directories currently installed.)
+Preparing to unpack /srv/yofc-r376/gwt.deb ...
+Unpacking kura-management-ui (3.0.0+api2~git20261203075433.e03c807-1) ...
+Setting up kura-management-ui (3.0.0+api2~git20261203075433.e03c807-1) ...
+Installing Kura Management UI addon...
+Kura Management UI addon installation completed.
+Processing triggers for kura-core (6.0.0+api2~git20261207045339.9b62139-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+kura-management-ui installed 3.0.0+api2~git20261203075433.e03c807-1
+Selecting previously unselected package kura-deployment.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 11492 files and directories currently installed.)
+Preparing to unpack /srv/yofc-r376/deployment.deb ...
+Unpacking kura-deployment (2.0.0+api2~git20261203142658.a893fa5-1) ...
+Setting up kura-deployment (2.0.0+api2~git20261203142658.a893fa5-1) ...
+Installing Kura Deployment addon...
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-filemove.socket' -> '/usr/lib/systemd/system/kura-filemove.socket'.
+Kura Deployment addon installation completed.
+Processing triggers for kura-core (6.0.0+api2~git20261207045339.9b62139-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+kura-deployment installed 2.0.0+api2~git20261203142658.a893fa5-1
+Selecting previously unselected package kura-wires.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 11508 files and directories currently installed.)
+Preparing to unpack /srv/yofc-r376/wires.deb ...
+Unpacking kura-wires (3.0.0+api2~git20261202191014.36b6aff-1) ...
+Setting up kura-wires (3.0.0+api2~git20261202191014.36b6aff-1) ...
+Installing Kura Wires addon...
+Kura Wires addon installation completed.
+Processing triggers for kura-core (6.0.0+api2~git20261207045339.9b62139-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+kura-wires installed 3.0.0+api2~git20261202191014.36b6aff-1
+13:16:11  recovery TLS 200; key recovery service active
+13:16:11  [4/5] agent initialization
+{"schemaVersion": 1, "requestId": "183c38f4-8d75-4ef8-9766-1022276b85d7", "initialized": true, "created": true, "remoteEnabled": false, "unitStarted": false}
+{"schemaVersion": 1, "requestId": "5f165589-67be-4bf7-b4f6-39db1b6eba47", "state": "APPLIED", "unitStarted": false, "kuraUid": 993, "currentReadiness": "READY", "remoteEnabled": false, "replayed": false}
+{"schemaVersion": 1, "requestId": "10a536e8-dd8b-4a43-8a9b-901902ed0bdd", "state": "APPLIED", "currentReadiness": "READY", "remoteEnabled": false, "unitStarted": false, "replayed": false}
+{"schemaVersion": 1, "requestId": "4b98f876-c883-44e9-a9e8-a39fdfad016f", "state": "APPLIED", "currentReadiness": "READY", "canControl": true, "unitStarted": false, "remoteEnabled": false, "replayed": false}
+13:16:15  [5/5] enable the local agent at boot and start Kura
+13:16:19  agent active
+13:16:19  kura active
+13:16:19  == install done ==
+W: Failed to fetch http://deb.debian.org/debian/dists/trixie/InRelease  Temporary failure resolving 'deb.debian.org'
+W: Failed to fetch http://deb.debian.org/debian/dists/trixie-updates/InRelease  Temporary failure resolving 'deb.debian.org'
+W: Failed to fetch http://deb.debian.org/debian-security/dists/trixie-security/InRelease  Temporary failure resolving 'deb.debian.org'
+W: Some index files failed to download. They have been ignored, or old ones used instead.
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-management-agent-enrollment.socket' → '/usr/lib/systemd/system/kura-management-agent-enrollment.socket'.
+Created symlink '/etc/systemd/system/sockets.target.wants/kura-management-enrollment-reader.socket' → '/usr/lib/systemd/system/kura-management-enrollment-reader.socket'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/kura-management-agent-v2.service' → '/usr/lib/systemd/system/kura-management-agent-v2.service'.

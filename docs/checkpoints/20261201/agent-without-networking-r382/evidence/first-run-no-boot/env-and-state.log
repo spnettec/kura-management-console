@@ -1,0 +1,42 @@
+--- agent.env paths after the purge:
+present AGENT_RUNTIME_IDENTITY /etc/kura-management-runtime/agent.json
+present AGENT_STATE_DB /var/lib/kura-management-agent-runtime/results.sqlite
+MISSING AGENT_SOCKET /run/kura-management-agent-runtime/control.sock
+value AGENT_KURA_UID=993
+value AGENT_ADMIN_UID=0
+value AGENT_REMOTE_ENABLED=0
+value AGENT_KURA_REMOTE_MANAGEMENT=1
+value AGENT_NETWORK_INTERFACES=
+value AGENT_KURA_NETWORK_INTERFACES=
+value AGENT_NETWORK_ALLOW_VIRTUAL_FIXTURE=0
+value AGENT_FIREWALL_WRITE=0
+value AGENT_SYSTEM_CONTROL_REMOTE=0
+value RUST_LOG=info
+--- state:
+/var/lib/kura-management-agent-admin:
+total 16
+drwx------ 1 root root 272 Dec  7 14:48 .
+drwxr-xr-x 1 root root 554 Dec  7 14:48 ..
+-rw------- 1 root root 698 Dec  7 14:48 initialization.json
+-rw------- 1 root root 147 Dec  7 14:48 kura-peer-current.json
+drwx------ 1 root root  72 Dec  7 14:48 kura-peers
+drwx------ 1 root root  72 Dec  7 14:48 kura-remote-switch
+-rw------- 1 root root 147 Dec  7 14:48 kura-remote-switch-current.json
+-rw------- 1 root root 147 Dec  7 14:48 material-current.json
+drwx------ 1 root root  72 Dec  7 14:48 material-grants
+
+/var/lib/kura-management-agent-runtime:
+total 112
+drwx------ 1 kura-management-agent kura-management   308 Dec  7 14:48 .
+drwxr-xr-x 1 root                  root              554 Dec  7 14:48 ..
+-rw------- 1 kura-management-agent kura-management    73 Dec  7 14:48 .native-profile-v1
+drwx------ 1 kura-management-agent kura-management     0 Dec  7 14:48 firewall
+drwx------ 1 kura-management-agent kura-management    32 Dec  7 14:48 network
+drwx------ 1 kura-management-agent kura-management    44 Dec  7 14:48 recovery
+-rw------- 1 kura-management-agent kura-management   102 Dec  7 14:48 remote-management.json
+-rw------- 1 kura-management-agent kura-management 69632 Dec  7 14:48 results.sqlite
+-rw------- 1 kura-management-agent kura-management 32768 Dec  7 14:48 results.sqlite-shm
+-rw------- 1 kura-management-agent kura-management     0 Dec  7 14:48 results.sqlite-wal
+-rw------- 1 kura-management-agent kura-management    32 Dec  7 14:48 results.sqlite.plan-key
+-rw------- 1 kura-management-agent kura-management     0 Dec  7 14:48 system-change.lock
+--- what the purge removed under paths the agent names:

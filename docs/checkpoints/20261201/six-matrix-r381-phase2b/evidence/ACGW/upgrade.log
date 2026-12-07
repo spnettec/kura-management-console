@@ -1,0 +1,72 @@
+15:15:06  == upgrade subset ACGW: core gwt wires agent ==
+15:15:06  before: kura-core 6.0.0+api2~git20261207045339.9b62139-1;kura-deployment ;kura-management-agent 0.1.0~r289.017f799-1;kura-management-ui 3.0.0+api2~git20261203075433.e03c807-1;kura-networking ;kura-wires 3.0.0+api2~git20261202191014.36b6aff-1
+15:15:07  kura stopped
+15:15:07  agent stopped
+(Reading database ... 11513 files and directories currently installed.)
+Preparing to unpack /srv/yofc-r376/succ-core.deb ...
+Kura private encryption key is ready.
+Upgrading KURA: stopping the running instance; snapshots, deployment packages and keys are preserved.
+Kura private encryption key is ready.
+
+Upgrade install of kura-core (in place). Snapshots, deployment packages (.dp) and security keys are preserved.
+Installing Kura...
+
+Unpacking kura-core (6.0.0+api2~git20261207121054.1a23894-1) over (6.0.0+api2~git20261207045339.9b62139-1) ...
+Setting up kura-core (6.0.0+api2~git20261207121054.1a23894-1) ...
+
+Finished. KURA has been UPGRADED in place at /opt/eclipse/kura; existing service enablement is preserved.
+Snapshots, deployment packages and security keys were preserved.
+Other Kura package versions and dpkg states during Core configuration
+    kura-artemis not-installed 
+    kura-camel not-installed 
+    kura-cloud not-installed 
+    kura-core-firewall-boot-forwarding-v1 not-installed 
+    kura-core-firewall-boot-model-v1 not-installed 
+    kura-core-firewall-boot-step-v1 not-installed 
+    kura-core-firewall-forwarding-v1 not-installed 
+    kura-core-firewall-initialize-v1 not-installed 
+    kura-core-firewall-readback-v1 not-installed 
+    kura-core-networking-unit-v2 not-installed 
+    kura-core-osgi-api2 not-installed 
+    kura-core-wire-script-engine-v1 not-installed 
+    kura-deployment not-installed 
+    kura-firewall-only not-installed 
+    kura-management-agent 0.1.0~r289.017f799-1 installed
+    kura-management-ui 3.0.0+api2~git20261203075433.e03c807-1 installed
+    kura-networking not-installed 
+    kura-opcua not-installed 
+    kura-position not-installed 
+    kura-triton not-installed 
+    kura-wires 3.0.0+api2~git20261202191014.36b6aff-1 installed
+
+Kura encryption key is provisioned privately; existing encrypted data was not reencrypted.
+CONFIGURED upgrade /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+(Reading database ... 11513 files and directories currently installed.)
+Preparing to unpack /srv/yofc-r376/succ-gwt.deb ...
+Unpacking kura-management-ui (3.0.0+api2~git20261206171747.e03c807-354) over (3.0.0+api2~git20261203075433.e03c807-1) ...
+Preparing to unpack /srv/yofc-r376/succ-wires.deb ...
+Unpacking kura-wires (3.0.0+api2~git20261206171917.36b6aff-354) over (3.0.0+api2~git20261202191014.36b6aff-1) ...
+Setting up kura-management-ui (3.0.0+api2~git20261206171747.e03c807-354) ...
+Installing Kura Management UI addon...
+Kura Management UI addon installation completed.
+Setting up kura-wires (3.0.0+api2~git20261206171917.36b6aff-354) ...
+Installing Kura Wires addon...
+Kura Wires addon installation completed.
+Processing triggers for kura-core (6.0.0+api2~git20261207121054.1a23894-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED upgrade /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Maintenance prepared 3ae86ac6-c965-4660-bfd3-d5cfb42b63ac
+(Reading database ... 11513 files and directories currently installed.)
+Preparing to unpack ./agent.deb ...
+Unpacking kura-management-agent (0.1.0~r335.23508ca-1) over (0.1.0~r289.017f799-1) ...
+Setting up kura-management-agent (0.1.0~r335.23508ca-1) ...
+Original native source pair published; state and initialization retained, units remain stopped.
+Maintenance APPLIED unitStarted False
+15:15:33  retained agent upgrade: maintenance 3ae86ac6-c965-4660-bfd3-d5cfb42b63ac APPLIED
+kura-core installed 6.0.0+api2~git20261207121054.1a23894-1
+kura-management-ui installed 3.0.0+api2~git20261206171747.e03c807-354
+kura-wires installed 3.0.0+api2~git20261206171917.36b6aff-354
+kura-management-agent installed 0.1.0~r335.23508ca-1
+15:15:34  agent started
+15:15:35  kura started
+15:15:35  == upgrade done ==

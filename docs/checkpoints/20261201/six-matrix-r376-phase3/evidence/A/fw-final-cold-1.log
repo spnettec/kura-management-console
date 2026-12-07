@@ -1,0 +1,12 @@
+kura.log lines  ->  (label final-cold-1)
+--- publication failures among the new kura.log lines: 0
+--- publication completions among the new kura.log lines: 0
+--- refused reasons among the new kura.log lines:
+--- worker journal lines (unit kura-firewall-publish@*.service, whole journal): 1
+-- No entries --
+--- firewall units: 
+--- failed units: 1
+--- effective rules: nft lines 0; iptables filter lines 3; nat lines 4
+--- journal positive control: 4 probe line(s) readable
+/srv/yofc-r376/fw.sh: line 7: /var/log/kura.log: No such file or directory
+tail: cannot open '/var/log/kura.log' for reading: No such file or directory

@@ -1,0 +1,15 @@
+10:01:10  == purge kura-core (subset C) ==
+  instance name specified.
+Removed '/etc/systemd/system/sockets.target.wants/kura-clock-rtc-devices.socket'.
+Kura su PAM policy remove accepted.
+Kura su PAM policy remove accepted.
+Removing user kurad from group dialout
+
+Uninstalling KURA...
+
+Uninstalling KURA... Done!
+Purging configuration files for kura-core (6.0.0+api2~git20261207045339.9b62139-1) ...
+dpkg: warning: while removing kura-core, directory '/opt/eclipse' not empty so not removed
+dpkg: warning: while removing kura-core, directory '/etc/kura' not empty so not removed
+10:01:20  dpkg --purge kura-core exit 0; dpkg-query: no packages found matching kura-core
+10:01:20  purged; audit empty

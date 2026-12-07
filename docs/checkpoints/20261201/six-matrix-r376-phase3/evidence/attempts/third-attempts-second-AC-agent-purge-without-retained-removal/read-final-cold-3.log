@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/srv/yofc-r376/read.py", line 153, in <module>
+    login(s)
+    ~~~~~^^^
+  File "/srv/yofc-r376/read.py", line 101, in login
+    assert st == 200, (st, raw)
+           ^^^^^^^^^
+AssertionError: (401, '{"message":"Authentication failed as username or password not matching"}')
