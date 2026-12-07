@@ -1,0 +1,11 @@
+21:46:40  == purge kura-networking (subset ACNGDW) ==
+Removing kura-networking (3.0.0~git20261207212819.3b40be2-386) ...
+Purging configuration files for kura-networking (3.0.0~git20261207212819.3b40be2-386) ...
+dpkg: warning: while removing kura-networking, directory '/opt/eclipse/kura/bin' not empty so not removed
+dpkg: warning: while removing kura-networking, directory '/lib/systemd/system' not empty so not removed
+Processing triggers for kura-core (6.0.0+api2~git20261207121054.1a23894-1) ...
+Kura root code and private runtime data ownership accepted.
+CONFIGURED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+21:46:42  dpkg --purge kura-networking exit 0; kura-networking not-installed 
+kura-networking	
+21:46:42  purged; audit empty

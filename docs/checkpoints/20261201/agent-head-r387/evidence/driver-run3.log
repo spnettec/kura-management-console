@@ -1,0 +1,169 @@
++ set -euo pipefail
++ umask 077
++ cd /Users/heyoulin/iot-kura-develop/git
++ b=.management-restart-20261201
++ r=.management-restart-20261201/agent-head-r387
++ d=(docker --context orbstack)
+++ cat .management-restart-20261201/agent-head-r387/evidence/id
++ id=d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42
++ g=("${d[@]}" exec -i "$id")
++ M=("${d[@]}" exec "$id" bash /srv/yofc-r387/main.sh)
++ F=("${d[@]}" exec "$id" bash /srv/yofc-r387/fw.sh)
++ S=("${d[@]}" exec "$id" bash /srv/yofc-r387/fwstate.sh)
++ V=("${d[@]}" exec "$id" python3 /srv/yofc-r387/verify.py)
++ R=("${d[@]}" exec "$id" python3 /srv/yofc-r387/read.py)
++ A=("${d[@]}" exec "$id" bash /srv/yofc-r387/agent-state.sh)
++ cold
++ docker --context orbstack exec -i d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42 systemctl poweroff --no-block
+++ seq 1 145
++ for attempt in '$(seq 1 145)'
+++ docker --context orbstack inspect -f '{{.State.Status}}' d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42
++ test running = exited
++ sleep 1
++ for attempt in '$(seq 1 145)'
+++ docker --context orbstack inspect -f '{{.State.Status}}' d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42
++ test exited = exited
++ break
+++ docker --context orbstack inspect -f '{{.State.Status}} {{.State.ExitCode}}' d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42
++ test 'exited 0' = 'exited 0'
++ docker --context orbstack start d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42
+++ seq 1 120
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42 systemctl is-active --quiet dbus
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42 systemctl is-active --quiet kura
++ break
++ wait_kura
+++ seq 1 120
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42 systemctl is-active --quiet kura
++ break
++ sleep 20
++ record agent-without-networking-1 docker --context orbstack exec d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42 bash /srv/yofc-r387/agent-state.sh
++ .management-restart-20261201/agent-head-r387/control/record.sh agent-without-networking-1 docker --context orbstack exec d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42 bash /srv/yofc-r387/agent-state.sh
++ record main-without-networking-1 docker --context orbstack exec d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42 bash /srv/yofc-r387/main.sh
++ .management-restart-20261201/agent-head-r387/control/record.sh main-without-networking-1 docker --context orbstack exec d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42 bash /srv/yofc-r387/main.sh
++ record read-without-networking docker --context orbstack exec d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42 python3 /srv/yofc-r387/read.py without-networking ACGDW
++ .management-restart-20261201/agent-head-r387/control/record.sh read-without-networking docker --context orbstack exec d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42 python3 /srv/yofc-r387/read.py without-networking ACGDW
++ sleep 30
++ record agent-without-networking-2 docker --context orbstack exec d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42 bash /srv/yofc-r387/agent-state.sh
++ .management-restart-20261201/agent-head-r387/control/record.sh agent-without-networking-2 docker --context orbstack exec d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42 bash /srv/yofc-r387/agent-state.sh
++ cold
++ docker --context orbstack exec -i d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42 systemctl poweroff --no-block
+++ seq 1 145
++ for attempt in '$(seq 1 145)'
+++ docker --context orbstack inspect -f '{{.State.Status}}' d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42
++ test running = exited
++ sleep 1
++ for attempt in '$(seq 1 145)'
+++ docker --context orbstack inspect -f '{{.State.Status}}' d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42
++ test running = exited
++ sleep 1
++ for attempt in '$(seq 1 145)'
+++ docker --context orbstack inspect -f '{{.State.Status}}' d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42
++ test exited = exited
++ break
+++ docker --context orbstack inspect -f '{{.State.Status}} {{.State.ExitCode}}' d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42
++ test 'exited 0' = 'exited 0'
++ docker --context orbstack start d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42
+++ seq 1 120
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42 systemctl is-active --quiet dbus
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42 systemctl is-active --quiet kura
++ break
++ wait_kura
+++ seq 1 120
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42 systemctl is-active --quiet kura
++ break
++ sleep 20
++ record agent-without-networking-3 docker --context orbstack exec d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42 bash /srv/yofc-r387/agent-state.sh
++ .management-restart-20261201/agent-head-r387/control/record.sh agent-without-networking-3 docker --context orbstack exec d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42 bash /srv/yofc-r387/agent-state.sh
++ tries=0
++ test 0 -lt 8
+++ docker --context orbstack exec -i d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42 stat -c %d /
+++ cat .management-restart-20261201/agent-head-r387/evidence/guest-root-device
++ test 44 '!=' 44
++ wait_kura
+++ seq 1 120
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42 systemctl is-active --quiet kura
++ break
++ sleep 20
++ record agent-paired-again docker --context orbstack exec d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42 bash /srv/yofc-r387/agent-state.sh
++ .management-restart-20261201/agent-head-r387/control/record.sh agent-paired-again docker --context orbstack exec d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42 bash /srv/yofc-r387/agent-state.sh
++ record reinstall-networking docker --context orbstack exec -i d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42 bash /srv/yofc-r387/cycle-one.sh ACNGDW networking reinstall
++ .management-restart-20261201/agent-head-r387/control/record.sh reinstall-networking docker --context orbstack exec -i d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42 bash /srv/yofc-r387/cycle-one.sh ACNGDW networking reinstall
++ cold
++ docker --context orbstack exec -i d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42 systemctl poweroff --no-block
+++ seq 1 145
++ for attempt in '$(seq 1 145)'
+++ docker --context orbstack inspect -f '{{.State.Status}}' d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42
++ test running = exited
++ sleep 1
++ for attempt in '$(seq 1 145)'
+++ docker --context orbstack inspect -f '{{.State.Status}}' d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42
++ test exited = exited
++ break
+++ docker --context orbstack inspect -f '{{.State.Status}} {{.State.ExitCode}}' d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42
++ test 'exited 0' = 'exited 0'
++ docker --context orbstack start d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42
+++ seq 1 120
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42 systemctl is-active --quiet dbus
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42 systemctl is-active --quiet kura
++ break
++ wait_kura
+++ seq 1 120
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42 systemctl is-active --quiet kura
++ break
++ sleep 20
++ record fw-final docker --context orbstack exec d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42 bash /srv/yofc-r387/fw.sh final
++ .management-restart-20261201/agent-head-r387/control/record.sh fw-final docker --context orbstack exec d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42 bash /srv/yofc-r387/fw.sh final
++ record main-final docker --context orbstack exec d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42 bash /srv/yofc-r387/main.sh
++ .management-restart-20261201/agent-head-r387/control/record.sh main-final docker --context orbstack exec d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42 bash /srv/yofc-r387/main.sh
++ record read-final docker --context orbstack exec d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42 python3 /srv/yofc-r387/read.py final ACNGDW
++ .management-restart-20261201/agent-head-r387/control/record.sh read-final docker --context orbstack exec d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42 python3 /srv/yofc-r387/read.py final ACNGDW
++ record agent-final docker --context orbstack exec d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42 bash /srv/yofc-r387/agent-state.sh
++ .management-restart-20261201/agent-head-r387/control/record.sh agent-final docker --context orbstack exec d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42 bash /srv/yofc-r387/agent-state.sh
++ record state-final docker --context orbstack exec d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42 bash /srv/yofc-r387/fwstate.sh
++ .management-restart-20261201/agent-head-r387/control/record.sh state-final docker --context orbstack exec d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42 bash /srv/yofc-r387/fwstate.sh
++ docker --context orbstack exec -i d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42 bash -c 'journalctl --no-pager -o short-precise > /srv/yofc-r387/journal.txt; wc -l /srv/yofc-r387/journal.txt'
+1590 /srv/yofc-r387/journal.txt
++ mkdir -p .management-restart-20261201/agent-head-r387/evidence/guest
++ docker --context orbstack cp d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42:/var/log/kura.log .management-restart-20261201/agent-head-r387/evidence/kura.log
++ docker --context orbstack exec -i d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42 tar -cf - --exclude=./packages '--exclude=./*.deb' '--exclude=*password*' '--exclude=https-*.pem' -C /srv/yofc-r387 .
++ tar -xf - -C .management-restart-20261201/agent-head-r387/evidence/guest
++ record park bash .management-restart-20261201/agent-head-r387/control/scene.sh park
++ .management-restart-20261201/agent-head-r387/control/record.sh park bash .management-restart-20261201/agent-head-r387/control/scene.sh park
++ record protected-after bash .management-restart-20261201/nm-handback-publication-r229/control/protected.sh
++ .management-restart-20261201/agent-head-r387/control/record.sh protected-after bash .management-restart-20261201/nm-handback-publication-r229/control/protected.sh
+++ docker --context orbstack inspect -f '{{.State.Status}} {{index .Config.Labels "org.yofc.kura.fixture"}} {{json .Mounts}}' d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42
++ test 'exited r387-agent-head []' = 'exited r387-agent-head []'
++ docker --context orbstack rm d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42
+d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42
++ docker --context orbstack container inspect d018ea607782e559508f9626b7702dadfc92250f7b09ca2fa3ebe20d1387af42
++ echo 'removed container yofc-agent-head-r387-20261208 after the round; evidence archived'
++ orbctl list --running
++ diff .management-restart-20261201/agent-head-r387/evidence/before-orb -
++ echo 'orbstack VMs identical'
++ tee -a .management-restart-20261201/agent-head-r387/evidence/container-removed.log
+orbstack VMs identical
++ prlctl list -o uuid --no-header
++ diff .management-restart-20261201/agent-head-r387/evidence/before-parallels -
++ echo 'parallels VMs identical'
++ tee -a .management-restart-20261201/agent-head-r387/evidence/container-removed.log
+parallels VMs identical
++ df -k .
+++ date +%H:%M:%S
++ echo '=== r387 done 06:00:04'
+=== r387 done 06:00:04

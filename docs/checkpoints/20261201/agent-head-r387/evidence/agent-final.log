@@ -1,0 +1,12 @@
+boot 0a772a86-c508-404d-8e6a-5f2abbf021ce Root 44:15759803 kura active agent active
+Result=success NRestarts=0 ExecMainStatus=0 ActiveState=active SubState=running ActiveEnterTimestamp=Mon 2026-12-07 21:59:37 UTC
+kura-core installed 6.0.0+api2~git20261207121054.1a23894-1\nkura-management-agent installed 0.1.0~r335.23508ca-1\nkura-networking installed 3.0.0~git20261207212819.3b40be2-386\n--- journal of the agent unit in this boot (tail):
+Dec 07 21:45:05.151796 yofc-agent-head-r387-20261208 yofc-management-agent[2692]: 2026-12-07T21:45:05.151774Z  INFO yofc_management_agent: agent local control ready socket=/run/kura-management-agent-runtime/control.sock
+Dec 07 21:45:36.001807 yofc-agent-head-r387-20261208 yofc-management-agent[834]: 2026-12-07T21:45:36.001757Z  INFO yofc_management_agent: agent local control ready socket=/run/kura-management-agent-runtime/control.sock
+Dec 07 21:46:40.198502 yofc-agent-head-r387-20261208 yofc-management-agent[834]: 2026-12-07T21:46:40.198256Z  WARN yofc_management_agent::local: local control peer rejected error=unexpected end of file
+Dec 07 21:57:53.588314 yofc-agent-head-r387-20261208 yofc-management-agent[641]: 2026-12-07T21:57:53.588280Z  INFO yofc_management_agent: agent local control ready socket=/run/kura-management-agent-runtime/control.sock
+Dec 07 21:58:51.104161 yofc-agent-head-r387-20261208 yofc-management-agent[645]: 2026-12-07T21:58:51.104130Z  INFO yofc_management_agent: agent local control ready socket=/run/kura-management-agent-runtime/control.sock
+Dec 07 21:59:31.750396 yofc-agent-head-r387-20261208 yofc-management-agent[645]: 2026-12-07T21:59:31.750352Z  WARN yofc_management_agent::local: local control peer rejected error=unexpected end of file
+Dec 07 21:59:37.960086 yofc-agent-head-r387-20261208 yofc-management-agent[834]: 2026-12-07T21:59:37.960034Z  INFO yofc_management_agent: agent local control ready socket=/run/kura-management-agent-runtime/control.sock
+--- networking drop-in: present; removal proof: absent
+--- agent local control socket: present
