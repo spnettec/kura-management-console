@@ -47,25 +47,32 @@ kura `9b62139d88` 从两份出厂快照里去掉了 `DataService`、`CloudServic
 
 实测范围：[R338](../../checkpoints/20261201/config-entry-r338/README.md)、[R344](../../checkpoints/20261201/firewall-selfguard-r344/README.md)、[R337](../../checkpoints/20261201/firewall-readback-r337/README.md)、[R379](../../checkpoints/20261201/write-path-r379/README.md)。
 
-## 6. 启动期站点防火墙恢复被中断之后（处置命令已提供）
+## 6. 启动期站点防火墙恢复被中断之后（放行并记录原因；处置命令已提供）
 
 - **症状**：一次启动在防火墙恢复进行中被关机或重启后，之后每次启动 journal 与 Kura 日志都有 `Cannot restore site firewall rules: Pending firewall restore belongs to different inputs, Root, boot or namespace`，防火墙发布全部被拒，站点防火墙策略与 DHCP **在正确快照恢复后仍不生效**。
-- **这种启动现在是封闭的**（kura-networking `5f8d68f`，2026-12-08 起在标签内）：见第 8 节的封闭规则——loopback、网关自己发起的连接的回包、ICMP、DHCP 客户端、SSH 22 放行，其余入站丢弃。
-- **处置**（Root）：`/opt/eclipse/kura/bin/firewall --disposition status` 看有没有待处置的恢复记录；`--disposition complete-restore` 核对记录后归档并**当场恢复**站点规则；`--disposition abandon-restore` 只归档，把规则留给下一次启动。每一步都在 `/var/lib/kura-legacy-firewall/boot-restore/dispositions/` 留回执，记录不删除。Kura 在封闭期间被拒的那次防火墙更新留在配置里，恢复之后下一次更新或重启才会带出来。
+- **这种启动现在是放行的**（kura-networking `3b40be2`，2026-12-08 起在标签内；用户同日决定“失败放行，只记录失败原因”，取代早些时候的封闭规则）：内核保持启动自带的状态——没有任何规则、策略全是 ACCEPT——所以 LAN 侧服务、Kura 的 443、恢复端点 9443 和管理通道都照常应答；原因写进 `/var/lib/kura-legacy-firewall/boot-restore/refused.json`（原因、profile、启动号、根身份、时间）。
+- **放行的代价**：那次启动里 Kura 自己的防火墙/NAT 发布也被拒，所以既没有站点规则、也没有 Kura 的开放端口与 NAT；LAN 侧设备要经网关上网时不成立，直到下一次正常启动或下面的处置命令。
+- **处置**（Root）：`/opt/eclipse/kura/bin/firewall --disposition status` 看有没有待处置的恢复记录；`--disposition complete-restore` 核对记录后归档并**当场恢复**站点规则；`--disposition abandon-restore` 只归档，把规则留给下一次启动。每一步都在 `/var/lib/kura-legacy-firewall/boot-restore/dispositions/` 留回执，记录不删除。Kura 在恢复被拒期间被拒的那次防火墙更新留在配置里，恢复之后下一次更新或重启才会带出来。
 - **仍然手工的情况**：记录本身不是合法的恢复记录（命令会拒绝并保持原样）。
 
-实测范围：[R342](../../checkpoints/20261201/bilingual-firewall-r342/README.md)（发现）、[R380](../../checkpoints/20261201/firewall-disposition-r380/README.md)（处置命令）。
+实测范围：[R342](../../checkpoints/20261201/bilingual-firewall-r342/README.md)（发现）、[R380](../../checkpoints/20261201/firewall-disposition-r380/README.md)（处置命令）、[R386](../../checkpoints/20261201/firewall-refused-r386/README.md)（放行与记录）。
 
 ## 7. 云连接：broker 中断后不自动重连
 
 Raw MQTT 栈在 broker 中断后不会自己重连，需要做一次 `connect`；口令错误与地址不可达会被拒绝且状态可见，修正后可恢复。[R340](../../checkpoints/20261201/cloud-recovery-r340/README.md)
 
-## 8. 冷启后站点防火墙不恢复、Kura 的防火墙与 NAT 也不发布（原因已定位；产品不改，这种启动改为封闭）
+## 8. 冷启后站点防火墙不恢复、Kura 的防火墙与 NAT 也不发布（原因已定位；产品不改，这种启动放行并记录原因）
 
-- **症状**：某一次启动的 journal 里有 `Cannot restore site firewall rules: Original firewall publication is pending`，之后 `Firewall publication failed: UNPAIRED: original firewall request` 与 `Kura firewall publication refused: NO_FIREWALL_RESULT` 成对出现；Kura 日志里是 `Failed to apply firewall configuration`、`Failed to set Firewall Flooding Protection`、`Failed to replace all NAT rules`，原因都是 `Incomplete firewall publication response`。**那一次启动里内核没有 Kura 的规则**，站点自己的防火墙规则与 Kura 的开放端口、NAT 都不生效。Kura 进程、Agent 照常。标签里的包此时是内核默认 ACCEPT（不过滤）；**kura-networking `5f8d68f`（2026-12-08 起在标签内）把这种启动改为封闭**：IPv4、IPv6 的 INPUT、FORWARD 为 DROP，只放行 loopback、网关自己发起的连接的回包、ICMP 与邻居发现、DHCP 客户端和 SSH 22；本机的 Kura REST、恢复端点和 Agent 的管理通道都正常，LAN 侧的 DHCP 服务端、DNS、443 不可达，`/var/lib/kura-legacy-firewall/boot-restore/closed-fallback.json` 记着原因。
+- **症状**：某一次启动的 journal 里有 `Cannot restore site firewall rules: Original firewall publication is pending`，之后 `Firewall publication failed: UNPAIRED: original firewall request` 与 `Kura firewall publication refused: NO_FIREWALL_RESULT` 成对出现；Kura 日志里是 `Failed to apply firewall configuration`、`Failed to set Firewall Flooding Protection`、`Failed to replace all NAT rules`，原因都是 `Incomplete firewall publication response`。**那一次启动里内核没有 Kura 的规则**，站点自己的防火墙规则与 Kura 的开放端口、NAT 都不生效。Kura 进程、Agent 照常。那次启动里内核是默认 ACCEPT（不过滤）。**kura-networking `3b40be2`（2026-12-08 起在标签内）把这种启动记为放行并留下原因**：内核保持默认，LAN 侧的 DHCP 服务端、DNS、443、恢复端点 9443 和管理通道都正常应答；原因 `Original firewall publication is pending` 写在 `/var/lib/kura-legacy-firewall/boot-restore/refused.json`，`--disposition status` 以 `refusedRestore` 报出。代价是那次启动里没有站点防火墙规则、没有 Kura 的开放端口与 NAT（见第 6 节）。
 - **原因**：防火墙发布的 Root 作用域把根文件系统的**设备号**算在内。此前每次发布都记录在设备号 X 下；某次启动根设备号变成 Y，这次启动就把它们全部当成“另一个 Root 的发布”，拒绝恢复也拒绝发布。
 - **什么时候发生**：在 OrbStack/Docker 容器里，overlay 根的设备号大多数启动是 44，偶尔是 49、54（宿主有负载时更容易出现）。实体机与 VM 的根设备号由主次设备号决定，目前只在容器里见到过；在真实设备上是否可能变化（换过存储、设备号重新编号）没有实测。
-- **现场做法**：`/opt/eclipse/kura/bin/firewall --disposition status` 报 `pendingPublication: true`（或看 `stat -c '%d:%i' /` 的设备号是否与平时相同）就是这种启动：网关封闭但可经 SSH 与管理通道到达，**再重启一次**；设备号回到原值后那一次启动自己恢复、封闭记录自动删除。封闭期间 `dpkg` 维护 Networking 包会被拒（`Cannot maintain Networking packages: Original firewall publication is pending`），等恢复后再做。
+- **现场做法**：`/opt/eclipse/kura/bin/firewall --disposition status` 报 `pendingPublication: true`（或看 `stat -c '%d:%i' /` 的设备号是否与平时相同）就是这种启动：网关没有防火墙规则（放行），可经 SSH 与管理通道到达，**再重启一次**；设备号回到原值后那一次启动自己恢复、记录自动删除。期间 `dpkg` 维护 Networking 包会被拒（`Cannot maintain Networking packages: Original firewall publication is pending`），等恢复后再做。
 - **用户 2026-12-07 决定产品不改**（记为容器环境限制）：作用域照旧含设备号。给这类启动做 Root 处置的三种做法都在实证中被否决（原生 worker 只认它自己作用域下的记录，见 R380），所以**没有**它的处置命令。产品里不含设备号的 `kernel-fh-v2` Root 域在 OverlayFS 上不受支持。实体机与 VM 的根设备号由主次设备号决定，目前只在容器里见到过。
 
-实测范围：[R369](../../checkpoints/20261201/dp-install-r369/README.md)（首次出现）、[R370](../../checkpoints/20261201/firewall-boot-r370/README.md)、[R371](../../checkpoints/20261201/firewall-dp-boot-r371/README.md)、[R372](../../checkpoints/20261201/firewall-cold-stress-r372/README.md)、[R374](../../checkpoints/20261201/firewall-cold-catch-r374/README.md)（定位）、[R380](../../checkpoints/20261201/firewall-disposition-r380/README.md)（封闭规则与处置命令）。
+实测范围：[R369](../../checkpoints/20261201/dp-install-r369/README.md)（首次出现）、[R370](../../checkpoints/20261201/firewall-boot-r370/README.md)、[R371](../../checkpoints/20261201/firewall-dp-boot-r371/README.md)、[R372](../../checkpoints/20261201/firewall-cold-stress-r372/README.md)、[R374](../../checkpoints/20261201/firewall-cold-catch-r374/README.md)（定位）、[R380](../../checkpoints/20261201/firewall-disposition-r380/README.md)（处置命令）、[R386](../../checkpoints/20261201/firewall-refused-r386/README.md)（放行与记录）。
+
+## 9. 网关软件升级：只装了 Agent 的网关本版升不了；升级不经管理中心
+
+- **本版的升级只有本地一条路**：按产品自己的顺序做 `dpkg`——先停 Kura 与 Agent，Core 单独升，addon 一起升，Agent 走保留升级（维护请求 → `dpkg -i` → 维护状态 `APPLIED`）；一次 `dpkg -i` 六个包会被拒（addon 的 Pre-Depends 与 Agent 的“显式停”要求）。发行集上的实证：[R376 第二阶段](../../checkpoints/20261201/six-matrix-r376-phase2/)、[R381 第二阶段重跑](../../checkpoints/20261201/six-matrix-r381-phase2b/README.md)。
+- **只装了 Agent、没装 Kura 的网关**：两条路都被产品拒绝——普通 `dpkg -i` 回 `Retained native profile requires original upgrade/removal maintenance; preserve all data`；保留升级的维护请求回 `An original local Kura grant is required for this joint source action`（[R377](../../checkpoints/20261116/OPEN-TASKS.md)）。**本版没有它的升级办法**；要升级就先装 Kura，或卸掉重装 Agent（卸载走保留移除，初始化记录会随 purge 删除，重装后要重新初始化）。
+- **管理中心不下发升级**：中心 ↔ Agent 的协议只有 48 个操作（网络、防火墙、NM、配置读写、快照、启动策略、服务重启、整机重启），没有软件包安装或升级；Agent 也没有对应的本地命令。你 2026-12-08 的决定是“升级应当需要管理中心 + Agent（走中心下发，不靠本地 dpkg）”——这是后续版本要加的功能（与[管理中心功能清单](../../checkpoints/20261201/center-function-inventory-r389.md)里的部署包上传同类），本版按上面的本地办法。

@@ -1,0 +1,24 @@
+# console: image build inputs between the release tag fd1f9063b5 and 3b57dcc4b806edf951173107423a6d3dce4e5801 (228 commits ahead), checked 2026-12-08 06:05:20 +0800
+tag object: 0139a07febc22576497ce310eb2735d3abbeaea2 -> fd1f9063b59f96f3baedf08ea8475eaa8f3db881
+HEAD: 3b57dcc4b806edf951173107423a6d3dce4e5801
+
+## git diff --stat fd1f9063b5..HEAD -- frontend/react crates migrations Cargo.toml Cargo.lock docs/openapi-v1.json docker/
+ crates/console/tests/mtls.rs | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+## top-level directories of every changed path
+   1 crates
+18059 docs
+   9 packaging
+
+## COPY sources of docker/Dockerfile
+6:COPY frontend/react/package.json frontend/react/package-lock.json ./frontend/react/
+7:COPY docs/openapi-v1.json ./docs/openapi-v1.json
+8:COPY frontend/react/index.html frontend/react/tsconfig.json frontend/react/vite.config.ts ./frontend/react/
+9:COPY frontend/react/src ./frontend/react/src
+15:COPY Cargo.toml Cargo.lock rust-toolchain.toml ./
+16:COPY crates ./crates
+17:COPY migrations ./migrations
+25:COPY --from=rust /build/target/release/yofc-management-console /usr/local/bin/yofc-management-console
+26:COPY --from=web /build/frontend/react/dist /usr/share/kura-management-console/react
+27:COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh

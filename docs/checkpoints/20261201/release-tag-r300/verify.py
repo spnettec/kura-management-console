@@ -91,12 +91,28 @@ assert 'changed image inputs fd1f9063..HEAD: 0 files' in text('console-image-inp
 
 # 可选：工作区仓库与发行包原件
 ws = os.path.abspath(os.path.join(ev, *(['..'] * 6)))
+# 标签后来按用户决定移动过（R375、R385、R388）。每一次移动都记在发行 manifest 的 amendments 里：一条 amendment 的
+# `previous` 是移动前的提交，移到的那次是下一条 amendment 的 `previous`，最后一条是组件块。有工作区时按这条链核对，
+# 不要求标签仍停在 R300 的提交上。
+manifest_now = os.path.join(ws, 'kura-management-console', 'docs', 'releases', 'v2026.12.0-yofc', 'manifest.json')
+current_manifest = json.load(open(manifest_now, encoding='utf-8')) if os.path.exists(manifest_now) else None
+def tag_chain(repo, component, rev):
+    moves = [a for a in current_manifest['amendments'] if a.get('repository') == repo]
+    chain = [rev]
+    while True:
+        step = [i for i, a in enumerate(moves) if a['previous']['revision'] == chain[-1]]
+        if not step:
+            return chain
+        i = step[0]
+        chain.append(moves[i + 1]['previous']['revision'] if i + 1 < len(moves) else current_manifest['components'][component]['revision'])
 live = []
-for repo, rev, _ in list(expected.values()) + [('kura-management-console', console_rev, '')]:
+for component, (repo, rev, _) in list(expected.items()) + [('console', ('kura-management-console', console_rev, ''))]:
     if not os.path.isdir(os.path.join(ws, repo, '.git')):
         continue
     got = subprocess.check_output(['git', '-C', os.path.join(ws, repo), 'rev-parse', f'{TAG}^{{commit}}']).decode().strip()
-    assert got == rev, (repo, got)
+    if got != rev:
+        chain = tag_chain(repo, component, rev)
+        assert chain[-1] == got and len(set(chain)) == len(chain), (repo, got, rev, chain)
     live.append(repo)
 recomputed = []
 for k, (_, _, _) in expected.items():
@@ -105,6 +121,7 @@ for k, (_, _, _) in expected.items():
         h = hashlib.sha256(open(src, 'rb').read()).hexdigest()
         assert h == m[k]['sha256'], k
         recomputed.append(k)
+
 
 print(f'R300/{TAG}: 12/12 steps OK, 4/4 gateways online + kuraAvailable, 0 error log lines; '
       f'6 deb SHA-256 recorded and recomputed for {recomputed}; 7 annotated tags verified live in {live}')

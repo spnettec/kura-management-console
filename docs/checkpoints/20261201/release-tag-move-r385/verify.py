@@ -38,11 +38,28 @@ assert 'jars whose entries differ beyond MANIFEST.MF: 2 of 10' in net and 'kura_
 manifest = json.load(open(os.path.join(here, '..', '..', '..', 'releases', 'v2026.12.0-yofc', 'manifest.json')))
 assert manifest['components']['core']['tagObject'] == '2710be499b87b54dc5892c17261271311cbc9107' and manifest['components']['core']['revision'] == '1a23894fa9157b809fbe60a3d2e139d47ef68e6d'
 assert manifest['components']['core']['deb']['sha256'] == 'fcf4e2fc96c678d4d614e87bd3e4f63e06d2bd450ce34a0df1aac02bf0417535'
-assert manifest['components']['networking']['tagObject'] == '9744f7f0710ffb2952cf7a2d57ce3d01ba1c19ed' and manifest['components']['networking']['deb']['sha256'] == 'b0dbb2d85ae2f36739ca0f393c5eb92d7c61a1e2137ef6d49cf4bb28bede31b3'
-assert manifest['lastAmended'] == '2026-12-08' and [a['kind'] for a in manifest['amendments']] == ['tag-moved'] * 3
-for repo, commit in (('kura', '1a23894fa9157b809fbe60a3d2e139d47ef68e6d'), ('kura-networking', '5f8d68f86163e27791d58cfd80fcd79e92f9502d')):
+# R388 moved the kura-networking tag on (to 3b40be2): this checkpoint's state is then on record as that amendment's `previous`
+NETWORKING_R385 = dict(tagObject='9744f7f0710ffb2952cf7a2d57ce3d01ba1c19ed', revision='5f8d68f86163e27791d58cfd80fcd79e92f9502d', debSha256='b0dbb2d85ae2f36739ca0f393c5eb92d7c61a1e2137ef6d49cf4bb28bede31b3')
+def networking_now():
+    c = manifest['components']['networking']
+    return dict(tagObject=c['tagObject'], revision=c['revision'], debSha256=c['deb']['sha256'])
+if networking_now() == NETWORKING_R385:
+    pass
+else:
+    later = [a for a in manifest['amendments'] if a.get('repository') == 'kura-networking' and a['previous']['tagObject'] == NETWORKING_R385['tagObject']]
+    assert len(later) == 1 and later[0]['previous']['deb']['sha256'] == NETWORKING_R385['debSha256'], later
+assert manifest['lastAmended'] == '2026-12-08' and len(manifest['amendments']) >= 3 and all(a['kind'] == 'tag-moved' for a in manifest['amendments'])
+assert [a['repository'] for a in manifest['amendments'][:3]] == ['kura', 'kura', 'kura-networking']
+for repo, commit, component in (('kura', '1a23894fa9157b809fbe60a3d2e139d47ef68e6d', 'core'), ('kura-networking', '5f8d68f86163e27791d58cfd80fcd79e92f9502d', 'networking')):
     current = subprocess.run(['git', '-C', os.path.join(ws, repo), 'rev-parse', 'v2026.12.0-yofc^{commit}'], capture_output=True, text=True).stdout.strip()
-    assert current == commit, (repo, current)
+    if current != commit:          # moved on by a later user decision; the chain of amendments must lead from this commit to the tag
+        chain = [commit]
+        while chain[-1] != current:
+            moves = [i for i, a in enumerate(manifest['amendments']) if a.get('repository') == repo and a['previous']['revision'] == chain[-1]]
+            assert len(moves) == 1, (repo, chain, current)
+            i = moves[0]
+            chain.append(manifest['amendments'][i + 1]['previous']['revision'] if any(x.get('repository') == repo for x in manifest['amendments'][i + 1:]) else manifest['components'][component]['revision'])
+        assert len(set(chain)) == len(chain), (repo, chain)
 for line in open(os.path.join(here, 'SHA256SUMS'), encoding='utf-8').read().splitlines():
     digest, rel = line.split('  ', 1)
     assert hashlib.sha256(open(os.path.join(here, rel), 'rb').read()).hexdigest() == digest, rel

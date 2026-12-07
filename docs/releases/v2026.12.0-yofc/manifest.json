@@ -39,14 +39,15 @@
       "remoteUrl": "https://github.com/spnettec/kura-management-agent.git",
       "branch": "heyoulin-kura",
       "tag": "v2026.12.0-yofc",
-      "tagObject": "0b8930cbcc3b62a735dbab358d4c55a38c51a77f",
-      "revision": "017f79922f0fc1244cb0e2ec28c969514d696f4f",
-      "repositoryHeadAtTagging": "757e1205518a62caab215122014abf27f2f5d46b",
+      "tagObject": "75fa4ca7aa4900e4d7c5c18bd1013c3eace15d19",
+      "revision": "23508cac83e678c2b5d32f1b9d6f611d82814b7b",
+      "repositoryHeadAtTagging": "23508cac83e678c2b5d32f1b9d6f611d82814b7b",
       "deb": {
-        "file": "kura-management-agent_0.1.0~r289.017f799-1_arm64.deb",
-        "sha256": "8810f8721669bab6e3703280d4a7ddc199a170aedaa3de8457d558ecde46350a",
+        "file": "kura-management-agent_0.1.0~r335.23508ca-1_arm64.deb",
+        "sha256": "8018aa2e215f9f3efdbacdb06e9f155fb18959d6e3cd7f8406d921a392cbf3e3",
         "arch": "arm64",
-        "artifactSource": "/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-handover-diagnostic-r288/artifacts-r289/agent-deb/kura-management-agent_0.1.0~r289.017f799-1_arm64.deb"
+        "artifactSource": "/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/eth-adoption-r335/artifacts-r335/agent-deb/kura-management-agent_0.1.0~r335.23508ca-1_arm64.deb",
+        "builtWith": "R335：复用已核验的工作区缓存交叉构建（runtime profile native-nonroot-v1，maximumGlibc 2.34）；Linux 全量测试 860 通过、0 失败、54 忽略；包内 source-manifest 的 321 个源文件与提交 23508ca 逐文件相同（R388）"
       }
     },
     "networking": {
@@ -55,15 +56,15 @@
       "remoteUrl": "https://github.com/spnettec/kura-networking.git",
       "branch": "heyoulin-kura",
       "tag": "v2026.12.0-yofc",
-      "tagObject": "9744f7f0710ffb2952cf7a2d57ce3d01ba1c19ed",
-      "revision": "5f8d68f86163e27791d58cfd80fcd79e92f9502d",
-      "repositoryHeadAtTagging": "5f8d68f86163e27791d58cfd80fcd79e92f9502d",
+      "tagObject": "6a740b855dec9df3f81a6067b8aa17be9aab5901",
+      "revision": "3b40be29216f284e3d10f9bc8361305f4b711a97",
+      "repositoryHeadAtTagging": "3b40be29216f284e3d10f9bc8361305f4b711a97",
       "deb": {
-        "file": "networking-r380.deb",
-        "sha256": "b0dbb2d85ae2f36739ca0f393c5eb92d7c61a1e2137ef6d49cf4bb28bede31b3",
+        "file": "networking-r386.deb",
+        "sha256": "6a984efe62d61ba7ce6c37a19f0aefca62016dbbde360a55026e3baef3a95a68",
         "arch": "all",
-        "artifactSource": "/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/firewall-disposition-r380/artifacts/networking-r380.deb",
-        "builtWith": "与 R297 发行包相同的配方与缓存链，正式测试 2,299 项 0 失败（R380）"
+        "artifactSource": "/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/firewall-refused-r386/artifacts/networking-r386.deb",
+        "builtWith": "与 R297 发行包相同的配方与缓存链，正式测试 2,299 项 0 失败（R386）"
       }
     },
     "gwt": {
@@ -132,15 +133,10 @@
     }
   },
   "postReleaseCommitsNotInTag": {
-    "kura-management-agent": {
-      "revision": "757e1205518a62caab215122014abf27f2f5d46b",
-      "subject": "Recognise the firewall-ordered Networking drop-in in the removal allowance",
-      "note": "removal allowance 识别两种 Networking drop-in 摘要；发布后修复，未构建发行包，不在本版内"
-    },
     "kura-management-console": {
       "revision": "d2c6797c9345b4e2cfb8a1584a3db2ccd8ca419f",
-      "commitsAhead": 110,
-      "note": "其后提交只改 docs/ 与 packaging/（宿主侧安装器，不进入 docker/Dockerfile）；镜像构建输入 0 文件变化"
+      "commitsAhead": 228,
+      "note": "其后提交只改 docs/、packaging/（宿主侧安装器，不在 docker/Dockerfile 的 COPY 内）与 crates/console/tests/mtls.rs 的一条 #[ignore] 契约测试（不参与镜像二进制的构建）；镜像构建输入 0 文件变化（R388 核对至 3b57dcc4，共 228 个提交：docs/checkpoints/20261201/release-tag-move-r388/evidence/console-image-inputs-check.txt）"
     }
   },
   "lifecycleValidatedUntagged": {
@@ -184,7 +180,8 @@
     "发行包未复制入库；以本清单的 SHA-256 在工作区现场冷读（artifactSource）",
     "pki、中心凭据与 GWT 管理员口令为私密原件，只留在 E2E_ROOT，不入库",
     "2026-12-07：Core 的标签从 a04b2f533a 移到 9b62139d88（用户决定），发行包随之为 kura_6.0.0+api2~git20261207045339.9b62139-1_arm64.deb；其余六个组件的标签与制品不变，见 amendments。",
-    "2026-12-08：Core 的标签从 9b62139d88 移到 1a23894fa9、Networking 的标签从 729c66146d 移到 5f8d68f86（用户决定），发行包随之为 kura_6.0.0+api2~git20261207121054.1a23894-1_arm64.deb 与 networking-r380.deb；其余五个组件的标签与制品不变，见 amendments。"
+    "2026-12-08：Core 的标签从 9b62139d88 移到 1a23894fa9、Networking 的标签从 729c66146d 移到 5f8d68f86（用户决定），发行包随之为 kura_6.0.0+api2~git20261207121054.1a23894-1_arm64.deb 与 networking-r380.deb；其余五个组件的标签与制品不变，见 amendments。",
+    "2026-12-08（第二次）：Networking 的标签从 5f8d68f86 移到 3b40be292、Agent 的标签从 017f79922 移到 23508cac8（用户决定），发行包随之为 networking-r386.deb 与 kura-management-agent_0.1.0~r335.23508ca-1_arm64.deb；其余五个组件的标签与制品不变，见 amendments。"
   ],
   "lastAmended": "2026-12-08",
   "amendments": [
@@ -259,6 +256,54 @@
       ],
       "debComparison": "docs/checkpoints/20261201/release-tag-move-r385/evidence/networking-deb-compare.txt：与 12-05 的发行包 52 个文件清单相同，31 个逐字节相同；10 个 jar 里 8 个只差 MANIFEST.MF 的构建时间戳，网络配置 REST 与防火墙配置两个 bundle 各有一个 class 不同；启动器 bin/firewall 与 kura_firewall_boot.py 是 R380 的改动，另有 9 份随包摘要",
       "verification": "R380（封闭规则与处置命令，发行集实证）与 R384（候选发行集全新首装与冷启）"
+    },
+    {
+      "date": "2026-12-08",
+      "repository": "kura-networking",
+      "kind": "tag-moved",
+      "decision": "用户 2026-12-08 决定：恢复失败的启动改为放行并记录原因（取代 12-07 的封闭规则）——移动标签",
+      "tag": "v2026.12.0-yofc",
+      "previous": {
+        "tagObject": "9744f7f0710ffb2952cf7a2d57ce3d01ba1c19ed",
+        "revision": "5f8d68f86163e27791d58cfd80fcd79e92f9502d",
+        "repositoryHeadAtTagging": "5f8d68f86163e27791d58cfd80fcd79e92f9502d",
+        "deb": {
+          "file": "networking-r380.deb",
+          "sha256": "b0dbb2d85ae2f36739ca0f393c5eb92d7c61a1e2137ef6d49cf4bb28bede31b3",
+          "arch": "all",
+          "artifactSource": "/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/firewall-disposition-r380/artifacts/networking-r380.deb",
+          "builtWith": "与 R297 发行包相同的配方与缓存链，正式测试 2,299 项 0 失败（R380）"
+        }
+      },
+      "reason": [
+        "3b40be2 Leave a boot whose site rules could not be restored open, and record why（R386：撤掉 R380 的封闭规则；恢复被拒的启动内核保持默认、原因写进 boot-restore/refused.json、--disposition status 报 refusedRestore；complete-restore / abandon-restore 保留）"
+      ],
+      "debComparison": "docs/checkpoints/20261201/release-tag-move-r388/evidence/networking-deb-compare.txt：与 networking-r380.deb 52 个文件清单相同、32 个逐字节相同；10 个 jar 只差 MANIFEST.MF 的构建时间戳，kura_firewall_boot.py 是 R386 的改动，另有 9 份随包摘要",
+      "verification": "R386（放行与记录，发行集实证，66 步退出码全 0）与 R387（与分支头 Agent 同装：全新首装、冷启、清掉 Networking 后两次冷启、装回、最后冷启）"
+    },
+    {
+      "date": "2026-12-08",
+      "repository": "kura-management-agent",
+      "kind": "tag-moved",
+      "decision": "用户 2026-12-08 决定：Agent 不应强依赖 Kura 的 Networking，标签随之移动",
+      "tag": "v2026.12.0-yofc",
+      "previous": {
+        "tagObject": "0b8930cbcc3b62a735dbab358d4c55a38c51a77f",
+        "revision": "017f79922f0fc1244cb0e2ec28c969514d696f4f",
+        "repositoryHeadAtTagging": "757e1205518a62caab215122014abf27f2f5d46b",
+        "deb": {
+          "file": "kura-management-agent_0.1.0~r289.017f799-1_arm64.deb",
+          "sha256": "8810f8721669bab6e3703280d4a7ddc199a170aedaa3de8457d558ecde46350a",
+          "arch": "arm64",
+          "artifactSource": "/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-handover-diagnostic-r288/artifacts-r289/agent-deb/kura-management-agent_0.1.0~r289.017f799-1_arm64.deb"
+        }
+      },
+      "reason": [
+        "757e120 Recognise the firewall-ordered Networking drop-in in the removal allowance（R387：清掉 Networking 后的冷启里 Agent 不再以 ENOENT 退出，走移除豁免；R238/R382 缺口关闭）",
+        "23508ca Adopt a virtual Ethernet link as the ETHERNET role backend（R335）；b3dc4b7、13627be 拒绝说明原因（R334）；0db67f8 导入的防火墙策略所需的转发族每次启动都持久化；其余为测试与持久化文件的属主更正"
+      ],
+      "debComparison": "docs/checkpoints/20261201/release-tag-move-r388/evidence/agent-deb-compare.txt：与 kura-management-agent_0.1.0~r289.017f799-1 24 个文件清单相同、22 个逐字节相同，只有二进制 yofc-management-agent 与 source-manifest.json 不同；包内 source-manifest 与提交 23508ca 逐文件相同（agent-source-manifest-check.txt）",
+      "verification": "R335（包：Linux 全量 860 通过 0 失败；受托接管整链实机复验）与 R387（发行集上与 Networking 3b40be2 同装：首装、冷启、清掉 Networking 后两次冷启 Agent 都 active 且无重启、装回、最后冷启）"
     }
   ]
 }

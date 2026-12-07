@@ -1,0 +1,19 @@
+# deb comparison: networking-r386.deb (new) against networking-r380.deb (release)
+
+## File counts: new 52, release 52; only in new 0; only in release 0
+
+## Byte comparison: identical files 32; differing files 20 (jar 10); mode/owner differences 0
+   non-jar differing: ./opt/eclipse/kura/libexec/addons/networking/kura_firewall_boot.py (new e2d68cd5f1824cbc, release 53b4b54415ba93e2)
+   non-jar differing: ./usr/share/kura-networking/bind-config-provider.json (new d9f19f33b1fe6ab8, release 0652f695638ced7c)
+   non-jar differing: ./usr/share/kura-networking/bind-outcome-provider.json (new 6e9e3b410cd596c7, release bb56bcd611162b05)
+   non-jar differing: ./usr/share/kura-networking/bind-provider.json (new 524b989ac7b96492, release ed95d1a7ba404047)
+   non-jar differing: ./usr/share/kura-networking/dhcp-nm-provider.json (new 5ccb1b13283f356d, release fe37e8c918578bb8)
+   non-jar differing: ./usr/share/kura-networking/dhcp-provider.json (new 3d82e2d4ce46c58c, release ce24152d9bcfb633)
+   non-jar differing: ./usr/share/kura-networking/modem-location-provider.json (new 3f1ef5a38a2269a8, release 6deb30deabac21b7)
+   non-jar differing: ./usr/share/kura-networking/modem-provider.json (new cbef7f290e269f98, release a7b38b330f1e6899)
+   non-jar differing: ./usr/share/kura-networking/modem-reset-provider.json (new 60d3ebee06b69d82, release 8aa356095c83aacf)
+   non-jar differing: ./usr/share/kura-networking/wifi-nm-provider.json (new 99111c053d8f29c1, release 89da478e030469eb)
+
+## Class-level comparison of the differing jars
+jars whose entries differ beyond MANIFEST.MF: 0 of 10
+
