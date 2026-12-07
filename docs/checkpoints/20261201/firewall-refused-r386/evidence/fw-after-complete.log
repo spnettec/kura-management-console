@@ -1,0 +1,36 @@
+kura.log lines 1315 -> 1359 (label after-complete)
+--- publication failures among the new kura.log lines:
+15:2026-12-07T21:36:48,851 [ConfigurationListener Event Queue] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to apply firewall configuration
+38:Caused by: java.io.EOFException: Incomplete firewall publication response
+--- publication completions among the new kura.log lines: 0
+--- refused reasons among the new kura.log lines:
+--- journal of this container life, firewall publication worker and related units:
+Dec 07 21:36:31.302422 yofc-firewall-refused-r386-20261208 setpriv[818]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 21:36:31.302858 yofc-firewall-refused-r386-20261208 setpriv[797]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 21:36:32.486913 yofc-firewall-refused-r386-20261208 setpriv[861]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 21:36:32.490912 yofc-firewall-refused-r386-20261208 setpriv[846]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 21:36:33.481326 yofc-firewall-refused-r386-20261208 setpriv[903]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 21:36:33.491922 yofc-firewall-refused-r386-20261208 setpriv[891]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 21:36:34.706264 yofc-firewall-refused-r386-20261208 setpriv[957]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 21:36:34.707930 yofc-firewall-refused-r386-20261208 setpriv[938]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 21:36:34.858474 yofc-firewall-refused-r386-20261208 setpriv[977]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 21:36:34.858999 yofc-firewall-refused-r386-20261208 setpriv[969]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 21:36:35.242236 yofc-firewall-refused-r386-20261208 setpriv[1034]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 21:36:35.243131 yofc-firewall-refused-r386-20261208 setpriv[1026]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 21:36:48.845167 yofc-firewall-refused-r386-20261208 setpriv[1344]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 21:36:48.845376 yofc-firewall-refused-r386-20261208 setpriv[1336]: Kura firewall publication refused: NO_FIREWALL_RESULT
+--- journal: worker service results (this life):
+--- this container life in the journal:
+Dec 07 21:36:21.210507 yofc-firewall-refused-r386-20261208 firewall[86]: Cannot restore site firewall rules: Pending firewall restore belongs to different inputs, Root, boot or namespace
+--- effective rules: nft lines 362; iptables filter lines 25; nat lines 25
+-P PREROUTING ACCEPT
+-P INPUT ACCEPT
+-P OUTPUT ACCEPT
+-P POSTROUTING ACCEPT
+-N input-kura
+-N output-kura
+-N postrouting-kura
+-N postrouting-kura-ipf
+-N postrouting-kura-pf
+-N prerouting-kura
+--- units: active active inactive active

@@ -1,0 +1,27 @@
+boot 0a772a86-c508-404d-8e6a-5f2abbf021ce Root 44:15754218 kura active agent active
+--- kernel policies (ip6tables): -P INPUT ACCEPT -P FORWARD ACCEPT -P OUTPUT ACCEPT
+Result=success ExecMainStartTimestamp= ExecMainStatus=0
+-- No entries --
+--- /var/lib/kura-legacy-firewall/boot-restore:
+drwx------ root 21:36:21 .
+drwxr-xr-x root 21:35:29 ..
+-rw------- root 21:35:37 751202a8-2e97-42aa-8c90-fc3e96cb31b2.json
+-rw------- root 21:36:18 pending.json
+-rw------- root 21:36:21 refused.json
+--- /var/lib/kura-legacy-firewall/boot-restore/dispositions:
+--- refused.json:
+{"boot": "0a772a86-c508-404d-8e6a-5f2abbf021ce", "profile": "networking", "reason": "Pending firewall restore belongs to different inputs, Root, boot or namespace", "root": [44, 15754218], "schema": 1, "time": 1796679381.210257}
+--- publication: 18 files; by kind: intent=9 result=9
+--- publication-history: none
+--- kernel: iptables filter 3 lines (jumps to kura chains 0); ip6tables filter 3 lines; nat 4 lines; nft 0 lines
+[iptables -S]
+-P INPUT ACCEPT
+-P FORWARD ACCEPT
+-P OUTPUT ACCEPT
+[ip6tables -S]
+-P INPUT ACCEPT
+-P FORWARD ACCEPT
+-P OUTPUT ACCEPT
+--- disposition status (Root):
+exit 0
+{"boot": "0a772a86-c508-404d-8e6a-5f2abbf021ce", "pendingPublication": false, "pendingRestore": {"binding": {"bootId": "bf3e2c6f-c98e-442c-b5ed-4298085d58ee", "helperSha256": "e2d68cd5f1824cbc7d3939610e30bb7e469445b7567c0235de26d14b6676ef10", "inputs": [null, null], "namespace": [5, 4026532392], "nativeReader": ["/usr/libexec/kura-firewall-publish/worker", [44, 15754651, 33261, 0, 0, 1, 1650936, 318211200000000000, 1796679323373222933], "497364658bd21e9c4c0994e3ca4f4e03f4331439d5890e9468ec549034d887a7"], "operations": [], "profile": "networking", "root": [44, 15754218], "standard": {"commands": [["/usr/sbin/iptables", ["/usr/sbin/xtables-nft-multi", [44, 11051683, 33261, 0, 0, 1, 269504, 1732093433000000000, 1796132087003541656], "365be324f3dda1d5fd856df084dbe2b43454dbb77195cb24e0ba1130b6158233"]], ["/usr/sbin/ip6tables", ["/usr/sbin/xtables-nft-multi", [44, 11051683, 33261, 0, 0, 1, 269504, 1732093433000000000, 1796132087003541656], "365be324f3dda1d5fd856df084dbe2b43454dbb77195cb24e0ba1130b6158233"]]], "extension": null, "launcher": ["/opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/firewall", [44, 15755638, 33216, 0, 0, 1, 5196, 318211200000000000, 1796679329034260182], "1a121fb47abceb0248d5d396557365fa12b33853e9fb887cf0d4637798ec59a3"], "readbacks": [["/usr/sbin/iptables-save", ["/usr/sbin/xtables-nft-multi", [44, 11051683, 33261, 0, 0, 1, 269504, 1732093433000000000, 1796132087003541656], "365be324f3dda1d5fd856df084dbe2b43454dbb77195cb24e0ba1130b6158233"]], ["/usr/sbin/ip6tables-save", ["/usr/sbin/xtables-nft-multi", [44, 11051683, 33261, 0, 0, 1, 269504, 1732093433000000000, 1796132087003541656], "365be324f3dda1d5fd856df084dbe2b43454dbb77195cb24e0ba1130b6158233"]]], "shell": ["/usr/bin/bash", [44, 3680975, 33261, 0, 0, 1, 1412096, 1783875498000000000, 1794979807122013440], "ccbd5106945d1095474e5ee47317266f5918aa37fc671829192a007918b1413a"]}, "state": [44, 15755657]}, "completed": {}, "issued": null, "operationId": "6ea500f4-8f87-4c74-ae36-4b8b19e89861", "schema": 1}, "refusedRestore": {"boot": "0a772a86-c508-404d-8e6a-5f2abbf021ce", "profile": "networking", "reason": "Pending firewall restore belongs to different inputs, Root, boot or namespace", "root": [44, 15754218], "schema": 1, "time": 1796679381.210257}, "schema": 1}

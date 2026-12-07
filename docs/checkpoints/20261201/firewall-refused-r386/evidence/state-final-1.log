@@ -1,0 +1,95 @@
+boot 0a772a86-c508-404d-8e6a-5f2abbf021ce Root 44:15754218 kura active agent active
+--- kernel policies (ip6tables): -P INPUT DROP -P FORWARD DROP -P OUTPUT ACCEPT -N forward-kura -N forward-kura-ipf -N forward-kura-pf -N input-kura -N output-kura -A INPUT -j input-kura -A FORWARD -j forward-kura -A OUTPUT -j output-kura -A forward-kura -j forward-kura-ipf -A forward-kura -j forward-kura-pf -A forward-kura -p ipv6-icmp -m icmp6 --icmpv6-type 1 -j ACCEPT -A forward-kura -p ipv6-icmp -m icmp6 --icmpv6-type 2 -j ACCEPT -A forward-kura -p ipv6-icmp -m icmp6 --icmpv6-type 3/0 -j ACCEPT -A forward-kura -p ipv6-icmp -m icmp6 --icmpv6-type 3/1 -j ACCEPT -A forward-kura -p ipv6-icmp -m icmp6 --icmpv6-type 4/0 -j ACCEPT -A forward-kura -p ipv6-icmp -m icmp6 --icmpv6-type 4/1 -j ACCEPT -A forward-kura -p ipv6-icmp -m icmp6 --icmpv6-type 4/2 -j ACCEPT -A forward-kura -p ipv6-icmp -m icmp6 --icmpv6-type 144 -j ACCEPT -A forward-kura -p ipv6-icmp -m icmp6 --icmpv6-type 145 -j ACCEPT -A forward-kura -p ipv6-icmp -m icmp6 --icmpv6-type 146 -j ACCEPT -A forward-kura -p ipv6-icmp -m icmp6 --icmpv6-type 147 -j ACCEPT -A forward-kura -j RETURN -A forward-kura-ipf -j RETURN -A forward-kura-pf -j RETURN -A input-kura -i lo -j ACCEPT -A input-kura -m state --state RELATED,ESTABLISHED -j ACCEPT -A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 1 -j ACCEPT -A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 2 -j ACCEPT -A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 3/0 -j ACCEPT -A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 3/1 -j ACCEPT -A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 4/0 -j ACCEPT -A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 4/1 -j ACCEPT -A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 4/2 -j ACCEPT -A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 128 -j ACCEPT -A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 129 -j ACCEPT -A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 144 -j ACCEPT -A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 145 -j ACCEPT -A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 146 -j ACCEPT -A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 147 -j ACCEPT -A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 130 -j ACCEPT -A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 131 -j ACCEPT -A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 132 -j ACCEPT -A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 133 -j ACCEPT -A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 134 -j ACCEPT -A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 135 -j ACCEPT -A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 136 -j ACCEPT -A input-kura -s fe80::/10 -p ipv6-icmp -m icmp6 --icmpv6-type 141 -j ACCEPT -A input-kura -s fe80::/10 -p ipv6-icmp -m icmp6 --icmpv6-type 142 -j ACCEPT -A input-kura -s fe80::/10 -p ipv6-icmp -m icmp6 --icmpv6-type 148 -j ACCEPT -A input-kura -s fe80::/10 -p ipv6-icmp -m icmp6 --icmpv6-type 149 -j ACCEPT -A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 151 -j ACCEPT -A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 152 -j ACCEPT -A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 153 -j ACCEPT -A input-kura -j RETURN -A output-kura -j RETURN
+Result=success ExecMainStartTimestamp= ExecMainStatus=0
+-- No entries --
+--- /var/lib/kura-legacy-firewall/boot-restore:
+drwx------ root 21:40:51 .
+drwxr-xr-x root 21:39:53 ..
+-rw------- root 21:39:56 6aeb18b5-9daf-498c-a52d-2232c99dd576.json
+-rw------- root 21:35:37 751202a8-2e97-42aa-8c90-fc3e96cb31b2.json
+-rw------- root 21:40:27 ae9c4d3c-feef-4118-b048-39cc0860da1d.json
+-rw------- root 21:38:36 d4cdc07e-ca5e-43f7-88f0-d8fbac9358d1.json
+drwx------ root 21:38:29 dispositions
+-rw------- root 21:40:51 e7b7a2d9-110f-4440-812a-9da18e26a0f1.json
+-rw------- root 21:37:44 eed00489-0cf3-4071-9472-2d9e60409693.json
+--- /var/lib/kura-legacy-firewall/boot-restore/dispositions:
+drwx------ root 21:38:29 .
+drwx------ root 21:40:51 ..
+-rw------- root 21:38:29 691ea448-d297-40c6-8b7a-bf1fdb377dd3.json
+-rw------- root 21:38:00 691ea448-d297-40c6-8b7a-bf1fdb377dd3.pending.json
+-rw------- root 21:37:44 cd2dd56e-9f4e-490c-a36c-44245e921e4a.json
+-rw------- root 21:36:18 cd2dd56e-9f4e-490c-a36c-44245e921e4a.pending.json
+--- refused.json:
+none
+--- publication: 90 files; by kind: intent=45 result=45
+--- publication-history: none
+--- kernel: iptables filter 24 lines (jumps to kura chains 21); ip6tables filter 58 lines; nat 25 lines; nft 361 lines
+[iptables -S]
+-P INPUT DROP
+-P FORWARD DROP
+-P OUTPUT ACCEPT
+-N forward-kura
+-N forward-kura-ipf
+-N forward-kura-pf
+-N input-kura
+-N output-kura
+-A INPUT -j input-kura
+-A FORWARD -j forward-kura
+-A OUTPUT -j output-kura
+-A forward-kura -j forward-kura-ipf
+-A forward-kura -j forward-kura-pf
+-A forward-kura -j RETURN
+-A forward-kura-ipf -j RETURN
+-A forward-kura-pf -j RETURN
+-A input-kura -i lo -j ACCEPT
+-A input-kura -m state --state RELATED,ESTABLISHED -j ACCEPT
+-A input-kura -p icmp -m icmp --icmp-type 8 -m state --state NEW,RELATED,ESTABLISHED -j ACCEPT
+-A input-kura -p tcp -m tcp --dport 22 -j ACCEPT
+-A input-kura -p tcp -m tcp --dport 443 -j ACCEPT
+-A input-kura -j RETURN
+-A output-kura -p icmp -m icmp --icmp-type 0 -m state --state RELATED,ESTABLISHED -j ACCEPT
+-A output-kura -j RETURN
+[ip6tables -S]
+-P INPUT DROP
+-P FORWARD DROP
+-P OUTPUT ACCEPT
+-N forward-kura
+-N forward-kura-ipf
+-N forward-kura-pf
+-N input-kura
+-N output-kura
+-A INPUT -j input-kura
+-A FORWARD -j forward-kura
+-A OUTPUT -j output-kura
+-A forward-kura -j forward-kura-ipf
+-A forward-kura -j forward-kura-pf
+-A forward-kura -p ipv6-icmp -m icmp6 --icmpv6-type 1 -j ACCEPT
+-A forward-kura -p ipv6-icmp -m icmp6 --icmpv6-type 2 -j ACCEPT
+-A forward-kura -p ipv6-icmp -m icmp6 --icmpv6-type 3/0 -j ACCEPT
+-A forward-kura -p ipv6-icmp -m icmp6 --icmpv6-type 3/1 -j ACCEPT
+-A forward-kura -p ipv6-icmp -m icmp6 --icmpv6-type 4/0 -j ACCEPT
+-A forward-kura -p ipv6-icmp -m icmp6 --icmpv6-type 4/1 -j ACCEPT
+-A forward-kura -p ipv6-icmp -m icmp6 --icmpv6-type 4/2 -j ACCEPT
+-A forward-kura -p ipv6-icmp -m icmp6 --icmpv6-type 144 -j ACCEPT
+-A forward-kura -p ipv6-icmp -m icmp6 --icmpv6-type 145 -j ACCEPT
+-A forward-kura -p ipv6-icmp -m icmp6 --icmpv6-type 146 -j ACCEPT
+-A forward-kura -p ipv6-icmp -m icmp6 --icmpv6-type 147 -j ACCEPT
+-A forward-kura -j RETURN
+-A forward-kura-ipf -j RETURN
+-A forward-kura-pf -j RETURN
+-A input-kura -i lo -j ACCEPT
+-A input-kura -m state --state RELATED,ESTABLISHED -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 1 -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 2 -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 3/0 -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 3/1 -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 4/0 -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 4/1 -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 4/2 -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 128 -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 129 -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 144 -j ACCEPT
+-A input-kura -p ipv6-icmp -m icmp6 --icmpv6-type 145 -j ACCEPT
+--- disposition status (Root):
+exit 0
+{"boot": "0a772a86-c508-404d-8e6a-5f2abbf021ce", "pendingPublication": false, "pendingRestore": null, "refusedRestore": null, "schema": 1}

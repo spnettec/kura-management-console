@@ -1,0 +1,11 @@
+before: kura-networking installed 3.0.0~git20261207212819.3b40be2-386; successor 3.0.0~git20261207213118.3b40be2-387
+Preparing to unpack networking-succ.deb ...
+Cannot maintain Networking packages: Original firewall publication is pending
+dpkg: warning: old kura-networking package pre-removal script subprocess returned error exit status 1
+dpkg: trying script from the new package instead ...
+Cannot maintain Networking packages: Original firewall publication is pending
+dpkg: error processing archive networking-succ.deb (--install):
+ new kura-networking package pre-removal script subprocess returned error exit status 1
+Errors were encountered while processing:
+ networking-succ.deb
+dpkg -i exit 1; kura-networking installed 3.0.0~git20261207212819.3b40be2-386; audit: []

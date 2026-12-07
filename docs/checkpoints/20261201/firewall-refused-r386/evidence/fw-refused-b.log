@@ -1,0 +1,58 @@
+kura.log lines 2647 -> 3539 (label refused-b)
+--- publication failures among the new kura.log lines:
+207:2026-12-07T21:39:11,674 [Start Level: Equinox Container: 4127d42c-dbb8-4144-9f97-42102e66bcbe] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to apply firewall configuration
+297:Caused by: java.io.EOFException: Incomplete firewall publication response
+332:2026-12-07T21:39:12,665 [Start Level: Equinox Container: 4127d42c-dbb8-4144-9f97-42102e66bcbe] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to set Firewall Flooding Protection
+407:Caused by: java.io.EOFException: Incomplete firewall publication response
+425:2026-12-07T21:39:14,167 [Start Level: Equinox Container: 4127d42c-dbb8-4144-9f97-42102e66bcbe] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to apply firewall configuration
+509:Caused by: java.io.EOFException: Incomplete firewall publication response
+526:2026-12-07T21:39:15,361 [Start Level: Equinox Container: 4127d42c-dbb8-4144-9f97-42102e66bcbe] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to set Firewall Flooding Protection
+595:Caused by: java.io.EOFException: Incomplete firewall publication response
+602:2026-12-07T21:39:15,587 [Start Level: Equinox Container: 4127d42c-dbb8-4144-9f97-42102e66bcbe] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to set Firewall Flooding Protection
+671:Caused by: java.io.EOFException: Incomplete firewall publication response
+701:2026-12-07T21:39:16,213 [Start Level: Equinox Container: 4127d42c-dbb8-4144-9f97-42102e66bcbe] ERROR o.e.k.n.c.NMConfigurationServiceImpl - Failed to apply network configuration
+702:org.eclipse.kura.KuraException: Configuration Error: Failed to replace all NAT rules with new ones for interfaces: []
+--- publication completions among the new kura.log lines: 5
+--- refused reasons among the new kura.log lines:
+--- journal of this container life, firewall publication worker and related units:
+Dec 07 21:36:34.858999 yofc-firewall-refused-r386-20261208 setpriv[969]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 21:36:35.242236 yofc-firewall-refused-r386-20261208 setpriv[1034]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 21:36:35.243131 yofc-firewall-refused-r386-20261208 setpriv[1026]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 21:36:48.845167 yofc-firewall-refused-r386-20261208 setpriv[1344]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 21:36:48.845376 yofc-firewall-refused-r386-20261208 setpriv[1336]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 21:38:12.897546 yofc-firewall-refused-r386-20261208 setpriv[820]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 21:38:12.897835 yofc-firewall-refused-r386-20261208 setpriv[812]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 21:38:14.181809 yofc-firewall-refused-r386-20261208 setpriv[863]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 21:38:14.182520 yofc-firewall-refused-r386-20261208 setpriv[842]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 21:38:15.494981 yofc-firewall-refused-r386-20261208 setpriv[926]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 21:38:15.498042 yofc-firewall-refused-r386-20261208 setpriv[900]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 21:38:15.748258 yofc-firewall-refused-r386-20261208 setpriv[958]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 21:38:15.750013 yofc-firewall-refused-r386-20261208 setpriv[950]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 21:38:15.922640 yofc-firewall-refused-r386-20261208 setpriv[978]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 21:38:15.923203 yofc-firewall-refused-r386-20261208 setpriv[970]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 21:38:16.318361 yofc-firewall-refused-r386-20261208 setpriv[1035]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 21:38:16.319251 yofc-firewall-refused-r386-20261208 setpriv[1027]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 21:39:01.924749 yofc-firewall-refused-r386-20261208 firewall[87]: Cannot restore site firewall rules: Original firewall publication is pending
+Dec 07 21:39:11.590312 yofc-firewall-refused-r386-20261208 setpriv[817]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 21:39:11.591937 yofc-firewall-refused-r386-20261208 setpriv[797]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 21:39:12.578164 yofc-firewall-refused-r386-20261208 setpriv[848]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 21:39:12.580907 yofc-firewall-refused-r386-20261208 setpriv[835]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 21:39:14.086445 yofc-firewall-refused-r386-20261208 setpriv[898]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 21:39:14.086683 yofc-firewall-refused-r386-20261208 setpriv[877]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 21:39:15.319606 yofc-firewall-refused-r386-20261208 setpriv[947]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 21:39:15.319839 yofc-firewall-refused-r386-20261208 setpriv[930]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 21:39:15.579406 yofc-firewall-refused-r386-20261208 setpriv[978]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 21:39:15.579704 yofc-firewall-refused-r386-20261208 setpriv[970]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 21:39:16.206851 yofc-firewall-refused-r386-20261208 setpriv[1038]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 21:39:16.209897 yofc-firewall-refused-r386-20261208 setpriv[1030]: Kura firewall publication refused: NO_FIREWALL_RESULT
+--- journal: worker service results (this life):
+--- this container life in the journal:
+Dec 07 21:36:21.210507 yofc-firewall-refused-r386-20261208 firewall[86]: Cannot restore site firewall rules: Pending firewall restore belongs to different inputs, Root, boot or namespace
+Dec 07 21:38:02.991109 yofc-firewall-refused-r386-20261208 firewall[86]: Cannot restore site firewall rules: Pending firewall restore belongs to different inputs, Root, boot or namespace
+Dec 07 21:39:01.924749 yofc-firewall-refused-r386-20261208 firewall[87]: Cannot restore site firewall rules: Original firewall publication is pending
+--- effective rules: nft lines 0; iptables filter lines 3; nat lines 4
+-P PREROUTING ACCEPT
+-P INPUT ACCEPT
+-P OUTPUT ACCEPT
+-P POSTROUTING ACCEPT
+--- units: active active inactive active

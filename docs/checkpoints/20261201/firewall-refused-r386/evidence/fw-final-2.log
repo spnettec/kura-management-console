@@ -1,0 +1,53 @@
+kura.log lines 5594 -> 5984 (label final-2)
+--- publication failures among the new kura.log lines:
+--- publication completions among the new kura.log lines: 5
+--- refused reasons among the new kura.log lines:
+--- journal of this container life, firewall publication worker and related units:
+Dec 07 21:38:15.922640 yofc-firewall-refused-r386-20261208 setpriv[978]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 21:38:15.923203 yofc-firewall-refused-r386-20261208 setpriv[970]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 21:38:16.318361 yofc-firewall-refused-r386-20261208 setpriv[1035]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 21:38:16.319251 yofc-firewall-refused-r386-20261208 setpriv[1027]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 21:39:01.924749 yofc-firewall-refused-r386-20261208 firewall[87]: Cannot restore site firewall rules: Original firewall publication is pending
+Dec 07 21:39:11.590312 yofc-firewall-refused-r386-20261208 setpriv[817]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 21:39:11.591937 yofc-firewall-refused-r386-20261208 setpriv[797]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 21:39:12.578164 yofc-firewall-refused-r386-20261208 setpriv[848]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 21:39:12.580907 yofc-firewall-refused-r386-20261208 setpriv[835]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 21:39:14.086445 yofc-firewall-refused-r386-20261208 setpriv[898]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 21:39:14.086683 yofc-firewall-refused-r386-20261208 setpriv[877]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 21:39:15.319606 yofc-firewall-refused-r386-20261208 setpriv[947]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 21:39:15.319839 yofc-firewall-refused-r386-20261208 setpriv[930]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 21:39:15.579406 yofc-firewall-refused-r386-20261208 setpriv[978]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 21:39:15.579704 yofc-firewall-refused-r386-20261208 setpriv[970]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 21:39:16.206851 yofc-firewall-refused-r386-20261208 setpriv[1038]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 21:39:16.209897 yofc-firewall-refused-r386-20261208 setpriv[1030]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 21:39:31.242945 yofc-firewall-refused-r386-20261208 firewall[86]: Cannot restore site firewall rules: Original firewall publication is pending
+Dec 07 21:39:41.243149 yofc-firewall-refused-r386-20261208 setpriv[818]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 21:39:41.243493 yofc-firewall-refused-r386-20261208 setpriv[796]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 21:39:41.953693 yofc-firewall-refused-r386-20261208 setpriv[844]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 21:39:41.954073 yofc-firewall-refused-r386-20261208 setpriv[833]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 21:39:42.494868 yofc-firewall-refused-r386-20261208 setpriv[896]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 21:39:42.524588 yofc-firewall-refused-r386-20261208 setpriv[876]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 21:39:43.840073 yofc-firewall-refused-r386-20261208 setpriv[947]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 21:39:43.843927 yofc-firewall-refused-r386-20261208 setpriv[931]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 21:39:44.270178 yofc-firewall-refused-r386-20261208 setpriv[978]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 21:39:44.270453 yofc-firewall-refused-r386-20261208 setpriv[970]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 21:39:44.705447 yofc-firewall-refused-r386-20261208 setpriv[1034]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 21:39:44.705614 yofc-firewall-refused-r386-20261208 setpriv[1026]: Kura firewall publication refused: NO_FIREWALL_RESULT
+--- journal: worker service results (this life):
+--- this container life in the journal:
+Dec 07 21:36:21.210507 yofc-firewall-refused-r386-20261208 firewall[86]: Cannot restore site firewall rules: Pending firewall restore belongs to different inputs, Root, boot or namespace
+Dec 07 21:38:02.991109 yofc-firewall-refused-r386-20261208 firewall[86]: Cannot restore site firewall rules: Pending firewall restore belongs to different inputs, Root, boot or namespace
+Dec 07 21:39:01.924749 yofc-firewall-refused-r386-20261208 firewall[87]: Cannot restore site firewall rules: Original firewall publication is pending
+Dec 07 21:39:31.242945 yofc-firewall-refused-r386-20261208 firewall[86]: Cannot restore site firewall rules: Original firewall publication is pending
+--- effective rules: nft lines 361; iptables filter lines 24; nat lines 25
+-P PREROUTING ACCEPT
+-P INPUT ACCEPT
+-P OUTPUT ACCEPT
+-P POSTROUTING ACCEPT
+-N input-kura
+-N output-kura
+-N postrouting-kura
+-N postrouting-kura-ipf
+-N postrouting-kura-pf
+-N prerouting-kura
+--- units: active active inactive active

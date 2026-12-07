@@ -1,0 +1,38 @@
+kura.log lines 402 -> 1315 (label refused-a)
+--- publication failures among the new kura.log lines:
+253:2026-12-07T21:36:31,395 [Start Level: Equinox Container: c1cf68ca-475b-4b5a-a2b6-dc4d42eda0dc] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to apply firewall configuration
+343:Caused by: java.io.EOFException: Incomplete firewall publication response
+353:2026-12-07T21:36:32,510 [Start Level: Equinox Container: c1cf68ca-475b-4b5a-a2b6-dc4d42eda0dc] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to set Firewall Flooding Protection
+428:Caused by: java.io.EOFException: Incomplete firewall publication response
+449:2026-12-07T21:36:33,593 [Start Level: Equinox Container: c1cf68ca-475b-4b5a-a2b6-dc4d42eda0dc] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to apply firewall configuration
+533:Caused by: java.io.EOFException: Incomplete firewall publication response
+547:2026-12-07T21:36:34,713 [Start Level: Equinox Container: c1cf68ca-475b-4b5a-a2b6-dc4d42eda0dc] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to set Firewall Flooding Protection
+616:Caused by: java.io.EOFException: Incomplete firewall publication response
+623:2026-12-07T21:36:34,864 [Start Level: Equinox Container: c1cf68ca-475b-4b5a-a2b6-dc4d42eda0dc] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to set Firewall Flooding Protection
+692:Caused by: java.io.EOFException: Incomplete firewall publication response
+722:2026-12-07T21:36:35,249 [Start Level: Equinox Container: c1cf68ca-475b-4b5a-a2b6-dc4d42eda0dc] ERROR o.e.k.n.c.NMConfigurationServiceImpl - Failed to apply network configuration
+723:org.eclipse.kura.KuraException: Configuration Error: Failed to replace all NAT rules with new ones for interfaces: []
+--- publication completions among the new kura.log lines: 5
+--- refused reasons among the new kura.log lines:
+--- journal of this container life, firewall publication worker and related units:
+Dec 07 21:36:31.302422 yofc-firewall-refused-r386-20261208 setpriv[818]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 21:36:31.302858 yofc-firewall-refused-r386-20261208 setpriv[797]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 21:36:32.486913 yofc-firewall-refused-r386-20261208 setpriv[861]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 21:36:32.490912 yofc-firewall-refused-r386-20261208 setpriv[846]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 21:36:33.481326 yofc-firewall-refused-r386-20261208 setpriv[903]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 21:36:33.491922 yofc-firewall-refused-r386-20261208 setpriv[891]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 21:36:34.706264 yofc-firewall-refused-r386-20261208 setpriv[957]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 21:36:34.707930 yofc-firewall-refused-r386-20261208 setpriv[938]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 21:36:34.858474 yofc-firewall-refused-r386-20261208 setpriv[977]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 21:36:34.858999 yofc-firewall-refused-r386-20261208 setpriv[969]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 21:36:35.242236 yofc-firewall-refused-r386-20261208 setpriv[1034]: Firewall publication failed: UNKNOWN: unresolved original boot firewall restore
+Dec 07 21:36:35.243131 yofc-firewall-refused-r386-20261208 setpriv[1026]: Kura firewall publication refused: NO_FIREWALL_RESULT
+--- journal: worker service results (this life):
+--- this container life in the journal:
+Dec 07 21:36:21.210507 yofc-firewall-refused-r386-20261208 firewall[86]: Cannot restore site firewall rules: Pending firewall restore belongs to different inputs, Root, boot or namespace
+--- effective rules: nft lines 0; iptables filter lines 3; nat lines 4
+-P PREROUTING ACCEPT
+-P INPUT ACCEPT
+-P OUTPUT ACCEPT
+-P POSTROUTING ACCEPT
+--- units: active active inactive active
