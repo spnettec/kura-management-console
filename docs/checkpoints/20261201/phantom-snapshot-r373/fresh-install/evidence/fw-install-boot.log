@@ -1,0 +1,18 @@
+kura.log lines 0 -> 394 (label install-boot)
+--- publication failures among the new kura.log lines:
+--- publication completions among the new kura.log lines: 5
+--- refused reasons among the new kura.log lines:
+--- journal of this container life, firewall publication worker and related units:
+--- journal: worker service results (this life):
+--- effective rules: nft lines 361; iptables filter lines 24; nat lines 25
+-P PREROUTING ACCEPT
+-P INPUT ACCEPT
+-P OUTPUT ACCEPT
+-P POSTROUTING ACCEPT
+-N input-kura
+-N output-kura
+-N postrouting-kura
+-N postrouting-kura-ipf
+-N postrouting-kura-pf
+-N prerouting-kura
+--- units: active active inactive active

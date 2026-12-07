@@ -1,0 +1,52 @@
+# R374: every boot of the round, the root device:inode of that boot, and its firewall and NAT publication reading; then the failing boot
+
+| boot | root device:inode | publication failures | completions | effective rules |
+| --- | --- | --- | --- | --- |
+| install-boot | Root 44:14914885 | 0 | 0 | nft lines 238; iptables filter lines 13; nat lines 18 |
+| cold-1 | Root 44:14914885 | 0 | 6 | nft lines 361; iptables filter lines 24; nat lines 25 |
+| cold-2 | Root 44:14914885 | 0 | 5 | nft lines 361; iptables filter lines 24; nat lines 25 |
+| cold-3 | Root 44:14914885 | 0 | 5 | nft lines 361; iptables filter lines 24; nat lines 25 |
+| cold-4 | Root 44:14914885 | 0 | 5 | nft lines 361; iptables filter lines 24; nat lines 25 |
+| cold-5 | Root 44:14914885 | 0 | 5 | nft lines 361; iptables filter lines 24; nat lines 25 |
+| cold-6 | Root 44:14914885 | 0 | 5 | nft lines 361; iptables filter lines 24; nat lines 25 |
+| cold-7 | Root 44:14914885 | 0 | 5 | nft lines 361; iptables filter lines 24; nat lines 25 |
+| cold-8 | Root 44:14914885 | 0 | 5 | nft lines 361; iptables filter lines 24; nat lines 25 |
+| cold-9 | Root 44:14914885 | 0 | 5 | nft lines 361; iptables filter lines 24; nat lines 25 |
+| cold-10 | Root 44:14914885 | 0 | 5 | nft lines 361; iptables filter lines 24; nat lines 25 |
+| cold-11 | Root 44:14914885 | 0 | 5 | nft lines 361; iptables filter lines 24; nat lines 25 |
+| cold-12 | Root 44:14914885 | 0 | 5 | nft lines 361; iptables filter lines 24; nat lines 25 |
+| cold-13 | Root 44:14914885 | 0 | 5 | nft lines 361; iptables filter lines 24; nat lines 25 |
+| cold-14 | Root 44:14914885 | 0 | 5 | nft lines 361; iptables filter lines 24; nat lines 25 |
+| cold-15 | Root 44:14914885 | 0 | 5 | nft lines 361; iptables filter lines 24; nat lines 25 |
+| cold-16 | Root 44:14914885 | 0 | 5 | nft lines 361; iptables filter lines 24; nat lines 25 |
+| cold-17 | Root 44:14914885 | 0 | 5 | nft lines 361; iptables filter lines 24; nat lines 25 |
+| cold-18 | Root 44:14914885 | 0 | 5 | nft lines 361; iptables filter lines 24; nat lines 25 |
+| cold-19 | Root 44:14914885 | 0 | 5 | nft lines 361; iptables filter lines 24; nat lines 25 |
+| cold-20 | Root 44:14914885 | 0 | 5 | nft lines 361; iptables filter lines 24; nat lines 25 |
+| cold-21 | Root 44:14914885 | 0 | 5 | nft lines 361; iptables filter lines 24; nat lines 25 |
+| cold-22 | Root 44:14914885 | 0 | 5 | nft lines 361; iptables filter lines 24; nat lines 25 |
+| cold-23 | Root 49:14914885 | 12 | 5 | nft lines 0; iptables filter lines 3; nat lines 4 |
+
+## journal lines of the failing boot (hostname removed): boot script, Kura start, worker
+Dec 07 05:15:46.981621  NetworkManager[113]: <info>  [1796620546.9816] NetworkManager (version 1.52.1) is starting... (boot:0a772a86-c508-404d-8e6a-5f2abbf021ce)
+Dec 07 05:15:47.207444  firewall[81]: Cannot restore site firewall rules: Original firewall publication is pending
+Dec 07 05:15:47.905046  sh[316]: [gen_config_ini] duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+Dec 07 05:15:49.206351  yofc-management-agent[642]: 2026-12-07T05:15:49.206310Z  INFO yofc_management_agent: agent local control ready socket=/run/kura-management-agent-runtime/control.sock
+Dec 07 05:15:47.207444  firewall[81]: Cannot restore site firewall rules: Original firewall publication is pending
+Dec 07 05:15:57.013814  setpriv[826]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 05:15:57.016917  setpriv[801]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 05:15:58.218872  setpriv[867]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 05:15:58.221906  setpriv[856]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 05:15:59.326223  setpriv[933]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 05:15:59.326490  setpriv[908]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 05:15:59.609660  setpriv[960]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 05:15:59.612893  setpriv[952]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 05:15:59.878945  setpriv[980]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 05:15:59.879111  setpriv[972]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 05:16:00.318998  setpriv[1039]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 05:16:00.320417  setpriv[1031]: Kura firewall publication refused: NO_FIREWALL_RESULT
+
+## publication history at the time of the catch
+- files 356; intents 178; results 178; intents without a result: []; sender `pending` file present: False
+- rootScope on every intent: ['2c8f0e07aa2ecd40365028fcf9505fa1373baa32286e04360f083acd95fa4a86']
+- caught-scope-analysis.txt: the scope computed with root device 49 (this boot) is eeb70d38…; with device 44 (the other 23 boots) it is 2c8f0e07…, the value on every intent.

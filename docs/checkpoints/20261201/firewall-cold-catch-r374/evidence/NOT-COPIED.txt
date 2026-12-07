@@ -1,0 +1,3 @@
+The round copied /var/log/kura.log after every boot (23 cumulative copies, 23 MB) and the whole journal after every boot (19 MB).
+This checkpoint keeps kura-cold-22.log (the life before the failure), kura-cold-23.log (the failing boot) and journal-cold-23.log (cumulative, contains every boot);
+the other copies stay in the workspace scene .management-restart-20261201/firewall-cold-catch-r374/evidence/.

@@ -1,0 +1,9 @@
+root now: device 49 inode 14914885 | publication directory: device 49 inode 14916300 | machine-id c7061e19e7e231ecc0107fdf64dccc78
+scope computed with the root device number of this boot (49): eeb70d382eebd3fe78947f2658efcd0febbe89747da26edb0b72fc48ee2f4e94
+scope computed with root device number 44 (the other 23 boots)  : eb6fc2ddd3e9dde9682d0be3b56306f9af640c00bbfe48fe5866465ebc92f9a7
+rootScope recorded on the intents, by value: {'2c8f0e07aa2ecd40365028fcf9505fa1373baa32286e04360f083acd95fa4a86': 178}
+=> this boot's scope matches the recorded publications: False; with device 44 it would match: False
+findmnt /: overlay overlay   0:49
+mountinfo /: 3745 113 0:49 / / rw,relatime - overlay overlay rw,lowerdir=/var/lib/docker/overlay2/l/TRBT4T2QRSOAWUMW4OD2BVWWUB:/var/lib/docker/overlay2/l/6XA52PNM55VUT2R3E77JTWU6WZ:/var/lib/docker/overlay2/l/CDKS2C3IPFZGPEQYDYV6AZOUO
+
+## correction (host, after the container was read): the publication directory lives on the same filesystem as /, so its device number changed with the root's (44 -> 49). Computed with BOTH device numbers 44: 2c8f0e07aa2ecd40365028fcf9505fa1373baa32286e04360f083acd95fa4a86 = the rootScope on every intent; with both 49: eeb70d382eebd3fe78947f2658efcd0febbe89747da26edb0b72fc48ee2f4e94 = the value printed above for this boot.

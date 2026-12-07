@@ -1,0 +1,81 @@
+# R374: the life before the failing boot and the failing boot, from the kept container (read-only)
+
+## lives in /var/log/kura.log: 10 (boot boundaries found by timestamp); the failing boot starts at line 8069
+
+## last 30 lines of the previous life (cold-22, Root 44:14914885), without the servlet registration noise
+2026-12-07T05:13:47,013 [ConfigurationListener Event Queue] INFO  o.e.k.c.t.j.v.JwtVerificationService - Rebuilding JWT verification service state
+2026-12-07T05:13:47,099 [ConfigurationListener Event Queue] INFO  o.e.k.c.t.j.v.JwtVerificationService - JWT verification service state rebuilt, 1 trusted certificate(s) loaded
+2026-12-07T05:13:48,789 [Start Level: Equinox Container: 371e5b3c-d325-49b0-ba65-b380b41bfc5f] INFO  o.a.a.s.BaseActivator - Registered provider org.eclipse.kura.script.provider.GraalPythonScriptEngineFactory o
+2026-12-07T05:13:48,790 [Start Level: Equinox Container: 371e5b3c-d325-49b0-ba65-b380b41bfc5f] INFO  o.a.a.s.BaseActivator - Registered provider org.eclipse.kura.script.provider.GraalWasmScriptEngineFactory of 
+2026-12-07T05:13:48,790 [Start Level: Equinox Container: 371e5b3c-d325-49b0-ba65-b380b41bfc5f] INFO  o.a.a.s.BaseActivator - Registered provider com.oracle.truffle.js.scriptengine.GraalJSEngineFactory of servic
+2026-12-07T05:13:48,790 [Start Level: Equinox Container: 371e5b3c-d325-49b0-ba65-b380b41bfc5f] INFO  o.a.a.s.BaseActivator - Registered provider org.codehaus.groovy.jsr223.GroovyScriptEngineFactory of service j
+2026-12-07T05:13:48,816 [Start Level: Equinox Container: 371e5b3c-d325-49b0-ba65-b380b41bfc5f] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.core.deployment.CloudDeployme
+2026-12-07T05:13:48,817 [Start Level: Equinox Container: 371e5b3c-d325-49b0-ba65-b380b41bfc5f] INFO  o.e.k.c.c.ConfigurationServiceImpl - Merging configuration for pid: org.eclipse.kura.core.deployment.CloudDep
+2026-12-07T05:13:48,823 [Start Level: Equinox Container: 371e5b3c-d325-49b0-ba65-b380b41bfc5f] INFO  o.e.k.c.c.ConfigurationServiceImpl - Seeding updated configuration for pid: org.eclipse.kura.core.deployment.
+2026-12-07T05:13:49,066 [Start Level: Equinox Container: 371e5b3c-d325-49b0-ba65-b380b41bfc5f] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.Join ...
+2026-12-07T05:13:49,077 [Start Level: Equinox Container: 371e5b3c-d325-49b0-ba65-b380b41bfc5f] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.CloudSubscriber ...
+2026-12-07T05:13:49,083 [Start Level: Equinox Container: 371e5b3c-d325-49b0-ba65-b380b41bfc5f] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.Logger ...
+2026-12-07T05:13:49,085 [Start Level: Equinox Container: 371e5b3c-d325-49b0-ba65-b380b41bfc5f] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.RegexFilter ...
+2026-12-07T05:13:49,088 [Start Level: Equinox Container: 371e5b3c-d325-49b0-ba65-b380b41bfc5f] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.WireAsset ...
+2026-12-07T05:13:49,091 [Start Level: Equinox Container: 371e5b3c-d325-49b0-ba65-b380b41bfc5f] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.Fifo ...
+2026-12-07T05:13:49,094 [Start Level: Equinox Container: 371e5b3c-d325-49b0-ba65-b380b41bfc5f] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.Timer ...
+2026-12-07T05:13:49,097 [Start Level: Equinox Container: 371e5b3c-d325-49b0-ba65-b380b41bfc5f] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.CloudPublisher ...
+2026-12-07T05:13:49,105 [Start Level: Equinox Container: 371e5b3c-d325-49b0-ba65-b380b41bfc5f] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.WireRecordStore ...
+2026-12-07T05:13:49,111 [Start Level: Equinox Container: 371e5b3c-d325-49b0-ba65-b380b41bfc5f] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.DbWireRecordFilter ...
+2026-12-07T05:13:49,113 [Start Level: Equinox Container: 371e5b3c-d325-49b0-ba65-b380b41bfc5f] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.WireRecordQuery ...
+2026-12-07T05:13:49,116 [Start Level: Equinox Container: 371e5b3c-d325-49b0-ba65-b380b41bfc5f] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.DbWireRecordStore ...
+2026-12-07T05:13:49,122 [Start Level: Equinox Container: 371e5b3c-d325-49b0-ba65-b380b41bfc5f] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.H2DbWireRecordStore ...
+2026-12-07T05:13:49,127 [Start Level: Equinox Container: 371e5b3c-d325-49b0-ba65-b380b41bfc5f] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.H2DbWireRecordFilter ...
+2026-12-07T05:13:49,132 [Start Level: Equinox Container: 371e5b3c-d325-49b0-ba65-b380b41bfc5f] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.graph.WireGraphService .
+2026-12-07T05:13:49,138 [Start Level: Equinox Container: 371e5b3c-d325-49b0-ba65-b380b41bfc5f] INFO  o.e.k.c.c.ConfigurationServiceImpl - Merging configuration for pid: org.eclipse.kura.wire.graph.WireGraphServ
+2026-12-07T05:13:49,352 [Start Level: Equinox Container: 371e5b3c-d325-49b0-ba65-b380b41bfc5f] INFO  o.e.k.c.c.ConfigurationServiceImpl - Seeding updated configuration for pid: org.eclipse.kura.wire.graph.WireG
+2026-12-07T05:13:49,357 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - pid:org.eclipse.kura.wire.graph.WireGraphService,servicePid:org.eclipse
+2026-12-07T05:13:49,357 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - org.eclipse.kura.wire.graph.WireGraphService....Done
+2026-12-07T05:13:49,361 [Start Level: Equinox Container: 371e5b3c-d325-49b0-ba65-b380b41bfc5f] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.script.tools.Conditional
+2026-12-07T05:13:49,364 [Start Level: Equinox Container: 371e5b3c-d325-49b0-ba65-b380b41bfc5f] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.wire.script.tools.FilterCompo
+
+## firewall/NAT publication lines of that previous life: failures 0, completions 8
+
+## first lines of the failing boot (cold-23, Root 49:14914885)
+2026-12-07T05:13:49,363 [ConfigurationListener Event Queue] INFO  o.e.k.i.w.WireGraphServiceImpl - Activating Wire Service...
+2026-12-07T05:13:49,366 [ConfigurationListener Event Queue] INFO  o.e.k.i.w.WireGraphServiceImpl - Updating Wire Graph Service Component...
+2026-12-07T05:13:49,367 [ConfigurationListener Event Queue] INFO  o.e.k.i.w.WireGraphServiceImpl - Opening Wire Component Service tracker...
+2026-12-07T05:13:49,367 [ConfigurationListener Event Queue] INFO  o.e.k.i.w.WireGraphServiceImpl - Opening Wire Component Service tracker...done
+2026-12-07T05:13:49,368 [ConfigurationListener Event Queue] INFO  o.e.k.i.w.WireGraphServiceImpl - Updating Wire Service Component...Done
+2026-12-07T05:13:49,368 [ConfigurationListener Event Queue] INFO  o.e.k.i.w.WireGraphServiceImpl - Activating Wire Service...Done
+2026-12-07T05:13:49,392 [Start Level: Equinox Container: 371e5b3c-d325-49b0-ba65-b380b41bfc5f] INFO  o.a.f.http - Started bridged http services
+2026-12-07T05:13:49,395 [Start Level: Equinox Container: 371e5b3c-d325-49b0-ba65-b380b41bfc5f] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: org.eclipse.kura.event.publisher.EventPublishe
+2026-12-07T05:13:49,402 [Start Level: Equinox Container: 371e5b3c-d325-49b0-ba65-b380b41bfc5f] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - pid:org.eclipse.kura.http.server.man
+2026-12-07T05:13:49,404 [Start Level: Equinox Container: 371e5b3c-d325-49b0-ba65-b380b41bfc5f] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - org.eclipse.kura.http.server.manager
+2026-12-07T05:13:49,439 [Start Level: Equinox Container: 371e5b3c-d325-49b0-ba65-b380b41bfc5f] INFO  o.e.k.h.s.m.HttpService - Activating HttpService
+2026-12-07T05:13:49,444 [Start Level: Equinox Container: 371e5b3c-d325-49b0-ba65-b380b41bfc5f] INFO  o.e.k.h.s.m.HttpService - Activating... Done.
+
+## first publication failure of the failing boot with its cause
+2026-12-07T05:15:57,028 [Start Level: Equinox Container: 640be863-6231-4974-95c4-57a6ba3a5495] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to apply firewall configuration
+org.eclipse.kura.KuraIOException: Generic Error - IO_ERROR: {1}
+
+## root device:inode per boot
+install-boot Root 44:14914885
+cold-1 Root 44:14914885
+cold-2 Root 44:14914885
+cold-3 Root 44:14914885
+cold-4 Root 44:14914885
+cold-5 Root 44:14914885
+cold-6 Root 44:14914885
+cold-7 Root 44:14914885
+cold-8 Root 44:14914885
+cold-9 Root 44:14914885
+cold-10 Root 44:14914885
+cold-11 Root 44:14914885
+cold-12 Root 44:14914885
+cold-13 Root 44:14914885
+cold-14 Root 44:14914885
+cold-15 Root 44:14914885
+cold-16 Root 44:14914885
+cold-17 Root 44:14914885
+cold-18 Root 44:14914885
+cold-19 Root 44:14914885
+cold-20 Root 44:14914885
+cold-21 Root 44:14914885
+cold-22 Root 44:14914885
+cold-23 Root 49:14914885

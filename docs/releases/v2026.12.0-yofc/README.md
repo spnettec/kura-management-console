@@ -6,7 +6,7 @@
 
 | 仓库 | 远端 | 标签指向 | 发行包 / 镜像 | SHA-256 |
 | --- | --- | --- | --- | --- |
-| kura（Core） | `heyoulin` | `a04b2f533a` | `kura_6.0.0+api2~git20261205025458.a04b2f5-1_arm64.deb` | `563cf2f18912957faceb17f72f34d0ea7d94d70c1d3dd563ab3eb4c80598afaa` |
+| kura（Core） | `heyoulin` | `9b62139d88`（2026-12-07 移动，原 `a04b2f533a`，见下节） | `kura_6.0.0+api2~git20261207045339.9b62139-1_arm64.deb` | `afbe0446562a398f52bc28ca8955083a9123655ae8949a3122d8de052248e6d2` |
 | kura-networking | `heyoulin` | `729c66146d` | `networking-r297.deb`（arm64） | `ba1e18b5dd10c285d8e8c91ef7ae38e5a8ef573be08960342af787b862ff36d3` |
 | kura-management-agent | `heyoulin` | `017f79922f` | `kura-management-agent_0.1.0~r289.017f799-1_arm64.deb` | `8810f8721669bab6e3703280d4a7ddc199a170aedaa3de8457d558ecde46350a` |
 | kura-management-ui（GWT） | `heyoulin` | `e03c807426` | `kura-management-ui_3.0.0+api2~git20261203075433.e03c807-1_all.deb` | `6ee7203d6325328878b66aca2c2f064b127d4467dc7f54e381695062a2b54176` |
@@ -18,6 +18,17 @@
 
 - **agent** 打在 R300 实装的 `017f79922f`。其后 `757e1205518`（removal allowance 识别两种 Networking drop-in 摘要）是发布后修复，尚未构建发行包，不属于本版。
 - **console** 打在与运行镜像配对的 `fd1f9063b5`。其后 110 个提交只改 `docs/` 与 `packaging/`（宿主侧安装器，不在 `docker/Dockerfile` 的 COPY 内），镜像构建输入（`frontend/react`、`crates`、`migrations`、`Cargo.*`、`docs/openapi-v1.json`、`docker/`）0 文件变化（[核对](../../checkpoints/20261201/release-tag-r300/evidence/console-image-inputs-check.txt)）。
+
+## 2026-12-07 更正：Core 的标签移动
+
+用户 2026-12-07 决定：R366 发现的两个问题随本标签发行，**移动标签**（不出新标签、不另出补丁包）。kura 的 `v2026.12.0-yofc` 从 `a04b2f533a` 移到 `9b62139d88`，新标签对象 `ce94e3dd706786d9863578f158d0d62d76e771a1`，只推送到 fork `heyoulin`（上游 `origin` 没有这个标签）。其余六个组件的标签与制品不变。
+
+- 多出来的两个提交：`9896e3e836` 惰性包停在“启动中”时也登记它的组件定义（[R367](../../checkpoints/20261201/lazy-metatype-fix-r367/README.md)）；`9b62139d88` 出厂快照去掉本分支不发行的三个组件的配置（[R373](../../checkpoints/20261201/phantom-snapshot-r373/README.md)）。
+- 发行包随之换成 `kura_6.0.0+api2~git20261207045339.9b62139-1_arm64.deb`（SHA-256 `afbe0446…`），用与 R291 相同的三个 Maven 步骤与缓存链构建。与原包逐文件对照：659 个文件清单相同、610 个逐字节相同；45 个 jar 里 43 个只差 `MANIFEST.MF` 的构建时间戳，只有配置 bundle 里 tracker 的三个 class 不同，另有随包摘要两份。[对照](../../checkpoints/20261201/phantom-snapshot-r373/deb-build/evidence/deb-compare.txt)
+- 本提交上的实证：R367 发行集原位升级（加密钥与快照不变、bundle 状态逐一相同、H2 定义 38/38 登记、实例修改生效）；R373 发行集全新首装与冷启（被跟踪实例 25 → 22，三个幽灵 pid 不再出现，被跟踪却没有定义的实例 0 个）。下文 R300 的四网关终验是在 `a04b2f5` 上做的；这两个提交不改变 R300 覆盖的路径（部署、登记、绑定、上线），但**没有在 `9b62139d88` 上重跑四网关**。
+- 逐仓元数据与原标签的记录见 `manifest.json` 的 `amendments`。
+
+本版“按现状发布、写明即可”的行为集中在 [运维说明](operations-notes-zh.md)。
 
 ## 验收
 

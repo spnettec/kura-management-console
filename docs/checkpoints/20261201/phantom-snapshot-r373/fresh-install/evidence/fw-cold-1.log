@@ -1,0 +1,37 @@
+kura.log lines 394 -> 1273 (label cold-1)
+--- publication failures among the new kura.log lines:
+185:2026-12-07T05:06:36,237 [Start Level: Equinox Container: 437f0e92-1e4c-48a8-9956-dd9c425882cc] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to apply firewall configuration
+275:Caused by: java.io.EOFException: Incomplete firewall publication response
+319:2026-12-07T05:06:37,548 [Start Level: Equinox Container: 437f0e92-1e4c-48a8-9956-dd9c425882cc] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to set Firewall Flooding Protection
+394:Caused by: java.io.EOFException: Incomplete firewall publication response
+419:2026-12-07T05:06:38,932 [Start Level: Equinox Container: 437f0e92-1e4c-48a8-9956-dd9c425882cc] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to apply firewall configuration
+503:Caused by: java.io.EOFException: Incomplete firewall publication response
+513:2026-12-07T05:06:39,328 [Start Level: Equinox Container: 437f0e92-1e4c-48a8-9956-dd9c425882cc] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to set Firewall Flooding Protection
+582:Caused by: java.io.EOFException: Incomplete firewall publication response
+589:2026-12-07T05:06:39,501 [Start Level: Equinox Container: 437f0e92-1e4c-48a8-9956-dd9c425882cc] ERROR o.e.k.n.a.AbstractFirewallConfigurationServiceImpl - Failed to set Firewall Flooding Protection
+658:Caused by: java.io.EOFException: Incomplete firewall publication response
+688:2026-12-07T05:06:39,956 [Start Level: Equinox Container: 437f0e92-1e4c-48a8-9956-dd9c425882cc] ERROR o.e.k.n.c.NMConfigurationServiceImpl - Failed to apply network configuration
+689:org.eclipse.kura.KuraException: Configuration Error: Failed to replace all NAT rules with new ones for interfaces: []
+--- publication completions among the new kura.log lines: 5
+--- refused reasons among the new kura.log lines:
+--- journal of this container life, firewall publication worker and related units:
+Dec 07 05:06:25.047702 yofc-phantom-fresh-r373-20261207 firewall[86]: Cannot restore site firewall rules: Original firewall publication is pending
+Dec 07 05:06:36.144532 yofc-phantom-fresh-r373-20261207 setpriv[815]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 05:06:36.144912 yofc-phantom-fresh-r373-20261207 setpriv[800]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 05:06:37.528257 yofc-phantom-fresh-r373-20261207 setpriv[861]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 05:06:37.529587 yofc-phantom-fresh-r373-20261207 setpriv[850]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 05:06:38.828363 yofc-phantom-fresh-r373-20261207 setpriv[907]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 05:06:38.828967 yofc-phantom-fresh-r373-20261207 setpriv[891]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 05:06:39.318556 yofc-phantom-fresh-r373-20261207 setpriv[957]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 05:06:39.319818 yofc-phantom-fresh-r373-20261207 setpriv[938]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 05:06:39.494641 yofc-phantom-fresh-r373-20261207 setpriv[977]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 05:06:39.494913 yofc-phantom-fresh-r373-20261207 setpriv[969]: Kura firewall publication refused: NO_FIREWALL_RESULT
+Dec 07 05:06:39.948428 yofc-phantom-fresh-r373-20261207 setpriv[1035]: Firewall publication failed: UNPAIRED: original firewall request
+Dec 07 05:06:39.948667 yofc-phantom-fresh-r373-20261207 setpriv[1027]: Kura firewall publication refused: NO_FIREWALL_RESULT
+--- journal: worker service results (this life):
+--- effective rules: nft lines 0; iptables filter lines 3; nat lines 4
+-P PREROUTING ACCEPT
+-P INPUT ACCEPT
+-P OUTPUT ACCEPT
+-P POSTROUTING ACCEPT
+--- units: active active inactive active

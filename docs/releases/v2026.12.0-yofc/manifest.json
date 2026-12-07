@@ -22,14 +22,15 @@
       "remoteUrl": "https://github.com/spnettec/kura.git",
       "branch": "heyoulin-kura",
       "tag": "v2026.12.0-yofc",
-      "tagObject": "b8e6eaeadde76b7efaeb50c54ab0daaea70da1d0",
-      "revision": "a04b2f533af37fc1fbe597c0d5814feb74de0143",
-      "repositoryHeadAtTagging": "a04b2f533af37fc1fbe597c0d5814feb74de0143",
+      "tagObject": "ce94e3dd706786d9863578f158d0d62d76e771a1",
+      "revision": "9b62139d88609a667d60f661d5be66bef8db03c2",
+      "repositoryHeadAtTagging": "9b62139d88609a667d60f661d5be66bef8db03c2",
       "deb": {
-        "file": "kura_6.0.0+api2~git20261205025458.a04b2f5-1_arm64.deb",
-        "sha256": "563cf2f18912957faceb17f72f34d0ea7d94d70c1d3dd563ab3eb4c80598afaa",
+        "file": "kura_6.0.0+api2~git20261207045339.9b62139-1_arm64.deb",
+        "sha256": "afbe0446562a398f52bc28ca8955083a9123655ae8949a3122d8de052248e6d2",
         "arch": "arm64",
-        "artifactSource": "/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-handback-dropin-r291/artifacts/kura_6.0.0+api2~git20261205025458.a04b2f5-1_arm64.deb"
+        "artifactSource": "/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/phantom-snapshot-r373/artifacts/kura_6.0.0+api2~git20261207045339.9b62139-1_arm64.deb",
+        "builtWith": "与 R291 发行包相同的三个 Maven 步骤与缓存链（R373）"
       }
     },
     "agent": {
@@ -180,6 +181,33 @@
   },
   "notes": [
     "发行包未复制入库；以本清单的 SHA-256 在工作区现场冷读（artifactSource）",
-    "pki、中心凭据与 GWT 管理员口令为私密原件，只留在 E2E_ROOT，不入库"
+    "pki、中心凭据与 GWT 管理员口令为私密原件，只留在 E2E_ROOT，不入库",
+    "2026-12-07：Core 的标签从 a04b2f533a 移到 9b62139d88（用户决定），发行包随之为 kura_6.0.0+api2~git20261207045339.9b62139-1_arm64.deb；其余六个组件的标签与制品不变，见 amendments。"
+  ],
+  "lastAmended": "2026-12-07",
+  "amendments": [
+    {
+      "date": "2026-12-07",
+      "repository": "kura",
+      "kind": "tag-moved",
+      "decision": "用户 2026-12-07 决定：惰性包定义登记的修复随本标签发行——移动标签",
+      "tag": "v2026.12.0-yofc",
+      "previous": {
+        "tagObject": "b8e6eaeadde76b7efaeb50c54ab0daaea70da1d0",
+        "revision": "a04b2f533af37fc1fbe597c0d5814feb74de0143",
+        "repositoryHeadAtTagging": "a04b2f533af37fc1fbe597c0d5814feb74de0143",
+        "deb": {
+          "file": "kura_6.0.0+api2~git20261205025458.a04b2f5-1_arm64.deb",
+          "sha256": "563cf2f18912957faceb17f72f34d0ea7d94d70c1d3dd563ab3eb4c80598afaa",
+          "arch": "arm64",
+          "artifactSource": "/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-handback-dropin-r291/artifacts/kura_6.0.0+api2~git20261205025458.a04b2f5-1_arm64.deb"
+        }
+      },
+      "reason": [
+        "9896e3e836 Register component definitions of bundles that wait in lazy STARTING（R366 发现、R367 修复并在发行集原位升级复验）",
+        "9b62139d88 Drop the three factory configurations of components this branch does not ship（R366 留下的决定，用户选删除；R373 出包并在发行集全新首装复验）"
+      ],
+      "debComparison": "docs/checkpoints/20261201/phantom-snapshot-r373/deb-build/evidence/deb-compare.txt：与原发行包 659 个文件清单相同，610 个逐字节相同；45 个 jar 里 43 个只差 MANIFEST.MF 的构建时间戳，只有 org.eclipse.kura.core.configuration 的三个 tracker class 不同"
+    }
   ]
 }

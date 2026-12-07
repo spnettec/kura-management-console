@@ -1,0 +1,15 @@
+create the Driver and the Asset through POST /services/configuration/v2/factoryComponents: HTTP 200
+awaited: the Driver instance tracked
+awaited: the Asset instance tracked
+driver instance: {'hostIp': '127.0.0.1', 'port': 44818, 'slot': 0, 'kura.service.pid': 'r371-ab'}
+asset instance: {'driver.pid': 'r371-ab', 'kura.service.pid': 'r371-ab-asset'}
+both instances tracked: True
+--- Kura log lines of the driver (7), the last 6 (no PLC is present: connection failures are expected):
+    2026-12-07T04:29:00,031 [DeploymentAgent] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: etherip.driver.ABPlcDriver ...
+    2026-12-07T04:29:01,995 [qtp1922863790-123] INFO  o.e.k.c.c.ConfigurationServiceImpl - Creating new configuration for factory pid etherip.driver.ABPlcDriver and pid r371-ab
+    2026-12-07T04:29:01,995 [qtp1922863790-123] INFO  o.e.k.c.c.ConfigurationServiceImpl - Merging configuration for pid: etherip.driver.ABPlcDriver
+    2026-12-07T04:29:02,004 [ConfigurationListener Event Queue] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering ConfigurableComponent - pid:r371-ab,servicePid:etherip.driver.ABPlcDriver-1796617741995-10,factoryPid:eth
+    2026-12-07T04:29:02,042 [ConfigurationListener Event Queue] INFO  e.d.ABPlcDriver - Activating AB-PLC Driver...
+    2026-12-07T04:29:02,042 [ConfigurationListener Event Queue] INFO  e.d.ABPlcDriver - Activating AB-PLC Driver... Done
+latest snapshot snapshot_1796617742016.xml holds the Driver: True, the Asset: True
+done instantiate

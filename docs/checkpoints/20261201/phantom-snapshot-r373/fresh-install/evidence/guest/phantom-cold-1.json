@@ -1,0 +1,53 @@
+{
+ "bundles": 244,
+ "core": "kura-core 6.0.0+api2~git20261207045339.9b62139-1 install ok installed",
+ "factories": 26,
+ "h2_provider": "STARTING",
+ "ignored_ocd": 0,
+ "label": "cold-1",
+ "listed": 22,
+ "phantom_listed": [],
+ "phantom_log_lines": [],
+ "phantom_tracked": [],
+ "registered": 39,
+ "snapshots": [
+  {
+   "configurations": 12,
+   "path": "/opt/eclipse/kura/user/snapshots/snapshot_0.xml",
+   "phantom": [],
+   "sha256": "8b22d2e6a4e7f2ff748e9fb4d0c624fa236c200abcfdd3452313ca0d06fafa4f"
+  },
+  {
+   "configurations": 23,
+   "path": "/opt/eclipse/kura/user/snapshots/snapshot_1796619980384.xml",
+   "phantom": [],
+   "sha256": "88223727aaede1641039d31106150118f211f72d0cb59ca9e3c9241bb9f35ca7"
+  }
+ ],
+ "tracked": [
+  "HttpsKeystore",
+  "SSLKeystore",
+  "filesystem-kura-audit-log",
+  "filesystem-kura-log",
+  "org.eclipse.kura.clock.ClockService",
+  "org.eclipse.kura.core.token.jwt.issuer.JwtIssuingService",
+  "org.eclipse.kura.core.token.jwt.verifier.JwtVerificationService",
+  "org.eclipse.kura.db.H2DbService",
+  "org.eclipse.kura.deployment.agent",
+  "org.eclipse.kura.http.server.manager.HttpService",
+  "org.eclipse.kura.identity.LoginBannerService",
+  "org.eclipse.kura.identity.PasswordStrengthVerificationService",
+  "org.eclipse.kura.internal.floodingprotection.FloodingProtectionConfigurator",
+  "org.eclipse.kura.internal.rest.provider.RestService",
+  "org.eclipse.kura.internal.useradmin.store.RoleRepositoryStoreImpl",
+  "org.eclipse.kura.net.admin.FirewallConfigurationService",
+  "org.eclipse.kura.net.admin.NetworkConfigurationService",
+  "org.eclipse.kura.net.admin.ipv6.FirewallConfigurationServiceIPv6",
+  "org.eclipse.kura.ssl.SslManagerService",
+  "org.eclipse.kura.watchdog.WatchdogService",
+  "org.eclipse.kura.web.Console",
+  "org.eclipse.kura.wire.graph.WireGraphService"
+ ],
+ "tracker_jar": "a5b8a43cbf2194f7de97d6dc97b06a41198b95c60ff83f4d43165d83047d732b",
+ "without_definition": []
+}

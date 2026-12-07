@@ -1,0 +1,1252 @@
+Dec 07 04:53:07.512135 yofc-firewall-cold-stress-r372-20261207 systemd-journald[38]: Journal started
+Dec 07 04:53:07.512156 yofc-firewall-cold-stress-r372-20261207 systemd-journald[38]: Runtime Journal (/run/log/journal/ba5fcb9a336e6a7de00250aefe731499) is 8M, max 449.8M, 441.8M free.
+Dec 07 04:53:07.517269 yofc-firewall-cold-stress-r372-20261207 systemd-journald[38]: Time spent on flushing to /var/log/journal/ba5fcb9a336e6a7de00250aefe731499 is 375us for 2 entries.
+Dec 07 04:53:07.517269 yofc-firewall-cold-stress-r372-20261207 systemd-journald[38]: System Journal (/var/log/journal/ba5fcb9a336e6a7de00250aefe731499) is 8M, max 4G, 3.9G free.
+Dec 07 04:53:07.556113 yofc-firewall-cold-stress-r372-20261207 systemd-tmpfiles[59]: /usr/lib/tmpfiles.d/legacy.conf:14: Duplicate line for path "/run/lock", ignoring.
+Dec 07 04:53:07.592502 yofc-firewall-cold-stress-r372-20261207 cron[70]: (CRON) INFO (pidfile fd = 3)
+Dec 07 04:53:07.592698 yofc-firewall-cold-stress-r372-20261207 cron[70]: (CRON) INFO (Running @reboot jobs)
+Dec 07 04:53:07.607699 yofc-firewall-cold-stress-r372-20261207 setserial[74]: Loading the saved-state of the serial devices...
+Dec 07 04:53:07.615327 yofc-firewall-cold-stress-r372-20261207 NetworkManager[78]: <info>  [1796619187.6152] NetworkManager (version 1.52.1) is starting... (boot:0a772a86-c508-404d-8e6a-5f2abbf021ce)
+Dec 07 04:53:07.615338 yofc-firewall-cold-stress-r372-20261207 NetworkManager[78]: <info>  [1796619187.6153] Read config: /etc/NetworkManager/NetworkManager.conf
+Dec 07 04:53:07.656528 yofc-firewall-cold-stress-r372-20261207 systemd-logind[76]: New seat seat0.
+Dec 07 04:53:07.657764 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Started polkitd version 126
+Dec 07 04:53:07.657757 yofc-firewall-cold-stress-r372-20261207 NetworkManager[78]: <info>  [1796619187.6577] manager[0xaaaaeeaa6520]: monitoring kernel firmware directory '/lib/firmware'.
+Dec 07 04:53:07.657787 yofc-firewall-cold-stress-r372-20261207 NetworkManager[78]: <info>  [1796619187.6577] monitoring ifupdown state file '/run/network/ifstate'.
+Dec 07 04:53:07.658279 yofc-firewall-cold-stress-r372-20261207 dbus-daemon[71]: [system] Activating via systemd: service name='org.freedesktop.hostname1' unit='dbus-org.freedesktop.hostname1.service' requested by ':1.1' (uid=0 pid=78 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 04:53:07.659269 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Loading rules from directory /etc/polkit-1/rules.d
+Dec 07 04:53:07.659299 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Loading rules from directory /run/polkit-1/rules.d
+Dec 07 04:53:07.659310 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Error opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 04:53:07.659339 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Loading rules from directory /usr/local/share/polkit-1/rules.d
+Dec 07 04:53:07.659344 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Error opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 04:53:07.659362 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Loading rules from directory /usr/share/polkit-1/rules.d
+Dec 07 04:53:07.659964 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Finished loading, compiling and executing 3 rules
+Dec 07 04:53:07.660752 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Acquired the name org.freedesktop.PolicyKit1 on the system bus
+Dec 07 04:53:07.677543 yofc-firewall-cold-stress-r372-20261207 dbus-daemon[71]: [system] Successfully activated service 'org.freedesktop.hostname1'
+Dec 07 04:53:07.678064 yofc-firewall-cold-stress-r372-20261207 NetworkManager[78]: <info>  [1796619187.6780] hostname: hostname: using hostnamed
+Dec 07 04:53:07.678070 yofc-firewall-cold-stress-r372-20261207 NetworkManager[78]: <info>  [1796619187.6780] hostname: static hostname changed from (none) to "yofc-firewall-cold-stress-r372-20261207"
+Dec 07 04:53:07.678206 yofc-firewall-cold-stress-r372-20261207 NetworkManager[78]: <info>  [1796619187.6782] dns-mgr: init: dns=default,systemd-resolved rc-manager=symlink (auto)
+Dec 07 04:53:07.678994 yofc-firewall-cold-stress-r372-20261207 NetworkManager[78]: <info>  [1796619187.6789] Loaded device plugin: NMAtmManager (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-adsl.so)
+Dec 07 04:53:07.679859 yofc-firewall-cold-stress-r372-20261207 NetworkManager[78]: <info>  [1796619187.6798] Loaded device plugin: NMBluezManager (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-bluetooth.so)
+Dec 07 04:53:07.680313 yofc-firewall-cold-stress-r372-20261207 NetworkManager[78]: <info>  [1796619187.6803] Loaded device plugin: NMTeamFactory (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-team.so)
+Dec 07 04:53:07.680515 yofc-firewall-cold-stress-r372-20261207 NetworkManager[78]: <info>  [1796619187.6805] Loaded device plugin: NMWifiFactory (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-wifi.so)
+Dec 07 04:53:07.680593 yofc-firewall-cold-stress-r372-20261207 NetworkManager[78]: <info>  [1796619187.6805] Loaded device plugin: NMWwanFactory (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-wwan.so)
+Dec 07 04:53:07.680663 yofc-firewall-cold-stress-r372-20261207 NetworkManager[78]: <info>  [1796619187.6806] manager: rfkill: Wi-Fi enabled by radio killswitch; enabled by state file
+Dec 07 04:53:07.680673 yofc-firewall-cold-stress-r372-20261207 NetworkManager[78]: <info>  [1796619187.6806] manager: rfkill: WWAN enabled by radio killswitch; enabled by state file
+Dec 07 04:53:07.680681 yofc-firewall-cold-stress-r372-20261207 NetworkManager[78]: <info>  [1796619187.6806] manager: Networking is enabled by state file
+Dec 07 04:53:07.680796 yofc-firewall-cold-stress-r372-20261207 NetworkManager[78]: <info>  [1796619187.6807] settings: Loaded settings plugin: ifupdown ("/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-settings-plugin-ifupdown.so")
+Dec 07 04:53:07.680802 yofc-firewall-cold-stress-r372-20261207 NetworkManager[78]: <info>  [1796619187.6808] settings: Loaded settings plugin: keyfile (internal)
+Dec 07 04:53:07.680806 yofc-firewall-cold-stress-r372-20261207 NetworkManager[78]: <info>  [1796619187.6808] ifupdown: management mode: unmanaged
+Dec 07 04:53:07.680817 yofc-firewall-cold-stress-r372-20261207 NetworkManager[78]: <info>  [1796619187.6808] ifupdown: interfaces file /etc/network/interfaces doesn't exist
+Dec 07 04:53:07.681099 yofc-firewall-cold-stress-r372-20261207 dbus-daemon[71]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.1' (uid=0 pid=78 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 04:53:07.681241 yofc-firewall-cold-stress-r372-20261207 NetworkManager[78]: <info>  [1796619187.6812] dhcp: init: Using DHCP client 'internal'
+Dec 07 04:53:07.681321 yofc-firewall-cold-stress-r372-20261207 NetworkManager[78]: <info>  [1796619187.6813] manager: (lo): new Loopback device (/org/freedesktop/NetworkManager/Devices/1)
+Dec 07 04:53:07.681813 yofc-firewall-cold-stress-r372-20261207 NetworkManager[78]: <info>  [1796619187.6818] device (lo): state change: unmanaged -> unavailable (reason 'connection-assumed', managed-type: 'external')
+Dec 07 04:53:07.681934 yofc-firewall-cold-stress-r372-20261207 NetworkManager[78]: <info>  [1796619187.6819] device (lo): state change: unavailable -> disconnected (reason 'connection-assumed', managed-type: 'external')
+Dec 07 04:53:07.682109 yofc-firewall-cold-stress-r372-20261207 NetworkManager[78]: <info>  [1796619187.6821] device (lo): Activation: starting connection 'lo' (144c6905-4833-4c72-b299-fa550c8e14d6)
+Dec 07 04:53:07.682187 yofc-firewall-cold-stress-r372-20261207 NetworkManager[78]: <info>  [1796619187.6821] failed to open /run/network/ifstate
+Dec 07 04:53:07.682675 yofc-firewall-cold-stress-r372-20261207 NetworkManager[78]: <info>  [1796619187.6826] bus-manager: acquired D-Bus service "org.freedesktop.NetworkManager"
+Dec 07 04:53:07.683193 yofc-firewall-cold-stress-r372-20261207 NetworkManager[78]: <info>  [1796619187.6831] device (lo): state change: disconnected -> prepare (reason 'none', managed-type: 'external')
+Dec 07 04:53:07.683348 yofc-firewall-cold-stress-r372-20261207 NetworkManager[78]: <info>  [1796619187.6833] device (lo): state change: prepare -> config (reason 'none', managed-type: 'external')
+Dec 07 04:53:07.683437 yofc-firewall-cold-stress-r372-20261207 NetworkManager[78]: <info>  [1796619187.6834] device (lo): state change: config -> ip-config (reason 'none', managed-type: 'external')
+Dec 07 04:53:07.683514 yofc-firewall-cold-stress-r372-20261207 NetworkManager[78]: <info>  [1796619187.6835] device (lo): state change: ip-config -> ip-check (reason 'none', managed-type: 'external')
+Dec 07 04:53:07.683693 yofc-firewall-cold-stress-r372-20261207 NetworkManager[78]: <info>  [1796619187.6836] modem-manager: oFono is not available
+Dec 07 04:53:07.689231 yofc-firewall-cold-stress-r372-20261207 dbus-daemon[71]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 07 04:53:07.691611 yofc-firewall-cold-stress-r372-20261207 NetworkManager[78]: <info>  [1796619187.6915] device (lo): state change: ip-check -> secondaries (reason 'none', managed-type: 'external')
+Dec 07 04:53:07.691694 yofc-firewall-cold-stress-r372-20261207 NetworkManager[78]: <info>  [1796619187.6916] device (lo): state change: secondaries -> activated (reason 'none', managed-type: 'external')
+Dec 07 04:53:07.691906 yofc-firewall-cold-stress-r372-20261207 NetworkManager[78]: <info>  [1796619187.6918] device (lo): Activation: successful, device activated.
+Dec 07 04:53:07.692151 yofc-firewall-cold-stress-r372-20261207 NetworkManager[78]: <info>  [1796619187.6921] manager: startup complete
+Dec 07 04:53:07.695100 yofc-firewall-cold-stress-r372-20261207 named[109]: starting BIND 9.20.30-1~deb13u1-Debian (Stable Release) <id:>
+Dec 07 04:53:07.695225 yofc-firewall-cold-stress-r372-20261207 named[109]: running on Linux aarch64 7.2.12-orbstack-00394-gbecdd6130068 #1 SMP PREEMPT Thu Oct 22 22:17:17 UTC 2026 (Debian GNU/Linux 13 (trixie))
+Dec 07 04:53:07.695245 yofc-firewall-cold-stress-r372-20261207 named[109]: built with  '--build=aarch64-linux-gnu' '--prefix=/usr' '--includedir=${prefix}/include' '--mandir=${prefix}/share/man' '--infodir=${prefix}/share/info' '--sysconfdir=/etc' '--localstatedir=/var' '--disable-option-checking' '--disable-silent-rules' '--libdir=${prefix}/lib/aarch64-linux-gnu' '--runstatedir=/run' '--disable-maintainer-mode' '--disable-dependency-tracking' '--libdir=/usr/lib/aarch64-linux-gnu' '--sysconfdir=/etc/bind' '--with-python=python3' '--localstatedir=/' '--enable-threads' '--enable-largefile' '--with-libtool' '--enable-shared' '--disable-static' '--with-gost=no' '--with-openssl=/usr' '--with-gssapi=yes' '--with-libidn2' '--with-json-c' '--with-lmdb=/usr' '--with-gnu-ld' '--with-maxminddb' '--with-atf=no' '--enable-ipv6' '--enable-rrl' '--enable-filter-aaaa' '--disable-native-pkcs11' '--enable-dnstap' 'build_alias=aarch64-linux-gnu' 'CFLAGS=-g -O2 -Werror=implicit-function-declaration -ffile-prefix-map=/build/reproducible-path/bind9-9.20.30=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -mbranch-protection=standard -fno-strict-aliasing -fno-delete-null-pointer-checks -DNO_VERSION_DATE -DDIG_SIGCHASE' 'LDFLAGS=-Wl,-z,relro -Wl,-z,now' 'CPPFLAGS=-Wdate-time -D_FORTIFY_SOURCE=2'
+Dec 07 04:53:07.695368 yofc-firewall-cold-stress-r372-20261207 named[109]: running as: named -f -u bind
+Dec 07 04:53:07.695387 yofc-firewall-cold-stress-r372-20261207 named[109]: compiled by GCC 14.2.0
+Dec 07 04:53:07.695402 yofc-firewall-cold-stress-r372-20261207 named[109]: compiled with OpenSSL version: OpenSSL 3.5.7 9 Jun 2026
+Dec 07 04:53:07.695416 yofc-firewall-cold-stress-r372-20261207 named[109]: linked to OpenSSL version: OpenSSL 3.5.9 29 Sep 2026
+Dec 07 04:53:07.695425 yofc-firewall-cold-stress-r372-20261207 named[109]: compiled with libuv version: 1.50.0
+Dec 07 04:53:07.695449 yofc-firewall-cold-stress-r372-20261207 named[109]: linked to libuv version: 1.50.0
+Dec 07 04:53:07.695458 yofc-firewall-cold-stress-r372-20261207 named[109]: compiled with liburcu version: 0.15.2
+Dec 07 04:53:07.695467 yofc-firewall-cold-stress-r372-20261207 named[109]: compiled with jemalloc version: 5.3.0
+Dec 07 04:53:07.695483 yofc-firewall-cold-stress-r372-20261207 named[109]: compiled with libnghttp2 version: 1.64.0
+Dec 07 04:53:07.695514 yofc-firewall-cold-stress-r372-20261207 named[109]: linked to libnghttp2 version: 1.64.0
+Dec 07 04:53:07.695531 yofc-firewall-cold-stress-r372-20261207 named[109]: compiled with libxml2 version: 2.9.14
+Dec 07 04:53:07.695556 yofc-firewall-cold-stress-r372-20261207 named[109]: linked to libxml2 version: 20914
+Dec 07 04:53:07.695565 yofc-firewall-cold-stress-r372-20261207 named[109]: compiled with json-c version: 0.18
+Dec 07 04:53:07.695574 yofc-firewall-cold-stress-r372-20261207 named[109]: linked to json-c version: 0.18
+Dec 07 04:53:07.695583 yofc-firewall-cold-stress-r372-20261207 named[109]: compiled with zlib version: 1.3.1
+Dec 07 04:53:07.695594 yofc-firewall-cold-stress-r372-20261207 named[109]: linked to zlib version: 1.3.1
+Dec 07 04:53:07.695604 yofc-firewall-cold-stress-r372-20261207 named[109]: linked to maxminddb version: 1.12.2
+Dec 07 04:53:07.695613 yofc-firewall-cold-stress-r372-20261207 named[109]: compiled with protobuf-c version: 1.5.1
+Dec 07 04:53:07.695623 yofc-firewall-cold-stress-r372-20261207 named[109]: linked to protobuf-c version: 1.5.1
+Dec 07 04:53:07.695631 yofc-firewall-cold-stress-r372-20261207 named[109]: ----------------------------------------------------
+Dec 07 04:53:07.695639 yofc-firewall-cold-stress-r372-20261207 named[109]: BIND 9 is maintained by Internet Systems Consortium,
+Dec 07 04:53:07.695648 yofc-firewall-cold-stress-r372-20261207 named[109]: Inc. (ISC), a non-profit 501(c)(3) public-benefit
+Dec 07 04:53:07.695657 yofc-firewall-cold-stress-r372-20261207 named[109]: corporation.  Support and training for BIND 9 are
+Dec 07 04:53:07.695675 yofc-firewall-cold-stress-r372-20261207 named[109]: available at https://www.isc.org/support
+Dec 07 04:53:07.695686 yofc-firewall-cold-stress-r372-20261207 named[109]: ----------------------------------------------------
+Dec 07 04:53:07.695696 yofc-firewall-cold-stress-r372-20261207 named[109]: adjusted limit on open files from 1024 to 1048576
+Dec 07 04:53:07.695706 yofc-firewall-cold-stress-r372-20261207 named[109]: found 12 CPUs, using 12 worker threads
+Dec 07 04:53:07.697014 yofc-firewall-cold-stress-r372-20261207 named[109]: DNSSEC algorithms: RSASHA1 NSEC3RSASHA1 RSASHA256 RSASHA512 ECDSAP256SHA256 ECDSAP384SHA384 ED25519 ED448
+Dec 07 04:53:07.697039 yofc-firewall-cold-stress-r372-20261207 named[109]: DS algorithms: SHA-1 SHA-256 SHA-384
+Dec 07 04:53:07.697050 yofc-firewall-cold-stress-r372-20261207 named[109]: HMAC algorithms: HMAC-MD5 HMAC-SHA1 HMAC-SHA224 HMAC-SHA256 HMAC-SHA384 HMAC-SHA512
+Dec 07 04:53:07.697060 yofc-firewall-cold-stress-r372-20261207 named[109]: TKEY mode 2 support (Diffie-Hellman): no
+Dec 07 04:53:07.697069 yofc-firewall-cold-stress-r372-20261207 named[109]: TKEY mode 3 support (GSS-API): yes
+Dec 07 04:53:07.701446 yofc-firewall-cold-stress-r372-20261207 named[109]: the initial working directory is '/'
+Dec 07 04:53:07.701450 yofc-firewall-cold-stress-r372-20261207 named[109]: loading configuration from '/etc/bind/named.conf'
+Dec 07 04:53:07.701497 yofc-firewall-cold-stress-r372-20261207 named[109]: the working directory is now '/var/cache/bind'
+Dec 07 04:53:07.701551 yofc-firewall-cold-stress-r372-20261207 named[109]: looking for GeoIP2 databases in '/usr/share/GeoIP'
+Dec 07 04:53:07.701637 yofc-firewall-cold-stress-r372-20261207 named[109]: using default UDP/IPv4 port range: [32768, 60999]
+Dec 07 04:53:07.701696 yofc-firewall-cold-stress-r372-20261207 named[109]: using default UDP/IPv6 port range: [32768, 60999]
+Dec 07 04:53:07.701968 yofc-firewall-cold-stress-r372-20261207 named[109]: listening on IPv4 interface lo, 127.0.0.1#53
+Dec 07 04:53:07.702382 yofc-firewall-cold-stress-r372-20261207 named[109]: IPv6 socket API is incomplete; explicitly binding to each IPv6 address separately
+Dec 07 04:53:07.702389 yofc-firewall-cold-stress-r372-20261207 named[109]: listening on IPv6 interface lo, ::1#53
+Dec 07 04:53:07.703081 yofc-firewall-cold-stress-r372-20261207 named[109]: Disabling periodic interface re-scans timer
+Dec 07 04:53:07.703118 yofc-firewall-cold-stress-r372-20261207 named[109]: generating session key for dynamic DNS
+Dec 07 04:53:07.703328 yofc-firewall-cold-stress-r372-20261207 named[109]: none:98: 'max-cache-size 90%' - setting to 8097MB (out of 8997MB)
+Dec 07 04:53:07.703532 yofc-firewall-cold-stress-r372-20261207 named[109]: using built-in root key for view _default
+Dec 07 04:53:07.703589 yofc-firewall-cold-stress-r372-20261207 named[109]: set up managed keys zone for view _default, file 'managed-keys.bind'
+Dec 07 04:53:07.703612 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 10.IN-ADDR.ARPA
+Dec 07 04:53:07.703617 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 16.172.IN-ADDR.ARPA
+Dec 07 04:53:07.703620 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 17.172.IN-ADDR.ARPA
+Dec 07 04:53:07.703624 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 18.172.IN-ADDR.ARPA
+Dec 07 04:53:07.703630 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 19.172.IN-ADDR.ARPA
+Dec 07 04:53:07.703633 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 20.172.IN-ADDR.ARPA
+Dec 07 04:53:07.703637 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 21.172.IN-ADDR.ARPA
+Dec 07 04:53:07.703640 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 22.172.IN-ADDR.ARPA
+Dec 07 04:53:07.703643 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 23.172.IN-ADDR.ARPA
+Dec 07 04:53:07.703646 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 24.172.IN-ADDR.ARPA
+Dec 07 04:53:07.703649 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 25.172.IN-ADDR.ARPA
+Dec 07 04:53:07.703652 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 26.172.IN-ADDR.ARPA
+Dec 07 04:53:07.703659 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 27.172.IN-ADDR.ARPA
+Dec 07 04:53:07.703664 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 28.172.IN-ADDR.ARPA
+Dec 07 04:53:07.703667 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 29.172.IN-ADDR.ARPA
+Dec 07 04:53:07.703670 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 30.172.IN-ADDR.ARPA
+Dec 07 04:53:07.703673 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 31.172.IN-ADDR.ARPA
+Dec 07 04:53:07.703679 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 168.192.IN-ADDR.ARPA
+Dec 07 04:53:07.703682 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 64.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703686 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 65.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703696 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 66.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703700 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 67.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703703 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 68.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703713 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 69.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703717 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 70.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703724 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 71.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703727 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 72.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703730 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 73.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703738 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 74.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703742 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 75.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703745 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 76.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703748 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 77.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703751 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 78.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703756 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 79.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703758 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 80.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703762 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 81.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703768 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 82.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703771 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 83.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703774 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 84.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703778 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 85.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703784 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 86.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703787 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 87.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703794 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 88.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703801 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 89.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703812 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 90.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703815 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 91.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703819 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 92.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703822 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 93.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703825 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 94.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703829 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 95.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703832 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 96.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703835 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 97.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703843 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 98.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703846 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 99.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703849 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 100.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703852 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 101.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703855 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 102.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703858 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 103.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703861 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 104.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703867 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 105.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703873 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 106.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703881 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 107.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703884 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 108.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703897 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 109.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703901 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 110.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703904 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 111.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703910 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 112.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703913 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 113.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703922 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 114.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703925 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 115.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703928 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 116.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703931 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 117.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703933 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 118.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703936 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 119.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703939 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 120.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703943 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 121.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703949 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 122.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703952 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 123.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703955 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 124.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703959 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 125.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703961 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 126.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703964 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 127.100.IN-ADDR.ARPA
+Dec 07 04:53:07.703968 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 0.IN-ADDR.ARPA
+Dec 07 04:53:07.703971 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 127.IN-ADDR.ARPA
+Dec 07 04:53:07.703977 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 254.169.IN-ADDR.ARPA
+Dec 07 04:53:07.703980 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 2.0.192.IN-ADDR.ARPA
+Dec 07 04:53:07.703983 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 100.51.198.IN-ADDR.ARPA
+Dec 07 04:53:07.703986 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 113.0.203.IN-ADDR.ARPA
+Dec 07 04:53:07.703993 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 255.255.255.255.IN-ADDR.ARPA
+Dec 07 04:53:07.703998 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.IP6.ARPA
+Dec 07 04:53:07.704003 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.IP6.ARPA
+Dec 07 04:53:07.704006 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: D.F.IP6.ARPA
+Dec 07 04:53:07.704012 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 8.E.F.IP6.ARPA
+Dec 07 04:53:07.704019 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 9.E.F.IP6.ARPA
+Dec 07 04:53:07.704022 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: A.E.F.IP6.ARPA
+Dec 07 04:53:07.704025 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: B.E.F.IP6.ARPA
+Dec 07 04:53:07.704028 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: 8.B.D.0.1.0.0.2.IP6.ARPA
+Dec 07 04:53:07.704032 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: EMPTY.AS112.ARPA
+Dec 07 04:53:07.704035 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: HOME.ARPA
+Dec 07 04:53:07.704038 yofc-firewall-cold-stress-r372-20261207 named[109]: automatic empty zone: RESOLVER.ARPA
+Dec 07 04:53:07.704204 yofc-firewall-cold-stress-r372-20261207 sshd[133]: Server listening on 0.0.0.0 port 22.
+Dec 07 04:53:07.704219 yofc-firewall-cold-stress-r372-20261207 sshd[133]: Server listening on :: port 22.
+Dec 07 04:53:07.704352 yofc-firewall-cold-stress-r372-20261207 named[109]: configuring command channel from '/etc/bind/rndc.key'
+Dec 07 04:53:07.704407 yofc-firewall-cold-stress-r372-20261207 named[109]: command channel listening on 127.0.0.1#953
+Dec 07 04:53:07.704410 yofc-firewall-cold-stress-r372-20261207 named[109]: configuring command channel from '/etc/bind/rndc.key'
+Dec 07 04:53:07.704436 yofc-firewall-cold-stress-r372-20261207 named[109]: command channel listening on ::1#953
+Dec 07 04:53:07.704683 yofc-firewall-cold-stress-r372-20261207 named[109]: managed-keys-zone: loaded serial 0
+Dec 07 04:53:07.753365 yofc-firewall-cold-stress-r372-20261207 named[109]: all zones loaded
+Dec 07 04:53:07.757311 yofc-firewall-cold-stress-r372-20261207 named[109]: FIPS mode is disabled
+Dec 07 04:53:07.757364 yofc-firewall-cold-stress-r372-20261207 named[109]: running
+Dec 07 04:53:07.757654 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 2001:500:a8::e#53
+Dec 07 04:53:07.757792 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 2001:500:2d::d#53
+Dec 07 04:53:07.757803 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './NS/IN': 2801:1b8:10::b#53
+Dec 07 04:53:07.757813 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 2801:1b8:10::b#53
+Dec 07 04:53:07.757822 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './NS/IN': 2001:500:2d::d#53
+Dec 07 04:53:07.757830 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 2001:500:2f::f#53
+Dec 07 04:53:07.757838 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './NS/IN': 2001:500:2f::f#53
+Dec 07 04:53:07.757846 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 2001:dc3::35#53
+Dec 07 04:53:07.757854 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './NS/IN': 2001:dc3::35#53
+Dec 07 04:53:07.757862 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 2001:7fe::53#53
+Dec 07 04:53:07.757869 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './NS/IN': 2001:7fe::53#53
+Dec 07 04:53:07.757877 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 2001:503:c27::2:30#53
+Dec 07 04:53:07.757891 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './NS/IN': 2001:503:c27::2:30#53
+Dec 07 04:53:07.757899 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 2001:7fd::1#53
+Dec 07 04:53:07.757907 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './NS/IN': 2001:7fd::1#53
+Dec 07 04:53:07.757915 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 2001:503:ba3e::2:30#53
+Dec 07 04:53:07.757922 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './NS/IN': 2001:503:ba3e::2:30#53
+Dec 07 04:53:07.757931 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 2001:500:9f::42#53
+Dec 07 04:53:07.757938 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './NS/IN': 2001:500:9f::42#53
+Dec 07 04:53:07.757945 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 2001:500:12::d0d#53
+Dec 07 04:53:07.757953 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './NS/IN': 2001:500:12::d0d#53
+Dec 07 04:53:07.757959 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 2001:500:2::c#53
+Dec 07 04:53:07.757966 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './NS/IN': 2001:500:2::c#53
+Dec 07 04:53:07.757973 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 2001:500:1::53#53
+Dec 07 04:53:07.757986 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './NS/IN': 2001:500:1::53#53
+Dec 07 04:53:07.757993 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 199.7.91.13#53
+Dec 07 04:53:07.758000 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './NS/IN': 199.7.91.13#53
+Dec 07 04:53:07.758007 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 192.36.148.17#53
+Dec 07 04:53:07.758014 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './NS/IN': 192.33.4.12#53
+Dec 07 04:53:07.758020 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 192.33.4.12#53
+Dec 07 04:53:07.758026 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './NS/IN': 192.36.148.17#53
+Dec 07 04:53:07.758033 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 192.203.230.10#53
+Dec 07 04:53:07.758039 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './NS/IN': 192.112.36.4#53
+Dec 07 04:53:07.758045 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 192.112.36.4#53
+Dec 07 04:53:07.758052 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './NS/IN': 192.203.230.10#53
+Dec 07 04:53:07.758058 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 192.5.5.241#53
+Dec 07 04:53:07.758067 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './NS/IN': 192.5.5.241#53
+Dec 07 04:53:07.758073 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 198.97.190.53#53
+Dec 07 04:53:07.758080 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './NS/IN': 198.97.190.53#53
+Dec 07 04:53:07.758086 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 202.12.27.33#53
+Dec 07 04:53:07.758092 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './NS/IN': 198.41.0.4#53
+Dec 07 04:53:07.758099 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 198.41.0.4#53
+Dec 07 04:53:07.758105 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './NS/IN': 202.12.27.33#53
+Dec 07 04:53:07.758112 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 193.0.14.129#53
+Dec 07 04:53:07.758118 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './NS/IN': 193.0.14.129#53
+Dec 07 04:53:07.758124 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 170.247.170.2#53
+Dec 07 04:53:07.758130 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './NS/IN': 170.247.170.2#53
+Dec 07 04:53:07.758136 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 199.7.83.42#53
+Dec 07 04:53:07.758144 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './NS/IN': 199.7.83.42#53
+Dec 07 04:53:07.758150 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 192.58.128.30#53
+Dec 07 04:53:07.758200 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './NS/IN': 192.58.128.30#53
+Dec 07 04:53:07.758215 yofc-firewall-cold-stress-r372-20261207 named[109]: managed-keys-zone: Unable to fetch DNSKEY set '.': failure
+Dec 07 04:53:07.760159 yofc-firewall-cold-stress-r372-20261207 systemd-helper[181]: dnsmasq: failed to create listening socket for port 53: Address already in use
+Dec 07 04:53:07.760106 yofc-firewall-cold-stress-r372-20261207 dnsmasq[181]: failed to create listening socket for port 53: Address already in use
+Dec 07 04:53:07.760108 yofc-firewall-cold-stress-r372-20261207 dnsmasq[181]: FAILED to start up
+Dec 07 04:53:07.760111 yofc-firewall-cold-stress-r372-20261207 named[109]: network unreachable resolving './NS/IN': 2001:500:a8::e#53
+Dec 07 04:53:07.760154 yofc-firewall-cold-stress-r372-20261207 named[109]: resolver priming query complete: failure
+Dec 07 04:53:10.426972 yofc-firewall-cold-stress-r372-20261207 python3[353]: 127.0.0.1 - - [07/Dec/2026 04:53:10] "GET /packages/8810f8721669bab6e3703280d4a7ddc199a170aedaa3de8457d558ecde46350a.deb HTTP/1.1" 200 -
+Dec 07 04:53:10.448067 yofc-firewall-cold-stress-r372-20261207 python3[353]: 127.0.0.1 - - [07/Dec/2026 04:53:10] "GET /packages/563cf2f18912957faceb17f72f34d0ea7d94d70c1d3dd563ab3eb4c80598afaa.deb HTTP/1.1" 200 -
+Dec 07 04:53:10.648349 yofc-firewall-cold-stress-r372-20261207 python3[353]: 127.0.0.1 - - [07/Dec/2026 04:53:10] "GET /packages/ba1e18b5dd10c285d8e8c91ef7ae38e5a8ef573be08960342af787b862ff36d3.deb HTTP/1.1" 200 -
+Dec 07 04:53:10.672691 yofc-firewall-cold-stress-r372-20261207 python3[353]: 127.0.0.1 - - [07/Dec/2026 04:53:10] "GET /packages/6ee7203d6325328878b66aca4c2f064b127d4467dc7f54e381695062a2b54176.deb HTTP/1.1" 200 -
+Dec 07 04:53:10.722222 yofc-firewall-cold-stress-r372-20261207 python3[353]: 127.0.0.1 - - [07/Dec/2026 04:53:10] "GET /packages/38a8dc7f073f29a845ce2647e25804be38d9a19feb6ccaf9c671be44a6171ff9.deb HTTP/1.1" 200 -
+Dec 07 04:53:10.730606 yofc-firewall-cold-stress-r372-20261207 python3[353]: 127.0.0.1 - - [07/Dec/2026 04:53:10] "GET /packages/55bf27ddc9e02ab323266b13783078ec10b0ff8d5093f7e8216ee232e8c6b706.deb HTTP/1.1" 200 -
+Dec 07 04:53:11.526650 yofc-firewall-cold-stress-r372-20261207 groupadd[512]: group added to /etc/group: name=kura-management, GID=995
+Dec 07 04:53:11.528470 yofc-firewall-cold-stress-r372-20261207 groupadd[512]: group added to /etc/gshadow: name=kura-management
+Dec 07 04:53:11.528877 yofc-firewall-cold-stress-r372-20261207 groupadd[512]: new group: name=kura-management, GID=995
+Dec 07 04:53:11.533416 yofc-firewall-cold-stress-r372-20261207 groupadd[516]: group added to /etc/group: name=kura-management-agent, GID=993
+Dec 07 04:53:11.535200 yofc-firewall-cold-stress-r372-20261207 groupadd[516]: group added to /etc/gshadow: name=kura-management-agent
+Dec 07 04:53:11.535546 yofc-firewall-cold-stress-r372-20261207 groupadd[516]: new group: name=kura-management-agent, GID=993
+Dec 07 04:53:11.544490 yofc-firewall-cold-stress-r372-20261207 useradd[520]: new user: name=kura-management-agent, UID=996, GID=993, home=/nonexistent, shell=/usr/sbin/nologin, from=none
+Dec 07 04:53:20.513499 yofc-firewall-cold-stress-r372-20261207 useradd[916]: new group: name=kura, GID=1000
+Dec 07 04:53:20.514073 yofc-firewall-cold-stress-r372-20261207 useradd[916]: new user: name=kura, UID=1000, GID=1000, home=/home/kura, shell=/bin/sh, from=none
+Dec 07 04:53:20.537687 yofc-firewall-cold-stress-r372-20261207 passwd[921]: password for 'kura' changed by 'root'
+Dec 07 04:53:20.544683 yofc-firewall-cold-stress-r372-20261207 useradd[926]: new group: name=kurad, GID=990
+Dec 07 04:53:20.544757 yofc-firewall-cold-stress-r372-20261207 useradd[926]: new user: name=kurad, UID=993, GID=990, home=/home/kurad, shell=/bin/sh, from=none
+Dec 07 04:53:20.569666 yofc-firewall-cold-stress-r372-20261207 passwd[935]: password for 'kurad' changed by 'root'
+Dec 07 04:53:20.581655 yofc-firewall-cold-stress-r372-20261207 gpasswd[940]: user kurad added by root to group dialout
+Dec 07 04:53:20.597042 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Reloading rules
+Dec 07 04:53:20.597259 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Collecting garbage unconditionally...
+Dec 07 04:53:20.597275 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Loading rules from directory /etc/polkit-1/rules.d
+Dec 07 04:53:20.597331 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Loading rules from directory /run/polkit-1/rules.d
+Dec 07 04:53:20.597358 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Error opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 04:53:20.597392 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Loading rules from directory /usr/local/share/polkit-1/rules.d
+Dec 07 04:53:20.597414 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Error opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 04:53:20.597426 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Loading rules from directory /usr/share/polkit-1/rules.d
+Dec 07 04:53:20.598337 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Finished loading, compiling and executing 4 rules
+Dec 07 04:53:20.598467 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Reloading rules
+Dec 07 04:53:20.598489 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Collecting garbage unconditionally...
+Dec 07 04:53:20.598495 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Loading rules from directory /etc/polkit-1/rules.d
+Dec 07 04:53:20.598528 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Loading rules from directory /run/polkit-1/rules.d
+Dec 07 04:53:20.598542 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Error opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 04:53:20.598552 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Loading rules from directory /usr/local/share/polkit-1/rules.d
+Dec 07 04:53:20.598562 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Error opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 04:53:20.598570 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Loading rules from directory /usr/share/polkit-1/rules.d
+Dec 07 04:53:20.601374 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Finished loading, compiling and executing 4 rules
+Dec 07 04:53:20.613419 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Reloading rules
+Dec 07 04:53:20.613454 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Collecting garbage unconditionally...
+Dec 07 04:53:20.613458 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Loading rules from directory /etc/polkit-1/rules.d
+Dec 07 04:53:20.613487 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Loading rules from directory /run/polkit-1/rules.d
+Dec 07 04:53:20.613498 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Error opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 04:53:20.613532 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Loading rules from directory /usr/local/share/polkit-1/rules.d
+Dec 07 04:53:20.613569 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Error opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 04:53:20.613580 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Loading rules from directory /usr/share/polkit-1/rules.d
+Dec 07 04:53:20.614760 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Finished loading, compiling and executing 5 rules
+Dec 07 04:53:20.780001 yofc-firewall-cold-stress-r372-20261207 useradd[973]: new group: name=kura-key-recovery, GID=989
+Dec 07 04:53:20.780063 yofc-firewall-cold-stress-r372-20261207 useradd[973]: new user: name=kura-key-recovery, UID=990, GID=989, home=/nonexistent, shell=/usr/sbin/nologin, from=none
+Dec 07 04:53:20.808086 yofc-firewall-cold-stress-r372-20261207 groupadd[979]: group added to /etc/group: name=kura-key-control, GID=988
+Dec 07 04:53:20.810735 yofc-firewall-cold-stress-r372-20261207 groupadd[979]: group added to /etc/gshadow: name=kura-key-control
+Dec 07 04:53:20.811365 yofc-firewall-cold-stress-r372-20261207 groupadd[979]: new group: name=kura-key-control, GID=988
+Dec 07 04:53:20.821714 yofc-firewall-cold-stress-r372-20261207 gpasswd[983]: user kura-key-recovery added by root to group kura-key-control
+Dec 07 04:53:20.833447 yofc-firewall-cold-stress-r372-20261207 gpasswd[987]: user kurad added by root to group kura-key-control
+Dec 07 04:53:21.251659 yofc-firewall-cold-stress-r372-20261207 groupadd[1003]: group added to /etc/group: name=kura-clock, GID=987
+Dec 07 04:53:21.254125 yofc-firewall-cold-stress-r372-20261207 groupadd[1003]: group added to /etc/gshadow: name=kura-clock
+Dec 07 04:53:21.254609 yofc-firewall-cold-stress-r372-20261207 groupadd[1003]: new group: name=kura-clock, GID=987
+Dec 07 04:53:21.281164 yofc-firewall-cold-stress-r372-20261207 useradd[1007]: new user: name=kura-clock, UID=989, GID=987, home=/nonexistent, shell=/usr/sbin/nologin, from=none
+Dec 07 04:53:21.383021 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Reloading rules
+Dec 07 04:53:21.383079 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Collecting garbage unconditionally...
+Dec 07 04:53:21.383083 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Loading rules from directory /etc/polkit-1/rules.d
+Dec 07 04:53:21.383118 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Loading rules from directory /run/polkit-1/rules.d
+Dec 07 04:53:21.383128 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Error opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 04:53:21.383135 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Loading rules from directory /usr/local/share/polkit-1/rules.d
+Dec 07 04:53:21.383141 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Error opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 04:53:21.383146 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Loading rules from directory /usr/share/polkit-1/rules.d
+Dec 07 04:53:21.384487 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Finished loading, compiling and executing 6 rules
+Dec 07 04:53:21.384552 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Reloading rules
+Dec 07 04:53:21.384559 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Collecting garbage unconditionally...
+Dec 07 04:53:21.384562 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Loading rules from directory /etc/polkit-1/rules.d
+Dec 07 04:53:21.384574 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Loading rules from directory /run/polkit-1/rules.d
+Dec 07 04:53:21.384581 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Error opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 04:53:21.384588 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Loading rules from directory /usr/local/share/polkit-1/rules.d
+Dec 07 04:53:21.384593 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Error opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 04:53:21.384600 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Loading rules from directory /usr/share/polkit-1/rules.d
+Dec 07 04:53:21.385375 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Finished loading, compiling and executing 6 rules
+Dec 07 04:53:21.429756 yofc-firewall-cold-stress-r372-20261207 dbus-daemon[71]: [system] Reloaded configuration
+Dec 07 04:53:21.647293 yofc-firewall-cold-stress-r372-20261207 dbus-daemon[71]: [system] Activating via systemd: service name='org.freedesktop.timedate1' unit='dbus-org.freedesktop.timedate1.service' requested by ':1.11' (uid=0 pid=1071 comm="timedatectl set-ntp false")
+Dec 07 04:53:21.667857 yofc-firewall-cold-stress-r372-20261207 dbus-daemon[71]: [system] Successfully activated service 'org.freedesktop.timedate1'
+Dec 07 04:53:21.672610 yofc-firewall-cold-stress-r372-20261207 systemd-timedated[1072]: Set NTP to be disabled.
+Dec 07 04:53:22.614083 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Reloading rules
+Dec 07 04:53:22.614162 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Collecting garbage unconditionally...
+Dec 07 04:53:22.614169 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Loading rules from directory /etc/polkit-1/rules.d
+Dec 07 04:53:22.614225 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Loading rules from directory /run/polkit-1/rules.d
+Dec 07 04:53:22.614243 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Error opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 04:53:22.614254 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Loading rules from directory /usr/local/share/polkit-1/rules.d
+Dec 07 04:53:22.614266 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Error opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 04:53:22.614274 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Loading rules from directory /usr/share/polkit-1/rules.d
+Dec 07 04:53:22.665905 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Finished loading, compiling and executing 6 rules
+Dec 07 04:53:29.737400 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Reloading rules
+Dec 07 04:53:29.737471 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Collecting garbage unconditionally...
+Dec 07 04:53:29.737478 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Loading rules from directory /etc/polkit-1/rules.d
+Dec 07 04:53:29.737516 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Loading rules from directory /run/polkit-1/rules.d
+Dec 07 04:53:29.737558 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Error opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 04:53:29.737573 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Loading rules from directory /usr/local/share/polkit-1/rules.d
+Dec 07 04:53:29.737587 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Error opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 04:53:29.737594 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Loading rules from directory /usr/share/polkit-1/rules.d
+Dec 07 04:53:29.738548 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Finished loading, compiling and executing 7 rules
+Dec 07 04:53:29.738587 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Reloading rules
+Dec 07 04:53:29.738592 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Collecting garbage unconditionally...
+Dec 07 04:53:29.738595 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Loading rules from directory /etc/polkit-1/rules.d
+Dec 07 04:53:29.738606 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Loading rules from directory /run/polkit-1/rules.d
+Dec 07 04:53:29.738611 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Error opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 04:53:29.738616 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Loading rules from directory /usr/local/share/polkit-1/rules.d
+Dec 07 04:53:29.738620 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Error opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 04:53:29.738627 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Loading rules from directory /usr/share/polkit-1/rules.d
+Dec 07 04:53:29.739327 yofc-firewall-cold-stress-r372-20261207 polkitd[73]: Finished loading, compiling and executing 7 rules
+Dec 07 04:53:29.933902 yofc-firewall-cold-stress-r372-20261207 runuser[1631]: pam_unix(runuser:session): session opened for user kurad(uid=993) by (uid=0)
+Dec 07 04:53:29.953318 yofc-firewall-cold-stress-r372-20261207 runuser[1631]: pam_unix(runuser:session): session closed for user kurad
+Dec 07 04:53:29.969162 yofc-firewall-cold-stress-r372-20261207 Kura[1575]: Kura networking code installed; system networking and snapshots preserved.
+Dec 07 04:53:30.577948 yofc-firewall-cold-stress-r372-20261207 Kura[1718]: Kura management-ui addon install completed.
+Dec 07 04:53:31.186460 yofc-firewall-cold-stress-r372-20261207 Kura[1880]: Kura deployment addon install completed.
+Dec 07 04:53:31.964366 yofc-firewall-cold-stress-r372-20261207 Kura[2061]: Kura wires addon install completed.
+Dec 07 04:53:33.897339 yofc-firewall-cold-stress-r372-20261207 gpasswd[2194]: user kurad added by root to group kura-management
+Dec 07 04:53:38.885760 yofc-firewall-cold-stress-r372-20261207 yofc-management-agent[2701]: 2026-12-07T04:53:38.885718Z  INFO yofc_management_agent: agent local control ready socket=/run/kura-management-agent-runtime/control.sock
+Dec 07 04:53:38.955932 yofc-firewall-cold-stress-r372-20261207 firewall[2715]: 0 0
+Dec 07 04:53:39.143966 yofc-firewall-cold-stress-r372-20261207 python3[2915]: Kura su PAM policy check-installed accepted.
+Dec 07 04:53:39.631397 yofc-firewall-cold-stress-r372-20261207 sh[2957]: [gen_config_ini] duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+Dec 07 04:53:53.776878 yofc-firewall-cold-stress-r372-20261207 named[109]: received control channel command 'stop'
+Dec 07 04:53:53.777617 yofc-firewall-cold-stress-r372-20261207 named[109]: no longer listening on 127.0.0.1#53
+Dec 07 04:54:09.499322 yofc-firewall-cold-stress-r372-20261207 systemd-logind[76]: The system will power off now!
+Dec 07 04:54:09.500539 yofc-firewall-cold-stress-r372-20261207 systemd-logind[76]: System is powering down.
+Dec 07 04:54:09.512234 yofc-firewall-cold-stress-r372-20261207 sshd[133]: Received signal 15; terminating.
+Dec 07 04:54:11.529271 yofc-firewall-cold-stress-r372-20261207 NetworkManager[78]: <info>  [1796619251.5292] caught SIGTERM, shutting down normally.
+Dec 07 04:54:11.533709 yofc-firewall-cold-stress-r372-20261207 NetworkManager[78]: <info>  [1796619251.5336] exiting (success)
+Dec 07 04:54:11.566518 yofc-firewall-cold-stress-r372-20261207 systemd-journald[38]: Journal stopped
+Dec 07 04:54:11.812735 yofc-firewall-cold-stress-r372-20261207 systemd-journald[38]: Journal started
+Dec 07 04:54:11.812756 yofc-firewall-cold-stress-r372-20261207 systemd-journald[38]: Runtime Journal (/run/log/journal/ba5fcb9a336e6a7de00250aefe731499) is 8M, max 449.8M, 441.8M free.
+Dec 07 04:54:11.817442 yofc-firewall-cold-stress-r372-20261207 systemd-journald[38]: Time spent on flushing to /var/log/journal/ba5fcb9a336e6a7de00250aefe731499 is 462us for 2 entries.
+Dec 07 04:54:11.817442 yofc-firewall-cold-stress-r372-20261207 systemd-journald[38]: System Journal (/var/log/journal/ba5fcb9a336e6a7de00250aefe731499) is 8M, max 4G, 3.9G free.
+Dec 07 04:54:11.826489 yofc-firewall-cold-stress-r372-20261207 systemd-tmpfiles[56]: /usr/lib/tmpfiles.d/legacy.conf:14: Duplicate line for path "/run/lock", ignoring.
+Dec 07 04:54:11.853437 yofc-firewall-cold-stress-r372-20261207 cron[83]: (CRON) INFO (pidfile fd = 3)
+Dec 07 04:54:11.853954 yofc-firewall-cold-stress-r372-20261207 cron[83]: (CRON) INFO (Running @reboot jobs)
+Dec 07 04:54:11.884762 yofc-firewall-cold-stress-r372-20261207 polkitd[87]: Started polkitd version 126
+Dec 07 04:54:11.885764 yofc-firewall-cold-stress-r372-20261207 setserial[88]: Loading the saved-state of the serial devices...
+Dec 07 04:54:11.887119 yofc-firewall-cold-stress-r372-20261207 polkitd[87]: Loading rules from directory /etc/polkit-1/rules.d
+Dec 07 04:54:11.887147 yofc-firewall-cold-stress-r372-20261207 polkitd[87]: Loading rules from directory /run/polkit-1/rules.d
+Dec 07 04:54:11.887157 yofc-firewall-cold-stress-r372-20261207 polkitd[87]: Error opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 04:54:11.887174 yofc-firewall-cold-stress-r372-20261207 polkitd[87]: Loading rules from directory /usr/local/share/polkit-1/rules.d
+Dec 07 04:54:11.887179 yofc-firewall-cold-stress-r372-20261207 polkitd[87]: Error opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 04:54:11.887189 yofc-firewall-cold-stress-r372-20261207 polkitd[87]: Loading rules from directory /usr/share/polkit-1/rules.d
+Dec 07 04:54:11.888131 yofc-firewall-cold-stress-r372-20261207 polkitd[87]: Finished loading, compiling and executing 7 rules
+Dec 07 04:54:11.888628 yofc-firewall-cold-stress-r372-20261207 polkitd[87]: Acquired the name org.freedesktop.PolicyKit1 on the system bus
+Dec 07 04:54:11.898265 yofc-firewall-cold-stress-r372-20261207 systemd-logind[94]: New seat seat0.
+Dec 07 04:54:12.128997 yofc-firewall-cold-stress-r372-20261207 firewall[86]: 0 0
+Dec 07 04:54:12.146834 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619252.1468] NetworkManager (version 1.52.1) is starting... (boot:0a772a86-c508-404d-8e6a-5f2abbf021ce)
+Dec 07 04:54:12.146842 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619252.1468] Read config: /etc/NetworkManager/NetworkManager.conf
+Dec 07 04:54:12.148199 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619252.1481] manager[0xaaaaeeda6ca0]: monitoring kernel firmware directory '/lib/firmware'.
+Dec 07 04:54:12.148207 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619252.1482] monitoring ifupdown state file '/run/network/ifstate'.
+Dec 07 04:54:12.148496 yofc-firewall-cold-stress-r372-20261207 dbus-daemon[84]: [system] Activating via systemd: service name='org.freedesktop.hostname1' unit='dbus-org.freedesktop.hostname1.service' requested by ':1.3' (uid=0 pid=319 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 04:54:12.169003 yofc-firewall-cold-stress-r372-20261207 dbus-daemon[84]: [system] Successfully activated service 'org.freedesktop.hostname1'
+Dec 07 04:54:12.169602 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619252.1695] hostname: hostname: using hostnamed
+Dec 07 04:54:12.169608 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619252.1696] hostname: static hostname changed from (none) to "yofc-firewall-cold-stress-r372-20261207"
+Dec 07 04:54:12.169721 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619252.1697] dns-mgr: init: dns=default,systemd-resolved rc-manager=symlink (auto)
+Dec 07 04:54:12.170506 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619252.1705] Loaded device plugin: NMAtmManager (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-adsl.so)
+Dec 07 04:54:12.172721 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619252.1727] Loaded device plugin: NMBluezManager (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-bluetooth.so)
+Dec 07 04:54:12.173715 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619252.1737] Loaded device plugin: NMTeamFactory (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-team.so)
+Dec 07 04:54:12.174034 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619252.1740] Loaded device plugin: NMWifiFactory (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-wifi.so)
+Dec 07 04:54:12.174377 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619252.1743] Loaded device plugin: NMWwanFactory (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-wwan.so)
+Dec 07 04:54:12.174519 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619252.1745] manager: rfkill: Wi-Fi enabled by radio killswitch; enabled by state file
+Dec 07 04:54:12.174558 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619252.1745] manager: rfkill: WWAN enabled by radio killswitch; enabled by state file
+Dec 07 04:54:12.174587 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619252.1745] manager: Networking is enabled by state file
+Dec 07 04:54:12.174747 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619252.1747] settings: Loaded settings plugin: ifupdown ("/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-settings-plugin-ifupdown.so")
+Dec 07 04:54:12.174779 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619252.1747] settings: Loaded settings plugin: keyfile (internal)
+Dec 07 04:54:12.174797 yofc-firewall-cold-stress-r372-20261207 dbus-daemon[84]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.3' (uid=0 pid=319 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 04:54:12.174799 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619252.1747] ifupdown: management mode: unmanaged
+Dec 07 04:54:12.174856 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619252.1748] ifupdown: interfaces file /etc/network/interfaces doesn't exist
+Dec 07 04:54:12.175212 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619252.1752] dhcp: init: Using DHCP client 'internal'
+Dec 07 04:54:12.175300 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619252.1752] manager: (lo): new Loopback device (/org/freedesktop/NetworkManager/Devices/1)
+Dec 07 04:54:12.175762 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619252.1757] device (lo): state change: unmanaged -> unavailable (reason 'connection-assumed', managed-type: 'external')
+Dec 07 04:54:12.175903 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619252.1759] device (lo): state change: unavailable -> disconnected (reason 'connection-assumed', managed-type: 'external')
+Dec 07 04:54:12.176063 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619252.1760] device (lo): Activation: starting connection 'lo' (6e5f409b-5a98-43a2-a8e2-e378ca9b5cbb)
+Dec 07 04:54:12.176206 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619252.1762] failed to open /run/network/ifstate
+Dec 07 04:54:12.176717 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619252.1767] bus-manager: acquired D-Bus service "org.freedesktop.NetworkManager"
+Dec 07 04:54:12.177321 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619252.1773] device (lo): state change: disconnected -> prepare (reason 'none', managed-type: 'external')
+Dec 07 04:54:12.177472 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619252.1774] device (lo): state change: prepare -> config (reason 'none', managed-type: 'external')
+Dec 07 04:54:12.177547 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619252.1775] device (lo): state change: config -> ip-config (reason 'none', managed-type: 'external')
+Dec 07 04:54:12.177782 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619252.1777] device (lo): state change: ip-config -> ip-check (reason 'none', managed-type: 'external')
+Dec 07 04:54:12.178473 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619252.1784] modem-manager: oFono is not available
+Dec 07 04:54:12.186073 yofc-firewall-cold-stress-r372-20261207 dbus-daemon[84]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 07 04:54:12.188751 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619252.1887] device (lo): state change: ip-check -> secondaries (reason 'none', managed-type: 'external')
+Dec 07 04:54:12.188875 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619252.1888] device (lo): state change: secondaries -> activated (reason 'none', managed-type: 'external')
+Dec 07 04:54:12.189088 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619252.1890] device (lo): Activation: successful, device activated.
+Dec 07 04:54:12.189220 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619252.1892] manager: startup complete
+Dec 07 04:54:12.268439 yofc-firewall-cold-stress-r372-20261207 named[329]: starting BIND 9.20.30-1~deb13u1-Debian (Stable Release) <id:>
+Dec 07 04:54:12.268817 yofc-firewall-cold-stress-r372-20261207 named[329]: running on Linux aarch64 7.2.12-orbstack-00394-gbecdd6130068 #1 SMP PREEMPT Thu Oct 22 22:17:17 UTC 2026 (Debian GNU/Linux 13 (trixie))
+Dec 07 04:54:12.268873 yofc-firewall-cold-stress-r372-20261207 named[329]: built with  '--build=aarch64-linux-gnu' '--prefix=/usr' '--includedir=${prefix}/include' '--mandir=${prefix}/share/man' '--infodir=${prefix}/share/info' '--sysconfdir=/etc' '--localstatedir=/var' '--disable-option-checking' '--disable-silent-rules' '--libdir=${prefix}/lib/aarch64-linux-gnu' '--runstatedir=/run' '--disable-maintainer-mode' '--disable-dependency-tracking' '--libdir=/usr/lib/aarch64-linux-gnu' '--sysconfdir=/etc/bind' '--with-python=python3' '--localstatedir=/' '--enable-threads' '--enable-largefile' '--with-libtool' '--enable-shared' '--disable-static' '--with-gost=no' '--with-openssl=/usr' '--with-gssapi=yes' '--with-libidn2' '--with-json-c' '--with-lmdb=/usr' '--with-gnu-ld' '--with-maxminddb' '--with-atf=no' '--enable-ipv6' '--enable-rrl' '--enable-filter-aaaa' '--disable-native-pkcs11' '--enable-dnstap' 'build_alias=aarch64-linux-gnu' 'CFLAGS=-g -O2 -Werror=implicit-function-declaration -ffile-prefix-map=/build/reproducible-path/bind9-9.20.30=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -mbranch-protection=standard -fno-strict-aliasing -fno-delete-null-pointer-checks -DNO_VERSION_DATE -DDIG_SIGCHASE' 'LDFLAGS=-Wl,-z,relro -Wl,-z,now' 'CPPFLAGS=-Wdate-time -D_FORTIFY_SOURCE=2'
+Dec 07 04:54:12.269005 yofc-firewall-cold-stress-r372-20261207 named[329]: running as: named -f -u bind
+Dec 07 04:54:12.269036 yofc-firewall-cold-stress-r372-20261207 named[329]: compiled by GCC 14.2.0
+Dec 07 04:54:12.269061 yofc-firewall-cold-stress-r372-20261207 named[329]: compiled with OpenSSL version: OpenSSL 3.5.7 9 Jun 2026
+Dec 07 04:54:12.269086 yofc-firewall-cold-stress-r372-20261207 named[329]: linked to OpenSSL version: OpenSSL 3.5.9 29 Sep 2026
+Dec 07 04:54:12.269110 yofc-firewall-cold-stress-r372-20261207 named[329]: compiled with libuv version: 1.50.0
+Dec 07 04:54:12.269146 yofc-firewall-cold-stress-r372-20261207 named[329]: linked to libuv version: 1.50.0
+Dec 07 04:54:12.269166 yofc-firewall-cold-stress-r372-20261207 named[329]: compiled with liburcu version: 0.15.2
+Dec 07 04:54:12.269186 yofc-firewall-cold-stress-r372-20261207 named[329]: compiled with jemalloc version: 5.3.0
+Dec 07 04:54:12.269209 yofc-firewall-cold-stress-r372-20261207 named[329]: compiled with libnghttp2 version: 1.64.0
+Dec 07 04:54:12.269241 yofc-firewall-cold-stress-r372-20261207 named[329]: linked to libnghttp2 version: 1.64.0
+Dec 07 04:54:12.269269 yofc-firewall-cold-stress-r372-20261207 named[329]: compiled with libxml2 version: 2.9.14
+Dec 07 04:54:12.269286 yofc-firewall-cold-stress-r372-20261207 named[329]: linked to libxml2 version: 20914
+Dec 07 04:54:12.269288 yofc-firewall-cold-stress-r372-20261207 named[329]: compiled with json-c version: 0.18
+Dec 07 04:54:12.269290 yofc-firewall-cold-stress-r372-20261207 named[329]: linked to json-c version: 0.18
+Dec 07 04:54:12.269292 yofc-firewall-cold-stress-r372-20261207 named[329]: compiled with zlib version: 1.3.1
+Dec 07 04:54:12.269299 yofc-firewall-cold-stress-r372-20261207 named[329]: linked to zlib version: 1.3.1
+Dec 07 04:54:12.269302 yofc-firewall-cold-stress-r372-20261207 named[329]: linked to maxminddb version: 1.12.2
+Dec 07 04:54:12.269303 yofc-firewall-cold-stress-r372-20261207 named[329]: compiled with protobuf-c version: 1.5.1
+Dec 07 04:54:12.269306 yofc-firewall-cold-stress-r372-20261207 named[329]: linked to protobuf-c version: 1.5.1
+Dec 07 04:54:12.269308 yofc-firewall-cold-stress-r372-20261207 named[329]: ----------------------------------------------------
+Dec 07 04:54:12.269309 yofc-firewall-cold-stress-r372-20261207 named[329]: BIND 9 is maintained by Internet Systems Consortium,
+Dec 07 04:54:12.269310 yofc-firewall-cold-stress-r372-20261207 named[329]: Inc. (ISC), a non-profit 501(c)(3) public-benefit
+Dec 07 04:54:12.269312 yofc-firewall-cold-stress-r372-20261207 named[329]: corporation.  Support and training for BIND 9 are
+Dec 07 04:54:12.269313 yofc-firewall-cold-stress-r372-20261207 named[329]: available at https://www.isc.org/support
+Dec 07 04:54:12.269528 yofc-firewall-cold-stress-r372-20261207 named[329]: ----------------------------------------------------
+Dec 07 04:54:12.269541 yofc-firewall-cold-stress-r372-20261207 named[329]: adjusted limit on open files from 1024 to 1048576
+Dec 07 04:54:12.269545 yofc-firewall-cold-stress-r372-20261207 named[329]: found 12 CPUs, using 12 worker threads
+Dec 07 04:54:12.272033 yofc-firewall-cold-stress-r372-20261207 named[329]: DNSSEC algorithms: RSASHA1 NSEC3RSASHA1 RSASHA256 RSASHA512 ECDSAP256SHA256 ECDSAP384SHA384 ED25519 ED448
+Dec 07 04:54:12.272159 yofc-firewall-cold-stress-r372-20261207 named[329]: DS algorithms: SHA-1 SHA-256 SHA-384
+Dec 07 04:54:12.272183 yofc-firewall-cold-stress-r372-20261207 named[329]: HMAC algorithms: HMAC-MD5 HMAC-SHA1 HMAC-SHA224 HMAC-SHA256 HMAC-SHA384 HMAC-SHA512
+Dec 07 04:54:12.272214 yofc-firewall-cold-stress-r372-20261207 named[329]: TKEY mode 2 support (Diffie-Hellman): no
+Dec 07 04:54:12.272247 yofc-firewall-cold-stress-r372-20261207 named[329]: TKEY mode 3 support (GSS-API): yes
+Dec 07 04:54:12.274691 yofc-firewall-cold-stress-r372-20261207 sshd[360]: Server listening on 0.0.0.0 port 22.
+Dec 07 04:54:12.274909 yofc-firewall-cold-stress-r372-20261207 sshd[360]: Server listening on :: port 22.
+Dec 07 04:54:12.278931 yofc-firewall-cold-stress-r372-20261207 named[329]: the initial working directory is '/'
+Dec 07 04:54:12.278935 yofc-firewall-cold-stress-r372-20261207 named[329]: loading configuration from '/etc/bind/named.conf'
+Dec 07 04:54:12.278997 yofc-firewall-cold-stress-r372-20261207 named[329]: the working directory is now '/var/cache/bind'
+Dec 07 04:54:12.279055 yofc-firewall-cold-stress-r372-20261207 named[329]: looking for GeoIP2 databases in '/usr/share/GeoIP'
+Dec 07 04:54:12.279146 yofc-firewall-cold-stress-r372-20261207 named[329]: using default UDP/IPv4 port range: [32768, 60999]
+Dec 07 04:54:12.279205 yofc-firewall-cold-stress-r372-20261207 named[329]: using default UDP/IPv6 port range: [32768, 60999]
+Dec 07 04:54:12.279493 yofc-firewall-cold-stress-r372-20261207 named[329]: listening on IPv4 interface lo, 127.0.0.1#53
+Dec 07 04:54:12.280141 yofc-firewall-cold-stress-r372-20261207 named[329]: IPv6 socket API is incomplete; explicitly binding to each IPv6 address separately
+Dec 07 04:54:12.280261 yofc-firewall-cold-stress-r372-20261207 named[329]: listening on IPv6 interface lo, ::1#53
+Dec 07 04:54:12.281293 yofc-firewall-cold-stress-r372-20261207 named[329]: Disabling periodic interface re-scans timer
+Dec 07 04:54:12.281469 yofc-firewall-cold-stress-r372-20261207 named[329]: generating session key for dynamic DNS
+Dec 07 04:54:12.282104 yofc-firewall-cold-stress-r372-20261207 named[329]: none:98: 'max-cache-size 90%' - setting to 8097MB (out of 8997MB)
+Dec 07 04:54:12.282366 yofc-firewall-cold-stress-r372-20261207 named[329]: using built-in root key for view _default
+Dec 07 04:54:12.282493 yofc-firewall-cold-stress-r372-20261207 named[329]: set up managed keys zone for view _default, file 'managed-keys.bind'
+Dec 07 04:54:12.282549 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 10.IN-ADDR.ARPA
+Dec 07 04:54:12.282570 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 16.172.IN-ADDR.ARPA
+Dec 07 04:54:12.282586 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 17.172.IN-ADDR.ARPA
+Dec 07 04:54:12.282599 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 18.172.IN-ADDR.ARPA
+Dec 07 04:54:12.282618 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 19.172.IN-ADDR.ARPA
+Dec 07 04:54:12.282633 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 20.172.IN-ADDR.ARPA
+Dec 07 04:54:12.282648 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 21.172.IN-ADDR.ARPA
+Dec 07 04:54:12.282663 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 22.172.IN-ADDR.ARPA
+Dec 07 04:54:12.282678 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 23.172.IN-ADDR.ARPA
+Dec 07 04:54:12.282692 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 24.172.IN-ADDR.ARPA
+Dec 07 04:54:12.282707 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 25.172.IN-ADDR.ARPA
+Dec 07 04:54:12.282724 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 26.172.IN-ADDR.ARPA
+Dec 07 04:54:12.282742 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 27.172.IN-ADDR.ARPA
+Dec 07 04:54:12.282761 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 28.172.IN-ADDR.ARPA
+Dec 07 04:54:12.282776 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 29.172.IN-ADDR.ARPA
+Dec 07 04:54:12.282790 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 30.172.IN-ADDR.ARPA
+Dec 07 04:54:12.282804 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 31.172.IN-ADDR.ARPA
+Dec 07 04:54:12.282817 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 168.192.IN-ADDR.ARPA
+Dec 07 04:54:12.282829 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 64.100.IN-ADDR.ARPA
+Dec 07 04:54:12.282853 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 65.100.IN-ADDR.ARPA
+Dec 07 04:54:12.282873 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 66.100.IN-ADDR.ARPA
+Dec 07 04:54:12.282898 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 67.100.IN-ADDR.ARPA
+Dec 07 04:54:12.282914 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 68.100.IN-ADDR.ARPA
+Dec 07 04:54:12.282927 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 69.100.IN-ADDR.ARPA
+Dec 07 04:54:12.282942 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 70.100.IN-ADDR.ARPA
+Dec 07 04:54:12.282957 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 71.100.IN-ADDR.ARPA
+Dec 07 04:54:12.282977 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 72.100.IN-ADDR.ARPA
+Dec 07 04:54:12.282991 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 73.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283009 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 74.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283024 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 75.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283037 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 76.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283053 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 77.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283073 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 78.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283088 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 79.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283100 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 80.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283112 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 81.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283125 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 82.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283138 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 83.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283149 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 84.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283160 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 85.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283173 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 86.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283190 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 87.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283205 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 88.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283217 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 89.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283232 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 90.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283245 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 91.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283259 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 92.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283273 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 93.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283286 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 94.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283300 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 95.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283317 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 96.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283331 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 97.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283346 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 98.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283359 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 99.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283374 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 100.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283386 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 101.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283400 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 102.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283413 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 103.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283426 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 104.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283439 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 105.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283454 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 106.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283469 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 107.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283484 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 108.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283497 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 109.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283511 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 110.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283525 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 111.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283539 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 112.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283553 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 113.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283566 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 114.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283580 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 115.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283595 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 116.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283606 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 117.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283619 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 118.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283631 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 119.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283644 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 120.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283658 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 121.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283672 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 122.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283686 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 123.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283697 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 124.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283710 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 125.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283724 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 126.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283735 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 127.100.IN-ADDR.ARPA
+Dec 07 04:54:12.283747 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 0.IN-ADDR.ARPA
+Dec 07 04:54:12.283759 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 127.IN-ADDR.ARPA
+Dec 07 04:54:12.283775 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 254.169.IN-ADDR.ARPA
+Dec 07 04:54:12.283788 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 2.0.192.IN-ADDR.ARPA
+Dec 07 04:54:12.283808 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 100.51.198.IN-ADDR.ARPA
+Dec 07 04:54:12.283821 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 113.0.203.IN-ADDR.ARPA
+Dec 07 04:54:12.283837 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 255.255.255.255.IN-ADDR.ARPA
+Dec 07 04:54:12.283853 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.IP6.ARPA
+Dec 07 04:54:12.283874 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.IP6.ARPA
+Dec 07 04:54:12.283894 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: D.F.IP6.ARPA
+Dec 07 04:54:12.283909 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 8.E.F.IP6.ARPA
+Dec 07 04:54:12.283924 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 9.E.F.IP6.ARPA
+Dec 07 04:54:12.283940 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: A.E.F.IP6.ARPA
+Dec 07 04:54:12.283951 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: B.E.F.IP6.ARPA
+Dec 07 04:54:12.283962 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 8.B.D.0.1.0.0.2.IP6.ARPA
+Dec 07 04:54:12.283976 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: EMPTY.AS112.ARPA
+Dec 07 04:54:12.283990 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: HOME.ARPA
+Dec 07 04:54:12.284004 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: RESOLVER.ARPA
+Dec 07 04:54:12.284415 yofc-firewall-cold-stress-r372-20261207 named[329]: configuring command channel from '/etc/bind/rndc.key'
+Dec 07 04:54:12.284545 yofc-firewall-cold-stress-r372-20261207 named[329]: command channel listening on 127.0.0.1#953
+Dec 07 04:54:12.284569 yofc-firewall-cold-stress-r372-20261207 named[329]: configuring command channel from '/etc/bind/rndc.key'
+Dec 07 04:54:12.284610 yofc-firewall-cold-stress-r372-20261207 named[329]: command channel listening on ::1#953
+Dec 07 04:54:12.285120 yofc-firewall-cold-stress-r372-20261207 named[329]: managed-keys-zone: loaded serial 2
+Dec 07 04:54:12.286719 yofc-firewall-cold-stress-r372-20261207 named[329]: all zones loaded
+Dec 07 04:54:12.287160 yofc-firewall-cold-stress-r372-20261207 named[329]: FIPS mode is disabled
+Dec 07 04:54:12.287187 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 2001:500:1::53#53
+Dec 07 04:54:12.287398 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 2001:7fe::53#53
+Dec 07 04:54:12.287434 yofc-firewall-cold-stress-r372-20261207 named[329]: running
+Dec 07 04:54:12.287449 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 2001:7fe::53#53
+Dec 07 04:54:12.287471 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 2001:500:2f::f#53
+Dec 07 04:54:12.287482 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 2001:500:2f::f#53
+Dec 07 04:54:12.287493 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 2001:500:a8::e#53
+Dec 07 04:54:12.287514 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 2001:500:a8::e#53
+Dec 07 04:54:12.287524 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 2001:dc3::35#53
+Dec 07 04:54:12.287533 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 2001:dc3::35#53
+Dec 07 04:54:12.287541 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 2801:1b8:10::b#53
+Dec 07 04:54:12.287548 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 2801:1b8:10::b#53
+Dec 07 04:54:12.287556 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 2001:503:c27::2:30#53
+Dec 07 04:54:12.287569 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 2001:503:c27::2:30#53
+Dec 07 04:54:12.287593 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 2001:500:2::c#53
+Dec 07 04:54:12.287612 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 2001:500:2::c#53
+Dec 07 04:54:12.287622 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 2001:500:9f::42#53
+Dec 07 04:54:12.287640 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 2001:500:9f::42#53
+Dec 07 04:54:12.287657 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 2001:500:2d::d#53
+Dec 07 04:54:12.287673 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 2001:500:2d::d#53
+Dec 07 04:54:12.287682 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 2001:7fd::1#53
+Dec 07 04:54:12.287690 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 2001:7fd::1#53
+Dec 07 04:54:12.287701 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 2001:500:12::d0d#53
+Dec 07 04:54:12.287720 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 2001:503:ba3e::2:30#53
+Dec 07 04:54:12.287738 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 2001:503:ba3e::2:30#53
+Dec 07 04:54:12.287753 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 2001:500:12::d0d#53
+Dec 07 04:54:12.287772 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 192.112.36.4#53
+Dec 07 04:54:12.287781 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 192.112.36.4#53
+Dec 07 04:54:12.287798 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 202.12.27.33#53
+Dec 07 04:54:12.287814 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 198.41.0.4#53
+Dec 07 04:54:12.287823 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 198.41.0.4#53
+Dec 07 04:54:12.287829 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 202.12.27.33#53
+Dec 07 04:54:12.287837 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 199.7.83.42#53
+Dec 07 04:54:12.287846 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 199.7.83.42#53
+Dec 07 04:54:12.287853 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 170.247.170.2#53
+Dec 07 04:54:12.287860 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 170.247.170.2#53
+Dec 07 04:54:12.287867 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 193.0.14.129#53
+Dec 07 04:54:12.287875 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 193.0.14.129#53
+Dec 07 04:54:12.287882 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 192.58.128.30#53
+Dec 07 04:54:12.288026 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 192.58.128.30#53
+Dec 07 04:54:12.288057 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 192.5.5.241#53
+Dec 07 04:54:12.288072 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 192.5.5.241#53
+Dec 07 04:54:12.288088 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 192.203.230.10#53
+Dec 07 04:54:12.288121 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 192.203.230.10#53
+Dec 07 04:54:12.288137 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 192.33.4.12#53
+Dec 07 04:54:12.288165 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 192.33.4.12#53
+Dec 07 04:54:12.288182 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 192.36.148.17#53
+Dec 07 04:54:12.288195 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 192.36.148.17#53
+Dec 07 04:54:12.288210 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 199.7.91.13#53
+Dec 07 04:54:12.288224 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 199.7.91.13#53
+Dec 07 04:54:12.288237 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 198.97.190.53#53
+Dec 07 04:54:12.288346 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 198.97.190.53#53
+Dec 07 04:54:12.288384 yofc-firewall-cold-stress-r372-20261207 named[329]: managed-keys-zone: Unable to fetch DNSKEY set '.': failure
+Dec 07 04:54:12.290703 yofc-firewall-cold-stress-r372-20261207 systemd-helper[405]: dnsmasq: failed to create listening socket for port 53: Address already in use
+Dec 07 04:54:12.290697 yofc-firewall-cold-stress-r372-20261207 dnsmasq[405]: failed to create listening socket for port 53: Address already in use
+Dec 07 04:54:12.290699 yofc-firewall-cold-stress-r372-20261207 dnsmasq[405]: FAILED to start up
+Dec 07 04:54:12.291755 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 2001:500:1::53#53
+Dec 07 04:54:12.291979 yofc-firewall-cold-stress-r372-20261207 named[329]: resolver priming query complete: failure
+Dec 07 04:54:12.607117 yofc-firewall-cold-stress-r372-20261207 python3[429]: Kura su PAM policy check-installed accepted.
+Dec 07 04:54:13.132838 yofc-firewall-cold-stress-r372-20261207 sh[508]: [gen_config_ini] duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+Dec 07 04:54:13.430424 yofc-firewall-cold-stress-r372-20261207 yofc-management-agent[834]: 2026-12-07T04:54:13.430358Z  INFO yofc_management_agent: agent local control ready socket=/run/kura-management-agent-runtime/control.sock
+Dec 07 04:54:28.933821 yofc-firewall-cold-stress-r372-20261207 named[329]: received control channel command 'stop'
+Dec 07 04:54:28.934323 yofc-firewall-cold-stress-r372-20261207 named[329]: no longer listening on 127.0.0.1#53
+Dec 07 04:54:40.467302 yofc-firewall-cold-stress-r372-20261207 systemd-logind[94]: The system will power off now!
+Dec 07 04:54:40.468133 yofc-firewall-cold-stress-r372-20261207 systemd-logind[94]: System is powering down.
+Dec 07 04:54:40.480954 yofc-firewall-cold-stress-r372-20261207 sshd[360]: Received signal 15; terminating.
+Dec 07 04:54:42.305746 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619282.3057] caught SIGTERM, shutting down normally.
+Dec 07 04:54:42.315812 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619282.3158] exiting (success)
+Dec 07 04:54:42.334214 yofc-firewall-cold-stress-r372-20261207 systemd-journald[38]: Journal stopped
+Dec 07 04:54:42.816266 yofc-firewall-cold-stress-r372-20261207 systemd-journald[38]: Journal started
+Dec 07 04:54:42.816286 yofc-firewall-cold-stress-r372-20261207 systemd-journald[38]: Runtime Journal (/run/log/journal/ba5fcb9a336e6a7de00250aefe731499) is 8M, max 449.8M, 441.8M free.
+Dec 07 04:54:42.821009 yofc-firewall-cold-stress-r372-20261207 systemd-journald[38]: Time spent on flushing to /var/log/journal/ba5fcb9a336e6a7de00250aefe731499 is 513us for 2 entries.
+Dec 07 04:54:42.821009 yofc-firewall-cold-stress-r372-20261207 systemd-journald[38]: System Journal (/var/log/journal/ba5fcb9a336e6a7de00250aefe731499) is 8M, max 4G, 3.9G free.
+Dec 07 04:54:42.833152 yofc-firewall-cold-stress-r372-20261207 systemd-tmpfiles[56]: /usr/lib/tmpfiles.d/legacy.conf:14: Duplicate line for path "/run/lock", ignoring.
+Dec 07 04:54:42.854994 yofc-firewall-cold-stress-r372-20261207 cron[83]: (CRON) INFO (pidfile fd = 3)
+Dec 07 04:54:42.855244 yofc-firewall-cold-stress-r372-20261207 cron[83]: (CRON) INFO (Running @reboot jobs)
+Dec 07 04:54:42.865573 yofc-firewall-cold-stress-r372-20261207 setserial[88]: Loading the saved-state of the serial devices...
+Dec 07 04:54:42.911332 yofc-firewall-cold-stress-r372-20261207 systemd-logind[91]: New seat seat0.
+Dec 07 04:54:42.911754 yofc-firewall-cold-stress-r372-20261207 polkitd[87]: Started polkitd version 126
+Dec 07 04:54:42.912937 yofc-firewall-cold-stress-r372-20261207 polkitd[87]: Loading rules from directory /etc/polkit-1/rules.d
+Dec 07 04:54:42.913034 yofc-firewall-cold-stress-r372-20261207 polkitd[87]: Loading rules from directory /run/polkit-1/rules.d
+Dec 07 04:54:42.913063 yofc-firewall-cold-stress-r372-20261207 polkitd[87]: Error opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 04:54:42.913099 yofc-firewall-cold-stress-r372-20261207 polkitd[87]: Loading rules from directory /usr/local/share/polkit-1/rules.d
+Dec 07 04:54:42.913122 yofc-firewall-cold-stress-r372-20261207 polkitd[87]: Error opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 04:54:42.913133 yofc-firewall-cold-stress-r372-20261207 polkitd[87]: Loading rules from directory /usr/share/polkit-1/rules.d
+Dec 07 04:54:42.913803 yofc-firewall-cold-stress-r372-20261207 polkitd[87]: Finished loading, compiling and executing 7 rules
+Dec 07 04:54:42.914347 yofc-firewall-cold-stress-r372-20261207 polkitd[87]: Acquired the name org.freedesktop.PolicyKit1 on the system bus
+Dec 07 04:54:43.141923 yofc-firewall-cold-stress-r372-20261207 firewall[86]: 0 0
+Dec 07 04:54:43.155323 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619283.1553] NetworkManager (version 1.52.1) is starting... (boot:0a772a86-c508-404d-8e6a-5f2abbf021ce)
+Dec 07 04:54:43.155465 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619283.1554] Read config: /etc/NetworkManager/NetworkManager.conf
+Dec 07 04:54:43.156441 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619283.1564] manager[0xaaab10419ae0]: monitoring kernel firmware directory '/lib/firmware'.
+Dec 07 04:54:43.156483 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619283.1564] monitoring ifupdown state file '/run/network/ifstate'.
+Dec 07 04:54:43.156727 yofc-firewall-cold-stress-r372-20261207 dbus-daemon[84]: [system] Activating via systemd: service name='org.freedesktop.hostname1' unit='dbus-org.freedesktop.hostname1.service' requested by ':1.3' (uid=0 pid=319 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 04:54:43.175604 yofc-firewall-cold-stress-r372-20261207 dbus-daemon[84]: [system] Successfully activated service 'org.freedesktop.hostname1'
+Dec 07 04:54:43.176089 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619283.1760] hostname: hostname: using hostnamed
+Dec 07 04:54:43.176095 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619283.1760] hostname: static hostname changed from (none) to "yofc-firewall-cold-stress-r372-20261207"
+Dec 07 04:54:43.176332 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619283.1763] dns-mgr: init: dns=default,systemd-resolved rc-manager=symlink (auto)
+Dec 07 04:54:43.177053 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619283.1770] Loaded device plugin: NMAtmManager (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-adsl.so)
+Dec 07 04:54:43.177759 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619283.1777] Loaded device plugin: NMBluezManager (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-bluetooth.so)
+Dec 07 04:54:43.178150 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619283.1781] Loaded device plugin: NMTeamFactory (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-team.so)
+Dec 07 04:54:43.178243 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619283.1782] Loaded device plugin: NMWifiFactory (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-wifi.so)
+Dec 07 04:54:43.178299 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619283.1782] Loaded device plugin: NMWwanFactory (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-wwan.so)
+Dec 07 04:54:43.178371 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619283.1783] manager: rfkill: Wi-Fi enabled by radio killswitch; enabled by state file
+Dec 07 04:54:43.178380 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619283.1783] manager: rfkill: WWAN enabled by radio killswitch; enabled by state file
+Dec 07 04:54:43.178387 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619283.1783] manager: Networking is enabled by state file
+Dec 07 04:54:43.178477 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619283.1784] settings: Loaded settings plugin: ifupdown ("/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-settings-plugin-ifupdown.so")
+Dec 07 04:54:43.178483 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619283.1784] settings: Loaded settings plugin: keyfile (internal)
+Dec 07 04:54:43.178487 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619283.1784] ifupdown: management mode: unmanaged
+Dec 07 04:54:43.178507 yofc-firewall-cold-stress-r372-20261207 dbus-daemon[84]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.3' (uid=0 pid=319 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 04:54:43.178497 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619283.1784] ifupdown: interfaces file /etc/network/interfaces doesn't exist
+Dec 07 04:54:43.178738 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619283.1787] dhcp: init: Using DHCP client 'internal'
+Dec 07 04:54:43.178831 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619283.1788] manager: (lo): new Loopback device (/org/freedesktop/NetworkManager/Devices/1)
+Dec 07 04:54:43.179294 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619283.1792] device (lo): state change: unmanaged -> unavailable (reason 'connection-assumed', managed-type: 'external')
+Dec 07 04:54:43.179436 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619283.1794] device (lo): state change: unavailable -> disconnected (reason 'connection-assumed', managed-type: 'external')
+Dec 07 04:54:43.179621 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619283.1796] device (lo): Activation: starting connection 'lo' (8c1e5a39-1752-465b-81be-ef20886f597c)
+Dec 07 04:54:43.179691 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619283.1796] failed to open /run/network/ifstate
+Dec 07 04:54:43.179924 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619283.1799] bus-manager: acquired D-Bus service "org.freedesktop.NetworkManager"
+Dec 07 04:54:43.180353 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619283.1803] device (lo): state change: disconnected -> prepare (reason 'none', managed-type: 'external')
+Dec 07 04:54:43.180460 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619283.1804] device (lo): state change: prepare -> config (reason 'none', managed-type: 'external')
+Dec 07 04:54:43.180529 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619283.1805] device (lo): state change: config -> ip-config (reason 'none', managed-type: 'external')
+Dec 07 04:54:43.180583 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619283.1805] device (lo): state change: ip-config -> ip-check (reason 'none', managed-type: 'external')
+Dec 07 04:54:43.181624 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619283.1816] modem-manager: oFono is not available
+Dec 07 04:54:43.189443 yofc-firewall-cold-stress-r372-20261207 dbus-daemon[84]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 07 04:54:43.190536 yofc-firewall-cold-stress-r372-20261207 named[329]: starting BIND 9.20.30-1~deb13u1-Debian (Stable Release) <id:>
+Dec 07 04:54:43.190681 yofc-firewall-cold-stress-r372-20261207 named[329]: running on Linux aarch64 7.2.12-orbstack-00394-gbecdd6130068 #1 SMP PREEMPT Thu Oct 22 22:17:17 UTC 2026 (Debian GNU/Linux 13 (trixie))
+Dec 07 04:54:43.190686 yofc-firewall-cold-stress-r372-20261207 named[329]: built with  '--build=aarch64-linux-gnu' '--prefix=/usr' '--includedir=${prefix}/include' '--mandir=${prefix}/share/man' '--infodir=${prefix}/share/info' '--sysconfdir=/etc' '--localstatedir=/var' '--disable-option-checking' '--disable-silent-rules' '--libdir=${prefix}/lib/aarch64-linux-gnu' '--runstatedir=/run' '--disable-maintainer-mode' '--disable-dependency-tracking' '--libdir=/usr/lib/aarch64-linux-gnu' '--sysconfdir=/etc/bind' '--with-python=python3' '--localstatedir=/' '--enable-threads' '--enable-largefile' '--with-libtool' '--enable-shared' '--disable-static' '--with-gost=no' '--with-openssl=/usr' '--with-gssapi=yes' '--with-libidn2' '--with-json-c' '--with-lmdb=/usr' '--with-gnu-ld' '--with-maxminddb' '--with-atf=no' '--enable-ipv6' '--enable-rrl' '--enable-filter-aaaa' '--disable-native-pkcs11' '--enable-dnstap' 'build_alias=aarch64-linux-gnu' 'CFLAGS=-g -O2 -Werror=implicit-function-declaration -ffile-prefix-map=/build/reproducible-path/bind9-9.20.30=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -mbranch-protection=standard -fno-strict-aliasing -fno-delete-null-pointer-checks -DNO_VERSION_DATE -DDIG_SIGCHASE' 'LDFLAGS=-Wl,-z,relro -Wl,-z,now' 'CPPFLAGS=-Wdate-time -D_FORTIFY_SOURCE=2'
+Dec 07 04:54:43.190687 yofc-firewall-cold-stress-r372-20261207 named[329]: running as: named -f -u bind
+Dec 07 04:54:43.190688 yofc-firewall-cold-stress-r372-20261207 named[329]: compiled by GCC 14.2.0
+Dec 07 04:54:43.190689 yofc-firewall-cold-stress-r372-20261207 named[329]: compiled with OpenSSL version: OpenSSL 3.5.7 9 Jun 2026
+Dec 07 04:54:43.190690 yofc-firewall-cold-stress-r372-20261207 named[329]: linked to OpenSSL version: OpenSSL 3.5.9 29 Sep 2026
+Dec 07 04:54:43.190691 yofc-firewall-cold-stress-r372-20261207 named[329]: compiled with libuv version: 1.50.0
+Dec 07 04:54:43.191047 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619283.1910] device (lo): state change: ip-check -> secondaries (reason 'none', managed-type: 'external')
+Dec 07 04:54:43.190694 yofc-firewall-cold-stress-r372-20261207 named[329]: linked to libuv version: 1.50.0
+Dec 07 04:54:43.190695 yofc-firewall-cold-stress-r372-20261207 named[329]: compiled with liburcu version: 0.15.2
+Dec 07 04:54:43.190696 yofc-firewall-cold-stress-r372-20261207 named[329]: compiled with jemalloc version: 5.3.0
+Dec 07 04:54:43.190697 yofc-firewall-cold-stress-r372-20261207 named[329]: compiled with libnghttp2 version: 1.64.0
+Dec 07 04:54:43.190700 yofc-firewall-cold-stress-r372-20261207 named[329]: linked to libnghttp2 version: 1.64.0
+Dec 07 04:54:43.190702 yofc-firewall-cold-stress-r372-20261207 named[329]: compiled with libxml2 version: 2.9.14
+Dec 07 04:54:43.191138 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619283.1911] device (lo): state change: secondaries -> activated (reason 'none', managed-type: 'external')
+Dec 07 04:54:43.190705 yofc-firewall-cold-stress-r372-20261207 named[329]: linked to libxml2 version: 20914
+Dec 07 04:54:43.190706 yofc-firewall-cold-stress-r372-20261207 named[329]: compiled with json-c version: 0.18
+Dec 07 04:54:43.190707 yofc-firewall-cold-stress-r372-20261207 named[329]: linked to json-c version: 0.18
+Dec 07 04:54:43.190708 yofc-firewall-cold-stress-r372-20261207 named[329]: compiled with zlib version: 1.3.1
+Dec 07 04:54:43.190712 yofc-firewall-cold-stress-r372-20261207 named[329]: linked to zlib version: 1.3.1
+Dec 07 04:54:43.190713 yofc-firewall-cold-stress-r372-20261207 named[329]: linked to maxminddb version: 1.12.2
+Dec 07 04:54:43.190714 yofc-firewall-cold-stress-r372-20261207 named[329]: compiled with protobuf-c version: 1.5.1
+Dec 07 04:54:43.190715 yofc-firewall-cold-stress-r372-20261207 named[329]: linked to protobuf-c version: 1.5.1
+Dec 07 04:54:43.190716 yofc-firewall-cold-stress-r372-20261207 named[329]: ----------------------------------------------------
+Dec 07 04:54:43.190717 yofc-firewall-cold-stress-r372-20261207 named[329]: BIND 9 is maintained by Internet Systems Consortium,
+Dec 07 04:54:43.190718 yofc-firewall-cold-stress-r372-20261207 named[329]: Inc. (ISC), a non-profit 501(c)(3) public-benefit
+Dec 07 04:54:43.190719 yofc-firewall-cold-stress-r372-20261207 named[329]: corporation.  Support and training for BIND 9 are
+Dec 07 04:54:43.190720 yofc-firewall-cold-stress-r372-20261207 named[329]: available at https://www.isc.org/support
+Dec 07 04:54:43.190721 yofc-firewall-cold-stress-r372-20261207 named[329]: ----------------------------------------------------
+Dec 07 04:54:43.190723 yofc-firewall-cold-stress-r372-20261207 named[329]: adjusted limit on open files from 1024 to 1048576
+Dec 07 04:54:43.190725 yofc-firewall-cold-stress-r372-20261207 named[329]: found 12 CPUs, using 12 worker threads
+Dec 07 04:54:43.191515 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619283.1915] device (lo): Activation: successful, device activated.
+Dec 07 04:54:43.191808 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619283.1917] manager: startup complete
+Dec 07 04:54:43.192434 yofc-firewall-cold-stress-r372-20261207 named[329]: DNSSEC algorithms: RSASHA1 NSEC3RSASHA1 RSASHA256 RSASHA512 ECDSAP256SHA256 ECDSAP384SHA384 ED25519 ED448
+Dec 07 04:54:43.192534 yofc-firewall-cold-stress-r372-20261207 named[329]: DS algorithms: SHA-1 SHA-256 SHA-384
+Dec 07 04:54:43.192562 yofc-firewall-cold-stress-r372-20261207 named[329]: HMAC algorithms: HMAC-MD5 HMAC-SHA1 HMAC-SHA224 HMAC-SHA256 HMAC-SHA384 HMAC-SHA512
+Dec 07 04:54:43.192588 yofc-firewall-cold-stress-r372-20261207 named[329]: TKEY mode 2 support (Diffie-Hellman): no
+Dec 07 04:54:43.192612 yofc-firewall-cold-stress-r372-20261207 named[329]: TKEY mode 3 support (GSS-API): yes
+Dec 07 04:54:43.205036 yofc-firewall-cold-stress-r372-20261207 named[329]: the initial working directory is '/'
+Dec 07 04:54:43.205043 yofc-firewall-cold-stress-r372-20261207 named[329]: loading configuration from '/etc/bind/named.conf'
+Dec 07 04:54:43.205297 yofc-firewall-cold-stress-r372-20261207 named[329]: the working directory is now '/var/cache/bind'
+Dec 07 04:54:43.205495 yofc-firewall-cold-stress-r372-20261207 named[329]: looking for GeoIP2 databases in '/usr/share/GeoIP'
+Dec 07 04:54:43.205693 yofc-firewall-cold-stress-r372-20261207 named[329]: using default UDP/IPv4 port range: [32768, 60999]
+Dec 07 04:54:43.205829 yofc-firewall-cold-stress-r372-20261207 named[329]: using default UDP/IPv6 port range: [32768, 60999]
+Dec 07 04:54:43.206461 yofc-firewall-cold-stress-r372-20261207 named[329]: listening on IPv4 interface lo, 127.0.0.1#53
+Dec 07 04:54:43.207528 yofc-firewall-cold-stress-r372-20261207 named[329]: IPv6 socket API is incomplete; explicitly binding to each IPv6 address separately
+Dec 07 04:54:43.207534 yofc-firewall-cold-stress-r372-20261207 named[329]: listening on IPv6 interface lo, ::1#53
+Dec 07 04:54:43.208666 yofc-firewall-cold-stress-r372-20261207 named[329]: Disabling periodic interface re-scans timer
+Dec 07 04:54:43.208751 yofc-firewall-cold-stress-r372-20261207 named[329]: generating session key for dynamic DNS
+Dec 07 04:54:43.209139 yofc-firewall-cold-stress-r372-20261207 named[329]: none:98: 'max-cache-size 90%' - setting to 8097MB (out of 8997MB)
+Dec 07 04:54:43.209366 yofc-firewall-cold-stress-r372-20261207 named[329]: using built-in root key for view _default
+Dec 07 04:54:43.209499 yofc-firewall-cold-stress-r372-20261207 named[329]: set up managed keys zone for view _default, file 'managed-keys.bind'
+Dec 07 04:54:43.209542 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 10.IN-ADDR.ARPA
+Dec 07 04:54:43.209588 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 16.172.IN-ADDR.ARPA
+Dec 07 04:54:43.209622 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 17.172.IN-ADDR.ARPA
+Dec 07 04:54:43.209653 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 18.172.IN-ADDR.ARPA
+Dec 07 04:54:43.209682 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 19.172.IN-ADDR.ARPA
+Dec 07 04:54:43.209710 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 20.172.IN-ADDR.ARPA
+Dec 07 04:54:43.209738 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 21.172.IN-ADDR.ARPA
+Dec 07 04:54:43.209768 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 22.172.IN-ADDR.ARPA
+Dec 07 04:54:43.209815 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 23.172.IN-ADDR.ARPA
+Dec 07 04:54:43.209849 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 24.172.IN-ADDR.ARPA
+Dec 07 04:54:43.209880 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 25.172.IN-ADDR.ARPA
+Dec 07 04:54:43.209926 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 26.172.IN-ADDR.ARPA
+Dec 07 04:54:43.209927 yofc-firewall-cold-stress-r372-20261207 sshd[381]: Server listening on 0.0.0.0 port 22.
+Dec 07 04:54:43.209955 yofc-firewall-cold-stress-r372-20261207 sshd[381]: Server listening on :: port 22.
+Dec 07 04:54:43.210198 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 27.172.IN-ADDR.ARPA
+Dec 07 04:54:43.210240 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 28.172.IN-ADDR.ARPA
+Dec 07 04:54:43.210275 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 29.172.IN-ADDR.ARPA
+Dec 07 04:54:43.210315 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 30.172.IN-ADDR.ARPA
+Dec 07 04:54:43.210344 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 31.172.IN-ADDR.ARPA
+Dec 07 04:54:43.210378 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 168.192.IN-ADDR.ARPA
+Dec 07 04:54:43.210406 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 64.100.IN-ADDR.ARPA
+Dec 07 04:54:43.210437 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 65.100.IN-ADDR.ARPA
+Dec 07 04:54:43.210468 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 66.100.IN-ADDR.ARPA
+Dec 07 04:54:43.210502 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 67.100.IN-ADDR.ARPA
+Dec 07 04:54:43.210527 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 68.100.IN-ADDR.ARPA
+Dec 07 04:54:43.210559 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 69.100.IN-ADDR.ARPA
+Dec 07 04:54:43.210590 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 70.100.IN-ADDR.ARPA
+Dec 07 04:54:43.210616 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 71.100.IN-ADDR.ARPA
+Dec 07 04:54:43.210670 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 72.100.IN-ADDR.ARPA
+Dec 07 04:54:43.210728 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 73.100.IN-ADDR.ARPA
+Dec 07 04:54:43.210792 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 74.100.IN-ADDR.ARPA
+Dec 07 04:54:43.210823 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 75.100.IN-ADDR.ARPA
+Dec 07 04:54:43.210852 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 76.100.IN-ADDR.ARPA
+Dec 07 04:54:43.210884 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 77.100.IN-ADDR.ARPA
+Dec 07 04:54:43.210930 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 78.100.IN-ADDR.ARPA
+Dec 07 04:54:43.210956 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 79.100.IN-ADDR.ARPA
+Dec 07 04:54:43.211010 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 80.100.IN-ADDR.ARPA
+Dec 07 04:54:43.211049 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 81.100.IN-ADDR.ARPA
+Dec 07 04:54:43.211082 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 82.100.IN-ADDR.ARPA
+Dec 07 04:54:43.211112 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 83.100.IN-ADDR.ARPA
+Dec 07 04:54:43.211162 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 84.100.IN-ADDR.ARPA
+Dec 07 04:54:43.211200 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 85.100.IN-ADDR.ARPA
+Dec 07 04:54:43.211230 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 86.100.IN-ADDR.ARPA
+Dec 07 04:54:43.211272 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 87.100.IN-ADDR.ARPA
+Dec 07 04:54:43.211308 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 88.100.IN-ADDR.ARPA
+Dec 07 04:54:43.211337 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 89.100.IN-ADDR.ARPA
+Dec 07 04:54:43.211366 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 90.100.IN-ADDR.ARPA
+Dec 07 04:54:43.211395 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 91.100.IN-ADDR.ARPA
+Dec 07 04:54:43.211421 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 92.100.IN-ADDR.ARPA
+Dec 07 04:54:43.211450 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 93.100.IN-ADDR.ARPA
+Dec 07 04:54:43.211477 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 94.100.IN-ADDR.ARPA
+Dec 07 04:54:43.211503 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 95.100.IN-ADDR.ARPA
+Dec 07 04:54:43.211530 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 96.100.IN-ADDR.ARPA
+Dec 07 04:54:43.211578 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 97.100.IN-ADDR.ARPA
+Dec 07 04:54:43.211615 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 98.100.IN-ADDR.ARPA
+Dec 07 04:54:43.211658 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 99.100.IN-ADDR.ARPA
+Dec 07 04:54:43.211688 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 100.100.IN-ADDR.ARPA
+Dec 07 04:54:43.211731 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 101.100.IN-ADDR.ARPA
+Dec 07 04:54:43.211776 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 102.100.IN-ADDR.ARPA
+Dec 07 04:54:43.211811 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 103.100.IN-ADDR.ARPA
+Dec 07 04:54:43.211918 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 104.100.IN-ADDR.ARPA
+Dec 07 04:54:43.211957 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 105.100.IN-ADDR.ARPA
+Dec 07 04:54:43.212001 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 106.100.IN-ADDR.ARPA
+Dec 07 04:54:43.212043 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 107.100.IN-ADDR.ARPA
+Dec 07 04:54:43.212076 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 108.100.IN-ADDR.ARPA
+Dec 07 04:54:43.212106 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 109.100.IN-ADDR.ARPA
+Dec 07 04:54:43.212153 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 110.100.IN-ADDR.ARPA
+Dec 07 04:54:43.212187 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 111.100.IN-ADDR.ARPA
+Dec 07 04:54:43.212229 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 112.100.IN-ADDR.ARPA
+Dec 07 04:54:43.212257 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 113.100.IN-ADDR.ARPA
+Dec 07 04:54:43.212302 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 114.100.IN-ADDR.ARPA
+Dec 07 04:54:43.212361 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 115.100.IN-ADDR.ARPA
+Dec 07 04:54:43.212463 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 116.100.IN-ADDR.ARPA
+Dec 07 04:54:43.212506 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 117.100.IN-ADDR.ARPA
+Dec 07 04:54:43.212534 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 118.100.IN-ADDR.ARPA
+Dec 07 04:54:43.212593 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 119.100.IN-ADDR.ARPA
+Dec 07 04:54:43.212686 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 120.100.IN-ADDR.ARPA
+Dec 07 04:54:43.212781 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 121.100.IN-ADDR.ARPA
+Dec 07 04:54:43.212810 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 122.100.IN-ADDR.ARPA
+Dec 07 04:54:43.212831 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 123.100.IN-ADDR.ARPA
+Dec 07 04:54:43.212844 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 124.100.IN-ADDR.ARPA
+Dec 07 04:54:43.212860 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 125.100.IN-ADDR.ARPA
+Dec 07 04:54:43.212876 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 126.100.IN-ADDR.ARPA
+Dec 07 04:54:43.212903 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 127.100.IN-ADDR.ARPA
+Dec 07 04:54:43.212923 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 0.IN-ADDR.ARPA
+Dec 07 04:54:43.212936 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 127.IN-ADDR.ARPA
+Dec 07 04:54:43.212953 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 254.169.IN-ADDR.ARPA
+Dec 07 04:54:43.212968 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 2.0.192.IN-ADDR.ARPA
+Dec 07 04:54:43.212984 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 100.51.198.IN-ADDR.ARPA
+Dec 07 04:54:43.212995 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 113.0.203.IN-ADDR.ARPA
+Dec 07 04:54:43.213010 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 255.255.255.255.IN-ADDR.ARPA
+Dec 07 04:54:43.213026 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.IP6.ARPA
+Dec 07 04:54:43.213044 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.IP6.ARPA
+Dec 07 04:54:43.213057 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: D.F.IP6.ARPA
+Dec 07 04:54:43.213076 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 8.E.F.IP6.ARPA
+Dec 07 04:54:43.213093 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 9.E.F.IP6.ARPA
+Dec 07 04:54:43.213106 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: A.E.F.IP6.ARPA
+Dec 07 04:54:43.213119 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: B.E.F.IP6.ARPA
+Dec 07 04:54:43.213143 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 8.B.D.0.1.0.0.2.IP6.ARPA
+Dec 07 04:54:43.213161 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: EMPTY.AS112.ARPA
+Dec 07 04:54:43.213174 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: HOME.ARPA
+Dec 07 04:54:43.213189 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: RESOLVER.ARPA
+Dec 07 04:54:43.213540 yofc-firewall-cold-stress-r372-20261207 named[329]: configuring command channel from '/etc/bind/rndc.key'
+Dec 07 04:54:43.213632 yofc-firewall-cold-stress-r372-20261207 named[329]: command channel listening on 127.0.0.1#953
+Dec 07 04:54:43.213651 yofc-firewall-cold-stress-r372-20261207 named[329]: configuring command channel from '/etc/bind/rndc.key'
+Dec 07 04:54:43.213698 yofc-firewall-cold-stress-r372-20261207 named[329]: command channel listening on ::1#953
+Dec 07 04:54:43.214200 yofc-firewall-cold-stress-r372-20261207 named[329]: managed-keys-zone: loaded serial 3
+Dec 07 04:54:43.215942 yofc-firewall-cold-stress-r372-20261207 named[329]: all zones loaded
+Dec 07 04:54:43.216057 yofc-firewall-cold-stress-r372-20261207 named[329]: FIPS mode is disabled
+Dec 07 04:54:43.216065 yofc-firewall-cold-stress-r372-20261207 named[329]: running
+Dec 07 04:54:43.216368 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 2001:500:12::d0d#53
+Dec 07 04:54:43.216532 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 2801:1b8:10::b#53
+Dec 07 04:54:43.216708 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 2001:7fe::53#53
+Dec 07 04:54:43.216737 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 2001:7fe::53#53
+Dec 07 04:54:43.216799 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 2801:1b8:10::b#53
+Dec 07 04:54:43.216830 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 2001:dc3::35#53
+Dec 07 04:54:43.216840 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 2001:dc3::35#53
+Dec 07 04:54:43.216857 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 2001:500:a8::e#53
+Dec 07 04:54:43.216876 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 2001:500:a8::e#53
+Dec 07 04:54:43.216902 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 2001:500:2d::d#53
+Dec 07 04:54:43.216918 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 2001:500:2d::d#53
+Dec 07 04:54:43.216927 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 2001:500:2f::f#53
+Dec 07 04:54:43.216935 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 2001:500:2f::f#53
+Dec 07 04:54:43.216943 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 2001:500:1::53#53
+Dec 07 04:54:43.216950 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 2001:500:1::53#53
+Dec 07 04:54:43.216959 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 2001:503:ba3e::2:30#53
+Dec 07 04:54:43.216983 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 2001:503:ba3e::2:30#53
+Dec 07 04:54:43.217003 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 2001:500:9f::42#53
+Dec 07 04:54:43.217019 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 2001:500:9f::42#53
+Dec 07 04:54:43.217028 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 2001:7fd::1#53
+Dec 07 04:54:43.217037 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 2001:503:c27::2:30#53
+Dec 07 04:54:43.217044 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 2001:503:c27::2:30#53
+Dec 07 04:54:43.217051 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 2001:7fd::1#53
+Dec 07 04:54:43.217058 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 2001:500:2::c#53
+Dec 07 04:54:43.217071 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 2001:500:2::c#53
+Dec 07 04:54:43.217080 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 170.247.170.2#53
+Dec 07 04:54:43.217087 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 170.247.170.2#53
+Dec 07 04:54:43.217094 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 199.7.91.13#53
+Dec 07 04:54:43.217100 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 199.7.91.13#53
+Dec 07 04:54:43.217116 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 198.41.0.4#53
+Dec 07 04:54:43.217135 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 198.41.0.4#53
+Dec 07 04:54:43.217144 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 192.36.148.17#53
+Dec 07 04:54:43.217164 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 192.36.148.17#53
+Dec 07 04:54:43.217173 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 192.112.36.4#53
+Dec 07 04:54:43.217188 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 192.58.128.30#53
+Dec 07 04:54:43.217195 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 192.58.128.30#53
+Dec 07 04:54:43.217203 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 192.112.36.4#53
+Dec 07 04:54:43.217210 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 192.5.5.241#53
+Dec 07 04:54:43.217216 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 192.5.5.241#53
+Dec 07 04:54:43.217230 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 199.7.83.42#53
+Dec 07 04:54:43.217237 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 199.7.83.42#53
+Dec 07 04:54:43.217244 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 202.12.27.33#53
+Dec 07 04:54:43.217251 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 202.12.27.33#53
+Dec 07 04:54:43.217258 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 192.203.230.10#53
+Dec 07 04:54:43.217266 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 192.203.230.10#53
+Dec 07 04:54:43.217272 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 193.0.14.129#53
+Dec 07 04:54:43.217279 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 193.0.14.129#53
+Dec 07 04:54:43.217285 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 192.33.4.12#53
+Dec 07 04:54:43.217292 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 192.33.4.12#53
+Dec 07 04:54:43.217299 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 198.97.190.53#53
+Dec 07 04:54:43.217357 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 198.97.190.53#53
+Dec 07 04:54:43.217371 yofc-firewall-cold-stress-r372-20261207 named[329]: managed-keys-zone: Unable to fetch DNSKEY set '.': failure
+Dec 07 04:54:43.219748 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 2001:500:12::d0d#53
+Dec 07 04:54:43.219847 yofc-firewall-cold-stress-r372-20261207 named[329]: resolver priming query complete: failure
+Dec 07 04:54:43.220726 yofc-firewall-cold-stress-r372-20261207 systemd-helper[409]: dnsmasq: failed to create listening socket for port 53: Address already in use
+Dec 07 04:54:43.220470 yofc-firewall-cold-stress-r372-20261207 dnsmasq[409]: failed to create listening socket for port 53: Address already in use
+Dec 07 04:54:43.220471 yofc-firewall-cold-stress-r372-20261207 dnsmasq[409]: FAILED to start up
+Dec 07 04:54:43.478564 yofc-firewall-cold-stress-r372-20261207 python3[430]: Kura su PAM policy check-installed accepted.
+Dec 07 04:54:44.027719 yofc-firewall-cold-stress-r372-20261207 sh[508]: [gen_config_ini] duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+Dec 07 04:54:44.313706 yofc-firewall-cold-stress-r372-20261207 yofc-management-agent[833]: 2026-12-07T04:54:44.313647Z  INFO yofc_management_agent: agent local control ready socket=/run/kura-management-agent-runtime/control.sock
+Dec 07 04:54:58.614013 yofc-firewall-cold-stress-r372-20261207 named[329]: received control channel command 'stop'
+Dec 07 04:55:01.868441 yofc-firewall-cold-stress-r372-20261207 CRON[1433]: pam_env(cron:session): Unable to open env file: /etc/default/locale
+Dec 07 04:55:01.868576 yofc-firewall-cold-stress-r372-20261207 CRON[1433]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+Dec 07 04:55:01.869180 yofc-firewall-cold-stress-r372-20261207 CRON[1435]: (root) CMD (/usr/sbin/logrotate --state /var/log/logrotate-kura.status /etc/logrotate-kura.conf)
+Dec 07 04:55:01.876007 yofc-firewall-cold-stress-r372-20261207 CRON[1433]: pam_unix(cron:session): session closed for user root
+Dec 07 04:55:11.591248 yofc-firewall-cold-stress-r372-20261207 systemd-logind[91]: The system will power off now!
+Dec 07 04:55:11.592023 yofc-firewall-cold-stress-r372-20261207 systemd-logind[91]: System is powering down.
+Dec 07 04:55:11.597772 yofc-firewall-cold-stress-r372-20261207 sshd[381]: Received signal 15; terminating.
+Dec 07 04:55:13.533858 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619313.5338] caught SIGTERM, shutting down normally.
+Dec 07 04:55:13.546358 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619313.5463] exiting (success)
+Dec 07 04:55:13.565178 yofc-firewall-cold-stress-r372-20261207 systemd-journald[38]: Journal stopped
+Dec 07 04:55:13.897137 yofc-firewall-cold-stress-r372-20261207 systemd-journald[38]: Journal started
+Dec 07 04:55:13.897158 yofc-firewall-cold-stress-r372-20261207 systemd-journald[38]: Runtime Journal (/run/log/journal/ba5fcb9a336e6a7de00250aefe731499) is 8M, max 449.8M, 441.8M free.
+Dec 07 04:55:13.901403 yofc-firewall-cold-stress-r372-20261207 systemd-journald[38]: Time spent on flushing to /var/log/journal/ba5fcb9a336e6a7de00250aefe731499 is 518us for 2 entries.
+Dec 07 04:55:13.901403 yofc-firewall-cold-stress-r372-20261207 systemd-journald[38]: System Journal (/var/log/journal/ba5fcb9a336e6a7de00250aefe731499) is 8M, max 4G, 3.9G free.
+Dec 07 04:55:13.912748 yofc-firewall-cold-stress-r372-20261207 systemd-tmpfiles[56]: /usr/lib/tmpfiles.d/legacy.conf:14: Duplicate line for path "/run/lock", ignoring.
+Dec 07 04:55:13.934786 yofc-firewall-cold-stress-r372-20261207 cron[83]: (CRON) INFO (pidfile fd = 3)
+Dec 07 04:55:13.935182 yofc-firewall-cold-stress-r372-20261207 cron[83]: (CRON) INFO (Running @reboot jobs)
+Dec 07 04:55:13.947595 yofc-firewall-cold-stress-r372-20261207 setserial[89]: Loading the saved-state of the serial devices...
+Dec 07 04:55:13.958595 yofc-firewall-cold-stress-r372-20261207 polkitd[87]: Started polkitd version 126
+Dec 07 04:55:13.959845 yofc-firewall-cold-stress-r372-20261207 polkitd[87]: Loading rules from directory /etc/polkit-1/rules.d
+Dec 07 04:55:13.959866 yofc-firewall-cold-stress-r372-20261207 polkitd[87]: Loading rules from directory /run/polkit-1/rules.d
+Dec 07 04:55:13.959876 yofc-firewall-cold-stress-r372-20261207 polkitd[87]: Error opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 04:55:13.959891 yofc-firewall-cold-stress-r372-20261207 polkitd[87]: Loading rules from directory /usr/local/share/polkit-1/rules.d
+Dec 07 04:55:13.959896 yofc-firewall-cold-stress-r372-20261207 polkitd[87]: Error opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 04:55:13.959906 yofc-firewall-cold-stress-r372-20261207 polkitd[87]: Loading rules from directory /usr/share/polkit-1/rules.d
+Dec 07 04:55:13.960611 yofc-firewall-cold-stress-r372-20261207 polkitd[87]: Finished loading, compiling and executing 7 rules
+Dec 07 04:55:13.960852 yofc-firewall-cold-stress-r372-20261207 polkitd[87]: Acquired the name org.freedesktop.PolicyKit1 on the system bus
+Dec 07 04:55:13.995658 yofc-firewall-cold-stress-r372-20261207 systemd-logind[93]: New seat seat0.
+Dec 07 04:55:14.229432 yofc-firewall-cold-stress-r372-20261207 firewall[86]: 0 0
+Dec 07 04:55:14.243966 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619314.2439] NetworkManager (version 1.52.1) is starting... (boot:0a772a86-c508-404d-8e6a-5f2abbf021ce)
+Dec 07 04:55:14.243972 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619314.2439] Read config: /etc/NetworkManager/NetworkManager.conf
+Dec 07 04:55:14.244866 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619314.2448] manager[0xaaab00662ae0]: monitoring kernel firmware directory '/lib/firmware'.
+Dec 07 04:55:14.244924 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619314.2449] monitoring ifupdown state file '/run/network/ifstate'.
+Dec 07 04:55:14.245210 yofc-firewall-cold-stress-r372-20261207 dbus-daemon[84]: [system] Activating via systemd: service name='org.freedesktop.hostname1' unit='dbus-org.freedesktop.hostname1.service' requested by ':1.3' (uid=0 pid=319 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 04:55:14.263347 yofc-firewall-cold-stress-r372-20261207 dbus-daemon[84]: [system] Successfully activated service 'org.freedesktop.hostname1'
+Dec 07 04:55:14.263818 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619314.2638] hostname: hostname: using hostnamed
+Dec 07 04:55:14.263823 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619314.2638] hostname: static hostname changed from (none) to "yofc-firewall-cold-stress-r372-20261207"
+Dec 07 04:55:14.263929 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619314.2639] dns-mgr: init: dns=default,systemd-resolved rc-manager=symlink (auto)
+Dec 07 04:55:14.264596 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619314.2645] Loaded device plugin: NMAtmManager (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-adsl.so)
+Dec 07 04:55:14.265530 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619314.2655] Loaded device plugin: NMBluezManager (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-bluetooth.so)
+Dec 07 04:55:14.265961 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619314.2659] Loaded device plugin: NMTeamFactory (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-team.so)
+Dec 07 04:55:14.266164 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619314.2661] Loaded device plugin: NMWifiFactory (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-wifi.so)
+Dec 07 04:55:14.266263 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619314.2662] Loaded device plugin: NMWwanFactory (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-wwan.so)
+Dec 07 04:55:14.266346 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619314.2663] manager: rfkill: Wi-Fi enabled by radio killswitch; enabled by state file
+Dec 07 04:55:14.266449 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619314.2664] manager: rfkill: WWAN enabled by radio killswitch; enabled by state file
+Dec 07 04:55:14.266490 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619314.2664] manager: Networking is enabled by state file
+Dec 07 04:55:14.266640 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619314.2666] settings: Loaded settings plugin: ifupdown ("/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-settings-plugin-ifupdown.so")
+Dec 07 04:55:14.266690 yofc-firewall-cold-stress-r372-20261207 dbus-daemon[84]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.3' (uid=0 pid=319 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 04:55:14.266715 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619314.2667] settings: Loaded settings plugin: keyfile (internal)
+Dec 07 04:55:14.266720 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619314.2667] ifupdown: management mode: unmanaged
+Dec 07 04:55:14.266731 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619314.2667] ifupdown: interfaces file /etc/network/interfaces doesn't exist
+Dec 07 04:55:14.267112 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619314.2671] dhcp: init: Using DHCP client 'internal'
+Dec 07 04:55:14.267208 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619314.2672] manager: (lo): new Loopback device (/org/freedesktop/NetworkManager/Devices/1)
+Dec 07 04:55:14.267750 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619314.2677] device (lo): state change: unmanaged -> unavailable (reason 'connection-assumed', managed-type: 'external')
+Dec 07 04:55:14.267940 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619314.2679] device (lo): state change: unavailable -> disconnected (reason 'connection-assumed', managed-type: 'external')
+Dec 07 04:55:14.268137 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619314.2681] device (lo): Activation: starting connection 'lo' (fbca5e4e-50c3-4e11-ada7-e40169aeef8c)
+Dec 07 04:55:14.268211 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619314.2682] failed to open /run/network/ifstate
+Dec 07 04:55:14.268444 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619314.2684] bus-manager: acquired D-Bus service "org.freedesktop.NetworkManager"
+Dec 07 04:55:14.268725 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619314.2687] device (lo): state change: disconnected -> prepare (reason 'none', managed-type: 'external')
+Dec 07 04:55:14.268919 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619314.2689] device (lo): state change: prepare -> config (reason 'none', managed-type: 'external')
+Dec 07 04:55:14.268971 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619314.2689] device (lo): state change: config -> ip-config (reason 'none', managed-type: 'external')
+Dec 07 04:55:14.269004 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619314.2690] device (lo): state change: ip-config -> ip-check (reason 'none', managed-type: 'external')
+Dec 07 04:55:14.270104 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619314.2700] modem-manager: oFono is not available
+Dec 07 04:55:14.275913 yofc-firewall-cold-stress-r372-20261207 dbus-daemon[84]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 07 04:55:14.280662 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619314.2806] device (lo): state change: ip-check -> secondaries (reason 'none', managed-type: 'external')
+Dec 07 04:55:14.280744 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619314.2807] device (lo): state change: secondaries -> activated (reason 'none', managed-type: 'external')
+Dec 07 04:55:14.280957 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619314.2809] device (lo): Activation: successful, device activated.
+Dec 07 04:55:14.281195 yofc-firewall-cold-stress-r372-20261207 NetworkManager[319]: <info>  [1796619314.2811] manager: startup complete
+Dec 07 04:55:14.282420 yofc-firewall-cold-stress-r372-20261207 named[329]: starting BIND 9.20.30-1~deb13u1-Debian (Stable Release) <id:>
+Dec 07 04:55:14.282433 yofc-firewall-cold-stress-r372-20261207 named[329]: running on Linux aarch64 7.2.12-orbstack-00394-gbecdd6130068 #1 SMP PREEMPT Thu Oct 22 22:17:17 UTC 2026 (Debian GNU/Linux 13 (trixie))
+Dec 07 04:55:14.282437 yofc-firewall-cold-stress-r372-20261207 named[329]: built with  '--build=aarch64-linux-gnu' '--prefix=/usr' '--includedir=${prefix}/include' '--mandir=${prefix}/share/man' '--infodir=${prefix}/share/info' '--sysconfdir=/etc' '--localstatedir=/var' '--disable-option-checking' '--disable-silent-rules' '--libdir=${prefix}/lib/aarch64-linux-gnu' '--runstatedir=/run' '--disable-maintainer-mode' '--disable-dependency-tracking' '--libdir=/usr/lib/aarch64-linux-gnu' '--sysconfdir=/etc/bind' '--with-python=python3' '--localstatedir=/' '--enable-threads' '--enable-largefile' '--with-libtool' '--enable-shared' '--disable-static' '--with-gost=no' '--with-openssl=/usr' '--with-gssapi=yes' '--with-libidn2' '--with-json-c' '--with-lmdb=/usr' '--with-gnu-ld' '--with-maxminddb' '--with-atf=no' '--enable-ipv6' '--enable-rrl' '--enable-filter-aaaa' '--disable-native-pkcs11' '--enable-dnstap' 'build_alias=aarch64-linux-gnu' 'CFLAGS=-g -O2 -Werror=implicit-function-declaration -ffile-prefix-map=/build/reproducible-path/bind9-9.20.30=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -mbranch-protection=standard -fno-strict-aliasing -fno-delete-null-pointer-checks -DNO_VERSION_DATE -DDIG_SIGCHASE' 'LDFLAGS=-Wl,-z,relro -Wl,-z,now' 'CPPFLAGS=-Wdate-time -D_FORTIFY_SOURCE=2'
+Dec 07 04:55:14.282439 yofc-firewall-cold-stress-r372-20261207 named[329]: running as: named -f -u bind
+Dec 07 04:55:14.282439 yofc-firewall-cold-stress-r372-20261207 named[329]: compiled by GCC 14.2.0
+Dec 07 04:55:14.282440 yofc-firewall-cold-stress-r372-20261207 named[329]: compiled with OpenSSL version: OpenSSL 3.5.7 9 Jun 2026
+Dec 07 04:55:14.282442 yofc-firewall-cold-stress-r372-20261207 named[329]: linked to OpenSSL version: OpenSSL 3.5.9 29 Sep 2026
+Dec 07 04:55:14.282443 yofc-firewall-cold-stress-r372-20261207 named[329]: compiled with libuv version: 1.50.0
+Dec 07 04:55:14.282448 yofc-firewall-cold-stress-r372-20261207 named[329]: linked to libuv version: 1.50.0
+Dec 07 04:55:14.282449 yofc-firewall-cold-stress-r372-20261207 named[329]: compiled with liburcu version: 0.15.2
+Dec 07 04:55:14.282450 yofc-firewall-cold-stress-r372-20261207 named[329]: compiled with jemalloc version: 5.3.0
+Dec 07 04:55:14.282450 yofc-firewall-cold-stress-r372-20261207 named[329]: compiled with libnghttp2 version: 1.64.0
+Dec 07 04:55:14.282453 yofc-firewall-cold-stress-r372-20261207 named[329]: linked to libnghttp2 version: 1.64.0
+Dec 07 04:55:14.282455 yofc-firewall-cold-stress-r372-20261207 named[329]: compiled with libxml2 version: 2.9.14
+Dec 07 04:55:14.282458 yofc-firewall-cold-stress-r372-20261207 named[329]: linked to libxml2 version: 20914
+Dec 07 04:55:14.282458 yofc-firewall-cold-stress-r372-20261207 named[329]: compiled with json-c version: 0.18
+Dec 07 04:55:14.282460 yofc-firewall-cold-stress-r372-20261207 named[329]: linked to json-c version: 0.18
+Dec 07 04:55:14.282461 yofc-firewall-cold-stress-r372-20261207 named[329]: compiled with zlib version: 1.3.1
+Dec 07 04:55:14.282464 yofc-firewall-cold-stress-r372-20261207 named[329]: linked to zlib version: 1.3.1
+Dec 07 04:55:14.282466 yofc-firewall-cold-stress-r372-20261207 named[329]: linked to maxminddb version: 1.12.2
+Dec 07 04:55:14.282466 yofc-firewall-cold-stress-r372-20261207 named[329]: compiled with protobuf-c version: 1.5.1
+Dec 07 04:55:14.282468 yofc-firewall-cold-stress-r372-20261207 named[329]: linked to protobuf-c version: 1.5.1
+Dec 07 04:55:14.282469 yofc-firewall-cold-stress-r372-20261207 named[329]: ----------------------------------------------------
+Dec 07 04:55:14.282470 yofc-firewall-cold-stress-r372-20261207 named[329]: BIND 9 is maintained by Internet Systems Consortium,
+Dec 07 04:55:14.282470 yofc-firewall-cold-stress-r372-20261207 named[329]: Inc. (ISC), a non-profit 501(c)(3) public-benefit
+Dec 07 04:55:14.282471 yofc-firewall-cold-stress-r372-20261207 named[329]: corporation.  Support and training for BIND 9 are
+Dec 07 04:55:14.282472 yofc-firewall-cold-stress-r372-20261207 named[329]: available at https://www.isc.org/support
+Dec 07 04:55:14.282473 yofc-firewall-cold-stress-r372-20261207 named[329]: ----------------------------------------------------
+Dec 07 04:55:14.282475 yofc-firewall-cold-stress-r372-20261207 named[329]: adjusted limit on open files from 1024 to 1048576
+Dec 07 04:55:14.282476 yofc-firewall-cold-stress-r372-20261207 named[329]: found 12 CPUs, using 12 worker threads
+Dec 07 04:55:14.295613 yofc-firewall-cold-stress-r372-20261207 named[329]: DNSSEC algorithms: RSASHA1 NSEC3RSASHA1 RSASHA256 RSASHA512 ECDSAP256SHA256 ECDSAP384SHA384 ED25519 ED448
+Dec 07 04:55:14.295716 yofc-firewall-cold-stress-r372-20261207 named[329]: DS algorithms: SHA-1 SHA-256 SHA-384
+Dec 07 04:55:14.295738 yofc-firewall-cold-stress-r372-20261207 named[329]: HMAC algorithms: HMAC-MD5 HMAC-SHA1 HMAC-SHA224 HMAC-SHA256 HMAC-SHA384 HMAC-SHA512
+Dec 07 04:55:14.295753 yofc-firewall-cold-stress-r372-20261207 named[329]: TKEY mode 2 support (Diffie-Hellman): no
+Dec 07 04:55:14.295765 yofc-firewall-cold-stress-r372-20261207 named[329]: TKEY mode 3 support (GSS-API): yes
+Dec 07 04:55:14.300748 yofc-firewall-cold-stress-r372-20261207 named[329]: the initial working directory is '/'
+Dec 07 04:55:14.300756 yofc-firewall-cold-stress-r372-20261207 named[329]: loading configuration from '/etc/bind/named.conf'
+Dec 07 04:55:14.300805 yofc-firewall-cold-stress-r372-20261207 named[329]: the working directory is now '/var/cache/bind'
+Dec 07 04:55:14.300856 yofc-firewall-cold-stress-r372-20261207 named[329]: looking for GeoIP2 databases in '/usr/share/GeoIP'
+Dec 07 04:55:14.300948 yofc-firewall-cold-stress-r372-20261207 named[329]: using default UDP/IPv4 port range: [32768, 60999]
+Dec 07 04:55:14.301007 yofc-firewall-cold-stress-r372-20261207 named[329]: using default UDP/IPv6 port range: [32768, 60999]
+Dec 07 04:55:14.301264 yofc-firewall-cold-stress-r372-20261207 named[329]: listening on IPv4 interface lo, 127.0.0.1#53
+Dec 07 04:55:14.301947 yofc-firewall-cold-stress-r372-20261207 named[329]: IPv6 socket API is incomplete; explicitly binding to each IPv6 address separately
+Dec 07 04:55:14.301957 yofc-firewall-cold-stress-r372-20261207 named[329]: listening on IPv6 interface lo, ::1#53
+Dec 07 04:55:14.302972 yofc-firewall-cold-stress-r372-20261207 named[329]: Disabling periodic interface re-scans timer
+Dec 07 04:55:14.303136 yofc-firewall-cold-stress-r372-20261207 named[329]: generating session key for dynamic DNS
+Dec 07 04:55:14.303383 yofc-firewall-cold-stress-r372-20261207 sshd[359]: Server listening on 0.0.0.0 port 22.
+Dec 07 04:55:14.303400 yofc-firewall-cold-stress-r372-20261207 sshd[359]: Server listening on :: port 22.
+Dec 07 04:55:14.303506 yofc-firewall-cold-stress-r372-20261207 named[329]: none:98: 'max-cache-size 90%' - setting to 8097MB (out of 8997MB)
+Dec 07 04:55:14.304082 yofc-firewall-cold-stress-r372-20261207 named[329]: using built-in root key for view _default
+Dec 07 04:55:14.304148 yofc-firewall-cold-stress-r372-20261207 named[329]: set up managed keys zone for view _default, file 'managed-keys.bind'
+Dec 07 04:55:14.304174 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 10.IN-ADDR.ARPA
+Dec 07 04:55:14.304193 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 16.172.IN-ADDR.ARPA
+Dec 07 04:55:14.304209 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 17.172.IN-ADDR.ARPA
+Dec 07 04:55:14.304224 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 18.172.IN-ADDR.ARPA
+Dec 07 04:55:14.304241 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 19.172.IN-ADDR.ARPA
+Dec 07 04:55:14.304255 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 20.172.IN-ADDR.ARPA
+Dec 07 04:55:14.304270 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 21.172.IN-ADDR.ARPA
+Dec 07 04:55:14.304286 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 22.172.IN-ADDR.ARPA
+Dec 07 04:55:14.304300 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 23.172.IN-ADDR.ARPA
+Dec 07 04:55:14.304313 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 24.172.IN-ADDR.ARPA
+Dec 07 04:55:14.304327 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 25.172.IN-ADDR.ARPA
+Dec 07 04:55:14.304338 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 26.172.IN-ADDR.ARPA
+Dec 07 04:55:14.304352 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 27.172.IN-ADDR.ARPA
+Dec 07 04:55:14.304370 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 28.172.IN-ADDR.ARPA
+Dec 07 04:55:14.304384 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 29.172.IN-ADDR.ARPA
+Dec 07 04:55:14.304399 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 30.172.IN-ADDR.ARPA
+Dec 07 04:55:14.304412 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 31.172.IN-ADDR.ARPA
+Dec 07 04:55:14.304426 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 168.192.IN-ADDR.ARPA
+Dec 07 04:55:14.304440 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 64.100.IN-ADDR.ARPA
+Dec 07 04:55:14.304453 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 65.100.IN-ADDR.ARPA
+Dec 07 04:55:14.304467 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 66.100.IN-ADDR.ARPA
+Dec 07 04:55:14.304480 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 67.100.IN-ADDR.ARPA
+Dec 07 04:55:14.304493 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 68.100.IN-ADDR.ARPA
+Dec 07 04:55:14.304506 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 69.100.IN-ADDR.ARPA
+Dec 07 04:55:14.304519 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 70.100.IN-ADDR.ARPA
+Dec 07 04:55:14.304532 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 71.100.IN-ADDR.ARPA
+Dec 07 04:55:14.304545 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 72.100.IN-ADDR.ARPA
+Dec 07 04:55:14.304559 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 73.100.IN-ADDR.ARPA
+Dec 07 04:55:14.304577 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 74.100.IN-ADDR.ARPA
+Dec 07 04:55:14.304589 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 75.100.IN-ADDR.ARPA
+Dec 07 04:55:14.304602 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 76.100.IN-ADDR.ARPA
+Dec 07 04:55:14.304617 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 77.100.IN-ADDR.ARPA
+Dec 07 04:55:14.304678 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 78.100.IN-ADDR.ARPA
+Dec 07 04:55:14.304694 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 79.100.IN-ADDR.ARPA
+Dec 07 04:55:14.304707 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 80.100.IN-ADDR.ARPA
+Dec 07 04:55:14.304719 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 81.100.IN-ADDR.ARPA
+Dec 07 04:55:14.304733 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 82.100.IN-ADDR.ARPA
+Dec 07 04:55:14.304745 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 83.100.IN-ADDR.ARPA
+Dec 07 04:55:14.304756 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 84.100.IN-ADDR.ARPA
+Dec 07 04:55:14.304769 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 85.100.IN-ADDR.ARPA
+Dec 07 04:55:14.304782 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 86.100.IN-ADDR.ARPA
+Dec 07 04:55:14.304797 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 87.100.IN-ADDR.ARPA
+Dec 07 04:55:14.304811 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 88.100.IN-ADDR.ARPA
+Dec 07 04:55:14.304824 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 89.100.IN-ADDR.ARPA
+Dec 07 04:55:14.304837 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 90.100.IN-ADDR.ARPA
+Dec 07 04:55:14.304848 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 91.100.IN-ADDR.ARPA
+Dec 07 04:55:14.304861 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 92.100.IN-ADDR.ARPA
+Dec 07 04:55:14.304874 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 93.100.IN-ADDR.ARPA
+Dec 07 04:55:14.304893 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 94.100.IN-ADDR.ARPA
+Dec 07 04:55:14.304905 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 95.100.IN-ADDR.ARPA
+Dec 07 04:55:14.304918 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 96.100.IN-ADDR.ARPA
+Dec 07 04:55:14.304930 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 97.100.IN-ADDR.ARPA
+Dec 07 04:55:14.304943 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 98.100.IN-ADDR.ARPA
+Dec 07 04:55:14.304956 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 99.100.IN-ADDR.ARPA
+Dec 07 04:55:14.304970 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 100.100.IN-ADDR.ARPA
+Dec 07 04:55:14.304983 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 101.100.IN-ADDR.ARPA
+Dec 07 04:55:14.305004 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 102.100.IN-ADDR.ARPA
+Dec 07 04:55:14.305017 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 103.100.IN-ADDR.ARPA
+Dec 07 04:55:14.305028 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 104.100.IN-ADDR.ARPA
+Dec 07 04:55:14.305042 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 105.100.IN-ADDR.ARPA
+Dec 07 04:55:14.305064 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 106.100.IN-ADDR.ARPA
+Dec 07 04:55:14.305085 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 107.100.IN-ADDR.ARPA
+Dec 07 04:55:14.305099 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 108.100.IN-ADDR.ARPA
+Dec 07 04:55:14.305112 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 109.100.IN-ADDR.ARPA
+Dec 07 04:55:14.305126 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 110.100.IN-ADDR.ARPA
+Dec 07 04:55:14.305138 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 111.100.IN-ADDR.ARPA
+Dec 07 04:55:14.305152 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 112.100.IN-ADDR.ARPA
+Dec 07 04:55:14.305164 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 113.100.IN-ADDR.ARPA
+Dec 07 04:55:14.305180 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 114.100.IN-ADDR.ARPA
+Dec 07 04:55:14.305193 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 115.100.IN-ADDR.ARPA
+Dec 07 04:55:14.305208 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 116.100.IN-ADDR.ARPA
+Dec 07 04:55:14.305221 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 117.100.IN-ADDR.ARPA
+Dec 07 04:55:14.305232 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 118.100.IN-ADDR.ARPA
+Dec 07 04:55:14.305245 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 119.100.IN-ADDR.ARPA
+Dec 07 04:55:14.305258 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 120.100.IN-ADDR.ARPA
+Dec 07 04:55:14.305271 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 121.100.IN-ADDR.ARPA
+Dec 07 04:55:14.305286 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 122.100.IN-ADDR.ARPA
+Dec 07 04:55:14.305299 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 123.100.IN-ADDR.ARPA
+Dec 07 04:55:14.305312 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 124.100.IN-ADDR.ARPA
+Dec 07 04:55:14.305324 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 125.100.IN-ADDR.ARPA
+Dec 07 04:55:14.305337 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 126.100.IN-ADDR.ARPA
+Dec 07 04:55:14.305350 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 127.100.IN-ADDR.ARPA
+Dec 07 04:55:14.305363 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 0.IN-ADDR.ARPA
+Dec 07 04:55:14.305376 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 127.IN-ADDR.ARPA
+Dec 07 04:55:14.305391 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 254.169.IN-ADDR.ARPA
+Dec 07 04:55:14.305402 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 2.0.192.IN-ADDR.ARPA
+Dec 07 04:55:14.305415 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 100.51.198.IN-ADDR.ARPA
+Dec 07 04:55:14.305428 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 113.0.203.IN-ADDR.ARPA
+Dec 07 04:55:14.305442 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 255.255.255.255.IN-ADDR.ARPA
+Dec 07 04:55:14.305456 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.IP6.ARPA
+Dec 07 04:55:14.305471 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.IP6.ARPA
+Dec 07 04:55:14.305485 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: D.F.IP6.ARPA
+Dec 07 04:55:14.305498 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 8.E.F.IP6.ARPA
+Dec 07 04:55:14.305515 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 9.E.F.IP6.ARPA
+Dec 07 04:55:14.305528 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: A.E.F.IP6.ARPA
+Dec 07 04:55:14.305540 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: B.E.F.IP6.ARPA
+Dec 07 04:55:14.305552 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: 8.B.D.0.1.0.0.2.IP6.ARPA
+Dec 07 04:55:14.305564 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: EMPTY.AS112.ARPA
+Dec 07 04:55:14.305574 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: HOME.ARPA
+Dec 07 04:55:14.305587 yofc-firewall-cold-stress-r372-20261207 named[329]: automatic empty zone: RESOLVER.ARPA
+Dec 07 04:55:14.305872 yofc-firewall-cold-stress-r372-20261207 named[329]: configuring command channel from '/etc/bind/rndc.key'
+Dec 07 04:55:14.305973 yofc-firewall-cold-stress-r372-20261207 named[329]: command channel listening on 127.0.0.1#953
+Dec 07 04:55:14.305995 yofc-firewall-cold-stress-r372-20261207 named[329]: configuring command channel from '/etc/bind/rndc.key'
+Dec 07 04:55:14.306023 yofc-firewall-cold-stress-r372-20261207 named[329]: command channel listening on ::1#953
+Dec 07 04:55:14.306419 yofc-firewall-cold-stress-r372-20261207 named[329]: managed-keys-zone: loaded serial 4
+Dec 07 04:55:14.307492 yofc-firewall-cold-stress-r372-20261207 named[329]: all zones loaded
+Dec 07 04:55:14.307702 yofc-firewall-cold-stress-r372-20261207 named[329]: FIPS mode is disabled
+Dec 07 04:55:14.307972 yofc-firewall-cold-stress-r372-20261207 systemd-helper[406]: dnsmasq: failed to create listening socket for port 53: Address already in use
+Dec 07 04:55:14.308003 yofc-firewall-cold-stress-r372-20261207 named[329]: running
+Dec 07 04:55:14.308036 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 2001:500:1::53#53
+Dec 07 04:55:14.308048 yofc-firewall-cold-stress-r372-20261207 dnsmasq[406]: failed to create listening socket for port 53: Address already in use
+Dec 07 04:55:14.308049 yofc-firewall-cold-stress-r372-20261207 dnsmasq[406]: FAILED to start up
+Dec 07 04:55:14.308129 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 2001:503:c27::2:30#53
+Dec 07 04:55:14.308146 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 2001:503:c27::2:30#53
+Dec 07 04:55:14.308163 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 2801:1b8:10::b#53
+Dec 07 04:55:14.308179 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 2801:1b8:10::b#53
+Dec 07 04:55:14.308196 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 2001:500:2::c#53
+Dec 07 04:55:14.308212 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 2001:500:2::c#53
+Dec 07 04:55:14.308243 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 2001:500:a8::e#53
+Dec 07 04:55:14.308260 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 2001:500:a8::e#53
+Dec 07 04:55:14.308276 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 2001:dc3::35#53
+Dec 07 04:55:14.308300 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 2001:dc3::35#53
+Dec 07 04:55:14.308334 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 2001:500:12::d0d#53
+Dec 07 04:55:14.308357 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 2001:500:12::d0d#53
+Dec 07 04:55:14.308373 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 2001:500:9f::42#53
+Dec 07 04:55:14.308493 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 2001:500:9f::42#53
+Dec 07 04:55:14.308552 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 2001:500:2d::d#53
+Dec 07 04:55:14.308591 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 2001:500:2f::f#53
+Dec 07 04:55:14.308640 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 2001:500:2f::f#53
+Dec 07 04:55:14.308690 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 2001:500:2d::d#53
+Dec 07 04:55:14.308724 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 2001:7fd::1#53
+Dec 07 04:55:14.308780 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 2001:7fd::1#53
+Dec 07 04:55:14.308860 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 2001:7fe::53#53
+Dec 07 04:55:14.308977 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 2001:7fe::53#53
+Dec 07 04:55:14.309042 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 2001:503:ba3e::2:30#53
+Dec 07 04:55:14.309099 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 2001:503:ba3e::2:30#53
+Dec 07 04:55:14.309137 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 192.36.148.17#53
+Dec 07 04:55:14.309172 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 198.97.190.53#53
+Dec 07 04:55:14.309265 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 198.97.190.53#53
+Dec 07 04:55:14.309431 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 192.36.148.17#53
+Dec 07 04:55:14.309465 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 198.41.0.4#53
+Dec 07 04:55:14.309487 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 198.41.0.4#53
+Dec 07 04:55:14.309512 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 193.0.14.129#53
+Dec 07 04:55:14.309540 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 193.0.14.129#53
+Dec 07 04:55:14.309557 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 199.7.83.42#53
+Dec 07 04:55:14.309576 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 199.7.83.42#53
+Dec 07 04:55:14.309595 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 170.247.170.2#53
+Dec 07 04:55:14.309614 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 170.247.170.2#53
+Dec 07 04:55:14.309634 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 202.12.27.33#53
+Dec 07 04:55:14.309671 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 202.12.27.33#53
+Dec 07 04:55:14.309696 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 192.203.230.10#53
+Dec 07 04:55:14.309724 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 192.203.230.10#53
+Dec 07 04:55:14.309748 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 192.112.36.4#53
+Dec 07 04:55:14.309768 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 192.5.5.241#53
+Dec 07 04:55:14.309788 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 192.5.5.241#53
+Dec 07 04:55:14.309809 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 192.112.36.4#53
+Dec 07 04:55:14.309828 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 192.58.128.30#53
+Dec 07 04:55:14.309846 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 192.58.128.30#53
+Dec 07 04:55:14.309862 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 199.7.91.13#53
+Dec 07 04:55:14.309880 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 199.7.91.13#53
+Dec 07 04:55:14.309904 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './DNSKEY/IN': 192.33.4.12#53
+Dec 07 04:55:14.309978 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 192.33.4.12#53
+Dec 07 04:55:14.310012 yofc-firewall-cold-stress-r372-20261207 named[329]: managed-keys-zone: Unable to fetch DNSKEY set '.': failure
+Dec 07 04:55:14.312178 yofc-firewall-cold-stress-r372-20261207 named[329]: network unreachable resolving './NS/IN': 2001:500:1::53#53
+Dec 07 04:55:14.312422 yofc-firewall-cold-stress-r372-20261207 named[329]: resolver priming query complete: failure
+Dec 07 04:55:14.595515 yofc-firewall-cold-stress-r372-20261207 python3[429]: Kura su PAM policy check-installed accepted.
+Dec 07 04:55:15.147830 yofc-firewall-cold-stress-r372-20261207 sh[505]: [gen_config_ini] duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+Dec 07 04:55:15.529751 yofc-firewall-cold-stress-r372-20261207 yofc-management-agent[834]: 2026-12-07T04:55:15.529652Z  INFO yofc_management_agent: agent local control ready socket=/run/kura-management-agent-runtime/control.sock
+Dec 07 04:55:30.543949 yofc-firewall-cold-stress-r372-20261207 named[329]: received control channel command 'stop'
+Dec 07 04:55:30.544470 yofc-firewall-cold-stress-r372-20261207 named[329]: no longer listening on 127.0.0.1#53
+Dec 07 04:55:30.544859 yofc-firewall-cold-stress-r372-20261207 named[329]: no longer listening on ::1#53

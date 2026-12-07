@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/srv/yofc-r369/dp.py", line 201, in <module>
+    print('packages: %s; the DP bundle present: %s; driver factory registered: %s' % (packages(s), BSN in bundles(s), FACTORY in factories(s)))
+                                                                                      ~~~~~~~~^^^
+  File "/srv/yofc-r369/dp.py", line 104, in packages
+    def packages(s): return {p['name']: p['version'] for p in get(s, '/services/deploy/v2')}
+                                                              ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/yofc-r369/dp.py", line 101, in get
+    st, j, raw = s.call('GET', path); assert st == 200, (path, st, raw); return j
+                                             ^^^^^^^^^
+AssertionError: ('/services/deploy/v2', 404, '{\n"origin":"org.apache.felix.http.bridge.internal.BridgeActivator$1-7be0e320",\n"message":"Not Found",\n"url":"https://127.0.0.1/services/deploy/v2",\n"status":"404"\n}')
+driver3 rc=1

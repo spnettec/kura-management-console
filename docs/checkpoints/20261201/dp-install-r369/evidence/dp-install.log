@@ -1,0 +1,19 @@
+upload through POST /services/deploy/v2/_upload: HTTP 200 "REQUEST_RECEIVED"
+awaited: the package listed
+packages: {'yofc-iot-apps-abplc': '0.0.1.20261203134722'}
+awaited: the DP bundle ACTIVE
+bundle com.yofc.iot.yofc-iot-apps-abplc: ACTIVE
+awaited: the driver factory registered
+driver factory registered: True
+--- Kura log lines about the deployment (23), the last 8:
+    2026-12-07T04:08:52,420 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_139 to application .default class org.eclipse.kura.internal.rest.deployment.agent.MultipartRequestBodySizeLimiter
+    2026-12-07T04:08:52,420 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_175 to application .default class org.eclipse.kura.internal.rest.deployment.agent.ConcurrentUploadLimiter
+    2026-12-07T04:08:52,420 [pool-15-thread-1] INFO  J.serviceRuntime - Added content sid_176 to application .default class org.eclipse.kura.internal.rest.deployment.agent.DeploymentRestService
+    2026-12-07T04:10:46,247 [qtp1489491187-206] INFO  o.e.k.i.r.d.a.DeploymentRestService - received package upload
+    2026-12-07T04:10:46,247 [qtp1489491187-206] INFO  o.e.k.i.r.d.a.DeploymentRestService - Deployment package "yofc-iot-apps-abplc_0.0.1-SNAPSHOT.dp" uploaded to: /tmp/516a5e0a-3514-42a6-a242-8f5385c45e5b.dp
+    2026-12-07T04:10:46,249 [DeploymentAgent] INFO  o.e.k.d.a.i.DeploymentAgent - Starting deployment package installation
+    2026-12-07T04:10:46,298 [DeploymentAgent] INFO  o.e.k.c.c.ConfigurationServiceImpl - Registering metatype pid: etherip.driver.ABPlcDriver ...
+    2026-12-07T04:10:46,321 [DeploymentAgent] INFO  o.e.k.d.a.i.DeploymentAgent - Posting deployment package INSTALLED event: successful
+ERROR lines in the Kura log so far: 1
+    2026-12-07T04:08:51,634 [] ERROR o.e.k.n.NMDbusConnector - Unable to apply configuration to the device lo
+done install

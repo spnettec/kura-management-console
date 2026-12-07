@@ -1,0 +1,15 @@
+upload through POST /services/deploy/v2/_upload: HTTP 404 {
+"origin":"org.apache.felix.http.bridge.internal.BridgeActivator$1-628b4fe7",
+"message":"Not Found",
+"url":"https://127.0.0.1/services/deploy/v2/_upload",
+"status":"404"
+}
+Traceback (most recent call last):
+  File "/srv/yofc-r369/dp.py", line 206, in <module>
+    upload(s)
+    ~~~~~~^^^
+  File "/srv/yofc-r369/dp.py", line 129, in upload
+    assert st == 200 and 'REQUEST_RECEIVED' in raw, (st, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (404, '{\n"origin":"org.apache.felix.http.bridge.internal.BridgeActivator$1-628b4fe7",\n"message":"Not Found",\n"url":"https://127.0.0.1/services/deploy/v2/_upload",\n"status":"404"\n}')
+driver4 rc=1

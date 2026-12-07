@@ -1,0 +1,36 @@
+# R373: the Core deb built from kura 9b62139d88 against the release Core deb (a04b2f533a), 2026-12-07T04:56:15Z
+
+## Git: what the tag commit and the new commit differ by
+ .../unfiltered/pkg/user/snapshots/snapshot_0.xml   | 150 ---------------------
+ .../unfiltered/pkg/install/snapshot_0.xml          | 150 ---------------------
+ .../ComponentMetaTypeBundleTracker.java            |  48 ++++++-
+ .../core/configuration/LazyBundleMetadataTest.java | 139 +++++++++++++++++++
+ 4 files changed, 183 insertions(+), 304 deletions(-)
+
+## File counts: new 659 release 659 ; only in new [] ; only in release []
+
+## Factory snapshots inside the debs
+rel opt/eclipse/kura_6.0.0-SNAPSHOT_linux/install/snapshot_0.xml configurations 15 phantom ['org.eclipse.kura.core.data.transport.mqtt.MqttDataTransport', 'org.eclipse.kura.data.DataService', 'org.eclipse.kura.cloud.CloudService'] sha256 1562875ea8647987b1d22073eb4cefa8372b464fd44312ee65a79fa4c71267f0
+rel opt/eclipse/kura_6.0.0-SNAPSHOT_linux/user/snapshots/snapshot_0.xml configurations 15 phantom ['org.eclipse.kura.core.data.transport.mqtt.MqttDataTransport', 'org.eclipse.kura.data.DataService', 'org.eclipse.kura.cloud.CloudService'] sha256 9296814abd532dd1ea05f0c0c0329bdb811192ed23759af9b3dad074503e9993
+new opt/eclipse/kura_6.0.0-SNAPSHOT_linux/install/snapshot_0.xml configurations 12 phantom [] sha256 523ae6846bb5507e8c8bf90a28b92031b1571e66bbfff2c49ad0cf9d2ecad370
+new opt/eclipse/kura_6.0.0-SNAPSHOT_linux/user/snapshots/snapshot_0.xml configurations 12 phantom [] sha256 3449861a3c97e960b4f6d1fab7c780898ce4c1f48af15bdbad7a85c4c8fc16ed
+
+## Byte comparison of the two debs: identical files 610 ; differing files 49 (jar 45 )
+   non-jar differing: opt/eclipse/kura_6.0.0-SNAPSHOT_linux/install/snapshot_0.xml
+   non-jar differing: opt/eclipse/kura_6.0.0-SNAPSHOT_linux/libexec/clock-broker/cohort.json
+   non-jar differing: opt/eclipse/kura_6.0.0-SNAPSHOT_linux/libexec/key-backup/manifest.json
+   non-jar differing: opt/eclipse/kura_6.0.0-SNAPSHOT_linux/user/snapshots/snapshot_0.xml
+
+## Class-level comparison of the differing jars
+jars whose class entries differ (bytes or set): 2 of 45
+  org.eclipse.kura.core.configuration-3.0.0-SNAPSHOT.jar
+    class entries only in new: []
+    class entries only in release: []
+    class bytes differ: ['org/eclipse/kura/core/configuration/ComponentMetaTypeBundleTracker$1.class', 'org/eclipse/kura/core/configuration/ComponentMetaTypeBundleTracker$Entry.class', 'org/eclipse/kura/core/configuration/ComponentMetaTypeBundleTracker.class']
+  org.eclipse.kura.core.configuration-3.0.0-SNAPSHOT.jar
+    class entries only in new: []
+    class entries only in release: []
+    class bytes differ: ['org/eclipse/kura/core/configuration/ComponentMetaTypeBundleTracker$1.class', 'org/eclipse/kura/core/configuration/ComponentMetaTypeBundleTracker$Entry.class', 'org/eclipse/kura/core/configuration/ComponentMetaTypeBundleTracker.class']
+
+## Why the other jars differ in bytes (example org.eclipse.kura.api-3.0.0-SNAPSHOT.jar): non-class entries that differ
+   ['META-INF/MANIFEST.MF']

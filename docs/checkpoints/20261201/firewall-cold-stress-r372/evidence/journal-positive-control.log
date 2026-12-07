@@ -1,0 +1,20 @@
+# R372 host-run probe in the guest during the round (2026-12-07T04:57:32Z); read-only apart from three journal lines
+## why the in-script control printed nothing: systemd-cat takes a program as its argument, so the line was never sent
+Failed to execute process: No such file or directory
+rc=1
+## corrected control: the line goes in through stdin and is readable back with its identifier
+Dec 07 04:57:05.378939 yofc-firewall-cold-stress-r372-20261207 r372-probe2[1440]: journal probe stdin
+Dec 07 04:57:33.074534 yofc-firewall-cold-stress-r372-20261207 r372-probe2[1309]: journal probe stdin
+## the worker writes refusals to stderr with StandardError=journal, the same transport as above
+StandardOutput=null
+StandardError=journal
+## worker unit journal entries so far (whole journal)
+-- No entries --
+## the one failed unit of every boot (environment: the container has no network interface beyond lo)
+● dnsmasq.service loaded failed failed dnsmasq - A lightweight DHCP and caching DNS server
+   Mem peak: 2.1M
+        CPU: 17ms
+
+Dec 07 04:57:18 yofc-firewall-cold-stress-r372-20261207 systemd-helper[408]: dnsmasq: failed to create listening socket for port 53: Address already in use
+Dec 07 04:57:18 yofc-firewall-cold-stress-r372-20261207 dnsmasq[408]: failed to create listening socket for port 53: Address already in use
+Dec 07 04:57:18 yofc-firewall-cold-stress-r372-20261207 dnsmasq[408]: FAILED to start up

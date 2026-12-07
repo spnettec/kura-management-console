@@ -1,0 +1,447 @@
+Dec 07 04:28:10.747548 yofc-firewall-dp-boot-r371-20261207 systemd-journald[38]: Journal started
+Dec 07 04:28:10.747570 yofc-firewall-dp-boot-r371-20261207 systemd-journald[38]: Runtime Journal (/run/log/journal/d02f8cd6253a4f31a4928d72b6178ce9) is 8M, max 449.8M, 441.8M free.
+Dec 07 04:28:10.752235 yofc-firewall-dp-boot-r371-20261207 systemd-journald[38]: Time spent on flushing to /var/log/journal/d02f8cd6253a4f31a4928d72b6178ce9 is 350us for 2 entries.
+Dec 07 04:28:10.752235 yofc-firewall-dp-boot-r371-20261207 systemd-journald[38]: System Journal (/var/log/journal/d02f8cd6253a4f31a4928d72b6178ce9) is 8M, max 4G, 3.9G free.
+Dec 07 04:28:10.761795 yofc-firewall-dp-boot-r371-20261207 systemd-tmpfiles[59]: /usr/lib/tmpfiles.d/legacy.conf:14: Duplicate line for path "/run/lock", ignoring.
+Dec 07 04:28:10.825322 yofc-firewall-dp-boot-r371-20261207 cron[70]: (CRON) INFO (pidfile fd = 3)
+Dec 07 04:28:10.825488 yofc-firewall-dp-boot-r371-20261207 cron[70]: (CRON) INFO (Running @reboot jobs)
+Dec 07 04:28:10.836377 yofc-firewall-dp-boot-r371-20261207 setserial[74]: Loading the saved-state of the serial devices...
+Dec 07 04:28:10.842870 yofc-firewall-dp-boot-r371-20261207 NetworkManager[78]: <info>  [1796617690.8428] NetworkManager (version 1.52.1) is starting... (boot:0a772a86-c508-404d-8e6a-5f2abbf021ce)
+Dec 07 04:28:10.842877 yofc-firewall-dp-boot-r371-20261207 NetworkManager[78]: <info>  [1796617690.8428] Read config: /etc/NetworkManager/NetworkManager.conf
+Dec 07 04:28:10.844025 yofc-firewall-dp-boot-r371-20261207 NetworkManager[78]: <info>  [1796617690.8440] manager[0xaaaad31b4360]: monitoring kernel firmware directory '/lib/firmware'.
+Dec 07 04:28:10.844032 yofc-firewall-dp-boot-r371-20261207 NetworkManager[78]: <info>  [1796617690.8440] monitoring ifupdown state file '/run/network/ifstate'.
+Dec 07 04:28:10.844321 yofc-firewall-dp-boot-r371-20261207 dbus-daemon[71]: [system] Activating via systemd: service name='org.freedesktop.hostname1' unit='dbus-org.freedesktop.hostname1.service' requested by ':1.1' (uid=0 pid=78 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 04:28:10.846706 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Started polkitd version 126
+Dec 07 04:28:10.847811 yofc-firewall-dp-boot-r371-20261207 systemd-logind[75]: New seat seat0.
+Dec 07 04:28:10.848219 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Loading rules from directory /etc/polkit-1/rules.d
+Dec 07 04:28:10.848251 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Loading rules from directory /run/polkit-1/rules.d
+Dec 07 04:28:10.848266 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Error opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 04:28:10.848290 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Loading rules from directory /usr/local/share/polkit-1/rules.d
+Dec 07 04:28:10.848296 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Error opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 04:28:10.848305 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Loading rules from directory /usr/share/polkit-1/rules.d
+Dec 07 04:28:10.848711 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Finished loading, compiling and executing 3 rules
+Dec 07 04:28:10.849202 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Acquired the name org.freedesktop.PolicyKit1 on the system bus
+Dec 07 04:28:10.862688 yofc-firewall-dp-boot-r371-20261207 dbus-daemon[71]: [system] Successfully activated service 'org.freedesktop.hostname1'
+Dec 07 04:28:10.863314 yofc-firewall-dp-boot-r371-20261207 NetworkManager[78]: <info>  [1796617690.8633] hostname: hostname: using hostnamed
+Dec 07 04:28:10.863323 yofc-firewall-dp-boot-r371-20261207 NetworkManager[78]: <info>  [1796617690.8633] hostname: static hostname changed from (none) to "yofc-firewall-dp-boot-r371-20261207"
+Dec 07 04:28:10.863440 yofc-firewall-dp-boot-r371-20261207 NetworkManager[78]: <info>  [1796617690.8634] dns-mgr: init: dns=default,systemd-resolved rc-manager=symlink (auto)
+Dec 07 04:28:10.864210 yofc-firewall-dp-boot-r371-20261207 NetworkManager[78]: <info>  [1796617690.8642] Loaded device plugin: NMAtmManager (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-adsl.so)
+Dec 07 04:28:10.865159 yofc-firewall-dp-boot-r371-20261207 NetworkManager[78]: <info>  [1796617690.8651] Loaded device plugin: NMBluezManager (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-bluetooth.so)
+Dec 07 04:28:10.865568 yofc-firewall-dp-boot-r371-20261207 NetworkManager[78]: <info>  [1796617690.8655] Loaded device plugin: NMTeamFactory (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-team.so)
+Dec 07 04:28:10.865780 yofc-firewall-dp-boot-r371-20261207 NetworkManager[78]: <info>  [1796617690.8657] Loaded device plugin: NMWifiFactory (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-wifi.so)
+Dec 07 04:28:10.865862 yofc-firewall-dp-boot-r371-20261207 NetworkManager[78]: <info>  [1796617690.8658] Loaded device plugin: NMWwanFactory (/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-wwan.so)
+Dec 07 04:28:10.865939 yofc-firewall-dp-boot-r371-20261207 NetworkManager[78]: <info>  [1796617690.8659] manager: rfkill: Wi-Fi enabled by radio killswitch; enabled by state file
+Dec 07 04:28:10.865952 yofc-firewall-dp-boot-r371-20261207 NetworkManager[78]: <info>  [1796617690.8659] manager: rfkill: WWAN enabled by radio killswitch; enabled by state file
+Dec 07 04:28:10.865960 yofc-firewall-dp-boot-r371-20261207 NetworkManager[78]: <info>  [1796617690.8659] manager: Networking is enabled by state file
+Dec 07 04:28:10.866069 yofc-firewall-dp-boot-r371-20261207 NetworkManager[78]: <info>  [1796617690.8660] settings: Loaded settings plugin: ifupdown ("/usr/lib/aarch64-linux-gnu/NetworkManager/1.52.1/libnm-settings-plugin-ifupdown.so")
+Dec 07 04:28:10.866121 yofc-firewall-dp-boot-r371-20261207 dbus-daemon[71]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.1' (uid=0 pid=78 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 07 04:28:10.866078 yofc-firewall-dp-boot-r371-20261207 NetworkManager[78]: <info>  [1796617690.8660] settings: Loaded settings plugin: keyfile (internal)
+Dec 07 04:28:10.866082 yofc-firewall-dp-boot-r371-20261207 NetworkManager[78]: <info>  [1796617690.8660] ifupdown: management mode: unmanaged
+Dec 07 04:28:10.866096 yofc-firewall-dp-boot-r371-20261207 NetworkManager[78]: <info>  [1796617690.8660] ifupdown: interfaces file /etc/network/interfaces doesn't exist
+Dec 07 04:28:10.866379 yofc-firewall-dp-boot-r371-20261207 NetworkManager[78]: <info>  [1796617690.8663] dhcp: init: Using DHCP client 'internal'
+Dec 07 04:28:10.866440 yofc-firewall-dp-boot-r371-20261207 NetworkManager[78]: <info>  [1796617690.8664] manager: (lo): new Loopback device (/org/freedesktop/NetworkManager/Devices/1)
+Dec 07 04:28:10.866898 yofc-firewall-dp-boot-r371-20261207 NetworkManager[78]: <info>  [1796617690.8668] device (lo): state change: unmanaged -> unavailable (reason 'connection-assumed', managed-type: 'external')
+Dec 07 04:28:10.867005 yofc-firewall-dp-boot-r371-20261207 NetworkManager[78]: <info>  [1796617690.8670] device (lo): state change: unavailable -> disconnected (reason 'connection-assumed', managed-type: 'external')
+Dec 07 04:28:10.867156 yofc-firewall-dp-boot-r371-20261207 NetworkManager[78]: <info>  [1796617690.8671] device (lo): Activation: starting connection 'lo' (f6a1b419-e0e2-483b-828c-cab772e32797)
+Dec 07 04:28:10.867207 yofc-firewall-dp-boot-r371-20261207 NetworkManager[78]: <info>  [1796617690.8672] failed to open /run/network/ifstate
+Dec 07 04:28:10.867601 yofc-firewall-dp-boot-r371-20261207 NetworkManager[78]: <info>  [1796617690.8675] bus-manager: acquired D-Bus service "org.freedesktop.NetworkManager"
+Dec 07 04:28:10.867945 yofc-firewall-dp-boot-r371-20261207 NetworkManager[78]: <info>  [1796617690.8679] device (lo): state change: disconnected -> prepare (reason 'none', managed-type: 'external')
+Dec 07 04:28:10.867999 yofc-firewall-dp-boot-r371-20261207 NetworkManager[78]: <info>  [1796617690.8679] device (lo): state change: prepare -> config (reason 'none', managed-type: 'external')
+Dec 07 04:28:10.868323 yofc-firewall-dp-boot-r371-20261207 NetworkManager[78]: <info>  [1796617690.8683] device (lo): state change: config -> ip-config (reason 'none', managed-type: 'external')
+Dec 07 04:28:10.868459 yofc-firewall-dp-boot-r371-20261207 NetworkManager[78]: <info>  [1796617690.8684] device (lo): state change: ip-config -> ip-check (reason 'none', managed-type: 'external')
+Dec 07 04:28:10.902366 yofc-firewall-dp-boot-r371-20261207 NetworkManager[78]: <info>  [1796617690.9023] modem-manager: oFono is not available
+Dec 07 04:28:10.905764 yofc-firewall-dp-boot-r371-20261207 dbus-daemon[71]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 07 04:28:10.906247 yofc-firewall-dp-boot-r371-20261207 named[109]: starting BIND 9.20.30-1~deb13u1-Debian (Stable Release) <id:>
+Dec 07 04:28:10.906258 yofc-firewall-dp-boot-r371-20261207 named[109]: running on Linux aarch64 7.2.12-orbstack-00394-gbecdd6130068 #1 SMP PREEMPT Thu Oct 22 22:17:17 UTC 2026 (Debian GNU/Linux 13 (trixie))
+Dec 07 04:28:10.907148 yofc-firewall-dp-boot-r371-20261207 NetworkManager[78]: <info>  [1796617690.9071] device (lo): state change: ip-check -> secondaries (reason 'none', managed-type: 'external')
+Dec 07 04:28:10.906264 yofc-firewall-dp-boot-r371-20261207 named[109]: built with  '--build=aarch64-linux-gnu' '--prefix=/usr' '--includedir=${prefix}/include' '--mandir=${prefix}/share/man' '--infodir=${prefix}/share/info' '--sysconfdir=/etc' '--localstatedir=/var' '--disable-option-checking' '--disable-silent-rules' '--libdir=${prefix}/lib/aarch64-linux-gnu' '--runstatedir=/run' '--disable-maintainer-mode' '--disable-dependency-tracking' '--libdir=/usr/lib/aarch64-linux-gnu' '--sysconfdir=/etc/bind' '--with-python=python3' '--localstatedir=/' '--enable-threads' '--enable-largefile' '--with-libtool' '--enable-shared' '--disable-static' '--with-gost=no' '--with-openssl=/usr' '--with-gssapi=yes' '--with-libidn2' '--with-json-c' '--with-lmdb=/usr' '--with-gnu-ld' '--with-maxminddb' '--with-atf=no' '--enable-ipv6' '--enable-rrl' '--enable-filter-aaaa' '--disable-native-pkcs11' '--enable-dnstap' 'build_alias=aarch64-linux-gnu' 'CFLAGS=-g -O2 -Werror=implicit-function-declaration -ffile-prefix-map=/build/reproducible-path/bind9-9.20.30=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -mbranch-protection=standard -fno-strict-aliasing -fno-delete-null-pointer-checks -DNO_VERSION_DATE -DDIG_SIGCHASE' 'LDFLAGS=-Wl,-z,relro -Wl,-z,now' 'CPPFLAGS=-Wdate-time -D_FORTIFY_SOURCE=2'
+Dec 07 04:28:10.907262 yofc-firewall-dp-boot-r371-20261207 NetworkManager[78]: <info>  [1796617690.9072] device (lo): state change: secondaries -> activated (reason 'none', managed-type: 'external')
+Dec 07 04:28:10.906270 yofc-firewall-dp-boot-r371-20261207 named[109]: running as: named -f -u bind
+Dec 07 04:28:10.907517 yofc-firewall-dp-boot-r371-20261207 NetworkManager[78]: <info>  [1796617690.9075] device (lo): Activation: successful, device activated.
+Dec 07 04:28:10.906349 yofc-firewall-dp-boot-r371-20261207 named[109]: compiled by GCC 14.2.0
+Dec 07 04:28:10.907700 yofc-firewall-dp-boot-r371-20261207 NetworkManager[78]: <info>  [1796617690.9076] manager: startup complete
+Dec 07 04:28:10.906350 yofc-firewall-dp-boot-r371-20261207 named[109]: compiled with OpenSSL version: OpenSSL 3.5.7 9 Jun 2026
+Dec 07 04:28:10.906352 yofc-firewall-dp-boot-r371-20261207 named[109]: linked to OpenSSL version: OpenSSL 3.5.9 29 Sep 2026
+Dec 07 04:28:10.906353 yofc-firewall-dp-boot-r371-20261207 named[109]: compiled with libuv version: 1.50.0
+Dec 07 04:28:10.906370 yofc-firewall-dp-boot-r371-20261207 named[109]: linked to libuv version: 1.50.0
+Dec 07 04:28:10.906371 yofc-firewall-dp-boot-r371-20261207 named[109]: compiled with liburcu version: 0.15.2
+Dec 07 04:28:10.906372 yofc-firewall-dp-boot-r371-20261207 named[109]: compiled with jemalloc version: 5.3.0
+Dec 07 04:28:10.906373 yofc-firewall-dp-boot-r371-20261207 named[109]: compiled with libnghttp2 version: 1.64.0
+Dec 07 04:28:10.906389 yofc-firewall-dp-boot-r371-20261207 named[109]: linked to libnghttp2 version: 1.64.0
+Dec 07 04:28:10.906390 yofc-firewall-dp-boot-r371-20261207 named[109]: compiled with libxml2 version: 2.9.14
+Dec 07 04:28:10.906406 yofc-firewall-dp-boot-r371-20261207 named[109]: linked to libxml2 version: 20914
+Dec 07 04:28:10.906407 yofc-firewall-dp-boot-r371-20261207 named[109]: compiled with json-c version: 0.18
+Dec 07 04:28:10.906409 yofc-firewall-dp-boot-r371-20261207 named[109]: linked to json-c version: 0.18
+Dec 07 04:28:10.906410 yofc-firewall-dp-boot-r371-20261207 named[109]: compiled with zlib version: 1.3.1
+Dec 07 04:28:10.906415 yofc-firewall-dp-boot-r371-20261207 named[109]: linked to zlib version: 1.3.1
+Dec 07 04:28:10.906416 yofc-firewall-dp-boot-r371-20261207 named[109]: linked to maxminddb version: 1.12.2
+Dec 07 04:28:10.906417 yofc-firewall-dp-boot-r371-20261207 named[109]: compiled with protobuf-c version: 1.5.1
+Dec 07 04:28:10.906419 yofc-firewall-dp-boot-r371-20261207 named[109]: linked to protobuf-c version: 1.5.1
+Dec 07 04:28:10.906420 yofc-firewall-dp-boot-r371-20261207 named[109]: ----------------------------------------------------
+Dec 07 04:28:10.906421 yofc-firewall-dp-boot-r371-20261207 named[109]: BIND 9 is maintained by Internet Systems Consortium,
+Dec 07 04:28:10.906422 yofc-firewall-dp-boot-r371-20261207 named[109]: Inc. (ISC), a non-profit 501(c)(3) public-benefit
+Dec 07 04:28:10.906423 yofc-firewall-dp-boot-r371-20261207 named[109]: corporation.  Support and training for BIND 9 are
+Dec 07 04:28:10.906425 yofc-firewall-dp-boot-r371-20261207 named[109]: available at https://www.isc.org/support
+Dec 07 04:28:10.906426 yofc-firewall-dp-boot-r371-20261207 named[109]: ----------------------------------------------------
+Dec 07 04:28:10.906428 yofc-firewall-dp-boot-r371-20261207 named[109]: adjusted limit on open files from 1024 to 1048576
+Dec 07 04:28:10.906430 yofc-firewall-dp-boot-r371-20261207 named[109]: found 12 CPUs, using 12 worker threads
+Dec 07 04:28:10.908308 yofc-firewall-dp-boot-r371-20261207 named[109]: DNSSEC algorithms: RSASHA1 NSEC3RSASHA1 RSASHA256 RSASHA512 ECDSAP256SHA256 ECDSAP384SHA384 ED25519 ED448
+Dec 07 04:28:10.908322 yofc-firewall-dp-boot-r371-20261207 named[109]: DS algorithms: SHA-1 SHA-256 SHA-384
+Dec 07 04:28:10.908332 yofc-firewall-dp-boot-r371-20261207 named[109]: HMAC algorithms: HMAC-MD5 HMAC-SHA1 HMAC-SHA224 HMAC-SHA256 HMAC-SHA384 HMAC-SHA512
+Dec 07 04:28:10.908346 yofc-firewall-dp-boot-r371-20261207 named[109]: TKEY mode 2 support (Diffie-Hellman): no
+Dec 07 04:28:10.908355 yofc-firewall-dp-boot-r371-20261207 named[109]: TKEY mode 3 support (GSS-API): yes
+Dec 07 04:28:10.912949 yofc-firewall-dp-boot-r371-20261207 named[109]: the initial working directory is '/'
+Dec 07 04:28:10.913055 yofc-firewall-dp-boot-r371-20261207 named[109]: loading configuration from '/etc/bind/named.conf'
+Dec 07 04:28:10.913188 yofc-firewall-dp-boot-r371-20261207 named[109]: the working directory is now '/var/cache/bind'
+Dec 07 04:28:10.913329 yofc-firewall-dp-boot-r371-20261207 named[109]: looking for GeoIP2 databases in '/usr/share/GeoIP'
+Dec 07 04:28:10.913564 yofc-firewall-dp-boot-r371-20261207 named[109]: using default UDP/IPv4 port range: [32768, 60999]
+Dec 07 04:28:10.913701 yofc-firewall-dp-boot-r371-20261207 named[109]: using default UDP/IPv6 port range: [32768, 60999]
+Dec 07 04:28:10.913864 yofc-firewall-dp-boot-r371-20261207 sshd[127]: Server listening on 0.0.0.0 port 22.
+Dec 07 04:28:10.914038 yofc-firewall-dp-boot-r371-20261207 sshd[127]: Server listening on :: port 22.
+Dec 07 04:28:10.914220 yofc-firewall-dp-boot-r371-20261207 named[109]: listening on IPv4 interface lo, 127.0.0.1#53
+Dec 07 04:28:10.914762 yofc-firewall-dp-boot-r371-20261207 named[109]: IPv6 socket API is incomplete; explicitly binding to each IPv6 address separately
+Dec 07 04:28:10.914790 yofc-firewall-dp-boot-r371-20261207 named[109]: listening on IPv6 interface lo, ::1#53
+Dec 07 04:28:10.915151 yofc-firewall-dp-boot-r371-20261207 named[109]: Disabling periodic interface re-scans timer
+Dec 07 04:28:10.915212 yofc-firewall-dp-boot-r371-20261207 named[109]: generating session key for dynamic DNS
+Dec 07 04:28:10.915467 yofc-firewall-dp-boot-r371-20261207 named[109]: none:98: 'max-cache-size 90%' - setting to 8097MB (out of 8997MB)
+Dec 07 04:28:10.915653 yofc-firewall-dp-boot-r371-20261207 named[109]: using built-in root key for view _default
+Dec 07 04:28:10.915727 yofc-firewall-dp-boot-r371-20261207 named[109]: set up managed keys zone for view _default, file 'managed-keys.bind'
+Dec 07 04:28:10.915769 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 10.IN-ADDR.ARPA
+Dec 07 04:28:10.915794 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 16.172.IN-ADDR.ARPA
+Dec 07 04:28:10.915808 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 17.172.IN-ADDR.ARPA
+Dec 07 04:28:10.915821 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 18.172.IN-ADDR.ARPA
+Dec 07 04:28:10.915837 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 19.172.IN-ADDR.ARPA
+Dec 07 04:28:10.915850 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 20.172.IN-ADDR.ARPA
+Dec 07 04:28:10.915861 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 21.172.IN-ADDR.ARPA
+Dec 07 04:28:10.915873 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 22.172.IN-ADDR.ARPA
+Dec 07 04:28:10.915884 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 23.172.IN-ADDR.ARPA
+Dec 07 04:28:10.915903 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 24.172.IN-ADDR.ARPA
+Dec 07 04:28:10.915918 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 25.172.IN-ADDR.ARPA
+Dec 07 04:28:10.915930 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 26.172.IN-ADDR.ARPA
+Dec 07 04:28:10.915946 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 27.172.IN-ADDR.ARPA
+Dec 07 04:28:10.915960 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 28.172.IN-ADDR.ARPA
+Dec 07 04:28:10.915971 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 29.172.IN-ADDR.ARPA
+Dec 07 04:28:10.915982 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 30.172.IN-ADDR.ARPA
+Dec 07 04:28:10.915993 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 31.172.IN-ADDR.ARPA
+Dec 07 04:28:10.916009 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 168.192.IN-ADDR.ARPA
+Dec 07 04:28:10.916021 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 64.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916033 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 65.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916046 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 66.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916058 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 67.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916069 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 68.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916078 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 69.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916081 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 70.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916085 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 71.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916088 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 72.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916091 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 73.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916097 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 74.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916101 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 75.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916104 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 76.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916108 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 77.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916111 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 78.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916114 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 79.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916117 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 80.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916121 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 81.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916127 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 82.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916131 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 83.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916134 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 84.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916136 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 85.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916139 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 86.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916142 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 87.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916148 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 88.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916151 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 89.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916157 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 90.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916160 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 91.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916163 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 92.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916166 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 93.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916173 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 94.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916176 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 95.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916180 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 96.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916182 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 97.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916189 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 98.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916192 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 99.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916195 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 100.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916198 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 101.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916201 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 102.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916206 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 103.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916209 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 104.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916215 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 105.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916222 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 106.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916229 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 107.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916235 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 108.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916239 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 109.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916242 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 110.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916246 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 111.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916253 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 112.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916256 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 113.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916265 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 114.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916267 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 115.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916270 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 116.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916273 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 117.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916276 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 118.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916279 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 119.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916282 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 120.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916286 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 121.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916292 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 122.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916295 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 123.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916298 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 124.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916301 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 125.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916304 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 126.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916307 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 127.100.IN-ADDR.ARPA
+Dec 07 04:28:10.916311 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 0.IN-ADDR.ARPA
+Dec 07 04:28:10.916314 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 127.IN-ADDR.ARPA
+Dec 07 04:28:10.916319 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 254.169.IN-ADDR.ARPA
+Dec 07 04:28:10.916324 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 2.0.192.IN-ADDR.ARPA
+Dec 07 04:28:10.916327 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 100.51.198.IN-ADDR.ARPA
+Dec 07 04:28:10.916330 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 113.0.203.IN-ADDR.ARPA
+Dec 07 04:28:10.916337 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 255.255.255.255.IN-ADDR.ARPA
+Dec 07 04:28:10.916342 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.IP6.ARPA
+Dec 07 04:28:10.916347 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.IP6.ARPA
+Dec 07 04:28:10.916350 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: D.F.IP6.ARPA
+Dec 07 04:28:10.916356 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 8.E.F.IP6.ARPA
+Dec 07 04:28:10.916363 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 9.E.F.IP6.ARPA
+Dec 07 04:28:10.916366 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: A.E.F.IP6.ARPA
+Dec 07 04:28:10.916369 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: B.E.F.IP6.ARPA
+Dec 07 04:28:10.916372 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: 8.B.D.0.1.0.0.2.IP6.ARPA
+Dec 07 04:28:10.916375 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: EMPTY.AS112.ARPA
+Dec 07 04:28:10.916378 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: HOME.ARPA
+Dec 07 04:28:10.916381 yofc-firewall-dp-boot-r371-20261207 named[109]: automatic empty zone: RESOLVER.ARPA
+Dec 07 04:28:10.916683 yofc-firewall-dp-boot-r371-20261207 named[109]: configuring command channel from '/etc/bind/rndc.key'
+Dec 07 04:28:10.916746 yofc-firewall-dp-boot-r371-20261207 named[109]: command channel listening on 127.0.0.1#953
+Dec 07 04:28:10.916749 yofc-firewall-dp-boot-r371-20261207 named[109]: configuring command channel from '/etc/bind/rndc.key'
+Dec 07 04:28:10.916769 yofc-firewall-dp-boot-r371-20261207 named[109]: command channel listening on ::1#953
+Dec 07 04:28:10.916917 yofc-firewall-dp-boot-r371-20261207 named[109]: managed-keys-zone: loaded serial 0
+Dec 07 04:28:10.917894 yofc-firewall-dp-boot-r371-20261207 named[109]: all zones loaded
+Dec 07 04:28:10.920040 yofc-firewall-dp-boot-r371-20261207 named[109]: FIPS mode is disabled
+Dec 07 04:28:10.920048 yofc-firewall-dp-boot-r371-20261207 named[109]: running
+Dec 07 04:28:10.920179 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 2001:500:2d::d#53
+Dec 07 04:28:10.920232 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 2001:500:12::d0d#53
+Dec 07 04:28:10.920247 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 2001:500:12::d0d#53
+Dec 07 04:28:10.920256 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 2001:500:9f::42#53
+Dec 07 04:28:10.920265 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 2001:500:9f::42#53
+Dec 07 04:28:10.920273 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 2001:503:ba3e::2:30#53
+Dec 07 04:28:10.920281 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 2001:503:ba3e::2:30#53
+Dec 07 04:28:10.920289 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 2001:dc3::35#53
+Dec 07 04:28:10.920296 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 2001:dc3::35#53
+Dec 07 04:28:10.920304 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 2001:500:2::c#53
+Dec 07 04:28:10.920311 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 2001:500:2f::f#53
+Dec 07 04:28:10.920321 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 2001:500:2f::f#53
+Dec 07 04:28:10.920348 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 2001:500:2::c#53
+Dec 07 04:28:10.920357 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 2001:7fe::53#53
+Dec 07 04:28:10.920365 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 2001:7fe::53#53
+Dec 07 04:28:10.920373 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 2801:1b8:10::b#53
+Dec 07 04:28:10.920380 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 2801:1b8:10::b#53
+Dec 07 04:28:10.920387 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 2001:500:1::53#53
+Dec 07 04:28:10.920394 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 2001:500:1::53#53
+Dec 07 04:28:10.920401 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 2001:503:c27::2:30#53
+Dec 07 04:28:10.920408 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 2001:503:c27::2:30#53
+Dec 07 04:28:10.920415 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 2001:7fd::1#53
+Dec 07 04:28:10.920422 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 2001:7fd::1#53
+Dec 07 04:28:10.920431 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 2001:500:a8::e#53
+Dec 07 04:28:10.920443 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 2001:500:a8::e#53
+Dec 07 04:28:10.920450 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 192.36.148.17#53
+Dec 07 04:28:10.920458 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 192.36.148.17#53
+Dec 07 04:28:10.920464 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 198.41.0.4#53
+Dec 07 04:28:10.920470 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 198.41.0.4#53
+Dec 07 04:28:10.920477 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 192.33.4.12#53
+Dec 07 04:28:10.920483 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 192.33.4.12#53
+Dec 07 04:28:10.920490 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 202.12.27.33#53
+Dec 07 04:28:10.920497 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 202.12.27.33#53
+Dec 07 04:28:10.920503 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 193.0.14.129#53
+Dec 07 04:28:10.920511 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 192.5.5.241#53
+Dec 07 04:28:10.920531 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 192.5.5.241#53
+Dec 07 04:28:10.920538 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 193.0.14.129#53
+Dec 07 04:28:10.920545 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 199.7.83.42#53
+Dec 07 04:28:10.920551 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 192.58.128.30#53
+Dec 07 04:28:10.920558 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 192.58.128.30#53
+Dec 07 04:28:10.920564 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 199.7.83.42#53
+Dec 07 04:28:10.920570 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 192.112.36.4#53
+Dec 07 04:28:10.920576 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 198.97.190.53#53
+Dec 07 04:28:10.920583 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 198.97.190.53#53
+Dec 07 04:28:10.920589 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 192.112.36.4#53
+Dec 07 04:28:10.920594 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 199.7.91.13#53
+Dec 07 04:28:10.920600 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 199.7.91.13#53
+Dec 07 04:28:10.920609 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 192.203.230.10#53
+Dec 07 04:28:10.920615 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 170.247.170.2#53
+Dec 07 04:28:10.920621 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 170.247.170.2#53
+Dec 07 04:28:10.920666 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 192.203.230.10#53
+Dec 07 04:28:10.920680 yofc-firewall-dp-boot-r371-20261207 named[109]: managed-keys-zone: Unable to fetch DNSKEY set '.': failure
+Dec 07 04:28:10.922371 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 2001:500:2d::d#53
+Dec 07 04:28:10.922412 yofc-firewall-dp-boot-r371-20261207 named[109]: resolver priming query complete: failure
+Dec 07 04:28:10.922462 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 2001:503:c27::2:30#53
+Dec 07 04:28:10.922504 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 2001:500:1::53#53
+Dec 07 04:28:10.922512 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 2001:500:1::53#53
+Dec 07 04:28:10.922520 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 2001:7fe::53#53
+Dec 07 04:28:10.922528 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 2001:7fe::53#53
+Dec 07 04:28:10.922536 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 2001:7fd::1#53
+Dec 07 04:28:10.922543 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 2001:7fd::1#53
+Dec 07 04:28:10.922550 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 2001:500:12::d0d#53
+Dec 07 04:28:10.922559 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 2001:500:12::d0d#53
+Dec 07 04:28:10.922568 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 192.203.230.10#53
+Dec 07 04:28:10.922576 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 192.203.230.10#53
+Dec 07 04:28:10.922583 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 2001:500:9f::42#53
+Dec 07 04:28:10.922590 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 2001:500:9f::42#53
+Dec 07 04:28:10.922597 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 2801:1b8:10::b#53
+Dec 07 04:28:10.922604 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 2801:1b8:10::b#53
+Dec 07 04:28:10.922611 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 192.5.5.241#53
+Dec 07 04:28:10.922619 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 192.5.5.241#53
+Dec 07 04:28:10.922625 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 170.247.170.2#53
+Dec 07 04:28:10.922631 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 170.247.170.2#53
+Dec 07 04:28:10.922637 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 199.7.83.42#53
+Dec 07 04:28:10.922644 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 199.7.83.42#53
+Dec 07 04:28:10.922652 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 192.58.128.30#53
+Dec 07 04:28:10.922670 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 192.58.128.30#53
+Dec 07 04:28:10.922678 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 192.36.148.17#53
+Dec 07 04:28:10.922686 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 192.36.148.17#53
+Dec 07 04:28:10.922693 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 193.0.14.129#53
+Dec 07 04:28:10.922701 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 193.0.14.129#53
+Dec 07 04:28:10.922708 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 2001:500:2::c#53
+Dec 07 04:28:10.922714 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 2001:500:2::c#53
+Dec 07 04:28:10.922721 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 192.112.36.4#53
+Dec 07 04:28:10.922727 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 192.112.36.4#53
+Dec 07 04:28:10.922733 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 199.7.91.13#53
+Dec 07 04:28:10.922740 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 199.7.91.13#53
+Dec 07 04:28:10.922748 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 2001:500:2d::d#53
+Dec 07 04:28:10.922754 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 2001:500:2d::d#53
+Dec 07 04:28:10.922760 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 198.41.0.4#53
+Dec 07 04:28:10.922767 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 198.41.0.4#53
+Dec 07 04:28:10.922775 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 2001:500:a8::e#53
+Dec 07 04:28:10.922781 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 2001:500:a8::e#53
+Dec 07 04:28:10.922788 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 192.33.4.12#53
+Dec 07 04:28:10.922794 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 192.33.4.12#53
+Dec 07 04:28:10.922814 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 2001:dc3::35#53
+Dec 07 04:28:10.923238 yofc-firewall-dp-boot-r371-20261207 systemd-helper[180]: dnsmasq: failed to create listening socket for port 53: Address already in use
+Dec 07 04:28:10.922822 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 2001:dc3::35#53
+Dec 07 04:28:10.922828 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 202.12.27.33#53
+Dec 07 04:28:10.922835 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 2001:503:c27::2:30#53
+Dec 07 04:28:10.922843 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 2001:503:ba3e::2:30#53
+Dec 07 04:28:10.922849 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 202.12.27.33#53
+Dec 07 04:28:10.922857 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 2001:500:2f::f#53
+Dec 07 04:28:10.922863 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 2001:503:ba3e::2:30#53
+Dec 07 04:28:10.922875 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './DNSKEY/IN': 198.97.190.53#53
+Dec 07 04:28:10.922921 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 2001:500:2f::f#53
+Dec 07 04:28:10.922931 yofc-firewall-dp-boot-r371-20261207 named[109]: managed-keys-zone: Unable to fetch DNSKEY set '.': failure
+Dec 07 04:28:10.922937 yofc-firewall-dp-boot-r371-20261207 named[109]: network unreachable resolving './NS/IN': 198.97.190.53#53
+Dec 07 04:28:10.922970 yofc-firewall-dp-boot-r371-20261207 named[109]: resolver priming query complete: failure
+Dec 07 04:28:10.923247 yofc-firewall-dp-boot-r371-20261207 dnsmasq[180]: failed to create listening socket for port 53: Address already in use
+Dec 07 04:28:10.923249 yofc-firewall-dp-boot-r371-20261207 dnsmasq[180]: FAILED to start up
+Dec 07 04:28:13.371728 yofc-firewall-dp-boot-r371-20261207 python3[353]: 127.0.0.1 - - [07/Dec/2026 04:28:13] "GET /packages/8810f8721669bab6e3703280d4a7ddc199a170aedaa3de8457d558ecde46350a.deb HTTP/1.1" 200 -
+Dec 07 04:28:13.388990 yofc-firewall-dp-boot-r371-20261207 python3[353]: 127.0.0.1 - - [07/Dec/2026 04:28:13] "GET /packages/563cf2f18912957faceb17f72f34d0ea7d94d70c1d3dd563ab3eb4c80598afaa.deb HTTP/1.1" 200 -
+Dec 07 04:28:13.550522 yofc-firewall-dp-boot-r371-20261207 python3[353]: 127.0.0.1 - - [07/Dec/2026 04:28:13] "GET /packages/ba1e18b5dd10c285d8e8c91ef7ae38e5a8ef573be08960342af787b862ff36d3.deb HTTP/1.1" 200 -
+Dec 07 04:28:13.564834 yofc-firewall-dp-boot-r371-20261207 python3[353]: 127.0.0.1 - - [07/Dec/2026 04:28:13] "GET /packages/6ee7203d6325328878b66aca4c2f064b127d4467dc7f54e381695062a2b54176.deb HTTP/1.1" 200 -
+Dec 07 04:28:13.598649 yofc-firewall-dp-boot-r371-20261207 python3[353]: 127.0.0.1 - - [07/Dec/2026 04:28:13] "GET /packages/38a8dc7f073f29a845ce2647e25804be38d9a19feb6ccaf9c671be44a6171ff9.deb HTTP/1.1" 200 -
+Dec 07 04:28:13.604451 yofc-firewall-dp-boot-r371-20261207 python3[353]: 127.0.0.1 - - [07/Dec/2026 04:28:13] "GET /packages/55bf27ddc9e02ab323266b13783078ec10b0ff8d5093f7e8216ee232e8c6b706.deb HTTP/1.1" 200 -
+Dec 07 04:28:14.287168 yofc-firewall-dp-boot-r371-20261207 groupadd[512]: group added to /etc/group: name=kura-management, GID=995
+Dec 07 04:28:14.288657 yofc-firewall-dp-boot-r371-20261207 groupadd[512]: group added to /etc/gshadow: name=kura-management
+Dec 07 04:28:14.288930 yofc-firewall-dp-boot-r371-20261207 groupadd[512]: new group: name=kura-management, GID=995
+Dec 07 04:28:14.292674 yofc-firewall-dp-boot-r371-20261207 groupadd[516]: group added to /etc/group: name=kura-management-agent, GID=993
+Dec 07 04:28:14.294910 yofc-firewall-dp-boot-r371-20261207 groupadd[516]: group added to /etc/gshadow: name=kura-management-agent
+Dec 07 04:28:14.295144 yofc-firewall-dp-boot-r371-20261207 groupadd[516]: new group: name=kura-management-agent, GID=993
+Dec 07 04:28:14.299292 yofc-firewall-dp-boot-r371-20261207 useradd[520]: new user: name=kura-management-agent, UID=996, GID=993, home=/nonexistent, shell=/usr/sbin/nologin, from=none
+Dec 07 04:28:22.547497 yofc-firewall-dp-boot-r371-20261207 useradd[916]: new group: name=kura, GID=1000
+Dec 07 04:28:22.547532 yofc-firewall-dp-boot-r371-20261207 useradd[916]: new user: name=kura, UID=1000, GID=1000, home=/home/kura, shell=/bin/sh, from=none
+Dec 07 04:28:22.563044 yofc-firewall-dp-boot-r371-20261207 passwd[921]: password for 'kura' changed by 'root'
+Dec 07 04:28:22.567419 yofc-firewall-dp-boot-r371-20261207 useradd[926]: new group: name=kurad, GID=990
+Dec 07 04:28:22.567442 yofc-firewall-dp-boot-r371-20261207 useradd[926]: new user: name=kurad, UID=993, GID=990, home=/home/kurad, shell=/bin/sh, from=none
+Dec 07 04:28:22.579766 yofc-firewall-dp-boot-r371-20261207 passwd[935]: password for 'kurad' changed by 'root'
+Dec 07 04:28:22.586150 yofc-firewall-dp-boot-r371-20261207 gpasswd[940]: user kurad added by root to group dialout
+Dec 07 04:28:22.588579 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Reloading rules
+Dec 07 04:28:22.588710 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Collecting garbage unconditionally...
+Dec 07 04:28:22.588718 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Loading rules from directory /etc/polkit-1/rules.d
+Dec 07 04:28:22.588748 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Loading rules from directory /run/polkit-1/rules.d
+Dec 07 04:28:22.588762 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Error opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 04:28:22.588774 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Loading rules from directory /usr/local/share/polkit-1/rules.d
+Dec 07 04:28:22.588783 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Error opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 04:28:22.588788 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Loading rules from directory /usr/share/polkit-1/rules.d
+Dec 07 04:28:22.589255 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Finished loading, compiling and executing 4 rules
+Dec 07 04:28:22.589299 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Reloading rules
+Dec 07 04:28:22.589306 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Collecting garbage unconditionally...
+Dec 07 04:28:22.589309 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Loading rules from directory /etc/polkit-1/rules.d
+Dec 07 04:28:22.589318 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Loading rules from directory /run/polkit-1/rules.d
+Dec 07 04:28:22.589322 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Error opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 04:28:22.589326 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Loading rules from directory /usr/local/share/polkit-1/rules.d
+Dec 07 04:28:22.589331 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Error opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 04:28:22.589335 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Loading rules from directory /usr/share/polkit-1/rules.d
+Dec 07 04:28:22.589652 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Finished loading, compiling and executing 4 rules
+Dec 07 04:28:22.600091 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Reloading rules
+Dec 07 04:28:22.600192 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Collecting garbage unconditionally...
+Dec 07 04:28:22.600197 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Loading rules from directory /etc/polkit-1/rules.d
+Dec 07 04:28:22.600218 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Loading rules from directory /run/polkit-1/rules.d
+Dec 07 04:28:22.600225 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Error opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 04:28:22.600232 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Loading rules from directory /usr/local/share/polkit-1/rules.d
+Dec 07 04:28:22.600237 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Error opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 04:28:22.600242 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Loading rules from directory /usr/share/polkit-1/rules.d
+Dec 07 04:28:22.600664 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Finished loading, compiling and executing 5 rules
+Dec 07 04:28:22.745828 yofc-firewall-dp-boot-r371-20261207 useradd[973]: new group: name=kura-key-recovery, GID=989
+Dec 07 04:28:22.746011 yofc-firewall-dp-boot-r371-20261207 useradd[973]: new user: name=kura-key-recovery, UID=990, GID=989, home=/nonexistent, shell=/usr/sbin/nologin, from=none
+Dec 07 04:28:22.766621 yofc-firewall-dp-boot-r371-20261207 groupadd[979]: group added to /etc/group: name=kura-key-control, GID=988
+Dec 07 04:28:22.768323 yofc-firewall-dp-boot-r371-20261207 groupadd[979]: group added to /etc/gshadow: name=kura-key-control
+Dec 07 04:28:22.768563 yofc-firewall-dp-boot-r371-20261207 groupadd[979]: new group: name=kura-key-control, GID=988
+Dec 07 04:28:22.779156 yofc-firewall-dp-boot-r371-20261207 gpasswd[983]: user kura-key-recovery added by root to group kura-key-control
+Dec 07 04:28:22.786198 yofc-firewall-dp-boot-r371-20261207 gpasswd[987]: user kurad added by root to group kura-key-control
+Dec 07 04:28:23.091605 yofc-firewall-dp-boot-r371-20261207 groupadd[1003]: group added to /etc/group: name=kura-clock, GID=987
+Dec 07 04:28:23.093484 yofc-firewall-dp-boot-r371-20261207 groupadd[1003]: group added to /etc/gshadow: name=kura-clock
+Dec 07 04:28:23.093761 yofc-firewall-dp-boot-r371-20261207 groupadd[1003]: new group: name=kura-clock, GID=987
+Dec 07 04:28:23.105628 yofc-firewall-dp-boot-r371-20261207 useradd[1007]: new user: name=kura-clock, UID=989, GID=987, home=/nonexistent, shell=/usr/sbin/nologin, from=none
+Dec 07 04:28:23.167110 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Reloading rules
+Dec 07 04:28:23.167246 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Collecting garbage unconditionally...
+Dec 07 04:28:23.167256 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Loading rules from directory /etc/polkit-1/rules.d
+Dec 07 04:28:23.167287 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Loading rules from directory /run/polkit-1/rules.d
+Dec 07 04:28:23.167299 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Error opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 04:28:23.167313 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Loading rules from directory /usr/local/share/polkit-1/rules.d
+Dec 07 04:28:23.167325 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Error opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 04:28:23.167331 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Loading rules from directory /usr/share/polkit-1/rules.d
+Dec 07 04:28:23.167981 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Finished loading, compiling and executing 6 rules
+Dec 07 04:28:23.168125 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Reloading rules
+Dec 07 04:28:23.168135 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Collecting garbage unconditionally...
+Dec 07 04:28:23.168138 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Loading rules from directory /etc/polkit-1/rules.d
+Dec 07 04:28:23.168148 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Loading rules from directory /run/polkit-1/rules.d
+Dec 07 04:28:23.168153 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Error opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 04:28:23.168158 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Loading rules from directory /usr/local/share/polkit-1/rules.d
+Dec 07 04:28:23.168163 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Error opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 04:28:23.168167 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Loading rules from directory /usr/share/polkit-1/rules.d
+Dec 07 04:28:23.168677 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Finished loading, compiling and executing 6 rules
+Dec 07 04:28:23.188563 yofc-firewall-dp-boot-r371-20261207 dbus-daemon[71]: [system] Reloaded configuration
+Dec 07 04:28:23.364099 yofc-firewall-dp-boot-r371-20261207 dbus-daemon[71]: [system] Activating via systemd: service name='org.freedesktop.timedate1' unit='dbus-org.freedesktop.timedate1.service' requested by ':1.11' (uid=0 pid=1071 comm="timedatectl set-ntp false")
+Dec 07 04:28:23.384342 yofc-firewall-dp-boot-r371-20261207 dbus-daemon[71]: [system] Successfully activated service 'org.freedesktop.timedate1'
+Dec 07 04:28:23.387933 yofc-firewall-dp-boot-r371-20261207 systemd-timedated[1072]: Set NTP to be disabled.
+Dec 07 04:28:24.606065 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Reloading rules
+Dec 07 04:28:24.606107 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Collecting garbage unconditionally...
+Dec 07 04:28:24.606111 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Loading rules from directory /etc/polkit-1/rules.d
+Dec 07 04:28:24.606151 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Loading rules from directory /run/polkit-1/rules.d
+Dec 07 04:28:24.606162 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Error opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 04:28:24.606170 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Loading rules from directory /usr/local/share/polkit-1/rules.d
+Dec 07 04:28:24.606177 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Error opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 04:28:24.606182 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Loading rules from directory /usr/share/polkit-1/rules.d
+Dec 07 04:28:24.607004 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Finished loading, compiling and executing 6 rules
+Dec 07 04:28:26.900192 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Reloading rules
+Dec 07 04:28:26.900222 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Collecting garbage unconditionally...
+Dec 07 04:28:26.900226 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Loading rules from directory /etc/polkit-1/rules.d
+Dec 07 04:28:26.900251 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Loading rules from directory /run/polkit-1/rules.d
+Dec 07 04:28:26.900259 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Error opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 04:28:26.900266 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Loading rules from directory /usr/local/share/polkit-1/rules.d
+Dec 07 04:28:26.900272 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Error opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 04:28:26.900277 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Loading rules from directory /usr/share/polkit-1/rules.d
+Dec 07 04:28:26.901036 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Finished loading, compiling and executing 7 rules
+Dec 07 04:28:26.901081 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Reloading rules
+Dec 07 04:28:26.901091 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Collecting garbage unconditionally...
+Dec 07 04:28:26.901094 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Loading rules from directory /etc/polkit-1/rules.d
+Dec 07 04:28:26.901103 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Loading rules from directory /run/polkit-1/rules.d
+Dec 07 04:28:26.901109 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Error opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 04:28:26.901115 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Loading rules from directory /usr/local/share/polkit-1/rules.d
+Dec 07 04:28:26.901120 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Error opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 07 04:28:26.901124 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Loading rules from directory /usr/share/polkit-1/rules.d
+Dec 07 04:28:26.901583 yofc-firewall-dp-boot-r371-20261207 polkitd[73]: Finished loading, compiling and executing 7 rules
+Dec 07 04:28:27.075656 yofc-firewall-dp-boot-r371-20261207 runuser[1628]: pam_unix(runuser:session): session opened for user kurad(uid=993) by (uid=0)
+Dec 07 04:28:27.093409 yofc-firewall-dp-boot-r371-20261207 runuser[1628]: pam_unix(runuser:session): session closed for user kurad
+Dec 07 04:28:27.106929 yofc-firewall-dp-boot-r371-20261207 Kura[1572]: Kura networking code installed; system networking and snapshots preserved.
+Dec 07 04:28:27.693895 yofc-firewall-dp-boot-r371-20261207 Kura[1715]: Kura management-ui addon install completed.
+Dec 07 04:28:28.261300 yofc-firewall-dp-boot-r371-20261207 Kura[1877]: Kura deployment addon install completed.
+Dec 07 04:28:28.893786 yofc-firewall-dp-boot-r371-20261207 Kura[2058]: Kura wires addon install completed.
+Dec 07 04:28:30.662573 yofc-firewall-dp-boot-r371-20261207 gpasswd[2191]: user kurad added by root to group kura-management
+Dec 07 04:28:35.063546 yofc-firewall-dp-boot-r371-20261207 firewall[2713]: 0 0
+Dec 07 04:28:35.074389 yofc-firewall-dp-boot-r371-20261207 yofc-management-agent[2698]: 2026-12-07T04:28:35.074364Z  INFO yofc_management_agent: agent local control ready socket=/run/kura-management-agent-runtime/control.sock
+Dec 07 04:28:35.249107 yofc-firewall-dp-boot-r371-20261207 python3[2911]: Kura su PAM policy check-installed accepted.
+Dec 07 04:28:35.669365 yofc-firewall-dp-boot-r371-20261207 sh[2953]: [gen_config_ini] duplicate org.eclipse.equinox.wireadmin-1.0.800.jar at siblings/wires/3s/; first kept at kura-core:plugins/3s
+Dec 07 04:28:48.907973 yofc-firewall-dp-boot-r371-20261207 named[109]: received control channel command 'stop'
+Dec 07 04:28:48.908608 yofc-firewall-dp-boot-r371-20261207 named[109]: no longer listening on 127.0.0.1#53
