@@ -1,0 +1,33 @@
+Kura su PAM policy check accepted.
+Kura private encryption key is ready.
+Created symlink '/etc/systemd/system/multi-user.target.wants/kura.service' → '/usr/lib/systemd/system/kura.service'.
+INSTALLER install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Creating group 'kura-journal-export' with GID 992.
+Creating user 'kura-journal-export' (Kura journal export) with UID 992 and GID 992.
+Creating group 'kura-icmp-probe' with GID 991.
+Creating user 'kura-icmp-probe' (Kura ICMP reachability probe) with UID 991 and GID 991.
+Kura su PAM policy check accepted.
+passwd: password changed.
+passwd: password changed.
+Adding user kurad to group dialout
+Kura su PAM policy install accepted.
+Kura root code and private runtime data ownership accepted.
+Kura credential injection is available; fallback not applied.
+INSTALLER install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Setting up symlink /usr/lib/aarch64-linux-gnu/libudev.so.0 -> /usr/lib/aarch64-linux-gnu/libudev.so.1
+[customize_snapshot.py] 2026-12-07 00:36:31 INFO /opt/eclipse/kura/user/snapshots/snapshot_0.xml : successfully edited
+[customize_kura_properties.py] 2026-12-07 00:36:31 INFO Found ethernet interfaces: []
+[customize_kura_properties.py] 2026-12-07 00:36:31 INFO Found wireless interfaces: []
+[customize_kura_properties.py] 2026-12-07 00:36:31 INFO /opt/eclipse/kura/framework/kura.properties : starting editing
+[customize_kura_properties.py] 2026-12-07 00:36:31 INFO /opt/eclipse/kura/framework/kura.properties : successfully edited
+Setting kura RAM to -Xms256m -Xmx1024m
+Updating RAM values for start_kura.sh
+Updating RAM values for start_kura_debug.sh
+Updating RAM values for start_kura_background.sh
+INSTALLER install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Generating 2,048 bit RSA key pair and self-signed certificate (SHA384withRSA) with a validity of 1,000 days
+	for: CN=YOFC, OU=???????????????, O=????????????????????????????????????, L=??????, ST=??????, C=??????
+INSTALLER install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Kura root code and private runtime data ownership accepted.
+INSTALLER install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+PREPARED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux

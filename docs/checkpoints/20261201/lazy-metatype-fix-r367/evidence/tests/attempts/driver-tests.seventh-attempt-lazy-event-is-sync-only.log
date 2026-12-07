@@ -1,0 +1,31 @@
+qwer, ty
+ed
+  spa ce 
+789
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.eclipse.kura.core.test.ComponentConfigurationImplTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   LazyBundleMetadataTest.waitingLazyBundlesAreRegisteredOnceNotRepeatedWhenActiveAndWithdrawnOnRemoval:99 expected: <true> but was: <false>
+[INFO] 
+[ERROR] Tests run: 312, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[ERROR] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  17.712 s
+[INFO] Finished at: 2026-12-07T09:03:11+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.6.0:test (default-test) on project org.eclipse.kura.core.configuration: There are test failures.
+[ERROR] 
+[ERROR] See /Users/heyoulin/iot-kura-develop/git/kura/kura/org.eclipse.kura.core.configuration/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+driver rc=1

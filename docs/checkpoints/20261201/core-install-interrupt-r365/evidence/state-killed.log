@@ -1,0 +1,21 @@
+package: kura-core iF  half-configured 6.0.0+api2~git20261205025458.a04b2f5-1
+agent package: kura-management-agent installed
+--- dpkg --audit:
+The following packages are only half configured, probably due to problems
+configuring them the first time.  The configuration should be retried using
+dpkg --configure <package> or the configure menu option in dselect:
+ kura-core            Open-source IoT edge framework based on Java/OSGi
+
+fence: {'id': 'aad9d7c1-a7b0-44b3-8dcd-d4e04c8e6dff', 'state': 'MAINTENANCE', 'firstAction': 'install'}
+key-service directory: admission.lock,journal.key,maintenance.json,operations,sender-admission.lock
+package-history: 
+/opt/eclipse: .kura-ownership.lock,kura,kura_6.0.0-SNAPSHOT_linux
+/opt/eclipse/kura: /opt/eclipse/kura_6.0.0-SNAPSHOT_linux; entries: .data,bin,data,framework,libexec,log,log4j,packages,plugins,share,siblings,user
+kura.service: unit-file=enabled load=loaded active=inactive mainpid=0 nrestarts=0
+unit assertion lines: AssertPathExists=!/var/lib/kura-key-service/maintenance.json;AssertPathExists=/etc/kura/credentials/kura_encryption_key
+kura units: ●:not-found:inactive kura-firewall-tables.service:inactive:dead ●:not-found:inactive ●:not-found:inactive kura-ownership-markers.service:inactive:dead kura.service:inactive:dead ●:loaded:failed r365-packages.service:active:running kura-bind-service.socket:inactive:dead ●:not-found:inactive kura-command-executor.socket:inactive:dead kura-dhcp-service.socket:inactive:dead kura-firewall-publish.socket:inactive:dead kura-firewall-tables.socket:inactive:dead kura-icmp-probe.socket:inactive:dead kura-journal-export.socket:inactive:dead ●:not-found:inactive kura-modem-driver.socket:inactive:dead kura-modem-reset.socket:inactive:dead kura-ownership-markers.socket:inactive:dead
+kura unit files: kura-bind-service@.service:static kura-clock-broker.service:static kura-clock-chrony-config.service:static kura-clock-chrony-step.service:static kura-clock-rtc-devices.service:static kura-command-executor@.service:static kura-dhcp-service@.service:static kura-dhcp.service:static kura-firewall-publish@.service:static kura-firewall-tables.service:static kura-icmp-probe@.service:static kura-journal-export@.service:static kura-key-recovery.service:disabled kura-key-service.service:static kura-main-generation-proof.service:static kura-management-agent-enrollment@.service:static kura-management-agent-v2.service:disabled kura-management-agent.service:disabled kura-management-enrollment-reader@.service:static kura-modem-driver@.service:static kura-modem-reset@.service:static kura-ownership-markers.service:static kura-recovery-input.service:static kura-recovery-main-reader.service:static kura-recovery-main.service:static kura-snapshot-inventory.service:static kura-snapshot-validation.service:static kura.service:enabled kura-bind-service.socket:static kura-clock-broker.socket:disabled kura-clock-chrony-config.socket:disabled kura-clock-chrony-step.socket:disabled kura-clock-rtc-devices.socket:disabled kura-command-executor.socket:static kura-dhcp-service.socket:static kura-firewall-publish.socket:static kura-firewall-tables.socket:static kura-icmp-probe.socket:static kura-journal-export.socket:static kura-key-service.socket:disabled kura-main-generation-proof.socket:static kura-management-agent-enrollment.socket:disabled kura-management-enrollment-reader.socket:disabled kura-modem-driver.socket:static kura-modem-reset.socket:static kura-ownership-markers.socket:static kura-recovery-input.socket:static kura-recovery-main-reader.socket:static kura-recovery-main.socket:static kura-snapshot-inventory.socket:static kura-snapshot-validation.socket:static
+kura-key-recovery: inactive
+agent service: MainPID=0 ActiveState=inactive UnitFileState=disabled
+agent: not initialized yet (the installer initializes it after Core)
+encryption key: 7ab7fd347a6fc4b1

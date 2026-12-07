@@ -1,0 +1,30 @@
+9896e3e83651d90be0f49f6e1fed70bcd9405c7c
+heyoulin <heyoulin@gmail.com>
+Mon Dec 7 09:11:08 2026 +0800
+Register component definitions of bundles that wait in lazy STARTING
+
+A bundle with a lazy activation policy waits in STARTING until something
+loads a class from it. The metatype tracker followed ACTIVE bundles only, so
+the definitions of such a bundle were missing until it happened to be used,
+while its instances could be configured all the same: the configuration
+service found no definition, silently ignored the update, and the REST caller
+was told it succeeded. On the release set the H2 provider stays in STARTING
+(its DbService component is delayed and nothing consumes it at startup), so
+the two H2 factory definitions were missing and a property change of an H2
+instance was reported as success without being applied.
+
+The tracker now registers the XML definitions of a lazy bundle as soon as it
+is waiting: an opening scan covers the bundles that already wait, the
+synchronous LAZY_ACTIVATION event covers the later ones and is processed on
+the tracker's own thread. The definitions are registered again if the bundle
+is updated while it still waits, withdrawn when it is uninstalled, and not
+repeated when the bundle becomes ACTIVE. The ACTIVE path and the component
+declarations are unchanged.
+
+LazyBundleMetadataTest runs a real framework and fails without the change
+(nothing registered); with it the module's 313 tests pass.
+
+
+ .../ComponentMetaTypeBundleTracker.java            |  48 ++++++-
+ .../core/configuration/LazyBundleMetadataTest.java | 139 +++++++++++++++++++++
+ 2 files changed, 183 insertions(+), 4 deletions(-)

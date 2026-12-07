@@ -1,0 +1,122 @@
+=== definitions shipped in the release set (jar scan) vs. what Kura registered
+definition (factoryPid or pid)                             kind   state     provider bundle                    SCR components in the bundle (immediate?)    registered
+org.apache.felix.fileinstall                               singleton RESOLVED  org.apache.felix.fileinstall                                                    NO  [not lazy]
+org.eclipse.kura.asset                                     factory ACTIVE    org.eclipse.kura.asset.provider    asset(immediate)                             yes
+org.eclipse.kura.configuration.change.manager.Configuratio factory ACTIVE    org.eclipse.kura.configuration.cha ConfigurationChangeManager(immediate)        yes
+org.eclipse.kura.ssl.SslManagerService                     factory ACTIVE    org.eclipse.kura.core              PrivilegedExecutorService(immediate), Unpriv yes
+org.eclipse.kura.core.deployment.CloudDeploymentHandlerV2  singleton ACTIVE    org.eclipse.kura.core.deployment   CloudDeploymentHandlerV2(immediate), Deploym yes
+org.eclipse.kura.identity.LoginBannerService               singleton ACTIVE    org.eclipse.kura.core.identity     IdentityServiceImpl(immediate), LoginBannerS yes
+org.eclipse.kura.identity.PasswordStrengthVerificationServ singleton ACTIVE    org.eclipse.kura.core.identity     IdentityServiceImpl(immediate), LoginBannerS yes
+org.eclipse.kura.core.keystore.FilesystemKeystoreServiceIm factory ACTIVE    org.eclipse.kura.core.keystore     FilesystemKeystoreServiceImpl(delayed), PKCS yes
+org.eclipse.kura.core.keystore.PKCS11KeystoreServiceImpl   factory ACTIVE    org.eclipse.kura.core.keystore     FilesystemKeystoreServiceImpl(delayed), PKCS yes
+org.eclipse.kura.core.token.jwt.issuer.JwtIssuingService   singleton ACTIVE    org.eclipse.kura.core.token.jwt    JwtIssuingService(immediate), JwtVerificatio yes
+org.eclipse.kura.core.token.jwt.verifier.JwtVerificationSe singleton ACTIVE    org.eclipse.kura.core.token.jwt    JwtIssuingService(immediate), JwtVerificatio yes
+org.eclipse.kura.core.db.H2DbServer                        factory ACTIVE    org.eclipse.kura.db.h2db.provider  H2DbService(delayed), H2DbServer(immediate)  yes
+org.eclipse.kura.core.db.H2DbService                       factory ACTIVE    org.eclipse.kura.db.h2db.provider  H2DbService(delayed), H2DbServer(immediate)  yes
+org.eclipse.kura.deployment.agent                          singleton ACTIVE    org.eclipse.kura.deployment.agent  agent(immediate)                             yes
+org.eclipse.kura.event.publisher.EventPublisher            factory ACTIVE    org.eclipse.kura.event.publisher   EventPublisher(immediate)                    yes
+org.eclipse.kura.http.server.manager.HttpService           singleton ACTIVE    org.eclipse.kura.http.server.manag HttpService(immediate)                       yes  [not lazy]
+org.eclipse.kura.clock.ClockService                        singleton ACTIVE    org.eclipse.kura.linux.clock       ClockService(immediate)                      yes
+org.eclipse.kura.watchdog.WatchdogService                  singleton ACTIVE    org.eclipse.kura.linux.watchdog    WatchdogService(immediate)                   yes
+org.eclipse.kura.log.filesystem.provider.FilesystemLogProv factory ACTIVE    org.eclipse.kura.log.filesystem.pr FilesystemLogProvider(immediate)             yes
+org.eclipse.kura.internal.rest.provider.RestService        singleton ACTIVE    org.eclipse.kura.rest.provider     RestService(immediate)                       yes
+org.eclipse.kura.internal.useradmin.store.RoleRepositorySt singleton ACTIVE    org.eclipse.kura.useradmin.store   RoleRepositoryStoreImpl(immediate), ReadOnly yes
+org.eclipse.kura.wire.AIComponent                          factory ACTIVE    org.eclipse.kura.wire.ai.component AIComponent(immediate)                       yes
+org.eclipse.kura.wire.Join                                 factory ACTIVE    org.eclipse.kura.wire.component.jo Join(immediate)                              yes
+org.eclipse.kura.wire.CloudPublisher                       factory ACTIVE    org.eclipse.kura.wire.component.pr CloudPublisher(immediate), CloudSubscriber(i yes
+org.eclipse.kura.wire.CloudSubscriber                      factory ACTIVE    org.eclipse.kura.wire.component.pr CloudPublisher(immediate), CloudSubscriber(i yes
+org.eclipse.kura.wire.Fifo                                 factory ACTIVE    org.eclipse.kura.wire.component.pr CloudPublisher(immediate), CloudSubscriber(i yes
+org.eclipse.kura.wire.Logger                               factory ACTIVE    org.eclipse.kura.wire.component.pr CloudPublisher(immediate), CloudSubscriber(i yes
+org.eclipse.kura.wire.RegexFilter                          factory ACTIVE    org.eclipse.kura.wire.component.pr CloudPublisher(immediate), CloudSubscriber(i yes
+org.eclipse.kura.wire.Timer                                factory ACTIVE    org.eclipse.kura.wire.component.pr CloudPublisher(immediate), CloudSubscriber(i yes
+org.eclipse.kura.wire.WireAsset                            factory ACTIVE    org.eclipse.kura.wire.component.pr CloudPublisher(immediate), CloudSubscriber(i yes
+org.eclipse.kura.wire.DbWireRecordFilter                   factory ACTIVE    org.eclipse.kura.wire.db.component DbWireRecordFilter(immediate), DbWireRecordS yes
+org.eclipse.kura.wire.DbWireRecordStore                    factory ACTIVE    org.eclipse.kura.wire.db.component DbWireRecordFilter(immediate), DbWireRecordS yes
+org.eclipse.kura.wire.WireRecordQuery                      factory ACTIVE    org.eclipse.kura.wire.db.component DbWireRecordFilter(immediate), DbWireRecordS yes
+org.eclipse.kura.wire.WireRecordStore                      factory ACTIVE    org.eclipse.kura.wire.db.component DbWireRecordFilter(immediate), DbWireRecordS yes
+org.eclipse.kura.wire.H2DbWireRecordFilter                 factory ACTIVE    org.eclipse.kura.wire.h2db.compone H2DbWireRecordFilter(immediate), H2DbWireRec yes
+org.eclipse.kura.wire.H2DbWireRecordStore                  factory ACTIVE    org.eclipse.kura.wire.h2db.compone H2DbWireRecordFilter(immediate), H2DbWireRec yes
+org.eclipse.kura.wire.graph.WireGraphService               singleton ACTIVE    org.eclipse.kura.wire.provider     WireGraphService(immediate)                  yes
+org.eclipse.kura.wire.script.tools.ConditionalComponent    factory ACTIVE    org.eclipse.kura.wire.script.tools ConditionalComponent(immediate), FilterCompo yes
+org.eclipse.kura.wire.script.tools.FilterComponent         factory ACTIVE    org.eclipse.kura.wire.script.tools ConditionalComponent(immediate), FilterCompo yes
+
+=== tracked instances without a definition, and whether REST _update applies to them
+org.eclipse.kura.cloud.CloudService                  no definition shipped in any jar     ?                                  ?         -                                                  update=200 applied=False
+org.eclipse.kura.core.data.transport.mqtt.MqttDataTr no definition shipped in any jar     ?                                  ?         -                                                  update=200 applied=False
+org.eclipse.kura.data.DataService                    no definition shipped in any jar     ?                                  ?         -                                                  update=200 applied=False
+
+=== explicit check: REST _update of the default H2 instance (org.eclipse.kura.db.H2DbService)
+H2 provider bundle state: ACTIVE; definition returned: True; _update=200; marker applied=True
+=== SCR components shipped without any metatype definition in their jar
+org.eclipse.equinox.internal.event.EventComponent              ACTIVE    org.eclipse.equinox.event          delayed
+org.eclipse.kura.asset.cloudlet                                ACTIVE    org.eclipse.kura.asset.cloudlet.pr immediate
+org.eclipse.kura.asset.AssetService                            ACTIVE    org.eclipse.kura.asset.helper.prov immediate
+org.eclipse.kura.executor.PrivilegedExecutorService            ACTIVE    org.eclipse.kura.core              immediate
+org.eclipse.kura.executor.UnprivilegedExecutorService          ACTIVE    org.eclipse.kura.core              immediate
+org.eclipse.kura.certificate.CertificatesService               ACTIVE    org.eclipse.kura.core.certificates immediate
+org.eclipse.kura.core.comm.CommConnectionFactory               ACTIVE    org.eclipse.kura.core.comm         delayed
+org.eclipse.kura.core.configuration.CloudConfigurationHandler  ACTIVE    org.eclipse.kura.core.configuratio delayed
+org.eclipse.kura.configuration.ConfigurationService            ACTIVE    org.eclipse.kura.core.configuratio immediate
+org.eclipse.kura.configuration.OperationReceipts               ACTIVE    org.eclipse.kura.core.configuratio immediate
+org.eclipse.kura.crypto.CryptoService                          ACTIVE    org.eclipse.kura.core.crypto       immediate
+org.eclipse.kura.core.deployment.hook.DeploymentHookManager    ACTIVE    org.eclipse.kura.core.deployment   delayed
+org.eclipse.kura.core.identity.IdentityServiceImpl             ACTIVE    org.eclipse.kura.core.identity     immediate
+org.eclipse.kura.core.inventory.InventoryHandlerV1             ACTIVE    org.eclipse.kura.core.inventory    immediate
+org.eclipse.kura.status.CloudConnectionStatusService           STARTING  org.eclipse.kura.core.status       delayed
+org.eclipse.kura.system.SystemService                          ACTIVE    org.eclipse.kura.core.system       immediate
+org.eclipse.kura.system.SystemAdminService                     ACTIVE    org.eclipse.kura.core.system       immediate
+org.eclipse.kura.driver.descriptor.DriverDescriptorService     ACTIVE    org.eclipse.kura.driver.helper.pro immediate
+org.eclipse.kura.net.admin.ipv6.FirewallConfigurationServiceIP ACTIVE    org.eclipse.kura.firewall.agent    immediate
+org.eclipse.kura.net.admin.FirewallConfigurationService        ACTIVE    org.eclipse.kura.firewall.agent    immediate
+org.eclipse.kura.internal.hook.file.move.FileMoveDeploymentHoo ACTIVE    org.eclipse.kura.hook.file.move.pr immediate
+org.eclipse.kura.json.marshaller.unmarshaller.provider         ACTIVE    org.eclipse.kura.json.marshaller.u delayed
+org.eclipse.kura.internal.linux.net.firewall.FirewallProfileSe ACTIVE    org.eclipse.kura.linux.net         immediate
+org.eclipse.kura.net.NetworkService                            ACTIVE    org.eclipse.kura.linux.net         immediate
+org.eclipse.kura.linux.systemd.provider.DnsServerService       ACTIVE    org.eclipse.kura.linux.systemd.pro immediate
+org.eclipse.kura.usb.UsbService                                ACTIVE    org.eclipse.kura.linux.usb         immediate
+org.eclipse.kura.net.admin.FirewallConfigurationService        ACTIVE    org.eclipse.kura.net.admin.firewal immediate
+org.eclipse.kura.net.admin.ipv6.FirewallConfigurationServiceIP ACTIVE    org.eclipse.kura.net.admin.firewal immediate
+org.eclipse.kura.internal.floodingprotection.FloodingProtectio ACTIVE    org.eclipse.kura.network.threat.ma immediate
+ModemManagerPositionProvider                                   ACTIVE    org.eclipse.kura.nm                delayed
+org.eclipse.kura.net.admin.NetworkConfigurationService         ACTIVE    org.eclipse.kura.nm                immediate
+org.eclipse.kura.net.status.NetworkStatusService               ACTIVE    org.eclipse.kura.nm                immediate
+org.eclipse.kura.internal.rest.asset.AssetRestService          ACTIVE    org.eclipse.kura.rest.asset.provid delayed
+org.eclipse.kura.internal.rest.configuration.ConfigurationRest ACTIVE    org.eclipse.kura.rest.configuratio delayed
+org.eclipse.kura.internal.rest.identity.provider.IdentityRestS ACTIVE    org.eclipse.kura.rest.identity.pro immediate
+org.eclipse.kura.internal.rest.identity.provider.IdentityRestS ACTIVE    org.eclipse.kura.rest.identity.pro immediate
+org.eclipse.kura.internal.rest.inventory.InventoryRestService  ACTIVE    org.eclipse.kura.rest.inventory.pr immediate
+org.eclipse.kura.internal.rest.keystore.provider.KeystoreRestS ACTIVE    org.eclipse.kura.rest.keystore.pro immediate
+org.eclipse.kura.internal.rest.keystore.provider.KeystoreRestS ACTIVE    org.eclipse.kura.rest.keystore.pro immediate
+org.eclipse.kura.internal.rest.keystore.request.handler.Keysto ACTIVE    org.eclipse.kura.rest.keystore.pro immediate
+org.eclipse.kura.internal.rest.keystore.request.handler.Keysto ACTIVE    org.eclipse.kura.rest.keystore.pro immediate
+org.eclipse.kura.internal.rest.network.configuration.NetworkTr ACTIVE    org.eclipse.kura.rest.network.conf immediate
+org.eclipse.kura.internal.rest.network.configuration.NetworkCo ACTIVE    org.eclipse.kura.rest.network.conf immediate
+org.eclipse.kura.internal.network.status.provider.NetworkStatu ACTIVE    org.eclipse.kura.rest.network.stat immediate
+org.eclipse.kura.rest.deployment.agent.DeploymentRestService   ACTIVE    org.eclipse.kura.rest.packages.pro delayed
+org.eclipse.kura.rest.deployment.agent.ConcurrentUploadLimiter ACTIVE    org.eclipse.kura.rest.packages.pro delayed
+org.eclipse.kura.rest.deployment.agent.MultipartRequestBodySiz ACTIVE    org.eclipse.kura.rest.packages.pro delayed
+org.eclipse.kura.internal.rest.security.provider.SecurityRestS ACTIVE    org.eclipse.kura.rest.security.pro immediate
+org.eclipse.kura.internal.rest.security.provider.SecurityRestS ACTIVE    org.eclipse.kura.rest.security.pro immediate
+org.eclipse.kura.internal.rest.service.listing.provider.RestSe ACTIVE    org.eclipse.kura.rest.service.list immediate
+org.eclipse.kura.rest.system.SystemRestService                 ACTIVE    org.eclipse.kura.rest.system.provi delayed
+org.eclipse.kura.internal.rest.tamper.detection.TamperDetectio ACTIVE    org.eclipse.kura.rest.tamper.detec immediate
+org.eclipse.kura.internal.rest.tamper.detection.TamperDetectio ACTIVE    org.eclipse.kura.rest.tamper.detec immediate
+org.eclipse.kura.internal.rest.wire.WireRestService            ACTIVE    org.eclipse.kura.rest.wire.provide delayed
+org.eclipse.kura.script.provider.ScriptValidationService       ACTIVE    org.eclipse.kura.script.provider   immediate
+org.eclipse.kura.internal.useradmin.store.ReadOnlyRoleReposito ACTIVE    org.eclipse.kura.useradmin.store   immediate
+org.eclipse.kura.web.Console                                   ACTIVE    org.eclipse.kura.web2              immediate
+org.eclipse.kura.wire.graph.BarrierAggregatorFactory           ACTIVE    org.eclipse.kura.wire.helper.provi delayed
+org.eclipse.kura.wire.graph.CachingAggregatorFactory           ACTIVE    org.eclipse.kura.wire.helper.provi delayed
+org.eclipse.kura.wire.WireComponentDefinitionService           ACTIVE    org.eclipse.kura.wire.helper.provi delayed
+org.eclipse.kura.wire.WireHelperService                        ACTIVE    org.eclipse.kura.wire.helper.provi delayed
+org.eclipse.kura.xml.marshaller.unmarshaller.provider          ACTIVE    org.eclipse.kura.xml.marshaller.un delayed
+WebsecurityFilter                                              ACTIVE    org.eclipse.osgitech.rest          delayed
+org.eclipse.osgitech.rest.runtime.common.ClientBuilderComponen ACTIVE    org.eclipse.osgitech.rest          immediate
+org.eclipse.osgitech.rest.runtime.common.JerseyRuntimeCheck    ACTIVE    org.eclipse.osgitech.rest          immediate
+org.eclipse.osgitech.rest.util.OptionalResponseFilter          ACTIVE    org.eclipse.osgitech.rest          delayed
+JakartarsServletWhiteboardRuntimeComponent                     ACTIVE    org.eclipse.osgitech.rest.servlet. immediate
+
+bundles with definitions and a lazy activation policy: ACTIVE 58 ['org.eclipse.equinox.event', 'org.eclipse.kura.asset.cloudlet.provider', 'org.eclipse.kura.asset.helper.provider', 'org.eclipse.kura.asset.provider', 'org.eclipse.kura.configuration.change.manager', 'org.eclipse.kura.core', 'org.eclipse.kura.core.certificates', 'org.eclipse.kura.core.comm', 'org.eclipse.kura.core.configuration', 'org.eclipse.kura.core.crypto', 'org.eclipse.kura.core.deployment', 'org.eclipse.kura.core.identity', 'org.eclipse.kura.core.inventory', 'org.eclipse.kura.core.keystore', 'org.eclipse.kura.core.system', 'org.eclipse.kura.core.token.jwt', 'org.eclipse.kura.db.h2db.provider', 'org.eclipse.kura.deployment.agent', 'org.eclipse.kura.driver.helper.provider', 'org.eclipse.kura.event.publisher', 'org.eclipse.kura.firewall.agent', 'org.eclipse.kura.hook.file.move.provider', 'org.eclipse.kura.json.marshaller.unmarshaller.provider', 'org.eclipse.kura.linux.clock', 'org.eclipse.kura.linux.net', 'org.eclipse.kura.linux.systemd.provider', 'org.eclipse.kura.linux.usb', 'org.eclipse.kura.linux.watchdog', 'org.eclipse.kura.log.filesystem.provider', 'org.eclipse.kura.net.admin.firewall', 'org.eclipse.kura.network.threat.manager', 'org.eclipse.kura.nm', 'org.eclipse.kura.rest.asset.provider', 'org.eclipse.kura.rest.configuration.provider', 'org.eclipse.kura.rest.identity.provider', 'org.eclipse.kura.rest.inventory.provider', 'org.eclipse.kura.rest.keystore.provider', 'org.eclipse.kura.rest.network.configuration.provider', 'org.eclipse.kura.rest.network.status.provider', 'org.eclipse.kura.rest.packages.provider', 'org.eclipse.kura.rest.provider', 'org.eclipse.kura.rest.security.provider', 'org.eclipse.kura.rest.service.listing.provider', 'org.eclipse.kura.rest.system.provider', 'org.eclipse.kura.rest.tamper.detection.provider', 'org.eclipse.kura.rest.wire.provider', 'org.eclipse.kura.script.provider', 'org.eclipse.kura.useradmin.store', 'org.eclipse.kura.web2', 'org.eclipse.kura.wire.ai.component.provider', 'org.eclipse.kura.wire.component.join.provider', 'org.eclipse.kura.wire.component.provider', 'org.eclipse.kura.wire.db.component.provider', 'org.eclipse.kura.wire.h2db.component.provider', 'org.eclipse.kura.wire.helper.provider', 'org.eclipse.kura.wire.provider', 'org.eclipse.kura.wire.script.tools', 'org.eclipse.kura.xml.marshaller.unmarshaller.provider']
+                                                    not ACTIVE 1 ['org.eclipse.kura.core.status']
+delayed SCR components (immediate=false) in lazy bundles: ['AssetRestService@org.eclipse.kura.rest.asset.provider[ACTIVE]', 'BarrierAggregatorFactory@org.eclipse.kura.wire.helper.provider[ACTIVE]', 'CachingAggregatorFactory@org.eclipse.kura.wire.helper.provider[ACTIVE]', 'CloudConfigurationHandler@org.eclipse.kura.core.configuration[ACTIVE]', 'CloudConnectionStatusService@org.eclipse.kura.core.status[STARTING]', 'CommConnectionFactory@org.eclipse.kura.core.comm[ACTIVE]', 'ConcurrentUploadLimiter@org.eclipse.kura.rest.packages.provider[ACTIVE]', 'ConfigurationRestService@org.eclipse.kura.rest.configuration.provider[ACTIVE]', 'DeploymentHookManager@org.eclipse.kura.core.deployment[ACTIVE]', 'DeploymentRestService@org.eclipse.kura.rest.packages.provider[ACTIVE]', 'EventComponent@org.eclipse.equinox.event[ACTIVE]', 'FilesystemKeystoreServiceImpl@org.eclipse.kura.core.keystore[ACTIVE]', 'H2DbService@org.eclipse.kura.db.h2db.provider[ACTIVE]', 'ModemManagerPositionProvider@org.eclipse.kura.nm[ACTIVE]', 'MultipartRequestBodySizeLimiter@org.eclipse.kura.rest.packages.provider[ACTIVE]', 'PKCS11KeystoreServiceImpl@org.eclipse.kura.core.keystore[ACTIVE]', 'SystemRestService@org.eclipse.kura.rest.system.provider[ACTIVE]', 'WireComponentDefinitionService@org.eclipse.kura.wire.helper.provider[ACTIVE]', 'WireHelperService@org.eclipse.kura.wire.helper.provider[ACTIVE]', 'WireRestService@org.eclipse.kura.rest.wire.provider[ACTIVE]', 'provider@org.eclipse.kura.json.marshaller.unmarshaller.provider[ACTIVE]', 'provider@org.eclipse.kura.xml.marshaller.unmarshaller.provider[ACTIVE]']
+saved diag-after.json

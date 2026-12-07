@@ -1,0 +1,2929 @@
+{
+ "phase": "fixed",
+ "h2": {
+  "marker_status": 200,
+  "marker_applied": true,
+  "definition": true,
+  "checkpoint_before": 900,
+  "checkpoint_set_status": 200,
+  "checkpoint_applied": 1000,
+  "checkpoint_invalid_status": 200,
+  "checkpoint_after_invalid": 1,
+  "checkpoint_restored": 900,
+  "restore_status": 200
+ },
+ "bundles": {
+  "org.eclipse.osgi": "ACTIVE",
+  "org.objectweb.asm": "RESOLVED",
+  "org.objectweb.asm.tree.analysis": "RESOLVED",
+  "org.objectweb.asm.commons": "RESOLVED",
+  "org.objectweb.asm.tree": "RESOLVED",
+  "org.objectweb.asm.util": "RESOLVED",
+  "org.eclipse.equinox.console": "RESOLVED",
+  "jcl.over.slf4j": "ACTIVE",
+  "jul.to.slf4j": "ACTIVE",
+  "org.apache.logging.log4j.api": "ACTIVE",
+  "org.apache.logging.log4j.core": "ACTIVE",
+  "org.apache.logging.log4j.slf4j2.impl": "ACTIVE",
+  "org.apache.aries.spifly.dynamic.bundle": "ACTIVE",
+  "org.apache.felix.scr": "ACTIVE",
+  "org.eclipse.equinox.cm": "ACTIVE",
+  "org.eclipse.equinox.common": "ACTIVE",
+  "org.eclipse.equinox.event": "ACTIVE",
+  "org.eclipse.equinox.metatype": "ACTIVE",
+  "org.eclipse.equinox.registry": "ACTIVE",
+  "org.eclipse.equinox.util": "ACTIVE",
+  "slf4j.api": "ACTIVE",
+  "jakarta.activation-api": "RESOLVED",
+  "jakarta.annotation-api": "RESOLVED",
+  "jakarta.xml.bind-api": "RESOLVED",
+  "jakarta.xml.soap-api": "RESOLVED",
+  "jakarta.xml.ws-api": "RESOLVED",
+  "org.osgi.service.cm": "RESOLVED",
+  "org.osgi.service.component": "RESOLVED",
+  "org.osgi.service.coordinator": "RESOLVED",
+  "org.osgi.service.device": "RESOLVED",
+  "org.osgi.service.event": "RESOLVED",
+  "org.osgi.service.log.stream": "RESOLVED",
+  "org.osgi.service.metatype": "RESOLVED",
+  "org.osgi.service.prefs": "RESOLVED",
+  "org.osgi.service.provisioning": "RESOLVED",
+  "org.osgi.service.upnp": "RESOLVED",
+  "org.osgi.service.useradmin": "RESOLVED",
+  "org.osgi.service.wireadmin": "RESOLVED",
+  "org.osgi.util.function": "RESOLVED",
+  "org.osgi.util.measurement": "RESOLVED",
+  "org.osgi.util.position": "RESOLVED",
+  "org.osgi.util.promise": "RESOLVED",
+  "org.osgi.util.pushstream": "RESOLVED",
+  "org.osgi.util.xml": "RESOLVED",
+  "com.sun.xml.bind.jaxb-osgi": "ACTIVE",
+  "org.eclipse.osgi.util": "ACTIVE",
+  "org.osgi.service.http.whiteboard": "ACTIVE",
+  "org.osgi.service.servlet": "ACTIVE",
+  "org.glassfish.hk2.osgi-resource-locator": "ACTIVE",
+  "com.zaxxer.HikariCP": "RESOLVED",
+  "org.glassfish.hk2.external.aopalliance-repackaged": "RESOLVED",
+  "bcpg": "RESOLVED",
+  "bcpkix": "RESOLVED",
+  "bcprov": "RESOLVED",
+  "bctls": "RESOLVED",
+  "bcutil": "RESOLVED",
+  "com.google.guava.failureaccess": "RESOLVED",
+  "org.apache.geronimo.specs.geronimo-jms_2.0_spec": "RESOLVED",
+  "org.apache.geronimo.specs.geronimo-json_1.0_spec": "RESOLVED",
+  "org.apache.geronimo.specs.geronimo-jta_1.1_spec": "RESOLVED",
+  "com.google.gson": "RESOLVED",
+  "com.google.guava": "RESOLVED",
+  "org.glassfish.hk2.api": "RESOLVED",
+  "org.glassfish.hk2.locator": "RESOLVED",
+  "org.glassfish.hk2.utils": "RESOLVED",
+  "jakarta.inject.jakarta.inject-api": "RESOLVED",
+  "jakarta.validation.jakarta.validation-api": "RESOLVED",
+  "javassist": "RESOLVED",
+  "org.glassfish.jersey.core.jersey-client": "ACTIVE",
+  "org.glassfish.jersey.core.jersey-common": "ACTIVE",
+  "org.glassfish.jersey.containers.jersey-container-servlet": "RESOLVED",
+  "org.glassfish.jersey.containers.jersey-container-servlet-core": "RESOLVED",
+  "org.glassfish.jersey.ext.jersey-entity-filtering": "RESOLVED",
+  "org.glassfish.jersey.inject.jersey-hk2": "ACTIVE",
+  "org.glassfish.jersey.media.jersey-media-jaxb": "RESOLVED",
+  "org.glassfish.jersey.media.jersey-media-multipart": "RESOLVED",
+  "org.glassfish.jersey.media.jersey-media-sse": "RESOLVED",
+  "org.glassfish.jersey.core.jersey-server": "RESOLVED",
+  "org.jvnet.mimepull": "RESOLVED",
+  "io.netty.buffer": "RESOLVED",
+  "io.netty.codec": "RESOLVED",
+  "io.netty.codec-base": "RESOLVED",
+  "io.netty.codec-compression": "RESOLVED",
+  "io.netty.codec-haproxy": "RESOLVED",
+  "io.netty.codec-http": "RESOLVED",
+  "io.netty.codec-mqtt": "RESOLVED",
+  "io.netty.common": "RESOLVED",
+  "io.netty.handler": "RESOLVED",
+  "io.netty.resolver": "RESOLVED",
+  "io.netty.transport": "RESOLVED",
+  "io.netty.transport-classes-epoll": "RESOLVED",
+  "io.netty.transport-classes-kqueue": "RESOLVED",
+  "io.netty.transport-native-epoll": "RESOLVED",
+  "io.netty.transport-native-kqueue": "RESOLVED",
+  "io.netty.transport-native-unix-common": "RESOLVED",
+  "org.apache.servicemix.bundles.c3p0": "RESOLVED",
+  "org.eclipse.paho.client.mqttv3": "STARTING",
+  "com.google.protobuf": "RESOLVED",
+  "quartz": "RESOLVED",
+  "org.apache.commons.commons-fileupload2-core": "ACTIVE",
+  "org.apache.commons.commons-fileupload2-jakarta-servlet5": "ACTIVE",
+  "org.apache.commons.commons-io": "ACTIVE",
+  "org.apache.commons.commons-net": "ACTIVE",
+  "com.h2database": "ACTIVE",
+  "org.knowhowlab.osgi.monitoradmin": "ACTIVE",
+  "org.apache.felix.dependencymanager": "ACTIVE",
+  "org.apache.felix.deploymentadmin": "ACTIVE",
+  "org.apache.felix.useradmin": "ACTIVE",
+  "org.apache.servicemix.bundles.spring-beans": "ACTIVE",
+  "org.apache.servicemix.bundles.spring-context": "ACTIVE",
+  "org.apache.servicemix.bundles.spring-core": "ACTIVE",
+  "org.apache.servicemix.bundles.spring-expression": "ACTIVE",
+  "org.apache.servicemix.bundles.spring-jms": "ACTIVE",
+  "org.apache.servicemix.bundles.spring-tx": "ACTIVE",
+  "org.eclipse.equinox.wireadmin": "ACTIVE",
+  "org.eclipse.kura.api": "ACTIVE",
+  "org.eclipse.kura.core.crypto": "ACTIVE",
+  "org.eclipse.kura.json.marshaller.unmarshaller.provider": "ACTIVE",
+  "org.eclipse.kura.useradmin.store": "ACTIVE",
+  "org.eclipse.kura.xml.marshaller.unmarshaller.provider": "ACTIVE",
+  "org.eclipse.kura.core.status": "STARTING",
+  "org.eclipse.kura.db.h2db.provider": "STARTING",
+  "org.eclipse.kura.linux.clock": "ACTIVE",
+  "org.eclipse.kura.linux.usb": "ACTIVE",
+  "org.eclipse.kura.linux.usb.aarch64": "RESOLVED",
+  "org.eclipse.kura.linux.watchdog": "ACTIVE",
+  "org.eclipse.kura.request.handler.jaxrs": "ACTIVE",
+  "org.apache.commons.lang3": "ACTIVE",
+  "org.eclipse.kura.asset.provider": "ACTIVE",
+  "org.eclipse.kura.configuration.change.manager": "ACTIVE",
+  "org.eclipse.kura.core": "ACTIVE",
+  "org.eclipse.kura.core.certificates": "ACTIVE",
+  "org.eclipse.kura.core.comm": "ACTIVE",
+  "org.eclipse.kura.core.configuration": "ACTIVE",
+  "org.eclipse.kura.core.identity": "ACTIVE",
+  "org.eclipse.kura.core.inventory": "ACTIVE",
+  "org.eclipse.kura.core.keystore": "ACTIVE",
+  "org.eclipse.kura.core.system": "ACTIVE",
+  "org.eclipse.kura.core.token.jwt": "ACTIVE",
+  "org.eclipse.kura.driver.helper.provider": "ACTIVE",
+  "org.eclipse.kura.jul.to.slf4j.configuration": "ACTIVE",
+  "org.eclipse.kura.localization": "ACTIVE",
+  "org.eclipse.kura.log.filesystem.provider": "ACTIVE",
+  "org.eclipse.kura.rest.configuration.provider": "ACTIVE",
+  "org.eclipse.kura.rest.identity.provider": "ACTIVE",
+  "org.eclipse.kura.rest.inventory.provider": "ACTIVE",
+  "org.eclipse.kura.rest.keystore.provider": "ACTIVE",
+  "org.eclipse.kura.rest.provider": "ACTIVE",
+  "org.eclipse.kura.rest.security.provider": "ACTIVE",
+  "org.eclipse.kura.rest.service.listing.provider": "ACTIVE",
+  "org.eclipse.kura.rest.system.provider": "ACTIVE",
+  "org.eclipse.kura.rest.tamper.detection.provider": "ACTIVE",
+  "org.eclipse.kura.script.provider": "ACTIVE",
+  "org.eclipse.kura.util": "ACTIVE",
+  "org.eclipse.jetty.http": "RESOLVED",
+  "org.eclipse.jetty.io": "RESOLVED",
+  "org.eclipse.jetty.security": "RESOLVED",
+  "org.eclipse.jetty.server": "RESOLVED",
+  "org.eclipse.jetty.session": "RESOLVED",
+  "org.eclipse.jetty.util": "RESOLVED",
+  "org.apache.felix.gogo.command": "ACTIVE",
+  "org.apache.felix.gogo.runtime": "ACTIVE",
+  "org.apache.felix.gogo.shell": "ACTIVE",
+  "org.apache.felix.http.proxy": "RESOLVED",
+  "org.apache.felix.http.servlet-api": "RESOLVED",
+  "org.apache.felix.http.wrappers": "RESOLVED",
+  "org.eclipse.osgitech.rest.sse": "RESOLVED",
+  "jakarta.ws.rs-api": "ACTIVE",
+  "org.eclipse.jetty.ee10.servlet": "ACTIVE",
+  "org.apache.felix.http.bridge": "ACTIVE",
+  "org.eclipse.kura.event.publisher": "ACTIVE",
+  "org.eclipse.kura.http.server.manager": "ACTIVE",
+  "org.eclipse.osgitech.rest": "ACTIVE",
+  "org.eclipse.osgitech.rest.servlet.whiteboard": "ACTIVE",
+  "org.osgi.service.jakartars": "ACTIVE",
+  "org.apache.commons.commons-codec": "RESOLVED",
+  "org.apache.commons.commons-configuration2": "RESOLVED",
+  "org.apache.commons.commons-exec": "RESOLVED",
+  "org.apache.commons.text": "RESOLVED",
+  "groovy": "RESOLVED",
+  "groovy-datetime": "RESOLVED",
+  "groovy-dateutil": "RESOLVED",
+  "groovy-json": "RESOLVED",
+  "groovy-sql": "RESOLVED",
+  "groovy-templates": "RESOLVED",
+  "groovy-xml": "RESOLVED",
+  "io.vertx.auth-common": "RESOLVED",
+  "io.vertx.core": "RESOLVED",
+  "io.vertx.core-logging": "RESOLVED",
+  "io.vertx.uri-template": "RESOLVED",
+  "io.vertx.web-client": "RESOLVED",
+  "io.vertx.web-common": "RESOLVED",
+  "com.fazecast.jSerialComm": "RESOLVED",
+  "com.fasterxml.jackson.core.jackson-annotations": "RESOLVED",
+  "com.fasterxml.jackson.core.jackson-core": "RESOLVED",
+  "tools.jackson.core.jackson-core": "RESOLVED",
+  "com.fasterxml.jackson.core.jackson-databind": "RESOLVED",
+  "tools.jackson.core.jackson-databind": "RESOLVED",
+  "tools.jackson.dataformat.jackson-dataformat-yaml": "RESOLVED",
+  "tools.jackson.module.jackson-module-jaxb-annotations": "INSTALLED",
+  "jakarta.jms-api": "RESOLVED",
+  "org.jspecify.jspecify": "RESOLVED",
+  "minimal-json": "RESOLVED",
+  "io.netty.codec-dns": "RESOLVED",
+  "io.netty.codec-http2": "RESOLVED",
+  "io.netty.codec-socks": "RESOLVED",
+  "io.netty.handler-proxy": "RESOLVED",
+  "io.netty.resolver-dns": "RESOLVED",
+  "org.apache.felix.fileinstall": "RESOLVED",
+  "org.eclipse.kura.localization.resources": "RESOLVED",
+  "org.eclipse.paho.mqttv5.client": "RESOLVED",
+  "org.yaml.snakeyaml": "RESOLVED",
+  "org.snakeyaml.engine": "RESOLVED",
+  "io.vavr": "RESOLVED",
+  "com.sun.jna": "ACTIVE",
+  "org.eclipse.kura.management.bridge": "ACTIVE",
+  "org.eclipse.kura.linux.net": "ACTIVE",
+  "org.eclipse.kura.linux.systemd.provider": "ACTIVE",
+  "org.eclipse.kura.core.net": "ACTIVE",
+  "org.eclipse.kura.net.configuration": "ACTIVE",
+  "org.eclipse.kura.network.threat.manager": "ACTIVE",
+  "org.eclipse.kura.rest.network.configuration.provider": "ACTIVE",
+  "org.eclipse.kura.firewall.agent": "ACTIVE",
+  "org.eclipse.kura.net.admin.firewall": "ACTIVE",
+  "org.eclipse.kura.nm": "ACTIVE",
+  "org.eclipse.kura.rest.network.status.provider": "ACTIVE",
+  "org.apache.commons.commons-csv": "ACTIVE",
+  "org.eclipse.kura.web2": "ACTIVE",
+  "org.eclipse.kura.core.deployment": "ACTIVE",
+  "org.eclipse.kura.rest.packages.provider": "ACTIVE",
+  "org.eclipse.kura.deployment.agent": "ACTIVE",
+  "org.eclipse.kura.hook.file.move.provider": "ACTIVE",
+  "org.eclipse.kura.asset.cloudlet.provider": "ACTIVE",
+  "org.eclipse.kura.asset.helper.provider": "ACTIVE",
+  "org.eclipse.kura.rest.asset.provider": "ACTIVE",
+  "org.eclipse.kura.wire.component.join.provider": "ACTIVE",
+  "org.eclipse.kura.wire.component.provider": "ACTIVE",
+  "org.eclipse.kura.wire.db.component.provider": "ACTIVE",
+  "org.eclipse.kura.wire.h2db.component.provider": "ACTIVE",
+  "org.eclipse.kura.wire.helper.provider": "ACTIVE",
+  "org.eclipse.kura.wire.provider": "ACTIVE",
+  "org.eclipse.kura.wire.script.tools": "ACTIVE",
+  "org.eclipse.kura.rest.wire.provider": "ACTIVE",
+  "org.eclipse.kura.wire.ai.component.provider": "ACTIVE"
+ },
+ "jars": {
+  "org.eclipse.equinox.event": {
+   "jar": "plugins/1s/org.eclipse.equinox.event-1.7.300.jar",
+   "lazy": true,
+   "designates": [],
+   "components": [
+    {
+     "name": "org.eclipse.equinox.internal.event.EventComponent",
+     "immediate": "false",
+     "policy": null,
+     "file": "org.eclipse.equinox.internal.event.EventComponent.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.core.crypto": {
+   "jar": "plugins/3s/org.eclipse.kura.core.crypto-2.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [],
+   "components": [
+    {
+     "name": "org.eclipse.kura.crypto.CryptoService",
+     "immediate": "true",
+     "policy": "optional",
+     "file": "crypto.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.json.marshaller.unmarshaller.provider": {
+   "jar": "plugins/3s/org.eclipse.kura.json.marshaller.unmarshaller.provider-2.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [],
+   "components": [
+    {
+     "name": "org.eclipse.kura.json.marshaller.unmarshaller.provider",
+     "immediate": "false",
+     "policy": null,
+     "file": "JsonMarshallerUnmarshallerComponent.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.useradmin.store": {
+   "jar": "plugins/3s/org.eclipse.kura.useradmin.store-2.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [
+    {
+     "pid": "org.eclipse.kura.internal.useradmin.store.RoleRepositoryStoreImpl",
+     "factoryPid": null,
+     "file": "org.eclipse.kura.internal.useradmin.store.RoleRepositoryStoreImpl.xml"
+    }
+   ],
+   "components": [
+    {
+     "name": "org.eclipse.kura.internal.useradmin.store.RoleRepositoryStoreImpl",
+     "immediate": "true",
+     "policy": "require",
+     "file": "org.eclipse.kura.internal.useradmin.store.RoleRepositoryStoreImpl.xml"
+    },
+    {
+     "name": "org.eclipse.kura.internal.useradmin.store.ReadOnlyRoleRepositoryStore",
+     "immediate": "true",
+     "policy": "require",
+     "file": "readOnlyRoles.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.xml.marshaller.unmarshaller.provider": {
+   "jar": "plugins/3s/org.eclipse.kura.xml.marshaller.unmarshaller.provider-2.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [],
+   "components": [
+    {
+     "name": "org.eclipse.kura.xml.marshaller.unmarshaller.provider",
+     "immediate": "false",
+     "policy": null,
+     "file": "XmlMarshallerUnmarshallerComponent.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.core.status": {
+   "jar": "plugins/4/org.eclipse.kura.core.status-2.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [],
+   "components": [
+    {
+     "name": "org.eclipse.kura.status.CloudConnectionStatusService",
+     "immediate": "false",
+     "policy": null,
+     "file": "status.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.db.h2db.provider": {
+   "jar": "plugins/4/org.eclipse.kura.db.h2db.provider-1.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [
+    {
+     "pid": "org.eclipse.kura.core.db.H2DbServer",
+     "factoryPid": "org.eclipse.kura.core.db.H2DbServer",
+     "file": "org.eclipse.kura.core.db.H2DbServer.xml"
+    },
+    {
+     "pid": "org.eclipse.kura.core.db.H2DbService",
+     "factoryPid": "org.eclipse.kura.core.db.H2DbService",
+     "file": "org.eclipse.kura.core.db.H2DbService.xml"
+    }
+   ],
+   "components": [
+    {
+     "name": "org.eclipse.kura.core.db.H2DbService",
+     "immediate": "false",
+     "policy": "require",
+     "file": "h2db.xml"
+    },
+    {
+     "name": "org.eclipse.kura.core.db.H2DbServer",
+     "immediate": "true",
+     "policy": "require",
+     "file": "h2dbserver.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.linux.clock": {
+   "jar": "plugins/4/org.eclipse.kura.linux.clock-2.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [
+    {
+     "pid": "org.eclipse.kura.clock.ClockService",
+     "factoryPid": null,
+     "file": "org.eclipse.kura.clock.ClockService.xml"
+    }
+   ],
+   "components": [
+    {
+     "name": "org.eclipse.kura.clock.ClockService",
+     "immediate": "true",
+     "policy": "require",
+     "file": "clock.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.linux.usb": {
+   "jar": "plugins/4/org.eclipse.kura.linux.usb-2.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [],
+   "components": [
+    {
+     "name": "org.eclipse.kura.usb.UsbService",
+     "immediate": "true",
+     "policy": null,
+     "file": "usb.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.linux.watchdog": {
+   "jar": "plugins/4/org.eclipse.kura.linux.watchdog-2.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [
+    {
+     "pid": "org.eclipse.kura.watchdog.WatchdogService",
+     "factoryPid": null,
+     "file": "org.eclipse.kura.watchdog.WatchdogService.xml"
+    }
+   ],
+   "components": [
+    {
+     "name": "org.eclipse.kura.watchdog.WatchdogService",
+     "immediate": "true",
+     "policy": "require",
+     "file": "watchdog.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.asset.provider": {
+   "jar": "plugins/4s/org.eclipse.kura.asset.provider-3.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [
+    {
+     "pid": "org.eclipse.kura.asset",
+     "factoryPid": "org.eclipse.kura.asset",
+     "file": "org.eclipse.kura.asset.xml"
+    }
+   ],
+   "components": [
+    {
+     "name": "org.eclipse.kura.asset",
+     "immediate": "true",
+     "policy": "require",
+     "file": "AssetComponent.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.configuration.change.manager": {
+   "jar": "plugins/4s/org.eclipse.kura.configuration.change.manager-2.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [
+    {
+     "pid": null,
+     "factoryPid": "org.eclipse.kura.configuration.change.manager.ConfigurationChangeManager",
+     "file": "org.eclipse.kura.configuration.change.manager.ConfigurationChangeManager.xml"
+    }
+   ],
+   "components": [
+    {
+     "name": "org.eclipse.kura.configuration.change.manager.ConfigurationChangeManager",
+     "immediate": "true",
+     "policy": "require",
+     "file": "org.eclipse.kura.configuration.change.manager.ConfigurationChangeManager.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.core": {
+   "jar": "plugins/4s/org.eclipse.kura.core-2.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [
+    {
+     "pid": null,
+     "factoryPid": "org.eclipse.kura.ssl.SslManagerService",
+     "file": "org.eclipse.kura.ssl.SslManagerService.xml"
+    }
+   ],
+   "components": [
+    {
+     "name": "org.eclipse.kura.executor.PrivilegedExecutorService",
+     "immediate": "true",
+     "policy": null,
+     "file": "executorPrivileged.xml"
+    },
+    {
+     "name": "org.eclipse.kura.executor.UnprivilegedExecutorService",
+     "immediate": "true",
+     "policy": null,
+     "file": "executorUnprivileged.xml"
+    },
+    {
+     "name": "org.eclipse.kura.ssl.SslManagerService",
+     "immediate": "true",
+     "policy": "require",
+     "file": "ssl.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.core.certificates": {
+   "jar": "plugins/4s/org.eclipse.kura.core.certificates-2.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [],
+   "components": [
+    {
+     "name": "org.eclipse.kura.certificate.CertificatesService",
+     "immediate": "true",
+     "policy": "optional",
+     "file": "CertificatesService.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.core.comm": {
+   "jar": "plugins/4s/org.eclipse.kura.core.comm-2.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [],
+   "components": [
+    {
+     "name": "org.eclipse.kura.core.comm.CommConnectionFactory",
+     "immediate": "false",
+     "policy": null,
+     "file": "comm.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.core.configuration": {
+   "jar": "plugins/4s/org.eclipse.kura.core.configuration-3.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [],
+   "components": [
+    {
+     "name": "org.eclipse.kura.core.configuration.CloudConfigurationHandler",
+     "immediate": "false",
+     "policy": null,
+     "file": "cloudConfigurationHandler.xml"
+    },
+    {
+     "name": "org.eclipse.kura.configuration.ConfigurationService",
+     "immediate": "true",
+     "policy": null,
+     "file": "configuration.xml"
+    },
+    {
+     "name": "org.eclipse.kura.configuration.OperationReceipts",
+     "immediate": "true",
+     "policy": null,
+     "file": "operationReceipts.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.core.identity": {
+   "jar": "plugins/4s/org.eclipse.kura.core.identity-2.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [
+    {
+     "pid": "org.eclipse.kura.identity.LoginBannerService",
+     "factoryPid": null,
+     "file": "org.eclipse.kura.identity.LoginBannerService.xml"
+    },
+    {
+     "pid": "org.eclipse.kura.identity.PasswordStrengthVerificationService",
+     "factoryPid": null,
+     "file": "org.eclipse.kura.identity.PasswordStrengthVerificationService.xml"
+    }
+   ],
+   "components": [
+    {
+     "name": "org.eclipse.kura.core.identity.IdentityServiceImpl",
+     "immediate": "true",
+     "policy": null,
+     "file": "org.eclipse.kura.core.identity.IdentityServiceImpl.xml"
+    },
+    {
+     "name": "org.eclipse.kura.identity.LoginBannerService",
+     "immediate": "true",
+     "policy": "require",
+     "file": "org.eclipse.kura.identity.LoginBannerService.xml"
+    },
+    {
+     "name": "org.eclipse.kura.identity.PasswordStrengthVerificationService",
+     "immediate": "true",
+     "policy": "require",
+     "file": "org.eclipse.kura.identity.PasswordStrengthVerificationService.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.core.inventory": {
+   "jar": "plugins/4s/org.eclipse.kura.core.inventory-2.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [],
+   "components": [
+    {
+     "name": "org.eclipse.kura.core.inventory.InventoryHandlerV1",
+     "immediate": "true",
+     "policy": "optional",
+     "file": "inventory.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.core.keystore": {
+   "jar": "plugins/4s/org.eclipse.kura.core.keystore-2.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [
+    {
+     "pid": "org.eclipse.kura.core.keystore.FilesystemKeystoreServiceImpl",
+     "factoryPid": "org.eclipse.kura.core.keystore.FilesystemKeystoreServiceImpl",
+     "file": "org.eclipse.kura.core.keystore.FilesystemKeystoreServiceImpl.xml"
+    },
+    {
+     "pid": null,
+     "factoryPid": "org.eclipse.kura.core.keystore.PKCS11KeystoreServiceImpl",
+     "file": "org.eclipse.kura.core.keystore.PKCS11KeystoreServiceImpl.xml"
+    }
+   ],
+   "components": [
+    {
+     "name": "org.eclipse.kura.core.keystore.FilesystemKeystoreServiceImpl",
+     "immediate": "false",
+     "policy": "require",
+     "file": "org.eclipse.kura.core.keystore.keystoreService.xml"
+    },
+    {
+     "name": "org.eclipse.kura.core.keystore.PKCS11KeystoreServiceImpl",
+     "immediate": "false",
+     "policy": "require",
+     "file": "org.eclipse.kura.core.keystore.pkcs11KeystoreService.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.core.system": {
+   "jar": "plugins/4s/org.eclipse.kura.core.system-2.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [],
+   "components": [
+    {
+     "name": "org.eclipse.kura.system.SystemService",
+     "immediate": "true",
+     "policy": null,
+     "file": "system.xml"
+    },
+    {
+     "name": "org.eclipse.kura.system.SystemAdminService",
+     "immediate": "true",
+     "policy": null,
+     "file": "systemAdmin.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.core.token.jwt": {
+   "jar": "plugins/4s/org.eclipse.kura.core.token.jwt-1.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [
+    {
+     "pid": "org.eclipse.kura.core.token.jwt.issuer.JwtIssuingService",
+     "factoryPid": null,
+     "file": "org.eclipse.kura.core.token.jwt.issuer.JwtIssuingService.xml"
+    },
+    {
+     "pid": "org.eclipse.kura.core.token.jwt.verifier.JwtVerificationService",
+     "factoryPid": null,
+     "file": "org.eclipse.kura.core.token.jwt.verifier.JwtVerificationService.xml"
+    }
+   ],
+   "components": [
+    {
+     "name": "org.eclipse.kura.core.token.jwt.issuer.JwtIssuingService",
+     "immediate": "true",
+     "policy": "require",
+     "file": "org.eclipse.kura.core.token.jwt.issuer.JwtIssuingService.xml"
+    },
+    {
+     "name": "org.eclipse.kura.core.token.jwt.verifier.JwtVerificationService",
+     "immediate": "true",
+     "policy": "require",
+     "file": "org.eclipse.kura.core.token.jwt.verifier.JwtVerificationService.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.driver.helper.provider": {
+   "jar": "plugins/4s/org.eclipse.kura.driver.helper.provider-2.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [],
+   "components": [
+    {
+     "name": "org.eclipse.kura.driver.descriptor.DriverDescriptorService",
+     "immediate": "true",
+     "policy": null,
+     "file": "DriverDescriptorComponent.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.log.filesystem.provider": {
+   "jar": "plugins/4s/org.eclipse.kura.log.filesystem.provider-2.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [
+    {
+     "pid": "org.eclipse.kura.log.filesystem.provider.FilesystemLogProvider",
+     "factoryPid": "org.eclipse.kura.log.filesystem.provider.FilesystemLogProvider",
+     "file": "org.eclipse.kura.log.filesystem.provider.FilesystemLogProvider.xml"
+    }
+   ],
+   "components": [
+    {
+     "name": "org.eclipse.kura.log.filesystem.provider.FilesystemLogProvider",
+     "immediate": "true",
+     "policy": "require",
+     "file": "FilesystemLogProvider.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.rest.configuration.provider": {
+   "jar": "plugins/4s/org.eclipse.kura.rest.configuration.provider-2.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [],
+   "components": [
+    {
+     "name": "org.eclipse.kura.internal.rest.configuration.ConfigurationRestService",
+     "immediate": "false",
+     "policy": null,
+     "file": "configuration_rest_service.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.rest.identity.provider": {
+   "jar": "plugins/4s/org.eclipse.kura.rest.identity.provider-2.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [],
+   "components": [
+    {
+     "name": "org.eclipse.kura.internal.rest.identity.provider.IdentityRestServiceV1",
+     "immediate": "true",
+     "policy": null,
+     "file": "IdentityRestServiceV1.xml"
+    },
+    {
+     "name": "org.eclipse.kura.internal.rest.identity.provider.IdentityRestServiceV2",
+     "immediate": "true",
+     "policy": null,
+     "file": "IdentityRestServiceV2.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.rest.inventory.provider": {
+   "jar": "plugins/4s/org.eclipse.kura.rest.inventory.provider-2.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [],
+   "components": [
+    {
+     "name": "org.eclipse.kura.internal.rest.inventory.InventoryRestService",
+     "immediate": "true",
+     "policy": null,
+     "file": "inventory_rest_service.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.rest.keystore.provider": {
+   "jar": "plugins/4s/org.eclipse.kura.rest.keystore.provider-1.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [],
+   "components": [
+    {
+     "name": "org.eclipse.kura.internal.rest.keystore.provider.KeystoreRestServiceV1",
+     "immediate": "true",
+     "policy": null,
+     "file": "org.eclipse.kura.internal.rest.keystore.provider.KeystoreRestServiceV1.xml"
+    },
+    {
+     "name": "org.eclipse.kura.internal.rest.keystore.provider.KeystoreRestServiceV2",
+     "immediate": "true",
+     "policy": null,
+     "file": "org.eclipse.kura.internal.rest.keystore.provider.KeystoreRestServiceV2.xml"
+    },
+    {
+     "name": "org.eclipse.kura.internal.rest.keystore.request.handler.KeystoreRequestHandlerV1",
+     "immediate": "true",
+     "policy": null,
+     "file": "org.eclipse.kura.internal.rest.keystore.request.handler.KeystoreServiceRequestHandlerV1.xml"
+    },
+    {
+     "name": "org.eclipse.kura.internal.rest.keystore.request.handler.KeystoreRequestHandlerV2",
+     "immediate": "true",
+     "policy": null,
+     "file": "org.eclipse.kura.internal.rest.keystore.request.handler.KeystoreServiceRequestHandlerV2.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.rest.provider": {
+   "jar": "plugins/4s/org.eclipse.kura.rest.provider-2.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [
+    {
+     "pid": "org.eclipse.kura.internal.rest.provider.RestService",
+     "factoryPid": null,
+     "file": "org.eclipse.kura.internal.rest.provider.RestService.xml"
+    }
+   ],
+   "components": [
+    {
+     "name": "org.eclipse.kura.internal.rest.provider.RestService",
+     "immediate": "true",
+     "policy": "require",
+     "file": "rest_service.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.rest.security.provider": {
+   "jar": "plugins/4s/org.eclipse.kura.rest.security.provider-2.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [],
+   "components": [
+    {
+     "name": "org.eclipse.kura.internal.rest.security.provider.SecurityRestServiceV1",
+     "immediate": "true",
+     "policy": null,
+     "file": "SecurityRestServiceV1.xml"
+    },
+    {
+     "name": "org.eclipse.kura.internal.rest.security.provider.SecurityRestServiceV2",
+     "immediate": "true",
+     "policy": null,
+     "file": "SecurityRestServiceV2.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.rest.service.listing.provider": {
+   "jar": "plugins/4s/org.eclipse.kura.rest.service.listing.provider-2.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [],
+   "components": [
+    {
+     "name": "org.eclipse.kura.internal.rest.service.listing.provider.RestServiceListingProviderstingProvider",
+     "immediate": "true",
+     "policy": null,
+     "file": "ServiceListingRestService.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.rest.system.provider": {
+   "jar": "plugins/4s/org.eclipse.kura.rest.system.provider-2.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [],
+   "components": [
+    {
+     "name": "org.eclipse.kura.rest.system.SystemRestService",
+     "immediate": "false",
+     "policy": null,
+     "file": "SystemRestService.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.rest.tamper.detection.provider": {
+   "jar": "plugins/4s/org.eclipse.kura.rest.tamper.detection.provider-1.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [],
+   "components": [
+    {
+     "name": "org.eclipse.kura.internal.rest.tamper.detection.TamperDetectionRequestHandler",
+     "immediate": "true",
+     "policy": null,
+     "file": "org.eclipse.kura.rest.tamper.detection.provider.TamperDetectionRequestHandler.xml"
+    },
+    {
+     "name": "org.eclipse.kura.internal.rest.tamper.detection.TamperDetectionRestService",
+     "immediate": "true",
+     "policy": null,
+     "file": "org.eclipse.kura.rest.tamper.detection.provider.TamperDetectionRestService.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.script.provider": {
+   "jar": "plugins/4s/org.eclipse.kura.script.provider-1.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [],
+   "components": [
+    {
+     "name": "org.eclipse.kura.script.provider.ScriptValidationService",
+     "immediate": "true",
+     "policy": null,
+     "file": "scriptValidationService.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.event.publisher": {
+   "jar": "plugins/5s/org.eclipse.kura.event.publisher-2.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [
+    {
+     "pid": "org.eclipse.kura.event.publisher.EventPublisher",
+     "factoryPid": "org.eclipse.kura.event.publisher.EventPublisher",
+     "file": "org.eclipse.kura.event.publisher.EventPublisher.xml"
+    }
+   ],
+   "components": [
+    {
+     "name": "org.eclipse.kura.event.publisher.EventPublisher",
+     "immediate": "true",
+     "policy": "require",
+     "file": "org.eclipse.kura.event.publisher.EventPublisher.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.http.server.manager": {
+   "jar": "plugins/5s/org.eclipse.kura.http.server.manager-2.0.0-SNAPSHOT.jar",
+   "lazy": false,
+   "designates": [
+    {
+     "pid": "org.eclipse.kura.http.server.manager.HttpService",
+     "factoryPid": null,
+     "file": "org.eclipse.kura.http.server.manager.HttpService.xml"
+    }
+   ],
+   "components": [
+    {
+     "name": "org.eclipse.kura.http.server.manager.HttpService",
+     "immediate": "true",
+     "policy": "require",
+     "file": "httpService.xml"
+    }
+   ]
+  },
+  "org.eclipse.osgitech.rest": {
+   "jar": "plugins/5s/org.eclipse.osgitech.rest-1.2.3.jar",
+   "lazy": false,
+   "designates": [],
+   "components": [
+    {
+     "name": "WebsecurityFilter",
+     "immediate": "false",
+     "policy": null,
+     "file": "WebsecurityFilter.xml"
+    },
+    {
+     "name": "org.eclipse.osgitech.rest.runtime.common.ClientBuilderComponent",
+     "immediate": "true",
+     "policy": null,
+     "file": "org.eclipse.osgitech.rest.runtime.common.ClientBuilderComponent.xml"
+    },
+    {
+     "name": "org.eclipse.osgitech.rest.runtime.common.JerseyRuntimeCheck",
+     "immediate": "true",
+     "policy": null,
+     "file": "org.eclipse.osgitech.rest.runtime.common.JerseyRuntimeCheck.xml"
+    },
+    {
+     "name": "org.eclipse.osgitech.rest.util.OptionalResponseFilter",
+     "immediate": "false",
+     "policy": null,
+     "file": "org.eclipse.osgitech.rest.util.OptionalResponseFilter.xml"
+    }
+   ]
+  },
+  "org.eclipse.osgitech.rest.servlet.whiteboard": {
+   "jar": "plugins/5s/org.eclipse.osgitech.rest.servlet.whiteboard-1.2.3.jar",
+   "lazy": false,
+   "designates": [],
+   "components": [
+    {
+     "name": "JakartarsServletWhiteboardRuntimeComponent",
+     "immediate": "true",
+     "policy": "require",
+     "file": "JakartarsServletWhiteboardRuntimeComponent.xml"
+    }
+   ]
+  },
+  "org.apache.felix.fileinstall": {
+   "jar": "plugins/6/org.apache.felix.fileinstall-3.7.4.jar",
+   "lazy": false,
+   "designates": [
+    {
+     "pid": "org.apache.felix.fileinstall",
+     "factoryPid": null,
+     "file": "metatype.xml"
+    }
+   ],
+   "components": []
+  },
+  "org.eclipse.kura.core.deployment": {
+   "jar": "siblings/deployment/4s/org.eclipse.kura.core.deployment-2.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [
+    {
+     "pid": "org.eclipse.kura.core.deployment.CloudDeploymentHandlerV2",
+     "factoryPid": null,
+     "file": "org.eclipse.kura.core.deployment.CloudDeploymentHandlerV2.xml"
+    }
+   ],
+   "components": [
+    {
+     "name": "org.eclipse.kura.core.deployment.CloudDeploymentHandlerV2",
+     "immediate": "true",
+     "policy": "require",
+     "file": "deployment.xml"
+    },
+    {
+     "name": "org.eclipse.kura.core.deployment.hook.DeploymentHookManager",
+     "immediate": "false",
+     "policy": null,
+     "file": "deployment_hook_manager.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.rest.packages.provider": {
+   "jar": "siblings/deployment/4s/org.eclipse.kura.rest.packages.provider-2.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [],
+   "components": [
+    {
+     "name": "org.eclipse.kura.rest.deployment.agent.DeploymentRestService",
+     "immediate": "false",
+     "policy": null,
+     "file": "deployment_rest_service.xml"
+    },
+    {
+     "name": "org.eclipse.kura.rest.deployment.agent.ConcurrentUploadLimiter",
+     "immediate": "false",
+     "policy": null,
+     "file": "org.eclipse.kura.internal.rest.deployment.agent.ConcurrentUploadLimiter.xml"
+    },
+    {
+     "name": "org.eclipse.kura.rest.deployment.agent.MultipartRequestBodySizeLimiter",
+     "immediate": "false",
+     "policy": null,
+     "file": "org.eclipse.kura.internal.rest.deployment.agent.MultipartRequestBodySizeLimiter.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.deployment.agent": {
+   "jar": "siblings/deployment/5s/org.eclipse.kura.deployment.agent-2.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [
+    {
+     "pid": "org.eclipse.kura.deployment.agent",
+     "factoryPid": null,
+     "file": "org.eclipse.kura.deployment.agent.xml"
+    }
+   ],
+   "components": [
+    {
+     "name": "org.eclipse.kura.deployment.agent",
+     "immediate": "true",
+     "policy": "require",
+     "file": "deploymentagent.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.hook.file.move.provider": {
+   "jar": "siblings/deployment/5s/org.eclipse.kura.hook.file.move.provider-2.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [],
+   "components": [
+    {
+     "name": "org.eclipse.kura.internal.hook.file.move.FileMoveDeploymentHook",
+     "immediate": "true",
+     "policy": null,
+     "file": "move_hook.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.web2": {
+   "jar": "siblings/management-ui/6s/org.eclipse.kura.web2_3.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [],
+   "components": [
+    {
+     "name": "org.eclipse.kura.web.Console",
+     "immediate": "true",
+     "policy": "optional",
+     "file": "web.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.linux.net": {
+   "jar": "siblings/networking/4/org.eclipse.kura.linux.net-3.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [],
+   "components": [
+    {
+     "name": "org.eclipse.kura.internal.linux.net.firewall.FirewallProfileSelection",
+     "immediate": "true",
+     "policy": null,
+     "file": "firewallProfileSelection.xml"
+    },
+    {
+     "name": "org.eclipse.kura.net.NetworkService",
+     "immediate": "true",
+     "policy": null,
+     "file": "network.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.linux.systemd.provider": {
+   "jar": "siblings/networking/4/org.eclipse.kura.linux.systemd.provider-3.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [],
+   "components": [
+    {
+     "name": "org.eclipse.kura.linux.systemd.provider.DnsServerService",
+     "immediate": "true",
+     "policy": null,
+     "file": "dnsserver.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.network.threat.manager": {
+   "jar": "siblings/networking/4s/org.eclipse.kura.network.threat.manager-3.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [],
+   "components": [
+    {
+     "name": "org.eclipse.kura.internal.floodingprotection.FloodingProtectionConfigurator",
+     "immediate": "true",
+     "policy": "optional",
+     "file": "flooding_configuration_service.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.rest.network.configuration.provider": {
+   "jar": "siblings/networking/4s/org.eclipse.kura.rest.network.configuration.provider-3.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [],
+   "components": [
+    {
+     "name": "org.eclipse.kura.internal.rest.network.configuration.NetworkTransactionRestService",
+     "immediate": "true",
+     "policy": null,
+     "file": "network-transactions.xml"
+    },
+    {
+     "name": "org.eclipse.kura.internal.rest.network.configuration.NetworkConfigurationRestService",
+     "immediate": "true",
+     "policy": null,
+     "file": "network_configuration_rest_service.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.firewall.agent": {
+   "jar": "siblings/networking/5s/org.eclipse.kura.firewall.agent-1.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [],
+   "components": [
+    {
+     "name": "org.eclipse.kura.net.admin.ipv6.FirewallConfigurationServiceIPv6",
+     "immediate": "true",
+     "policy": "optional",
+     "file": "firewall-ipv6.xml"
+    },
+    {
+     "name": "org.eclipse.kura.net.admin.FirewallConfigurationService",
+     "immediate": "true",
+     "policy": "optional",
+     "file": "firewall.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.net.admin.firewall": {
+   "jar": "siblings/networking/5s/org.eclipse.kura.net.admin.firewall-3.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [],
+   "components": [
+    {
+     "name": "org.eclipse.kura.net.admin.FirewallConfigurationService",
+     "immediate": "true",
+     "policy": "optional",
+     "file": "firewallConfigurationService.xml"
+    },
+    {
+     "name": "org.eclipse.kura.net.admin.ipv6.FirewallConfigurationServiceIPv6",
+     "immediate": "true",
+     "policy": "optional",
+     "file": "firewallConfigurationServiceIPv6.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.nm": {
+   "jar": "siblings/networking/5s/org.eclipse.kura.nm-2.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [],
+   "components": [
+    {
+     "name": "ModemManagerPositionProvider",
+     "immediate": "false",
+     "policy": null,
+     "file": "ModemManagerPositionProvider.xml"
+    },
+    {
+     "name": "org.eclipse.kura.net.admin.NetworkConfigurationService",
+     "immediate": "true",
+     "policy": "optional",
+     "file": "networkConfigurationService.xml"
+    },
+    {
+     "name": "org.eclipse.kura.net.status.NetworkStatusService",
+     "immediate": "true",
+     "policy": "optional",
+     "file": "networkStatusService.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.rest.network.status.provider": {
+   "jar": "siblings/networking/5s/org.eclipse.kura.rest.network.status.provider-3.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [],
+   "components": [
+    {
+     "name": "org.eclipse.kura.internal.network.status.provider.NetworkStatusRestServiceImpl",
+     "immediate": "true",
+     "policy": null,
+     "file": "org.eclipse.kura.internal.network.status.provider.NetworkStatusRestServiceImpl.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.asset.cloudlet.provider": {
+   "jar": "siblings/wires/4s/org.eclipse.kura.asset.cloudlet.provider-3.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [],
+   "components": [
+    {
+     "name": "org.eclipse.kura.asset.cloudlet",
+     "immediate": "true",
+     "policy": null,
+     "file": "AssetCloudletComponent.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.asset.helper.provider": {
+   "jar": "siblings/wires/4s/org.eclipse.kura.asset.helper.provider-3.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [],
+   "components": [
+    {
+     "name": "org.eclipse.kura.asset.AssetService",
+     "immediate": "true",
+     "policy": null,
+     "file": "AssetServiceComponent.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.rest.asset.provider": {
+   "jar": "siblings/wires/4s/org.eclipse.kura.rest.asset.provider-3.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [],
+   "components": [
+    {
+     "name": "org.eclipse.kura.internal.rest.asset.AssetRestService",
+     "immediate": "false",
+     "policy": null,
+     "file": "asset_rest_service.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.wire.component.join.provider": {
+   "jar": "siblings/wires/4s/org.eclipse.kura.wire.component.join.provider-3.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [
+    {
+     "pid": "org.eclipse.kura.wire.Join",
+     "factoryPid": "org.eclipse.kura.wire.Join",
+     "file": "org.eclipse.kura.wire.Join.xml"
+    }
+   ],
+   "components": [
+    {
+     "name": "org.eclipse.kura.wire.Join",
+     "immediate": "true",
+     "policy": "require",
+     "file": "JoinComponent.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.wire.component.provider": {
+   "jar": "siblings/wires/4s/org.eclipse.kura.wire.component.provider-3.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [
+    {
+     "pid": "org.eclipse.kura.wire.CloudPublisher",
+     "factoryPid": "org.eclipse.kura.wire.CloudPublisher",
+     "file": "org.eclipse.kura.wire.CloudPublisher.xml"
+    },
+    {
+     "pid": "org.eclipse.kura.wire.CloudSubscriber",
+     "factoryPid": "org.eclipse.kura.wire.CloudSubscriber",
+     "file": "org.eclipse.kura.wire.CloudSubscriber.xml"
+    },
+    {
+     "pid": "org.eclipse.kura.wire.Fifo",
+     "factoryPid": "org.eclipse.kura.wire.Fifo",
+     "file": "org.eclipse.kura.wire.Fifo.xml"
+    },
+    {
+     "pid": "org.eclipse.kura.wire.Logger",
+     "factoryPid": "org.eclipse.kura.wire.Logger",
+     "file": "org.eclipse.kura.wire.Logger.xml"
+    },
+    {
+     "pid": "org.eclipse.kura.wire.RegexFilter",
+     "factoryPid": "org.eclipse.kura.wire.RegexFilter",
+     "file": "org.eclipse.kura.wire.RegexFilter.xml"
+    },
+    {
+     "pid": "org.eclipse.kura.wire.Timer",
+     "factoryPid": "org.eclipse.kura.wire.Timer",
+     "file": "org.eclipse.kura.wire.Timer.xml"
+    },
+    {
+     "pid": "org.eclipse.kura.wire.WireAsset",
+     "factoryPid": "org.eclipse.kura.wire.WireAsset",
+     "file": "org.eclipse.kura.wire.WireAsset.xml"
+    }
+   ],
+   "components": [
+    {
+     "name": "org.eclipse.kura.wire.CloudPublisher",
+     "immediate": "true",
+     "policy": "require",
+     "file": "CloudPublisherComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.CloudSubscriber",
+     "immediate": "true",
+     "policy": "require",
+     "file": "CloudSubscriberComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.Fifo",
+     "immediate": "true",
+     "policy": "require",
+     "file": "Fifo.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.Logger",
+     "immediate": "true",
+     "policy": "require",
+     "file": "LoggerComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.RegexFilter",
+     "immediate": "true",
+     "policy": "require",
+     "file": "RegexFilterComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.Timer",
+     "immediate": "true",
+     "policy": "require",
+     "file": "TimerComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.WireAsset",
+     "immediate": "true",
+     "policy": "require",
+     "file": "WireAssetComponent.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.wire.db.component.provider": {
+   "jar": "siblings/wires/4s/org.eclipse.kura.wire.db.component.provider-3.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [
+    {
+     "pid": "org.eclipse.kura.wire.DbWireRecordFilter",
+     "factoryPid": "org.eclipse.kura.wire.DbWireRecordFilter",
+     "file": "org.eclipse.kura.wire.DbWireRecordFilter.xml"
+    },
+    {
+     "pid": "org.eclipse.kura.wire.DbWireRecordStore",
+     "factoryPid": "org.eclipse.kura.wire.DbWireRecordStore",
+     "file": "org.eclipse.kura.wire.DbWireRecordStore.xml"
+    },
+    {
+     "pid": "org.eclipse.kura.wire.WireRecordQuery",
+     "factoryPid": "org.eclipse.kura.wire.WireRecordQuery",
+     "file": "org.eclipse.kura.wire.WireRecordQuery.xml"
+    },
+    {
+     "pid": "org.eclipse.kura.wire.WireRecordStore",
+     "factoryPid": "org.eclipse.kura.wire.WireRecordStore",
+     "file": "org.eclipse.kura.wire.WireRecordStore.xml"
+    }
+   ],
+   "components": [
+    {
+     "name": "org.eclipse.kura.wire.DbWireRecordFilter",
+     "immediate": "true",
+     "policy": "require",
+     "file": "DbWireRecordFilterComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.DbWireRecordStore",
+     "immediate": "true",
+     "policy": "require",
+     "file": "DbWireRecordStoreComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.WireRecordQuery",
+     "immediate": "true",
+     "policy": "require",
+     "file": "WireRecordQueryComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.WireRecordStore",
+     "immediate": "true",
+     "policy": "require",
+     "file": "WireRecordStoreComponent.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.wire.h2db.component.provider": {
+   "jar": "siblings/wires/4s/org.eclipse.kura.wire.h2db.component.provider-3.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [
+    {
+     "pid": "org.eclipse.kura.wire.H2DbWireRecordFilter",
+     "factoryPid": "org.eclipse.kura.wire.H2DbWireRecordFilter",
+     "file": "org.eclipse.kura.wire.H2DbWireRecordFilter.xml"
+    },
+    {
+     "pid": "org.eclipse.kura.wire.H2DbWireRecordStore",
+     "factoryPid": "org.eclipse.kura.wire.H2DbWireRecordStore",
+     "file": "org.eclipse.kura.wire.H2DbWireRecordStore.xml"
+    }
+   ],
+   "components": [
+    {
+     "name": "org.eclipse.kura.wire.H2DbWireRecordFilter",
+     "immediate": "true",
+     "policy": "require",
+     "file": "DbWireRecordFilterComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.H2DbWireRecordStore",
+     "immediate": "true",
+     "policy": "require",
+     "file": "DbWireRecordStoreComponent.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.wire.helper.provider": {
+   "jar": "siblings/wires/4s/org.eclipse.kura.wire.helper.provider-3.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [],
+   "components": [
+    {
+     "name": "org.eclipse.kura.wire.graph.BarrierAggregatorFactory",
+     "immediate": "false",
+     "policy": null,
+     "file": "BarrierAggregatorFactory.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.graph.CachingAggregatorFactory",
+     "immediate": "false",
+     "policy": null,
+     "file": "CachingAggregatorFactory.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.WireComponentDefinitionService",
+     "immediate": "false",
+     "policy": null,
+     "file": "WireComponentDefinitionService.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.WireHelperService",
+     "immediate": "false",
+     "policy": null,
+     "file": "WireHelperService.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.wire.provider": {
+   "jar": "siblings/wires/4s/org.eclipse.kura.wire.provider-3.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [
+    {
+     "pid": "org.eclipse.kura.wire.graph.WireGraphService",
+     "factoryPid": null,
+     "file": "org.eclipse.kura.wire.graph.WireGraphService.xml"
+    }
+   ],
+   "components": [
+    {
+     "name": "org.eclipse.kura.wire.graph.WireGraphService",
+     "immediate": "true",
+     "policy": "require",
+     "file": "WireGraphServiceComponent.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.wire.script.tools": {
+   "jar": "siblings/wires/4s/org.eclipse.kura.wire.script.tools-3.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [
+    {
+     "pid": "org.eclipse.kura.wire.script.tools.ConditionalComponent",
+     "factoryPid": "org.eclipse.kura.wire.script.tools.ConditionalComponent",
+     "file": "org.eclipse.kura.wire.script.tools.ConditionalComponent.xml"
+    },
+    {
+     "pid": "org.eclipse.kura.wire.script.tools.FilterComponent",
+     "factoryPid": "org.eclipse.kura.wire.script.tools.FilterComponent",
+     "file": "org.eclipse.kura.wire.script.tools.FilterComponent.xml"
+    }
+   ],
+   "components": [
+    {
+     "name": "org.eclipse.kura.wire.script.tools.ConditionalComponent",
+     "immediate": "true",
+     "policy": "require",
+     "file": "ConditionalComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.script.tools.FilterComponent",
+     "immediate": "true",
+     "policy": "require",
+     "file": "FilterComponent.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.rest.wire.provider": {
+   "jar": "siblings/wires/6s/org.eclipse.kura.rest.wire.provider-3.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [],
+   "components": [
+    {
+     "name": "org.eclipse.kura.internal.rest.wire.WireRestService",
+     "immediate": "false",
+     "policy": null,
+     "file": "wire_rest_service.xml"
+    }
+   ]
+  },
+  "org.eclipse.kura.wire.ai.component.provider": {
+   "jar": "siblings/wires/6s/org.eclipse.kura.wire.ai.component.provider-3.0.0-SNAPSHOT.jar",
+   "lazy": true,
+   "designates": [
+    {
+     "pid": "org.eclipse.kura.wire.AIComponent",
+     "factoryPid": "org.eclipse.kura.wire.AIComponent",
+     "file": "org.eclipse.kura.wire.AIComponent.xml"
+    }
+   ],
+   "components": [
+    {
+     "name": "org.eclipse.kura.wire.AIComponent",
+     "immediate": "true",
+     "policy": "require",
+     "file": "AIComponent.xml"
+    }
+   ]
+  }
+ },
+ "registered": [
+  "org.apache.felix.scr.ScrService",
+  "org.eclipse.kura.asset",
+  "org.eclipse.kura.clock.ClockService",
+  "org.eclipse.kura.configuration.change.manager.ConfigurationChangeManager",
+  "org.eclipse.kura.core.db.H2DbServer",
+  "org.eclipse.kura.core.db.H2DbService",
+  "org.eclipse.kura.core.deployment.CloudDeploymentHandlerV2",
+  "org.eclipse.kura.core.keystore.FilesystemKeystoreServiceImpl",
+  "org.eclipse.kura.core.keystore.PKCS11KeystoreServiceImpl",
+  "org.eclipse.kura.core.token.jwt.issuer.JwtIssuingService",
+  "org.eclipse.kura.core.token.jwt.verifier.JwtVerificationService",
+  "org.eclipse.kura.deployment.agent",
+  "org.eclipse.kura.event.publisher.EventPublisher",
+  "org.eclipse.kura.http.server.manager.HttpService",
+  "org.eclipse.kura.identity.LoginBannerService",
+  "org.eclipse.kura.identity.PasswordStrengthVerificationService",
+  "org.eclipse.kura.internal.rest.provider.RestService",
+  "org.eclipse.kura.internal.useradmin.store.RoleRepositoryStoreImpl",
+  "org.eclipse.kura.log.filesystem.provider.FilesystemLogProvider",
+  "org.eclipse.kura.ssl.SslManagerService",
+  "org.eclipse.kura.watchdog.WatchdogService",
+  "org.eclipse.kura.wire.AIComponent",
+  "org.eclipse.kura.wire.CloudPublisher",
+  "org.eclipse.kura.wire.CloudSubscriber",
+  "org.eclipse.kura.wire.DbWireRecordFilter",
+  "org.eclipse.kura.wire.DbWireRecordStore",
+  "org.eclipse.kura.wire.Fifo",
+  "org.eclipse.kura.wire.H2DbWireRecordFilter",
+  "org.eclipse.kura.wire.H2DbWireRecordStore",
+  "org.eclipse.kura.wire.Join",
+  "org.eclipse.kura.wire.Logger",
+  "org.eclipse.kura.wire.RegexFilter",
+  "org.eclipse.kura.wire.Timer",
+  "org.eclipse.kura.wire.WireAsset",
+  "org.eclipse.kura.wire.WireRecordQuery",
+  "org.eclipse.kura.wire.WireRecordStore",
+  "org.eclipse.kura.wire.graph.WireGraphService",
+  "org.eclipse.kura.wire.script.tools.ConditionalComponent",
+  "org.eclipse.kura.wire.script.tools.FilterComponent"
+ ],
+ "rows": [
+  {
+   "definition": "org.apache.felix.fileinstall",
+   "kind": "singleton",
+   "lazy": false,
+   "state": "RESOLVED",
+   "bundle": "org.apache.felix.fileinstall",
+   "components": [],
+   "registered": "NO",
+   "designate": {
+    "pid": "org.apache.felix.fileinstall",
+    "factoryPid": null,
+    "file": "metatype.xml"
+   }
+  },
+  {
+   "definition": "org.eclipse.kura.asset",
+   "kind": "factory",
+   "lazy": true,
+   "state": "ACTIVE",
+   "bundle": "org.eclipse.kura.asset.provider",
+   "components": [
+    {
+     "name": "org.eclipse.kura.asset",
+     "immediate": "true",
+     "policy": "require",
+     "file": "AssetComponent.xml"
+    }
+   ],
+   "registered": "yes",
+   "designate": {
+    "pid": "org.eclipse.kura.asset",
+    "factoryPid": "org.eclipse.kura.asset",
+    "file": "org.eclipse.kura.asset.xml"
+   }
+  },
+  {
+   "definition": "org.eclipse.kura.configuration.change.manager.ConfigurationChangeManager",
+   "kind": "factory",
+   "lazy": true,
+   "state": "ACTIVE",
+   "bundle": "org.eclipse.kura.configuration.change.manager",
+   "components": [
+    {
+     "name": "org.eclipse.kura.configuration.change.manager.ConfigurationChangeManager",
+     "immediate": "true",
+     "policy": "require",
+     "file": "org.eclipse.kura.configuration.change.manager.ConfigurationChangeManager.xml"
+    }
+   ],
+   "registered": "yes",
+   "designate": {
+    "pid": null,
+    "factoryPid": "org.eclipse.kura.configuration.change.manager.ConfigurationChangeManager",
+    "file": "org.eclipse.kura.configuration.change.manager.ConfigurationChangeManager.xml"
+   }
+  },
+  {
+   "definition": "org.eclipse.kura.ssl.SslManagerService",
+   "kind": "factory",
+   "lazy": true,
+   "state": "ACTIVE",
+   "bundle": "org.eclipse.kura.core",
+   "components": [
+    {
+     "name": "org.eclipse.kura.executor.PrivilegedExecutorService",
+     "immediate": "true",
+     "policy": null,
+     "file": "executorPrivileged.xml"
+    },
+    {
+     "name": "org.eclipse.kura.executor.UnprivilegedExecutorService",
+     "immediate": "true",
+     "policy": null,
+     "file": "executorUnprivileged.xml"
+    },
+    {
+     "name": "org.eclipse.kura.ssl.SslManagerService",
+     "immediate": "true",
+     "policy": "require",
+     "file": "ssl.xml"
+    }
+   ],
+   "registered": "yes",
+   "designate": {
+    "pid": null,
+    "factoryPid": "org.eclipse.kura.ssl.SslManagerService",
+    "file": "org.eclipse.kura.ssl.SslManagerService.xml"
+   }
+  },
+  {
+   "definition": "org.eclipse.kura.core.deployment.CloudDeploymentHandlerV2",
+   "kind": "singleton",
+   "lazy": true,
+   "state": "ACTIVE",
+   "bundle": "org.eclipse.kura.core.deployment",
+   "components": [
+    {
+     "name": "org.eclipse.kura.core.deployment.CloudDeploymentHandlerV2",
+     "immediate": "true",
+     "policy": "require",
+     "file": "deployment.xml"
+    },
+    {
+     "name": "org.eclipse.kura.core.deployment.hook.DeploymentHookManager",
+     "immediate": "false",
+     "policy": null,
+     "file": "deployment_hook_manager.xml"
+    }
+   ],
+   "registered": "yes",
+   "designate": {
+    "pid": "org.eclipse.kura.core.deployment.CloudDeploymentHandlerV2",
+    "factoryPid": null,
+    "file": "org.eclipse.kura.core.deployment.CloudDeploymentHandlerV2.xml"
+   }
+  },
+  {
+   "definition": "org.eclipse.kura.identity.LoginBannerService",
+   "kind": "singleton",
+   "lazy": true,
+   "state": "ACTIVE",
+   "bundle": "org.eclipse.kura.core.identity",
+   "components": [
+    {
+     "name": "org.eclipse.kura.core.identity.IdentityServiceImpl",
+     "immediate": "true",
+     "policy": null,
+     "file": "org.eclipse.kura.core.identity.IdentityServiceImpl.xml"
+    },
+    {
+     "name": "org.eclipse.kura.identity.LoginBannerService",
+     "immediate": "true",
+     "policy": "require",
+     "file": "org.eclipse.kura.identity.LoginBannerService.xml"
+    },
+    {
+     "name": "org.eclipse.kura.identity.PasswordStrengthVerificationService",
+     "immediate": "true",
+     "policy": "require",
+     "file": "org.eclipse.kura.identity.PasswordStrengthVerificationService.xml"
+    }
+   ],
+   "registered": "yes",
+   "designate": {
+    "pid": "org.eclipse.kura.identity.LoginBannerService",
+    "factoryPid": null,
+    "file": "org.eclipse.kura.identity.LoginBannerService.xml"
+   }
+  },
+  {
+   "definition": "org.eclipse.kura.identity.PasswordStrengthVerificationService",
+   "kind": "singleton",
+   "lazy": true,
+   "state": "ACTIVE",
+   "bundle": "org.eclipse.kura.core.identity",
+   "components": [
+    {
+     "name": "org.eclipse.kura.core.identity.IdentityServiceImpl",
+     "immediate": "true",
+     "policy": null,
+     "file": "org.eclipse.kura.core.identity.IdentityServiceImpl.xml"
+    },
+    {
+     "name": "org.eclipse.kura.identity.LoginBannerService",
+     "immediate": "true",
+     "policy": "require",
+     "file": "org.eclipse.kura.identity.LoginBannerService.xml"
+    },
+    {
+     "name": "org.eclipse.kura.identity.PasswordStrengthVerificationService",
+     "immediate": "true",
+     "policy": "require",
+     "file": "org.eclipse.kura.identity.PasswordStrengthVerificationService.xml"
+    }
+   ],
+   "registered": "yes",
+   "designate": {
+    "pid": "org.eclipse.kura.identity.PasswordStrengthVerificationService",
+    "factoryPid": null,
+    "file": "org.eclipse.kura.identity.PasswordStrengthVerificationService.xml"
+   }
+  },
+  {
+   "definition": "org.eclipse.kura.core.keystore.FilesystemKeystoreServiceImpl",
+   "kind": "factory",
+   "lazy": true,
+   "state": "ACTIVE",
+   "bundle": "org.eclipse.kura.core.keystore",
+   "components": [
+    {
+     "name": "org.eclipse.kura.core.keystore.FilesystemKeystoreServiceImpl",
+     "immediate": "false",
+     "policy": "require",
+     "file": "org.eclipse.kura.core.keystore.keystoreService.xml"
+    },
+    {
+     "name": "org.eclipse.kura.core.keystore.PKCS11KeystoreServiceImpl",
+     "immediate": "false",
+     "policy": "require",
+     "file": "org.eclipse.kura.core.keystore.pkcs11KeystoreService.xml"
+    }
+   ],
+   "registered": "yes",
+   "designate": {
+    "pid": "org.eclipse.kura.core.keystore.FilesystemKeystoreServiceImpl",
+    "factoryPid": "org.eclipse.kura.core.keystore.FilesystemKeystoreServiceImpl",
+    "file": "org.eclipse.kura.core.keystore.FilesystemKeystoreServiceImpl.xml"
+   }
+  },
+  {
+   "definition": "org.eclipse.kura.core.keystore.PKCS11KeystoreServiceImpl",
+   "kind": "factory",
+   "lazy": true,
+   "state": "ACTIVE",
+   "bundle": "org.eclipse.kura.core.keystore",
+   "components": [
+    {
+     "name": "org.eclipse.kura.core.keystore.FilesystemKeystoreServiceImpl",
+     "immediate": "false",
+     "policy": "require",
+     "file": "org.eclipse.kura.core.keystore.keystoreService.xml"
+    },
+    {
+     "name": "org.eclipse.kura.core.keystore.PKCS11KeystoreServiceImpl",
+     "immediate": "false",
+     "policy": "require",
+     "file": "org.eclipse.kura.core.keystore.pkcs11KeystoreService.xml"
+    }
+   ],
+   "registered": "yes",
+   "designate": {
+    "pid": null,
+    "factoryPid": "org.eclipse.kura.core.keystore.PKCS11KeystoreServiceImpl",
+    "file": "org.eclipse.kura.core.keystore.PKCS11KeystoreServiceImpl.xml"
+   }
+  },
+  {
+   "definition": "org.eclipse.kura.core.token.jwt.issuer.JwtIssuingService",
+   "kind": "singleton",
+   "lazy": true,
+   "state": "ACTIVE",
+   "bundle": "org.eclipse.kura.core.token.jwt",
+   "components": [
+    {
+     "name": "org.eclipse.kura.core.token.jwt.issuer.JwtIssuingService",
+     "immediate": "true",
+     "policy": "require",
+     "file": "org.eclipse.kura.core.token.jwt.issuer.JwtIssuingService.xml"
+    },
+    {
+     "name": "org.eclipse.kura.core.token.jwt.verifier.JwtVerificationService",
+     "immediate": "true",
+     "policy": "require",
+     "file": "org.eclipse.kura.core.token.jwt.verifier.JwtVerificationService.xml"
+    }
+   ],
+   "registered": "yes",
+   "designate": {
+    "pid": "org.eclipse.kura.core.token.jwt.issuer.JwtIssuingService",
+    "factoryPid": null,
+    "file": "org.eclipse.kura.core.token.jwt.issuer.JwtIssuingService.xml"
+   }
+  },
+  {
+   "definition": "org.eclipse.kura.core.token.jwt.verifier.JwtVerificationService",
+   "kind": "singleton",
+   "lazy": true,
+   "state": "ACTIVE",
+   "bundle": "org.eclipse.kura.core.token.jwt",
+   "components": [
+    {
+     "name": "org.eclipse.kura.core.token.jwt.issuer.JwtIssuingService",
+     "immediate": "true",
+     "policy": "require",
+     "file": "org.eclipse.kura.core.token.jwt.issuer.JwtIssuingService.xml"
+    },
+    {
+     "name": "org.eclipse.kura.core.token.jwt.verifier.JwtVerificationService",
+     "immediate": "true",
+     "policy": "require",
+     "file": "org.eclipse.kura.core.token.jwt.verifier.JwtVerificationService.xml"
+    }
+   ],
+   "registered": "yes",
+   "designate": {
+    "pid": "org.eclipse.kura.core.token.jwt.verifier.JwtVerificationService",
+    "factoryPid": null,
+    "file": "org.eclipse.kura.core.token.jwt.verifier.JwtVerificationService.xml"
+   }
+  },
+  {
+   "definition": "org.eclipse.kura.core.db.H2DbServer",
+   "kind": "factory",
+   "lazy": true,
+   "state": "STARTING",
+   "bundle": "org.eclipse.kura.db.h2db.provider",
+   "components": [
+    {
+     "name": "org.eclipse.kura.core.db.H2DbService",
+     "immediate": "false",
+     "policy": "require",
+     "file": "h2db.xml"
+    },
+    {
+     "name": "org.eclipse.kura.core.db.H2DbServer",
+     "immediate": "true",
+     "policy": "require",
+     "file": "h2dbserver.xml"
+    }
+   ],
+   "registered": "yes",
+   "designate": {
+    "pid": "org.eclipse.kura.core.db.H2DbServer",
+    "factoryPid": "org.eclipse.kura.core.db.H2DbServer",
+    "file": "org.eclipse.kura.core.db.H2DbServer.xml"
+   }
+  },
+  {
+   "definition": "org.eclipse.kura.core.db.H2DbService",
+   "kind": "factory",
+   "lazy": true,
+   "state": "STARTING",
+   "bundle": "org.eclipse.kura.db.h2db.provider",
+   "components": [
+    {
+     "name": "org.eclipse.kura.core.db.H2DbService",
+     "immediate": "false",
+     "policy": "require",
+     "file": "h2db.xml"
+    },
+    {
+     "name": "org.eclipse.kura.core.db.H2DbServer",
+     "immediate": "true",
+     "policy": "require",
+     "file": "h2dbserver.xml"
+    }
+   ],
+   "registered": "yes",
+   "designate": {
+    "pid": "org.eclipse.kura.core.db.H2DbService",
+    "factoryPid": "org.eclipse.kura.core.db.H2DbService",
+    "file": "org.eclipse.kura.core.db.H2DbService.xml"
+   }
+  },
+  {
+   "definition": "org.eclipse.kura.deployment.agent",
+   "kind": "singleton",
+   "lazy": true,
+   "state": "ACTIVE",
+   "bundle": "org.eclipse.kura.deployment.agent",
+   "components": [
+    {
+     "name": "org.eclipse.kura.deployment.agent",
+     "immediate": "true",
+     "policy": "require",
+     "file": "deploymentagent.xml"
+    }
+   ],
+   "registered": "yes",
+   "designate": {
+    "pid": "org.eclipse.kura.deployment.agent",
+    "factoryPid": null,
+    "file": "org.eclipse.kura.deployment.agent.xml"
+   }
+  },
+  {
+   "definition": "org.eclipse.kura.event.publisher.EventPublisher",
+   "kind": "factory",
+   "lazy": true,
+   "state": "ACTIVE",
+   "bundle": "org.eclipse.kura.event.publisher",
+   "components": [
+    {
+     "name": "org.eclipse.kura.event.publisher.EventPublisher",
+     "immediate": "true",
+     "policy": "require",
+     "file": "org.eclipse.kura.event.publisher.EventPublisher.xml"
+    }
+   ],
+   "registered": "yes",
+   "designate": {
+    "pid": "org.eclipse.kura.event.publisher.EventPublisher",
+    "factoryPid": "org.eclipse.kura.event.publisher.EventPublisher",
+    "file": "org.eclipse.kura.event.publisher.EventPublisher.xml"
+   }
+  },
+  {
+   "definition": "org.eclipse.kura.http.server.manager.HttpService",
+   "kind": "singleton",
+   "lazy": false,
+   "state": "ACTIVE",
+   "bundle": "org.eclipse.kura.http.server.manager",
+   "components": [
+    {
+     "name": "org.eclipse.kura.http.server.manager.HttpService",
+     "immediate": "true",
+     "policy": "require",
+     "file": "httpService.xml"
+    }
+   ],
+   "registered": "yes",
+   "designate": {
+    "pid": "org.eclipse.kura.http.server.manager.HttpService",
+    "factoryPid": null,
+    "file": "org.eclipse.kura.http.server.manager.HttpService.xml"
+   }
+  },
+  {
+   "definition": "org.eclipse.kura.clock.ClockService",
+   "kind": "singleton",
+   "lazy": true,
+   "state": "ACTIVE",
+   "bundle": "org.eclipse.kura.linux.clock",
+   "components": [
+    {
+     "name": "org.eclipse.kura.clock.ClockService",
+     "immediate": "true",
+     "policy": "require",
+     "file": "clock.xml"
+    }
+   ],
+   "registered": "yes",
+   "designate": {
+    "pid": "org.eclipse.kura.clock.ClockService",
+    "factoryPid": null,
+    "file": "org.eclipse.kura.clock.ClockService.xml"
+   }
+  },
+  {
+   "definition": "org.eclipse.kura.watchdog.WatchdogService",
+   "kind": "singleton",
+   "lazy": true,
+   "state": "ACTIVE",
+   "bundle": "org.eclipse.kura.linux.watchdog",
+   "components": [
+    {
+     "name": "org.eclipse.kura.watchdog.WatchdogService",
+     "immediate": "true",
+     "policy": "require",
+     "file": "watchdog.xml"
+    }
+   ],
+   "registered": "yes",
+   "designate": {
+    "pid": "org.eclipse.kura.watchdog.WatchdogService",
+    "factoryPid": null,
+    "file": "org.eclipse.kura.watchdog.WatchdogService.xml"
+   }
+  },
+  {
+   "definition": "org.eclipse.kura.log.filesystem.provider.FilesystemLogProvider",
+   "kind": "factory",
+   "lazy": true,
+   "state": "ACTIVE",
+   "bundle": "org.eclipse.kura.log.filesystem.provider",
+   "components": [
+    {
+     "name": "org.eclipse.kura.log.filesystem.provider.FilesystemLogProvider",
+     "immediate": "true",
+     "policy": "require",
+     "file": "FilesystemLogProvider.xml"
+    }
+   ],
+   "registered": "yes",
+   "designate": {
+    "pid": "org.eclipse.kura.log.filesystem.provider.FilesystemLogProvider",
+    "factoryPid": "org.eclipse.kura.log.filesystem.provider.FilesystemLogProvider",
+    "file": "org.eclipse.kura.log.filesystem.provider.FilesystemLogProvider.xml"
+   }
+  },
+  {
+   "definition": "org.eclipse.kura.internal.rest.provider.RestService",
+   "kind": "singleton",
+   "lazy": true,
+   "state": "ACTIVE",
+   "bundle": "org.eclipse.kura.rest.provider",
+   "components": [
+    {
+     "name": "org.eclipse.kura.internal.rest.provider.RestService",
+     "immediate": "true",
+     "policy": "require",
+     "file": "rest_service.xml"
+    }
+   ],
+   "registered": "yes",
+   "designate": {
+    "pid": "org.eclipse.kura.internal.rest.provider.RestService",
+    "factoryPid": null,
+    "file": "org.eclipse.kura.internal.rest.provider.RestService.xml"
+   }
+  },
+  {
+   "definition": "org.eclipse.kura.internal.useradmin.store.RoleRepositoryStoreImpl",
+   "kind": "singleton",
+   "lazy": true,
+   "state": "ACTIVE",
+   "bundle": "org.eclipse.kura.useradmin.store",
+   "components": [
+    {
+     "name": "org.eclipse.kura.internal.useradmin.store.RoleRepositoryStoreImpl",
+     "immediate": "true",
+     "policy": "require",
+     "file": "org.eclipse.kura.internal.useradmin.store.RoleRepositoryStoreImpl.xml"
+    },
+    {
+     "name": "org.eclipse.kura.internal.useradmin.store.ReadOnlyRoleRepositoryStore",
+     "immediate": "true",
+     "policy": "require",
+     "file": "readOnlyRoles.xml"
+    }
+   ],
+   "registered": "yes",
+   "designate": {
+    "pid": "org.eclipse.kura.internal.useradmin.store.RoleRepositoryStoreImpl",
+    "factoryPid": null,
+    "file": "org.eclipse.kura.internal.useradmin.store.RoleRepositoryStoreImpl.xml"
+   }
+  },
+  {
+   "definition": "org.eclipse.kura.wire.AIComponent",
+   "kind": "factory",
+   "lazy": true,
+   "state": "ACTIVE",
+   "bundle": "org.eclipse.kura.wire.ai.component.provider",
+   "components": [
+    {
+     "name": "org.eclipse.kura.wire.AIComponent",
+     "immediate": "true",
+     "policy": "require",
+     "file": "AIComponent.xml"
+    }
+   ],
+   "registered": "yes",
+   "designate": {
+    "pid": "org.eclipse.kura.wire.AIComponent",
+    "factoryPid": "org.eclipse.kura.wire.AIComponent",
+    "file": "org.eclipse.kura.wire.AIComponent.xml"
+   }
+  },
+  {
+   "definition": "org.eclipse.kura.wire.Join",
+   "kind": "factory",
+   "lazy": true,
+   "state": "ACTIVE",
+   "bundle": "org.eclipse.kura.wire.component.join.provider",
+   "components": [
+    {
+     "name": "org.eclipse.kura.wire.Join",
+     "immediate": "true",
+     "policy": "require",
+     "file": "JoinComponent.xml"
+    }
+   ],
+   "registered": "yes",
+   "designate": {
+    "pid": "org.eclipse.kura.wire.Join",
+    "factoryPid": "org.eclipse.kura.wire.Join",
+    "file": "org.eclipse.kura.wire.Join.xml"
+   }
+  },
+  {
+   "definition": "org.eclipse.kura.wire.CloudPublisher",
+   "kind": "factory",
+   "lazy": true,
+   "state": "ACTIVE",
+   "bundle": "org.eclipse.kura.wire.component.provider",
+   "components": [
+    {
+     "name": "org.eclipse.kura.wire.CloudPublisher",
+     "immediate": "true",
+     "policy": "require",
+     "file": "CloudPublisherComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.CloudSubscriber",
+     "immediate": "true",
+     "policy": "require",
+     "file": "CloudSubscriberComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.Fifo",
+     "immediate": "true",
+     "policy": "require",
+     "file": "Fifo.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.Logger",
+     "immediate": "true",
+     "policy": "require",
+     "file": "LoggerComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.RegexFilter",
+     "immediate": "true",
+     "policy": "require",
+     "file": "RegexFilterComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.Timer",
+     "immediate": "true",
+     "policy": "require",
+     "file": "TimerComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.WireAsset",
+     "immediate": "true",
+     "policy": "require",
+     "file": "WireAssetComponent.xml"
+    }
+   ],
+   "registered": "yes",
+   "designate": {
+    "pid": "org.eclipse.kura.wire.CloudPublisher",
+    "factoryPid": "org.eclipse.kura.wire.CloudPublisher",
+    "file": "org.eclipse.kura.wire.CloudPublisher.xml"
+   }
+  },
+  {
+   "definition": "org.eclipse.kura.wire.CloudSubscriber",
+   "kind": "factory",
+   "lazy": true,
+   "state": "ACTIVE",
+   "bundle": "org.eclipse.kura.wire.component.provider",
+   "components": [
+    {
+     "name": "org.eclipse.kura.wire.CloudPublisher",
+     "immediate": "true",
+     "policy": "require",
+     "file": "CloudPublisherComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.CloudSubscriber",
+     "immediate": "true",
+     "policy": "require",
+     "file": "CloudSubscriberComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.Fifo",
+     "immediate": "true",
+     "policy": "require",
+     "file": "Fifo.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.Logger",
+     "immediate": "true",
+     "policy": "require",
+     "file": "LoggerComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.RegexFilter",
+     "immediate": "true",
+     "policy": "require",
+     "file": "RegexFilterComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.Timer",
+     "immediate": "true",
+     "policy": "require",
+     "file": "TimerComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.WireAsset",
+     "immediate": "true",
+     "policy": "require",
+     "file": "WireAssetComponent.xml"
+    }
+   ],
+   "registered": "yes",
+   "designate": {
+    "pid": "org.eclipse.kura.wire.CloudSubscriber",
+    "factoryPid": "org.eclipse.kura.wire.CloudSubscriber",
+    "file": "org.eclipse.kura.wire.CloudSubscriber.xml"
+   }
+  },
+  {
+   "definition": "org.eclipse.kura.wire.Fifo",
+   "kind": "factory",
+   "lazy": true,
+   "state": "ACTIVE",
+   "bundle": "org.eclipse.kura.wire.component.provider",
+   "components": [
+    {
+     "name": "org.eclipse.kura.wire.CloudPublisher",
+     "immediate": "true",
+     "policy": "require",
+     "file": "CloudPublisherComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.CloudSubscriber",
+     "immediate": "true",
+     "policy": "require",
+     "file": "CloudSubscriberComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.Fifo",
+     "immediate": "true",
+     "policy": "require",
+     "file": "Fifo.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.Logger",
+     "immediate": "true",
+     "policy": "require",
+     "file": "LoggerComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.RegexFilter",
+     "immediate": "true",
+     "policy": "require",
+     "file": "RegexFilterComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.Timer",
+     "immediate": "true",
+     "policy": "require",
+     "file": "TimerComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.WireAsset",
+     "immediate": "true",
+     "policy": "require",
+     "file": "WireAssetComponent.xml"
+    }
+   ],
+   "registered": "yes",
+   "designate": {
+    "pid": "org.eclipse.kura.wire.Fifo",
+    "factoryPid": "org.eclipse.kura.wire.Fifo",
+    "file": "org.eclipse.kura.wire.Fifo.xml"
+   }
+  },
+  {
+   "definition": "org.eclipse.kura.wire.Logger",
+   "kind": "factory",
+   "lazy": true,
+   "state": "ACTIVE",
+   "bundle": "org.eclipse.kura.wire.component.provider",
+   "components": [
+    {
+     "name": "org.eclipse.kura.wire.CloudPublisher",
+     "immediate": "true",
+     "policy": "require",
+     "file": "CloudPublisherComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.CloudSubscriber",
+     "immediate": "true",
+     "policy": "require",
+     "file": "CloudSubscriberComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.Fifo",
+     "immediate": "true",
+     "policy": "require",
+     "file": "Fifo.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.Logger",
+     "immediate": "true",
+     "policy": "require",
+     "file": "LoggerComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.RegexFilter",
+     "immediate": "true",
+     "policy": "require",
+     "file": "RegexFilterComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.Timer",
+     "immediate": "true",
+     "policy": "require",
+     "file": "TimerComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.WireAsset",
+     "immediate": "true",
+     "policy": "require",
+     "file": "WireAssetComponent.xml"
+    }
+   ],
+   "registered": "yes",
+   "designate": {
+    "pid": "org.eclipse.kura.wire.Logger",
+    "factoryPid": "org.eclipse.kura.wire.Logger",
+    "file": "org.eclipse.kura.wire.Logger.xml"
+   }
+  },
+  {
+   "definition": "org.eclipse.kura.wire.RegexFilter",
+   "kind": "factory",
+   "lazy": true,
+   "state": "ACTIVE",
+   "bundle": "org.eclipse.kura.wire.component.provider",
+   "components": [
+    {
+     "name": "org.eclipse.kura.wire.CloudPublisher",
+     "immediate": "true",
+     "policy": "require",
+     "file": "CloudPublisherComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.CloudSubscriber",
+     "immediate": "true",
+     "policy": "require",
+     "file": "CloudSubscriberComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.Fifo",
+     "immediate": "true",
+     "policy": "require",
+     "file": "Fifo.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.Logger",
+     "immediate": "true",
+     "policy": "require",
+     "file": "LoggerComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.RegexFilter",
+     "immediate": "true",
+     "policy": "require",
+     "file": "RegexFilterComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.Timer",
+     "immediate": "true",
+     "policy": "require",
+     "file": "TimerComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.WireAsset",
+     "immediate": "true",
+     "policy": "require",
+     "file": "WireAssetComponent.xml"
+    }
+   ],
+   "registered": "yes",
+   "designate": {
+    "pid": "org.eclipse.kura.wire.RegexFilter",
+    "factoryPid": "org.eclipse.kura.wire.RegexFilter",
+    "file": "org.eclipse.kura.wire.RegexFilter.xml"
+   }
+  },
+  {
+   "definition": "org.eclipse.kura.wire.Timer",
+   "kind": "factory",
+   "lazy": true,
+   "state": "ACTIVE",
+   "bundle": "org.eclipse.kura.wire.component.provider",
+   "components": [
+    {
+     "name": "org.eclipse.kura.wire.CloudPublisher",
+     "immediate": "true",
+     "policy": "require",
+     "file": "CloudPublisherComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.CloudSubscriber",
+     "immediate": "true",
+     "policy": "require",
+     "file": "CloudSubscriberComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.Fifo",
+     "immediate": "true",
+     "policy": "require",
+     "file": "Fifo.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.Logger",
+     "immediate": "true",
+     "policy": "require",
+     "file": "LoggerComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.RegexFilter",
+     "immediate": "true",
+     "policy": "require",
+     "file": "RegexFilterComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.Timer",
+     "immediate": "true",
+     "policy": "require",
+     "file": "TimerComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.WireAsset",
+     "immediate": "true",
+     "policy": "require",
+     "file": "WireAssetComponent.xml"
+    }
+   ],
+   "registered": "yes",
+   "designate": {
+    "pid": "org.eclipse.kura.wire.Timer",
+    "factoryPid": "org.eclipse.kura.wire.Timer",
+    "file": "org.eclipse.kura.wire.Timer.xml"
+   }
+  },
+  {
+   "definition": "org.eclipse.kura.wire.WireAsset",
+   "kind": "factory",
+   "lazy": true,
+   "state": "ACTIVE",
+   "bundle": "org.eclipse.kura.wire.component.provider",
+   "components": [
+    {
+     "name": "org.eclipse.kura.wire.CloudPublisher",
+     "immediate": "true",
+     "policy": "require",
+     "file": "CloudPublisherComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.CloudSubscriber",
+     "immediate": "true",
+     "policy": "require",
+     "file": "CloudSubscriberComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.Fifo",
+     "immediate": "true",
+     "policy": "require",
+     "file": "Fifo.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.Logger",
+     "immediate": "true",
+     "policy": "require",
+     "file": "LoggerComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.RegexFilter",
+     "immediate": "true",
+     "policy": "require",
+     "file": "RegexFilterComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.Timer",
+     "immediate": "true",
+     "policy": "require",
+     "file": "TimerComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.WireAsset",
+     "immediate": "true",
+     "policy": "require",
+     "file": "WireAssetComponent.xml"
+    }
+   ],
+   "registered": "yes",
+   "designate": {
+    "pid": "org.eclipse.kura.wire.WireAsset",
+    "factoryPid": "org.eclipse.kura.wire.WireAsset",
+    "file": "org.eclipse.kura.wire.WireAsset.xml"
+   }
+  },
+  {
+   "definition": "org.eclipse.kura.wire.DbWireRecordFilter",
+   "kind": "factory",
+   "lazy": true,
+   "state": "ACTIVE",
+   "bundle": "org.eclipse.kura.wire.db.component.provider",
+   "components": [
+    {
+     "name": "org.eclipse.kura.wire.DbWireRecordFilter",
+     "immediate": "true",
+     "policy": "require",
+     "file": "DbWireRecordFilterComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.DbWireRecordStore",
+     "immediate": "true",
+     "policy": "require",
+     "file": "DbWireRecordStoreComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.WireRecordQuery",
+     "immediate": "true",
+     "policy": "require",
+     "file": "WireRecordQueryComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.WireRecordStore",
+     "immediate": "true",
+     "policy": "require",
+     "file": "WireRecordStoreComponent.xml"
+    }
+   ],
+   "registered": "yes",
+   "designate": {
+    "pid": "org.eclipse.kura.wire.DbWireRecordFilter",
+    "factoryPid": "org.eclipse.kura.wire.DbWireRecordFilter",
+    "file": "org.eclipse.kura.wire.DbWireRecordFilter.xml"
+   }
+  },
+  {
+   "definition": "org.eclipse.kura.wire.DbWireRecordStore",
+   "kind": "factory",
+   "lazy": true,
+   "state": "ACTIVE",
+   "bundle": "org.eclipse.kura.wire.db.component.provider",
+   "components": [
+    {
+     "name": "org.eclipse.kura.wire.DbWireRecordFilter",
+     "immediate": "true",
+     "policy": "require",
+     "file": "DbWireRecordFilterComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.DbWireRecordStore",
+     "immediate": "true",
+     "policy": "require",
+     "file": "DbWireRecordStoreComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.WireRecordQuery",
+     "immediate": "true",
+     "policy": "require",
+     "file": "WireRecordQueryComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.WireRecordStore",
+     "immediate": "true",
+     "policy": "require",
+     "file": "WireRecordStoreComponent.xml"
+    }
+   ],
+   "registered": "yes",
+   "designate": {
+    "pid": "org.eclipse.kura.wire.DbWireRecordStore",
+    "factoryPid": "org.eclipse.kura.wire.DbWireRecordStore",
+    "file": "org.eclipse.kura.wire.DbWireRecordStore.xml"
+   }
+  },
+  {
+   "definition": "org.eclipse.kura.wire.WireRecordQuery",
+   "kind": "factory",
+   "lazy": true,
+   "state": "ACTIVE",
+   "bundle": "org.eclipse.kura.wire.db.component.provider",
+   "components": [
+    {
+     "name": "org.eclipse.kura.wire.DbWireRecordFilter",
+     "immediate": "true",
+     "policy": "require",
+     "file": "DbWireRecordFilterComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.DbWireRecordStore",
+     "immediate": "true",
+     "policy": "require",
+     "file": "DbWireRecordStoreComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.WireRecordQuery",
+     "immediate": "true",
+     "policy": "require",
+     "file": "WireRecordQueryComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.WireRecordStore",
+     "immediate": "true",
+     "policy": "require",
+     "file": "WireRecordStoreComponent.xml"
+    }
+   ],
+   "registered": "yes",
+   "designate": {
+    "pid": "org.eclipse.kura.wire.WireRecordQuery",
+    "factoryPid": "org.eclipse.kura.wire.WireRecordQuery",
+    "file": "org.eclipse.kura.wire.WireRecordQuery.xml"
+   }
+  },
+  {
+   "definition": "org.eclipse.kura.wire.WireRecordStore",
+   "kind": "factory",
+   "lazy": true,
+   "state": "ACTIVE",
+   "bundle": "org.eclipse.kura.wire.db.component.provider",
+   "components": [
+    {
+     "name": "org.eclipse.kura.wire.DbWireRecordFilter",
+     "immediate": "true",
+     "policy": "require",
+     "file": "DbWireRecordFilterComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.DbWireRecordStore",
+     "immediate": "true",
+     "policy": "require",
+     "file": "DbWireRecordStoreComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.WireRecordQuery",
+     "immediate": "true",
+     "policy": "require",
+     "file": "WireRecordQueryComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.WireRecordStore",
+     "immediate": "true",
+     "policy": "require",
+     "file": "WireRecordStoreComponent.xml"
+    }
+   ],
+   "registered": "yes",
+   "designate": {
+    "pid": "org.eclipse.kura.wire.WireRecordStore",
+    "factoryPid": "org.eclipse.kura.wire.WireRecordStore",
+    "file": "org.eclipse.kura.wire.WireRecordStore.xml"
+   }
+  },
+  {
+   "definition": "org.eclipse.kura.wire.H2DbWireRecordFilter",
+   "kind": "factory",
+   "lazy": true,
+   "state": "ACTIVE",
+   "bundle": "org.eclipse.kura.wire.h2db.component.provider",
+   "components": [
+    {
+     "name": "org.eclipse.kura.wire.H2DbWireRecordFilter",
+     "immediate": "true",
+     "policy": "require",
+     "file": "DbWireRecordFilterComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.H2DbWireRecordStore",
+     "immediate": "true",
+     "policy": "require",
+     "file": "DbWireRecordStoreComponent.xml"
+    }
+   ],
+   "registered": "yes",
+   "designate": {
+    "pid": "org.eclipse.kura.wire.H2DbWireRecordFilter",
+    "factoryPid": "org.eclipse.kura.wire.H2DbWireRecordFilter",
+    "file": "org.eclipse.kura.wire.H2DbWireRecordFilter.xml"
+   }
+  },
+  {
+   "definition": "org.eclipse.kura.wire.H2DbWireRecordStore",
+   "kind": "factory",
+   "lazy": true,
+   "state": "ACTIVE",
+   "bundle": "org.eclipse.kura.wire.h2db.component.provider",
+   "components": [
+    {
+     "name": "org.eclipse.kura.wire.H2DbWireRecordFilter",
+     "immediate": "true",
+     "policy": "require",
+     "file": "DbWireRecordFilterComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.H2DbWireRecordStore",
+     "immediate": "true",
+     "policy": "require",
+     "file": "DbWireRecordStoreComponent.xml"
+    }
+   ],
+   "registered": "yes",
+   "designate": {
+    "pid": "org.eclipse.kura.wire.H2DbWireRecordStore",
+    "factoryPid": "org.eclipse.kura.wire.H2DbWireRecordStore",
+    "file": "org.eclipse.kura.wire.H2DbWireRecordStore.xml"
+   }
+  },
+  {
+   "definition": "org.eclipse.kura.wire.graph.WireGraphService",
+   "kind": "singleton",
+   "lazy": true,
+   "state": "ACTIVE",
+   "bundle": "org.eclipse.kura.wire.provider",
+   "components": [
+    {
+     "name": "org.eclipse.kura.wire.graph.WireGraphService",
+     "immediate": "true",
+     "policy": "require",
+     "file": "WireGraphServiceComponent.xml"
+    }
+   ],
+   "registered": "yes",
+   "designate": {
+    "pid": "org.eclipse.kura.wire.graph.WireGraphService",
+    "factoryPid": null,
+    "file": "org.eclipse.kura.wire.graph.WireGraphService.xml"
+   }
+  },
+  {
+   "definition": "org.eclipse.kura.wire.script.tools.ConditionalComponent",
+   "kind": "factory",
+   "lazy": true,
+   "state": "ACTIVE",
+   "bundle": "org.eclipse.kura.wire.script.tools",
+   "components": [
+    {
+     "name": "org.eclipse.kura.wire.script.tools.ConditionalComponent",
+     "immediate": "true",
+     "policy": "require",
+     "file": "ConditionalComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.script.tools.FilterComponent",
+     "immediate": "true",
+     "policy": "require",
+     "file": "FilterComponent.xml"
+    }
+   ],
+   "registered": "yes",
+   "designate": {
+    "pid": "org.eclipse.kura.wire.script.tools.ConditionalComponent",
+    "factoryPid": "org.eclipse.kura.wire.script.tools.ConditionalComponent",
+    "file": "org.eclipse.kura.wire.script.tools.ConditionalComponent.xml"
+   }
+  },
+  {
+   "definition": "org.eclipse.kura.wire.script.tools.FilterComponent",
+   "kind": "factory",
+   "lazy": true,
+   "state": "ACTIVE",
+   "bundle": "org.eclipse.kura.wire.script.tools",
+   "components": [
+    {
+     "name": "org.eclipse.kura.wire.script.tools.ConditionalComponent",
+     "immediate": "true",
+     "policy": "require",
+     "file": "ConditionalComponent.xml"
+    },
+    {
+     "name": "org.eclipse.kura.wire.script.tools.FilterComponent",
+     "immediate": "true",
+     "policy": "require",
+     "file": "FilterComponent.xml"
+    }
+   ],
+   "registered": "yes",
+   "designate": {
+    "pid": "org.eclipse.kura.wire.script.tools.FilterComponent",
+    "factoryPid": "org.eclipse.kura.wire.script.tools.FilterComponent",
+    "file": "org.eclipse.kura.wire.script.tools.FilterComponent.xml"
+   }
+  }
+ ],
+ "probes": [
+  {
+   "pid": "org.eclipse.kura.cloud.CloudService",
+   "factoryPid": "org.eclipse.kura.cloud.CloudService",
+   "class": "no definition shipped in any jar",
+   "bundle": "?",
+   "state": "?",
+   "lazy": null,
+   "components": null,
+   "update_status": 200,
+   "applied": false
+  },
+  {
+   "pid": "org.eclipse.kura.core.data.transport.mqtt.MqttDataTransport",
+   "factoryPid": "org.eclipse.kura.core.data.transport.mqtt.MqttDataTransport",
+   "class": "no definition shipped in any jar",
+   "bundle": "?",
+   "state": "?",
+   "lazy": null,
+   "components": null,
+   "update_status": 200,
+   "applied": false
+  },
+  {
+   "pid": "org.eclipse.kura.data.DataService",
+   "factoryPid": "org.eclipse.kura.data.DataService",
+   "class": "no definition shipped in any jar",
+   "bundle": "?",
+   "state": "?",
+   "lazy": null,
+   "components": null,
+   "update_status": 200,
+   "applied": false
+  }
+ ],
+ "factories": [
+  "org.eclipse.kura.asset",
+  "org.eclipse.kura.configuration.change.manager.ConfigurationChangeManager",
+  "org.eclipse.kura.core.db.H2DbServer",
+  "org.eclipse.kura.core.db.H2DbService",
+  "org.eclipse.kura.core.keystore.FilesystemKeystoreServiceImpl",
+  "org.eclipse.kura.core.keystore.PKCS11KeystoreServiceImpl",
+  "org.eclipse.kura.event.publisher.EventPublisher",
+  "org.eclipse.kura.log.filesystem.provider.FilesystemLogProvider",
+  "org.eclipse.kura.ssl.SslManagerService",
+  "org.eclipse.kura.wire.AIComponent",
+  "org.eclipse.kura.wire.CloudPublisher",
+  "org.eclipse.kura.wire.CloudSubscriber",
+  "org.eclipse.kura.wire.DbWireRecordFilter",
+  "org.eclipse.kura.wire.DbWireRecordStore",
+  "org.eclipse.kura.wire.Fifo",
+  "org.eclipse.kura.wire.H2DbWireRecordFilter",
+  "org.eclipse.kura.wire.H2DbWireRecordStore",
+  "org.eclipse.kura.wire.Join",
+  "org.eclipse.kura.wire.Logger",
+  "org.eclipse.kura.wire.RegexFilter",
+  "org.eclipse.kura.wire.Timer",
+  "org.eclipse.kura.wire.WireAsset",
+  "org.eclipse.kura.wire.WireRecordQuery",
+  "org.eclipse.kura.wire.WireRecordStore",
+  "org.eclipse.kura.wire.script.tools.ConditionalComponent",
+  "org.eclipse.kura.wire.script.tools.FilterComponent"
+ ],
+ "tracked": [
+  "HttpsKeystore",
+  "SSLKeystore",
+  "filesystem-kura-audit-log",
+  "filesystem-kura-log",
+  "org.eclipse.kura.clock.ClockService",
+  "org.eclipse.kura.cloud.CloudService",
+  "org.eclipse.kura.core.data.transport.mqtt.MqttDataTransport",
+  "org.eclipse.kura.core.token.jwt.issuer.JwtIssuingService",
+  "org.eclipse.kura.core.token.jwt.verifier.JwtVerificationService",
+  "org.eclipse.kura.data.DataService",
+  "org.eclipse.kura.db.H2DbService",
+  "org.eclipse.kura.deployment.agent",
+  "org.eclipse.kura.http.server.manager.HttpService",
+  "org.eclipse.kura.identity.LoginBannerService",
+  "org.eclipse.kura.identity.PasswordStrengthVerificationService",
+  "org.eclipse.kura.internal.floodingprotection.FloodingProtectionConfigurator",
+  "org.eclipse.kura.internal.rest.provider.RestService",
+  "org.eclipse.kura.internal.useradmin.store.RoleRepositoryStoreImpl",
+  "org.eclipse.kura.net.admin.FirewallConfigurationService",
+  "org.eclipse.kura.net.admin.NetworkConfigurationService",
+  "org.eclipse.kura.net.admin.ipv6.FirewallConfigurationServiceIPv6",
+  "org.eclipse.kura.ssl.SslManagerService",
+  "org.eclipse.kura.watchdog.WatchdogService",
+  "org.eclipse.kura.web.Console",
+  "org.eclipse.kura.wire.graph.WireGraphService"
+ ]
+}

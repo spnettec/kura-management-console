@@ -1,0 +1,47 @@
+Selecting previously unselected package ssh.
+(Reading database ... 10685 files and directories currently installed.)
+Preparing to unpack deps-ssh.deb ...
+Unpacking ssh (1:10.0p1-7+deb13u4) ...
+Selecting previously unselected package nftables.
+Preparing to unpack deps-nft.deb ...
+Unpacking nftables (1.1.3-1) ...
+Setting up ssh (1:10.0p1-7+deb13u4) ...
+Setting up nftables (1.1.3-1) ...
+Running as unit: r365-packages.service; invocation ID: cccbb2d65c1d422d95d0297fefe66ad1
+00:36:20  [1/5] apt dependencies
+W: Unable to read /srv/yofc-r365/empty-sources/ - DirectoryExists (2: No such file or directory)
+W: Unable to read /dev/null - RealFileExists (2: No such file or directory)
+W: Unable to read /srv/yofc-r365/empty-sources/ - DirectoryExists (2: No such file or directory)
+W: Unable to read /dev/null - RealFileExists (2: No such file or directory)
+00:36:20  [2/5] download debs, verify sha256
+/tmp/e2e/debs/kura-management-agent.deb: OK
+/tmp/e2e/debs/kura-core.deb: OK
+/tmp/e2e/debs/kura-networking.deb: OK
+/tmp/e2e/debs/kura-management-ui.deb: OK
+/tmp/e2e/debs/kura-deployment.deb: OK
+/tmp/e2e/debs/kura-wires.deb: OK
+00:36:21  [3/5] install the Agent package (the installer installs Core right after it)
+00:36:21  starting the Core install as a transient unit; the whole cgroup is killed at the 1-th 'PREPARED' line of the installer log
+Running as unit: r365-core-install.service; invocation ID: efe305a673cb4106867ae4072c34ac52
+00:36:32  unit after the kill: MainPID=0 Result=signal ExecMainCode=2 ActiveState=failed SubState=failed
+installer log: /var/log/kura_core_install_20261207003629.log (lines at the kill: 33)
+--- phase lines of the installer log:
+4:INSTALLER install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+16:INSTALLER install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+27:INSTALLER install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+30:INSTALLER install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+32:INSTALLER install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+33:PREPARED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+--- its last lines at the kill:
+INSTALLER install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+Kura root code and private runtime data ownership accepted.
+INSTALLER install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+PREPARED install /opt/eclipse/kura_6.0.0-SNAPSHOT_linux
+--- package state right after the kill:
+kura-core iF  half-configured 6.0.0+api2~git20261205025458.a04b2f5-1
+The following packages are only half configured, probably due to problems
+configuring them the first time.  The configuration should be retried using
+dpkg --configure <package> or the configure menu option in dselect:
+ kura-core            Open-source IoT edge framework based on Java/OSGi
+
+dpkg processes left: 0

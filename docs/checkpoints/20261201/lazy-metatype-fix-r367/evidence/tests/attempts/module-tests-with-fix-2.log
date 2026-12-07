@@ -1,0 +1,41 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------< org.eclipse.kura:org.eclipse.kura.core.configuration >--------
+[INFO] Building org.eclipse.kura.core.configuration 3.0.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.core.configuration ---
+[INFO] Executing tasks
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/kura/kura/org.eclipse.kura.core.configuration/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.core.configuration ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/kura/kura/org.eclipse.kura.core.configuration/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 5 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.core.configuration ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 43 source files with javac [debug parameters release 21] to target/classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /Users/heyoulin/iot-kura-develop/git/kura/kura/org.eclipse.kura.core.configuration/src/main/java/org/eclipse/kura/core/configuration/ComponentMetaTypeBundleTracker.java:[106,103] variable configuration might not have been initialized
+[INFO] 1 error
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[ERROR] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.564 s
+[INFO] Finished at: 2026-12-07T08:56:59+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.15.0:compile (default-compile) on project org.eclipse.kura.core.configuration: Compilation failure
+[ERROR] /Users/heyoulin/iot-kura-develop/git/kura/kura/org.eclipse.kura.core.configuration/src/main/java/org/eclipse/kura/core/configuration/ComponentMetaTypeBundleTracker.java:[106,103] variable configuration might not have been initialized
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

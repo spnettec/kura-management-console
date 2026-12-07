@@ -1,0 +1,31 @@
+[INFO] /Users/heyoulin/iot-kura-develop/git/kura/kura/org.eclipse.kura.core.configuration/src/test/java/org/eclipse/kura/core/configuration/MetadataRefreshTest.java: Some input files use unchecked or unsafe operations.
+[INFO] /Users/heyoulin/iot-kura-develop/git/kura/kura/org.eclipse.kura.core.configuration/src/test/java/org/eclipse/kura/core/configuration/MetadataRefreshTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /Users/heyoulin/iot-kura-develop/git/kura/kura/org.eclipse.kura.core.configuration/src/test/java/org/eclipse/kura/core/configuration/LazyBundleMetadataTest.java:[41,44] incompatible types: java.io.StringWriter cannot be converted to java.io.OutputStream
+[ERROR] /Users/heyoulin/iot-kura-develop/git/kura/kura/org.eclipse.kura.core.configuration/src/test/java/org/eclipse/kura/core/configuration/LazyBundleMetadataTest.java:[64,31] cannot find symbol
+  symbol:   variable ServiceLoader
+  location: class org.eclipse.kura.core.configuration.LazyBundleMetadataTest
+[INFO] 2 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[ERROR] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.474 s
+[INFO] Finished at: 2026-12-07T08:57:49+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.15.0:testCompile (default-testCompile) on project org.eclipse.kura.core.configuration: Compilation failure: Compilation failure: 
+[ERROR] /Users/heyoulin/iot-kura-develop/git/kura/kura/org.eclipse.kura.core.configuration/src/test/java/org/eclipse/kura/core/configuration/LazyBundleMetadataTest.java:[41,44] incompatible types: java.io.StringWriter cannot be converted to java.io.OutputStream
+[ERROR] /Users/heyoulin/iot-kura-develop/git/kura/kura/org.eclipse.kura.core.configuration/src/test/java/org/eclipse/kura/core/configuration/LazyBundleMetadataTest.java:[64,31] cannot find symbol
+[ERROR]   symbol:   variable ServiceLoader
+[ERROR]   location: class org.eclipse.kura.core.configuration.LazyBundleMetadataTest
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+driver rc=1

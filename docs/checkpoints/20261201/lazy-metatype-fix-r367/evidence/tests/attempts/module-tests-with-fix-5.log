@@ -1,0 +1,185 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------< org.eclipse.kura:org.eclipse.kura.core.configuration >--------
+[INFO] Building org.eclipse.kura.core.configuration 3.0.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.kura.core.configuration ---
+[INFO] Executing tasks
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/kura/kura/org.eclipse.kura.core.configuration/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.kura.core.configuration ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/kura/kura/org.eclipse.kura.core.configuration/src/main/resources
+[INFO] Copying 0 resource from src/main/java to target/classes
+[INFO] Copying 5 resources from  to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.kura.core.configuration ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.kura.core.configuration ---
+[INFO] Copying 5 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.kura.core.configuration ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 52 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] /Users/heyoulin/iot-kura-develop/git/kura/kura/org.eclipse.kura.core.configuration/src/test/java/org/eclipse/kura/core/configuration/CloudConfigurationHandlerFailureTest.java: /Users/heyoulin/iot-kura-develop/git/kura/kura/org.eclipse.kura.core.configuration/src/test/java/org/eclipse/kura/core/configuration/CloudConfigurationHandlerFailureTest.java uses or overrides a deprecated API.
+[INFO] /Users/heyoulin/iot-kura-develop/git/kura/kura/org.eclipse.kura.core.configuration/src/test/java/org/eclipse/kura/core/configuration/CloudConfigurationHandlerFailureTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] /Users/heyoulin/iot-kura-develop/git/kura/kura/org.eclipse.kura.core.configuration/src/test/java/org/eclipse/kura/core/configuration/MetadataRefreshTest.java: Some input files use unchecked or unsafe operations.
+[INFO] /Users/heyoulin/iot-kura-develop/git/kura/kura/org.eclipse.kura.core.configuration/src/test/java/org/eclipse/kura/core/configuration/MetadataRefreshTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.kura.core.configuration ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.eclipse.kura.core.configuration.RollbackConvergenceTest
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/nm-native-handback-r137/maven/net/bytebuddy/byte-buddy-agent/1.18.10/byte-buddy-agent-1.18.10.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-07T00:59:33.527847Z main ERROR Log4j API could not find a logging provider.
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.613 s -- in org.eclipse.kura.core.configuration.RollbackConvergenceTest
+[INFO] Running org.eclipse.kura.core.configuration.ProviderCoreReadReentryTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in org.eclipse.kura.core.configuration.ProviderCoreReadReentryTest
+[INFO] Running org.eclipse.kura.core.configuration.FactoryRollbackRegistrationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in org.eclipse.kura.core.configuration.FactoryRollbackRegistrationTest
+[INFO] Running org.eclipse.kura.core.configuration.ProviderConfigurationReadsTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.145 s -- in org.eclipse.kura.core.configuration.ProviderConfigurationReadsTest
+[INFO] Running org.eclipse.kura.core.configuration.ExternalConfigurationRoutingTest
+[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.116 s -- in org.eclipse.kura.core.configuration.ExternalConfigurationRoutingTest
+[INFO] Running org.eclipse.kura.core.configuration.util.ComponentMetadataDiscoveryTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.065 s -- in org.eclipse.kura.core.configuration.util.ComponentMetadataDiscoveryTest
+[INFO] Running org.eclipse.kura.core.configuration.util.ComponentUtilTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in org.eclipse.kura.core.configuration.util.ComponentUtilTest
+[INFO] Running org.eclipse.kura.core.configuration.CloudConfigurationHandlerFailureTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.030 s -- in org.eclipse.kura.core.configuration.CloudConfigurationHandlerFailureTest
+[INFO] Running org.eclipse.kura.core.configuration.ProviderReadBoundsTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.183 s -- in org.eclipse.kura.core.configuration.ProviderReadBoundsTest
+[INFO] Running org.eclipse.kura.core.configuration.ConfigurationConstraintsTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.046 s -- in org.eclipse.kura.core.configuration.ConfigurationConstraintsTest
+[INFO] Running org.eclipse.kura.core.configuration.SnapshotFactoryRestoreTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.eclipse.kura.core.configuration.SnapshotFactoryRestoreTest
+[INFO] Running org.eclipse.kura.core.configuration.ConfigurationRevisionTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.046 s -- in org.eclipse.kura.core.configuration.ConfigurationRevisionTest
+[INFO] Running org.eclipse.kura.core.configuration.SelfConfiguringServiceSelectionTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.034 s -- in org.eclipse.kura.core.configuration.SelfConfiguringServiceSelectionTest
+[INFO] Running org.eclipse.kura.core.configuration.PasswordCollectionTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in org.eclipse.kura.core.configuration.PasswordCollectionTest
+[INFO] Running org.eclipse.kura.core.configuration.ProviderPasswordRepresentationTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.032 s -- in org.eclipse.kura.core.configuration.ProviderPasswordRepresentationTest
+[INFO] Running org.eclipse.kura.core.configuration.ConditionalWriteOutcomeTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in org.eclipse.kura.core.configuration.ConditionalWriteOutcomeTest
+[INFO] Running org.eclipse.kura.core.configuration.JournalReleaseHandoffTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.160 s -- in org.eclipse.kura.core.configuration.JournalReleaseHandoffTest
+[INFO] Running org.eclipse.kura.core.configuration.ConfigurationDeletionClosureTest
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.077 s -- in org.eclipse.kura.core.configuration.ConfigurationDeletionClosureTest
+[INFO] Running org.eclipse.kura.core.configuration.ConfigurationOperationReceiptTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.804 s -- in org.eclipse.kura.core.configuration.ConfigurationOperationReceiptTest
+[INFO] Running org.eclipse.kura.core.configuration.SnapshotLogicalPasswordBoundaryTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in org.eclipse.kura.core.configuration.SnapshotLogicalPasswordBoundaryTest
+[INFO] Running org.eclipse.kura.core.configuration.ProviderDefinitionTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.153 s -- in org.eclipse.kura.core.configuration.ProviderDefinitionTest
+[INFO] Running org.eclipse.kura.core.configuration.SnapshotPersistenceTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.080 s -- in org.eclipse.kura.core.configuration.SnapshotPersistenceTest
+[INFO] Running org.eclipse.kura.core.configuration.PasswordTypePreservationTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.045 s -- in org.eclipse.kura.core.configuration.PasswordTypePreservationTest
+[INFO] Running org.eclipse.kura.core.configuration.ConfigurationRevisionAdmissionTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.040 s -- in org.eclipse.kura.core.configuration.ConfigurationRevisionAdmissionTest
+[INFO] Running org.eclipse.kura.core.configuration.MetaTypeProviderLifecycleTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.216 s -- in org.eclipse.kura.core.configuration.MetaTypeProviderLifecycleTest
+[INFO] Running org.eclipse.kura.core.configuration.ConfigurationIntentJournalTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.248 s -- in org.eclipse.kura.core.configuration.ConfigurationIntentJournalTest
+[INFO] Running org.eclipse.kura.core.configuration.ProviderDeletionReadBudgetTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.324 s -- in org.eclipse.kura.core.configuration.ProviderDeletionReadBudgetTest
+[INFO] Running org.eclipse.kura.core.configuration.ConfigurationDeletionGuardPackagedLinkageTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in org.eclipse.kura.core.configuration.ConfigurationDeletionGuardPackagedLinkageTest
+[INFO] Running org.eclipse.kura.core.configuration.ProviderValidationReadBudgetTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.945 s -- in org.eclipse.kura.core.configuration.ProviderValidationReadBudgetTest
+[INFO] Running org.eclipse.kura.core.configuration.SnapshotPasswordSourcesTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.074 s -- in org.eclipse.kura.core.configuration.SnapshotPasswordSourcesTest
+[INFO] Running org.eclipse.kura.core.configuration.ConfigurationPlanAdmissionTest
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in org.eclipse.kura.core.configuration.ConfigurationPlanAdmissionTest
+[INFO] Running org.eclipse.kura.core.configuration.DefaultComponentConfigurationTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in org.eclipse.kura.core.configuration.DefaultComponentConfigurationTest
+[INFO] Running org.eclipse.kura.core.configuration.SelfConfiguringContainerMetadataTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in org.eclipse.kura.core.configuration.SelfConfiguringContainerMetadataTest
+[INFO] Running org.eclipse.kura.core.configuration.StartupPasswordConvergenceTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in org.eclipse.kura.core.configuration.StartupPasswordConvergenceTest
+[INFO] Running org.eclipse.kura.core.configuration.ProviderPlanReadBudgetTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.625 s -- in org.eclipse.kura.core.configuration.ProviderPlanReadBudgetTest
+[INFO] Running org.eclipse.kura.core.configuration.SelfConfiguringComponentRegistrationTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.019 s -- in org.eclipse.kura.core.configuration.SelfConfiguringComponentRegistrationTest
+[INFO] Running org.eclipse.kura.core.configuration.ExternalConfirmedCohortTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in org.eclipse.kura.core.configuration.ExternalConfirmedCohortTest
+[INFO] Running org.eclipse.kura.core.configuration.MetadataRefreshTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.eclipse.kura.core.configuration.MetadataRefreshTest
+[INFO] Running org.eclipse.kura.core.configuration.ControlledRecoveryTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.913 s -- in org.eclipse.kura.core.configuration.ControlledRecoveryTest
+[INFO] Running org.eclipse.kura.core.configuration.RollbackPreflightTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.356 s -- in org.eclipse.kura.core.configuration.RollbackPreflightTest
+[INFO] Running org.eclipse.kura.core.configuration.MultiValuedServicePidTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in org.eclipse.kura.core.configuration.MultiValuedServicePidTest
+[INFO] Running org.eclipse.kura.core.configuration.LazyBundleMetadataTest
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 6.738 s <<< FAILURE! -- in org.eclipse.kura.core.configuration.LazyBundleMetadataTest
+[ERROR] org.eclipse.kura.core.configuration.LazyBundleMetadataTest.waitingLazyBundlesAreRegisteredOnceOnActivationNotTwiceAndWithdrawnOnRemoval -- Time elapsed: 6.737 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: metadata event deadline
+	at org.junit.jupiter.api.AssertionUtils.fail(AssertionUtils.java:38)
+	at org.junit.jupiter.api.Assertions.fail(Assertions.java:138)
+	at org.eclipse.kura.core.configuration.LazyBundleMetadataTest.await(LazyBundleMetadataTest.java:34)
+	at org.eclipse.kura.core.configuration.LazyBundleMetadataTest.waitingLazyBundlesAreRegisteredOnceOnActivationNotTwiceAndWithdrawnOnRemoval(LazyBundleMetadataTest.java:76)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] Running org.eclipse.kura.core.configuration.ConfigurationRestoreTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in org.eclipse.kura.core.configuration.ConfigurationRestoreTest
+[INFO] Running org.eclipse.kura.core.configuration.ConfigurationEditorAdmissionTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in org.eclipse.kura.core.configuration.ConfigurationEditorAdmissionTest
+[INFO] Running org.eclipse.kura.core.configuration.ConfigurationAuditEventTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in org.eclipse.kura.core.configuration.ConfigurationAuditEventTest
+[INFO] Running org.eclipse.kura.core.configuration.SnapshotKeyGenerationTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.041 s -- in org.eclipse.kura.core.configuration.SnapshotKeyGenerationTest
+[INFO] Running org.eclipse.kura.core.configuration.StoredConfigurationViewTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in org.eclipse.kura.core.configuration.StoredConfigurationViewTest
+[INFO] Running org.eclipse.kura.core.test.ComponentConfigurationImplTest
+abc
+def
+124
+qwer, ty
+ed
+  spa ce 
+789
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.eclipse.kura.core.test.ComponentConfigurationImplTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   LazyBundleMetadataTest.waitingLazyBundlesAreRegisteredOnceOnActivationNotTwiceAndWithdrawnOnRemoval:76->await:34 metadata event deadline
+[INFO] 
+[ERROR] Tests run: 312, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[ERROR] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  19.363 s
+[INFO] Finished at: 2026-12-07T08:59:49+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.6.0:test (default-test) on project org.eclipse.kura.core.configuration: There are test failures.
+[ERROR] 
+[ERROR] See /Users/heyoulin/iot-kura-develop/git/kura/kura/org.eclipse.kura.core.configuration/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

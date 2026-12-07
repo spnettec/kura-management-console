@@ -1,0 +1,33 @@
+the tracker is at HEAD (fix removed) for the second run
+[INFO] Compiling 52 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] /Users/heyoulin/iot-kura-develop/git/kura/kura/org.eclipse.kura.core.configuration/src/test/java/org/eclipse/kura/core/configuration/CloudConfigurationHandlerFailureTest.java: /Users/heyoulin/iot-kura-develop/git/kura/kura/org.eclipse.kura.core.configuration/src/test/java/org/eclipse/kura/core/configuration/CloudConfigurationHandlerFailureTest.java uses or overrides a deprecated API.
+[INFO] /Users/heyoulin/iot-kura-develop/git/kura/kura/org.eclipse.kura.core.configuration/src/test/java/org/eclipse/kura/core/configuration/CloudConfigurationHandlerFailureTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] /Users/heyoulin/iot-kura-develop/git/kura/kura/org.eclipse.kura.core.configuration/src/test/java/org/eclipse/kura/core/configuration/MetadataRefreshTest.java: Some input files use unchecked or unsafe operations.
+[INFO] /Users/heyoulin/iot-kura-develop/git/kura/kura/org.eclipse.kura.core.configuration/src/test/java/org/eclipse/kura/core/configuration/MetadataRefreshTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /Users/heyoulin/iot-kura-develop/git/kura/kura/org.eclipse.kura.core.configuration/src/test/java/org/eclipse/kura/core/configuration/LazyBundleMetadataTest.java:[115,39] cannot find symbol
+  symbol:   method waitingLazyListener()
+  location: variable tracker of type org.eclipse.kura.core.configuration.ComponentMetaTypeBundleTracker
+[INFO] 1 error
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[ERROR] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.979 s
+[INFO] Finished at: 2026-12-07T09:07:20+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.15.0:testCompile (default-testCompile) on project org.eclipse.kura.core.configuration: Compilation failure
+[ERROR] /Users/heyoulin/iot-kura-develop/git/kura/kura/org.eclipse.kura.core.configuration/src/test/java/org/eclipse/kura/core/configuration/LazyBundleMetadataTest.java:[115,39] cannot find symbol
+[ERROR]   symbol:   method waitingLazyListener()
+[ERROR]   location: variable tracker of type org.eclipse.kura.core.configuration.ComponentMetaTypeBundleTracker
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+the fix is back for the third run
+driver rc=0

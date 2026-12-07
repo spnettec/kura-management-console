@@ -1,0 +1,905 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] Kura dependency versions (production baseline preserved)           [pom]
+[INFO] Kura Maven build conventions                                       [pom]
+[INFO] Kura deployment package builder                           [maven-plugin]
+[INFO] Kura JUnit 5 real Equinox test support                             [jar]
+[INFO] Kura plain Maven test fixtures                                     [jar]
+[INFO] groovy-templates                                                [bundle]
+[INFO] io.vertx.auth-common                                            [bundle]
+[INFO] io.vertx.core                                                   [bundle]
+[INFO] io.vertx.core-logging                                           [bundle]
+[INFO] io.vertx.uri-template                                           [bundle]
+[INFO] io.vertx.web-client                                             [bundle]
+[INFO] io.vertx.web-common                                             [bundle]
+[INFO] org.eclipse.milo.sdk-client                                     [bundle]
+[INFO] org.eclipse.milo.sdk-core                                       [bundle]
+[INFO] org.eclipse.milo.stack-core                                     [bundle]
+[INFO] org.eclipse.milo.transport                                      [bundle]
+[INFO] Paho MQTT v3 runtime with IP-literal TLS support                   [jar]
+[INFO] org.eclipse.paho.mqttv5.client                                  [bundle]
+[INFO] com.digitalpetri.fsm.strict-machine                             [bundle]
+[INFO] com.digitalpetri.netty.channel-fsm                              [bundle]
+[INFO] kura-thirdparty-bundles                                            [pom]
+[INFO] kura-build-support                                                 [pom]
+[INFO] 
+[INFO] ------------------< org.eclipse.kura:kura-build-bom >-------------------
+[INFO] Building Kura dependency versions (production baseline preserved) 6.0.0-SNAPSHOT [1/22]
+[INFO]   from kura-build-bom/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ kura-build-bom ---
+[INFO] 
+[INFO] --- install:3.2.0:install (default-install) @ kura-build-bom ---
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/kura-build-bom/pom.xml to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/maven/org/eclipse/kura/kura-build-bom/6.0.0-SNAPSHOT/kura-build-bom-6.0.0-SNAPSHOT.pom
+[INFO] 
+[INFO] -----------------< org.eclipse.kura:kura-build-parent >-----------------
+[INFO] Building Kura Maven build conventions 6.0.0-SNAPSHOT              [2/22]
+[INFO]   from kura-build-parent/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ kura-build-parent ---
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ kura-build-parent ---
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/kura-build-parent/pom.xml to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/maven/org/eclipse/kura/kura-build-parent/6.0.0-SNAPSHOT/kura-build-parent-6.0.0-SNAPSHOT.pom
+[INFO] 
+[INFO] ---------------< org.eclipse.kura:kura-dp-maven-plugin >----------------
+[INFO] Building Kura deployment package builder 6.0.0-SNAPSHOT           [3/22]
+[INFO]   from kura-dp-maven-plugin/pom.xml
+[INFO] ----------------------------[ maven-plugin ]----------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ kura-dp-maven-plugin ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ kura-dp-maven-plugin ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/kura-dp-maven-plugin/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ kura-dp-maven-plugin ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 4 source files with javac [debug parameters release 21] to target/classes
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/kura-dp-maven-plugin/src/main/java/org/eclipse/kura/build/dp/AbstractPackageMojo.java: Some input files use or override a deprecated API.
+[INFO] /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/kura-dp-maven-plugin/src/main/java/org/eclipse/kura/build/dp/AbstractPackageMojo.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- plugin:3.15.2:descriptor (default-descriptor) @ kura-dp-maven-plugin ---
+[INFO] Using 'UTF-8' encoding to read mojo source files.
+[INFO] java-annotations mojo extractor found 2 mojo descriptors.
+[INFO] java-javadoc mojo extractor found 0 mojo descriptor.
+[INFO] ant mojo extractor found 0 mojo descriptor.
+[INFO] bsh mojo extractor found 0 mojo descriptor.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ kura-dp-maven-plugin ---
+[INFO] Not copying test resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ kura-dp-maven-plugin ---
+[INFO] Not compiling test sources
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ kura-dp-maven-plugin ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ kura-dp-maven-plugin ---
+[INFO] Building jar: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/kura-dp-maven-plugin/target/kura-dp-maven-plugin-6.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ kura-dp-maven-plugin ---
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/kura-dp-maven-plugin/pom.xml to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/maven/org/eclipse/kura/kura-dp-maven-plugin/6.0.0-SNAPSHOT/kura-dp-maven-plugin-6.0.0-SNAPSHOT.pom
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/kura-dp-maven-plugin/target/kura-dp-maven-plugin-6.0.0-SNAPSHOT.jar to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/maven/org/eclipse/kura/kura-dp-maven-plugin/6.0.0-SNAPSHOT/kura-dp-maven-plugin-6.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --------------< org.eclipse.kura:kura-osgi-test-support >---------------
+[INFO] Building Kura JUnit 5 real Equinox test support 6.0.0-SNAPSHOT    [4/22]
+[INFO]   from kura-osgi-test-support/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ kura-osgi-test-support ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ kura-osgi-test-support ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/kura-osgi-test-support/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ kura-osgi-test-support ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 3 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ kura-osgi-test-support ---
+[INFO] Not copying test resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ kura-osgi-test-support ---
+[INFO] Not compiling test sources
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ kura-osgi-test-support ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ kura-osgi-test-support ---
+[INFO] Building jar: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/kura-osgi-test-support/target/kura-osgi-test-support-6.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ kura-osgi-test-support ---
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/kura-osgi-test-support/pom.xml to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/maven/org/eclipse/kura/kura-osgi-test-support/6.0.0-SNAPSHOT/kura-osgi-test-support-6.0.0-SNAPSHOT.pom
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/kura-osgi-test-support/target/kura-osgi-test-support-6.0.0-SNAPSHOT.jar to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/maven/org/eclipse/kura/kura-osgi-test-support/6.0.0-SNAPSHOT/kura-osgi-test-support-6.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] -----------------< org.eclipse.kura:kura-test-support >-----------------
+[INFO] Building Kura plain Maven test fixtures 6.0.0-SNAPSHOT            [5/22]
+[INFO]   from kura-test-support/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ kura-test-support ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ kura-test-support ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/kura-test-support/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ kura-test-support ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 8 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ kura-test-support ---
+[INFO] Not copying test resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ kura-test-support ---
+[INFO] Not compiling test sources
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ kura-test-support ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ kura-test-support ---
+[INFO] Building jar: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/kura-test-support/target/kura-test-support-6.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ kura-test-support ---
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/kura-test-support/pom.xml to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/maven/org/eclipse/kura/kura-test-support/6.0.0-SNAPSHOT/kura-test-support-6.0.0-SNAPSHOT.pom
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/kura-test-support/target/kura-test-support-6.0.0-SNAPSHOT.jar to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/maven/org/eclipse/kura/kura-test-support/6.0.0-SNAPSHOT/kura-test-support-6.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] ------------------< p2.osgi.bundle:groovy-templates >-------------------
+[INFO] Building groovy-templates 5.0.5                                   [6/22]
+[INFO]   from thirdparty/groovy-templates/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ groovy-templates ---
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ groovy-templates ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/groovy-templates/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/groovy-templates/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- dependency:3.8.1:unpack (unpack-explicit-upstream) @ groovy-templates ---
+[INFO] Configured Artifact: org.apache.groovy:groovy-templates:5.0.5:jar
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ groovy-templates ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/groovy-templates/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ groovy-templates ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ groovy-templates ---
+[INFO] Not copying test resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ groovy-templates ---
+[INFO] Not compiling test sources
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ groovy-templates ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ groovy-templates ---
+[WARNING] Bundle p2.osgi.bundle:groovy-templates:bundle:5.0.5 : Host groovy= for this fragment/require bundle cannot be found on the classpath
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/groovy-templates/target/groovy-templates-5.0.5.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/groovy-templates/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ groovy-templates ---
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/groovy-templates/pom.xml to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/maven/p2/osgi/bundle/groovy-templates/5.0.5/groovy-templates-5.0.5.pom
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/groovy-templates/target/groovy-templates-5.0.5.jar to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/maven/p2/osgi/bundle/groovy-templates/5.0.5/groovy-templates-5.0.5.jar
+[INFO] 
+[INFO] --- bundle:6.0.0:install (default-install) @ groovy-templates ---
+[INFO] Writing OBR metadata
+[INFO] Installing p2/osgi/bundle/groovy-templates/5.0.5/groovy-templates-5.0.5.jar
+[INFO] Writing OBR metadata
+[INFO] 
+[INFO] ----------------< p2.osgi.bundle:io.vertx.auth-common >-----------------
+[INFO] Building io.vertx.auth-common 5.2.1                               [7/22]
+[INFO]   from thirdparty/io.vertx.auth-common/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ io.vertx.auth-common ---
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ io.vertx.auth-common ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/io.vertx.auth-common/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/io.vertx.auth-common/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- dependency:3.8.1:unpack (unpack-explicit-upstream) @ io.vertx.auth-common ---
+[INFO] Configured Artifact: io.vertx:vertx-auth-common:5.2.1:jar
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ io.vertx.auth-common ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/io.vertx.auth-common/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ io.vertx.auth-common ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ io.vertx.auth-common ---
+[INFO] Not copying test resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ io.vertx.auth-common ---
+[INFO] Not compiling test sources
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ io.vertx.auth-common ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ io.vertx.auth-common ---
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/io.vertx.auth-common/target/io.vertx.auth-common-5.2.1.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/io.vertx.auth-common/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ io.vertx.auth-common ---
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/io.vertx.auth-common/pom.xml to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/maven/p2/osgi/bundle/io.vertx.auth-common/5.2.1/io.vertx.auth-common-5.2.1.pom
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/io.vertx.auth-common/target/io.vertx.auth-common-5.2.1.jar to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/maven/p2/osgi/bundle/io.vertx.auth-common/5.2.1/io.vertx.auth-common-5.2.1.jar
+[INFO] 
+[INFO] --- bundle:6.0.0:install (default-install) @ io.vertx.auth-common ---
+[INFO] Installing p2/osgi/bundle/io.vertx.auth-common/5.2.1/io.vertx.auth-common-5.2.1.jar
+[INFO] Writing OBR metadata
+[INFO] 
+[INFO] --------------------< p2.osgi.bundle:io.vertx.core >--------------------
+[INFO] Building io.vertx.core 5.2.1                                      [8/22]
+[INFO]   from thirdparty/io.vertx.core/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ io.vertx.core ---
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ io.vertx.core ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/io.vertx.core/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/io.vertx.core/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- dependency:3.8.1:unpack (unpack-explicit-upstream) @ io.vertx.core ---
+[INFO] Configured Artifact: io.vertx:vertx-core:5.2.1:jar
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ io.vertx.core ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/io.vertx.core/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ io.vertx.core ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ io.vertx.core ---
+[INFO] Not copying test resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ io.vertx.core ---
+[INFO] Not compiling test sources
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ io.vertx.core ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ io.vertx.core ---
+[WARNING] Bundle p2.osgi.bundle:io.vertx.core:bundle:5.2.1 : Export io.vertx.core.eventbus.impl,  has 1,  private references [io.vertx.core.internal.eventbus]
+[WARNING] Bundle p2.osgi.bundle:io.vertx.core:bundle:5.2.1 : Export io.vertx.core.impl,  has 1,  private references [io.vertx.core.internal.eventbus]
+[WARNING] Bundle p2.osgi.bundle:io.vertx.core:bundle:5.2.1 : Export io.vertx.core.internal,  has 1,  private references [io.vertx.core.internal.eventbus]
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/io.vertx.core/target/io.vertx.core-5.2.1.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/io.vertx.core/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ io.vertx.core ---
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/io.vertx.core/pom.xml to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/maven/p2/osgi/bundle/io.vertx.core/5.2.1/io.vertx.core-5.2.1.pom
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/io.vertx.core/target/io.vertx.core-5.2.1.jar to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/maven/p2/osgi/bundle/io.vertx.core/5.2.1/io.vertx.core-5.2.1.jar
+[INFO] 
+[INFO] --- bundle:6.0.0:install (default-install) @ io.vertx.core ---
+[INFO] Installing p2/osgi/bundle/io.vertx.core/5.2.1/io.vertx.core-5.2.1.jar
+[INFO] Writing OBR metadata
+[INFO] 
+[INFO] ----------------< p2.osgi.bundle:io.vertx.core-logging >----------------
+[INFO] Building io.vertx.core-logging 5.2.1                              [9/22]
+[INFO]   from thirdparty/io.vertx.core-logging/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ io.vertx.core-logging ---
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ io.vertx.core-logging ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/io.vertx.core-logging/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/io.vertx.core-logging/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- dependency:3.8.1:unpack (unpack-explicit-upstream) @ io.vertx.core-logging ---
+[INFO] Configured Artifact: io.vertx:vertx-core-logging:5.2.1:jar
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ io.vertx.core-logging ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/io.vertx.core-logging/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ io.vertx.core-logging ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ io.vertx.core-logging ---
+[INFO] Not copying test resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ io.vertx.core-logging ---
+[INFO] Not compiling test sources
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ io.vertx.core-logging ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ io.vertx.core-logging ---
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/io.vertx.core-logging/target/io.vertx.core-logging-5.2.1.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/io.vertx.core-logging/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ io.vertx.core-logging ---
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/io.vertx.core-logging/pom.xml to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/maven/p2/osgi/bundle/io.vertx.core-logging/5.2.1/io.vertx.core-logging-5.2.1.pom
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/io.vertx.core-logging/target/io.vertx.core-logging-5.2.1.jar to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/maven/p2/osgi/bundle/io.vertx.core-logging/5.2.1/io.vertx.core-logging-5.2.1.jar
+[INFO] 
+[INFO] --- bundle:6.0.0:install (default-install) @ io.vertx.core-logging ---
+[INFO] Installing p2/osgi/bundle/io.vertx.core-logging/5.2.1/io.vertx.core-logging-5.2.1.jar
+[INFO] Writing OBR metadata
+[INFO] 
+[INFO] ----------------< p2.osgi.bundle:io.vertx.uri-template >----------------
+[INFO] Building io.vertx.uri-template 5.2.1                             [10/22]
+[INFO]   from thirdparty/io.vertx.uri-template/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ io.vertx.uri-template ---
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ io.vertx.uri-template ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/io.vertx.uri-template/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/io.vertx.uri-template/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- dependency:3.8.1:unpack (unpack-explicit-upstream) @ io.vertx.uri-template ---
+[INFO] Configured Artifact: io.vertx:vertx-uri-template:5.2.1:jar
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ io.vertx.uri-template ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/io.vertx.uri-template/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ io.vertx.uri-template ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ io.vertx.uri-template ---
+[INFO] Not copying test resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ io.vertx.uri-template ---
+[INFO] Not compiling test sources
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ io.vertx.uri-template ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ io.vertx.uri-template ---
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/io.vertx.uri-template/target/io.vertx.uri-template-5.2.1.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/io.vertx.uri-template/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ io.vertx.uri-template ---
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/io.vertx.uri-template/pom.xml to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/maven/p2/osgi/bundle/io.vertx.uri-template/5.2.1/io.vertx.uri-template-5.2.1.pom
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/io.vertx.uri-template/target/io.vertx.uri-template-5.2.1.jar to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/maven/p2/osgi/bundle/io.vertx.uri-template/5.2.1/io.vertx.uri-template-5.2.1.jar
+[INFO] 
+[INFO] --- bundle:6.0.0:install (default-install) @ io.vertx.uri-template ---
+[INFO] Installing p2/osgi/bundle/io.vertx.uri-template/5.2.1/io.vertx.uri-template-5.2.1.jar
+[INFO] Writing OBR metadata
+[INFO] 
+[INFO] -----------------< p2.osgi.bundle:io.vertx.web-client >-----------------
+[INFO] Building io.vertx.web-client 5.2.1                               [11/22]
+[INFO]   from thirdparty/io.vertx.web-client/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ io.vertx.web-client ---
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ io.vertx.web-client ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/io.vertx.web-client/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/io.vertx.web-client/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- dependency:3.8.1:unpack (unpack-explicit-upstream) @ io.vertx.web-client ---
+[INFO] Configured Artifact: io.vertx:vertx-web-client:5.2.1:jar
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ io.vertx.web-client ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/io.vertx.web-client/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ io.vertx.web-client ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ io.vertx.web-client ---
+[INFO] Not copying test resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ io.vertx.web-client ---
+[INFO] Not compiling test sources
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ io.vertx.web-client ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ io.vertx.web-client ---
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/io.vertx.web-client/target/io.vertx.web-client-5.2.1.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/io.vertx.web-client/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ io.vertx.web-client ---
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/io.vertx.web-client/pom.xml to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/maven/p2/osgi/bundle/io.vertx.web-client/5.2.1/io.vertx.web-client-5.2.1.pom
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/io.vertx.web-client/target/io.vertx.web-client-5.2.1.jar to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/maven/p2/osgi/bundle/io.vertx.web-client/5.2.1/io.vertx.web-client-5.2.1.jar
+[INFO] 
+[INFO] --- bundle:6.0.0:install (default-install) @ io.vertx.web-client ---
+[INFO] Installing p2/osgi/bundle/io.vertx.web-client/5.2.1/io.vertx.web-client-5.2.1.jar
+[INFO] Writing OBR metadata
+[INFO] 
+[INFO] -----------------< p2.osgi.bundle:io.vertx.web-common >-----------------
+[INFO] Building io.vertx.web-common 5.2.1                               [12/22]
+[INFO]   from thirdparty/io.vertx.web-common/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ io.vertx.web-common ---
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ io.vertx.web-common ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/io.vertx.web-common/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/io.vertx.web-common/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- dependency:3.8.1:unpack (unpack-explicit-upstream) @ io.vertx.web-common ---
+[INFO] Configured Artifact: io.vertx:vertx-web-common:5.2.1:jar
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ io.vertx.web-common ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/io.vertx.web-common/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ io.vertx.web-common ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ io.vertx.web-common ---
+[INFO] Not copying test resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ io.vertx.web-common ---
+[INFO] Not compiling test sources
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ io.vertx.web-common ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ io.vertx.web-common ---
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/io.vertx.web-common/target/io.vertx.web-common-5.2.1.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/io.vertx.web-common/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ io.vertx.web-common ---
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/io.vertx.web-common/pom.xml to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/maven/p2/osgi/bundle/io.vertx.web-common/5.2.1/io.vertx.web-common-5.2.1.pom
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/io.vertx.web-common/target/io.vertx.web-common-5.2.1.jar to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/maven/p2/osgi/bundle/io.vertx.web-common/5.2.1/io.vertx.web-common-5.2.1.jar
+[INFO] 
+[INFO] --- bundle:6.0.0:install (default-install) @ io.vertx.web-common ---
+[INFO] Installing p2/osgi/bundle/io.vertx.web-common/5.2.1/io.vertx.web-common-5.2.1.jar
+[INFO] Writing OBR metadata
+[INFO] 
+[INFO] -------------< p2.osgi.bundle:org.eclipse.milo.sdk-client >-------------
+[INFO] Building org.eclipse.milo.sdk-client 1.1.2                       [13/22]
+[INFO]   from thirdparty/org.eclipse.milo.sdk-client/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ org.eclipse.milo.sdk-client ---
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.milo.sdk-client ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/org.eclipse.milo.sdk-client/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/org.eclipse.milo.sdk-client/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- dependency:3.8.1:unpack (unpack-explicit-upstream) @ org.eclipse.milo.sdk-client ---
+[INFO] Configured Artifact: org.eclipse.milo:milo-sdk-client:1.1.2:jar
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.milo.sdk-client ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/org.eclipse.milo.sdk-client/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.milo.sdk-client ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.milo.sdk-client ---
+[INFO] Not copying test resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.milo.sdk-client ---
+[INFO] Not compiling test sources
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.milo.sdk-client ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.milo.sdk-client ---
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/org.eclipse.milo.sdk-client/target/org.eclipse.milo.sdk-client-1.1.2.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/org.eclipse.milo.sdk-client/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ org.eclipse.milo.sdk-client ---
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/org.eclipse.milo.sdk-client/pom.xml to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/maven/p2/osgi/bundle/org.eclipse.milo.sdk-client/1.1.2/org.eclipse.milo.sdk-client-1.1.2.pom
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/org.eclipse.milo.sdk-client/target/org.eclipse.milo.sdk-client-1.1.2.jar to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/maven/p2/osgi/bundle/org.eclipse.milo.sdk-client/1.1.2/org.eclipse.milo.sdk-client-1.1.2.jar
+[INFO] 
+[INFO] --- bundle:6.0.0:install (default-install) @ org.eclipse.milo.sdk-client ---
+[INFO] Installing p2/osgi/bundle/org.eclipse.milo.sdk-client/1.1.2/org.eclipse.milo.sdk-client-1.1.2.jar
+[INFO] Writing OBR metadata
+[INFO] 
+[INFO] --------------< p2.osgi.bundle:org.eclipse.milo.sdk-core >--------------
+[INFO] Building org.eclipse.milo.sdk-core 1.1.2                         [14/22]
+[INFO]   from thirdparty/org.eclipse.milo.sdk-core/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ org.eclipse.milo.sdk-core ---
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.milo.sdk-core ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/org.eclipse.milo.sdk-core/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/org.eclipse.milo.sdk-core/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- dependency:3.8.1:unpack (unpack-explicit-upstream) @ org.eclipse.milo.sdk-core ---
+[INFO] Configured Artifact: org.eclipse.milo:milo-sdk-core:1.1.2:jar
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.milo.sdk-core ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/org.eclipse.milo.sdk-core/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.milo.sdk-core ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.milo.sdk-core ---
+[INFO] Not copying test resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.milo.sdk-core ---
+[INFO] Not compiling test sources
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.milo.sdk-core ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.milo.sdk-core ---
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/org.eclipse.milo.sdk-core/target/org.eclipse.milo.sdk-core-1.1.2.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/org.eclipse.milo.sdk-core/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ org.eclipse.milo.sdk-core ---
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/org.eclipse.milo.sdk-core/pom.xml to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/maven/p2/osgi/bundle/org.eclipse.milo.sdk-core/1.1.2/org.eclipse.milo.sdk-core-1.1.2.pom
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/org.eclipse.milo.sdk-core/target/org.eclipse.milo.sdk-core-1.1.2.jar to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/maven/p2/osgi/bundle/org.eclipse.milo.sdk-core/1.1.2/org.eclipse.milo.sdk-core-1.1.2.jar
+[INFO] 
+[INFO] --- bundle:6.0.0:install (default-install) @ org.eclipse.milo.sdk-core ---
+[INFO] Installing p2/osgi/bundle/org.eclipse.milo.sdk-core/1.1.2/org.eclipse.milo.sdk-core-1.1.2.jar
+[INFO] Writing OBR metadata
+[INFO] 
+[INFO] -------------< p2.osgi.bundle:org.eclipse.milo.stack-core >-------------
+[INFO] Building org.eclipse.milo.stack-core 1.1.2                       [15/22]
+[INFO]   from thirdparty/org.eclipse.milo.stack-core/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ org.eclipse.milo.stack-core ---
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.milo.stack-core ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/org.eclipse.milo.stack-core/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/org.eclipse.milo.stack-core/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- dependency:3.8.1:unpack (unpack-explicit-upstream) @ org.eclipse.milo.stack-core ---
+[INFO] Configured Artifact: org.eclipse.milo:milo-stack-core:1.1.2:jar
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.milo.stack-core ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/org.eclipse.milo.stack-core/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.milo.stack-core ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.milo.stack-core ---
+[INFO] Not copying test resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.milo.stack-core ---
+[INFO] Not compiling test sources
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.milo.stack-core ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.milo.stack-core ---
+[WARNING] Bundle p2.osgi.bundle:org.eclipse.milo.stack-core:bundle:1.1.2 : Export org.eclipse.milo.shaded.com.google.common.collect,  has 1,  private references [org.eclipse.milo.shaded.com.google.common.base]
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/org.eclipse.milo.stack-core/target/org.eclipse.milo.stack-core-1.1.2.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/org.eclipse.milo.stack-core/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ org.eclipse.milo.stack-core ---
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/org.eclipse.milo.stack-core/pom.xml to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/maven/p2/osgi/bundle/org.eclipse.milo.stack-core/1.1.2/org.eclipse.milo.stack-core-1.1.2.pom
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/org.eclipse.milo.stack-core/target/org.eclipse.milo.stack-core-1.1.2.jar to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/maven/p2/osgi/bundle/org.eclipse.milo.stack-core/1.1.2/org.eclipse.milo.stack-core-1.1.2.jar
+[INFO] 
+[INFO] --- bundle:6.0.0:install (default-install) @ org.eclipse.milo.stack-core ---
+[INFO] Installing p2/osgi/bundle/org.eclipse.milo.stack-core/1.1.2/org.eclipse.milo.stack-core-1.1.2.jar
+[INFO] Writing OBR metadata
+[INFO] 
+[INFO] -------------< p2.osgi.bundle:org.eclipse.milo.transport >--------------
+[INFO] Building org.eclipse.milo.transport 1.1.2                        [16/22]
+[INFO]   from thirdparty/org.eclipse.milo.transport/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ org.eclipse.milo.transport ---
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.milo.transport ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/org.eclipse.milo.transport/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/org.eclipse.milo.transport/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- dependency:3.8.1:unpack (unpack-explicit-upstream) @ org.eclipse.milo.transport ---
+[INFO] Configured Artifact: org.eclipse.milo:milo-transport:1.1.2:jar
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.milo.transport ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/org.eclipse.milo.transport/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.milo.transport ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.milo.transport ---
+[INFO] Not copying test resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.milo.transport ---
+[INFO] Not compiling test sources
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.milo.transport ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.milo.transport ---
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/org.eclipse.milo.transport/target/org.eclipse.milo.transport-1.1.2.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/org.eclipse.milo.transport/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ org.eclipse.milo.transport ---
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/org.eclipse.milo.transport/pom.xml to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/maven/p2/osgi/bundle/org.eclipse.milo.transport/1.1.2/org.eclipse.milo.transport-1.1.2.pom
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/org.eclipse.milo.transport/target/org.eclipse.milo.transport-1.1.2.jar to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/maven/p2/osgi/bundle/org.eclipse.milo.transport/1.1.2/org.eclipse.milo.transport-1.1.2.jar
+[INFO] 
+[INFO] --- bundle:6.0.0:install (default-install) @ org.eclipse.milo.transport ---
+[INFO] Installing p2/osgi/bundle/org.eclipse.milo.transport/1.1.2/org.eclipse.milo.transport-1.1.2.jar
+[INFO] Writing OBR metadata
+[INFO] 
+[INFO] -----------< p2.osgi.bundle:org.eclipse.paho.client.mqttv3 >------------
+[INFO] Building Paho MQTT v3 runtime with IP-literal TLS support 1.2.5-yofc.1 [17/22]
+[INFO]   from thirdparty/org.eclipse.paho.client.mqttv3/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ org.eclipse.paho.client.mqttv3 ---
+[INFO] 
+[INFO] --- dependency:3.8.1:copy (stage-paho-inputs) @ org.eclipse.paho.client.mqttv3 ---
+[INFO] Configured Artifact: org.eclipse.paho:org.eclipse.paho.client.mqttv3:1.2.5:jar
+[INFO] Configured Artifact: org.eclipse.paho:org.eclipse.paho.client.mqttv3:sources:1.2.5:jar
+[INFO] 
+[INFO] --- exec:3.6.3:exec (prepare-shared-paho) @ org.eclipse.paho.client.mqttv3 ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.paho.client.mqttv3 ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/org.eclipse.paho.client.mqttv3/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.paho.client.mqttv3 ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 1 source file with javac [debug parameters release 8] to target/classes
+[WARNING] source value 8 is obsolete and will be removed in a future release
+[WARNING] target value 8 is obsolete and will be removed in a future release
+[WARNING] To suppress warnings about obsolete options, use -Xlint:-options.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.paho.client.mqttv3 ---
+[INFO] Not copying test resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.paho.client.mqttv3 ---
+[INFO] Not compiling test sources
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.paho.client.mqttv3 ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ org.eclipse.paho.client.mqttv3 ---
+[INFO] Building jar: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/org.eclipse.paho.client.mqttv3/target/org.eclipse.paho.client.mqttv3-1.2.5-yofc.1.jar
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ org.eclipse.paho.client.mqttv3 ---
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/org.eclipse.paho.client.mqttv3/pom.xml to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/maven/p2/osgi/bundle/org.eclipse.paho.client.mqttv3/1.2.5-yofc.1/org.eclipse.paho.client.mqttv3-1.2.5-yofc.1.pom
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/org.eclipse.paho.client.mqttv3/target/org.eclipse.paho.client.mqttv3-1.2.5-yofc.1.jar to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/maven/p2/osgi/bundle/org.eclipse.paho.client.mqttv3/1.2.5-yofc.1/org.eclipse.paho.client.mqttv3-1.2.5-yofc.1.jar
+[INFO] 
+[INFO] -----------< p2.osgi.bundle:org.eclipse.paho.mqttv5.client >------------
+[INFO] Building org.eclipse.paho.mqttv5.client 1.2.5                    [18/22]
+[INFO]   from thirdparty/org.eclipse.paho.mqttv5.client/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ org.eclipse.paho.mqttv5.client ---
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ org.eclipse.paho.mqttv5.client ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/org.eclipse.paho.mqttv5.client/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/org.eclipse.paho.mqttv5.client/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- dependency:3.8.1:unpack (unpack-explicit-upstream) @ org.eclipse.paho.mqttv5.client ---
+[INFO] Configured Artifact: org.eclipse.paho:org.eclipse.paho.mqttv5.client:1.2.5:jar
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.eclipse.paho.mqttv5.client ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/org.eclipse.paho.mqttv5.client/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ org.eclipse.paho.mqttv5.client ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.eclipse.paho.mqttv5.client ---
+[INFO] Not copying test resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ org.eclipse.paho.mqttv5.client ---
+[INFO] Not compiling test sources
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ org.eclipse.paho.mqttv5.client ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ org.eclipse.paho.mqttv5.client ---
+[WARNING] Bundle p2.osgi.bundle:org.eclipse.paho.mqttv5.client:bundle:1.2.5 : Split package, multiple jars provide the same package:org/eclipse/paho/mqttv5/client/internal
+Use Import/Export Package directive -split-package:=(merge-first|merge-last|error|first) to get rid of this warning
+Package found in   [Jar:., Jar:org.eclipse.paho.mqttv5.client]
+Class path         [Jar:., Jar:org.eclipse.paho.mqttv5.client]
+[WARNING] Bundle p2.osgi.bundle:org.eclipse.paho.mqttv5.client:bundle:1.2.5 : Split package, multiple jars provide the same package:org/eclipse/paho/mqttv5/client/internal/nls
+Use Import/Export Package directive -split-package:=(merge-first|merge-last|error|first) to get rid of this warning
+Package found in   [Jar:., Jar:org.eclipse.paho.mqttv5.client]
+Class path         [Jar:., Jar:org.eclipse.paho.mqttv5.client]
+[WARNING] Bundle p2.osgi.bundle:org.eclipse.paho.mqttv5.client:bundle:1.2.5 : Split package, multiple jars provide the same package:org/eclipse/paho/mqttv5/client/logging
+Use Import/Export Package directive -split-package:=(merge-first|merge-last|error|first) to get rid of this warning
+Package found in   [Jar:., Jar:org.eclipse.paho.mqttv5.client]
+Class path         [Jar:., Jar:org.eclipse.paho.mqttv5.client]
+[WARNING] Bundle p2.osgi.bundle:org.eclipse.paho.mqttv5.client:bundle:1.2.5 : Split package, multiple jars provide the same package:org/eclipse/paho/mqttv5/client/security
+Use Import/Export Package directive -split-package:=(merge-first|merge-last|error|first) to get rid of this warning
+Package found in   [Jar:., Jar:org.eclipse.paho.mqttv5.client]
+Class path         [Jar:., Jar:org.eclipse.paho.mqttv5.client]
+[WARNING] Bundle p2.osgi.bundle:org.eclipse.paho.mqttv5.client:bundle:1.2.5 : Split package, multiple jars provide the same package:org/eclipse/paho/mqttv5/client/spi
+Use Import/Export Package directive -split-package:=(merge-first|merge-last|error|first) to get rid of this warning
+Package found in   [Jar:., Jar:org.eclipse.paho.mqttv5.client]
+Class path         [Jar:., Jar:org.eclipse.paho.mqttv5.client]
+[WARNING] Bundle p2.osgi.bundle:org.eclipse.paho.mqttv5.client:bundle:1.2.5 : Split package, multiple jars provide the same package:org/eclipse/paho/mqttv5/client/util
+Use Import/Export Package directive -split-package:=(merge-first|merge-last|error|first) to get rid of this warning
+Package found in   [Jar:., Jar:org.eclipse.paho.mqttv5.client]
+Class path         [Jar:., Jar:org.eclipse.paho.mqttv5.client]
+[WARNING] Bundle p2.osgi.bundle:org.eclipse.paho.mqttv5.client:bundle:1.2.5 : Split package, multiple jars provide the same package:org/eclipse/paho/mqttv5/client/websocket
+Use Import/Export Package directive -split-package:=(merge-first|merge-last|error|first) to get rid of this warning
+Package found in   [Jar:., Jar:org.eclipse.paho.mqttv5.client]
+Class path         [Jar:., Jar:org.eclipse.paho.mqttv5.client]
+[WARNING] Bundle p2.osgi.bundle:org.eclipse.paho.mqttv5.client:bundle:1.2.5 : Split package, multiple jars provide the same package:org/eclipse/paho/mqttv5/client/wire
+Use Import/Export Package directive -split-package:=(merge-first|merge-last|error|first) to get rid of this warning
+Package found in   [Jar:., Jar:org.eclipse.paho.mqttv5.client]
+Class path         [Jar:., Jar:org.eclipse.paho.mqttv5.client]
+[WARNING] Bundle p2.osgi.bundle:org.eclipse.paho.mqttv5.client:bundle:1.2.5 : Split package, multiple jars provide the same package:org/eclipse/paho/mqttv5/common/nls
+Use Import/Export Package directive -split-package:=(merge-first|merge-last|error|first) to get rid of this warning
+Package found in   [Jar:., Jar:org.eclipse.paho.mqttv5.client]
+Class path         [Jar:., Jar:org.eclipse.paho.mqttv5.client]
+[WARNING] Bundle p2.osgi.bundle:org.eclipse.paho.mqttv5.client:bundle:1.2.5 : Split package, multiple jars provide the same package:org/eclipse/paho/mqttv5/common/packet/util
+Use Import/Export Package directive -split-package:=(merge-first|merge-last|error|first) to get rid of this warning
+Package found in   [Jar:., Jar:org.eclipse.paho.mqttv5.client]
+Class path         [Jar:., Jar:org.eclipse.paho.mqttv5.client]
+[WARNING] Bundle p2.osgi.bundle:org.eclipse.paho.mqttv5.client:bundle:1.2.5 : Split package, multiple jars provide the same package:org/eclipse/paho/mqttv5/common/util
+Use Import/Export Package directive -split-package:=(merge-first|merge-last|error|first) to get rid of this warning
+Package found in   [Jar:., Jar:org.eclipse.paho.mqttv5.client]
+Class path         [Jar:., Jar:org.eclipse.paho.mqttv5.client]
+[WARNING] Bundle p2.osgi.bundle:org.eclipse.paho.mqttv5.client:bundle:1.2.5 : Split package, multiple jars provide the same package:org/eclipse/paho/mqttv5/client
+Use Import/Export Package directive -split-package:=(merge-first|merge-last|error|first) to get rid of this warning
+Package found in   [Jar:., Jar:org.eclipse.paho.mqttv5.client]
+Class path         [Jar:., Jar:org.eclipse.paho.mqttv5.client]
+[WARNING] Bundle p2.osgi.bundle:org.eclipse.paho.mqttv5.client:bundle:1.2.5 : Split package, multiple jars provide the same package:org/eclipse/paho/mqttv5/client/persist
+Use Import/Export Package directive -split-package:=(merge-first|merge-last|error|first) to get rid of this warning
+Package found in   [Jar:., Jar:org.eclipse.paho.mqttv5.client]
+Class path         [Jar:., Jar:org.eclipse.paho.mqttv5.client]
+[WARNING] Bundle p2.osgi.bundle:org.eclipse.paho.mqttv5.client:bundle:1.2.5 : Split package, multiple jars provide the same package:org/eclipse/paho/mqttv5/common
+Use Import/Export Package directive -split-package:=(merge-first|merge-last|error|first) to get rid of this warning
+Package found in   [Jar:., Jar:org.eclipse.paho.mqttv5.client]
+Class path         [Jar:., Jar:org.eclipse.paho.mqttv5.client]
+[WARNING] Bundle p2.osgi.bundle:org.eclipse.paho.mqttv5.client:bundle:1.2.5 : Split package, multiple jars provide the same package:org/eclipse/paho/mqttv5/common/packet
+Use Import/Export Package directive -split-package:=(merge-first|merge-last|error|first) to get rid of this warning
+Package found in   [Jar:., Jar:org.eclipse.paho.mqttv5.client]
+Class path         [Jar:., Jar:org.eclipse.paho.mqttv5.client]
+[WARNING] Bundle p2.osgi.bundle:org.eclipse.paho.mqttv5.client:bundle:1.2.5 : Export org.eclipse.paho.mqttv5.client,  has 2,  private references [org.eclipse.paho.mqttv5.client.internal, org.eclipse.paho.mqttv5.client.util]
+[WARNING] Bundle p2.osgi.bundle:org.eclipse.paho.mqttv5.client:bundle:1.2.5 : Export org.eclipse.paho.mqttv5.common.packet,  has 1,  private references [org.eclipse.paho.mqttv5.common.packet.util]
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/org.eclipse.paho.mqttv5.client/target/org.eclipse.paho.mqttv5.client-1.2.5.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/org.eclipse.paho.mqttv5.client/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ org.eclipse.paho.mqttv5.client ---
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/org.eclipse.paho.mqttv5.client/pom.xml to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/maven/p2/osgi/bundle/org.eclipse.paho.mqttv5.client/1.2.5/org.eclipse.paho.mqttv5.client-1.2.5.pom
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/org.eclipse.paho.mqttv5.client/target/org.eclipse.paho.mqttv5.client-1.2.5.jar to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/maven/p2/osgi/bundle/org.eclipse.paho.mqttv5.client/1.2.5/org.eclipse.paho.mqttv5.client-1.2.5.jar
+[INFO] 
+[INFO] --- bundle:6.0.0:install (default-install) @ org.eclipse.paho.mqttv5.client ---
+[INFO] Installing p2/osgi/bundle/org.eclipse.paho.mqttv5.client/1.2.5/org.eclipse.paho.mqttv5.client-1.2.5.jar
+[INFO] Writing OBR metadata
+[INFO] 
+[INFO] ---------< p2.osgi.bundle:com.digitalpetri.fsm.strict-machine >---------
+[INFO] Building com.digitalpetri.fsm.strict-machine 1.0.0               [19/22]
+[INFO]   from thirdparty/com.digitalpetri.fsm.strict-machine/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ com.digitalpetri.fsm.strict-machine ---
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ com.digitalpetri.fsm.strict-machine ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/com.digitalpetri.fsm.strict-machine/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/com.digitalpetri.fsm.strict-machine/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- dependency:3.8.1:unpack (unpack-explicit-upstream) @ com.digitalpetri.fsm.strict-machine ---
+[INFO] Configured Artifact: com.digitalpetri.fsm:strict-machine:1.0.0:jar
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ com.digitalpetri.fsm.strict-machine ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/com.digitalpetri.fsm.strict-machine/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ com.digitalpetri.fsm.strict-machine ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ com.digitalpetri.fsm.strict-machine ---
+[INFO] Not copying test resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ com.digitalpetri.fsm.strict-machine ---
+[INFO] Not compiling test sources
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ com.digitalpetri.fsm.strict-machine ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ com.digitalpetri.fsm.strict-machine ---
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/com.digitalpetri.fsm.strict-machine/target/com.digitalpetri.fsm.strict-machine-1.0.0.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/com.digitalpetri.fsm.strict-machine/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ com.digitalpetri.fsm.strict-machine ---
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/com.digitalpetri.fsm.strict-machine/pom.xml to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/maven/p2/osgi/bundle/com.digitalpetri.fsm.strict-machine/1.0.0/com.digitalpetri.fsm.strict-machine-1.0.0.pom
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/com.digitalpetri.fsm.strict-machine/target/com.digitalpetri.fsm.strict-machine-1.0.0.jar to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/maven/p2/osgi/bundle/com.digitalpetri.fsm.strict-machine/1.0.0/com.digitalpetri.fsm.strict-machine-1.0.0.jar
+[INFO] 
+[INFO] --- bundle:6.0.0:install (default-install) @ com.digitalpetri.fsm.strict-machine ---
+[INFO] Installing p2/osgi/bundle/com.digitalpetri.fsm.strict-machine/1.0.0/com.digitalpetri.fsm.strict-machine-1.0.0.jar
+[INFO] Writing OBR metadata
+[INFO] 
+[INFO] ---------< p2.osgi.bundle:com.digitalpetri.netty.channel-fsm >----------
+[INFO] Building com.digitalpetri.netty.channel-fsm 1.0.2                [20/22]
+[INFO]   from thirdparty/com.digitalpetri.netty.channel-fsm/pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ com.digitalpetri.netty.channel-fsm ---
+[INFO] 
+[INFO] --- antrun:3.1.0:run (prepare-handwritten-manifest) @ com.digitalpetri.netty.channel-fsm ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/com.digitalpetri.netty.channel-fsm/target/osgi
+[INFO]      [copy] Copying 1 file to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/com.digitalpetri.netty.channel-fsm/target/osgi
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- dependency:3.8.1:unpack (unpack-explicit-upstream) @ com.digitalpetri.netty.channel-fsm ---
+[INFO] Configured Artifact: com.digitalpetri.netty:netty-channel-fsm:1.0.2:jar
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ com.digitalpetri.netty.channel-fsm ---
+[INFO] skip non existing resourceDirectory /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/com.digitalpetri.netty.channel-fsm/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ com.digitalpetri.netty.channel-fsm ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ com.digitalpetri.netty.channel-fsm ---
+[INFO] Not copying test resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ com.digitalpetri.netty.channel-fsm ---
+[INFO] Not compiling test sources
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ com.digitalpetri.netty.channel-fsm ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- bundle:6.0.0:bundle (default-bundle) @ com.digitalpetri.netty.channel-fsm ---
+[INFO] Building bundle: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/com.digitalpetri.netty.channel-fsm/target/com.digitalpetri.netty.channel-fsm-1.0.2.jar
+[INFO] Writing manifest: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/com.digitalpetri.netty.channel-fsm/target/osgi/generated/MANIFEST.MF
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ com.digitalpetri.netty.channel-fsm ---
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/com.digitalpetri.netty.channel-fsm/pom.xml to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/maven/p2/osgi/bundle/com.digitalpetri.netty.channel-fsm/1.0.2/com.digitalpetri.netty.channel-fsm-1.0.2.pom
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/com.digitalpetri.netty.channel-fsm/target/com.digitalpetri.netty.channel-fsm-1.0.2.jar to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/maven/p2/osgi/bundle/com.digitalpetri.netty.channel-fsm/1.0.2/com.digitalpetri.netty.channel-fsm-1.0.2.jar
+[INFO] 
+[INFO] --- bundle:6.0.0:install (default-install) @ com.digitalpetri.netty.channel-fsm ---
+[INFO] Installing p2/osgi/bundle/com.digitalpetri.netty.channel-fsm/1.0.2/com.digitalpetri.netty.channel-fsm-1.0.2.jar
+[INFO] Writing OBR metadata
+[INFO] 
+[INFO] --------------< org.eclipse.kura:kura-thirdparty-bundles >--------------
+[INFO] Building kura-thirdparty-bundles 6.0.0-SNAPSHOT                  [21/22]
+[INFO]   from thirdparty/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ kura-thirdparty-bundles ---
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ kura-thirdparty-bundles ---
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/thirdparty/pom.xml to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/maven/org/eclipse/kura/kura-thirdparty-bundles/6.0.0-SNAPSHOT/kura-thirdparty-bundles-6.0.0-SNAPSHOT.pom
+[INFO] 
+[INFO] ----------------< org.eclipse.kura:kura-build-support >-----------------
+[INFO] Building kura-build-support 6.0.0-SNAPSHOT                       [22/22]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ kura-build-support ---
+[INFO] 
+[INFO] --- install:3.2.0:install (default-install) @ kura-build-support ---
+[INFO] Installing /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/core-source/build-support/pom.xml to /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/lazy-metatype-r367/maven/org/eclipse/kura/kura-build-support/6.0.0-SNAPSHOT/kura-build-support-6.0.0-SNAPSHOT.pom
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary:
+[INFO] 
+[INFO] Kura dependency versions (production baseline preserved) 6.0.0-SNAPSHOT SUCCESS [  0.069 s]
+[INFO] Kura Maven build conventions 6.0.0-SNAPSHOT ........ SUCCESS [  0.039 s]
+[INFO] Kura deployment package builder 6.0.0-SNAPSHOT ..... SUCCESS [  0.897 s]
+[INFO] Kura JUnit 5 real Equinox test support 6.0.0-SNAPSHOT SUCCESS [  0.120 s]
+[INFO] Kura plain Maven test fixtures 6.0.0-SNAPSHOT ...... SUCCESS [  0.213 s]
+[INFO] groovy-templates 5.0.5 ............................. SUCCESS [  0.594 s]
+[INFO] io.vertx.auth-common 5.2.1 ......................... SUCCESS [  0.160 s]
+[INFO] io.vertx.core 5.2.1 ................................ SUCCESS [  0.953 s]
+[INFO] io.vertx.core-logging 5.2.1 ........................ SUCCESS [  0.075 s]
+[INFO] io.vertx.uri-template 5.2.1 ........................ SUCCESS [  0.078 s]
+[INFO] io.vertx.web-client 5.2.1 .......................... SUCCESS [  0.096 s]
+[INFO] io.vertx.web-common 5.2.1 .......................... SUCCESS [  0.072 s]
+[INFO] org.eclipse.milo.sdk-client 1.1.2 .................. SUCCESS [  0.638 s]
+[INFO] org.eclipse.milo.sdk-core 1.1.2 .................... SUCCESS [  0.135 s]
+[INFO] org.eclipse.milo.stack-core 1.1.2 .................. SUCCESS [  1.666 s]
+[INFO] org.eclipse.milo.transport 1.1.2 ................... SUCCESS [  0.095 s]
+[INFO] Paho MQTT v3 runtime with IP-literal TLS support 1.2.5-yofc.1 SUCCESS [  0.396 s]
+[INFO] org.eclipse.paho.mqttv5.client 1.2.5 ............... SUCCESS [  0.153 s]
+[INFO] com.digitalpetri.fsm.strict-machine 1.0.0 .......... SUCCESS [  0.065 s]
+[INFO] com.digitalpetri.netty.channel-fsm 1.0.2 ........... SUCCESS [  0.070 s]
+[INFO] kura-thirdparty-bundles 6.0.0-SNAPSHOT ............. SUCCESS [  0.002 s]
+[INFO] kura-build-support 6.0.0-SNAPSHOT .................. SUCCESS [  0.002 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  6.875 s
+[INFO] Finished at: 2026-12-07T09:11:40+08:00
+[INFO] ------------------------------------------------------------------------
