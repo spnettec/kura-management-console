@@ -1,0 +1,37 @@
+import java.nio.file.*;
+import java.util.*;
+import java.util.jar.*;
+import org.osgi.framework.*;
+import org.osgi.framework.launch.*;
+
+public class LazyProbe {
+    public static void main(String[] args) throws Exception {
+        Path dir = Paths.get(args[0]);
+        var manifest = new Manifest(); var a = manifest.getMainAttributes();
+        a.putValue("Manifest-Version", "1.0"); a.putValue("Bundle-ManifestVersion", "2");
+        a.putValue("Bundle-SymbolicName", "probe.lazy"); a.putValue("Bundle-Version", "1.0.0");
+        a.putValue("Bundle-ActivationPolicy", "lazy");
+        Path jar = dir.resolve("lazy.jar");
+        try (var out = new JarOutputStream(Files.newOutputStream(jar), manifest)) {
+            out.putNextEntry(new JarEntry("OSGI-INF/metatype/x.xml"));
+            out.write("<MetaData xmlns=\"http://www.osgi.org/xmlns/metatype/v1.2.0\"><OCD id=\"p\" name=\"n\"/><Designate pid=\"p\" factoryPid=\"p\"><Object ocdref=\"p\"/></Designate></MetaData>".getBytes());
+            out.closeEntry();
+        }
+        Framework framework = ServiceLoader.load(FrameworkFactory.class).findFirst().orElseThrow().newFramework(Map.of(Constants.FRAMEWORK_STORAGE, dir.resolve("fw").toString()));
+        framework.init(); framework.start();
+        Bundle b = framework.getBundleContext().installBundle(jar.toUri().toString());
+        framework.getBundleContext().addBundleListener((BundleListener) e -> System.out.println("plain listener: type=" + e.getType() + " state=" + e.getBundle().getState()));
+        framework.getBundleContext().addBundleListener((SynchronousBundleListener) e -> System.out.println("SYNC listener: type=" + e.getType() + " state=" + e.getBundle().getState()));
+        System.out.println("LAZY_ACTIVATION=" + BundleEvent.LAZY_ACTIVATION + " STARTING=" + BundleEvent.STARTING + " STARTED=" + BundleEvent.STARTED);
+        b.start(Bundle.START_ACTIVATION_POLICY);
+        System.out.println("after lazy start: " + b.getState());
+        Thread.sleep(500);
+        b.loadClass("java.lang.Object");
+        System.out.println("after loading a non-bundle class: " + b.getState());
+        Thread.sleep(500);
+        b.stop();
+        System.out.println("after stop: " + b.getState());
+        framework.stop(); framework.waitForStop(3000);
+        System.out.println("done");
+    }
+}

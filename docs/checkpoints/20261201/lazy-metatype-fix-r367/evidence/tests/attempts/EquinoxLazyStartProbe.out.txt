@@ -1,0 +1,14 @@
+LAZY_ACTIVATION=512 STARTING=128 STARTED=2
+SYNC listener: type=32 state=4
+plain listener: type=32 state=4
+SYNC listener: type=512 state=8
+after lazy start: 8
+after loading a non-bundle class: 8
+SYNC listener: type=256 state=16
+SYNC listener: type=4 state=4
+plain listener: type=4 state=4
+after stop: 4
+SYNC listener: type=256 state=16
+SYNC listener: type=4 state=4
+plain listener: type=4 state=4
+done
