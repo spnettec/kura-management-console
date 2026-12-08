@@ -1,3 +1,16 @@
+## 2026-12-08 R398 #4 第 11 组：发行集网关不向中心开放防火墙事务，也没有打包的开启方式（待你确认按此签收）
+
+- 按你 12-06 的方向（第一版按现状发），#4 第 11 组“中心加密防火墙与双语远程编辑”还差“在四机环境做”那一格。本轮把与标签完全相同的发行集再装成四网关（12 步 12 OK、4/4 在线且 Kura 可用），从中心这一侧对 `yofc-gw-1` 逐项试：
+- **中心能做的**：`agent.status`、`kura.configuration.list`（22 项）、`kura.snapshot.list`（2 项）、`network.inspect` 都 SUCCEEDED；网关面板中英文各一张，只有 **Kura 配置浏览 / 有线网络管理 / 已接管防火墙 / 跨中心转移审批** 四块。
+- **中心不能做的**：`firewall.view`、`nm.view`、`service.status`、`ordinary.boot.status` 一律 **HTTP 422 `UNSUPPORTED`**——网关只宣告了 11 项能力，没有 `firewall.remote.v1`、`nm.remote.v1`、配置更新、快照写入、服务重启、整机重启、启动/移交这些授权。
+- **为什么**：Agent 从环境文件读这些授权（`AGENT_FIREWALL_REMOTE`、`AGENT_NM_REMOTE` 缺省 0；安装器生成的文件里 `AGENT_REMOTE_ENABLED=0`、`AGENT_FIREWALL_WRITE=0`、`AGENT_SYSTEM_CONTROL_REMOTE=0`），仓库里**没有任何打包文件或 `runtime_setup.py` 动作设置它们**。
+- **手工开启被挡**：往环境文件加 `AGENT_FIREWALL_REMOTE=1` 再重启，Agent 的预启动检查拒绝——`Current remote-switch authority differs from its original Root proof`（授权绑定在 Root 的证明上），重启到第 4 次；恢复文件后立即起来。也就是说产品代码在（早先几轮在各自夹具里手工授权后验过），但本版既不开放、也没有操作员的开启入口。
+- 四网关环境、来宾与中心资源用后删除，R21 不变。[R398](../20261201/four-gateway-r398/README.md)
+
+**需要你定**：#4 第 11 组按“本版不开放中心侧防火墙/NM 事务（产品代码在、无打包入口）”签收，还是要求本版补一个开启入口后再做远程编辑的联验。
+
+不改签收，完整 **8/12**。
+
 ## 2026-12-08 R392–R397 暂存恢复输入：发行集上补证那条 purge 路径；这条路径在全新安装上本来走不通，改 Core 四次、验到 33 步全过；候选 Core 的四网关终验通过；标签移动与入口待你定
 
 - **补证（R392，发行 Core `1a23894`）**：#3 签收稿里“发布代/暂存恢复输入那条 purge 路径（标签前原件不在本机）”在发行集上补上了。管理员用 root 命令暂存一份、管理员授权后 Agent 暂存一份，跨 Core remove → 冷启 → purge → 冷启 → 重装 → 联合重装，两份**逐字节保留**（快照与两张回执的摘要每一步相同，授权记录也在）；purge 清掉封存的用户数据、留下围栏与加密钥（与 R360 的 purge 语义一致）。[R392](../20261201/recovery-input-r392/README.md)

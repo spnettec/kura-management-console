@@ -19,6 +19,8 @@
 | 防火墙、NetworkManager、网络接管（准备/查看/确认/回滚） | `firewall.*`、`nm.*`、`network.*` | 上游 `networkConfiguration/v1`、`NetworkTransactionRestService` 的对应物——**走的是 Agent 自己的路径**（不经 Kura） |
 | 网关注册、证书轮换、移交、启动策略 | `certificate.pem`、`agent.pem/key`、`agent.status` 等 | 上游没有 |
 
+**“中心现在”要以发行集安装出来的网关为准**（[R398](four-gateway-r398/README.md)，2026-12-08 实测）：上表里写操作类的能力（配置更新、快照写入、防火墙事务、NM 事务、启动策略、服务重启、整机重启）都是 Agent 的可选授权，**本版安装器不开启**，中心对这些任务回 422 `UNSUPPORTED`，面板也不出现；发行集网关实际宣告的是 11 项：`agent.status`、`kura.configuration.list/get`、`kura.snapshot.list`、`network.inspect`、`network.transaction`、`network.takeover.plan`、`firewall.imported.original.v1` 与三个 task 类能力。所以本版中心在网关上能做的是：Agent 状态、Kura 配置的浏览（列表/读取）、快照列表、网络状态读取、接管类操作。下文“中心现在”一栏照此读。
+
 中心没有的：下面各表里“中心现在”为“无”的项。
 
 ## 第一批建议：只读、简单（每项就是一个 GET 或一个同名方法，拿到什么显示什么）

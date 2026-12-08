@@ -1,0 +1,32 @@
+{
+  "createdAt": "2026-12-08T10:40:47.265909Z",
+  "error": null,
+  "gatewayId": "yofc-gw-1",
+  "id": "faa0106a-6481-4fa1-9b89-647f2b0dbdac",
+  "operation": 2,
+  "result": [
+    "HttpsKeystore",
+    "SSLKeystore",
+    "filesystem-kura-audit-log",
+    "filesystem-kura-log",
+    "org.eclipse.kura.clock.ClockService",
+    "org.eclipse.kura.core.token.jwt.issuer.JwtIssuingService",
+    "org.eclipse.kura.core.token.jwt.verifier.JwtVerificationService",
+    "org.eclipse.kura.db.H2DbService",
+    "org.eclipse.kura.deployment.agent",
+    "org.eclipse.kura.http.server.manager.HttpService",
+    "org.eclipse.kura.identity.LoginBannerService",
+    "org.eclipse.kura.identity.PasswordStrengthVerificationService",
+    "org.eclipse.kura.internal.floodingprotection.FloodingProtectionConfigurator",
+    "org.eclipse.kura.internal.rest.provider.RestService",
+    "org.eclipse.kura.internal.useradmin.store.RoleRepositoryStoreImpl",
+    "org.eclipse.kura.net.admin.FirewallConfigurationService",
+    "org.eclipse.kura.net.admin.NetworkConfigurationService",
+    "org.eclipse.kura.net.admin.ipv6.FirewallConfigurationServiceIPv6",
+    "org.eclipse.kura.ssl.SslManagerService",
+    "org.eclipse.kura.watchdog.WatchdogService",
+    "org.eclipse.kura.web.Console",
+    "org.eclipse.kura.wire.graph.WireGraphService"
+  ],
+  "state": "SUCCEEDED"
+}

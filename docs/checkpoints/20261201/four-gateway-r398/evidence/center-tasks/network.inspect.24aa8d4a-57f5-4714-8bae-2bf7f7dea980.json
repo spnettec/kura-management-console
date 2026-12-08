@@ -1,0 +1,101 @@
+{
+  "createdAt": "2026-12-08T10:40:49.342490Z",
+  "error": null,
+  "gatewayId": "yofc-gw-1",
+  "id": "24aa8d4a-57f5-4714-8bae-2bf7f7dea980",
+  "operation": 4,
+  "result": {
+    "candidateStorage": "volatile-run",
+    "confirmSeconds": {
+      "max": 300,
+      "min": 30
+    },
+    "confirmedYaml": null,
+    "interfaces": [
+      {
+        "allowed": false,
+        "carrier": "1",
+        "mac": "00:00:00:00:00:00",
+        "mtu": "65536",
+        "name": "lo",
+        "physical": false,
+        "runtime": {
+          "addresses": [
+            "127.0.0.1/8"
+          ],
+          "addresses6": [
+            "::1/128"
+          ],
+          "global_ipv6": [],
+          "link_up": true,
+          "mtu": 65536,
+          "routes": []
+        },
+        "wired": false
+      },
+      {
+        "allowed": false,
+        "carrier": "1",
+        "mac": "36:2b:63:4a:07:96",
+        "mtu": "1500",
+        "name": "eth0",
+        "physical": false,
+        "runtime": {
+          "addresses": [
+            "192.168.139.221/24"
+          ],
+          "addresses6": [
+            "fd07:b51a:cc66:0:342b:63ff:fe4a:796/64",
+            "fe80::342b:63ff:fe4a:796/64"
+          ],
+          "global_ipv6": [
+            "fd07:b51a:cc66:0:342b:63ff:fe4a:796"
+          ],
+          "link_up": true,
+          "mtu": 1500,
+          "routes": [
+            {
+              "dst": "default",
+              "flags": [],
+              "gateway": "192.168.139.1",
+              "metric": 1024,
+              "prefsrc": "192.168.139.221",
+              "protocol": "dhcp"
+            },
+            {
+              "dst": "0.250.250.200",
+              "flags": [],
+              "gateway": "192.168.139.1",
+              "metric": 1024,
+              "prefsrc": "192.168.139.221",
+              "protocol": "dhcp"
+            },
+            {
+              "dst": "192.168.139.0/24",
+              "flags": [],
+              "metric": 1024,
+              "prefsrc": "192.168.139.221",
+              "protocol": "kernel",
+              "scope": "link"
+            },
+            {
+              "dst": "192.168.139.1",
+              "flags": [],
+              "metric": 1024,
+              "prefsrc": "192.168.139.221",
+              "protocol": "dhcp",
+              "scope": "link"
+            }
+          ]
+        },
+        "wired": true
+      }
+    ],
+    "revision": 0,
+    "sourceDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "sources": [],
+    "transaction": null,
+    "writeEnabled": false
+  },
+  "state": "SUCCEEDED"
+}

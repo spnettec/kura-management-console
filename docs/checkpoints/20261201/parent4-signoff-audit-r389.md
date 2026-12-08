@@ -18,7 +18,7 @@
 | 8 UNKNOWN、回执及业务恢复 | 持久的创建/删除 UNKNOWN、丢回复回执、业务结果对账与重启 | [R61](config-api-r61/README.md)、[R152](recorded-plan-audit-r152/README.md)；成功写入后的只读观察故障与新会话恢复 [R185](cloud-stack-r185/README.md) | **按你的决定结案**：不需要我们管理 |
 | 9 空、部分与不一致 CM 恢复 | 全空 Core 活动快照、外部 PID、部分或矛盾 CM 的各项策略 | [R341](cm-recovery-r341/README.md)、[R345](cm-partial-r345/README.md)：缺 → 默认；多出来 → 生效或保留；值矛盾 → API 被拒、经快照启动原样装入；读不出 → 改名 `.bad` 回退上一份 | **通过** |
 | 10 NM、NAT 及其他 writer | NM 自动 NAT、其他写者归属/采用/退役、安装 profile | [#5](parent5-signoff-r292.md)、[#6](parent6-signoff-r336.md) 的签收核对表；[R336](rest-roundtrip-r336/README.md)、[R337](firewall-readback-r337/README.md) → [R379](write-path-r379/README.md)；[R338](config-entry-r338/README.md) → [R344](firewall-selfguard-r344/README.md)；[R342](bilingual-firewall-r342/README.md) → 处置命令 [R380](firewall-disposition-r380/README.md) → 放行并记录 [R386](firewall-refused-r386/README.md) | **通过** |
-| 11 中心加密防火墙与双语远程编辑 | 加密中心防火墙任务、双语远程编辑、受影响的管理通道证明 | 历史加密任务实证（[交付状态](../../management-delivery-status-20261108.md)）；任务数据钥与加密备份 [R173](center-task-key-r173/README.md)；四网关远程部署 [R37](current-release-e2e-r37.md)、[R300](release-tag-r300/README.md)；双语编辑在 Kura 自带控制台上实证 [R342](bilingual-firewall-r342/README.md) | **待你定**：经管理中心的“完整双语远程编辑”本版没有做。按 12-06 的方向，中心的网络管理与控制台复刻是后续版本——是**按现状签收**，还是本版补一次四机联验？ |
+| 11 中心加密防火墙与双语远程编辑 | 加密中心防火墙任务、双语远程编辑、受影响的管理通道证明 | 历史加密任务实证（[交付状态](../../management-delivery-status-20261108.md)）；任务数据钥与加密备份 [R173](center-task-key-r173/README.md)；四网关远程部署 [R37](current-release-e2e-r37.md)、[R300](release-tag-r300/README.md)；双语编辑在 Kura 自带控制台上实证 [R342](bilingual-firewall-r342/README.md) | 四机环境已实测（[R398](four-gateway-r398/README.md)）：**本版发行集的网关不向中心开放防火墙事务**——只宣告 11 项能力，`firewall.view` 等回 422 `UNSUPPORTED`，面板只有配置浏览/有线网络/已接管防火墙/转移审批；授权由 Agent 的环境文件决定，没有打包的开启方式，手工开启被 Agent 预启动检查拒绝。早先各轮在各自夹具里手工授权后验过加密防火墙任务与双语读回。**待你定**：按“本版不开放、无入口”签收，还是要求补开启入口后再做远程编辑联验 |
 | 12 确认态早启、安装升级与交接 | confirmed-only 实际早启、Core 安装/升级/引导/交接 | [R39](core-cold-successor-r39.md)、[R122](nm-native-cold-r122/README.md)、[R158](main-cold-r158/README.md)、[R179](enrolled-companion-r179/README.md)、[R181](deployment-agent-fence-r181/README.md)；六组件矩阵四个阶段与 Core 的 remove/purge/unpacked/重装 [R360](core-purge-r360/README.md)–[R368](core-purge-interrupt-r368/README.md) | **通过**（与 #3/#12 共用证据） |
 | 13 一致备份、轮换、迁移与发行 | 数据库、制品、钥匙、日志和浏览器状态的同一恢复点及正式发行 | 按 #8 已有的证据（[R173](center-task-key-r173/README.md)、[R174](protocol-lineage-r174/README.md)、[R237](protocol-release-current.md)、[数据库恢复](database-recovery-current.md)）；正式发行 [#12](parent12-signoff-r300.md) | **由 #8/#12 覆盖**（#8 的签收核对稿待写）；真实客户旧加密库是 #8 的外部延期 |
 | 14 历史证据边界 | 初始 GWT CONFLICT 的确切 holder 与更早证据缺口 | [原未确定记录](../../reviews/rollback-preflight-20261108.md) | **保留的历史缺口**（冻结原文：不重放旧操作推定身份） |
@@ -27,7 +27,7 @@
 ## 需要你定（签收前）
 
 1. 第 1、3 组按“已有证据通过、其余云栈/provider 不做（真实云账号外部延期）”签收？
-2. 第 11 组按现状签收（经管理中心的远程编辑复刻是后续版本），还是本版补一次四机联验？
+2. 第 11 组（R398 实测：本版发行集网关不开放中心侧防火墙/NM 事务、无开启入口）按此签收，还是要求补开启入口后再做远程编辑联验？
 3. 第 5 组的后续版本清单（[R389](center-function-inventory-r389.md)）确认第一批后，复刻的条目记为后续版本的工作，不计入本版签收。
 
 ## 保留与不做

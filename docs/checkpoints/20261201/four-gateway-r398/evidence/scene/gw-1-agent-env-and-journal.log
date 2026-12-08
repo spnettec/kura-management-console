@@ -1,0 +1,22 @@
+AGENT_RUNTIME_IDENTITY=/etc/kura-management-runtime/agent.json
+AGENT_STATE_DB=/var/lib/kura-management-agent-runtime/results.sqlite
+AGENT_SOCKET=/run/kura-management-agent-runtime/control.sock
+AGENT_KURA_UID=999
+AGENT_ADMIN_UID=0
+AGENT_REMOTE_ENABLED=0
+AGENT_KURA_REMOTE_MANAGEMENT=1
+AGENT_NETWORK_INTERFACES=
+AGENT_KURA_NETWORK_INTERFACES=
+AGENT_NETWORK_ALLOW_VIRTUAL_FIXTURE=0
+AGENT_FIREWALL_WRITE=0
+AGENT_SYSTEM_CONTROL_REMOTE=0
+RUST_LOG=info
+agent active kura active
+Dec 08 18:40:08.022134 yofc-gw-1 systemd[1]: Failed to start kura-management-agent-v2.service - Independent Kura management agent with a dedicated non-Root identity.
+Dec 08 18:40:11.500430 yofc-gw-1 nsenter[18240]: Native agent setup refused: Current remote-switch authority differs from its original Root proof
+Dec 08 18:40:11.507691 yofc-gw-1 systemd[1]: Failed to start kura-management-agent-v2.service - Independent Kura management agent with a dedicated non-Root identity.
+Dec 08 18:40:15.001554 yofc-gw-1 nsenter[18266]: Native agent setup refused: Current remote-switch authority differs from its original Root proof
+Dec 08 18:40:15.008306 yofc-gw-1 systemd[1]: Failed to start kura-management-agent-v2.service - Independent Kura management agent with a dedicated non-Root identity.
+Dec 08 18:40:18.476543 yofc-gw-1 nsenter[18292]: Native agent setup refused: Current remote-switch authority differs from its original Root proof
+Dec 08 18:40:18.482785 yofc-gw-1 systemd[1]: Failed to start kura-management-agent-v2.service - Independent Kura management agent with a dedicated non-Root identity.
+Dec 08 18:40:21.811262 yofc-gw-1 systemd[1]: Started kura-management-agent-v2.service - Independent Kura management agent with a dedicated non-Root identity.

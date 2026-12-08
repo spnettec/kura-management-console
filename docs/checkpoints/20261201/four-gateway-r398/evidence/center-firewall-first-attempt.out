@@ -1,0 +1,10 @@
+gateway yofc-gw-1: online=True kuraAvailable=True
+kernel on yofc-gw-1 (before): 0 -P OUTPUT ACCEPT -A OUTPUT -j output-kura 5 active
+POST firewall.view: HTTP 422 {"error":{"code":"UNSUPPORTED"}}
+Traceback (most recent call last):
+  File "/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/four-gateway-r398/control/center-firewall.py", line 54, in <module>
+    v1 = view('1-initial')
+  File "/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/four-gateway-r398/control/center-firewall.py", line 49, in view
+    t = task('firewall.view', {}); assert t and t['state'] == 'SUCCEEDED', t
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None

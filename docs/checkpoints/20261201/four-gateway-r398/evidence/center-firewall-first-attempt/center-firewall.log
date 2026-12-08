@@ -1,0 +1,3 @@
+gateway yofc-gw-1: online=True kuraAvailable=True
+kernel on yofc-gw-1 (before): 0 -P OUTPUT ACCEPT -A OUTPUT -j output-kura 5 active
+POST firewall.view: HTTP 422 {"error":{"code":"UNSUPPORTED"}}

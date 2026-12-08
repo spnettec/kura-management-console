@@ -1,0 +1,17 @@
+gateway after restore: online True kuraAvailable True capabilities ['agent.status', 'task.reconcile.v1', 'task.network-outcome.v1', 'task.configuration-outcome.v1', 'kura.configuration.list', 'kura.configuration.get', 'kura.snapshot.list', 'network.inspect', 'network.transaction', 'network.takeover.plan', 'firewall.imported.original.v1']
+POST agent.status: HTTP 202 {"id":"9734cf80-bcfd-4f55-a8a8-6e06fe34ce02","state":"QUEUED"}
+   -> SUCCEEDED error=None result: ['agentAvailable', 'kuraAvailable', 'uptimeSeconds', 'version']
+POST kura.configuration.list: HTTP 202 {"id":"faa0106a-6481-4fa1-9b89-647f2b0dbdac","state":"QUEUED"}
+   -> SUCCEEDED error=None result: 22 items
+POST kura.snapshot.list: HTTP 202 {"id":"1fbe6318-03fe-4f7b-af31-e0236c6f31dd","state":"QUEUED"}
+   -> SUCCEEDED error=None result: 2 items
+POST network.inspect: HTTP 202 {"id":"24aa8d4a-57f5-4714-8bae-2bf7f7dea980","state":"QUEUED"}
+   -> SUCCEEDED error=None result: ['candidateStorage', 'confirmSeconds', 'confirmedYaml', 'interfaces', 'revision', 'sourceDigest', 'sources', 'transaction']
+POST network.takeover.plan: HTTP 400 {"error":{"code":"INVALID_ARGUMENT"}}
+POST firewall.imported.view: HTTP 400 {"error":{"code":"INVALID_ARGUMENT"}}
+POST firewall.view: HTTP 422 {"error":{"code":"UNSUPPORTED"}}
+POST nm.view: HTTP 422 {"error":{"code":"UNSUPPORTED"}}
+POST kura.configuration.update: HTTP 400 {"error":{"code":"INVALID_ARGUMENT"}}
+POST service.status: HTTP 422 {"error":{"code":"UNSUPPORTED"}}
+POST ordinary.boot.status: HTTP 422 {"error":{"code":"UNSUPPORTED"}}
+POST kura.snapshot.save: HTTP 400 {"error":{"code":"INVALID_ARGUMENT"}}
