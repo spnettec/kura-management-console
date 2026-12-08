@@ -1,0 +1,1 @@
+removed container yofc-recovery-input-verify-r395-20261208: the StateDirectory on kura-recovery-main created /var/lib/kura-recovery-launch on the first guarded-main read, and Kura's pre-start then refused every later start ('Controlled recovery selection is already used, stale, or invalid'); that part of 4cbff53e81 is reverted; evidence archived

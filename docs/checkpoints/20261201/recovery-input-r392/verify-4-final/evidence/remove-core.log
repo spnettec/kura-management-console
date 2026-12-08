@@ -1,0 +1,57 @@
+* A unit may be statically enabled by being symlinked from another unit's
+  .wants/, .requires/, or .upholds/ directory.
+* A unit's purpose may be to act as a helper for some other unit which has
+  a requirement dependency on it.
+* A unit may be started when needed via activation (socket, path, timer,
+  D-Bus, udev, scripted systemctl call, ...).
+* In case of template units, the unit is meant to be enabled with some
+  instance name specified.
+Removed '/etc/systemd/system/sockets.target.wants/kura-clock-chrony-config.socket'.
+The unit files have no installation config (WantedBy=, RequiredBy=, UpheldBy=,
+Also=, or Alias= settings in the [Install] section, and DefaultInstance= for
+template units). This means they are not meant to be enabled or disabled using systemctl.
+ 
+Possible reasons for having these kinds of units are:
+* A unit may be statically enabled by being symlinked from another unit's
+  .wants/, .requires/, or .upholds/ directory.
+* A unit's purpose may be to act as a helper for some other unit which has
+  a requirement dependency on it.
+* A unit may be started when needed via activation (socket, path, timer,
+  D-Bus, udev, scripted systemctl call, ...).
+* In case of template units, the unit is meant to be enabled with some
+  instance name specified.
+Removed '/etc/systemd/system/sockets.target.wants/kura-clock-rtc-devices.socket'.
+Kura su PAM policy remove accepted.
+Kura su PAM policy remove accepted.
+Removing user kurad from group dialout
+
+Uninstalling KURA...
+
+Uninstalling KURA... Done!
+dpkg-remove-core=0
+kura-core config-files 6.0.0+api2~git20261208093437.995be9c-1
+kura-deployment config-files 2.0.0+api2~git20261203142658.a893fa5-1
+kura-management-agent installed 0.1.0~r335.23508ca-1
+kura-management-ui config-files 3.0.0+api2~git20261203075433.e03c807-1
+kura-networking config-files 3.0.0~git20261207212819.3b40be2-386
+kura-wires config-files 3.0.0+api2~git20261202191014.36b6aff-1
+kura.service: unit-file= load=not-found active=inactive mainpid=0
+encryption key: b7475eec3584eec9…
+retained: present; entries: addon-data,console,data,encryption,framework,log,packages,removal-home.json,systemd,user
+retained record: {'operation': '86c1563e-a3fa-4809-a360-abe421edf2e3', 'name': 'kura_6.0.0-SNAPSHOT_linux', 'holder': '.kura-removed-packages-z229ggsz'}
+retained trees: 116K; snapshots in retained: snapshot_0.xml
+fence: {'id': '86c1563e-a3fa-4809-a360-abe421edf2e3', 'state': 'MAINTENANCE', 'firstAction': 'remove'}
+/opt/eclipse: .kura-ownership.lock,.kura-removed-packages-z229ggsz,kura-deployment-files,kura-deployment-main-gate,kura-filemove-approvals,kura-filemove-socket,kura-filemove-source-receipts,kura-filemove-state
+active active
+Agent status: {'state': 'APPLIED', 'currentReadiness': 'REFUSED'}
+spool /var/lib/kura-recovery-input: present [.native-admissions,rec-87baceab-9e15-4184-a20b-b8cf641bfa4f,rec-bdae949f-d0ec-4bb7-89ef-e792f0050475]
+recovery input rec-bdae949f-d0ec-4bb7-89ef-e792f0050475 (restore-id)
+9b17e3056f027da3ae416bec0a1821c138c91c36e191a7aa93126c1a9e48166b  ./receipt.json
+8b22d2e6a4e7f2ff748e9fb4d0c624fa236c200abcfdd3452313ca0d06fafa4f  ./snapshot
+recovery input rec-87baceab-9e15-4184-a20b-b8cf641bfa4f (restore-id-2)
+8753a276af32d158c75ed89694400962d30f6040872797bac36f926937465f26  ./receipt.json
+8b22d2e6a4e7f2ff748e9fb4d0c624fa236c200abcfdd3452313ca0d06fafa4f  ./snapshot
+   admission: a548f0768619446ac6ce4a0d29390a48e94043c578d2935c5cd0430b3770bb0c  ./rec-bdae949f-d0ec-4bb7-89ef-e792f0050475/attempt.json
+   admission: 62453f624ed47c10ff0cf61a759d8d70baa771d75210478f337edb06084f658c  ./rec-bdae949f-d0ec-4bb7-89ef-e792f0050475/grant.json
+recovery-input socket: inactive service: inactive
+recovery-input paths under /var/lib and /etc/kura: /var/lib/kura-recovery-input,/var/lib/kura-recovery-input/.native-admissions,/var/lib/kura-recovery-input/.native-admissions/rec-bdae949f-d0ec-4bb7-89ef-e792f0050475,/var/lib/kura-recovery-input/rec-bdae949f-d0ec-4bb7-89ef-e792f0050475,/var/lib/kura-recovery-input/rec-bdae949f-d0ec-4bb7-89ef-e792f0050475/snapshot,/var/lib/kura-recovery-input/rec-bdae949f-d0ec-4bb7-89ef-e792f0050475/receipt.json,/var/lib/kura-recovery-input/rec-87baceab-9e15-4184-a20b-b8cf641bfa4f,/var/lib/kura-recovery-input/rec-87baceab-9e15-4184-a20b-b8cf641bfa4f/snapshot,/var/lib/kura-recovery-input/rec-87baceab-9e15-4184-a20b-b8cf641bfa4f/receipt.json

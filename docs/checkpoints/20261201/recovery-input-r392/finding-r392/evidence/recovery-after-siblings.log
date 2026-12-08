@@ -1,0 +1,14 @@
+recovery-input-status (recovery-after): refused or unavailable: Native agent setup refused: Snapshot operation refused: FORBIDDEN 
+spool /var/lib/kura-recovery-input: present [.native-admissions,rec-52379b62-b1e6-4dcc-a755-e37d38e2bdbe,rec-d82f672b-c5f6-4a7d-a03a-9e041f4047e1]
+recovery input rec-d82f672b-c5f6-4a7d-a03a-9e041f4047e1 (restore-id)
+18c90b7ed19eeb294ddaf27e758d88179923fc8e6ae7fa610bf7c29a26c51888  ./receipt.json
+8b22d2e6a4e7f2ff748e9fb4d0c624fa236c200abcfdd3452313ca0d06fafa4f  ./snapshot
+recovery input rec-52379b62-b1e6-4dcc-a755-e37d38e2bdbe (restore-id-2)
+23efedb87f13442d84faa0bc736fd554b4b98d8b28e96174e5bb682197da10f1  ./receipt.json
+8b22d2e6a4e7f2ff748e9fb4d0c624fa236c200abcfdd3452313ca0d06fafa4f  ./snapshot
+   admission: 0a73ce0750e35e74454433d73263f9f0ee9b342cb14d1e8388749e013e5c2846  ./rec-52379b62-b1e6-4dcc-a755-e37d38e2bdbe/attempt.json
+   admission: f32d2b410168138042b15c44885d47be2790edd4af94b02f37b715bd5a19619c  ./rec-52379b62-b1e6-4dcc-a755-e37d38e2bdbe/grant.json
+recovery-input socket: active service: active
+recovery-input paths under /var/lib and /etc/kura: /var/lib/kura-recovery-input,/var/lib/kura-recovery-input/rec-d82f672b-c5f6-4a7d-a03a-9e041f4047e1,/var/lib/kura-recovery-input/rec-d82f672b-c5f6-4a7d-a03a-9e041f4047e1/snapshot,/var/lib/kura-recovery-input/rec-d82f672b-c5f6-4a7d-a03a-9e041f4047e1/receipt.json,/var/lib/kura-recovery-input/.native-admissions,/var/lib/kura-recovery-input/.native-admissions/rec-52379b62-b1e6-4dcc-a755-e37d38e2bdbe,/var/lib/kura-recovery-input/rec-52379b62-b1e6-4dcc-a755-e37d38e2bdbe,/var/lib/kura-recovery-input/rec-52379b62-b1e6-4dcc-a755-e37d38e2bdbe/snapshot,/var/lib/kura-recovery-input/rec-52379b62-b1e6-4dcc-a755-e37d38e2bdbe/receipt.json
+root original restore-id: {"bindingSha256":"e2380801f1c1d6c9d070b1f1bf4b95b169af6c93faccf4b2df9dede913fbf007","mode":"plain","passwordPolicy":"legacy","restoreId":"rec-d82f672b-c5f6-4a7d-a03a-9e041f4047e1","root":{"device":"44","inode":"15782277"},"schema":1,"size":14607,"snapshotSha256":"8b22d2e6a4e7f2ff748e9fb4d0c624fa236c200abcfdd3452313ca0d06fafa4f",
+root original restore-id-2: {"bindingSha256":"e2380801f1c1d6c9d070b1f1bf4b95b169af6c93faccf4b2df9dede913fbf007","mode":"plain","passwordPolicy":"legacy","restoreId":"rec-52379b62-b1e6-4dcc-a755-e37d38e2bdbe","root":{"device":"44","inode":"15782277"},"schema":1,"size":14607,"snapshotSha256":"8b22d2e6a4e7f2ff748e9fb4d0c624fa236c200abcfdd3452313ca0d06fafa4f",

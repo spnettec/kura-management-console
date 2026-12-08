@@ -1,0 +1,13 @@
+# deb comparison: kura_6.0.0+api2~git20261208092604.4cbff53-1_arm64.deb (new) against kura_6.0.0+api2~git20261207121054.1a23894-1_arm64.deb (release)
+
+## File counts: new 659, release 659; only in new 0; only in release 0
+
+## Byte comparison: identical files 609; differing files 50 (jar 45); mode/owner differences 0
+   non-jar differing: ./opt/eclipse/kura_6.0.0-SNAPSHOT_linux/bin/kura_native_recovery_input.py (new 23b5ee1adb865b14, release 373b37d961afa202)
+   non-jar differing: ./opt/eclipse/kura_6.0.0-SNAPSHOT_linux/install/kura-recovery-input.service (new 2fec5a9b9a495962, release 3d68c9543023a7af)
+   non-jar differing: ./opt/eclipse/kura_6.0.0-SNAPSHOT_linux/install/kura-recovery-main.service (new f8d853860a0222bc, release fa448c33ba8c8fc9)
+   non-jar differing: ./opt/eclipse/kura_6.0.0-SNAPSHOT_linux/libexec/clock-broker/cohort.json (new 84a2efee8ae14836, release 76cba5345d9fd6d9)
+   non-jar differing: ./opt/eclipse/kura_6.0.0-SNAPSHOT_linux/libexec/key-backup/manifest.json (new 02c97f3233a5db4e, release a6b8bdccbb052b14)
+
+## Class-level comparison of the differing jars
+jars whose entries differ beyond MANIFEST.MF: 0 of 45

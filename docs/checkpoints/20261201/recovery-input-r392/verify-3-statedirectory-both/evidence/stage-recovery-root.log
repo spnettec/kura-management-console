@@ -1,0 +1,12 @@
+staged by the root command; original returns the same receipt: {'restoreId': 'rec-49aa32e0-fb09-4799-9588-57ffbc1a339e', 'state': 'RECOVERY_INPUT_STAGED', 'size': 14607, 'root': {'device': '54', 'inode': '16114203'}}
+spool /var/lib/kura-recovery-input: present [.native-admissions,rec-49aa32e0-fb09-4799-9588-57ffbc1a339e,rec-cff2f7ec-debf-46e9-8f59-eae127995363]
+recovery input rec-cff2f7ec-debf-46e9-8f59-eae127995363 (restore-id)
+893b16cb18203ddd2939626fd2b2a73d5d7acdb4d0fd2bd8ddacb94fa5492ec5  ./receipt.json
+8b22d2e6a4e7f2ff748e9fb4d0c624fa236c200abcfdd3452313ca0d06fafa4f  ./snapshot
+recovery input rec-49aa32e0-fb09-4799-9588-57ffbc1a339e (restore-id-2)
+a55e4e9aec607cb8511213bd5d65020c7b144630825516f9318ec27dddce04af  ./receipt.json
+8b22d2e6a4e7f2ff748e9fb4d0c624fa236c200abcfdd3452313ca0d06fafa4f  ./snapshot
+   admission: 6ef26cf4dcdace759f25146b96b60e655b4ca7c3c5d50ec3b8b1c482b86d84e9  ./rec-cff2f7ec-debf-46e9-8f59-eae127995363/attempt.json
+   admission: 789bb0b648e8a5577a4d36c7fd66bc7002d548ed248269fb1edbccf59c5f8f1d  ./rec-cff2f7ec-debf-46e9-8f59-eae127995363/grant.json
+recovery-input socket: active service: active
+recovery-input paths under /var/lib and /etc/kura: /var/lib/kura-recovery-input,/var/lib/kura-recovery-input/.native-admissions,/var/lib/kura-recovery-input/.native-admissions/rec-cff2f7ec-debf-46e9-8f59-eae127995363,/var/lib/kura-recovery-input/rec-cff2f7ec-debf-46e9-8f59-eae127995363,/var/lib/kura-recovery-input/rec-cff2f7ec-debf-46e9-8f59-eae127995363/snapshot,/var/lib/kura-recovery-input/rec-cff2f7ec-debf-46e9-8f59-eae127995363/receipt.json,/var/lib/kura-recovery-input/rec-49aa32e0-fb09-4799-9588-57ffbc1a339e,/var/lib/kura-recovery-input/rec-49aa32e0-fb09-4799-9588-57ffbc1a339e/snapshot,/var/lib/kura-recovery-input/rec-49aa32e0-fb09-4799-9588-57ffbc1a339e/receipt.json

@@ -1,0 +1,56 @@
++ set -euo pipefail
++ umask 077
++++ dirname /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/recovery-input-unit-r395/control/build-core.sh
+++ cd /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/recovery-input-unit-r395/control/..
+++ pwd
++ r=/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/recovery-input-unit-r395
+++ dirname /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/recovery-input-unit-r395
++ base=/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201
+++ dirname /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201
++ workspace=/Users/heyoulin/iot-kura-develop/git
++ e=/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/recovery-input-unit-r395/evidence
+++ /usr/libexec/java_home -v 21
++ export JAVA_HOME=/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home
++ JAVA_HOME=/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home
++ export PATH=/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin:/opt/homebrew/Caskroom/codex/0.174.0/codex-path:/Users/heyoulin/.kimi-code/bin:/Users/heyoulin/.local/bin:/Users/heyoulin/.grok/bin:/Users/heyoulin/.jenv/shims:/Users/heyoulin/.jenv/shims:/Users/heyoulin/bin:/Users/heyoulin/.local/bin:/usr/local/bin:/opt/homebrew/bin:/Users/heyoulin/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/Users/heyoulin/.codex/tmp/arg0-macos/codex-arg0RGjhOV:/opt/homebrew/Caskroom/codex/0.174.0/codex-path:/Applications/Orca.app/Contents/Resources/bin:/Users/heyoulin/.kimi-code/bin:/Users/heyoulin/.local/bin:/Users/heyoulin/.omlx/bin:/Users/heyoulin/.grok/bin:/Users/heyoulin/.jenv/shims:/Users/heyoulin/bin:/opt/homebrew/bin:/Users/heyoulin/.cargo/bin:/Users/heyoulin/.orbstack/bin:/Users/heyoulin/.volta/bin:/Users/heyoulin/.asdf/shims:/Users/heyoulin/.fnm/aliases/default/bin:/Users/heyoulin/.local/share/mise/shims:/Users/heyoulin/Library/pnpm:/Users/heyoulin/.yarn/bin:/Users/heyoulin/.bun/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users/heyoulin/.nix-profile/bin:/Users/heyoulin/.opencode/bin:/Users/heyoulin/.vite-plus/bin:/Users/heyoulin/.orbstack/bin MAVEN_OPTS=-Xmx1500m PYTHONDONTWRITEBYTECODE=1
++ PATH=/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin:/opt/homebrew/Caskroom/codex/0.174.0/codex-path:/Users/heyoulin/.kimi-code/bin:/Users/heyoulin/.local/bin:/Users/heyoulin/.grok/bin:/Users/heyoulin/.jenv/shims:/Users/heyoulin/.jenv/shims:/Users/heyoulin/bin:/Users/heyoulin/.local/bin:/usr/local/bin:/opt/homebrew/bin:/Users/heyoulin/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/Users/heyoulin/.codex/tmp/arg0-macos/codex-arg0RGjhOV:/opt/homebrew/Caskroom/codex/0.174.0/codex-path:/Applications/Orca.app/Contents/Resources/bin:/Users/heyoulin/.kimi-code/bin:/Users/heyoulin/.local/bin:/Users/heyoulin/.omlx/bin:/Users/heyoulin/.grok/bin:/Users/heyoulin/.jenv/shims:/Users/heyoulin/bin:/opt/homebrew/bin:/Users/heyoulin/.cargo/bin:/Users/heyoulin/.orbstack/bin:/Users/heyoulin/.volta/bin:/Users/heyoulin/.asdf/shims:/Users/heyoulin/.fnm/aliases/default/bin:/Users/heyoulin/.local/share/mise/shims:/Users/heyoulin/Library/pnpm:/Users/heyoulin/.yarn/bin:/Users/heyoulin/.bun/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users/heyoulin/.nix-profile/bin:/Users/heyoulin/.opencode/bin:/Users/heyoulin/.vite-plus/bin:/Users/heyoulin/.orbstack/bin
++ MAVEN_OPTS=-Xmx1500m
++ PYTHONDONTWRITEBYTECODE=1
+++ date -u +%Y%m%d%H%M%S
++ qualifier=20261208092531
++ printf '%s\n' 20261208092531
+++ git -C /Users/heyoulin/iot-kura-develop/git/kura rev-parse HEAD
++ revision=4cbff53e81a6a5467f3bb36ebf5a80989832cb05
++ printf '%s\n' 4cbff53e81a6a5467f3bb36ebf5a80989832cb05
++ java -version
++ mvn -v
++ checkout=/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/recovery-input-unit-r395/core-source
++ test '!' -e /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/recovery-input-unit-r395/core-source
++ git -C /Users/heyoulin/iot-kura-develop/git/kura worktree add --detach /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/recovery-input-unit-r395/core-source 4cbff53e81a6a5467f3bb36ebf5a80989832cb05
+++ git -C /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/recovery-input-unit-r395/core-source rev-parse HEAD
++ test 4cbff53e81a6a5467f3bb36ebf5a80989832cb05 = 4cbff53e81a6a5467f3bb36ebf5a80989832cb05
+++ git -C /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/recovery-input-unit-r395/core-source status --porcelain
++ test -z ''
++ cd /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/recovery-input-unit-r395/core-source
++ run build-support bash /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/recovery-input-unit-r395/control/maven.sh -f build-support/pom.xml -Dkura.build.qualifier=20261208092531 -Dmaven.test.skip=true clean install
++ local label=build-support
++ shift
++ /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/recovery-input-unit-r395/control/record.sh build-support bash /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/recovery-input-unit-r395/control/maven.sh -f build-support/pom.xml -Dkura.build.qualifier=20261208092531 -Dmaven.test.skip=true clean install
++ run core-reactor bash /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/recovery-input-unit-r395/control/maven.sh -f kura/pom.xml -Dkura.build.qualifier=20261208092531 -Dmaven.test.skip=true clean install
++ local label=core-reactor
++ shift
++ /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/recovery-input-unit-r395/control/record.sh core-reactor bash /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/recovery-input-unit-r395/control/maven.sh -f kura/pom.xml -Dkura.build.qualifier=20261208092531 -Dmaven.test.skip=true clean install
++ run core-deb bash /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/recovery-input-unit-r395/control/maven.sh -f kura/distrib/pom.xml '-Parch-aarch64,!arch-x86_64' -Dkura.build.qualifier=20261208092531 -Dmaven.test.skip=true clean install
++ local label=core-deb
++ shift
++ /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/recovery-input-unit-r395/control/record.sh core-deb bash /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/recovery-input-unit-r395/control/maven.sh -f kura/distrib/pom.xml '-Parch-aarch64,!arch-x86_64' -Dkura.build.qualifier=20261208092531 -Dmaven.test.skip=true clean install
++ deb=(kura/distrib/kura-core/target/*_arm64.deb)
++ test 1 = 1
++ test -s kura/distrib/kura-core/target/kura_6.0.0+api2~git20261208092604.4cbff53-1_arm64.deb
++ mkdir /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/recovery-input-unit-r395/artifacts
++ cp -p kura/distrib/kura-core/target/kura_6.0.0+api2~git20261208092604.4cbff53-1_arm64.deb /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/recovery-input-unit-r395/artifacts/
++ cd /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/recovery-input-unit-r395/artifacts
++ shasum -a 256 -- kura_6.0.0+api2~git20261208092604.4cbff53-1_arm64.deb
+++ cat /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/recovery-input-unit-r395/evidence/core-sha256.txt
++ echo '=== core deb built from 4cbff53e81a6a5467f3bb36ebf5a80989832cb05: 3ebefc58484f67fd826a25d9112470b8f0dd6c0c70142013f10fab0eeaaf9b6a  kura_6.0.0+api2~git20261208092604.4cbff53-1_arm64.deb'
+=== core deb built from 4cbff53e81a6a5467f3bb36ebf5a80989832cb05: 3ebefc58484f67fd826a25d9112470b8f0dd6c0c70142013f10fab0eeaaf9b6a  kura_6.0.0+api2~git20261208092604.4cbff53-1_arm64.deb

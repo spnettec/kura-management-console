@@ -1,0 +1,15 @@
+the other lazily created state directory, same pattern on this fresh install:
+ls: cannot access '/var/lib/kura-recovery-launch': No such file or directory
+drwx------ 1 root root 36 Dec  8 09:18 /var/lib/kura-recovery-input
+7:ConditionPathExists=!/var/lib/kura-key-service/maintenance.json
+8:ConditionPathIsDirectory=/var/lib/kura-recovery-launch
+22:ReadWritePaths=/var/lib/kura-recovery-launch
+before: Result=success ActiveState=active
+Native agent setup refused: Snapshot operation refused: CONFLICT (rec-11111111-1111-4111-8111-111111111111)
+after one read: Result=trigger-limit-hit ActiveState=failed
+--- the recovery-input instance that started before the spool existed:
+service ActiveState=active ActiveEnterTimestamp=Tue 2026-12-08 09:18:47 UTC; spool created 2026-12-08 09:18:49.688116538 +0
+can that running instance write into the spool? (its mount namespace):
+touch: cannot touch '/var/lib/kura-recovery-input/.probe': Read-only file system
+from the host mount namespace:
+writable

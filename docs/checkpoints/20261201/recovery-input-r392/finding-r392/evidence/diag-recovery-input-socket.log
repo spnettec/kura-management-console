@@ -1,0 +1,13 @@
+before: socket=active service=inactive validation=active
+Result=success NRestarts=0 ExecMainStatus=0 ActiveState=inactive
+status via the agent (1 connection):
+Native agent setup refused: Snapshot operation refused: CONFLICT
+rc=0
+after 1: socket=failed service=inactive
+Result=trigger-limit-hit ActiveState=failed
+second:
+Native agent setup refused: Snapshot operation refused: CONFLICT
+after 2: socket=failed
+third:
+Native agent setup refused: Snapshot operation refused: CONFLICT
+after 3: socket=failed trigger-limit-hit

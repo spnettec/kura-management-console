@@ -1,0 +1,12 @@
+AssertionError: '/usr/share/kura-management-agent/java/org.eclipse.kura.management.bridge.jar' not found in 'osgi.bundles=__OSGI_BUNDLES__\n\nosgi.bundles=reference\\:file\\:/run/optional-adapter-xwbz9sve/plugins/3s/core.jar@3\\:start\n'
+
+----------------------------------------------------------------------
+Ran 1309 tests in 49.450s
+
+FAILED (failures=6, errors=364, skipped=35)
+--- failures mentioning recovery-input / Condition:
+  File "/src/main/resources/unfiltered/pkg/bin/kura_recovery_main_command.py", line 127, in start
+  File "/src/main/resources/unfiltered/pkg/bin/kura_recovery_launch.py", line 317, in selection
+  File "/src/main/resources/unfiltered/pkg/bin/kura_recovery_launch.py", line 96, in directory
+  File "/src/main/resources/unfiltered/pkg/bin/kura_recovery_launch.py", line 42, in require
+  File "/src/main/resources/unfiltered/pkg/bin/kura_recovery_launch.py", line 115, in projection

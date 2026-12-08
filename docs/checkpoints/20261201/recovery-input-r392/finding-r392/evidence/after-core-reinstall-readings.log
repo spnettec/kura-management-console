@@ -1,0 +1,26 @@
+phase: after the Core reinstall (Kura active)
+total 0
+drwx------ 1 root root 196 Dec  8 08:53 .
+drwxr-xr-x 1 root root 610 Dec  8 09:03 ..
+drwx------ 1 root root  80 Dec  8 08:53 .native-admissions
+drwx------ 1 root root  40 Dec  8 08:53 rec-52379b62-b1e6-4dcc-a755-e37d38e2bdbe
+drwx------ 1 root root  40 Dec  8 08:52 rec-d82f672b-c5f6-4a7d-a03a-9e041f4047e1
+== rec-d82f672b-c5f6-4a7d-a03a-9e041f4047e1 (restore-id)
+18c90b7ed19eeb294ddaf27e758d88179923fc8e6ae7fa610bf7c29a26c51888  ./receipt.json
+8b22d2e6a4e7f2ff748e9fb4d0c624fa236c200abcfdd3452313ca0d06fafa4f  ./snapshot
+{"bindingSha256":"e2380801f1c1d6c9d070b1f1bf4b95b169af6c93faccf4b2df9dede913fbf007","mode":"plain","passwordPolicy":"legacy","restoreId":"rec-d82f672b-c5f6-4a7d-a03a-9e041f4047e1","root":{"device":"44","inode":"15782277"},"schema":1,"size":14607,"snapshotSha256":"8b22d2e6a4e7f2ff748e9fb4d0c624fa236c200abcfdd3452313ca0d06fafa4f",
+== rec-52379b62-b1e6-4dcc-a755-e37d38e2bdbe (restore-id-2)
+23efedb87f13442d84faa0bc736fd554b4b98d8b28e96174e5bb682197da10f1  ./receipt.json
+8b22d2e6a4e7f2ff748e9fb4d0c624fa236c200abcfdd3452313ca0d06fafa4f  ./snapshot
+{"bindingSha256":"e2380801f1c1d6c9d070b1f1bf4b95b169af6c93faccf4b2df9dede913fbf007","mode":"plain","passwordPolicy":"legacy","restoreId":"rec-52379b62-b1e6-4dcc-a755-e37d38e2bdbe","root":{"device":"44","inode":"15782277"},"schema":1,"size":14607,"snapshotSha256":"8b22d2e6a4e7f2ff748e9fb4d0c624fa236c200abcfdd3452313ca0d06fafa4f",
+== admissions:
+0a73ce0750e35e74454433d73263f9f0ee9b342cb14d1e8388749e013e5c2846  /var/lib/kura-recovery-input/.native-admissions/rec-52379b62-b1e6-4dcc-a755-e37d38e2bdbe/attempt.json
+f32d2b410168138042b15c44885d47be2790edd4af94b02f37b715bd5a19619c  /var/lib/kura-recovery-input/.native-admissions/rec-52379b62-b1e6-4dcc-a755-e37d38e2bdbe/grant.json
+== agent reads:
+Native agent setup refused: Snapshot operation refused: FORBIDDEN
+{"bindingSha256": "e2380801f1c1d6c9d070b1f1bf4b95b169af6c93faccf4b2df9dede913fbf007", "mode": "plain", "passwordPolicy": "legacy", "restoreId": "rec-52379b62-b1e6-4dcc-a755-e37d38e2bdbe", "root": {"device": "44", "inode": "15782277"}, "schema": 1, "size": 14607, "snapshotSha256": "8b22d2e6a4e7f2ff748e9fb4d0c624fa236c200abcfdd345
+socket: active service: Result=success ActiveState=active
+== fence/retained/key:
+fence absent
+retained absent
+681179530607fb09

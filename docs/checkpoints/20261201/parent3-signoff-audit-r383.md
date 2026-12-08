@@ -8,7 +8,7 @@
 
 | 冻结条件 | 证据 | 状态 |
 | --- | --- | --- |
-| 完整 privileged broker | broker socket 权限矩阵 [R327](broker-sockets-r327/README.md)；command-executor → generation-proof → icmp-probe 链 [R329](typed-command-r329/README.md)；journal export [R330](journal-export-r330/README.md)；时钟 broker 失败 [R328](clock-broker-r328/README.md) + 正向 [R346](clock-broker-parallels-r346/README.md)；reboot broker 失败 [R331](reboot-broker-r331/README.md) + 正向 [R348](reboot-broker-positive-r348/README.md)；网络接管用的 Root broker 在 #5、#6 的签收范围内 | 通过；**modem broker 为厂商限制（外部延期）** |
+| 完整 privileged broker | broker socket 权限矩阵 [R327](broker-sockets-r327/README.md)；command-executor → generation-proof → icmp-probe 链 [R329](typed-command-r329/README.md)；journal export [R330](journal-export-r330/README.md)；时钟 broker 失败 [R328](clock-broker-r328/README.md) + 正向 [R346](clock-broker-parallels-r346/README.md)；reboot broker 失败 [R331](reboot-broker-r331/README.md) + 正向 [R348](reboot-broker-positive-r348/README.md)；网络接管用的 Root broker 在 #5、#6 的签收范围内 | 通过；**modem broker 为厂商限制（外部延期）**；暂存恢复输入跨 purge 的路径已在发行集上补证（[R392–R396](recovery-input-r392/README.md)） |
 | 各 provider（包）的 purge 组合 | 十一个 sibling 类包与 Core 的首装、换版、purge 中断、包缺席冷启、保留重装、安装中断、unpacked、降级：[R353](component-purge-interrupt-r353/README.md)–[R368](core-purge-interrupt-r368/README.md)、[R323](sibling-purge-interrupt-r323/README.md)、[R324](sibling-install-interrupt-r324/README.md)、[R325](sibling-upgrade-r325/README.md)、[R333](sibling-unpacked-r333/README.md)；六组件矩阵第三阶段 83 个包步骤 [R376 第三阶段](six-matrix-r376-phase3/README.md) | 通过；那 8 次读数是 R238 的已知缺口（[R382](agent-without-networking-r382/README.md)），分支头 Agent 已修并实证（[R387](agent-head-r387/README.md)） |
 | launcher | 签名启动器与原号冷续配（[R46](core-tls-endpoint-identity-current.md)）；未配置包的推迟与门禁按当前 Main 启动实例核对 [R357](launcher-boot-scope-r357/README.md) | 通过 |
 | 六组件组合的首装、换版、移除、purge、重装、中断 | 首装 33/33（[R376 第 4 节](six-component-matrix-r376.md)）；换版 32/33（分支头后继包，[R381](six-matrix-r381-phase2b/README.md)）；purge/重装 83 个包步骤（[第三阶段](six-matrix-r376-phase3/README.md)）；中断/续配 112 个包步骤（[第四阶段](six-matrix-r381-phase4b/README.md)） | 通过；**只有 Agent 的组合无法升级，待你定**（见下） |
@@ -28,7 +28,7 @@
 ## 保留与不做
 
 - modem broker（厂商限制）、amd64 与物理硬件：外部延期，不计为通过。
-- 标签前原件已不在本机的那一条 purge 路径（发布代/暂存恢复输入）：保留的历史缺口。
+- ~~标签前原件已不在本机的那一条 purge 路径（发布代/暂存恢复输入）：保留的历史缺口~~——已在发行集上补证（[R392–R396](recovery-input-r392/README.md)），并顺带修掉“全新安装上这条路走不通”的缺陷（kura 分支四个提交，标签移动待你定）。
 - R21 原 UNKNOWN 继续按原围栏保护，不在本签收里主张通过。
 
 ## 没有做的事

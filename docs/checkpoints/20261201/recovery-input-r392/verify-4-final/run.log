@@ -1,0 +1,1128 @@
++ set -euo pipefail
++ umask 077
++ cd /Users/heyoulin/iot-kura-develop/git
++ b=.management-restart-20261201
++ r=.management-restart-20261201/recovery-input-verify-r396
++ d=(docker --context orbstack)
++ record protected-before bash .management-restart-20261201/nm-handback-publication-r229/control/protected.sh
++ .management-restart-20261201/recovery-input-verify-r396/control/record.sh protected-before bash .management-restart-20261201/nm-handback-publication-r229/control/protected.sh
++ df -k .
++ record create bash .management-restart-20261201/recovery-input-verify-r396/control/scene.sh create
++ .management-restart-20261201/recovery-input-verify-r396/control/record.sh create bash .management-restart-20261201/recovery-input-verify-r396/control/scene.sh create
+++ cat .management-restart-20261201/recovery-input-verify-r396/evidence/id
++ id=158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04
++ g=("${d[@]}" exec -i "$id")
++ record stage python3 .management-restart-20261201/recovery-input-verify-r396/control/stage.py
++ .management-restart-20261201/recovery-input-verify-r396/control/record.sh stage python3 .management-restart-20261201/recovery-input-verify-r396/control/stage.py
++ for f in vm-install.sh core.sh main.sh
++ docker --context orbstack cp .management-restart-20261201/recovery-input-verify-r396/control/vm-install.sh 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04:/srv/yofc-r396/vm-install.sh
++ for f in vm-install.sh core.sh main.sh
++ docker --context orbstack cp .management-restart-20261201/recovery-input-verify-r396/control/core.sh 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04:/srv/yofc-r396/core.sh
++ for f in vm-install.sh core.sh main.sh
++ docker --context orbstack cp .management-restart-20261201/recovery-input-verify-r396/control/main.sh 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04:/srv/yofc-r396/main.sh
++ record install docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash -s
++ .management-restart-20261201/recovery-input-verify-r396/control/record.sh install docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash -s
++ record identity-anchor docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash -ec 'cd /srv/yofc-r396; test ! -e root; stat -c "%d:%i" / > root; sha256sum /etc/machine-id > machine.sha256; cat root'
++ .management-restart-20261201/recovery-input-verify-r396/control/record.sh identity-anchor docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash -ec 'cd /srv/yofc-r396; test ! -e root; stat -c "%d:%i" / > root; sha256sum /etc/machine-id > machine.sha256; cat root'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 stat -c %d /
++ C=("${d[@]}" exec "$id" bash /srv/yofc-r396/core.sh)
++ M=("${d[@]}" exec "$id" bash /srv/yofc-r396/main.sh)
++ record installed-main docker --context orbstack exec 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash /srv/yofc-r396/main.sh
++ .management-restart-20261201/recovery-input-verify-r396/control/record.sh installed-main docker --context orbstack exec 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash /srv/yofc-r396/main.sh
++ record baseline docker --context orbstack exec 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash /srv/yofc-r396/core.sh baseline
++ .management-restart-20261201/recovery-input-verify-r396/control/record.sh baseline docker --context orbstack exec 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash /srv/yofc-r396/core.sh baseline
++ record fresh-status docker --context orbstack exec 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash /srv/yofc-r396/core.sh fresh-status
++ .management-restart-20261201/recovery-input-verify-r396/control/record.sh fresh-status docker --context orbstack exec 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash /srv/yofc-r396/core.sh fresh-status
++ record binding docker --context orbstack exec 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash /srv/yofc-r396/core.sh binding
++ .management-restart-20261201/recovery-input-verify-r396/control/record.sh binding docker --context orbstack exec 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash /srv/yofc-r396/core.sh binding
++ record stage-recovery docker --context orbstack exec 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash /srv/yofc-r396/core.sh stage-recovery
++ .management-restart-20261201/recovery-input-verify-r396/control/record.sh stage-recovery docker --context orbstack exec 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash /srv/yofc-r396/core.sh stage-recovery
++ record stage-recovery-root docker --context orbstack exec 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash /srv/yofc-r396/core.sh stage-recovery-root
++ .management-restart-20261201/recovery-input-verify-r396/control/record.sh stage-recovery-root docker --context orbstack exec 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash /srv/yofc-r396/core.sh stage-recovery-root
++ record remove-dependencies docker --context orbstack exec 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash /srv/yofc-r396/core.sh remove-dependencies
++ .management-restart-20261201/recovery-input-verify-r396/control/record.sh remove-dependencies docker --context orbstack exec 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash /srv/yofc-r396/core.sh remove-dependencies
++ record kura-state-after-dependency-removal docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash -ec 'systemctl show -p ActiveState -p SubState -p Result -p MainPID -p NRestarts -p ExecMainExitTimestamp -p ExecMainStatus kura | paste -sd" "; echo "the four packages: $(dpkg-query -W -f="\${Package} \${db:Status-Status}" kura-networking kura-management-ui kura-deployment kura-wires | paste -sd" ")"'
++ .management-restart-20261201/recovery-input-verify-r396/control/record.sh kura-state-after-dependency-removal docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash -ec 'systemctl show -p ActiveState -p SubState -p Result -p MainPID -p NRestarts -p ExecMainExitTimestamp -p ExecMainStatus kura | paste -sd" "; echo "the four packages: $(dpkg-query -W -f="\${Package} \${db:Status-Status}" kura-networking kura-management-ui kura-deployment kura-wires | paste -sd" ")"'
++ record start-kura-after-dependency-removal docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash -ec 'systemctl start kura; for attempt in $(seq 1 90); do systemctl is-active --quiet kura && break; sleep 2; done; systemctl show -p ActiveState -p MainPID kura | paste -sd" "; test "$(systemctl is-active kura)" = active'
++ .management-restart-20261201/recovery-input-verify-r396/control/record.sh start-kura-after-dependency-removal docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash -ec 'systemctl start kura; for attempt in $(seq 1 90); do systemctl is-active --quiet kura && break; sleep 2; done; systemctl show -p ActiveState -p MainPID kura | paste -sd" "; test "$(systemctl is-active kura)" = active'
++ wait_kura
+++ seq 1 120
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura
++ break
++ sleep 3
++ record main-after-dependency-removal docker --context orbstack exec 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash /srv/yofc-r396/main.sh
++ .management-restart-20261201/recovery-input-verify-r396/control/record.sh main-after-dependency-removal docker --context orbstack exec 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash /srv/yofc-r396/main.sh
++ record remove-core docker --context orbstack exec 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash /srv/yofc-r396/core.sh remove-core
++ .management-restart-20261201/recovery-input-verify-r396/control/record.sh remove-core docker --context orbstack exec 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash /srv/yofc-r396/core.sh remove-core
++ cold
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl poweroff --no-block
+++ seq 1 145
++ for attempt in '$(seq 1 145)'
+++ docker --context orbstack inspect -f '{{.State.Status}}' 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04
++ test running = exited
++ sleep 1
++ for attempt in '$(seq 1 145)'
+++ docker --context orbstack inspect -f '{{.State.Status}}' 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04
++ test exited = exited
++ break
+++ docker --context orbstack inspect -f '{{.State.Status}} {{.State.ExitCode}}' 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04
++ test 'exited 0' = 'exited 0'
++ docker --context orbstack start 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04
+++ seq 1 120
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl cat kura.service
++ sleep 5
++ record cold-removed docker --context orbstack exec 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash /srv/yofc-r396/core.sh cold-removed
++ .management-restart-20261201/recovery-input-verify-r396/control/record.sh cold-removed docker --context orbstack exec 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash /srv/yofc-r396/core.sh cold-removed
++ record purge-core docker --context orbstack exec 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash /srv/yofc-r396/core.sh purge-core
++ .management-restart-20261201/recovery-input-verify-r396/control/record.sh purge-core docker --context orbstack exec 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash /srv/yofc-r396/core.sh purge-core
++ cold
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl poweroff --no-block
+++ seq 1 145
++ for attempt in '$(seq 1 145)'
+++ docker --context orbstack inspect -f '{{.State.Status}}' 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04
++ test running = exited
++ sleep 1
++ for attempt in '$(seq 1 145)'
+++ docker --context orbstack inspect -f '{{.State.Status}}' 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04
++ test exited = exited
++ break
+++ docker --context orbstack inspect -f '{{.State.Status}} {{.State.ExitCode}}' 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04
++ test 'exited 0' = 'exited 0'
++ docker --context orbstack start 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04
+++ seq 1 120
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura-management-agent-v2
++ sleep 2
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl cat kura.service
++ sleep 5
++ record cold-purged docker --context orbstack exec 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash /srv/yofc-r396/core.sh cold-purged
++ .management-restart-20261201/recovery-input-verify-r396/control/record.sh cold-purged docker --context orbstack exec 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash /srv/yofc-r396/core.sh cold-purged
++ record reinstall-core docker --context orbstack exec 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash /srv/yofc-r396/core.sh reinstall-core
++ .management-restart-20261201/recovery-input-verify-r396/control/record.sh reinstall-core docker --context orbstack exec 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash /srv/yofc-r396/core.sh reinstall-core
++ wait_kura
+++ seq 1 120
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura
++ break
++ sleep 3
++ record main-after-core-reinstall docker --context orbstack exec 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash /srv/yofc-r396/main.sh
++ .management-restart-20261201/recovery-input-verify-r396/control/record.sh main-after-core-reinstall docker --context orbstack exec 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash /srv/yofc-r396/main.sh
++ record recovery-after-core-reinstall docker --context orbstack exec 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash /srv/yofc-r396/core.sh recovery-after
++ .management-restart-20261201/recovery-input-verify-r396/control/record.sh recovery-after-core-reinstall docker --context orbstack exec 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash /srv/yofc-r396/core.sh recovery-after
++ record agent-after-core-reinstall docker --context orbstack exec 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash /srv/yofc-r396/core.sh agent-after
++ .management-restart-20261201/recovery-input-verify-r396/control/record.sh agent-after-core-reinstall docker --context orbstack exec 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash /srv/yofc-r396/core.sh agent-after
++ tries=0
++ test 0 -lt 8
+++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 stat -c %d /
+++ cat .management-restart-20261201/recovery-input-verify-r396/evidence/guest-root-device
++ test 44 '!=' 44
++ wait_kura
+++ seq 1 120
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura
++ break
++ sleep 3
++ record paired-again docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash -ec 'echo "tries 0; root device now $(stat -c %d /), install boot $(cut -d: -f1 /srv/yofc-r396/root); kura $(systemctl is-active kura)"; test "$(stat -c %d /)" = "$(cut -d: -f1 /srv/yofc-r396/root)"'
++ .management-restart-20261201/recovery-input-verify-r396/control/record.sh paired-again docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash -ec 'echo "tries 0; root device now $(stat -c %d /), install boot $(cut -d: -f1 /srv/yofc-r396/root); kura $(systemctl is-active kura)"; test "$(stat -c %d /)" = "$(cut -d: -f1 /srv/yofc-r396/root)"'
++ record reinstall-siblings docker --context orbstack exec 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash /srv/yofc-r396/core.sh reinstall-siblings
++ .management-restart-20261201/recovery-input-verify-r396/control/record.sh reinstall-siblings docker --context orbstack exec 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash /srv/yofc-r396/core.sh reinstall-siblings
++ wait_kura
+++ seq 1 120
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 systemctl is-active --quiet kura
++ break
++ sleep 3
++ record main-after-siblings docker --context orbstack exec 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash /srv/yofc-r396/main.sh
++ .management-restart-20261201/recovery-input-verify-r396/control/record.sh main-after-siblings docker --context orbstack exec 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash /srv/yofc-r396/main.sh
++ record recovery-after-siblings docker --context orbstack exec 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash /srv/yofc-r396/core.sh recovery-after
++ .management-restart-20261201/recovery-input-verify-r396/control/record.sh recovery-after-siblings docker --context orbstack exec 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash /srv/yofc-r396/core.sh recovery-after
++ record identity-after docker --context orbstack exec 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash /srv/yofc-r396/core.sh identity
++ .management-restart-20261201/recovery-input-verify-r396/control/record.sh identity-after docker --context orbstack exec 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash /srv/yofc-r396/core.sh identity
++ record agent-after docker --context orbstack exec 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash /srv/yofc-r396/core.sh agent-after
++ .management-restart-20261201/recovery-input-verify-r396/control/record.sh agent-after docker --context orbstack exec 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash /srv/yofc-r396/core.sh agent-after
++ record final-state docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash -ec 'dpkg-query -W -f="\${Package} \${db:Status-Status} \${Version}\n" kura-core kura-networking kura-management-agent kura-management-ui kura-deployment kura-wires; test -z "$(dpkg --audit)"; echo "audit empty"; cd /srv/yofc-r396; sha256sum -c machine.sha256; echo "Root $(cat root) now $(stat -c "%d:%i" /)"'
++ .management-restart-20261201/recovery-input-verify-r396/control/record.sh final-state docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash -ec 'dpkg-query -W -f="\${Package} \${db:Status-Status} \${Version}\n" kura-core kura-networking kura-management-agent kura-management-ui kura-deployment kura-wires; test -z "$(dpkg --audit)"; echo "audit empty"; cd /srv/yofc-r396; sha256sum -c machine.sha256; echo "Root $(cat root) now $(stat -c "%d:%i" /)"'
++ mkdir -p .management-restart-20261201/recovery-input-verify-r396/evidence/guest
++ docker --context orbstack exec -i 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 tar -cf - --exclude=./packages '--exclude=./*.deb' '--exclude=*password*' '--exclude=https-*.pem' -C /srv/yofc-r396 .
++ tar -xf - -C .management-restart-20261201/recovery-input-verify-r396/evidence/guest
++ record recovery-main-observe docker --context orbstack exec 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash /srv/yofc-r396/core.sh recovery-main-observe
++ .management-restart-20261201/recovery-input-verify-r396/control/record.sh recovery-main-observe docker --context orbstack exec 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04 bash /srv/yofc-r396/core.sh recovery-main-observe
++ record park bash .management-restart-20261201/recovery-input-verify-r396/control/scene.sh park
++ .management-restart-20261201/recovery-input-verify-r396/control/record.sh park bash .management-restart-20261201/recovery-input-verify-r396/control/scene.sh park
++ record protected-after bash .management-restart-20261201/nm-handback-publication-r229/control/protected.sh
++ .management-restart-20261201/recovery-input-verify-r396/control/record.sh protected-after bash .management-restart-20261201/nm-handback-publication-r229/control/protected.sh
+++ docker --context orbstack inspect -f '{{.State.Status}} {{index .Config.Labels "org.yofc.kura.fixture"}} {{json .Mounts}}' 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04
++ test 'exited r396-recovery-input []' = 'exited r396-recovery-input []'
++ docker --context orbstack rm 158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04
+158147d880b338fb0ed86bce7400e520e48e71a5a917def5d6ad4436e5b37b04
++ echo 'removed container yofc-recovery-input-verify-r396-20261208 after the round; evidence archived'
++ orbctl list --running
++ diff .management-restart-20261201/recovery-input-verify-r396/evidence/before-orb -
++ echo 'orbstack VMs identical'
++ tee -a .management-restart-20261201/recovery-input-verify-r396/evidence/container-removed.log
+orbstack VMs identical
++ prlctl list -o uuid --no-header
++ diff .management-restart-20261201/recovery-input-verify-r396/evidence/before-parallels -
++ echo 'parallels VMs identical'
++ tee -a .management-restart-20261201/recovery-input-verify-r396/evidence/container-removed.log
+parallels VMs identical
++ df -k .
+++ date +%H:%M:%S
++ echo '=== r396 done 17:46:22'
+=== r396 done 17:46:22

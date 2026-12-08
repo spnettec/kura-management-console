@@ -1,0 +1,39 @@
++ set -euo pipefail
++ umask 077
++ cd /Users/heyoulin/iot-kura-develop/git
++ b=.management-restart-20261201
++ r=.management-restart-20261201/recovery-input-r392
++ d=(docker --context orbstack)
++ record protected-before bash .management-restart-20261201/nm-handback-publication-r229/control/protected.sh
++ .management-restart-20261201/recovery-input-r392/control/record.sh protected-before bash .management-restart-20261201/nm-handback-publication-r229/control/protected.sh
++ df -k .
++ record create bash .management-restart-20261201/recovery-input-r392/control/scene.sh create
++ .management-restart-20261201/recovery-input-r392/control/record.sh create bash .management-restart-20261201/recovery-input-r392/control/scene.sh create
+++ cat .management-restart-20261201/recovery-input-r392/evidence/id
++ id=898ffb9ef7cdb843f9942b56fd4861d7b9896aeaa691ba4585a3fb5945efd698
++ g=("${d[@]}" exec -i "$id")
++ record stage python3 .management-restart-20261201/recovery-input-r392/control/stage.py
++ .management-restart-20261201/recovery-input-r392/control/record.sh stage python3 .management-restart-20261201/recovery-input-r392/control/stage.py
++ for f in vm-install.sh core.sh main.sh
++ docker --context orbstack cp .management-restart-20261201/recovery-input-r392/control/vm-install.sh 898ffb9ef7cdb843f9942b56fd4861d7b9896aeaa691ba4585a3fb5945efd698:/srv/yofc-r392/vm-install.sh
++ for f in vm-install.sh core.sh main.sh
++ docker --context orbstack cp .management-restart-20261201/recovery-input-r392/control/core.sh 898ffb9ef7cdb843f9942b56fd4861d7b9896aeaa691ba4585a3fb5945efd698:/srv/yofc-r392/core.sh
++ for f in vm-install.sh core.sh main.sh
++ docker --context orbstack cp .management-restart-20261201/recovery-input-r392/control/main.sh 898ffb9ef7cdb843f9942b56fd4861d7b9896aeaa691ba4585a3fb5945efd698:/srv/yofc-r392/main.sh
++ record install docker --context orbstack exec -i 898ffb9ef7cdb843f9942b56fd4861d7b9896aeaa691ba4585a3fb5945efd698 bash -s
++ .management-restart-20261201/recovery-input-r392/control/record.sh install docker --context orbstack exec -i 898ffb9ef7cdb843f9942b56fd4861d7b9896aeaa691ba4585a3fb5945efd698 bash -s
++ record identity-anchor docker --context orbstack exec -i 898ffb9ef7cdb843f9942b56fd4861d7b9896aeaa691ba4585a3fb5945efd698 bash -ec 'cd /srv/yofc-r392; test ! -e root; stat -c "%d:%i" / > root; sha256sum /etc/machine-id > machine.sha256; cat root'
++ .management-restart-20261201/recovery-input-r392/control/record.sh identity-anchor docker --context orbstack exec -i 898ffb9ef7cdb843f9942b56fd4861d7b9896aeaa691ba4585a3fb5945efd698 bash -ec 'cd /srv/yofc-r392; test ! -e root; stat -c "%d:%i" / > root; sha256sum /etc/machine-id > machine.sha256; cat root'
++ docker --context orbstack exec -i 898ffb9ef7cdb843f9942b56fd4861d7b9896aeaa691ba4585a3fb5945efd698 stat -c %d /
++ C=("${d[@]}" exec "$id" bash /srv/yofc-r392/core.sh)
++ M=("${d[@]}" exec "$id" bash /srv/yofc-r392/main.sh)
++ record installed-main docker --context orbstack exec 898ffb9ef7cdb843f9942b56fd4861d7b9896aeaa691ba4585a3fb5945efd698 bash /srv/yofc-r392/main.sh
++ .management-restart-20261201/recovery-input-r392/control/record.sh installed-main docker --context orbstack exec 898ffb9ef7cdb843f9942b56fd4861d7b9896aeaa691ba4585a3fb5945efd698 bash /srv/yofc-r392/main.sh
++ record baseline docker --context orbstack exec 898ffb9ef7cdb843f9942b56fd4861d7b9896aeaa691ba4585a3fb5945efd698 bash /srv/yofc-r392/core.sh baseline
++ .management-restart-20261201/recovery-input-r392/control/record.sh baseline docker --context orbstack exec 898ffb9ef7cdb843f9942b56fd4861d7b9896aeaa691ba4585a3fb5945efd698 bash /srv/yofc-r392/core.sh baseline
++ record stage-recovery docker --context orbstack exec 898ffb9ef7cdb843f9942b56fd4861d7b9896aeaa691ba4585a3fb5945efd698 bash /srv/yofc-r392/core.sh stage-recovery
++ .management-restart-20261201/recovery-input-r392/control/record.sh stage-recovery docker --context orbstack exec 898ffb9ef7cdb843f9942b56fd4861d7b9896aeaa691ba4585a3fb5945efd698 bash /srv/yofc-r392/core.sh stage-recovery
+spool before staging:  (absent)
+factory snapshot: 14607 bytes, sha256 8b22d2e6a4e7f2ff748e9fb4d0c624fa236c200abcfdd3452313ca0d06fafa4f
+validate-snapshot: {"kuraRecoveryVerified": false, "snapshotValidation": {"artifactSha256": "8b22d2e6a4e7f2ff748e9fb4d0c624fa236c200abcfdd3452313ca0d06fafa4f", "authenticatedPasswordCount": 0, "configurationCount": 12, "factoryCount": 6, "fullRecoveryVerified": false, "keyAuthenticated": false, "legacyPasswordCount": 
+Native agent setup refused: Snapshot operation refused: UNKNOWN (rec-d82f672b-c5f6-4a7d-a03a-9e041f4047e1)

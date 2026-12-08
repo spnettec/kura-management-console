@@ -1,0 +1,9 @@
+Agent status read for a fresh restore id on the fresh install: rc=1; out: ; err: Native agent setup refused: Snapshot operation refused: FORBIDDEN 
+socket: active result=success; service: Result=success NRestarts=0 ExecMainStatus=0 ActiveState=active
+named refusal: FORBIDDEN (no grant for this restore id)
+spool /var/lib/kura-recovery-input: present []
+recovery input (/srv/yofc-r395/restore-id): none
+recovery input (/srv/yofc-r395/restore-id-2): none
+   admissions: absent
+recovery-input socket: active service: active
+recovery-input paths under /var/lib and /etc/kura: /var/lib/kura-recovery-input

@@ -1,3 +1,16 @@
+## 2026-12-08 R392–R396 暂存恢复输入：发行集上补证那条 purge 路径；这条路径在全新安装上本来走不通，改 Core 四次、验到 33 步全过；标签移动与入口待你定
+
+- **补证（R392，发行 Core `1a23894`）**：#3 签收稿里“发布代/暂存恢复输入那条 purge 路径（标签前原件不在本机）”在发行集上补上了。管理员用 root 命令暂存一份、管理员授权后 Agent 暂存一份，跨 Core remove → 冷启 → purge → 冷启 → 重装 → 联合重装，两份**逐字节保留**（快照与两张回执的摘要每一步相同，授权记录也在）；purge 清掉封存的用户数据、留下围栏与加密钥（与 R360 的 purge 语义一致）。[R392](../20261201/recovery-input-r392/README.md)
+- **但全新安装的网关上这条路走不通**：`kura-recovery-input.service` 从 `7d51226c2a` 起以 `/var/lib/kura-recovery-input` 存在为启动条件，而目录只由这个服务自己的程序创建——服务从不启动；Agent 第一次读或暂存得到 `UNKNOWN`，**一次请求后 socket 单元就 `failed (trigger-limit-hit)`**，之后一律 `CONFLICT`，直到 reset-failed 或重启。R382 的教训（拒绝要报出有名目的原因）在这里又出现了一次。
+- **修复（kura 分支 `heyoulin-kura`，标签之后四个提交，已推 fork）**：`3da3c864d4` 去掉条件；`13e0897d76` 目录不存在时未授权的读写都答 `FORBIDDEN`（原来答 `UNAVAILABLE`，Agent 报 `UNKNOWN`）；`4cbff53e81` 给恢复服务 `StateDirectory=`（systemd 启动前建目录——先处理“读”的那个实例是在目录存在前启动的，`ProtectSystem=strict` 下它看到的目录只读，授权后的暂存还是 `UNKNOWN`）；`995be9ce0b` 把 `kura-recovery-main.service` **按发行原样恢复**——它的目录 `/var/lib/kura-recovery-launch` 存在本身就是“有一次受控恢复选择”的标志，`kura.service` 的预启动读它，目录在而选择无效就拒绝启动（R395 里我给它也加了 `StateDirectory=`，第一次读就把目录建出来，Kura 从此起不来——这是我引入又撤回的）。
+- **测试与出包**：`test_recovery_input.py` 10 项（7 项 Linux 原子发布/委托 + 3 项单元文件断言）在 Linux 容器里全过；distrib 的 Python 全套 1 311 项在同一容器里失败集合与基线逐项相同。每个提交各按发行 Core 的三个 Maven 步骤与缓存链出一次包；最终 `kura_6.0.0+api2~git20261208093437.995be9c-1_arm64.deb`（SHA-256 `7e45cb73…`），与发行 Core 659 个文件清单相同、610 个逐字节相同，45 个 jar 只差构建时间戳，非 jar 的不同只有处理程序、那个单元文件和两份随包摘要。
+- **验证（发行集六包 + 各次出的 Core，每轮一个全新容器）**：R393（第一处修复）读仍是 `UNKNOWN` → 第二处；R394 授权后的暂存仍 `UNKNOWN`（实例的挂载空间里目录只读，`nsenter` 进去 `touch` 得到 `Read-only file system`）→ 第三处；R395 暂存通了但 Kura 起不来 → 撤回 recovery-main 的改动；**R396（最终）33 步全部退出 0**：全新安装上 Agent 读 → `FORBIDDEN`、socket 与服务健康；授权 → Agent 暂存 `STAGED`、读回 `STAGED`；root 暂存 `STAGED`；移除依赖包后 Kura 正常重启；remove → 冷启 → purge → 冷启 → 重装 → 联合重装，两份输入逐字节不变，重装后 Agent 与 root 都读回原回执。
+- **如实登记**：`recovery-main` 的同形毛边（全新安装上读一次就把 socket 单元打死）按发行原样保留，没有擅自动。这条路径在产品里的两个入口都要内部知识：Agent 暂存要先由管理员 root 命令 `delegate` 授权并带验证绑定摘要，管理员的 `stage` 也要这个摘要，而**没有任何界面或命令面把它给操作员**——本轮是我用 root 加载 key-service 模块算出来的。
+
+**需要你定**：1. Core 标签是否移到 `995be9ce0b`；2. 暂存恢复输入在本版只写文档，还是要一个操作员入口（GWT/管理中心/Agent 命令），归后续版本的话按 R389 清单的方式列进去；3. `recovery-main` 的毛边本版按现状记录还是要求修。
+
+不改签收，完整 **8/12**。
+
 ## 2026-12-08 R391 四网关终验在现在的发行集上重跑通过：12 步一次过，4/4 在线且 Kura 可用
 
 - 发行记录里一直写着“四网关终验（R300）没有在这组制品上重跑”——R300 是在 Core `a04b2f5`、Networking `729c661`、Agent `017f799` 上做的，此后标签移了三次。本轮用**与标签完全相同的一组制品**（Core `1a23894`、Networking `3b40be2`、Agent `23508ca`、GWT、Deployment、Wires，中心镜像 `1263304717f8…`）从空环境走安装器自己的入口 `00-run-all.sh`：**12 步 12 OK、一次跑完、`ALL STEPS PASSED`、没有人工干预；4/4 台 `online=True` 且 `kuraAvailable=True`；日志扫描 0 行错误类命中（20 行警告全是第三方包维护脚本）；四份安装回执与六组件摘要一致；中心镜像与源码配对；四个独立 CSR、证书、绑定回执和在线身份均已核对。** 这一轮新验证到的是**绑定到中心**这条路径在 Agent `23508ca` + Networking `3b40be2` 上的实况——这两个包此前只在没绑中心的场景里验过（R387 的远程开关是关的，矩阵里没有中心）。[R391](../20261201/four-gateway-r391/README.md)

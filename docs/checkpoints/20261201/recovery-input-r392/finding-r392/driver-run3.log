@@ -1,0 +1,70 @@
++ set -euo pipefail
++ umask 077
++ cd /Users/heyoulin/iot-kura-develop/git
++ b=.management-restart-20261201
++ r=.management-restart-20261201/recovery-input-r392
++ d=(docker --context orbstack)
+++ cat .management-restart-20261201/recovery-input-r392/evidence/id
++ id=898ffb9ef7cdb843f9942b56fd4861d7b9896aeaa691ba4585a3fb5945efd698
++ g=("${d[@]}" exec -i "$id")
++ C=("${d[@]}" exec "$id" bash /srv/yofc-r392/core.sh)
++ M=("${d[@]}" exec "$id" bash /srv/yofc-r392/main.sh)
++ record agent-after-core-reinstall docker --context orbstack exec 898ffb9ef7cdb843f9942b56fd4861d7b9896aeaa691ba4585a3fb5945efd698 bash /srv/yofc-r392/core.sh agent-after
++ .management-restart-20261201/recovery-input-r392/control/record.sh agent-after-core-reinstall docker --context orbstack exec 898ffb9ef7cdb843f9942b56fd4861d7b9896aeaa691ba4585a3fb5945efd698 bash /srv/yofc-r392/core.sh agent-after
++ tries=0
++ test 0 -lt 8
+++ docker --context orbstack exec -i 898ffb9ef7cdb843f9942b56fd4861d7b9896aeaa691ba4585a3fb5945efd698 stat -c %d /
+++ cat .management-restart-20261201/recovery-input-r392/evidence/guest-root-device
++ test 44 '!=' 44
++ wait_kura
+++ seq 1 120
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 898ffb9ef7cdb843f9942b56fd4861d7b9896aeaa691ba4585a3fb5945efd698 systemctl is-active --quiet kura
++ break
++ sleep 3
++ record paired-again docker --context orbstack exec -i 898ffb9ef7cdb843f9942b56fd4861d7b9896aeaa691ba4585a3fb5945efd698 bash -ec 'echo "tries 0; root device now $(stat -c %d /), install boot $(cut -d: -f1 /srv/yofc-r392/root); kura $(systemctl is-active kura)"; test "$(stat -c %d /)" = "$(cut -d: -f1 /srv/yofc-r392/root)"'
++ .management-restart-20261201/recovery-input-r392/control/record.sh paired-again docker --context orbstack exec -i 898ffb9ef7cdb843f9942b56fd4861d7b9896aeaa691ba4585a3fb5945efd698 bash -ec 'echo "tries 0; root device now $(stat -c %d /), install boot $(cut -d: -f1 /srv/yofc-r392/root); kura $(systemctl is-active kura)"; test "$(stat -c %d /)" = "$(cut -d: -f1 /srv/yofc-r392/root)"'
++ record reinstall-siblings docker --context orbstack exec 898ffb9ef7cdb843f9942b56fd4861d7b9896aeaa691ba4585a3fb5945efd698 bash /srv/yofc-r392/core.sh reinstall-siblings
++ .management-restart-20261201/recovery-input-r392/control/record.sh reinstall-siblings docker --context orbstack exec 898ffb9ef7cdb843f9942b56fd4861d7b9896aeaa691ba4585a3fb5945efd698 bash /srv/yofc-r392/core.sh reinstall-siblings
++ wait_kura
+++ seq 1 120
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 898ffb9ef7cdb843f9942b56fd4861d7b9896aeaa691ba4585a3fb5945efd698 systemctl is-active --quiet kura
++ break
++ sleep 3
++ record main-after-siblings docker --context orbstack exec 898ffb9ef7cdb843f9942b56fd4861d7b9896aeaa691ba4585a3fb5945efd698 bash /srv/yofc-r392/main.sh
++ .management-restart-20261201/recovery-input-r392/control/record.sh main-after-siblings docker --context orbstack exec 898ffb9ef7cdb843f9942b56fd4861d7b9896aeaa691ba4585a3fb5945efd698 bash /srv/yofc-r392/main.sh
++ record recovery-after-siblings docker --context orbstack exec 898ffb9ef7cdb843f9942b56fd4861d7b9896aeaa691ba4585a3fb5945efd698 bash /srv/yofc-r392/core.sh recovery-after
++ .management-restart-20261201/recovery-input-r392/control/record.sh recovery-after-siblings docker --context orbstack exec 898ffb9ef7cdb843f9942b56fd4861d7b9896aeaa691ba4585a3fb5945efd698 bash /srv/yofc-r392/core.sh recovery-after
++ record identity-after docker --context orbstack exec 898ffb9ef7cdb843f9942b56fd4861d7b9896aeaa691ba4585a3fb5945efd698 bash /srv/yofc-r392/core.sh identity
++ .management-restart-20261201/recovery-input-r392/control/record.sh identity-after docker --context orbstack exec 898ffb9ef7cdb843f9942b56fd4861d7b9896aeaa691ba4585a3fb5945efd698 bash /srv/yofc-r392/core.sh identity
++ record agent-after docker --context orbstack exec 898ffb9ef7cdb843f9942b56fd4861d7b9896aeaa691ba4585a3fb5945efd698 bash /srv/yofc-r392/core.sh agent-after
++ .management-restart-20261201/recovery-input-r392/control/record.sh agent-after docker --context orbstack exec 898ffb9ef7cdb843f9942b56fd4861d7b9896aeaa691ba4585a3fb5945efd698 bash /srv/yofc-r392/core.sh agent-after
++ record final-state docker --context orbstack exec -i 898ffb9ef7cdb843f9942b56fd4861d7b9896aeaa691ba4585a3fb5945efd698 bash -ec 'dpkg-query -W -f="\${Package} \${db:Status-Status} \${Version}\n" kura-core kura-networking kura-management-agent kura-management-ui kura-deployment kura-wires; test -z "$(dpkg --audit)"; echo "audit empty"; cd /srv/yofc-r392; sha256sum -c machine.sha256; echo "Root $(cat root) now $(stat -c "%d:%i" /)"'
++ .management-restart-20261201/recovery-input-r392/control/record.sh final-state docker --context orbstack exec -i 898ffb9ef7cdb843f9942b56fd4861d7b9896aeaa691ba4585a3fb5945efd698 bash -ec 'dpkg-query -W -f="\${Package} \${db:Status-Status} \${Version}\n" kura-core kura-networking kura-management-agent kura-management-ui kura-deployment kura-wires; test -z "$(dpkg --audit)"; echo "audit empty"; cd /srv/yofc-r392; sha256sum -c machine.sha256; echo "Root $(cat root) now $(stat -c "%d:%i" /)"'
++ mkdir -p .management-restart-20261201/recovery-input-r392/evidence/guest
++ docker --context orbstack exec -i 898ffb9ef7cdb843f9942b56fd4861d7b9896aeaa691ba4585a3fb5945efd698 tar -cf - --exclude=./packages '--exclude=./*.deb' '--exclude=*password*' '--exclude=https-*.pem' -C /srv/yofc-r392 .
++ tar -xf - -C .management-restart-20261201/recovery-input-r392/evidence/guest
++ record park bash .management-restart-20261201/recovery-input-r392/control/scene.sh park
++ .management-restart-20261201/recovery-input-r392/control/record.sh park bash .management-restart-20261201/recovery-input-r392/control/scene.sh park
++ record protected-after bash .management-restart-20261201/nm-handback-publication-r229/control/protected.sh
++ .management-restart-20261201/recovery-input-r392/control/record.sh protected-after bash .management-restart-20261201/nm-handback-publication-r229/control/protected.sh
+++ docker --context orbstack inspect -f '{{.State.Status}} {{index .Config.Labels "org.yofc.kura.fixture"}} {{json .Mounts}}' 898ffb9ef7cdb843f9942b56fd4861d7b9896aeaa691ba4585a3fb5945efd698
++ test 'exited r392-recovery-input []' = 'exited r392-recovery-input []'
++ docker --context orbstack rm 898ffb9ef7cdb843f9942b56fd4861d7b9896aeaa691ba4585a3fb5945efd698
+898ffb9ef7cdb843f9942b56fd4861d7b9896aeaa691ba4585a3fb5945efd698
++ echo 'removed container yofc-recovery-input-r392-20261208 after the round; evidence archived'
++ orbctl list --running
++ diff .management-restart-20261201/recovery-input-r392/evidence/before-orb -
++ echo 'orbstack VMs identical'
++ tee -a .management-restart-20261201/recovery-input-r392/evidence/container-removed.log
+orbstack VMs identical
++ prlctl list -o uuid --no-header
++ diff .management-restart-20261201/recovery-input-r392/evidence/before-parallels -
++ echo 'parallels VMs identical'
++ tee -a .management-restart-20261201/recovery-input-r392/evidence/container-removed.log
+parallels VMs identical
++ df -k .
+++ date +%H:%M:%S
++ echo '=== r392 done 17:09:01'
+=== r392 done 17:09:01

@@ -1,0 +1,43 @@
++ set -euo pipefail
++ umask 077
++ cd /Users/heyoulin/iot-kura-develop/git
++ b=.management-restart-20261201
++ r=.management-restart-20261201/recovery-input-verify-r394
++ d=(docker --context orbstack)
++ record protected-before bash .management-restart-20261201/nm-handback-publication-r229/control/protected.sh
++ .management-restart-20261201/recovery-input-verify-r394/control/record.sh protected-before bash .management-restart-20261201/nm-handback-publication-r229/control/protected.sh
++ df -k .
++ record create bash .management-restart-20261201/recovery-input-verify-r394/control/scene.sh create
++ .management-restart-20261201/recovery-input-verify-r394/control/record.sh create bash .management-restart-20261201/recovery-input-verify-r394/control/scene.sh create
+++ cat .management-restart-20261201/recovery-input-verify-r394/evidence/id
++ id=14329eb66cb5ba8460de15dd13f686439834bd9749bb9ea0fbfb40b321106699
++ g=("${d[@]}" exec -i "$id")
++ record stage python3 .management-restart-20261201/recovery-input-verify-r394/control/stage.py
++ .management-restart-20261201/recovery-input-verify-r394/control/record.sh stage python3 .management-restart-20261201/recovery-input-verify-r394/control/stage.py
++ for f in vm-install.sh core.sh main.sh
++ docker --context orbstack cp .management-restart-20261201/recovery-input-verify-r394/control/vm-install.sh 14329eb66cb5ba8460de15dd13f686439834bd9749bb9ea0fbfb40b321106699:/srv/yofc-r394/vm-install.sh
++ for f in vm-install.sh core.sh main.sh
++ docker --context orbstack cp .management-restart-20261201/recovery-input-verify-r394/control/core.sh 14329eb66cb5ba8460de15dd13f686439834bd9749bb9ea0fbfb40b321106699:/srv/yofc-r394/core.sh
++ for f in vm-install.sh core.sh main.sh
++ docker --context orbstack cp .management-restart-20261201/recovery-input-verify-r394/control/main.sh 14329eb66cb5ba8460de15dd13f686439834bd9749bb9ea0fbfb40b321106699:/srv/yofc-r394/main.sh
++ record install docker --context orbstack exec -i 14329eb66cb5ba8460de15dd13f686439834bd9749bb9ea0fbfb40b321106699 bash -s
++ .management-restart-20261201/recovery-input-verify-r394/control/record.sh install docker --context orbstack exec -i 14329eb66cb5ba8460de15dd13f686439834bd9749bb9ea0fbfb40b321106699 bash -s
++ record identity-anchor docker --context orbstack exec -i 14329eb66cb5ba8460de15dd13f686439834bd9749bb9ea0fbfb40b321106699 bash -ec 'cd /srv/yofc-r394; test ! -e root; stat -c "%d:%i" / > root; sha256sum /etc/machine-id > machine.sha256; cat root'
++ .management-restart-20261201/recovery-input-verify-r394/control/record.sh identity-anchor docker --context orbstack exec -i 14329eb66cb5ba8460de15dd13f686439834bd9749bb9ea0fbfb40b321106699 bash -ec 'cd /srv/yofc-r394; test ! -e root; stat -c "%d:%i" / > root; sha256sum /etc/machine-id > machine.sha256; cat root'
++ docker --context orbstack exec -i 14329eb66cb5ba8460de15dd13f686439834bd9749bb9ea0fbfb40b321106699 stat -c %d /
++ C=("${d[@]}" exec "$id" bash /srv/yofc-r394/core.sh)
++ M=("${d[@]}" exec "$id" bash /srv/yofc-r394/main.sh)
++ record installed-main docker --context orbstack exec 14329eb66cb5ba8460de15dd13f686439834bd9749bb9ea0fbfb40b321106699 bash /srv/yofc-r394/main.sh
++ .management-restart-20261201/recovery-input-verify-r394/control/record.sh installed-main docker --context orbstack exec 14329eb66cb5ba8460de15dd13f686439834bd9749bb9ea0fbfb40b321106699 bash /srv/yofc-r394/main.sh
++ record baseline docker --context orbstack exec 14329eb66cb5ba8460de15dd13f686439834bd9749bb9ea0fbfb40b321106699 bash /srv/yofc-r394/core.sh baseline
++ .management-restart-20261201/recovery-input-verify-r394/control/record.sh baseline docker --context orbstack exec 14329eb66cb5ba8460de15dd13f686439834bd9749bb9ea0fbfb40b321106699 bash /srv/yofc-r394/core.sh baseline
++ record fresh-status docker --context orbstack exec 14329eb66cb5ba8460de15dd13f686439834bd9749bb9ea0fbfb40b321106699 bash /srv/yofc-r394/core.sh fresh-status
++ .management-restart-20261201/recovery-input-verify-r394/control/record.sh fresh-status docker --context orbstack exec 14329eb66cb5ba8460de15dd13f686439834bd9749bb9ea0fbfb40b321106699 bash /srv/yofc-r394/core.sh fresh-status
++ record binding docker --context orbstack exec 14329eb66cb5ba8460de15dd13f686439834bd9749bb9ea0fbfb40b321106699 bash /srv/yofc-r394/core.sh binding
++ .management-restart-20261201/recovery-input-verify-r394/control/record.sh binding docker --context orbstack exec 14329eb66cb5ba8460de15dd13f686439834bd9749bb9ea0fbfb40b321106699 bash /srv/yofc-r394/core.sh binding
++ record stage-recovery docker --context orbstack exec 14329eb66cb5ba8460de15dd13f686439834bd9749bb9ea0fbfb40b321106699 bash /srv/yofc-r394/core.sh stage-recovery
++ .management-restart-20261201/recovery-input-verify-r394/control/record.sh stage-recovery docker --context orbstack exec 14329eb66cb5ba8460de15dd13f686439834bd9749bb9ea0fbfb40b321106699 bash /srv/yofc-r394/core.sh stage-recovery
+factory snapshot: 14607 bytes, sha256 8b22d2e6a4e7f2ff748e9fb4d0c624fa236c200abcfdd3452313ca0d06fafa4f
+grant: {'restoreId': 'rec-64d15d07-59ce-410b-b2b8-3043ef336e54', 'state': 'RECOVERY_INPUT_GRANTED', 'mode': 'plain', 'passwordPolicy': 'legacy', 'size': 14607}
+spool after the grant: present
+Native agent setup refused: Snapshot operation refused: UNKNOWN (rec-64d15d07-59ce-410b-b2b8-3043ef336e54)

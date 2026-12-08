@@ -1,0 +1,50 @@
++ set -euo pipefail
++ umask 077
++ cd /Users/heyoulin/iot-kura-develop/git
++ b=.management-restart-20261201
++ r=.management-restart-20261201/recovery-input-verify-r395
++ d=(docker --context orbstack)
++ record protected-before bash .management-restart-20261201/nm-handback-publication-r229/control/protected.sh
++ .management-restart-20261201/recovery-input-verify-r395/control/record.sh protected-before bash .management-restart-20261201/nm-handback-publication-r229/control/protected.sh
++ df -k .
++ record create bash .management-restart-20261201/recovery-input-verify-r395/control/scene.sh create
++ .management-restart-20261201/recovery-input-verify-r395/control/record.sh create bash .management-restart-20261201/recovery-input-verify-r395/control/scene.sh create
+++ cat .management-restart-20261201/recovery-input-verify-r395/evidence/id
++ id=dab1eee549106912c6e17f4520d8ba76b9679a6f1f1d29f27a5e7f9fb1c58a7f
++ g=("${d[@]}" exec -i "$id")
++ record stage python3 .management-restart-20261201/recovery-input-verify-r395/control/stage.py
++ .management-restart-20261201/recovery-input-verify-r395/control/record.sh stage python3 .management-restart-20261201/recovery-input-verify-r395/control/stage.py
++ for f in vm-install.sh core.sh main.sh
++ docker --context orbstack cp .management-restart-20261201/recovery-input-verify-r395/control/vm-install.sh dab1eee549106912c6e17f4520d8ba76b9679a6f1f1d29f27a5e7f9fb1c58a7f:/srv/yofc-r395/vm-install.sh
++ for f in vm-install.sh core.sh main.sh
++ docker --context orbstack cp .management-restart-20261201/recovery-input-verify-r395/control/core.sh dab1eee549106912c6e17f4520d8ba76b9679a6f1f1d29f27a5e7f9fb1c58a7f:/srv/yofc-r395/core.sh
++ for f in vm-install.sh core.sh main.sh
++ docker --context orbstack cp .management-restart-20261201/recovery-input-verify-r395/control/main.sh dab1eee549106912c6e17f4520d8ba76b9679a6f1f1d29f27a5e7f9fb1c58a7f:/srv/yofc-r395/main.sh
++ record install docker --context orbstack exec -i dab1eee549106912c6e17f4520d8ba76b9679a6f1f1d29f27a5e7f9fb1c58a7f bash -s
++ .management-restart-20261201/recovery-input-verify-r395/control/record.sh install docker --context orbstack exec -i dab1eee549106912c6e17f4520d8ba76b9679a6f1f1d29f27a5e7f9fb1c58a7f bash -s
++ record identity-anchor docker --context orbstack exec -i dab1eee549106912c6e17f4520d8ba76b9679a6f1f1d29f27a5e7f9fb1c58a7f bash -ec 'cd /srv/yofc-r395; test ! -e root; stat -c "%d:%i" / > root; sha256sum /etc/machine-id > machine.sha256; cat root'
++ .management-restart-20261201/recovery-input-verify-r395/control/record.sh identity-anchor docker --context orbstack exec -i dab1eee549106912c6e17f4520d8ba76b9679a6f1f1d29f27a5e7f9fb1c58a7f bash -ec 'cd /srv/yofc-r395; test ! -e root; stat -c "%d:%i" / > root; sha256sum /etc/machine-id > machine.sha256; cat root'
++ docker --context orbstack exec -i dab1eee549106912c6e17f4520d8ba76b9679a6f1f1d29f27a5e7f9fb1c58a7f stat -c %d /
++ C=("${d[@]}" exec "$id" bash /srv/yofc-r395/core.sh)
++ M=("${d[@]}" exec "$id" bash /srv/yofc-r395/main.sh)
++ record installed-main docker --context orbstack exec dab1eee549106912c6e17f4520d8ba76b9679a6f1f1d29f27a5e7f9fb1c58a7f bash /srv/yofc-r395/main.sh
++ .management-restart-20261201/recovery-input-verify-r395/control/record.sh installed-main docker --context orbstack exec dab1eee549106912c6e17f4520d8ba76b9679a6f1f1d29f27a5e7f9fb1c58a7f bash /srv/yofc-r395/main.sh
++ record baseline docker --context orbstack exec dab1eee549106912c6e17f4520d8ba76b9679a6f1f1d29f27a5e7f9fb1c58a7f bash /srv/yofc-r395/core.sh baseline
++ .management-restart-20261201/recovery-input-verify-r395/control/record.sh baseline docker --context orbstack exec dab1eee549106912c6e17f4520d8ba76b9679a6f1f1d29f27a5e7f9fb1c58a7f bash /srv/yofc-r395/core.sh baseline
++ record fresh-status docker --context orbstack exec dab1eee549106912c6e17f4520d8ba76b9679a6f1f1d29f27a5e7f9fb1c58a7f bash /srv/yofc-r395/core.sh fresh-status
++ .management-restart-20261201/recovery-input-verify-r395/control/record.sh fresh-status docker --context orbstack exec dab1eee549106912c6e17f4520d8ba76b9679a6f1f1d29f27a5e7f9fb1c58a7f bash /srv/yofc-r395/core.sh fresh-status
++ record recovery-main-fresh docker --context orbstack exec dab1eee549106912c6e17f4520d8ba76b9679a6f1f1d29f27a5e7f9fb1c58a7f bash /srv/yofc-r395/core.sh recovery-main-fresh
++ .management-restart-20261201/recovery-input-verify-r395/control/record.sh recovery-main-fresh docker --context orbstack exec dab1eee549106912c6e17f4520d8ba76b9679a6f1f1d29f27a5e7f9fb1c58a7f bash /srv/yofc-r395/core.sh recovery-main-fresh
++ record binding docker --context orbstack exec dab1eee549106912c6e17f4520d8ba76b9679a6f1f1d29f27a5e7f9fb1c58a7f bash /srv/yofc-r395/core.sh binding
++ .management-restart-20261201/recovery-input-verify-r395/control/record.sh binding docker --context orbstack exec dab1eee549106912c6e17f4520d8ba76b9679a6f1f1d29f27a5e7f9fb1c58a7f bash /srv/yofc-r395/core.sh binding
++ record stage-recovery docker --context orbstack exec dab1eee549106912c6e17f4520d8ba76b9679a6f1f1d29f27a5e7f9fb1c58a7f bash /srv/yofc-r395/core.sh stage-recovery
++ .management-restart-20261201/recovery-input-verify-r395/control/record.sh stage-recovery docker --context orbstack exec dab1eee549106912c6e17f4520d8ba76b9679a6f1f1d29f27a5e7f9fb1c58a7f bash /srv/yofc-r395/core.sh stage-recovery
++ record stage-recovery-root docker --context orbstack exec dab1eee549106912c6e17f4520d8ba76b9679a6f1f1d29f27a5e7f9fb1c58a7f bash /srv/yofc-r395/core.sh stage-recovery-root
++ .management-restart-20261201/recovery-input-verify-r395/control/record.sh stage-recovery-root docker --context orbstack exec dab1eee549106912c6e17f4520d8ba76b9679a6f1f1d29f27a5e7f9fb1c58a7f bash /srv/yofc-r395/core.sh stage-recovery-root
++ record remove-dependencies docker --context orbstack exec dab1eee549106912c6e17f4520d8ba76b9679a6f1f1d29f27a5e7f9fb1c58a7f bash /srv/yofc-r395/core.sh remove-dependencies
++ .management-restart-20261201/recovery-input-verify-r395/control/record.sh remove-dependencies docker --context orbstack exec dab1eee549106912c6e17f4520d8ba76b9679a6f1f1d29f27a5e7f9fb1c58a7f bash /srv/yofc-r395/core.sh remove-dependencies
++ record kura-state-after-dependency-removal docker --context orbstack exec -i dab1eee549106912c6e17f4520d8ba76b9679a6f1f1d29f27a5e7f9fb1c58a7f bash -ec 'systemctl show -p ActiveState -p SubState -p Result -p MainPID -p NRestarts -p ExecMainExitTimestamp -p ExecMainStatus kura | paste -sd" "; echo "the four packages: $(dpkg-query -W -f="\${Package} \${db:Status-Status}" kura-networking kura-management-ui kura-deployment kura-wires | paste -sd" ")"'
++ .management-restart-20261201/recovery-input-verify-r395/control/record.sh kura-state-after-dependency-removal docker --context orbstack exec -i dab1eee549106912c6e17f4520d8ba76b9679a6f1f1d29f27a5e7f9fb1c58a7f bash -ec 'systemctl show -p ActiveState -p SubState -p Result -p MainPID -p NRestarts -p ExecMainExitTimestamp -p ExecMainStatus kura | paste -sd" "; echo "the four packages: $(dpkg-query -W -f="\${Package} \${db:Status-Status}" kura-networking kura-management-ui kura-deployment kura-wires | paste -sd" ")"'
++ record start-kura-after-dependency-removal docker --context orbstack exec -i dab1eee549106912c6e17f4520d8ba76b9679a6f1f1d29f27a5e7f9fb1c58a7f bash -ec 'systemctl start kura; for attempt in $(seq 1 90); do systemctl is-active --quiet kura && break; sleep 2; done; systemctl show -p ActiveState -p MainPID kura | paste -sd" "; test "$(systemctl is-active kura)" = active'
++ .management-restart-20261201/recovery-input-verify-r395/control/record.sh start-kura-after-dependency-removal docker --context orbstack exec -i dab1eee549106912c6e17f4520d8ba76b9679a6f1f1d29f27a5e7f9fb1c58a7f bash -ec 'systemctl start kura; for attempt in $(seq 1 90); do systemctl is-active --quiet kura && break; sleep 2; done; systemctl show -p ActiveState -p MainPID kura | paste -sd" "; test "$(systemctl is-active kura)" = active'
+MainPID=0 ActiveState=inactive

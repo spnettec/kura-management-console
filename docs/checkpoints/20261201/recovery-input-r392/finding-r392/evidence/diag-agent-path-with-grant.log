@@ -1,0 +1,22 @@
+--- delegate (root CLI) rec-52379b62-b1e6-4dcc-a755-e37d38e2bdbe:
+{"bindingSha256":"e2380801f1c1d6c9d070b1f1bf4b95b169af6c93faccf4b2df9dede913fbf007","mode":"plain","passwordPolicy":"legacy","restoreId":"rec-52379b62-b1e6-4dcc-a755-e37d38e2bdbe","schema":1,"size":14607,"snapshotSha256":"8b22d2e6a4e7f2ff748e9fb4d0c624fa236c200abcfdd3452313ca0d06fafa4f","state":"RECOVERY_INPUT_GRANTED"}
+rc=0
+--- agent stage:
+{"bindingSha256": "e2380801f1c1d6c9d070b1f1bf4b95b169af6c93faccf4b2df9dede913fbf007", "mode": "plain", "passwordPolicy": "legacy", "restoreId": "rec-52379b62-b1e6-4dcc-a755-e37d38e2bdbe", "root": {"device": "44", "inode": "15782277"}, "schema": 1, "size": 14607, "snapshotSha256": "8b22d2e6a4e7f2ff748e9fb4d0c624fa236c200abcfdd3452313ca0d06fafa4f", "state": "RECOVERY_INPUT_STAGED"}
+--- agent status:
+{"bindingSha256": "e2380801f1c1d6c9d070b1f1bf4b95b169af6c93faccf4b2df9dede913fbf007", "mode": "plain", "passwordPolicy": "legacy", "restoreId": "rec-52379b62-b1e6-4dcc-a755-e37d38e2bdbe", "root": {"device": "44", "inode": "15782277"}, "schema": 1, "size": 14607, "snapshotSha256": "8b22d2e6a4e7f2ff748e9fb4d0c624fa236c200abcfdd3452313ca0d06fafa4f", "state": "RECOVERY_INPUT_STAGED"}
+socket after: active; service: Result=success NRestarts=0 ActiveState=active
+--- spool:
+/var/lib/kura-recovery-input:
+total 0
+drwx------ 1 root root 196 Dec  8 08:53 .
+drwxr-xr-x 1 root root 610 Dec  8 08:52 ..
+drwx------ 1 root root  80 Dec  8 08:53 .native-admissions
+drwx------ 1 root root  40 Dec  8 08:53 rec-52379b62-b1e6-4dcc-a755-e37d38e2bdbe
+drwx------ 1 root root  40 Dec  8 08:52 rec-d82f672b-c5f6-4a7d-a03a-9e041f4047e1
+
+/var/lib/kura-recovery-input/.native-admissions:
+total 0
+drwx------ 1 root root  80 Dec  8 08:53 .
+drwx------ 1 root root 196 Dec  8 08:53 ..
+drwx------ 1 root root  44 Dec  8 08:53 rec-52379b62-b1e6-4dcc-a755-e37d38e2bdbe

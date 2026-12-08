@@ -1,0 +1,19 @@
+rec rec-d82f672b-c5f6-4a7d-a03a-9e041f4047e1 sha 8b22d2e6a4e7f2ff748e9fb4d0c624fa236c200abcfdd3452313ca0d06fafa4f binding e2380801f1c1d6c9d070b1f1bf4b95b169af6c93faccf4b2df9dede913fbf007
+rc=0
+{"bindingSha256":"e2380801f1c1d6c9d070b1f1bf4b95b169af6c93faccf4b2df9dede913fbf007","mode":"plain","passwordPolicy":"legacy","restoreId":"rec-d82f672b-c5f6-4a7d-a03a-9e041f4047e1","root":{"device":"44","inode":"15782277"},"schema":1,"size":14607,"snapshotSha256":"8b22d2e6a4e7f2ff748e9fb4d0c624fa236c200abcfdd3452313ca0d06fafa4f","state":"RECOVERY_INPUT_STAGED"}
+--- original:
+rc=0
+{"bindingSha256":"e2380801f1c1d6c9d070b1f1bf4b95b169af6c93faccf4b2df9dede913fbf007","mode":"plain","passwordPolicy":"legacy","restoreId":"rec-d82f672b-c5f6-4a7d-a03a-9e041f4047e1","root":{"device":"44","inode":"15782277"},"schema":1,"size":14607,"snapshotSha256":"8b22d2e6a4e7f2ff748e9fb4d0c624fa236c200abcfdd3452313ca0d06fafa4f","state":"RECOVERY_INPUT_STAGED"}
+--- spool:
+/var/lib/kura-recovery-input:
+total 0
+drwx------ 1 root root  80 Dec  8 08:52 .
+drwxr-xr-x 1 root root 610 Dec  8 08:52 ..
+drwx------ 1 root root  40 Dec  8 08:52 rec-d82f672b-c5f6-4a7d-a03a-9e041f4047e1
+
+/var/lib/kura-recovery-input/rec-d82f672b-c5f6-4a7d-a03a-9e041f4047e1:
+total 20
+drwx------ 1 root root    40 Dec  8 08:52 .
+drwx------ 1 root root    80 Dec  8 08:52 ..
+-rw------- 1 root root   362 Dec  8 08:52 receipt.json
+-rw------- 1 root root 14607 Dec  8 08:52 snapshot

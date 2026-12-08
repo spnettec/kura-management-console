@@ -1,0 +1,30 @@
+Purging configuration files for kura-core (6.0.0+api2~git20261208093437.995be9c-1) ...
+dpkg: warning: while removing kura-core, directory '/etc/kura' not empty so not removed
+dpkg-purge-core=0
+kura-core	
+the encryption key is byte-identical to the baseline
+kura-core not-installed 
+kura-deployment config-files 2.0.0+api2~git20261203142658.a893fa5-1
+kura-management-agent installed 0.1.0~r335.23508ca-1
+kura-management-ui config-files 3.0.0+api2~git20261203075433.e03c807-1
+kura-networking config-files 3.0.0~git20261207212819.3b40be2-386
+kura-wires config-files 3.0.0+api2~git20261202191014.36b6aff-1
+kura.service: unit-file= load=not-found active=inactive mainpid=0
+encryption key: b7475eec3584eec9…
+retained: absent
+fence: {'id': '86c1563e-a3fa-4809-a360-abe421edf2e3', 'state': 'MAINTENANCE', 'firstAction': 'remove'}
+/opt/eclipse: .kura-ownership.lock,kura-deployment-files,kura-deployment-main-gate,kura-filemove-approvals,kura-filemove-socket,kura-filemove-source-receipts,kura-filemove-state
+snapshot files anywhere under /var/lib or /opt: 
+activating active
+Agent status: {'state': 'APPLIED', 'currentReadiness': 'REFUSED'}
+spool /var/lib/kura-recovery-input: present [.native-admissions,rec-87baceab-9e15-4184-a20b-b8cf641bfa4f,rec-bdae949f-d0ec-4bb7-89ef-e792f0050475]
+recovery input rec-bdae949f-d0ec-4bb7-89ef-e792f0050475 (restore-id)
+9b17e3056f027da3ae416bec0a1821c138c91c36e191a7aa93126c1a9e48166b  ./receipt.json
+8b22d2e6a4e7f2ff748e9fb4d0c624fa236c200abcfdd3452313ca0d06fafa4f  ./snapshot
+recovery input rec-87baceab-9e15-4184-a20b-b8cf641bfa4f (restore-id-2)
+8753a276af32d158c75ed89694400962d30f6040872797bac36f926937465f26  ./receipt.json
+8b22d2e6a4e7f2ff748e9fb4d0c624fa236c200abcfdd3452313ca0d06fafa4f  ./snapshot
+   admission: a548f0768619446ac6ce4a0d29390a48e94043c578d2935c5cd0430b3770bb0c  ./rec-bdae949f-d0ec-4bb7-89ef-e792f0050475/attempt.json
+   admission: 62453f624ed47c10ff0cf61a759d8d70baa771d75210478f337edb06084f658c  ./rec-bdae949f-d0ec-4bb7-89ef-e792f0050475/grant.json
+recovery-input socket: inactive service: inactive
+recovery-input paths under /var/lib and /etc/kura: /var/lib/kura-recovery-input,/var/lib/kura-recovery-input/.native-admissions,/var/lib/kura-recovery-input/.native-admissions/rec-bdae949f-d0ec-4bb7-89ef-e792f0050475,/var/lib/kura-recovery-input/rec-bdae949f-d0ec-4bb7-89ef-e792f0050475,/var/lib/kura-recovery-input/rec-bdae949f-d0ec-4bb7-89ef-e792f0050475/snapshot,/var/lib/kura-recovery-input/rec-bdae949f-d0ec-4bb7-89ef-e792f0050475/receipt.json,/var/lib/kura-recovery-input/rec-87baceab-9e15-4184-a20b-b8cf641bfa4f,/var/lib/kura-recovery-input/rec-87baceab-9e15-4184-a20b-b8cf641bfa4f/snapshot,/var/lib/kura-recovery-input/rec-87baceab-9e15-4184-a20b-b8cf641bfa4f/receipt.json

@@ -1,0 +1,14 @@
+factory snapshot: 14607 bytes, sha256 8b22d2e6a4e7f2ff748e9fb4d0c624fa236c200abcfdd3452313ca0d06fafa4f
+grant: {'restoreId': 'rec-bdae949f-d0ec-4bb7-89ef-e792f0050475', 'state': 'RECOVERY_INPUT_GRANTED', 'mode': 'plain', 'passwordPolicy': 'legacy', 'size': 14607}
+spool after the grant: present
+staged by the Agent: {'restoreId': 'rec-bdae949f-d0ec-4bb7-89ef-e792f0050475', 'state': 'RECOVERY_INPUT_STAGED', 'mode': 'plain', 'passwordPolicy': 'legacy', 'size': 14607, 'root': {'device': '44', 'inode': '16196539'}}
+recovery-input-status (stage-recovery): {"bindingSha256": "8255103ef6edbc671d2ca022caed995eb7bca2f0d4d57f1b6dbb835e0520a840", "mode": "plain", "passwordPolicy": "legacy", "restoreId": "rec-bdae949f-d0ec-4bb7-89ef-e792f0050475", "root": {"device": "44", "inode": "16196539"}, "schema": 1, "size": 14607, "snapshotSha256": "8b22d2e6a4e7f2ff748e9fb4d0c624fa236c200abcfdd3452313ca0d06fafa4f", "state": "RECOVERY_INPUT_STAGED"}
+spool /var/lib/kura-recovery-input: present [.native-admissions,rec-bdae949f-d0ec-4bb7-89ef-e792f0050475]
+recovery input rec-bdae949f-d0ec-4bb7-89ef-e792f0050475 (restore-id)
+9b17e3056f027da3ae416bec0a1821c138c91c36e191a7aa93126c1a9e48166b  ./receipt.json
+8b22d2e6a4e7f2ff748e9fb4d0c624fa236c200abcfdd3452313ca0d06fafa4f  ./snapshot
+recovery input (/srv/yofc-r396/restore-id-2): none
+   admission: a548f0768619446ac6ce4a0d29390a48e94043c578d2935c5cd0430b3770bb0c  ./rec-bdae949f-d0ec-4bb7-89ef-e792f0050475/attempt.json
+   admission: 62453f624ed47c10ff0cf61a759d8d70baa771d75210478f337edb06084f658c  ./rec-bdae949f-d0ec-4bb7-89ef-e792f0050475/grant.json
+recovery-input socket: active service: active
+recovery-input paths under /var/lib and /etc/kura: /var/lib/kura-recovery-input,/var/lib/kura-recovery-input/.native-admissions,/var/lib/kura-recovery-input/.native-admissions/rec-bdae949f-d0ec-4bb7-89ef-e792f0050475,/var/lib/kura-recovery-input/rec-bdae949f-d0ec-4bb7-89ef-e792f0050475,/var/lib/kura-recovery-input/rec-bdae949f-d0ec-4bb7-89ef-e792f0050475/snapshot,/var/lib/kura-recovery-input/rec-bdae949f-d0ec-4bb7-89ef-e792f0050475/receipt.json
