@@ -1,0 +1,36 @@
+bash: /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/four-gateway-r397/control/run5.sh: No such file or directory
++ set -uo pipefail
++ umask 077
++ cd /Users/heyoulin/iot-kura-develop/git
++ R=/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/four-gateway-r397
++ cd kura-management-console/docs/e2e-scripts-20261126
++ export GATEWAY_MANIFEST=/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/four-gateway-r397/gateway-manifest.json E2E_ROOT=/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/four-gateway-r397/root-run1 GATEWAY_4_KIND=orb GWT_LOCAL_PORT=18460 COMPOSE_PROJECT=yofc-r397 PG_CONTAINER=yofc-r397-pg PKG_IMAGE=yofc-agent-packager:acceptance-r24-20261201
++ GATEWAY_MANIFEST=/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/four-gateway-r397/gateway-manifest.json
++ E2E_ROOT=/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/four-gateway-r397/root-run1
++ GATEWAY_4_KIND=orb
++ GWT_LOCAL_PORT=18460
++ COMPOSE_PROJECT=yofc-r397
++ PG_CONTAINER=yofc-r397-pg
++ PKG_IMAGE=yofc-agent-packager:acceptance-r24-20261201
+++ date '+%Y-%m-%d %H:%M:%S'
++ echo '=== r397 start 2026-12-08 17:52:20'
++ bash ./00-run-all.sh
++ rc=0
+++ date +%H:%M:%S
++ echo '00-run-all rc=0 18:08:09'
++ cp /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/four-gateway-r397/run1.log /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/four-gateway-r397/root-run1/transcript.log
++ '[' 0 -ne 0 ']'
++ bash ./07-screenshots.sh
++ echo '07-screenshots rc=0'
++ python3 -B check-run.py /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/four-gateway-r397/root-run1 --manifest /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/four-gateway-r397/gateway-manifest.json
++ echo 'check-run rc=0'
+++ lsof -tiTCP:18999 -sTCP:LISTEN
++ for pid in '$(lsof -tiTCP:18999 -sTCP:LISTEN 2>/dev/null)'
++ lsof -a -p 97235 -d cwd -Fn
++ grep -q /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/four-gateway-r397/
++ kill 97235
++ echo 'httpd 97235 stopped'
+httpd 97235 stopped
+++ date +%H:%M:%S
++ echo '=== r397 run done 18:08:15'
+=== r397 run done 18:08:15

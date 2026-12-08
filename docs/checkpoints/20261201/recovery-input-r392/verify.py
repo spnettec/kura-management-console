@@ -1,4 +1,4 @@
-"""R392-R396, read-only: on the release set the staged recovery input path keeps both a root-staged and an Agent-staged
+"""R392-R397, read-only: on the release set the staged recovery input path keeps both a root-staged and an Agent-staged
 input byte for byte across Core remove -> cold boot -> purge -> cold boot -> reinstall (the purge path of parent 3 that
 had only pre-tag evidence), and it cannot be used on a fresh gateway with the released Core: the recovery-input service
 is conditioned on the spool its own program creates, so the first Agent request ends as UNKNOWN and leaves the socket
@@ -145,10 +145,40 @@ assert 'Snapshot operation refused: CONFLICT' in t and 'after: recovery-main soc
 for scene in ('verify-1-first-fix', 'verify-2-second-fix', 'verify-4-final', 'finding-r392'):
     t = log(scene, 'container-removed.log'); assert 'orbstack VMs identical' in t and 'parallels VMs identical' in t, scene
 assert 'removed container yofc-recovery-input-verify-r395-20261208' in log('verify-3-statedirectory-both', 'container-removed.log')   # its teardown ran while a transient test container existed; the VM list is compared by the next round
+# ---- R397: the four-gateway final verification with the candidate Core, the other five packages and the console as tagged
+fg = 'four-gateway-r397/evidence/'
+m = json.load(open(os.path.join(here, fg, 'run', 'gateway-manifest.json'), encoding='utf-8'))
+assert m['core'] == {'deb': m['core']['deb'], 'sha256': SHA['build-4-995be9ce'], 'revision': FINAL} and m['core']['deb'].endswith('kura_6.0.0+api2~git20261208093437.995be9c-1_arm64.deb')
+r391 = json.load(open(os.path.join(here, '..', 'four-gateway-r391', 'evidence', 'run5', 'gateway-manifest.json'), encoding='utf-8'))
+for k in ('agent', 'networking', 'gwt', 'deployment', 'wires', 'console'):
+    assert m[k] == r391[k], k
+steps = open(os.path.join(here, fg, 'run', 'steps.tsv'), encoding='utf-8').read()
+assert '\tFAIL\t' not in steps
+ok = re.findall(r'^\d\d:\d\d:\d\d\tOK\t(\S+)', steps, re.M)
+assert ok == ['wipe', 'ca', 'console'] + [x for g in range(1, 5) for x in ('install-yofc-gw-%d' % g, 'enroll-yofc-gw-%d' % g)] + ['verify'], ok
+for g in range(1, 5):
+    assert SHA['build-4-995be9ce'] in [l for l in steps.splitlines() if f'\tinstall-yofc-gw-{g}\t' in l][0]
+vt = open(os.path.join(here, fg, 'run', 'verify.txt'), encoding='utf-8').read()
+assert vt.count('online=True  kuraAvailable=True') == 4 and 'total=4 online=4 kura_available=4' in vt
+scan = json.load(open(os.path.join(here, fg, 'run', 'scan.json'), encoding='utf-8'))
+assert scan['errors'] == [] and len(scan['warnings']) == 40 and scan['warningKinds'] == {'update-rc.d: warning: start and stop actions are no longer supported; falling back to defaults': 16, 'dpkg-statoverride: warning: --update given but /var/log/chrony does not exist': 4}
+assert 'ALL STEPS PASSED' in open(os.path.join(here, fg, 'run', 'transcript.log'), encoding='utf-8').read().splitlines()
+res = open(os.path.join(here, fg, 'run', 'RESULT.md'), encoding='utf-8').read()
+for needle in ('12 步，12 步 OK，0 步失败', '4/4 台 online=True 且 kuraAvailable=True', '0 行命中错误类模式', '四个独立 CSR、证书、绑定回执和在线身份均已核对'):
+    assert needle in res, needle
+CSR = {1: 'fb531e08-fbe2-44d0-ab25-c2f49c721cbe', 2: 'e1705a51-59a0-400e-bbfa-91552466a7b4', 3: 'adb68539-fe62-479c-ac41-64ff1c550678', 4: '489c8607-ed19-4cc4-956d-c460353d73a6'}
+for g, csr in CSR.items():
+    d = os.path.join(here, fg, 'gateway-enrollment', 'yofc-gw-%d' % g)
+    assert 'gwt-admin-password' not in os.listdir(d) and f'\tenroll-yofc-gw-{g}\tKura CSR {csr} · Identity accepted locally' in steps, g
+    assert 'BEGIN CERTIFICATE REQUEST' in open(os.path.join(d, 'gateway.csr')).read()
+teardown = open(os.path.join(here, fg, 'scene', 'after-teardown'), encoding='utf-8').read()
+assert teardown.startswith('orbstack machines:\nyofc-publication-r21-20261201') and 'r397 containers: 0' in teardown and 'listeners on 18443/18444/18999: 0' in teardown
+assert open(os.path.join(here, fg, 'scene', 'r21-root-before')).read() == open(os.path.join(here, fg, 'scene', 'r21-root-after')).read()
+assert open(os.path.join(here, fg, 'scene', 'before-docker')).read() == open(os.path.join(here, fg, 'scene', 'after-docker')).read()
 for line in open(os.path.join(here, 'SHA256SUMS'), encoding='utf-8').read().splitlines():
     digest, rel = line.split('  ', 1)
     assert hashlib.sha256(open(os.path.join(here, rel), 'rb').read()).hexdigest() == digest, rel
-print('R392-R396: on the release set a root-staged and an Agent-staged recovery input survive Core remove, purge and '
+print('R392-R397: on the release set a root-staged and an Agent-staged recovery input survive Core remove, purge and '
       'reinstall byte for byte; the path was unusable on a fresh gateway (UNKNOWN, then the socket unit failed with '
-      'trigger-limit-hit) until kura 995be9ce0b, verified in 33 steps; kura-recovery-main stays as released; the Core '
+      'trigger-limit-hit) until kura 995be9ce0b, verified in 33 steps, and the candidate Core passes the four-gateway final verification; kura-recovery-main stays as released; the Core '
       'tag move is recorded in the manifest if it happened; 8/12')

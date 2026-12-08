@@ -1,0 +1,26 @@
+{
+  "inventory": {
+    "dockerContext": "orbstack",
+    "requested": {
+      "orb": [
+        "yofc-gw-1",
+        "yofc-gw-2",
+        "yofc-gw-3"
+      ],
+      "containers": [
+        "yofc-r397-console-1",
+        "yofc-r397-pg"
+      ],
+      "volumes": [
+        "yofc-r397_console-data"
+      ],
+      "networks": [
+        "yofc-r397_default"
+      ]
+    },
+    "orb": [],
+    "containers": [],
+    "volumes": [],
+    "networks": []
+  }
+}
