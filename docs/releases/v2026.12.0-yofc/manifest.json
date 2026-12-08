@@ -13,7 +13,14 @@
     "environment": "OrbStack Debian 13 ARM64 来宾 ×4（用户核定的可接受环境）+ docker compose 中心",
     "result": "12/12 步 OK；4/4 online + kuraAvailable；日志扫描 0 条错误类命中；四份安装回执、六组件摘要、中心镜像配对、四个独立 CSR/证书/绑定均核对",
     "earlierFourGatewayRun": "R294（Networking 9ef768b；R300 以 Networking 729c661 复验）",
-    "coldRead": "R293：已提交树 190 个检查点目录 SHA256SUMS 与 86 个 verify.py 全通过"
+    "coldRead": "R293：已提交树 190 个检查点目录 SHA256SUMS 与 86 个 verify.py 全通过",
+    "currentReleaseSet": {
+      "round": "R391",
+      "scene": ".management-restart-20261201/four-gateway-r391/root-run5",
+      "checkpoint": "docs/checkpoints/20261201/four-gateway-r391",
+      "result": "与标签完全相同的制品（三次标签移动之后）：12 步一次通过（transcript 末尾 ALL STEPS PASSED，无人工干预）；4/4 online + kuraAvailable；日志扫描 0 条错误类命中；四份安装回执、六组件摘要、中心镜像配对、四个独立 CSR/证书/绑定均核对",
+      "note": "R300 那一轮在 Core a04b2f5 / Networking 729c661 / Agent 017f799 上；本轮的四个网关绑定到了中心（Agent 23508ca + Networking 3b40be2 首次在绑定的路径上验证）"
+    }
   },
   "components": {
     "core": {

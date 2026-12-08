@@ -16,7 +16,7 @@
 | 完整当前源码六组件发行、包配对 | 标签 `v2026.12.0-yofc` 与 [manifest](../../releases/v2026.12.0-yofc/manifest.json)（[R300](release-tag-r300/README.md)；12-07 Core 移动一次，[R375](../20261116/OPEN-TASKS.md)；12-08 Core 与 Networking 再移动到 R379、R380 的提交，[R385](release-tag-move-r385/README.md)；同日 Networking 再移到 `3b40be2921`、Agent 移到 `23508cac83`，[R388](release-tag-move-r388/README.md)）；每次安装日志里的 `PACKAGE-PAYLOAD` / `PACKAGE-SET` / `PACKAGE-PAIR` 回执（[R300](release-tag-r300/README.md)、[R384](release-set-r384/evidence/install.log)） | 通过 |
 | 安装、升级、卸载 | 四网关首装与冷启（[R300](release-tag-r300/README.md)）；原位换版 [R302](../20261116/OPEN-TASKS.md)、[R354](component-upgrade-r354/README.md)、[R356](component-artemis-r356/README.md)、[R325](sibling-upgrade-r325/README.md)；Core 的 remove/purge/重装 [R360](core-purge-r360/README.md)、[R368](core-purge-interrupt-r368/README.md)；矩阵四个阶段（上两行） | 通过 |
 | 凭据连续性 | Core remove → 重装与 unpacked → 续配：加密钥与 HTTPS 证书不变、封存数据逐字节回填（[R361](core-restore-r361/README.md)、[R362](core-unpacked-r362/README.md)）；四网关四个独立 CSR/证书/绑定（[R300](release-tag-r300/README.md)） | 通过 |
-| 全平台门禁 | Debian 13 ARM64（OrbStack 来宾，四网关 4/4）；Ubuntu 26.04 ARM64（Parallels，Kura 独立安装、冷启、时钟 broker，不装 Agent） | **amd64 与物理硬件为外部延期**；Ubuntu 上没有带中心与 Agent 的完整四网关部署（按 R347 的建议以“Ubuntu 单机独立安装 + Debian 四网关”为跨平台回执，请你确认） |
+| 全平台门禁 | Debian 13 ARM64（OrbStack 来宾，四网关 4/4——[R300](release-tag-r300/README.md)，并在现在的发行集上重跑通过 [R391](four-gateway-r391/README.md)）；Ubuntu 26.04 ARM64（Parallels，Kura 独立安装、冷启、时钟 broker，不装 Agent） | **amd64 与物理硬件为外部延期**；Ubuntu 上没有带中心与 Agent 的完整四网关部署（按 R347 的建议以“Ubuntu 单机独立安装 + Debian 四网关”为跨平台回执，请你确认） |
 
 ## 需要你定（签收前）
 
