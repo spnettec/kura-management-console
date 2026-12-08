@@ -1,0 +1,46 @@
++ set -euo pipefail
++ umask 077
++ cd /Users/heyoulin/iot-kura-develop/git
++ b=.management-restart-20261201
++ r=.management-restart-20261201/recovery-main-core-verify-r400
++ d=(docker --context orbstack)
++ record protected-before bash .management-restart-20261201/nm-handback-publication-r229/control/protected.sh
++ .management-restart-20261201/recovery-main-core-verify-r400/control/record.sh protected-before bash .management-restart-20261201/nm-handback-publication-r229/control/protected.sh
++ df -k .
++ record create bash .management-restart-20261201/recovery-main-core-verify-r400/control/scene.sh create
++ .management-restart-20261201/recovery-main-core-verify-r400/control/record.sh create bash .management-restart-20261201/recovery-main-core-verify-r400/control/scene.sh create
+++ cat .management-restart-20261201/recovery-main-core-verify-r400/evidence/id
++ id=37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e
++ g=("${d[@]}" exec -i "$id")
++ record stage python3 .management-restart-20261201/recovery-main-core-verify-r400/control/stage.py
++ .management-restart-20261201/recovery-main-core-verify-r400/control/record.sh stage python3 .management-restart-20261201/recovery-main-core-verify-r400/control/stage.py
++ for f in vm-install.sh core.sh main.sh
++ docker --context orbstack cp .management-restart-20261201/recovery-main-core-verify-r400/control/vm-install.sh 37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e:/srv/yofc-r400c/vm-install.sh
++ for f in vm-install.sh core.sh main.sh
++ docker --context orbstack cp .management-restart-20261201/recovery-main-core-verify-r400/control/core.sh 37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e:/srv/yofc-r400c/core.sh
++ for f in vm-install.sh core.sh main.sh
++ docker --context orbstack cp .management-restart-20261201/recovery-main-core-verify-r400/control/main.sh 37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e:/srv/yofc-r400c/main.sh
++ record install docker --context orbstack exec -i 37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e bash -s
++ .management-restart-20261201/recovery-main-core-verify-r400/control/record.sh install docker --context orbstack exec -i 37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e bash -s
++ record identity-anchor docker --context orbstack exec -i 37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e bash -ec 'cd /srv/yofc-r400c; test ! -e root; stat -c "%d:%i" / > root; sha256sum /etc/machine-id > machine.sha256; cat root'
++ .management-restart-20261201/recovery-main-core-verify-r400/control/record.sh identity-anchor docker --context orbstack exec -i 37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e bash -ec 'cd /srv/yofc-r400c; test ! -e root; stat -c "%d:%i" / > root; sha256sum /etc/machine-id > machine.sha256; cat root'
++ docker --context orbstack exec -i 37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e stat -c %d /
++ C=("${d[@]}" exec "$id" bash /srv/yofc-r400c/core.sh)
++ wait_kura
+++ seq 1 120
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e systemctl is-active --quiet kura
++ break
++ sleep 3
++ record installed-main docker --context orbstack exec -i 37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e bash /srv/yofc-r400c/main.sh
++ .management-restart-20261201/recovery-main-core-verify-r400/control/record.sh installed-main docker --context orbstack exec -i 37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e bash /srv/yofc-r400c/main.sh
++ record baseline docker --context orbstack exec 37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e bash /srv/yofc-r400c/core.sh baseline
++ .management-restart-20261201/recovery-main-core-verify-r400/control/record.sh baseline docker --context orbstack exec 37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e bash /srv/yofc-r400c/core.sh baseline
++ record fresh-status docker --context orbstack exec 37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e bash /srv/yofc-r400c/core.sh fresh-status
++ .management-restart-20261201/recovery-main-core-verify-r400/control/record.sh fresh-status docker --context orbstack exec 37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e bash /srv/yofc-r400c/core.sh fresh-status
++ record recovery-main-fresh docker --context orbstack exec 37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e bash /srv/yofc-r400c/core.sh recovery-main-fresh
++ .management-restart-20261201/recovery-main-core-verify-r400/control/record.sh recovery-main-fresh docker --context orbstack exec 37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e bash /srv/yofc-r400c/core.sh recovery-main-fresh
++ record recovery-main-control docker --context orbstack exec 37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e bash /srv/yofc-r400c/core.sh recovery-main-control
++ .management-restart-20261201/recovery-main-core-verify-r400/control/record.sh recovery-main-control docker --context orbstack exec 37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e bash /srv/yofc-r400c/core.sh recovery-main-control
+raw request: rc=1;  Traceback (most recent call last):   File "<stdin>", line 10, in <module> ConnectionResetError: [Errno 104] Connection reset by peer 
+after the raw request: socket active result=success; service ActiveState=inactive Result=success ExecMainStatus=0 ExecMainStart=[Tue 2026-12-08 14:44:18 UTC] InvocationID=[8f291e2b81dc4f1c823b9d47c5681d4c] NRestarts=0; launch directory: absent

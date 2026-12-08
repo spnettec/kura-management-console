@@ -1,0 +1,23 @@
+   socket=active result=success service=inactive exit=226 started=[Tue 2026-12-08 14:38:49 UTC]
+recovery-main-status rc=1  refused: Snapshot operation refused: CONFLICT (rec-dc3bb219-c757-4021-9213-f1f7243929e7) 
+   socket=failed result=trigger-limit-hit service=failed exit=2 started=[Tue 2026-12-08 14:40:48 UTC]
+recovery-main-guarded-status rc=1  refused: Snapshot operation refused: CONFLICT (rec-dc3bb219-c757-4021-9213-f1f7243929e7) 
+   socket=failed result=trigger-limit-hit service=failed exit=2 started=[Tue 2026-12-08 14:40:48 UTC]
+recovery-main-guarded-release-status rc=1 Native agent setup refused: Snapshot operation refused: KURA_UNAVAILABLE 
+   socket=failed result=trigger-limit-hit service=failed exit=2 started=[Tue 2026-12-08 14:40:48 UTC]
+recovery-main-start rc=1 p refused: Snapshot operation refused: UNKNOWN (rec-dc3bb219-c757-4021-9213-f1f7243929e7) 
+   socket=failed result=trigger-limit-hit service=failed exit=2 started=[Tue 2026-12-08 14:40:48 UTC]
+recovery-main-stop rc=1 p refused: Snapshot operation refused: UNKNOWN (rec-dc3bb219-c757-4021-9213-f1f7243929e7) 
+   socket=failed result=trigger-limit-hit service=failed exit=2 started=[Tue 2026-12-08 14:40:48 UTC]
+recovery-main-guarded-start rc=1 p refused: Snapshot operation refused: UNKNOWN (rec-dc3bb219-c757-4021-9213-f1f7243929e7) 
+   socket=failed result=trigger-limit-hit service=failed exit=2 started=[Tue 2026-12-08 14:40:48 UTC]
+recovery-main-health rc=1 Native agent setup refused: Snapshot operation refused: KURA_UNAVAILABLE 
+   socket=failed result=trigger-limit-hit service=failed exit=2 started=[Tue 2026-12-08 14:40:48 UTC]
+recovery-main-guarded-health rc=1 Native agent setup refused: Snapshot operation refused: KURA_UNAVAILABLE 
+   socket=failed result=trigger-limit-hit service=failed exit=2 started=[Tue 2026-12-08 14:40:48 UTC]
+recovery-main-guarded-release rc=1 Native agent setup refused: Snapshot operation refused: KURA_UNAVAILABLE 
+   socket=failed result=trigger-limit-hit service=failed exit=2 started=[Tue 2026-12-08 14:40:48 UTC]
+after 17:
+   socket=failed result=trigger-limit-hit service=failed exit=2 started=[Tue 2026-12-08 14:40:48 UTC]
+ls: cannot access '/var/lib/kura-recovery-launch': No such file or directory
+kura active agent active

@@ -1,3 +1,16 @@
+## 2026-12-08 R400 `recovery-main` 的毛边修掉了：修在 Kura 的服务上（`1011f51307`，标签之后）；Agent 那条路在发行集上证伪后撤回；Core 标签是否跟着移、候选包的四网关终验（R401）待续
+
+- **毛边与修法**：全新安装的网关上 `kura-recovery-main.service` 以 `/var/lib/kura-recovery-launch` 存在为启动条件，而这个目录是“有一次受控恢复选择”的标志，只有管理员的 delegate-main 命令才会建——服务永远起不来，socket 上第一次请求就把 socket 单元打到 `failed (trigger-limit-hit)`，之后一律 `CONFLICT`。**修在 kura `1011f51307`**（已推分支，标签仍在 `995be9ce0b`）：服务不再以目录为条件；`ReadWritePaths=-…` 容忍路径缺失；`StartLimitIntervalSec=0`；处理器在目录不存在时答完已排队的请求就退出（这样的实例看到后来建的目录是只读的，下一个请求拉起的实例才看到可写目录）。目录不存在时不可能有授权，处理器对读、写、发布一律答 `FORBIDDEN`——与恢复输入那条同形（R392–R396）。目录仍绝不预先建（R395）。**Agent 没有改**：发行版 Agent 把 Kura 的 `FORBIDDEN` 原样透传。[R400](../20261201/recovery-main-r400/README.md)
+- **先走错的一步（如实记）**：上轮留下的设计是让 Agent 在目录不存在时自己答、不碰 socket。我先对照 Kura 的处理器把它合成的观察值改成了 `FORBIDDEN`，Linux 全量 861 通过、出包、上发行集验——全新安装上 9/9 `FORBIDDEN`、socket 健康，看着像通了；但“目录存在之后”那一格的断言拦住了它：**Agent 单元是 `TemporaryFileSystem=… /var/lib:ro` 加 `BindPaths=/var/lib/kura-management-agent-runtime`，Agent 进程的挂载命名空间里永远看不到那个目录**，它的检查对所有请求都答 `FORBIDDEN`，管理员授权之后的真实流程会到不了 Kura。撤回：kura-management-agent `b8c75da`（分支头的树与标签 `23508ca` 相同）。
+- **测试与出包**：`test_recovery_input.py` 14 项（替换“仍以目录为条件”那条，新增两条：目录不存在时 9 种请求都是 `FORBIDDEN` 且不建任何东西；实例答完排队的请求就返回）；distrib Python 全套在 Linux 容器里发行 Core 1311 项 → 1313 项，失败集合逐项相同。出包 `kura_6.0.0+api2~git20261208144228.1011f51-1_arm64.deb`（SHA-256 `1b0b91b5…`），与发行 Core 659 个文件清单相同、610 个逐字节相同，45 个 jar 只差构建时间戳，非 jar 的不同只有处理器、那个单元文件和两份随包摘要。**第一版包少写了 `-`**：实例启动即 `226/NAMESPACE`、socket 同样 `trigger-limit-hit`——如实留档；我在容器里就地改单元的复核作废（产品按包内清单校验单元文件）。
+- **发行集实证**（全新容器，六包里只换 Core，Agent 是发行版 `23508ca`——它没有自己的合成回答，每个 `FORBIDDEN` 都是 Kura 答的）：9 种请求（3 读、3 写、3 健康/发布）9/9 `FORBIDDEN`，每个请求拉起一个实例；连发 17 个后 socket `active/success`；非 Agent 的 root 直连也拿到 `FORBIDDEN`、socket 不再被打死；冷启后同样；目录存在之后实例常驻、同一个实例答下一个请求、`nsenter` 进它的挂载空间 `touch` 成功（看得到可写目录）；终态六包 installed、audit 空。17 个记录步骤 16 个退出 0，另一个是我要求“非 Agent 对端的连接有序结束”的断言（处理器对不是 Agent 的对端在读请求帧之前就拒绝并关闭，内核回 RST，发行版既有行为），改断言后重记为 `-2`。
+- **如实登记**：管理员授权之后的真实写路径（delegate-main → Agent 的 start/stop/guarded-start）本轮**没有重跑**，需要整套暂存与选择的场景；依据是目录存在时启动的实例代码路径与发行版逐行相同，探针证实它看得到可写目录。socket 单元的触发限额是它自己的——实例**启动失败**而连接还排着队时仍会 `trigger-limit-hit`，与发行版相同。
+- **候选 Core 的四网关终验（R401）还没跑成**：第一次尝试停在第 4 步——OrbStack 建第一台来宾时取镜像索引，`orbstack.in` 的 TLS 握手被本机代理重置（`198.18.x` fake-ip），`orbctl create` 挂了 10 分钟；我终止后脚本按“创建状态不明确”停下。来宾、compose 工程、数据卷、httpd 都已清掉，R21 不变。是网络不是制品；网络恢复后重跑。
+
+**需要你定**：Core 的标签是否移到 `1011f51307`（第四次移动）。不移，本版发行集仍带着这条毛边（运维说明第 10 节照旧）；移，等 R401 通过后按 R399 的做法移标签、换发行包、同步 manifest 与发行记录、运维说明改成“已修”。
+
+不改签收，完整 **8/12**。
+
 ## 2026-12-08 R399 Core 的标签移到 `995be9ce0b`；你的四项决定登记
 
 | 项 | 决定 | 落实 |

@@ -1,0 +1,49 @@
+Root 44:16365322
+kura-core installed 6.0.0+api2~git20261208143717.0feb0dc-1
+kura-deployment installed 2.0.0+api2~git20261203142658.a893fa5-1
+kura-management-agent installed 0.1.0~r335.23508ca-1
+kura-management-ui installed 3.0.0+api2~git20261203075433.e03c807-1
+kura-networking installed 3.0.0~git20261207212819.3b40be2-386
+kura-wires installed 3.0.0+api2~git20261202191014.36b6aff-1
+66c9efbaea8d73e9
+[Unit]
+Description=Core fixed recovery Main command authority
+Requires=kura-recovery-main.socket kura-recovery-main-reader.socket
+After=kura-recovery-main.socket kura-recovery-main-reader.socket
+PartOf=kura-recovery-main.socket
+ConditionPathExists=!/var/lib/kura-key-service/maintenance.json
+StartLimitIntervalSec=0
+[Service]
+Type=simple
+User=root
+Group=root
+SupplementaryGroups=kurad
+ExecStart=/usr/bin/python3 -I -B /opt/eclipse/kura/bin/kura_native_recovery_main.py
+Sockets=kura-recovery-main.socket
+UMask=0077
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ReadWritePaths=/var/lib/kura-recovery-launch
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictAddressFamilies=AF_UNIX
+RestrictRealtime=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+LimitCORE=0
+LimitMEMLOCK=0
+MemoryMax=256M
+TasksMax=32
+TimeoutStopSec=75
+socket active result=success; service ActiveState=inactive Result=success ExecMainStatus=0 ExecMainStart=[] InvocationID=[] NRestarts=0; launch directory: absentspool /var/lib/kura-recovery-input: absent
+recovery-input socket: active service: inactive
+paths under /var/lib and /etc/kura: /etc/kura/.recovery-setup.lock,/etc/kura/recovery-tls,/etc/kura/recovery-tls/server.key,/etc/kura/recovery-tls/server.crt

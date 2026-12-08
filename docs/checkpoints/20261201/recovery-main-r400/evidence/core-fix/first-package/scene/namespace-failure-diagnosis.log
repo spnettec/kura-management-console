@@ -1,0 +1,21 @@
+× kura-recovery-main.socket - Native Kura recovery Main command admission
+     Loaded: loaded (/usr/lib/systemd/system/kura-recovery-main.socket; static)
+     Active: failed (Result: trigger-limit-hit) since Tue 2026-12-08 14:38:49 UTC; 1min 17s ago
+   Duration: 13.892s
+ Invocation: 9f19876c465948cf875f58778bebe73a
+   Triggers: ● kura-recovery-main.service
+     Listen: /run/kura-recovery-main.sock (Stream)
+   Mem peak: 256K
+        CPU: 199us
+
+× kura-recovery-main.service - Core fixed recovery Main command authority
+     Loaded: loaded (/usr/lib/systemd/system/kura-recovery-main.service; static)
+     Active: failed (Result: exit-code) since Tue 2026-12-08 14:38:49 UTC; 1min 17s ago
+   Duration: 5ms
+ Invocation: b38c41d1aec442538c110e30b7010cd2
+TriggeredBy: × kura-recovery-main.socket
+    Process: 4215 ExecStart=/usr/bin/python3 -I -B /opt/eclipse/kura/bin/kura_native_recovery_main.py (code=exited, status=226/NAMESPACE)
+   Main PID: 4215 (code=exited, status=226/NAMESPACE)
+   Mem peak: 1.5M
+        CPU: 5ms
+Result=trigger-limit-hit ActiveState=failed SubState=failed

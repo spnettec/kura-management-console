@@ -1,0 +1,79 @@
++ set -euo pipefail
++ umask 077
++ cd /Users/heyoulin/iot-kura-develop/git
++ b=.management-restart-20261201
++ r=.management-restart-20261201/recovery-main-core-verify-r400
++ d=(docker --context orbstack)
+++ cat .management-restart-20261201/recovery-main-core-verify-r400/evidence/id
++ id=37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e
++ g=("${d[@]}" exec -i "$id")
++ docker --context orbstack cp .management-restart-20261201/recovery-main-core-verify-r400/control/core.sh 37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e:/srv/yofc-r400c/core.sh
++ docker --context orbstack cp .management-restart-20261201/recovery-main-core-verify-r400/control/raw-read.py 37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e:/srv/yofc-r400c/raw-read.py
++ docker --context orbstack cp /tmp/r400-raw.py 37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e:/srv/yofc-r400c/raw-read-first.py
++ C=("${d[@]}" exec "$id" bash /srv/yofc-r400c/core.sh)
++ record recovery-main-control-2 docker --context orbstack exec 37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e bash /srv/yofc-r400c/core.sh recovery-main-control
++ .management-restart-20261201/recovery-main-core-verify-r400/control/record.sh recovery-main-control-2 docker --context orbstack exec 37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e bash /srv/yofc-r400c/core.sh recovery-main-control
++ cold
++ docker --context orbstack exec -i 37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e systemctl poweroff --no-block
+++ seq 1 145
++ for attempt in '$(seq 1 145)'
+++ docker --context orbstack inspect -f '{{.State.Status}}' 37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e
++ test running = exited
++ sleep 1
++ for attempt in '$(seq 1 145)'
+++ docker --context orbstack inspect -f '{{.State.Status}}' 37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e
++ test running = exited
++ sleep 1
++ for attempt in '$(seq 1 145)'
+++ docker --context orbstack inspect -f '{{.State.Status}}' 37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e
++ test exited = exited
++ break
+++ docker --context orbstack inspect -f '{{.State.Status}} {{.State.ExitCode}}' 37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e
++ test 'exited 0' = 'exited 0'
++ docker --context orbstack start 37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e
+++ seq 1 120
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e systemctl is-active --quiet dbus
++ sleep 2
++ for attempt in '$(seq 1 120)'
++ docker --context orbstack exec -i 37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e systemctl is-active --quiet dbus
++ docker --context orbstack exec -i 37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e systemctl is-active --quiet kura-management-agent-v2
++ break
++ docker --context orbstack exec -i 37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e systemctl cat kura.service
+++ seq 1 90
++ for attempt in '$(seq 1 90)'
++ docker --context orbstack exec -i 37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e systemctl is-active --quiet kura
++ break
++ sleep 5
++ record cold-booted docker --context orbstack exec 37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e bash /srv/yofc-r400c/core.sh cold-booted
++ .management-restart-20261201/recovery-main-core-verify-r400/control/record.sh cold-booted docker --context orbstack exec 37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e bash /srv/yofc-r400c/core.sh cold-booted
++ record recovery-main-present docker --context orbstack exec 37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e bash /srv/yofc-r400c/core.sh recovery-main-present
++ .management-restart-20261201/recovery-main-core-verify-r400/control/record.sh recovery-main-present docker --context orbstack exec 37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e bash /srv/yofc-r400c/core.sh recovery-main-present
++ record final-state docker --context orbstack exec 37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e bash /srv/yofc-r400c/core.sh final-state
++ .management-restart-20261201/recovery-main-core-verify-r400/control/record.sh final-state docker --context orbstack exec 37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e bash /srv/yofc-r400c/core.sh final-state
++ mkdir -p .management-restart-20261201/recovery-main-core-verify-r400/evidence/guest
++ docker --context orbstack exec -i 37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e tar -cf - --exclude=./packages '--exclude=./*.deb' -C /srv/yofc-r400c .
++ tar -xf - -C .management-restart-20261201/recovery-main-core-verify-r400/evidence/guest
++ record park bash .management-restart-20261201/recovery-main-core-verify-r400/control/scene.sh park
++ .management-restart-20261201/recovery-main-core-verify-r400/control/record.sh park bash .management-restart-20261201/recovery-main-core-verify-r400/control/scene.sh park
++ record protected-after bash .management-restart-20261201/nm-handback-publication-r229/control/protected.sh
++ .management-restart-20261201/recovery-main-core-verify-r400/control/record.sh protected-after bash .management-restart-20261201/nm-handback-publication-r229/control/protected.sh
+++ docker --context orbstack inspect -f '{{.State.Status}} {{index .Config.Labels "org.yofc.kura.fixture"}} {{json .Mounts}}' 37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e
++ test 'exited r400-recovery-main-core []' = 'exited r400-recovery-main-core []'
++ docker --context orbstack rm 37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e
+37ac5d0b80bc3c04569b6f1fb2572685ea012faf02021e18157dd4e148f76a0e
++ echo 'removed container yofc-recovery-main-core-verify-r400-20261208 after the round; evidence archived'
++ orbctl list --running
++ diff .management-restart-20261201/recovery-main-core-verify-r400/evidence/before-orb -
++ echo 'orbstack VMs identical'
++ tee -a .management-restart-20261201/recovery-main-core-verify-r400/evidence/container-removed.log
+orbstack VMs identical
++ prlctl list -o uuid --no-header
++ diff .management-restart-20261201/recovery-main-core-verify-r400/evidence/before-parallels -
++ echo 'parallels VMs identical'
++ tee -a .management-restart-20261201/recovery-main-core-verify-r400/evidence/container-removed.log
+parallels VMs identical
++ df -k .
+++ date +%H:%M:%S
++ echo '=== r400 core continuation done 22:46:00'
+=== r400 core continuation done 22:46:00

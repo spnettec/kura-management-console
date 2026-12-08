@@ -1,0 +1,11 @@
+audit empty
+kura-core installed 6.0.0+api2~git20261208144228.1011f51-1
+kura-deployment installed 2.0.0+api2~git20261203142658.a893fa5-1
+kura-management-agent installed 0.1.0~r335.23508ca-1
+kura-management-ui installed 3.0.0+api2~git20261203075433.e03c807-1
+kura-networking installed 3.0.0~git20261207212819.3b40be2-386
+kura-wires installed 3.0.0+api2~git20261202191014.36b6aff-1
+active active active active active
+socket active result=success; service ActiveState=active Result=success ExecMainStatus=0 ExecMainStart=[Tue 2026-12-08 14:45:53 UTC] InvocationID=[637deab2ed444ac1a8f27b4f855b564d] NRestarts=0; launch directory: present root:root 700spool /var/lib/kura-recovery-input: present []
+recovery-input socket: active service: inactive
+paths under /var/lib and /etc/kura: /var/lib/kura-recovery-input,/var/lib/kura-recovery-launch,/etc/kura/.recovery-setup.lock,/etc/kura/recovery-tls,/etc/kura/recovery-tls/server.key,/etc/kura/recovery-tls/server.crt

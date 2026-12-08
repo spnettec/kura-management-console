@@ -1,0 +1,41 @@
++ set -uo pipefail
++ umask 077
++ cd /Users/heyoulin/iot-kura-develop/git
++ R=/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/four-gateway-r401
++ S=/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/four-gateway-r401/evidence/scene
++ P=yofc-r401
++ mkdir -p /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/four-gateway-r401/evidence/scene
++ docker --context orbstack ps -a --format '{{.ID}} {{.Names}} {{.Status}}'
++ orbctl list
++ prlctl list -o uuid --no-header
++ df -k /Users/heyoulin
++ orb -m yofc-publication-r21-20261201 -u root stat -c 'Root %d:%i' /
++ cd kura-management-console/docs/e2e-scripts-20261126
++ export GATEWAY_MANIFEST=/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/four-gateway-r401/gateway-manifest.json E2E_ROOT=/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/four-gateway-r401/root-run1 GATEWAY_4_KIND=orb GWT_LOCAL_PORT=18460 COMPOSE_PROJECT=yofc-r401 PG_CONTAINER=yofc-r401-pg PKG_IMAGE=yofc-agent-packager:acceptance-r24-20261201
++ GATEWAY_MANIFEST=/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/four-gateway-r401/gateway-manifest.json
++ E2E_ROOT=/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/four-gateway-r401/root-run1
++ GATEWAY_4_KIND=orb
++ GWT_LOCAL_PORT=18460
++ COMPOSE_PROJECT=yofc-r401
++ PG_CONTAINER=yofc-r401-pg
++ PKG_IMAGE=yofc-agent-packager:acceptance-r24-20261201
+++ date '+%Y-%m-%d %H:%M:%S'
++ echo '=== r401 start 2026-12-08 22:46:13'
++ bash ./00-run-all.sh
++ rc=1
+++ date +%H:%M:%S
++ echo '00-run-all rc=1 22:56:50'
++ orbctl list
++ docker --context orbstack ps -a --filter name=yofc-r401 --format '{{.Names}} {{.Status}}'
++ '[' 1 -eq 0 ']'
+++ lsof -tiTCP:18999 -sTCP:LISTEN
++ for pid in '$(lsof -tiTCP:18999 -sTCP:LISTEN 2>/dev/null)'
++ lsof -a -p 22622 -d cwd -Fn
++ grep -q /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/four-gateway-r401/
++ kill 22622
++ echo 'httpd 22622 stopped'
++ '[' 1 -ne 0 ']'
+++ date +%H:%M:%S
++ echo '=== r401 stopped at 00-run-all rc=1 22:56:50; scene kept for diagnosis'
+=== r401 stopped at 00-run-all rc=1 22:56:50; scene kept for diagnosis
++ exit 1

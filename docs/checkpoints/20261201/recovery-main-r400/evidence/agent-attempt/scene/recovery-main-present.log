@@ -1,0 +1,7 @@
+launch directory created by the product's own lifecycle helper
+root:root 700 /var/lib/kura-recovery-launch
+Agent guarded-main status read with the directory present: rc=1; out=[] err=[Native agent setup refused: Snapshot operation refused: FORBIDDEN (rec-6d1b8584-7078-43fe-b2a6-87e9e2c222df) ]
+after: socket active result=success; service ActiveState=inactive Result=success InvocationID=[] NRestarts=0; launch directory: present root:root 700
+journal of the service in the last minute:
+-- No entries --
+Kura's own answer for the un-granted id: FORBIDDEN - the same name the Agent gave before the directory existed

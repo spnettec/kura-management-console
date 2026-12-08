@@ -1,0 +1,12 @@
+before: socket active result=success; service ActiveState=inactive Result=success ExecMainStatus=0 ExecMainStart=[] InvocationID=[] NRestarts=0; launch directory: absent
+recovery-main-status: rc=1 out=[] err=[Native agent setup refused: Snapshot operation refused: FORBIDDEN (rec-3aec35f2-ddc6-4280-9605-fd6e86866275) ] instance started [Tue 2026-12-08 14:44:03 UTC]
+recovery-main-guarded-status: rc=1 out=[] err=[Native agent setup refused: Snapshot operation refused: FORBIDDEN (rec-3aec35f2-ddc6-4280-9605-fd6e86866275) ] instance started [Tue 2026-12-08 14:44:04 UTC]
+recovery-main-guarded-release-status: rc=1 out=[] err=[Native agent setup refused: Snapshot operation refused: FORBIDDEN ] instance started [Tue 2026-12-08 14:44:05 UTC]
+recovery-main-start: rc=1 out=[] err=[Native agent setup refused: Snapshot operation refused: FORBIDDEN (rec-3aec35f2-ddc6-4280-9605-fd6e86866275) ] instance started [Tue 2026-12-08 14:44:06 UTC]
+recovery-main-stop: rc=1 out=[] err=[Native agent setup refused: Snapshot operation refused: FORBIDDEN (rec-3aec35f2-ddc6-4280-9605-fd6e86866275) ] instance started [Tue 2026-12-08 14:44:06 UTC]
+recovery-main-guarded-start: rc=1 out=[] err=[Native agent setup refused: Snapshot operation refused: FORBIDDEN (rec-3aec35f2-ddc6-4280-9605-fd6e86866275) ] instance started [Tue 2026-12-08 14:44:07 UTC]
+recovery-main-health: rc=1 out=[] err=[Native agent setup refused: Snapshot operation refused: FORBIDDEN ] instance started [Tue 2026-12-08 14:44:08 UTC]
+recovery-main-guarded-health: rc=1 out=[] err=[Native agent setup refused: Snapshot operation refused: FORBIDDEN ] instance started [Tue 2026-12-08 14:44:09 UTC]
+recovery-main-guarded-release: rc=1 out=[] err=[Native agent setup refused: Snapshot operation refused: FORBIDDEN ] instance started [Tue 2026-12-08 14:44:09 UTC]
+Kura's named refusal FORBIDDEN on 9 of 9 requests (3 reads, 3 writes, 3 health/release); an instance started for each
+after 17 requests: socket active result=success; service ActiveState=inactive Result=success ExecMainStatus=0 ExecMainStart=[Tue 2026-12-08 14:44:16 UTC] InvocationID=[9f95074b014c41eca2a6e816cb2f2e12] NRestarts=0; launch directory: absent

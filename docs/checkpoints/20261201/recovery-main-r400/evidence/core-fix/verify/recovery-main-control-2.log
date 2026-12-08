@@ -1,0 +1,4 @@
+before: Result=success Id=kura-recovery-main.socket ActiveState=active  Result=success ExecMainStartTimestamp=Tue 2026-12-08 14:45:06 UTC ExecMainStatus=0 Id=kura-recovery-main.service ActiveState=inactive 
+peer uid 0 received 36 bytes; reply: {"error":"FORBIDDEN","schema":1} ; how the connection ended: ConnectionResetError(104, 'Connection reset by peer')
+after:  Result=success Id=kura-recovery-main.socket ActiveState=active  Result=success ExecMainStartTimestamp=Tue 2026-12-08 14:45:33 UTC ExecMainStatus=0 Id=kura-recovery-main.service ActiveState=inactive 
+after the raw request: socket active result=success; service ActiveState=inactive Result=success ExecMainStatus=0 ExecMainStart=[Tue 2026-12-08 14:45:33 UTC] InvocationID=[bf20337c5c9e4fbb92dd8396119ff9e9] NRestarts=0; launch directory: absent

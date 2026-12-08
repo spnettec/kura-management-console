@@ -1,0 +1,7 @@
+launch directory created by the product's own lifecycle helper
+root:root 700 /var/lib/kura-recovery-launch
+recovery-main-guarded-status: rc=1 out=[] err=[Native agent setup refused: Snapshot operation refused: FORBIDDEN (rec-3aec35f2-ddc6-4280-9605-fd6e86866275) ] instance started [Tue 2026-12-08 14:45:53 UTC]
+after: socket active result=success; service ActiveState=active Result=success ExecMainStatus=0 ExecMainStart=[Tue 2026-12-08 14:45:53 UTC] InvocationID=[637deab2ed444ac1a8f27b4f855b564d] NRestarts=0; launch directory: present root:root 700
+the instance that started with the directory present sees it writable
+recovery-main-guarded-release-status: rc=1 out=[] err=[Native agent setup refused: Snapshot operation refused: FORBIDDEN ] instance started [Tue 2026-12-08 14:45:53 UTC]
+directory after two requests: []

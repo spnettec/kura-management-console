@@ -1,0 +1,14 @@
+before: socket active result=success; service ActiveState=inactive Result=success InvocationID=[] NRestarts=0; launch directory: absent
+recovery-main-status: rc=1 out=[] err=[Native agent setup refused: Snapshot operation refused: FORBIDDEN (rec-6d1b8584-7078-43fe-b2a6-87e9e2c222df) ]
+recovery-main-guarded-status: rc=1 out=[] err=[Native agent setup refused: Snapshot operation refused: FORBIDDEN (rec-6d1b8584-7078-43fe-b2a6-87e9e2c222df) ]
+recovery-main-guarded-release-status: rc=1 out=[] err=[Native agent setup refused: Snapshot operation refused: FORBIDDEN ]
+recovery-main-start: rc=1 out=[] err=[Native agent setup refused: Snapshot operation refused: FORBIDDEN (rec-6d1b8584-7078-43fe-b2a6-87e9e2c222df) ]
+recovery-main-stop: rc=1 out=[] err=[Native agent setup refused: Snapshot operation refused: FORBIDDEN (rec-6d1b8584-7078-43fe-b2a6-87e9e2c222df) ]
+recovery-main-guarded-start: rc=1 out=[] err=[Native agent setup refused: Snapshot operation refused: FORBIDDEN (rec-6d1b8584-7078-43fe-b2a6-87e9e2c222df) ]
+recovery-main-health: rc=1 out=[] err=[Native agent setup refused: Snapshot operation refused: FORBIDDEN ]
+recovery-main-guarded-health: rc=1 out=[] err=[Native agent setup refused: Snapshot operation refused: FORBIDDEN ]
+recovery-main-guarded-release: rc=1 out=[] err=[Native agent setup refused: Snapshot operation refused: FORBIDDEN ]
+named refusal FORBIDDEN from 9 of 9 requests (3 reads, 3 writes, 3 health/release)
+after 17 requests: socket active result=success; service ActiveState=inactive Result=success InvocationID=[] NRestarts=0; launch directory: absent
+journal of the two units in the last 3 minutes:
+-- No entries --

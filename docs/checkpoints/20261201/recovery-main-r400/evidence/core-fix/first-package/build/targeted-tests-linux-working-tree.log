@@ -1,0 +1,38 @@
+test_an_ungranted_request_before_the_spool_exists_is_forbidden (test_recovery_input.RecoveryInputTest.test_an_ungranted_request_before_the_spool_exists_is_forbidden) ... ok
+test_delegation_must_match_every_field_and_the_granted_invocation (test_recovery_input.RecoveryInputTest.test_delegation_must_match_every_field_and_the_granted_invocation) ... ok
+test_failed_submission_leaves_attempt_and_never_admits_a_second_descriptor (test_recovery_input.RecoveryInputTest.test_failed_submission_leaves_attempt_and_never_admits_a_second_descriptor) ... ok
+test_receipt_ready_interruption_resumes_only_on_same_binding_without_revalidation (test_recovery_input.RecoveryInputTest.test_receipt_ready_interruption_resumes_only_on_same_binding_without_revalidation) ... ok
+test_stage_is_immutable_and_original_checks_stored_artifact (test_recovery_input.RecoveryInputTest.test_stage_is_immutable_and_original_checks_stored_artifact) ... ok
+test_writable_input_and_incomplete_reservation_cannot_publish (test_recovery_input.RecoveryInputTest.test_writable_input_and_incomplete_reservation_cannot_publish) ... ok
+test_wrong_digest_and_maintenance_never_publish (test_recovery_input.RecoveryInputTest.test_wrong_digest_and_maintenance_never_publish) ... ok
+test_recovery_input_service_owns_its_state_directory_and_is_not_gated_on_it (test_recovery_input.RecoveryInputUnitTest.test_recovery_input_service_owns_its_state_directory_and_is_not_gated_on_it) ... ok
+test_recovery_main_starts_before_its_selection_directory_exists (test_recovery_input.RecoveryInputUnitTest.test_recovery_main_starts_before_its_selection_directory_exists) ... FAIL
+test_the_program_the_service_runs_creates_the_spool (test_recovery_input.RecoveryInputUnitTest.test_the_program_the_service_runs_creates_the_spool) ... ok
+test_every_request_before_the_launch_directory_exists_is_forbidden_and_creates_nothing (test_recovery_input.RecoveryMainBeforeLaunchTest.test_every_request_before_the_launch_directory_exists_is_forbidden_and_creates_nothing) ... ok
+test_the_instance_before_the_directory_answers_what_is_queued_and_returns (test_recovery_input.RecoveryMainBeforeLaunchTest.test_the_instance_before_the_directory_answers_what_is_queued_and_returns) ... ok
+test_claim_requires_exact_lease_and_cannot_be_replaced (test_recovery_launch.LaunchProjectionTest.test_claim_requires_exact_lease_and_cannot_be_replaced) ... ok
+test_fixed_condition_issues_only_one_systemd_invocation (test_recovery_launch.LaunchProjectionTest.test_fixed_condition_issues_only_one_systemd_invocation) ... ok
+test_guarded_marker_keeps_original_selection_and_pins_new_plan (test_recovery_launch.LaunchProjectionTest.test_guarded_marker_keeps_original_selection_and_pins_new_plan) ... ok
+test_guarded_release_receipt_requires_confirmation_after_commit (test_recovery_launch.LaunchProjectionTest.test_guarded_release_receipt_requires_confirmation_after_commit) ... ok
+test_guarded_snapshot_must_be_latest_exact_and_regular (test_recovery_launch.LaunchProjectionTest.test_guarded_snapshot_must_be_latest_exact_and_regular) ... ok
+test_guarded_status_preserves_uncertain_publication_on_original_number (test_recovery_launch.LaunchProjectionTest.test_guarded_status_preserves_uncertain_publication_on_original_number) ... ok
+test_lost_start_reply_keeps_original_intent_and_never_dispatches_again (test_recovery_launch.LaunchProjectionTest.test_lost_start_reply_keeps_original_intent_and_never_dispatches_again) ... ok
+test_projection_binds_snapshot_request_and_root (test_recovery_launch.LaunchProjectionTest.test_projection_binds_snapshot_request_and_root) ... ok
+test_request_replacement_and_non_private_result_directory_refused (test_recovery_launch.LaunchProjectionTest.test_request_replacement_and_non_private_result_directory_refused) ... ok
+test_snapshot_publication_convert_runs_exact_subcommand_and_refuses_every_failure (test_recovery_launch.LaunchProjectionTest.test_snapshot_publication_convert_runs_exact_subcommand_and_refuses_every_failure) ... ok
+test_snapshot_publication_fingerprints_the_converted_publish_and_refuses_the_source_digest (test_recovery_launch.LaunchProjectionTest.test_snapshot_publication_fingerprints_the_converted_publish_and_refuses_the_source_digest) ... ok
+test_snapshot_publication_observes_original_inode_at_either_name (test_recovery_launch.LaunchProjectionTest.test_snapshot_publication_observes_original_inode_at_either_name) ... ok
+
+======================================================================
+FAIL: test_recovery_main_starts_before_its_selection_directory_exists (test_recovery_input.RecoveryInputUnitTest.test_recovery_main_starts_before_its_selection_directory_exists)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/src/test/test_recovery_input.py", line 199, in test_recovery_main_starts_before_its_selection_directory_exists
+    self.assertNotIn('StateDirectory=', unit)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'StateDirectory=' unexpectedly found in "# SPDX-License-Identifier: EPL-2.0\n[Unit]\nDescription=Core fixed recovery Main command authority\nRequires=kura-recovery-main.socket kura-recovery-main-reader.socket\nAfter=kura-recovery-main.socket kura-recovery-main-reader.socket\nPartOf=kura-recovery-main.socket\nConditionPathExists=!/var/lib/kura-key-service/maintenance.json\n# /var/lib/kura-recovery-launch is the flag of a controlled recovery selection: kura.service's pre-start refuses a\n# normal start once it exists without a valid selection, so only an administrator's delegate-main command creates\n# it, never this unit (no StateDirectory=). The service is not conditioned on it either: conditioned, it could\n# never start on a fresh installation and the first request left the socket unit failed (trigger-limit-hit).\n# Without the directory every request is un-granted (FORBIDDEN) and the instance exits after what is queued;\n# each such request starts an instance, so there is no start limit.\nStartLimitIntervalSec=0\n\n[Service]\nType=simple\nUser=root\nGroup=root\nSupplementaryGroups=kurad\nExecStart=/usr/bin/python3 -I -B /opt/eclipse/kura/bin/kura_native_recovery_main.py\nSockets=kura-recovery-main.socket\nUMask=0077\nNoNewPrivileges=yes\nCapabilityBoundingSet=\nAmbientCapabilities=\nProtectSystem=strict\nReadWritePaths=/var/lib/kura-recovery-launch\nProtectHome=yes\nPrivateTmp=yes\nPrivateDevices=yes\nProtectKernelTunables=yes\nProtectKernelModules=yes\nProtectControlGroups=yes\nProtectClock=yes\nProtectHostname=yes\nRestrictNamespaces=yes\nRestrictAddressFamilies=AF_UNIX\nRestrictRealtime=yes\nLockPersonality=yes\nSystemCallArchitectures=native\nLimitCORE=0\nLimitMEMLOCK=0\nMemoryMax=256M\nTasksMax=32\nTimeoutStopSec=75\n"
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.195s
+
+FAILED (failures=1)

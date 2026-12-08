@@ -1,0 +1,6 @@
+before: Result=success Id=kura-recovery-main.socket ActiveState=active  Result=success ExecMainStartTimestamp=Tue 2026-12-08 14:44:18 UTC ExecMainStatus=0 Id=kura-recovery-main.service ActiveState=inactive 
+peer uid 0 received 36 bytes; reply: {"error":"FORBIDDEN","schema":1} ; how the connection ended: ConnectionResetError(104, 'Connection reset by peer')
+after:  Result=success Id=kura-recovery-main.socket ActiveState=active  Result=success ExecMainStartTimestamp=Tue 2026-12-08 14:45:06 UTC ExecMainStatus=0 Id=kura-recovery-main.service ActiveState=inactive 
+
+--- as the agent user:
+python3: can't open file '/srv/yofc-r400c/raw-read.py': [Errno 13] Permission denied

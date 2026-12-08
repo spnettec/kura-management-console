@@ -1,0 +1,55 @@
+=== r401 start 2026-12-08 22:46:13
+sha256:1263304717f839d1c402990bc950ca9774fa90820117e81c587b1c3456ca1c1e
+
+[1;32m==> YOFC Kura E2E 部署开始   2026-12-08 22:46:14[0m
+    E2E_ROOT = /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/four-gateway-r401/root-run1
+
+[1;32m==> 01 核对部署目标和资源归属[0m
+    [OK] wipe  目标资源未占用，Parallels 关机基线已核验
+
+[1;32m==> 02 生成证书体系[0m
+subject=CN=yofc-e2e-console
+X509v3 Subject Alternative Name: 
+    DNS:localhost, DNS:host.orb.internal, IP Address:127.0.0.1, IP Address:198.18.0.1, IP Address:10.211.55.2
+    subject=CN=yofc-e2e-client-ca notAfter=Dec  5 14:46:14 2036 GMT 
+    subject=CN=yofc-e2e-server-issuer notAfter=Dec  5 14:46:14 2036 GMT 
+    subject=CN=yofc-e2e-console notAfter=Dec  5 14:46:14 2036 GMT 
+    [OK] ca  证书体系已生成
+
+[1;32m==> 03 部署管理中心[0m
+ Network yofc-r401_default Creating 
+ Network yofc-r401_default Creating 
+ Volume yofc-r401_console-data Creating 
+ Volume yofc-r401_console-data Creating 
+ Volume yofc-r401_console-data Created 
+ Volume yofc-r401_console-data Created 
+ Network yofc-r401_default Created 
+ Network yofc-r401_default Created 
+ Container yofc-r401-console-1 Creating 
+ Container yofc-r401-console-1 Created 
+ Container yofc-r401-console-1 Starting 
+ Container yofc-r401-console-1 Started 
+sha256:1263304717f839d1c402990bc950ca9774fa90820117e81c587b1c3456ca1c1e
+    console healthy, postgres ready
+    screenshot /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/four-gateway-r401/root-run1/screenshots/01-console-setup-wizard.png
+    installation aab76113-5728-48d8-9fe3-54a983ddf002
+pair ok, installation aab76113-5728-48d8-9fe3-54a983ddf002
+operations submitted c5b3b0cf-4093-4e5f-a1b6-4e9ba225d5fc PENDING
+setup outcome SETUP-ROUTES-RETIRED
+    screenshot /Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/four-gateway-r401/root-run1/screenshots/02-console-login.png
+login ok: admin at https://localhost:18443 mustChangePassword=False
+    [OK] console  初始化完成，管理员可登录 consoleImage=sha256:1263304717f839d1c402990bc950ca9774fa90820117e81c587b1c3456ca1c1e
+
+[1;32m==> 04 网关 yofc-gw-1：准备虚拟机[0m
+./04-gateway-install.sh: line 31: 22634 Terminated: 15          orbctl create --arch arm64 --memory 2G --cpus 2 debian:trixie "$gw" > /dev/null 2> "$LOG_DIR/create-$gw.attempt$attempt.log"
+[1;31mERROR: yofc-gw-1 创建状态不明确，请保留现场[0m
+
+
+[1;32m==> 结果[0m
+22:46:14  OK  wipe     目标资源未占用，Parallels 关机基线已核验
+22:46:14  OK  ca       证书体系已生成
+22:46:29  OK  console  初始化完成，管理员可登录 consoleImage=sha256:1263304717f839d1c402990bc950ca9774fa90820117e81c587b1c3456ca1c1e
+FAILED at: 04-gateway-install yofc-gw-1
+00-run-all rc=1 22:56:50
+httpd 22622 stopped
+./e2e-common.sh: line 79: 22622 Terminated: 15          nohup python3 -m http.server "$HTTP_PORT" --bind 0.0.0.0 > "$LOG_DIR/httpd.log" 2>&1
