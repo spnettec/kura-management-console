@@ -1,3 +1,22 @@
+## 2026-12-08 R402 R389 第一批开工：桥这一侧（1–9 项）做完并推到分支；Agent 与中心一侧、联验待续
+
+- **做了什么（kura-networking `822efe0`、`99bc20c`，分支头；标签仍在 `3b40be2`）**：桥 `org.eclipse.kura.management.bridge` 新增 12 个只读方法，背后就是上游 REST 资源调的那几个服务，回的是桥自己的有界投影（REST 没动）：
+
+| 清单项 | 桥方法（UDS） | 上游 REST | 调的是 |
+| --- | --- | --- | --- |
+| 1 | `kura.configuration.factoryPids` | `GET configuration/v2/configurableComponents/pidsWithFactory` | `ConfigurationService.getComponentConfigurations()`，取 `service.factoryPid` |
+| 2 | `kura.factory.list`、`kura.factory.definition` | `GET factoryComponents`、`POST factoryComponents/ocd/byFactoryPid` | `ConfigurationService.getFactoryComponentPids()`、`OCDService.getFactoryComponentOCDs()` → `ConfigurationView` |
+| 3 | `kura.configuration.default` | `POST configurableComponents/configurations/byPid/_default` | `ConfigurationService.getDefaultComponentConfiguration(pid)` → `ConfigurationView` |
+| 4 | `kura.snapshot.get` | `POST snapshots/byId` | `ConfigurationService.getSnapshots()/getSnapshot(id)` → 逐组件 `ConfigurationView` |
+| 5–8 | `kura.inventory.bundles / deploymentPackages / systemPackages / summary` | `GET inventory/v1/...` | `InventoryHandlerV1.doGet(null, 同一份请求)`——回的就是 Core 处理器自己的 JSON，只做大小检查（512 KiB） |
+| 9 | `kura.system.kuraProperties / frameworkProperties / extendedProperties` | `SystemRestService` 的三组 GET | `SystemService`，字段与 REST 的数据形状一致 |
+
+- **边界**：缺可选服务答 `UNSUPPORTED`；多余/非法参数答 `INVALID_ARGUMENT`；不写任何东西；组件视图沿用 `ConfigurationView`（不带出密码值、不能投影就按名目拒绝）；快照整体 768 KiB 上限。**注册回退**：新桥遇到白名单里没有这些方法的旧 Agent，注册会被整份拒绝——现在被拒后去掉目录方法重注册一次，所以 Agent 与桥谁先装都行。
+- **测试**：`CatalogReadsTest` 6 项（服务用 mock；Core 的 inventory 处理器不能被插桩，用子类替身）、注册回退 1 项；bundle 172 项全过（`python` 场景 `.management-restart-20261201/catalog-r402/`，与 R386 相同的 Maven 缓存链）。
+- **还没做**：① 协议——`control.proto` 的 `Operation` 加一个只读操作（建议一个 `KuraCatalogRead{method, params}`，method 限定在这 12 个名字里，避免 12 个操作各自一套校验）与 `Command.valid()`；② Agent——`KURA_METHODS` 加这 12 个、转发、能力宣告；③ 中心——任务、严格结果校验、中英文表格；④ 协议包发布（r10）、Agent deb、中心镜像、带中心的联验（OrbStack 网络恢复后才能建来宾）。清单第 10（防篡改）、11（密钥库）没动：前者要按 pid 跟踪多个服务，后者的 DTO 在 Core 内部包里，放第二批之前单独做。
+
+不改签收，完整 **8/12**。
+
 ## 2026-12-08 R400 `recovery-main` 的毛边修掉了：修在 Kura 的服务上（`1011f51307`，标签之后）；Agent 那条路在发行集上证伪后撤回；Core 标签是否跟着移、候选包的四网关终验（R401）待续
 
 - **毛边与修法**：全新安装的网关上 `kura-recovery-main.service` 以 `/var/lib/kura-recovery-launch` 存在为启动条件，而这个目录是“有一次受控恢复选择”的标志，只有管理员的 delegate-main 命令才会建——服务永远起不来，socket 上第一次请求就把 socket 单元打到 `failed (trigger-limit-hit)`，之后一律 `CONFLICT`。**修在 kura `1011f51307`**（已推分支，标签仍在 `995be9ce0b`）：服务不再以目录为条件；`ReadWritePaths=-…` 容忍路径缺失；`StartLimitIntervalSec=0`；处理器在目录不存在时答完已排队的请求就退出（这样的实例看到后来建的目录是只读的，下一个请求拉起的实例才看到可写目录）。目录不存在时不可能有授权，处理器对读、写、发布一律答 `FORBIDDEN`——与恢复输入那条同形（R392–R396）。目录仍绝不预先建（R395）。**Agent 没有改**：发行版 Agent 把 Kura 的 `FORBIDDEN` 原样透传。[R400](../20261201/recovery-main-r400/README.md)
