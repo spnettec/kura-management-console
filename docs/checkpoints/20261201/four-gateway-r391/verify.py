@@ -23,7 +23,13 @@ IMAGE = 'sha256:1263304717f839d1c402990bc950ca9774fa90820117e81c587b1c3456ca1c1e
 m = json.load(open(os.path.join(ev, 'run5', 'gateway-manifest.json'), encoding='utf-8'))
 release = json.load(open(os.path.join(ws, 'kura-management-console/docs/releases/v2026.12.0-yofc/manifest.json'), encoding='utf-8'))['components']
 for k in SHA:
-    assert m[k]['sha256'] == SHA[k] == release[k]['deb']['sha256'] and m[k]['revision'] == REV[k] == release[k]['revision'], k
+    assert m[k]['sha256'] == SHA[k] and m[k]['revision'] == REV[k], k
+    if k == 'core' and release[k]['revision'] != REV[k]:
+        # R399 moved the Core tag on (to 995be9ce0b): this set's Core is on record as that amendment's `previous`
+        later = [a for a in json.load(open(os.path.join(ws, 'kura-management-console/docs/releases/v2026.12.0-yofc/manifest.json'), encoding='utf-8'))['amendments'] if a.get('repository') == 'kura' and a['previous']['revision'] == REV[k]]
+        assert len(later) == 1 and later[0]['previous']['deb']['sha256'] == SHA[k], later
+    else:
+        assert release[k]['deb']['sha256'] == SHA[k] and release[k]['revision'] == REV[k], k
 assert m['console'] == {'image': IMAGE, 'revision': CONSOLE_REV} and release['console']['image']['id'] == IMAGE and release['console']['revision'] == CONSOLE_REV
 steps = log('run5/steps.tsv')
 assert '\tFAIL\t' not in steps

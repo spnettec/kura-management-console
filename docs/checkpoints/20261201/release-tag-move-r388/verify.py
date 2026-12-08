@@ -65,12 +65,14 @@ assert (agent['tagObject'], agent['revision'], agent['repositoryHeadAtTagging'])
 assert (agent['deb']['file'], agent['deb']['sha256'], agent['deb']['arch']) == ('kura-management-agent_0.1.0~r335.23508ca-1_arm64.deb', '8018aa2e215f9f3efdbacdb06e9f155fb18959d6e3cd7f8406d921a392cbf3e3', 'arm64')
 assert agent['deb']['artifactSource'].endswith('eth-adoption-r335/artifacts-r335/agent-deb/kura-management-agent_0.1.0~r335.23508ca-1_arm64.deb')
 assert 'kura-management-agent' not in m['postReleaseCommitsNotInTag'] and m['postReleaseCommitsNotInTag']['kura-management-console']['commitsAhead'] == 228
-last = {a['repository']: a for a in m['amendments'][-2:]}
+mine = [a for a in m['amendments'] if a.get('kind') == 'tag-moved' and a['date'] == '2026-12-08' and a['previous']['tagObject'] in ('9744f7f0710ffb2952cf7a2d57ce3d01ba1c19ed', '0b8930cbcc3b62a735dbab358d4c55a38c51a77f')]
+assert len(mine) == 2
+last = {a['repository']: a for a in mine}          # R399 appended a sixth amendment (the Core); this checkpoint's two are found by their previous tag objects
 assert last['kura-networking']['previous']['tagObject'] == '9744f7f0710ffb2952cf7a2d57ce3d01ba1c19ed' and last['kura-networking']['previous']['deb']['file'] == 'networking-r380.deb'
 assert last['kura-management-agent']['previous']['tagObject'] == '0b8930cbcc3b62a735dbab358d4c55a38c51a77f' and last['kura-management-agent']['previous']['deb']['file'] == 'kura-management-agent_0.1.0~r289.017f799-1_arm64.deb'
-assert all(a['kind'] == 'tag-moved' and a['date'] == '2026-12-08' for a in last.values()) and len(m['amendments']) == 5
-assert m['notes'][-1].startswith('2026-12-08（第二次）') and m['lastAmended'] == '2026-12-08'
-assert m['components']['core']['revision'] == '1a23894fa9157b809fbe60a3d2e139d47ef68e6d'
+assert all(a['kind'] == 'tag-moved' and a['date'] == '2026-12-08' for a in last.values()) and len(m['amendments']) >= 5
+assert any(n.startswith('2026-12-08（第二次）') for n in m['notes']) and m['lastAmended'] == '2026-12-08'
+assert m['components']['core']['revision'] == '1a23894fa9157b809fbe60a3d2e139d47ef68e6d' or any(a.get('repository') == 'kura' and a['previous']['revision'] == '1a23894fa9157b809fbe60a3d2e139d47ef68e6d' for a in m['amendments'])   # R399 moved the Core tag on
 for line in open(os.path.join(here, 'SHA256SUMS'), encoding='utf-8').read().splitlines():
     digest, rel = line.split('  ', 1)
     assert hashlib.sha256(open(os.path.join(here, rel), 'rb').read()).hexdigest() == digest, rel

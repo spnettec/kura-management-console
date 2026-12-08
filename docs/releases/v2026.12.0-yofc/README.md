@@ -6,7 +6,7 @@
 
 | 仓库 | 远端 | 标签指向 | 发行包 / 镜像 | SHA-256 |
 | --- | --- | --- | --- | --- |
-| kura（Core） | `heyoulin` | `1a23894fa9`（2026-12-08 再移动，原 `9b62139d88`、最初 `a04b2f533a`，见下两节） | `kura_6.0.0+api2~git20261207121054.1a23894-1_arm64.deb` | `fcf4e2fc96c678d4d614e87bd3e4f63e06d2bd450ce34a0df1aac02bf0417535` |
+| kura（Core） | `heyoulin` | `995be9ce0b`（2026-12-08 第三次移动：`a04b2f533a` → `9b62139d88` → `1a23894fa9` → `995be9ce0b`，见下三节） | `kura_6.0.0+api2~git20261208093437.995be9c-1_arm64.deb` | `7e45cb73af34c860af1dd7f339ebe6b5eac6dc9f9458681d5f4729c6ab66a2e9` |
 | kura-networking | `heyoulin` | `3b40be2921`（2026-12-08 两次移动：`729c66146d` → `5f8d68f861` → `3b40be2921`） | `networking-r386.deb`（all） | `6a984efe62d61ba7ce6c37a19f0aefca62016dbbde360a55026e3baef3a95a68` |
 | kura-management-agent | `heyoulin` | `23508cac83`（2026-12-08 移动，原 `017f79922f`） | `kura-management-agent_0.1.0~r335.23508ca-1_arm64.deb` | `8018aa2e215f9f3efdbacdb06e9f155fb18959d6e3cd7f8406d921a392cbf3e3` |
 | kura-management-ui（GWT） | `heyoulin` | `e03c807426` | `kura-management-ui_3.0.0+api2~git20261203075433.e03c807-1_all.deb` | `6ee7203d6325328878b66aca2c2f064b127d4467dc7f54e381695062a2b54176` |
@@ -14,7 +14,7 @@
 | kura-wires | `heyoulin` | `36b6aff110` | `kura-wires_3.0.0+api2~git20261202191014.36b6aff-1_all.deb` | `55bf27ddc9e02ab323266b13783078ec10b0ff8d5093f7e8216ee232e8c6b706` |
 | kura-management-console | `origin` | `fd1f9063b5` | 中心镜像 `sha256:1263304717f839d1c402990bc950ca9774fa90820117e81c587b1c3456ca1c1e` | 见镜像 ID |
 
-Core、Networking、Agent 的标签自 2026-12-08 起都在各自仓库的 HEAD 上；不在 HEAD 的只有 console，为有意：
+Core、Networking、Agent 的标签自 2026-12-08 起都在各自仓库的 HEAD 上（Core 最后一次移动见下面“第三次”一节）；不在 HEAD 的只有 console，为有意：
 
 - **console** 打在与运行镜像配对的 `fd1f9063b5`。其后 110 个提交只改 `docs/` 与 `packaging/`（宿主侧安装器，不在 `docker/Dockerfile` 的 COPY 内），镜像构建输入（`frontend/react`、`crates`、`migrations`、`Cargo.*`、`docs/openapi-v1.json`、`docker/`）0 文件变化；2026-12-07 另有一个提交在 `crates/console/tests/` 新增一条 `#[ignore]` 的契约测试（不参与镜像二进制的构建，[R378](../../checkpoints/20261201/protocol-mismatch-r378/README.md)）（[核对](../../checkpoints/20261201/release-tag-r300/evidence/console-image-inputs-check.txt)）。
 
@@ -53,9 +53,18 @@ R300 的四网关终验是在 Core `a04b2f5`、Networking `729c661`、Agent `017
 
 如实登记：前面四次尝试都停在驱动脚本上——run1 的 httpd 没退、占着下一轮的端口；05 步在 Main 的 HTTPS 端口刚开、web 控制台还没登记的那几秒里导航一次，拿到 404 就在错误页上等满 180 秒（旁观的浏览器读到了 `/admin/auth` +5 秒是 404、+11 秒起是 200）。修法在 `05-gateway-enroll.sh`：启动浏览器之前等到 `/admin/auth` 返回 200（console `1a810984`）。这个竞态 R300 那一轮就存在（gw-1 的登记当时花了 3 分 24 秒），只是没撞上。四台来宾与中心容器、数据卷跑完后已删除。
 
+## 2026-12-08 更正（第三次）：Core 的标签移到 `995be9ce0b`
+
+用户 2026-12-08 决定（“需要移”）。给 #3 那条“暂存恢复输入跨 purge”的路径补证时发现：**全新安装的网关上这条路走不通**——`kura-recovery-input.service` 以自己才创建的目录为启动条件，Agent 第一次读或暂存恢复输入得到 `UNKNOWN`，一次请求后 socket 单元就 `failed (trigger-limit-hit)`。修复四个提交：服务不再以目录为条件、由 systemd 在启动前建好状态目录（`StateDirectory=`），目录不存在时未授权的读写答 `FORBIDDEN`；`kura-recovery-main.service` 按发行原样（它的目录是受控恢复选择的标志，预先建出来 Kura 起不来）。[R392–R396](../../checkpoints/20261201/recovery-input-r392/README.md)
+
+- **kura**：`v2026.12.0-yofc` 从 `1a23894fa9` 移到 `995be9ce0b`，新标签对象 `2cfce5079f02732e0195e34b49c44bcdaa7e8aa4`，只推送到 fork。发行包换成 `kura_6.0.0+api2~git20261208093437.995be9c-1_arm64.deb`（SHA-256 `7e45cb73…`）。与 `1a23894` 的包逐文件对照：659 个文件清单相同、610 个逐字节相同；45 个 jar 只差构建时间戳；非 jar 的不同只有 `bin/kura_native_recovery_input.py`、`install/kura-recovery-input.service` 和两份随包摘要。[对照](../../checkpoints/20261201/recovery-input-r392/build-4-995be9ce/evidence/core-deb-compare.txt) · [标签](../../checkpoints/20261201/release-tag-move-r399/README.md)
+- **这组制品上的实证**：R396（恢复输入路径 33 步全过）与 **[R397](../../checkpoints/20261201/recovery-input-r392/four-gateway-r397/README.md)：四网关终验 12 步一次过、`ALL STEPS PASSED`、4/4 在线且 Kura 可用**——这就是现在标签所指的那组制品的终验。
+- 如实登记：这条路径在产品里没有操作员入口（Agent 的暂存要管理员先用 root 命令授权并带验证绑定摘要，管理员的 `stage` 也要它），`kura-recovery-main` 的同形毛边按发行原样保留——见运维说明第 10 节。
+
 ## 验收
 
-- **R391**（2026-12-08，**现标签的全部六个包与中心镜像**）：四网关终验 12 步一次通过，4/4 在线且 Kura 可用，见上面“四网关终验”一节。
+- **R397**（2026-12-08，**现标签的全部六个包与中心镜像**，Core `995be9ce0b`）：四网关终验 12 步一次通过，4/4 在线且 Kura 可用，见上面“第三次”一节。
+- **R391**（2026-12-08，上一组：Core `1a23894`）：四网关终验同样 12 步一次通过，见“四网关终验”一节。
 - **R386、R387**（2026-12-08，现标签的 Core、Networking 与 Agent）：发行集六包全新首装、冷启读数 PASS；恢复被拒的启动放行并记录；清掉 Networking 后的两次冷启 Agent 照常；见上节。
 - **R384**（2026-12-08，Core `1a23894` 与当时的 Networking `5f8d68f`）：发行集六包全新首装、冷启，读数 PASS，防火墙发布；见上节。
 - **R300**（`.management-restart-20261201/four-gateway-r300/root-run2`）：`00-run-all.sh` 12 步 12 OK；4/4 网关 `online=True` 且 `kuraAvailable=True`；日志扫描 0 条错误类命中；四份安装回执与六组件摘要、中心镜像与源码配对、四个独立 CSR/证书/绑定回执逐项核对。环境为 OrbStack Debian 13 ARM64 来宾 ×4（用户核定可接受；宿主路由覆盖 OrbStack 网段，GWT 登记经 `ssh <gw>@orb -L` 转发）。

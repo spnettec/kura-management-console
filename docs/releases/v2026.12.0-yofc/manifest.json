@@ -15,11 +15,11 @@
     "earlierFourGatewayRun": "R294（Networking 9ef768b；R300 以 Networking 729c661 复验）",
     "coldRead": "R293：已提交树 190 个检查点目录 SHA256SUMS 与 86 个 verify.py 全通过",
     "currentReleaseSet": {
-      "round": "R391",
-      "scene": ".management-restart-20261201/four-gateway-r391/root-run5",
-      "checkpoint": "docs/checkpoints/20261201/four-gateway-r391",
-      "result": "与标签完全相同的制品（三次标签移动之后）：12 步一次通过（transcript 末尾 ALL STEPS PASSED，无人工干预）；4/4 online + kuraAvailable；日志扫描 0 条错误类命中；四份安装回执、六组件摘要、中心镜像配对、四个独立 CSR/证书/绑定均核对",
-      "note": "R300 那一轮在 Core a04b2f5 / Networking 729c661 / Agent 017f799 上；本轮的四个网关绑定到了中心（Agent 23508ca + Networking 3b40be2 首次在绑定的路径上验证）"
+      "round": "R397",
+      "scene": ".management-restart-20261201/four-gateway-r397/root-run1",
+      "checkpoint": "docs/checkpoints/20261201/recovery-input-r392/four-gateway-r397",
+      "result": "与标签完全相同的制品（Core 995be9ce0b + 其余五包与中心镜像）：12 步一次通过（transcript 末尾 ALL STEPS PASSED，无人工干预）；4/4 online + kuraAvailable；日志扫描 0 条错误类命中；四份安装回执、六组件摘要、中心镜像配对、四个独立 CSR/证书/绑定均核对",
+      "note": "R300 在 Core a04b2f5 / Networking 729c661 / Agent 017f799 上；R391 在 Core 1a23894 / Networking 3b40be2 / Agent 23508ca 上（同样 12 步一次过）；R397 是现在的标签"
     }
   },
   "components": {
@@ -29,15 +29,15 @@
       "remoteUrl": "https://github.com/spnettec/kura.git",
       "branch": "heyoulin-kura",
       "tag": "v2026.12.0-yofc",
-      "tagObject": "2710be499b87b54dc5892c17261271311cbc9107",
-      "revision": "1a23894fa9157b809fbe60a3d2e139d47ef68e6d",
-      "repositoryHeadAtTagging": "1a23894fa9157b809fbe60a3d2e139d47ef68e6d",
+      "tagObject": "2cfce5079f02732e0195e34b49c44bcdaa7e8aa4",
+      "revision": "995be9ce0b28faa2496b8035b69e47a5eafa9e24",
+      "repositoryHeadAtTagging": "995be9ce0b28faa2496b8035b69e47a5eafa9e24",
       "deb": {
-        "file": "kura_6.0.0+api2~git20261207121054.1a23894-1_arm64.deb",
-        "sha256": "fcf4e2fc96c678d4d614e87bd3e4f63e06d2bd450ce34a0df1aac02bf0417535",
+        "file": "kura_6.0.0+api2~git20261208093437.995be9c-1_arm64.deb",
+        "sha256": "7e45cb73af34c860af1dd7f339ebe6b5eac6dc9f9458681d5f4729c6ab66a2e9",
         "arch": "arm64",
-        "artifactSource": "/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/undefined-pid-r379/artifacts/kura_6.0.0+api2~git20261207121054.1a23894-1_arm64.deb",
-        "builtWith": "与 R291 发行包相同的三个 Maven 步骤与缓存链（R379）"
+        "artifactSource": "/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/recovery-input-unit-r396/artifacts/kura_6.0.0+api2~git20261208093437.995be9c-1_arm64.deb",
+        "builtWith": "与 R291 发行包相同的三个 Maven 步骤与缓存链（R392–R396 的第四次出包）；distrib 的 Python 全套在 Linux 容器里失败集合与基线逐项相同（R396）"
       }
     },
     "agent": {
@@ -188,7 +188,8 @@
     "pki、中心凭据与 GWT 管理员口令为私密原件，只留在 E2E_ROOT，不入库",
     "2026-12-07：Core 的标签从 a04b2f533a 移到 9b62139d88（用户决定），发行包随之为 kura_6.0.0+api2~git20261207045339.9b62139-1_arm64.deb；其余六个组件的标签与制品不变，见 amendments。",
     "2026-12-08：Core 的标签从 9b62139d88 移到 1a23894fa9、Networking 的标签从 729c66146d 移到 5f8d68f86（用户决定），发行包随之为 kura_6.0.0+api2~git20261207121054.1a23894-1_arm64.deb 与 networking-r380.deb；其余五个组件的标签与制品不变，见 amendments。",
-    "2026-12-08（第二次）：Networking 的标签从 5f8d68f86 移到 3b40be292、Agent 的标签从 017f79922 移到 23508cac8（用户决定），发行包随之为 networking-r386.deb 与 kura-management-agent_0.1.0~r335.23508ca-1_arm64.deb；其余五个组件的标签与制品不变，见 amendments。"
+    "2026-12-08（第二次）：Networking 的标签从 5f8d68f86 移到 3b40be292、Agent 的标签从 017f79922 移到 23508cac8（用户决定），发行包随之为 networking-r386.deb 与 kura-management-agent_0.1.0~r335.23508ca-1_arm64.deb；其余五个组件的标签与制品不变，见 amendments。",
+    "2026-12-08（第三次）：Core 的标签从 1a23894fa9 移到 995be9ce0b（用户决定，R399），发行包随之为 kura_6.0.0+api2~git20261208093437.995be9c-1_arm64.deb；其余六个组件不变，见 amendments。"
   ],
   "lastAmended": "2026-12-08",
   "amendments": [
@@ -311,6 +312,30 @@
       ],
       "debComparison": "docs/checkpoints/20261201/release-tag-move-r388/evidence/agent-deb-compare.txt：与 kura-management-agent_0.1.0~r289.017f799-1 24 个文件清单相同、22 个逐字节相同，只有二进制 yofc-management-agent 与 source-manifest.json 不同；包内 source-manifest 与提交 23508ca 逐文件相同（agent-source-manifest-check.txt）",
       "verification": "R335（包：Linux 全量 860 通过 0 失败；受托接管整链实机复验）与 R387（发行集上与 Networking 3b40be2 同装：首装、冷启、清掉 Networking 后两次冷启 Agent 都 active 且无重启、装回、最后冷启）"
+    },
+    {
+      "date": "2026-12-08",
+      "repository": "kura",
+      "kind": "tag-moved",
+      "decision": "用户 2026-12-08 决定：暂存恢复输入在全新安装上走不通的修复随本标签发行——移动标签（“需要移”）",
+      "tag": "v2026.12.0-yofc",
+      "previous": {
+        "tagObject": "2710be499b87b54dc5892c17261271311cbc9107",
+        "revision": "1a23894fa9157b809fbe60a3d2e139d47ef68e6d",
+        "repositoryHeadAtTagging": "1a23894fa9157b809fbe60a3d2e139d47ef68e6d",
+        "deb": {
+          "file": "kura_6.0.0+api2~git20261207121054.1a23894-1_arm64.deb",
+          "sha256": "fcf4e2fc96c678d4d614e87bd3e4f63e06d2bd450ce34a0df1aac02bf0417535",
+          "arch": "arm64",
+          "artifactSource": "/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/undefined-pid-r379/artifacts/kura_6.0.0+api2~git20261207121054.1a23894-1_arm64.deb",
+          "builtWith": "与 R291 发行包相同的三个 Maven 步骤与缓存链（R379）"
+        }
+      },
+      "reason": [
+        "3da3c864d4 + 13e0897d76 + 4cbff53e81 + 995be9ce0b：kura-recovery-input.service 以自己才创建的目录为启动条件，全新安装的网关上 Agent 第一次读/暂存恢复输入得到 UNKNOWN，一次请求后 socket 单元 trigger-limit-hit；修复后服务启动前由 systemd 建好状态目录（StateDirectory），目录不存在时未授权的读写答 FORBIDDEN，kura-recovery-main.service 按发行原样（它的目录是受控恢复选择的标志）（R392–R396，33 步全过）"
+      ],
+      "debComparison": "docs/checkpoints/20261201/recovery-input-r392/build-4-995be9ce/evidence/core-deb-compare.txt：与 1a23894 的发行包 659 个文件清单相同，610 个逐字节相同；45 个 jar 里只差 MANIFEST.MF 的构建时间戳；非 jar 的不同只有 bin/kura_native_recovery_input.py、install/kura-recovery-input.service 与两份随包摘要",
+      "verification": "R396（恢复输入路径 33 步全过）与 R397（这组制品的四网关终验：12 步一次过、4/4 在线且 Kura 可用）"
     }
   ]
 }

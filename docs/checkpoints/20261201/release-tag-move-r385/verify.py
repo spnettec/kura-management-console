@@ -36,8 +36,12 @@ assert 'jars whose entries differ beyond MANIFEST.MF: 3 of 45' in core and 'Conf
 assert 'File counts: new 52, release 52; only in new 0; only in release 0' in net and 'identical files 31; differing files 21 (jar 10)' in net
 assert 'jars whose entries differ beyond MANIFEST.MF: 2 of 10' in net and 'kura_firewall_boot.py' in net and './opt/eclipse/kura/bin/firewall' in net
 manifest = json.load(open(os.path.join(here, '..', '..', '..', 'releases', 'v2026.12.0-yofc', 'manifest.json')))
-assert manifest['components']['core']['tagObject'] == '2710be499b87b54dc5892c17261271311cbc9107' and manifest['components']['core']['revision'] == '1a23894fa9157b809fbe60a3d2e139d47ef68e6d'
-assert manifest['components']['core']['deb']['sha256'] == 'fcf4e2fc96c678d4d614e87bd3e4f63e06d2bd450ce34a0df1aac02bf0417535'
+CORE_R385 = dict(tagObject='2710be499b87b54dc5892c17261271311cbc9107', revision='1a23894fa9157b809fbe60a3d2e139d47ef68e6d', debSha256='fcf4e2fc96c678d4d614e87bd3e4f63e06d2bd450ce34a0df1aac02bf0417535')
+core_now = manifest['components']['core']
+if (core_now['tagObject'], core_now['revision'], core_now['deb']['sha256']) != (CORE_R385['tagObject'], CORE_R385['revision'], CORE_R385['debSha256']):
+    # R399 moved the kura tag on (to 995be9ce0b): this checkpoint's state is then on record as that amendment's `previous`
+    later = [a for a in manifest['amendments'] if a.get('repository') == 'kura' and a['previous']['tagObject'] == CORE_R385['tagObject']]
+    assert len(later) == 1 and later[0]['previous']['deb']['sha256'] == CORE_R385['debSha256'], later
 # R388 moved the kura-networking tag on (to 3b40be2): this checkpoint's state is then on record as that amendment's `previous`
 NETWORKING_R385 = dict(tagObject='9744f7f0710ffb2952cf7a2d57ce3d01ba1c19ed', revision='5f8d68f86163e27791d58cfd80fcd79e92f9502d', debSha256='b0dbb2d85ae2f36739ca0f393c5eb92d7c61a1e2137ef6d49cf4bb28bede31b3')
 def networking_now():

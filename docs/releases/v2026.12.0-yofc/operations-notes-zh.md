@@ -76,3 +76,11 @@ Raw MQTT 栈在 broker 中断后不会自己重连，需要做一次 `connect`�
 - **本版的升级只有本地一条路**：按产品自己的顺序做 `dpkg`——先停 Kura 与 Agent，Core 单独升，addon 一起升，Agent 走保留升级（维护请求 → `dpkg -i` → 维护状态 `APPLIED`）；一次 `dpkg -i` 六个包会被拒（addon 的 Pre-Depends 与 Agent 的“显式停”要求）。发行集上的实证：[R376 第二阶段](../../checkpoints/20261201/six-matrix-r376-phase2/)、[R381 第二阶段重跑](../../checkpoints/20261201/six-matrix-r381-phase2b/README.md)。
 - **只装了 Agent、没装 Kura 的网关**：两条路都被产品拒绝——普通 `dpkg -i` 回 `Retained native profile requires original upgrade/removal maintenance; preserve all data`；保留升级的维护请求回 `An original local Kura grant is required for this joint source action`（[R377](../../checkpoints/20261116/OPEN-TASKS.md)）。**本版没有它的升级办法**；要升级就先装 Kura，或卸掉重装 Agent（卸载走保留移除，初始化记录会随 purge 删除，重装后要重新初始化）。
 - **管理中心不下发升级**：中心 ↔ Agent 的协议只有 48 个操作（网络、防火墙、NM、配置读写、快照、启动策略、服务重启、整机重启），没有软件包安装或升级；Agent 也没有对应的本地命令。你 2026-12-08 的决定是“升级应当需要管理中心 + Agent（走中心下发，不靠本地 dpkg）”——这是后续版本要加的功能（与[管理中心功能清单](../../checkpoints/20261201/center-function-inventory-r389.md)里的部署包上传同类），本版按上面的本地办法。
+
+## 10. 暂存恢复输入：路径可用，但没有操作员入口；`recovery-main` 的一条毛边
+
+- **它是什么**：管理员把一份配置快照作为“恢复输入”暂存在网关上（`/var/lib/kura-recovery-input`，root 私有），供受控恢复使用；跨 Core remove → purge → 重装**逐字节保留**（与加密钥一样刻意保留；purge 清掉的是封存的用户数据）。[R392](../../checkpoints/20261201/recovery-input-r392/README.md)
+- **本版修了什么**：Core `995be9ce0b` 之前，全新安装的网关上 `kura-recovery-input.service` 以自己才创建的目录为启动条件，从不启动；Agent 第一次读或暂存得到 `UNKNOWN`，一次请求后 socket 单元就 `failed (trigger-limit-hit)`。现在服务启动前由 systemd 建好目录，目录不存在时未授权的读写答 `FORBIDDEN`（有名目）。
+- **现状**：两个入口都要内部知识——Agent 的暂存要先由管理员用 root 命令 `kura_key_service.py --recovery-input delegate …` 授权并带上验证绑定摘要，管理员的 `stage` 也要这个摘要；**没有任何界面或命令面把它提供给操作员**。手工往 Agent 环境文件里加授权会被 Agent 的预启动检查拒绝（`Current remote-switch authority differs from its original Root proof`）。**用户 2026-12-08 决定：本版只写运维说明，不给操作员入口**（入口归后续版本，列在管理中心功能清单里）。
+- **毛边**：`kura-recovery-main.service`（受控恢复 Main）形状相同——全新安装的网关上读一次（Agent 的 `recovery-main-guarded-status`）会把它的 socket 单元打死（`CONFLICT` → `trigger-limit-hit`），直到 reset-failed 或重启。它的目录存在本身就是“有一次受控恢复选择”的标志，不能预先建出来。**用户 2026-12-08 决定：要修**（见 R400）。
+
