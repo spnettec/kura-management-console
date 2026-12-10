@@ -78,7 +78,7 @@ pub(crate) async fn pending_writes(
     gateway: &str,
 ) -> Result<bool, ApiError> {
     // Same read classification as task_lifecycle; queued or ambiguous writes must not lose their channel.
-    Ok(sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM mgmt_tasks WHERE gateway_id=$1 AND state IN ('QUEUED','RUNNING','UNKNOWN') AND operation NOT IN (1,2,3,4,8,9,11,15,20,23,30,34,38,39,45,46,48))")
+    Ok(sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM mgmt_tasks WHERE gateway_id=$1 AND state IN ('QUEUED','RUNNING','UNKNOWN') AND operation NOT IN (1,2,3,4,8,9,11,15,20,23,30,34,38,39,45,46,48,49))")
         .bind(gateway).fetch_one(&mut **tx).await?)
 }
 

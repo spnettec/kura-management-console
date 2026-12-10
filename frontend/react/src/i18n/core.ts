@@ -46,6 +46,8 @@ export function capabilityLabel(t: Translate, capability: string): string {
   if (capability === "task.network-outcome.v1") return t("capability.networkOutcome");
   if (capability === "task.configuration-outcome.v1") return t("capability.configurationOutcome");
   if (capability === "kura.snapshot.write") return t("capability.snapshotWrite");
+  if (capability === "kura.catalog.read.v1") return t("capability.catalogRead");
+  if (capability === "kura.deployment.write.v1") return t("capability.deploymentWrite");
   const operations: Record<string, number> = {
     "agent.status": 1,
     "kura.configuration.list": 2,

@@ -197,6 +197,12 @@ pub fn router(app: App) -> Router {
         .route("/api/v1/settings/task-key/rotate",post(settings_task_key_rotate))
         .route("/api/v1/settings/task-key/restore",post(settings_task_key_restore))
         .route("/api/v1/gateways/{id}/tasks",post(create_task))
+        .route(
+            "/api/v1/gateways/{id}/deployment-packages/upload",
+            post(upload_deployment_package).layer(DefaultBodyLimit::max(
+                yofc_management_protocol::MAX_DEPLOYMENT_PACKAGE_BYTES as usize + 4096,
+            )),
+        )
         .route("/api/v1/gateways/{id}/task-intents/{key}",get(task_intent))
         .route("/api/v1/tasks",get(tasks))
         .route("/api/v1/tasks/{id}",get(task))
@@ -1708,6 +1714,86 @@ struct CreateTask {
     kura_snapshot_save: Option<yofc_management_protocol::v1::KuraSnapshotSave>,
     #[serde(default)]
     kura_snapshot_rollback: Option<yofc_management_protocol::v1::KuraSnapshotRollback>,
+    #[serde(default)]
+    kura_catalog_read: Option<yofc_management_protocol::v1::KuraCatalogRead>,
+    #[serde(default)]
+    kura_deployment_install_upload: Option<yofc_management_protocol::v1::KuraDeploymentInstallUpload>,
+    #[serde(default)]
+    kura_deployment_install_url: Option<yofc_management_protocol::v1::KuraDeploymentInstallUrl>,
+    #[serde(default)]
+    kura_deployment_uninstall: Option<yofc_management_protocol::v1::KuraDeploymentUninstall>,
+}
+
+async fn upload_deployment_package(
+    State(app): State<App>,
+    headers: HeaderMap,
+    path: Result<Path<String>, PathRejection>,
+    body: axum::body::Bytes,
+) -> Result<(StatusCode, Json<Value>), ApiError> {
+    let Path(id) = path?;
+    let p = auth::principal(&app.pool, &headers).await?;
+    auth::csrf(&headers, &p, &app.origin())?;
+    if p.role != "admin" {
+        db::audit(
+            &app.pool,
+            &p.tenant_id,
+            &p.id.to_string(),
+            "kura.deployment.upload",
+            &id,
+            "FORBIDDEN",
+        )
+        .await
+        .map_err(|_| ApiError::new(StatusCode::SERVICE_UNAVAILABLE, "INTERNAL"))?;
+        return Err(ApiError::forbidden());
+    }
+    let exists: bool = sqlx::query_scalar(
+        "SELECT EXISTS(SELECT 1 FROM mgmt_gateways WHERE id=$1 AND tenant_id=$2 AND enabled)",
+    )
+    .bind(&id)
+    .bind(&p.tenant_id)
+    .fetch_one(&app.pool)
+    .await?;
+    if !exists {
+        return Err(ApiError::new(StatusCode::NOT_FOUND, "NOT_FOUND"));
+    }
+    let raw_name = headers
+        .get("x-filename")
+        .and_then(|v| v.to_str().ok())
+        .ok_or_else(|| ApiError::new(StatusCode::BAD_REQUEST, "INVALID_ARGUMENT"))?;
+    let decoded = percent_encoding::percent_decode_str(raw_name)
+        .decode_utf8()
+        .map_err(|_| ApiError::new(StatusCode::BAD_REQUEST, "INVALID_ARGUMENT"))?;
+    let stored = crate::deployment_artifacts::store(
+        std::path::Path::new(&app.config.state_dir),
+        decoded.as_ref(),
+        &body,
+    )
+    .map_err(|err| {
+        if err.to_string().contains("RESOURCE_EXHAUSTED") {
+            ApiError::new(StatusCode::PAYLOAD_TOO_LARGE, "RESOURCE_EXHAUSTED")
+        } else {
+            ApiError::new(StatusCode::BAD_REQUEST, "INVALID_ARGUMENT")
+        }
+    })?;
+    db::audit(
+        &app.pool,
+        &p.tenant_id,
+        &p.id.to_string(),
+        "kura.deployment.upload",
+        &stored.artifact_id,
+        "ACCEPTED",
+    )
+    .await
+    .map_err(|_| ApiError::new(StatusCode::SERVICE_UNAVAILABLE, "INTERNAL"))?;
+    Ok((
+        StatusCode::CREATED,
+        Json(json!({
+            "artifactId": stored.artifact_id,
+            "filename": stored.filename,
+            "sizeBytes": stored.size_bytes,
+            "sha256": stored.sha256,
+        })),
+    ))
 }
 async fn create_task(
     State(app): State<App>,
@@ -1781,6 +1867,10 @@ async fn create_task(
         "system.reboot.prepare" => 26,
         "system.reboot" => 27,
         "system.control.cancel" => 28,
+        "kura.catalog.read" => 49,
+        "kura.deployment.install.upload" => 50,
+        "kura.deployment.install.url" => 51,
+        "kura.deployment.uninstall" => 52,
         _ => {
             return Err(ApiError::new(
                 StatusCode::UNPROCESSABLE_ENTITY,
@@ -1788,7 +1878,7 @@ async fn create_task(
             ));
         }
     };
-    if matches!(operation, 5..=7 | 10 | 12..=48) && p.role != "admin" {
+    if matches!(operation, 5..=7 | 10 | 12..=48 | 50..=52) && p.role != "admin" {
         db::audit(
             &app.pool,
             &p.tenant_id,
@@ -1855,10 +1945,30 @@ async fn create_task(
             .kura_configuration
             .as_ref()
             .is_some_and(|target| !target.valid())
+        || (operation == 49) != input.kura_catalog_read.is_some()
+        || input
+            .kura_catalog_read
+            .as_ref()
+            .is_some_and(|v| !v.valid())
+        || (operation == 50) != input.kura_deployment_install_upload.is_some()
+        || input
+            .kura_deployment_install_upload
+            .as_ref()
+            .is_some_and(|v| !v.valid())
+        || (operation == 51) != input.kura_deployment_install_url.is_some()
+        || input
+            .kura_deployment_install_url
+            .as_ref()
+            .is_some_and(|v| !v.valid())
+        || (operation == 52) != input.kura_deployment_uninstall.is_some()
+        || input
+            .kura_deployment_uninstall
+            .as_ref()
+            .is_some_and(|v| !v.valid())
     {
         return Err(ApiError::new(StatusCode::BAD_REQUEST, "INVALID_ARGUMENT"));
     }
-    let mut payload = json!({"importedFirewall":input.imported_firewall.as_ref().map(|request|json!({"request":request})),"firewallChange":input.firewall_change,"firewallAction":input.firewall_action,"nmChange":input.nm_change,"nmAction":input.nm_action,"networkChange":input.network_change,"networkAction":input.network_action,"networkTakeover":input.network_takeover,"kuraConfiguration":input.kura_configuration,"kuraConfigurationUpdate":input.kura_configuration_update,"kuraSnapshotSave":input.kura_snapshot_save,"kuraSnapshotRollback":input.kura_snapshot_rollback,"ordinaryBootAction":input.ordinary_boot_action,"ordinaryHandoffAction":input.ordinary_handoff_action,"systemControlAction":input.system_control_action});
+    let mut payload = json!({"importedFirewall":input.imported_firewall.as_ref().map(|request|json!({"request":request})),"firewallChange":input.firewall_change,"firewallAction":input.firewall_action,"nmChange":input.nm_change,"nmAction":input.nm_action,"networkChange":input.network_change,"networkAction":input.network_action,"networkTakeover":input.network_takeover,"kuraConfiguration":input.kura_configuration,"kuraConfigurationUpdate":input.kura_configuration_update,"kuraSnapshotSave":input.kura_snapshot_save,"kuraSnapshotRollback":input.kura_snapshot_rollback,"ordinaryBootAction":input.ordinary_boot_action,"ordinaryHandoffAction":input.ordinary_handoff_action,"systemControlAction":input.system_control_action,"kuraCatalogRead":input.kura_catalog_read,"kuraDeploymentInstallUpload":input.kura_deployment_install_upload,"kuraDeploymentInstallUrl":input.kura_deployment_install_url,"kuraDeploymentUninstall":input.kura_deployment_uninstall});
     if serde_json::to_vec(&payload)
         .map_err(|_| ApiError::new(StatusCode::BAD_REQUEST, "INVALID_ARGUMENT"))?
         .len()
@@ -1897,8 +2007,12 @@ async fn create_task(
     let previous_payload=previous.as_ref().map(|row|cipher.open_row(row,"input")).transpose()?;
     crate::imported_tasks::materialize(&mut payload,previous_payload.as_ref()).map_err(|_|ApiError::new(StatusCode::CONFLICT,"CONFLICT"))?;
     if !replay {
-        if operation == 12 || matches!(operation, 13..=48) {
-            let capability = if matches!(operation,38..=48) {
+        if operation == 12 || matches!(operation, 13..=52) {
+            let capability = if operation == 49 {
+                yofc_management_protocol::KURA_CATALOG_READ_CAPABILITY
+            } else if matches!(operation, 50..=52) {
+                yofc_management_protocol::KURA_DEPLOYMENT_WRITE_CAPABILITY
+            } else if matches!(operation,38..=48) {
                   if matches!(operation,40..=43|47) {yofc_management_protocol::imported::WRITE_CAPABILITY} else {yofc_management_protocol::imported::CAPABILITY}
               } else if matches!(operation, 30..=33) {
                 "firewall.remote.v1"
@@ -1939,7 +2053,7 @@ async fn create_task(
         if yofc_management_protocol::has_side_effect(operation)
             && !matches!(operation, 7 | 18 | 19 | 28 | 33 | 43 | 44)
         {
-            let unresolved: bool = sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM mgmt_tasks WHERE gateway_id=$1 AND state='UNKNOWN' AND operation NOT IN (1,2,3,4,8,9,11,15,20,23,30,34,38,39,45,46,48))").bind(&id).fetch_one(&mut *tx).await?;
+            let unresolved: bool = sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM mgmt_tasks WHERE gateway_id=$1 AND state='UNKNOWN' AND operation NOT IN (1,2,3,4,8,9,11,15,20,23,30,34,38,39,45,46,48,49))").bind(&id).fetch_one(&mut *tx).await?;
             if unresolved {
                 return Err(ApiError::new(StatusCode::CONFLICT, "OUTCOME_UNKNOWN"));
             }
@@ -1989,7 +2103,7 @@ async fn create_task(
             operation,
         };
         let encrypted = cipher.seal(&context, "input", &payload)?;
-        sqlx::query("INSERT INTO mgmt_tasks(id,gateway_id,tenant_id,actor_id,operation,idempotency_key,binding_generation,expires_at,input,dispatch_epoch) VALUES($1,$2,$3,$4,$5,$6,$7,now()+CASE WHEN $5 IN (25,27) THEN interval '5 minutes' ELSE interval '30 seconds' END,$8,$9) RETURNING id,tenant_id,gateway_id,operation,state,input")
+        sqlx::query("INSERT INTO mgmt_tasks(id,gateway_id,tenant_id,actor_id,operation,idempotency_key,binding_generation,expires_at,input,dispatch_epoch) VALUES($1,$2,$3,$4,$5,$6,$7,now()+CASE WHEN $5 IN (25,27,50) THEN interval '5 minutes' ELSE interval '30 seconds' END,$8,$9) RETURNING id,tenant_id,gateway_id,operation,state,input")
         .bind(context.id).bind(&id).bind(&p.tenant_id).bind(p.id).bind(operation).bind(input.idempotency_key).bind(binding_generation).bind(encrypted).bind(power_epoch).fetch_one(&mut *tx).await?
     };
     let previous_input = cipher.open_row(&r, "input")?;

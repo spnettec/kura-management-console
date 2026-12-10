@@ -12,11 +12,32 @@ use tokio::io::{AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt};
 
 pub const PROTOCOL_MAJOR: u32 = 1;
 pub const MAX_FRAME: usize = 1_048_576;
+pub const MAX_DEPLOYMENT_PACKAGE_BYTES: u64 = 64 * 1024 * 1024;
+pub const ARTIFACT_CHUNK_BYTES: usize = 256 * 1024;
 pub const CONFIGURATION_UPDATE_CAPABILITY: &str = "kura.configuration.update";
 pub const CONFIGURATION_UPDATE_READINESS: &str = "kura.configuration.update.readiness.v1";
+pub const KURA_CATALOG_READ_CAPABILITY: &str = "kura.catalog.read.v1";
+pub const KURA_DEPLOYMENT_WRITE_CAPABILITY: &str = "kura.deployment.write.v1";
+pub const CATALOG_READ_METHODS: &[&str] = &[
+    "kura.configuration.factoryPids",
+    "kura.factory.list",
+    "kura.factory.definition",
+    "kura.configuration.default",
+    "kura.snapshot.get",
+    "kura.inventory.summary",
+    "kura.inventory.bundles",
+    "kura.inventory.deploymentPackages",
+    "kura.inventory.systemPackages",
+    "kura.system.kuraProperties",
+    "kura.system.frameworkProperties",
+    "kura.system.extendedProperties",
+];
 // Unrecognized future operations are conservative until explicitly classified.
 pub fn has_side_effect(operation: i32) -> bool {
-    !matches!(operation, 1 | 2 | 3 | 4 | 8 | 9 | 11 | 15 | 20 | 23 | 30 | 34 | 38 | 39 | 45 | 46 | 48)
+    !matches!(
+        operation,
+        1 | 2 | 3 | 4 | 8 | 9 | 11 | 15 | 20 | 23 | 30 | 34 | 38 | 39 | 45 | 46 | 48 | 49
+    )
 }
 
 fn decimal_snapshot_id(value: &str) -> Option<i64> {
@@ -40,6 +61,116 @@ impl v1::KuraConfigurationTarget {
             && self.pid.len() <= 512
             && !self.pid.chars().any(char::is_control)
             && matches!(self.locale.as_str(), "en" | "zh")
+    }
+}
+
+fn valid_pid(value: &str) -> bool {
+    !value.trim().is_empty() && value.len() <= 512 && !value.chars().any(char::is_control)
+}
+
+fn valid_sha256_hex(value: &str) -> bool {
+    value.len() == 64
+        && value
+            .bytes()
+            .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+}
+
+fn canonical_uuid(value: &str) -> bool {
+    uuid::Uuid::parse_str(value).is_ok_and(|parsed| parsed.to_string() == value)
+}
+
+impl v1::KuraCatalogRead {
+    pub fn parameters(&self) -> Option<(&'static str, Option<Value>)> {
+        let method = CATALOG_READ_METHODS
+            .iter()
+            .copied()
+            .find(|candidate| *candidate == self.method)?;
+        match method {
+            "kura.factory.definition" => {
+                if !valid_pid(&self.target) || !self.snapshot_id.is_empty() {
+                    return None;
+                }
+                let locale = match self.locale.as_str() {
+                    "" | "en" => "en",
+                    "zh" => "zh",
+                    _ => return None,
+                };
+                Some((
+                    method,
+                    Some(serde_json::json!({ "factoryPid": self.target, "locale": locale })),
+                ))
+            }
+            "kura.configuration.default" => {
+                if !valid_pid(&self.target) || !self.snapshot_id.is_empty() {
+                    return None;
+                }
+                let locale = match self.locale.as_str() {
+                    "" | "en" => "en",
+                    "zh" => "zh",
+                    _ => return None,
+                };
+                Some((
+                    method,
+                    Some(serde_json::json!({ "pid": self.target, "locale": locale })),
+                ))
+            }
+            "kura.snapshot.get" => {
+                if !self.target.is_empty() || !self.locale.is_empty() {
+                    return None;
+                }
+                let id = decimal_snapshot_id(&self.snapshot_id)?;
+                Some((method, Some(serde_json::json!({ "id": id }))))
+            }
+            _ => {
+                if !self.target.is_empty()
+                    || !self.locale.is_empty()
+                    || !self.snapshot_id.is_empty()
+                {
+                    return None;
+                }
+                Some((method, None))
+            }
+        }
+    }
+
+    pub fn valid(&self) -> bool {
+        self.parameters().is_some()
+    }
+}
+
+impl v1::KuraDeploymentInstallUpload {
+    pub fn valid(&self) -> bool {
+        canonical_uuid(&self.artifact_id)
+            && !self.filename.is_empty()
+            && self.filename.len() <= 255
+            && self.filename.ends_with(".dp")
+            && !self.filename.contains('/')
+            && !self.filename.contains('\\')
+            && !self.filename.contains("..")
+            && !self.filename.chars().any(char::is_control)
+            && self.size_bytes > 0
+            && self.size_bytes <= MAX_DEPLOYMENT_PACKAGE_BYTES
+            && valid_sha256_hex(&self.sha256)
+    }
+}
+
+impl v1::KuraDeploymentInstallUrl {
+    pub fn valid(&self) -> bool {
+        !self.url.is_empty()
+            && self.url.len() <= 2048
+            && (self.url.starts_with("http://") || self.url.starts_with("https://"))
+            && !self.url.chars().any(|c| c.is_control() || c.is_whitespace())
+    }
+}
+
+impl v1::KuraDeploymentUninstall {
+    pub fn valid(&self) -> bool {
+        !self.name.trim().is_empty()
+            && self.name.len() <= 256
+            && !self
+                .name
+                .chars()
+                .any(|c| c.is_control() || c.is_whitespace() || c == '/' || c == '\\')
     }
 }
 
@@ -180,6 +311,23 @@ impl v1::ReadCommand {
                 .kura_snapshot_rollback
                 .as_ref()
                 .is_none_or(|v| v.parameters(self.expires_at_unix_ms).is_some())
+            && (self.operation == 49) == self.kura_catalog_read.is_some()
+            && self.kura_catalog_read.as_ref().is_none_or(|v| v.valid())
+            && (self.operation == 50) == self.kura_deployment_install_upload.is_some()
+            && self
+                .kura_deployment_install_upload
+                .as_ref()
+                .is_none_or(|v| v.valid())
+            && (self.operation == 51) == self.kura_deployment_install_url.is_some()
+            && self
+                .kura_deployment_install_url
+                .as_ref()
+                .is_none_or(|v| v.valid())
+            && (self.operation == 52) == self.kura_deployment_uninstall.is_some()
+            && self
+                .kura_deployment_uninstall
+                .as_ref()
+                .is_none_or(|v| v.valid())
     }
 }
 
@@ -662,5 +810,100 @@ mod boot_contract_tests {
         assert!(serde_json::from_value::<OrdinaryBootAction>(serde_json::json!({"transactionId":action.transaction_id,"confirmationToken":action.confirmation_token,"unit":"x.service"})).is_err());
         assert_eq!(Operation::OrdinaryBootStatus as i32, 15);
         assert_eq!(Operation::OrdinaryBootReconcile as i32, 19);
+    }
+
+    #[test]
+    fn catalog_read_and_deployment_contracts_validate_strictly() {
+        use v1::*;
+        assert!(!has_side_effect(Operation::KuraCatalogRead as i32));
+        assert!(has_side_effect(Operation::KuraDeploymentInstallUpload as i32));
+        assert!(has_side_effect(Operation::KuraDeploymentInstallUrl as i32));
+        assert!(has_side_effect(Operation::KuraDeploymentUninstall as i32));
+
+        let read = KuraCatalogRead {
+            method: "kura.inventory.bundles".into(),
+            ..Default::default()
+        };
+        assert_eq!(read.parameters(), Some(("kura.inventory.bundles", None)));
+        assert!(ReadCommand {
+            operation: 49,
+            kura_catalog_read: Some(read.clone()),
+            ..Default::default()
+        }
+        .valid_payload());
+        assert!(!ReadCommand {
+            operation: 49,
+            ..Default::default()
+        }
+        .valid_payload());
+        assert!(!KuraCatalogRead {
+            method: "kura.inventory.bundles".into(),
+            target: "unexpected".into(),
+            ..Default::default()
+        }
+        .valid());
+        assert_eq!(
+            KuraCatalogRead {
+                method: "kura.snapshot.get".into(),
+                snapshot_id: "42".into(),
+                ..Default::default()
+            }
+            .parameters(),
+            Some(("kura.snapshot.get", Some(serde_json::json!({ "id": 42 }))))
+        );
+        assert_eq!(
+            KuraCatalogRead {
+                method: "kura.factory.definition".into(),
+                target: "org.example.Factory".into(),
+                locale: "zh".into(),
+                ..Default::default()
+            }
+            .parameters(),
+            Some((
+                "kura.factory.definition",
+                Some(serde_json::json!({ "factoryPid": "org.example.Factory", "locale": "zh" }))
+            ))
+        );
+
+        let upload = KuraDeploymentInstallUpload {
+            artifact_id: "11111111-1111-4111-8111-111111111111".into(),
+            filename: "yofc-app.dp".into(),
+            size_bytes: 1024,
+            sha256: "a".repeat(64),
+        };
+        assert!(upload.valid());
+        assert!(ReadCommand {
+            operation: 50,
+            kura_deployment_install_upload: Some(upload.clone()),
+            ..Default::default()
+        }
+        .valid_payload());
+        assert!(!KuraDeploymentInstallUpload {
+            filename: "../escape.dp".into(),
+            ..upload.clone()
+        }
+        .valid());
+        assert!(!KuraDeploymentInstallUpload {
+            filename: "not-a-dp.jar".into(),
+            ..upload
+        }
+        .valid());
+
+        assert!(KuraDeploymentInstallUrl {
+            url: "https://repo.example.com/app.dp".into()
+        }
+        .valid());
+        assert!(!KuraDeploymentInstallUrl {
+            url: "file:///etc/passwd".into()
+        }
+        .valid());
+        assert!(KuraDeploymentUninstall {
+            name: "com.yofc.iot.app".into()
+        }
+        .valid());
+        assert!(!KuraDeploymentUninstall {
+            name: "../bad".into()
+        }
+        .valid());
     }
 }

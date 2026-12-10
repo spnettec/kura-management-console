@@ -1,0 +1,492 @@
+import { Alert, Button, Input, Popconfirm, Space, Table, Tabs, Tag } from "antd";
+import { useRef, useState } from "react";
+import { ApiError, api, type Gateway, type Session, type Task } from "../../api/client";
+import { errorText, useI18n } from "../../i18n/I18n";
+
+async function pollTask(taskId: string, timeoutMs = 45000): Promise<unknown> {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    const task = await api<Task>(`/tasks/${encodeURIComponent(taskId)}`);
+    if (!["QUEUED", "RUNNING"].includes(task.state)) {
+      if (task.state !== "SUCCEEDED") {
+        throw new ApiError(task.error ?? task.state, 0);
+      }
+      return task.result;
+    }
+    await new Promise((resolve) => setTimeout(resolve, 500));
+  }
+  throw new ApiError("TASK_PENDING", 0);
+}
+
+export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Session }) {
+  const { t, locale } = useI18n();
+  const kuraLocale = locale === "zh-CN" ? "zh" : "en";
+  const canRead = gateway.online && gateway.capabilities.includes("kura.catalog.read.v1");
+  const canDeploy =
+    user.role === "admin" &&
+    gateway.online &&
+    gateway.capabilities.includes("kura.deployment.write.v1");
+
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<unknown>();
+  const [notice, setNotice] = useState<string>();
+
+  const [dpList, setDpList] = useState<Array<Record<string, unknown>>>([]);
+  const [bundleList, setBundleList] = useState<Array<Record<string, unknown>>>([]);
+  const [sysPkgList, setSysPkgList] = useState<Array<Record<string, unknown>>>([]);
+  const [summaryData, setSummaryData] = useState<unknown>();
+  const [propRows, setPropRows] = useState<Array<{ key: string; value: string }>>([]);
+  const [factoryData, setFactoryData] = useState<unknown>();
+  const [snapshotData, setSnapshotData] = useState<unknown>();
+
+  const [installUrl, setInstallUrl] = useState("");
+  const [targetPid, setTargetPid] = useState("");
+  const [snapshotId, setSnapshotId] = useState("");
+  const fileRef = useRef<HTMLInputElement | null>(null);
+
+  async function runCatalog(
+    method: string,
+    extra: { target?: string; locale?: string; snapshotId?: string } = {},
+  ): Promise<unknown> {
+    setBusy(true);
+    setError(undefined);
+    setNotice(undefined);
+    try {
+      const accepted = await api<{ id: string }>(
+        `/gateways/${encodeURIComponent(gateway.id)}/tasks`,
+        "POST",
+        {
+          operation: "kura.catalog.read",
+          idempotencyKey: crypto.randomUUID(),
+          kuraCatalogRead: { method, ...extra },
+        },
+        user.csrf,
+      );
+      return await pollTask(accepted.id);
+    } catch (e) {
+      setError(e);
+      return undefined;
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function loadDeploymentPackages() {
+    const res = await runCatalog("kura.inventory.deploymentPackages");
+    if (res && typeof res === "object" && Array.isArray((res as Record<string, unknown>).deploymentPackages)) {
+      setDpList((res as { deploymentPackages: Array<Record<string, unknown>> }).deploymentPackages);
+    } else if (Array.isArray(res)) {
+      setDpList(res as Array<Record<string, unknown>>);
+    }
+  }
+
+  async function loadBundles() {
+    const res = await runCatalog("kura.inventory.bundles");
+    if (res && typeof res === "object" && Array.isArray((res as Record<string, unknown>).bundles)) {
+      setBundleList((res as { bundles: Array<Record<string, unknown>> }).bundles);
+    } else if (Array.isArray(res)) {
+      setBundleList(res as Array<Record<string, unknown>>);
+    }
+  }
+
+  async function loadSystemPackages() {
+    const res = await runCatalog("kura.inventory.systemPackages");
+    if (res && typeof res === "object" && Array.isArray((res as Record<string, unknown>).systemPackages)) {
+      setSysPkgList((res as { systemPackages: Array<Record<string, unknown>> }).systemPackages);
+    } else if (Array.isArray(res)) {
+      setSysPkgList(res as Array<Record<string, unknown>>);
+    }
+  }
+
+  async function loadSummary() {
+    const res = await runCatalog("kura.inventory.summary");
+    if (res !== undefined) setSummaryData(res);
+  }
+
+  async function loadProps(method: string) {
+    const res = await runCatalog(method);
+    if (res && typeof res === "object" && !Array.isArray(res)) {
+      setPropRows(
+        Object.entries(res as Record<string, unknown>).map(([key, val]) => ({
+          key,
+          value: typeof val === "object" && val !== null ? JSON.stringify(val) : String(val ?? ""),
+        })),
+      );
+    }
+  }
+
+  async function uploadAndInstall() {
+    const file = fileRef.current?.files?.[0];
+    if (!file || !canDeploy || busy) return;
+    setBusy(true);
+    setError(undefined);
+    setNotice(undefined);
+    try {
+      const uploadRes = await fetch(
+        `/api/v1/gateways/${encodeURIComponent(gateway.id)}/deployment-packages/upload`,
+        {
+          method: "POST",
+          credentials: "same-origin",
+          headers: {
+            "X-CSRF-Token": user.csrf,
+            "X-Filename": encodeURIComponent(file.name),
+          },
+          body: file,
+        },
+      );
+      const staged = await uploadRes.json().catch(() => ({}));
+      if (!uploadRes.ok) {
+        throw new ApiError(staged.error ?? "INVALID_ARGUMENT", uploadRes.status);
+      }
+      const accepted = await api<{ id: string }>(
+        `/gateways/${encodeURIComponent(gateway.id)}/tasks`,
+        "POST",
+        {
+          operation: "kura.deployment.install.upload",
+          idempotencyKey: crypto.randomUUID(),
+          kuraDeploymentInstallUpload: {
+            artifactId: staged.artifactId,
+            filename: staged.filename,
+            sizeBytes: staged.sizeBytes,
+            sha256: staged.sha256,
+          },
+        },
+        user.csrf,
+      );
+      const outcome = await pollTask(accepted.id, 180000);
+      setNotice(
+        t("catalog.success", {
+          detail: `${file.name} (${String((outcome as Record<string, unknown>)?.status ?? "REQUEST_RECEIVED")})`,
+        }),
+      );
+      if (fileRef.current) fileRef.current.value = "";
+    } catch (e) {
+      setError(e);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function submitInstallUrl() {
+    if (!installUrl.trim() || !canDeploy || busy) return;
+    setBusy(true);
+    setError(undefined);
+    setNotice(undefined);
+    try {
+      const accepted = await api<{ id: string }>(
+        `/gateways/${encodeURIComponent(gateway.id)}/tasks`,
+        "POST",
+        {
+          operation: "kura.deployment.install.url",
+          idempotencyKey: crypto.randomUUID(),
+          kuraDeploymentInstallUrl: { url: installUrl.trim() },
+        },
+        user.csrf,
+      );
+      const outcome = await pollTask(accepted.id);
+      setNotice(
+        t("catalog.success", {
+          detail: `${installUrl.trim()} (${String((outcome as Record<string, unknown>)?.status ?? "REQUEST_RECEIVED")})`,
+        }),
+      );
+      setInstallUrl("");
+    } catch (e) {
+      setError(e);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function submitUninstall(name: string) {
+    if (!canDeploy || busy) return;
+    setBusy(true);
+    setError(undefined);
+    setNotice(undefined);
+    try {
+      const accepted = await api<{ id: string }>(
+        `/gateways/${encodeURIComponent(gateway.id)}/tasks`,
+        "POST",
+        {
+          operation: "kura.deployment.uninstall",
+          idempotencyKey: crypto.randomUUID(),
+          kuraDeploymentUninstall: { name },
+        },
+        user.csrf,
+      );
+      const outcome = await pollTask(accepted.id);
+      setNotice(
+        t("catalog.success", {
+          detail: `${name} (${String((outcome as Record<string, unknown>)?.status ?? "REQUEST_RECEIVED")})`,
+        }),
+      );
+    } catch (e) {
+      setError(e);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <section aria-label={t("catalog.title")} style={{ marginTop: 16 }}>
+      <h3>{t("catalog.title")}</h3>
+      <p className="muted">{t("catalog.scope")}</p>
+      {error != null && <Alert type="error" showIcon message={errorText(error, t)} style={{ marginBottom: 8 }} />}
+      {notice != null && <Alert type="success" showIcon message={notice} style={{ marginBottom: 8 }} />}
+      <Tabs
+        size="small"
+        items={[
+          {
+            key: "dp",
+            label: t("catalog.tab.dp"),
+            children: (
+              <Space direction="vertical" style={{ width: "100%" }}>
+                <Space wrap>
+                  <Button disabled={!canRead || busy} loading={busy} onClick={() => void loadDeploymentPackages()}>
+                    {t("catalog.refresh")}
+                  </Button>
+                </Space>
+                {canDeploy && (
+                  <Space direction="vertical" style={{ width: "100%" }}>
+                    <Space wrap>
+                      <input ref={fileRef} type="file" accept=".dp" aria-label={t("catalog.uploadLabel")} />
+                      <Button type="primary" disabled={busy} loading={busy} onClick={() => void uploadAndInstall()}>
+                        {t("catalog.uploadButton")}
+                      </Button>
+                    </Space>
+                    <Space.Compact style={{ width: "100%" }}>
+                      <Input
+                        value={installUrl}
+                        placeholder={t("catalog.urlPlaceholder")}
+                        onChange={(e) => setInstallUrl(e.target.value)}
+                      />
+                      <Button disabled={!installUrl.trim() || busy} onClick={() => void submitInstallUrl()}>
+                        {t("catalog.installUrl")}
+                      </Button>
+                    </Space.Compact>
+                  </Space>
+                )}
+                <Table
+                  size="small"
+                  pagination={{ pageSize: 8 }}
+                  rowKey={(r) => `${String(r.name ?? "")}@${String(r.version ?? "")}`}
+                  dataSource={dpList}
+                  columns={[
+                    { title: t("catalog.col.name"), dataIndex: "name", key: "name" },
+                    { title: t("catalog.col.version"), dataIndex: "version", key: "version" },
+                    ...(canDeploy
+                      ? [
+                          {
+                            title: t("catalog.col.actions"),
+                            key: "actions",
+                            render: (_: unknown, row: Record<string, unknown>) => (
+                              <Popconfirm
+                                title={t("catalog.uninstallConfirm")}
+                                onConfirm={() => void submitUninstall(String(row.name ?? ""))}
+                              >
+                                <Button size="small" danger disabled={busy}>
+                                  {t("catalog.uninstall")}
+                                </Button>
+                              </Popconfirm>
+                            ),
+                          },
+                        ]
+                      : []),
+                  ]}
+                />
+              </Space>
+            ),
+          },
+          {
+            key: "bundles",
+            label: t("catalog.tab.bundles"),
+            children: (
+              <Space direction="vertical" style={{ width: "100%" }}>
+                <Button disabled={!canRead || busy} loading={busy} onClick={() => void loadBundles()}>
+                  {t("catalog.refresh")}
+                </Button>
+                <Table
+                  size="small"
+                  pagination={{ pageSize: 10 }}
+                  rowKey={(r) => String(r.id ?? r.name ?? Math.random())}
+                  dataSource={bundleList}
+                  columns={[
+                    { title: t("catalog.col.name"), dataIndex: "name", key: "name" },
+                    { title: t("catalog.col.version"), dataIndex: "version", key: "version" },
+                    {
+                      title: t("catalog.col.state"),
+                      dataIndex: "state",
+                      key: "state",
+                      render: (v: unknown) => <Tag>{String(v ?? "")}</Tag>,
+                    },
+                  ]}
+                />
+              </Space>
+            ),
+          },
+          {
+            key: "syspkg",
+            label: t("catalog.tab.syspkg"),
+            children: (
+              <Space direction="vertical" style={{ width: "100%" }}>
+                <Button disabled={!canRead || busy} loading={busy} onClick={() => void loadSystemPackages()}>
+                  {t("catalog.refresh")}
+                </Button>
+                <Table
+                  size="small"
+                  pagination={{ pageSize: 10 }}
+                  rowKey={(r) => `${String(r.name ?? "")}@${String(r.version ?? "")}`}
+                  dataSource={sysPkgList}
+                  columns={[
+                    { title: t("catalog.col.name"), dataIndex: "name", key: "name" },
+                    { title: t("catalog.col.version"), dataIndex: "version", key: "version" },
+                    { title: t("catalog.col.type"), dataIndex: "type", key: "type" },
+                  ]}
+                />
+              </Space>
+            ),
+          },
+          {
+            key: "summary",
+            label: t("catalog.tab.summary"),
+            children: (
+              <Space direction="vertical" style={{ width: "100%" }}>
+                <Button disabled={!canRead || busy} loading={busy} onClick={() => void loadSummary()}>
+                  {t("catalog.refresh")}
+                </Button>
+                {summaryData !== undefined && (
+                  <pre style={{ maxHeight: 320, overflow: "auto", fontSize: 12 }}>
+                    {JSON.stringify(summaryData, null, 2)}
+                  </pre>
+                )}
+              </Space>
+            ),
+          },
+          {
+            key: "props",
+            label: t("catalog.tab.props"),
+            children: (
+              <Space direction="vertical" style={{ width: "100%" }}>
+                <Space wrap>
+                  <Button disabled={!canRead || busy} onClick={() => void loadProps("kura.system.frameworkProperties")}>
+                    {t("catalog.prop.framework")}
+                  </Button>
+                  <Button disabled={!canRead || busy} onClick={() => void loadProps("kura.system.kuraProperties")}>
+                    {t("catalog.prop.kura")}
+                  </Button>
+                  <Button disabled={!canRead || busy} onClick={() => void loadProps("kura.system.extendedProperties")}>
+                    {t("catalog.prop.extended")}
+                  </Button>
+                </Space>
+                <Table
+                  size="small"
+                  pagination={{ pageSize: 10 }}
+                  rowKey="key"
+                  dataSource={propRows}
+                  columns={[
+                    { title: t("catalog.col.key"), dataIndex: "key", key: "key" },
+                    { title: t("catalog.col.value"), dataIndex: "value", key: "value", ellipsis: true },
+                  ]}
+                />
+              </Space>
+            ),
+          },
+          {
+            key: "factories",
+            label: t("catalog.tab.factories"),
+            children: (
+              <Space direction="vertical" style={{ width: "100%" }}>
+                <Space wrap>
+                  <Button
+                    disabled={!canRead || busy}
+                    onClick={async () => {
+                      const res = await runCatalog("kura.configuration.factoryPids");
+                      if (res !== undefined) setFactoryData(res);
+                    }}
+                  >
+                    {t("catalog.factory.pids")}
+                  </Button>
+                  <Button
+                    disabled={!canRead || busy}
+                    onClick={async () => {
+                      const res = await runCatalog("kura.factory.list");
+                      if (res !== undefined) setFactoryData(res);
+                    }}
+                  >
+                    {t("catalog.factory.list")}
+                  </Button>
+                </Space>
+                <Space.Compact style={{ width: "100%" }}>
+                  <Input
+                    value={targetPid}
+                    placeholder={t("catalog.factory.pidPlaceholder")}
+                    onChange={(e) => setTargetPid(e.target.value)}
+                  />
+                  <Button
+                    disabled={!canRead || !targetPid.trim() || busy}
+                    onClick={async () => {
+                      const res = await runCatalog("kura.factory.definition", {
+                        target: targetPid.trim(),
+                        locale: kuraLocale,
+                      });
+                      if (res !== undefined) setFactoryData(res);
+                    }}
+                  >
+                    {t("catalog.factory.defBtn")}
+                  </Button>
+                  <Button
+                    disabled={!canRead || !targetPid.trim() || busy}
+                    onClick={async () => {
+                      const res = await runCatalog("kura.configuration.default", {
+                        target: targetPid.trim(),
+                        locale: kuraLocale,
+                      });
+                      if (res !== undefined) setFactoryData(res);
+                    }}
+                  >
+                    {t("catalog.factory.defaultBtn")}
+                  </Button>
+                </Space.Compact>
+                {factoryData !== undefined && (
+                  <pre style={{ maxHeight: 320, overflow: "auto", fontSize: 12 }}>
+                    {JSON.stringify(factoryData, null, 2)}
+                  </pre>
+                )}
+              </Space>
+            ),
+          },
+          {
+            key: "snapshot",
+            label: t("catalog.tab.snapshot"),
+            children: (
+              <Space direction="vertical" style={{ width: "100%" }}>
+                <Space.Compact style={{ width: "100%" }}>
+                  <Input
+                    value={snapshotId}
+                    placeholder={t("catalog.snapshot.idPlaceholder")}
+                    onChange={(e) => setSnapshotId(e.target.value)}
+                  />
+                  <Button
+                    disabled={!canRead || !snapshotId.trim() || busy}
+                    onClick={async () => {
+                      const res = await runCatalog("kura.snapshot.get", {
+                        snapshotId: snapshotId.trim(),
+                      });
+                      if (res !== undefined) setSnapshotData(res);
+                    }}
+                  >
+                    {t("catalog.snapshot.read")}
+                  </Button>
+                </Space.Compact>
+                {snapshotData !== undefined && (
+                  <pre style={{ maxHeight: 320, overflow: "auto", fontSize: 12 }}>
+                    {JSON.stringify(snapshotData, null, 2)}
+                  </pre>
+                )}
+              </Space>
+            ),
+          },
+        ]}
+      />
+    </section>
+  );
+}

@@ -1,3 +1,17 @@
+## 2026-12-10 R403 用户两项决定落地推进：Core 标签移动待 R401 放行；R389 第一批（1–9 项）与提前的部署包上传/安装/卸载（#15）协议、桥、Agent、中心与前端全链路代码落地并通过单测
+
+- **用户 2026-12-10 两项决定**：
+  1. **Core 标签移到 `1011f51307`（第四次移动）**：按 R400 约定须等候选 Core 四网关终验（R401）通过后再移标签、换包、同步 manifest 与发行记录。本轮复测 `orbstack.in` 仍被本机代理在 TLS 握手重置（`198.18.4.76`），`orbctl create` 120s 超时（已清理探针来宾，R21 未动）；原 6 小时守护已于 12-09 05:10 退出，已重启 48 小时守护（pid 79644，`control/wait-and-run-2.sh`），网络恢复后将自动执行 R401。
+  2. **部署包上传/安装/卸载（#15）提前并入第一批**：全链路（桥 → 协议 → Agent → 中心后端 → React 前端）本轮已落地到各自 `heyoulin-kura` 分支（发行标签均未动）。
+- **四侧实现与验证**：
+  - **协议（`kura-management-console/crates/management-protocol`）**：`service Control` 新增服务端流式 `DownloadArtifact(ArtifactDownloadRequest) returns (stream ArtifactChunk)`（mTLS 网关身份校验 + 仅允许 `RUNNING` 状态的 op 50 任务下载，256 KiB 分片，后续也可直接复用于“经管理中心下发网关软件升级”）；`Operation` 新增 `KURA_CATALOG_READ = 49`（只读、不阻断写）、`KURA_DEPLOYMENT_INSTALL_UPLOAD = 50`、`KURA_DEPLOYMENT_INSTALL_URL = 51`、`KURA_DEPLOYMENT_UNINSTALL = 52`（写操作、仅 admin）；能力常量 `kura.catalog.read.v1`、`kura.deployment.write.v1`；25 项协议单测全过。
+  - **桥（`kura-networking` `e923532`，标签仍在 `3b40be2`）**：新增 `DeploymentCommands`（`kura.deployment.upload.begin / chunk / commit / abort`、`kura.deployment.installUrl`、`kura.deployment.uninstall`），可选动态绑定 `DeploymentAgentService`（`MANIFEST.MF` 增补 `org.eclipse.kura.deployment.agent;version="[1.1,2)"`）；经现有 UDS 分片写 `java.io.tmpdir` 临时 `.dp`（校验 ZIP 魔数 `PK\x03\x04`、大小上限 64 MiB、全链路 SHA-256），不放宽 Agent 的 systemd 挂载沙箱；与目录方法共用旧 Agent 注册回退；bundle 175 项单测全过（新增 3 项）。
+  - **Agent（`kura-management-agent` `2c75e71`，标签仍在 `23508ca`）**：`KURA_METHODS` 增补 12 个目录方法 + 6 个部署包方法；宣告 `kura.catalog.read.v1` 与 `kura.deployment.write.v1`（`AGENT_KURA_DEPLOYMENT` 默认 1，可设 0 关闭）；实现 op 49 转发（结果上限放宽到 `MAX_FRAME - 4096` 以容纳完整快照/系统包）、op 50 经同一条 mTLS 通道流式 `DownloadArtifact` + SHA-256 校验 + UDS 分片上传（失败自动 `abort`）、op 51/52 转发；能力测试 4 项与新增 `catalog_read_and_deployment_commands_forward_to_bridge` 通过。
+  - **中心后端与前端（`kura-management-console`）**：新增 `deployment_artifacts.rs`（`{state_dir}/artifacts/{uuid}.dp`，0600 原子写入、ZIP 魔数与 64 MiB 限制、maintenance 自动清理 1 小时过期文件）；新增 `POST /api/v1/gateways/{id}/deployment-packages/upload`（仅 admin、CSRF 校验、单路由 64 MiB body 上限）；`grpc.rs` 实现 `DownloadArtifact` 流式下发与 op 49–52 派发/租约（op 50 租约 120s、超时 5min）；React 新增双语 `CatalogPanel`（部署包上传/URL 安装/卸载、Bundles、系统包、清单摘要、框架/Kura/扩展属性、工厂与默认配置、快照内容查看），`tsc --noEmit && vite build` 与后端单测通过。
+- **尚未完成**：① R401 候选 Core 四网关终验与随后移 Core 标签（等 OrbStack 网络恢复）；② 协议包发布（r10）、三个制品（networking / Agent / 中心镜像）重出与带中心的实机联验（同样依赖 OrbStack）；③ R389 第 10（防篡改）、11（密钥库）。
+
+不改签收，完整 **8/12**。
+
 ## 2026-12-08 R402 R389 第一批开工：桥这一侧（1–9 项）做完并推到分支；Agent 与中心一侧、联验待续
 
 - **做了什么（kura-networking `822efe0`、`99bc20c`，分支头；标签仍在 `3b40be2`）**：桥 `org.eclipse.kura.management.bridge` 新增 12 个只读方法，背后就是上游 REST 资源调的那几个服务，回的是桥自己的有界投影（REST 没动）：

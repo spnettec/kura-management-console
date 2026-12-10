@@ -171,6 +171,7 @@ async fn fixture() -> Fixture {
         pool,
         cipher: app.cipher.clone(),
         slots: Arc::new(Semaphore::new(128)),
+        state_dir: std::path::PathBuf::from(&app.config.state_dir),
     };
     let runtime = app.tls.clone().unwrap();
     let service = tokio::spawn(async move {

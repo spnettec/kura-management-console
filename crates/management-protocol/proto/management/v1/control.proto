@@ -7,6 +7,17 @@ service Control {
   // mTLS gateway identity only. A transfer token consumer checks revocation
   // before consuming the one-time authorization; unknown ids are never ACTIVE.
   rpc CheckTransferRevocation(TransferRevocationCheck) returns (TransferRevocationStatus);
+  // mTLS gateway identity only. Streams a staged artifact authorized by an active RUNNING task.
+  rpc DownloadArtifact(ArtifactDownloadRequest) returns (stream ArtifactChunk);
+}
+message ArtifactDownloadRequest {
+  string command_id = 1;
+  string artifact_id = 2;
+}
+message ArtifactChunk {
+  uint64 offset = 1;
+  bytes data = 2;
+  bool eof = 3;
 }
 message AgentFrame {
   oneof payload { Hello hello = 1; Heartbeat heartbeat = 2; TaskResult result = 3; }
@@ -78,6 +89,10 @@ enum Operation { OPERATION_UNSPECIFIED = 0; AGENT_STATUS = 1; KURA_CONFIGURATION
   IMPORTED_SOURCE_REVIEW = 46;
   IMPORTED_SOURCE_OBSERVE = 47;
   IMPORTED_SOURCE_OUTCOME = 48;
+  KURA_CATALOG_READ = 49;
+  KURA_DEPLOYMENT_INSTALL_UPLOAD = 50;
+  KURA_DEPLOYMENT_INSTALL_URL = 51;
+  KURA_DEPLOYMENT_UNINSTALL = 52;
 }
 message ReadCommand {
   string command_id = 1;
@@ -102,6 +117,32 @@ message ReadCommand {
   // Bounded, strictly typed imported::Envelope. Separate from the private
   // firewall/NM lifecycles. No caller UID, path, unit or native command.
   ImportedFirewallPayload imported_firewall = 19;
+  KuraCatalogRead kura_catalog_read = 20;
+  KuraDeploymentInstallUpload kura_deployment_install_upload = 21;
+  KuraDeploymentInstallUrl kura_deployment_install_url = 22;
+  KuraDeploymentUninstall kura_deployment_uninstall = 23;
+}
+// Read-only catalog query routed to one of the 12 fixed bridge catalog methods.
+message KuraCatalogRead {
+  string method = 1;
+  string target = 2;
+  string locale = 3;
+  string snapshot_id = 4;
+}
+// Install a deployment package staged on the console and downloaded via DownloadArtifact.
+message KuraDeploymentInstallUpload {
+  string artifact_id = 1;
+  string filename = 2;
+  uint64 size_bytes = 3;
+  string sha256 = 4;
+}
+// Install a deployment package by http/https URL via Kura DeploymentAgentService.
+message KuraDeploymentInstallUrl {
+  string url = 1;
+}
+// Uninstall a deployment package by symbolic name via Kura DeploymentAgentService.
+message KuraDeploymentUninstall {
+  string name = 1;
 }
 message ImportedFirewallPayload { bytes json = 1; }
 // Only the bounded structured V3 candidate grammar. Never nft/iptables text.

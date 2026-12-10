@@ -7,6 +7,7 @@ mod cli;
 mod initial_setup;
 mod db;
 mod database_recovery;
+mod deployment_artifacts;
 mod firewall_tasks;
 mod nm_tasks;
 mod imported_tasks;
@@ -790,14 +791,16 @@ async fn main() -> Result<()> {
     app.gate=gate.clone();
     app.tls = Some(tls_runtime.clone());
     let grpc_listener = tokio::net::TcpListener::from_std(listeners::bind(cfg.grpc_addr)?)?;
+    let state_dir = std::path::PathBuf::from(&cfg.state_dir);
     let control = grpc::ControlService {
         gate: gate.clone(),
         pool: pool.clone(),
         cipher: app.cipher.clone(),
         slots: Arc::new(Semaphore::new(128)),
+        state_dir: state_dir.clone(),
     };
     let grpc = Server::builder()
-        .concurrency_limit_per_connection(2)
+        .concurrency_limit_per_connection(4)
         .add_service(
             ControlServer::new(control)
                 .max_decoding_message_size(MAX_FRAME)
@@ -814,7 +817,7 @@ async fn main() -> Result<()> {
             .into_make_service_with_connect_info::<std::net::SocketAddr>(),
     );
     drop(startup_permit);
-    tokio::spawn(grpc::maintenance(pool,gate));
+    tokio::spawn(grpc::maintenance(pool, gate, state_dir));
     tracing::info!(https=%cfg.http_addr,grpc=%cfg.grpc_addr,"console ready");
     tokio::select! {result=grpc=>result?,result=web=>result?,_=tokio::signal::ctrl_c()=>{}}
     Ok(())

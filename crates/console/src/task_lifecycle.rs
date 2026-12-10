@@ -21,7 +21,7 @@ pub(crate) async fn on_connect(
     gateway: &str,
     generation: i64,
 ) -> anyhow::Result<()> {
-    let changed = sqlx::query("UPDATE mgmt_tasks SET state=CASE WHEN state='RUNNING' AND operation NOT IN (1,2,3,4,8,9,11,15,20,23,30,34,38,39,45,46,48) THEN 'UNKNOWN' ELSE 'EXPIRED' END,error=CASE WHEN state='RUNNING' AND operation NOT IN (1,2,3,4,8,9,11,15,20,23,30,34,38,39,45,46,48) THEN 'OUTCOME_UNKNOWN' ELSE 'BINDING_GENERATION_CHANGED' END,lease_until=NULL WHERE gateway_id=$1 AND ((binding_generation<>$2 AND state IN ('QUEUED','RUNNING')) OR (binding_generation=$2 AND state='RUNNING' AND operation NOT IN (1,2,3,4,8,9,11,15,20,23,30,34,38,39,45,46,48))) RETURNING id,tenant_id,state")
+    let changed = sqlx::query("UPDATE mgmt_tasks SET state=CASE WHEN state='RUNNING' AND operation NOT IN (1,2,3,4,8,9,11,15,20,23,30,34,38,39,45,46,48,49) THEN 'UNKNOWN' ELSE 'EXPIRED' END,error=CASE WHEN state='RUNNING' AND operation NOT IN (1,2,3,4,8,9,11,15,20,23,30,34,38,39,45,46,48,49) THEN 'OUTCOME_UNKNOWN' ELSE 'BINDING_GENERATION_CHANGED' END,lease_until=NULL WHERE gateway_id=$1 AND ((binding_generation<>$2 AND state IN ('QUEUED','RUNNING')) OR (binding_generation=$2 AND state='RUNNING' AND operation NOT IN (1,2,3,4,8,9,11,15,20,23,30,34,38,39,45,46,48,49))) RETURNING id,tenant_id,state")
         .bind(gateway).bind(generation).fetch_all(&mut **tx).await?;
     for row in changed {
         let id = row.get::<Uuid, _>("id").to_string();
@@ -69,12 +69,12 @@ pub(crate) async fn on_connect(
         )
         .await?;
     }
-    sqlx::query("UPDATE mgmt_tasks SET lease_until=NULL WHERE gateway_id=$1 AND binding_generation=$2 AND state='RUNNING' AND operation IN (1,2,3,4,8,9,11,15,20,23,30,34,38,39,45,46,48)")
+    sqlx::query("UPDATE mgmt_tasks SET lease_until=NULL WHERE gateway_id=$1 AND binding_generation=$2 AND state='RUNNING' AND operation IN (1,2,3,4,8,9,11,15,20,23,30,34,38,39,45,46,48,49)")
         .bind(gateway).bind(generation).execute(&mut **tx).await?;
     Ok(())
 }
 fn valid_result(result: &TaskResult) -> Result<(TaskState, ErrorCode, Value), Status> {
-    if result.result_json.len() > MAX_FRAME / 4 {
+    if result.result_json.len() > MAX_FRAME - 4096 {
         return Err(Status::resource_exhausted("RESOURCE_EXHAUSTED"));
     }
     let state = TaskState::try_from(result.state)
@@ -761,7 +761,7 @@ pub(crate) async fn reconciliation_batch(
 pub(crate) async fn expire_tasks(
     tx: &mut sqlx::Transaction<'_, sqlx::Postgres>,
 ) -> anyhow::Result<()> {
-    let uncertain=sqlx::query("UPDATE mgmt_tasks SET state='UNKNOWN',error='OUTCOME_UNKNOWN',lease_until=NULL WHERE state='RUNNING' AND operation NOT IN (1,2,3,4,8,9,11,15,20,23,30,34,38,39,45,46,48) AND (expires_at<now() OR lease_until<now()) RETURNING id,tenant_id")
+    let uncertain=sqlx::query("UPDATE mgmt_tasks SET state='UNKNOWN',error='OUTCOME_UNKNOWN',lease_until=NULL WHERE state='RUNNING' AND operation NOT IN (1,2,3,4,8,9,11,15,20,23,30,34,38,39,45,46,48,49) AND (expires_at<now() OR lease_until<now()) RETURNING id,tenant_id")
         .fetch_all(&mut **tx).await?;
     for r in uncertain {
         let tenant: String = r.get("tenant_id");
