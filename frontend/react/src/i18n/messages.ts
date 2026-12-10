@@ -935,6 +935,14 @@ export const messages = {
   "catalog.factory.defaultBtn": ["读取默认配置", "Read default config"],
   "catalog.snapshot.idPlaceholder": ["输入快照 ID（如 0）", "Enter snapshot ID (e.g. 0)"],
   "catalog.snapshot.read": ["读取快照内容", "Read snapshot"],
+  "catalog.tab.tamper": ["防篡改状态", "Tamper status"],
+  "catalog.tab.keystores": ["密钥库", "Keystores"],
+  "catalog.tamper.tampered": ["已触发篡改", "Tampered"],
+  "catalog.tamper.clear": ["正常", "Clear"],
+  "catalog.keystore.entries": ["读取条目", "Load entries"],
+  "catalog.col.alias": ["别名", "Alias"],
+  "catalog.col.subject": ["主体", "Subject"],
+  "catalog.col.expires": ["过期时间", "Expires"],
 } satisfies Record<string, readonly [string, string]>;
 
 export type MessageKey = keyof typeof messages;

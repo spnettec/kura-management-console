@@ -38,6 +38,9 @@ export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Sessio
   const [propRows, setPropRows] = useState<Array<{ key: string; value: string }>>([]);
   const [factoryData, setFactoryData] = useState<unknown>();
   const [snapshotData, setSnapshotData] = useState<unknown>();
+  const [tamperList, setTamperList] = useState<Array<Record<string, unknown>>>([]);
+  const [keystoreList, setKeystoreList] = useState<Array<Record<string, unknown>>>([]);
+  const [keystoreEntries, setKeystoreEntries] = useState<Array<Record<string, unknown>>>([]);
 
   const [installUrl, setInstallUrl] = useState("");
   const [targetPid, setTargetPid] = useState("");
@@ -481,6 +484,117 @@ export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Sessio
                   <pre style={{ maxHeight: 320, overflow: "auto", fontSize: 12 }}>
                     {JSON.stringify(snapshotData, null, 2)}
                   </pre>
+                )}
+              </Space>
+            ),
+          },
+          {
+            key: "tamper",
+            label: t("catalog.tab.tamper"),
+            children: (
+              <Space direction="vertical" style={{ width: "100%" }}>
+                <Button
+                  disabled={!canRead || busy}
+                  loading={busy}
+                  onClick={async () => {
+                    const res = await runCatalog("kura.tamper.list");
+                    if (Array.isArray(res)) setTamperList(res as Array<Record<string, unknown>>);
+                  }}
+                >
+                  {t("catalog.refresh")}
+                </Button>
+                <Table
+                  size="small"
+                  pagination={{ pageSize: 8 }}
+                  rowKey={(r) => String(r.pid ?? "")}
+                  dataSource={tamperList}
+                  columns={[
+                    { title: "PID", dataIndex: "pid", key: "pid" },
+                    { title: t("catalog.col.name"), dataIndex: "displayName", key: "displayName" },
+                    {
+                      title: t("catalog.col.state"),
+                      dataIndex: "tampered",
+                      key: "tampered",
+                      render: (v: unknown) => (
+                        <Tag color={v ? "red" : "green"}>
+                          {v ? t("catalog.tamper.tampered") : t("catalog.tamper.clear")}
+                        </Tag>
+                      ),
+                    },
+                  ]}
+                />
+              </Space>
+            ),
+          },
+          {
+            key: "keystores",
+            label: t("catalog.tab.keystores"),
+            children: (
+              <Space direction="vertical" style={{ width: "100%" }}>
+                <Space wrap>
+                  <Button
+                    disabled={!canRead || busy}
+                    loading={busy}
+                    onClick={async () => {
+                      const res = await runCatalog("kura.keystore.list");
+                      if (Array.isArray(res)) setKeystoreList(res as Array<Record<string, unknown>>);
+                    }}
+                  >
+                    {t("catalog.refresh")}
+                  </Button>
+                  <Button
+                    disabled={!canRead || busy}
+                    onClick={async () => {
+                      const res = await runCatalog("kura.keystore.entries");
+                      if (Array.isArray(res)) setKeystoreEntries(res as Array<Record<string, unknown>>);
+                    }}
+                  >
+                    {t("catalog.keystore.entries")}
+                  </Button>
+                </Space>
+                <Table
+                  size="small"
+                  pagination={{ pageSize: 6 }}
+                  rowKey={(r) => String(r.keystoreServicePid ?? "")}
+                  dataSource={keystoreList}
+                  columns={[
+                    { title: "PID", dataIndex: "keystoreServicePid", key: "keystoreServicePid" },
+                    { title: t("catalog.col.type"), dataIndex: "type", key: "type" },
+                    { title: "Size", dataIndex: "size", key: "size" },
+                    {
+                      title: t("catalog.col.actions"),
+                      key: "actions",
+                      render: (_: unknown, row: Record<string, unknown>) => (
+                        <Button
+                          size="small"
+                          disabled={!canRead || busy}
+                          onClick={async () => {
+                            const res = await runCatalog("kura.keystore.entries", {
+                              target: String(row.keystoreServicePid ?? ""),
+                            });
+                            if (Array.isArray(res)) setKeystoreEntries(res as Array<Record<string, unknown>>);
+                          }}
+                        >
+                          {t("catalog.keystore.entries")}
+                        </Button>
+                      ),
+                    },
+                  ]}
+                />
+                {keystoreEntries.length > 0 && (
+                  <Table
+                    size="small"
+                    pagination={{ pageSize: 8 }}
+                    rowKey={(r) => `${String(r.keystoreServicePid ?? "")}:${String(r.alias ?? "")}`}
+                    dataSource={keystoreEntries}
+                    columns={[
+                      { title: "PID", dataIndex: "keystoreServicePid", key: "keystoreServicePid" },
+                      { title: t("catalog.col.alias"), dataIndex: "alias", key: "alias" },
+                      { title: t("catalog.col.type"), dataIndex: "type", key: "type" },
+                      { title: t("catalog.col.subject"), dataIndex: "subjectDN", key: "subjectDN", ellipsis: true },
+                      { title: t("catalog.col.expires"), dataIndex: "expirationDate", key: "expirationDate" },
+                    ]}
+                  />
                 )}
               </Space>
             ),

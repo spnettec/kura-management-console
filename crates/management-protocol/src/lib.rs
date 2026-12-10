@@ -31,6 +31,10 @@ pub const CATALOG_READ_METHODS: &[&str] = &[
     "kura.system.kuraProperties",
     "kura.system.frameworkProperties",
     "kura.system.extendedProperties",
+    "kura.tamper.list",
+    "kura.tamper.status",
+    "kura.keystore.list",
+    "kura.keystore.entries",
 ];
 // Unrecognized future operations are conservative until explicitly classified.
 pub fn has_side_effect(operation: i32) -> bool {
@@ -120,6 +124,30 @@ impl v1::KuraCatalogRead {
                 }
                 let id = decimal_snapshot_id(&self.snapshot_id)?;
                 Some((method, Some(serde_json::json!({ "id": id }))))
+            }
+            "kura.tamper.status" => {
+                if !valid_pid(&self.target)
+                    || !self.locale.is_empty()
+                    || !self.snapshot_id.is_empty()
+                {
+                    return None;
+                }
+                Some((method, Some(serde_json::json!({ "pid": self.target }))))
+            }
+            "kura.keystore.entries" => {
+                if !self.locale.is_empty() || !self.snapshot_id.is_empty() {
+                    return None;
+                }
+                if self.target.is_empty() {
+                    Some((method, None))
+                } else if valid_pid(&self.target) {
+                    Some((
+                        method,
+                        Some(serde_json::json!({ "keystoreServicePid": self.target })),
+                    ))
+                } else {
+                    None
+                }
             }
             _ => {
                 if !self.target.is_empty()
