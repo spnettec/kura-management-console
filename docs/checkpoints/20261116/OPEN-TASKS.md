@@ -1,3 +1,15 @@
+## 2026-12-10 R404 R401 候选 Core 四网关终验一次通过；Core 标签第四次移至 `1011f51307` 并同步发行记录；R389 第 10–11 项补齐
+
+- **R401 四网关终验通过**：切换代理节点后 `cdn-images.orbstack.dev` 畅通，停掉旧守护后直接运行 `four-gateway-r401/control/run1.sh`——**12 步一次通过**（`ALL STEPS PASSED`，4/4 台 `online=True` 且 `kuraAvailable=True`，`check-run.py` 0 条错误类日志命中，`rc=0`，四台来宾/compose/卷/httpd 全清，R21 未动）。
+- **Core 标签第四次移动（R404）**：按用户决定，kura 附注标签 `v2026.12.0-yofc` 从 `995be9ce0b`（标签对象 `2cfce507…`）移至 `1011f513076affca99e76d5e56311acc6e722d89`（新标签对象 `41a766ff861f23f02655d57fa5182badc9f49765`），**仅强制推送至 fork `heyoulin`**（上游 `origin` 回读为空）；发行包换为 `kura_6.0.0+api2~git20261208144228.1011f51-1_arm64.deb`（SHA-256 `1b0b91b5cc025938cdd388897a015565fea20fd84f016d88642c604643773124`）；`manifest.json`（core 块、amendments 第七条、`verification.currentReleaseSet` → R401）与 `operations-notes-zh.md` 第 10 节同步更新。证据存 `.management-restart-20261201/release-tag-move-r404/evidence/`。
+- **R389 第 10（防篡改状态）、11（密钥库只读）补齐**：
+  - `kura-networking` `cd75134`：`CatalogReads` 新增 `kura.tamper.list`、`kura.tamper.status`、`kura.keystore.list`、`kura.keystore.entries`（仅投影元数据、绝不带出私钥/密钥材料，直接绑定 `org.eclipse.kura.api` 公开的 `TamperDetectionService` 与 `KeystoreService`），bundle 176 项测试全过。
+  - `kura-management-agent` `ee82a5d`：`KURA_METHODS` 放行这 4 个方法。
+  - `kura-management-console` `de133283`：协议 `CATALOG_READ_METHODS` 增补校验（25/25 过），React `CatalogPanel` 新增“防篡改状态”“密钥库”双语页签，前端构建通过。
+  - 至此 R389 第一批 **1–11 项全部 + 提前并入的 #15（部署包上传/安装/卸载）** 全链路代码已全部推到各自 `heyoulin-kura` 分支头（标签均未动）。
+
+不改签收，完整 **8/12**。
+
 ## 2026-12-10 R403 用户两项决定落地推进：Core 标签移动待 R401 放行；R389 第一批（1–9 项）与提前的部署包上传/安装/卸载（#15）协议、桥、Agent、中心与前端全链路代码落地并通过单测
 
 - **用户 2026-12-10 两项决定**：
