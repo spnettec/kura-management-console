@@ -1,6 +1,6 @@
 //! Durable installation settings. Environment variables remain explicit advanced
 //! overrides; a configured installation never falls back to admin/admin.
-use crate::{auth, config::Config, settings_files as files};
+use crate::{auth, config::Config, db::{self, DbPool}, settings_files as files};
 use anyhow::{Context, Result, ensure};
 use serde::{Deserialize, Serialize};
 use std::{
@@ -107,11 +107,12 @@ pub(crate) fn load() -> Result<Option<Loaded>> {
 }
 
 pub(crate) fn connection() -> Result<(String, String, Option<Loaded>)> {
-    let saved = load()?;
-    ensure_legacy_allowed(&state_dir()?, saved.is_some())?;
+    let root = state_dir()?;
+    let saved = load_at(&root)?;
+    ensure_legacy_allowed(&root, saved.is_some())?;
     let database = crate::config::setting("DATABASE_URL")?
         .or_else(|| saved.as_ref().map(|s| s.settings.database_url.clone()))
-        .context("database is not configured; complete the setup wizard")?;
+        .unwrap_or_else(|| db::default_sqlite_url(&root));
     let key = crate::config::setting("CONSOLE_DATA_KEY_FILE")?
         .or_else(|| saved.as_ref().map(|s| s.settings.data_key_file.clone()))
         .context("data key is not configured; complete the setup wizard")?;
@@ -151,8 +152,8 @@ pub(crate) fn ensure_legacy_allowed(root: &Path, configured: bool) -> Result<()>
     Ok(())
 }
 
-pub(crate) async fn verify_database(pool: &sqlx::PgPool, saved: &Loaded) -> Result<()> {
-    let matches: bool = sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM mgmt_console_installation WHERE singleton AND installation_id=$1 AND setup_operation_id=$2 AND config_digest=$3)")
+pub(crate) async fn verify_database(pool: &DbPool, saved: &Loaded) -> Result<()> {
+    let matches: bool = db::query_scalar("SELECT EXISTS(SELECT 1 FROM mgmt_console_installation WHERE singleton AND installation_id=$1 AND setup_operation_id=$2 AND config_digest=$3)")
         .bind(saved.settings.installation_id).bind(saved.settings.operation_id).bind(&saved.selection.digest)
         .fetch_one(pool).await?;
     ensure!(
@@ -160,7 +161,7 @@ pub(crate) async fn verify_database(pool: &sqlx::PgPool, saved: &Loaded) -> Resu
         "configured installation is bound to a different database"
     );
     let admins: i64 =
-        sqlx::query_scalar("SELECT count(*) FROM mgmt_users WHERE enabled AND role='admin'")
+        db::query_scalar("SELECT count(*) FROM mgmt_users WHERE enabled AND role='admin'")
             .fetch_one(pool)
             .await?;
     ensure!(
@@ -170,19 +171,15 @@ pub(crate) async fn verify_database(pool: &sqlx::PgPool, saved: &Loaded) -> Resu
     Ok(())
 }
 
-pub(crate) async fn connect_database(url: &str, saved: Option<&Loaded>) -> Result<sqlx::PgPool> {
+pub(crate) async fn connect_database(url: &str, saved: Option<&Loaded>) -> Result<DbPool> {
     let Some(saved) = saved else {
         return crate::db::connect(url).await;
     };
-    let pool = sqlx::postgres::PgPoolOptions::new()
-        .max_connections(12)
-        .acquire_timeout(std::time::Duration::from_secs(5))
-        .connect(url)
-        .await?;
+    let pool = crate::db::connect_pool(url, 12, false).await?;
     // An advanced URL override must prove the existing installation identity
     // before any DDL or key binding touches the selected database.
     verify_database(&pool, saved).await?;
     crate::database_recovery::verify_cutover(Path::new(&saved.settings.config.state_dir), &pool).await?;
-    sqlx::migrate!("../../migrations").run(&pool).await?;
+    pool.migrate().await?;
     Ok(pool)
 }

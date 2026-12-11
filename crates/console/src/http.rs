@@ -7,7 +7,7 @@ mod ca_enrollment_http;
 use crate::{
     auth,
     config::Config,
-    db,
+    db::{self, DbPool, DbRow},
     task_crypto::{TaskCipher, TaskContext},
     transfer,
 };
@@ -27,7 +27,6 @@ use axum::{
 use chrono::{DateTime, Utc};
 use serde::Deserialize;
 use serde_json::{Value, json};
-use sqlx::{PgPool, Row};
 use std::{
     collections::{HashMap, VecDeque},
     io::Write as _,
@@ -48,7 +47,7 @@ mod http_tls_tests;
 
 #[derive(Clone)]
 pub struct App {
-    pub pool: PgPool,
+    pub pool: DbPool,
     // Shared so the runtime task-key rotation swaps it without a restart.
     pub cipher: Arc<tokio::sync::RwLock<TaskCipher>>,
     pub config: Config,
@@ -61,7 +60,7 @@ pub struct App {
 }
 impl App {
     pub fn new(
-        pool: PgPool,
+        pool: DbPool,
         config: Config,
         cipher: TaskCipher,
         task_key_file: std::path::PathBuf,
@@ -239,7 +238,7 @@ async fn ready(State(app): State<App>) -> Result<Json<Value>, ApiError> {
     if app.tls.as_ref().is_some_and(|runtime| !runtime.healthy()) {
         return Err(ApiError::new(StatusCode::SERVICE_UNAVAILABLE, "CONFLICT"));
     }
-    sqlx::query("SELECT 1").execute(&app.pool).await?;
+    db::query("SELECT 1").execute(&app.pool).await?;
     Ok(Json(json!({"status":"ready","protocolMajor":1})))
 }
 
@@ -347,7 +346,7 @@ async fn login(
         }
         q.push_back(Instant::now());
     }
-    let row = sqlx::query(
+    let row = db::query(
         "SELECT id,tenant_id,password_hash,must_change_password FROM mgmt_users WHERE username=$1 AND enabled",
     )
     .bind(&input.username)
@@ -366,13 +365,14 @@ async fn login(
     let csrf = auth::random_token();
     let id: Uuid = row.get("id");
     let mut tx = app.pool.begin().await?;
-    sqlx::query("DELETE FROM mgmt_sessions WHERE expires_at<now() OR user_id=$1")
+    db::query("DELETE FROM mgmt_sessions WHERE expires_at<now() OR user_id=$1")
         .bind(id)
-        .execute(&mut *tx)
+        .execute(&mut tx)
         .await?;
-    sqlx::query("INSERT INTO mgmt_sessions(token_hash,user_id,csrf,expires_at) VALUES($1,$2,$3,now()+interval '8 hours')")
-        .bind(auth::hash(token.as_bytes())).bind(id).bind(&csrf).execute(&mut *tx).await?;
-    sqlx::query("INSERT INTO mgmt_audit(tenant_id,actor,operation,target,outcome) VALUES($1,$2,'session.login',$2,'SUCCEEDED')").bind(row.get::<String,_>("tenant_id")).bind(id.to_string()).execute(&mut *tx).await?;
+    let session_expires = Utc::now() + chrono::Duration::hours(8);
+    db::query("INSERT INTO mgmt_sessions(token_hash,user_id,csrf,expires_at) VALUES($1,$2,$3,$4)")
+        .bind(auth::hash(token.as_bytes())).bind(id).bind(&csrf).bind(session_expires).execute(&mut tx).await?;
+    db::query("INSERT INTO mgmt_audit(tenant_id,actor,operation,target,outcome) VALUES($1,$2,'session.login',$2,'SUCCEEDED')").bind(row.get::<String,_>("tenant_id")).bind(id.to_string()).execute(&mut tx).await?;
     tx.commit().await?;
     Ok((
         [(
@@ -403,8 +403,8 @@ async fn change_password(
         .try_acquire_owned()
         .map_err(|_| ApiError::new(StatusCode::TOO_MANY_REQUESTS, "RESOURCE_EXHAUSTED"))?;
     let mut tx = app.pool.begin().await?;
-    let row=sqlx::query("SELECT password_hash,must_change_password FROM mgmt_users WHERE id=$1 AND enabled FOR UPDATE")
-        .bind(p.id).fetch_optional(&mut *tx).await?.ok_or(ApiError::unauthorized())?;
+    let row=db::query("SELECT password_hash,must_change_password FROM mgmt_users WHERE id=$1 AND enabled FOR UPDATE")
+        .bind(p.id).fetch_optional(&mut tx).await?.ok_or(ApiError::unauthorized())?;
     let forced: bool = row.get("must_change_password");
     let encoded: String = row.get("password_hash");
     // Initial setup already authenticated admin/admin. Ordinary changes prove
@@ -418,8 +418,8 @@ async fn change_password(
         }
     };
     if !valid {
-        sqlx::query("INSERT INTO mgmt_audit(tenant_id,actor,operation,target,outcome) VALUES($1,$2,'user.password.change',$2,'UNAUTHENTICATED')")
-            .bind(&p.tenant_id).bind(p.id.to_string()).execute(&mut *tx).await?;
+        db::query("INSERT INTO mgmt_audit(tenant_id,actor,operation,target,outcome) VALUES($1,$2,'user.password.change',$2,'UNAUTHENTICATED')")
+            .bind(&p.tenant_id).bind(p.id.to_string()).execute(&mut tx).await?;
         tx.commit().await?;
         return Err(ApiError::unauthorized());
     }
@@ -427,20 +427,20 @@ async fn change_password(
         .await
         .map_err(|_| ApiError::new(StatusCode::INTERNAL_SERVER_ERROR, "INTERNAL"))?
         .map_err(|_| ApiError::new(StatusCode::BAD_REQUEST, "INVALID_ARGUMENT"))?;
-    sqlx::query("UPDATE mgmt_users SET password_hash=$2,must_change_password=false WHERE id=$1")
+    db::query("UPDATE mgmt_users SET password_hash=$2,must_change_password=false WHERE id=$1")
         .bind(p.id)
         .bind(&hashed)
-        .execute(&mut *tx)
+        .execute(&mut tx)
         .await?;
     // The verified current session stays; every other session of the user dies.
     let current_hash = auth::cookie(&headers).map(|t| auth::hash(t.as_bytes()));
-    sqlx::query("DELETE FROM mgmt_sessions WHERE user_id=$1 AND token_hash<>COALESCE($2,'')")
+    db::query("DELETE FROM mgmt_sessions WHERE user_id=$1 AND token_hash<>COALESCE($2,'')")
         .bind(p.id)
         .bind(current_hash)
-        .execute(&mut *tx)
+        .execute(&mut tx)
         .await?;
-    sqlx::query("INSERT INTO mgmt_audit(tenant_id,actor,operation,target,outcome) VALUES($1,$2,'user.password.change',$2,'SUCCEEDED')")
-        .bind(&p.tenant_id).bind(p.id.to_string()).execute(&mut *tx).await?;
+    db::query("INSERT INTO mgmt_audit(tenant_id,actor,operation,target,outcome) VALUES($1,$2,'user.password.change',$2,'SUCCEEDED')")
+        .bind(&p.tenant_id).bind(p.id.to_string()).execute(&mut tx).await?;
     tx.commit().await?;
     Ok((StatusCode::OK, Json(json!({"ok":true}))).into_response())
 }
@@ -454,7 +454,7 @@ async fn logout(State(app): State<App>, headers: HeaderMap) -> Result<Response, 
     let p = auth::principal(&app.pool, &headers).await?;
     auth::csrf(&headers, &p, &app.origin())?;
     if let Some(token) = auth::cookie(&headers) {
-        sqlx::query("DELETE FROM mgmt_sessions WHERE token_hash=$1")
+        db::query("DELETE FROM mgmt_sessions WHERE token_hash=$1")
             .bind(auth::hash(token.as_bytes()))
             .execute(&app.pool)
             .await?;
@@ -506,7 +506,7 @@ fn certificate_pem_sha256(value: &str) -> Result<String, ApiError> {
     Ok(auth::hash(certificate.as_ref()))
 }
 
-fn signer_json(row: sqlx::postgres::PgRow) -> serde_json::Value {
+fn signer_json(row: DbRow) -> serde_json::Value {
     json!({
         "keyId": row.get::<String, _>("key_id"),
         "publicKeySha256": row.get::<String, _>("public_key_sha256"),
@@ -531,7 +531,7 @@ async fn transfer_signers(
     let Query(page) = page?;
     let principal = auth::principal(&app.pool, &headers).await?;
     require_admin(&principal)?;
-    let rows = sqlx::query(
+    let rows = db::query(
         "SELECT key_id,public_key_sha256,status,created_at,revoked_at \
          FROM mgmt_transfer_signers WHERE tenant_id=$1 \
          ORDER BY created_at DESC,key_id LIMIT 100 OFFSET $2",
@@ -564,22 +564,22 @@ async fn register_transfer_signer(
         .map_err(|_| ApiError::new(StatusCode::BAD_REQUEST, "INVALID_ARGUMENT"))?;
     let digest = auth::hash(&transfer::ed25519_public_der(&raw)?);
     let mut transaction = app.pool.begin().await?;
-    let inserted = sqlx::query(
+    let inserted = db::query(
         "INSERT INTO mgmt_transfer_signers(key_id,tenant_id,public_key_sha256) \
          VALUES($1,$2,$3) ON CONFLICT(key_id) DO NOTHING RETURNING key_id",
     )
     .bind(&input.key_id)
     .bind(&principal.tenant_id)
     .bind(&digest)
-    .fetch_optional(&mut *transaction)
+    .fetch_optional(&mut transaction)
     .await
     .map_err(unique_conflict)?;
     if inserted.is_none() {
-        let existing = sqlx::query(
+        let existing = db::query(
             "SELECT tenant_id,public_key_sha256,status FROM mgmt_transfer_signers WHERE key_id=$1",
         )
         .bind(&input.key_id)
-        .fetch_optional(&mut *transaction)
+        .fetch_optional(&mut transaction)
         .await?;
         let same = existing.is_some_and(|row| {
             row.get::<String, _>("tenant_id") == principal.tenant_id
@@ -591,7 +591,7 @@ async fn register_transfer_signer(
         }
     }
     db::audit(
-        &mut *transaction,
+        &mut transaction,
         &principal.tenant_id,
         &principal.id.to_string(),
         "transfer.signer.register",
@@ -616,18 +616,18 @@ async fn revoke_transfer_signer(
     auth::csrf(&headers, &principal, &app.origin())?;
     require_admin(&principal)?;
     let mut transaction = app.pool.begin().await?;
-    let row = sqlx::query(
+    let row = db::query(
         "UPDATE mgmt_transfer_signers SET status='REVOKED',revoked_at=now() \
          WHERE key_id=$1 AND tenant_id=$2 AND status='ACTIVE' \
          RETURNING public_key_sha256",
     )
     .bind(&key_id)
     .bind(&principal.tenant_id)
-    .fetch_optional(&mut *transaction)
+    .fetch_optional(&mut transaction)
     .await?
     .ok_or(ApiError::new(StatusCode::NOT_FOUND, "NOT_FOUND"))?;
     db::audit(
-        &mut *transaction,
+        &mut transaction,
         &principal.tenant_id,
         &principal.id.to_string(),
         "transfer.signer.revoke",
@@ -643,7 +643,7 @@ async fn revoke_transfer_signer(
     })))
 }
 
-fn issuance_json(row: sqlx::postgres::PgRow) -> serde_json::Value {
+fn issuance_json(row: DbRow) -> serde_json::Value {
     json!({
         "transferId": row.get::<Uuid, _>("transfer_id"),
         "approvalId": row.get::<Uuid, _>("approval_id"),
@@ -672,7 +672,7 @@ async fn transfer_issuances(
     let Query(page) = page?;
     let principal = auth::principal(&app.pool, &headers).await?;
     require_admin(&principal)?;
-    let rows = sqlx::query(
+    let rows = db::query(
         "SELECT i.transfer_id,i.approval_id,a.gateway_id,a.expected_generation,a.to_generation, \
                 a.new_gateway_id,a.new_endpoint,i.signer_key_id,i.issued_by,u.username AS issued_by_name, \
                 i.issued_at,i.revoked_at,ru.username AS revoked_by_name \
@@ -704,28 +704,28 @@ async fn revoke_transfer_issuance(
     auth::csrf(&headers, &principal, &app.origin())?;
     require_admin(&principal)?;
     let mut transaction = app.pool.begin().await?;
-    sqlx::query(
+    db::query(
         "SELECT 1 FROM mgmt_transfer_issuances i \
          JOIN mgmt_transfer_approvals a ON a.id=i.approval_id \
          WHERE i.transfer_id=$1 AND a.tenant_id=$2",
     )
     .bind(transfer_id)
     .bind(&principal.tenant_id)
-    .fetch_optional(&mut *transaction)
+    .fetch_optional(&mut transaction)
     .await?
     .ok_or(ApiError::new(StatusCode::NOT_FOUND, "NOT_FOUND"))?;
-    let row = sqlx::query(
-        "UPDATE mgmt_transfer_issuances i SET revoked_at=now(),revoked_by=$2 \
-         WHERE i.transfer_id=$1 AND i.revoked_at IS NULL \
-         RETURNING i.signer_key_id",
+    let row = db::query(
+        "UPDATE mgmt_transfer_issuances SET revoked_at=now(),revoked_by=$2 \
+         WHERE transfer_id=$1 AND revoked_at IS NULL \
+         RETURNING signer_key_id",
     )
     .bind(transfer_id)
     .bind(principal.id)
-    .fetch_optional(&mut *transaction)
+    .fetch_optional(&mut transaction)
     .await?
     .ok_or(ApiError::new(StatusCode::CONFLICT, "CONFLICT"))?;
     db::audit(
-        &mut *transaction,
+        &mut transaction,
         &principal.tenant_id,
         &principal.id.to_string(),
         "transfer.revocation",
@@ -741,7 +741,7 @@ async fn revoke_transfer_issuance(
     })))
 }
 
-fn approval_json(row: sqlx::postgres::PgRow) -> serde_json::Value {
+fn approval_json(row: DbRow) -> serde_json::Value {
     json!({
         "id": row.get::<Uuid, _>("id"),
         "gatewayId": row.get::<String, _>("gateway_id"),
@@ -775,7 +775,7 @@ async fn transfer_approvals(
     let Query(page) = page?;
     let principal = auth::principal(&app.pool, &headers).await?;
     require_admin(&principal)?;
-    let rows = sqlx::query(&format!(
+    let rows = db::query(&format!(
         "{TRANSFER_APPROVALS} WHERE a.tenant_id=$1 \
          ORDER BY a.created_at DESC,a.id LIMIT 100 OFFSET $2"
     ))
@@ -817,16 +817,16 @@ async fn request_transfer_approval(
     let certificate_hash = certificate_pem_sha256(&input.new_client_certificate_pem)?;
     let approval_id = Uuid::new_v4();
     let mut transaction = app.pool.begin().await?;
-    let gateway = sqlx::query(
+    let gateway = db::query(
         "SELECT binding_generation FROM mgmt_gateways WHERE id=$1 AND tenant_id=$2 AND enabled",
     )
     .bind(&gateway_id)
     .bind(&principal.tenant_id)
-    .fetch_optional(&mut *transaction)
+    .fetch_optional(&mut transaction)
     .await?
     .ok_or(ApiError::new(StatusCode::NOT_FOUND, "NOT_FOUND"))?;
     let generation = gateway.get::<i64, _>("binding_generation");
-    sqlx::query(
+    db::query(
         "INSERT INTO mgmt_transfer_approvals( \
             id,tenant_id,gateway_id,expected_generation,to_generation,new_gateway_id, \
             new_endpoint,new_client_ca_sha256,new_client_certificate_sha256,requested_by \
@@ -842,11 +842,11 @@ async fn request_transfer_approval(
     .bind(&ca_hash)
     .bind(&certificate_hash)
     .bind(principal.id)
-    .execute(&mut *transaction)
+    .execute(&mut transaction)
     .await
     .map_err(unique_conflict)?;
     db::audit(
-        &mut *transaction,
+        &mut transaction,
         &principal.tenant_id,
         &principal.id.to_string(),
         "transfer.approval.request",
@@ -977,7 +977,7 @@ async fn register_gateway(
     .map_err(unique_conflict)?;
     let mut response = json!({"id":input.id,"name":input.name,"certificateSha256":fingerprint,"bindingGeneration":1});
     if let Some((token, issued_at, ciphertext, token_hash)) = bundle {
-        let result = sqlx::query(
+        let result = db::query(
             "UPDATE mgmt_gateways SET identity_bundle_token_hash=$1,identity_bundle_ciphertext=$2,identity_bundle_issued_at=$3 \
              WHERE id=$4 AND tenant_id=$5 AND identity_bundle_token_hash IS NULL",
         )
@@ -986,14 +986,14 @@ async fn register_gateway(
         .bind(issued_at)
         .bind(&input.id)
         .bind(&p.tenant_id)
-        .execute(&mut *tx)
+        .execute(&mut tx)
         .await?;
         if result.rows_affected() != 1 {
-            db::audit(&mut *tx, &p.tenant_id, &p.username, "gateway.identity-bundle.issue", &input.id, "FAILED")
+            db::audit(&mut tx, &p.tenant_id, &p.username, "gateway.identity-bundle.issue", &input.id, "FAILED")
                 .await?;
             return Err(ApiError::new(StatusCode::INTERNAL_SERVER_ERROR, "INTERNAL"));
         }
-        db::audit(&mut *tx, &p.tenant_id, &p.username, "gateway.identity-bundle.issue", &input.id, "SUCCEEDED")
+        db::audit(&mut tx, &p.tenant_id, &p.username, "gateway.identity-bundle.issue", &input.id, "SUCCEEDED")
             .await?;
         response["identityBundleToken"] = json!(token);
         response["identityBundleUrl"] =
@@ -1025,13 +1025,13 @@ async fn identity_bundle(
     let cipher = app.cipher.read().await;
     let mut tx = app.pool.begin().await?;
     cipher.lock_storage(&mut tx).await?;
-    let row = sqlx::query(
+    let row = db::query(
         "SELECT identity_bundle_token_hash,identity_bundle_ciphertext,identity_bundle_issued_at,identity_bundle_delivered_at \
          FROM mgmt_gateways WHERE id=$1 AND tenant_id=$2",
     )
     .bind(&id)
     .bind(&p.tenant_id)
-    .fetch_optional(&mut *tx)
+    .fetch_optional(&mut tx)
     .await?
     .ok_or(ApiError::new(StatusCode::NOT_FOUND, "NOT_FOUND"))?;
     let token_hash: Option<String> = row.get("identity_bundle_token_hash");
@@ -1113,19 +1113,19 @@ async fn identity_bundle(
             format!("{id}-identity-bundle.tar"),
         )
     };
-    let result = sqlx::query(
+    let result = db::query(
         "UPDATE mgmt_gateways SET identity_bundle_delivered_at=now(),identity_bundle_token_hash=NULL,identity_bundle_ciphertext=NULL \
          WHERE id=$1 AND tenant_id=$2 AND identity_bundle_delivered_at IS NULL AND identity_bundle_token_hash=$3",
     )
     .bind(&id)
     .bind(&p.tenant_id)
     .bind(&token_hash)
-    .execute(&mut *tx)
+    .execute(&mut tx)
     .await?;
     if result.rows_affected() != 1 {
         return Err(ApiError::new(StatusCode::NOT_FOUND, "NOT_FOUND"));
     }
-    db::audit(&mut *tx, &p.tenant_id, &p.username, "gateway.identity-bundle.deliver", &id, "SUCCEEDED")
+    db::audit(&mut tx, &p.tenant_id, &p.username, "gateway.identity-bundle.deliver", &id, "SUCCEEDED")
         .await?;
     tx.commit().await?;
     Ok((
@@ -1197,7 +1197,7 @@ async fn settings_client_ca(
         json!({"caFingerprint":status["caFingerprint"],"pendingFingerprint":status["pendingCaFingerprint"],
             "restartRequired":false,"activationRequired":status["pendingCaFingerprint"].is_string()})
     } else { crate::settings::client_ca_status(&app.effective_config())? };
-    let affected: i64 = sqlx::query_scalar("SELECT count(*) FROM mgmt_gateways")
+    let affected: i64 = db::query_scalar("SELECT count(*) FROM mgmt_gateways")
         .fetch_one(&app.pool)
         .await?;
     status["registeredGateways"] = json!(affected);
@@ -1221,7 +1221,7 @@ async fn settings_client_ca_put(
     let Json(input) = input?;
     let fingerprint = crate::client_ca_store::validate(&input.client_ca_pem)
         .map_err(|_| ApiError::new(StatusCode::BAD_REQUEST, "INVALID_ARGUMENT"))?;
-    let affected: i64 = sqlx::query_scalar("SELECT count(*) FROM mgmt_gateways")
+    let affected: i64 = db::query_scalar("SELECT count(*) FROM mgmt_gateways")
         .fetch_one(&app.pool)
         .await?;
     let _guard = match &app.tls { Some(runtime) => Some(runtime.changes.lock().await), None => None };
@@ -1239,7 +1239,7 @@ async fn settings_tls_activation(State(app): State<App>, headers: HeaderMap) -> 
     let runtime = app.tls.as_ref().ok_or(ApiError::new(StatusCode::SERVICE_UNAVAILABLE, "UNSUPPORTED"))?;
     let _guard = runtime.changes.lock().await;
     let mut status = runtime.status()?;
-    status["registeredGateways"] = json!(sqlx::query_scalar::<_, i64>("SELECT count(*) FROM mgmt_gateways")
+    status["registeredGateways"] = json!(db::query_scalar::<i64>("SELECT count(*) FROM mgmt_gateways")
         .fetch_one(&app.pool).await?);
     Ok(Json(status))
 }
@@ -1520,7 +1520,7 @@ async fn rotate_gateway_certificate(
     let mut tx = app.pool.begin().await?;
     cipher.lock_storage(&mut tx).await?;
     if !crate::gateway_certificate::begin_application(&mut tx,&original).await? {
-        db::audit(&mut *tx,&p.tenant_id,&p.username,"gateway.certificate.rotate",&id,"REJECTED").await?;
+        db::audit(&mut tx,&p.tenant_id,&p.username,"gateway.certificate.rotate",&id,"REJECTED").await?;
         tx.commit().await?;
         // Legacy clients do not inspect a state field. A refused credential transaction must stay non-2xx.
         return Err(ApiError::new(StatusCode::CONFLICT,"CONFLICT"));
@@ -1556,7 +1556,7 @@ async fn rotate_gateway_certificate(
         issued_token = Some(token);
         // A new rotation package replaces any un-delivered package; the old
         // token/ciphertext are wiped so they can never be delivered.
-        sqlx::query(
+        db::query(
             "UPDATE mgmt_gateways SET identity_bundle_token_hash=$1,identity_bundle_ciphertext=$2,identity_bundle_issued_at=$3,identity_bundle_delivered_at=NULL \
              WHERE id=$4 AND tenant_id=$5",
         )
@@ -1565,7 +1565,7 @@ async fn rotate_gateway_certificate(
         .bind(issued_at)
         .bind(&id)
         .bind(&p.tenant_id)
-        .execute(&mut *tx)
+        .execute(&mut tx)
         .await?;
     }
     tx.commit().await?;
@@ -1645,10 +1645,14 @@ async fn settings_task_key_rotate(
         .into_response())
 }
 
-fn gateway_json(r: sqlx::postgres::PgRow) -> Value {
-    json!({"id":r.get::<String,_>("id"),"name":r.get::<String,_>("name"),"online":r.get::<bool,_>("online"),"enabled":r.get::<bool,_>("enabled"),"kuraAvailable":r.get::<bool,_>("kura_available"),"lastSeen":r.get::<Option<DateTime<Utc>>,_>("last_seen"),"agentVersion":r.get::<Option<String>,_>("agent_version"),"capabilities":r.get::<Value,_>("capabilities"),"revision":r.get::<i64,_>("revision"),"uptimeSeconds":r.get::<i64,_>("uptime_seconds"),"bindingGeneration":r.get::<i64,_>("binding_generation"),"certificateSha256":r.get::<String,_>("certificate_sha256")})
+fn gateway_json(r: DbRow) -> Value {
+    let enabled: bool = r.get("enabled");
+    let last_seen: Option<DateTime<Utc>> = r.get("last_seen");
+    let online = enabled
+        && last_seen.is_some_and(|at| Utc::now() - at < chrono::Duration::seconds(15));
+    json!({"id":r.get::<String,_>("id"),"name":r.get::<String,_>("name"),"online":online,"enabled":enabled,"kuraAvailable":r.get::<bool,_>("kura_available"),"lastSeen":last_seen,"agentVersion":r.get::<Option<String>,_>("agent_version"),"capabilities":r.get::<Value,_>("capabilities"),"revision":r.get::<i64,_>("revision"),"uptimeSeconds":r.get::<i64,_>("uptime_seconds"),"bindingGeneration":r.get::<i64,_>("binding_generation"),"certificateSha256":r.get::<String,_>("certificate_sha256")})
 }
-const GATEWAYS: &str = "SELECT *,coalesce(last_seen>now()-interval '15 seconds' AND enabled,false) AS online FROM mgmt_gateways";
+const GATEWAYS: &str = "SELECT * FROM mgmt_gateways";
 async fn gateways(
     State(app): State<App>,
     headers: HeaderMap,
@@ -1659,7 +1663,7 @@ async fn gateways(
     if !p.can_query() {
         return Err(ApiError::forbidden());
     }
-    let rows = sqlx::query(&format!(
+    let rows = db::query(&format!(
         "{GATEWAYS} WHERE tenant_id=$1 ORDER BY id LIMIT 100 OFFSET $2"
     ))
     .bind(&p.tenant_id)
@@ -1677,7 +1681,7 @@ async fn gateway(
 ) -> Result<Json<Value>, ApiError> {
     let Path(id) = path?;
     let p = auth::principal(&app.pool, &headers).await?;
-    let row = sqlx::query(&format!("{GATEWAYS} WHERE tenant_id=$1 AND id=$2"))
+    let row = db::query(&format!("{GATEWAYS} WHERE tenant_id=$1 AND id=$2"))
         .bind(&p.tenant_id)
         .bind(id)
         .fetch_optional(&app.pool)
@@ -1756,7 +1760,7 @@ async fn upload_software_package(
         .map_err(|_| ApiError::new(StatusCode::SERVICE_UNAVAILABLE, "INTERNAL"))?;
         return Err(ApiError::forbidden());
     }
-    let exists: bool = sqlx::query_scalar(
+    let exists: bool = db::query_scalar(
         "SELECT EXISTS(SELECT 1 FROM mgmt_gateways WHERE id=$1 AND tenant_id=$2 AND enabled)",
     )
     .bind(&id)
@@ -1828,7 +1832,7 @@ async fn upload_deployment_package(
         .map_err(|_| ApiError::new(StatusCode::SERVICE_UNAVAILABLE, "INTERNAL"))?;
         return Err(ApiError::forbidden());
     }
-    let exists: bool = sqlx::query_scalar(
+    let exists: bool = db::query_scalar(
         "SELECT EXISTS(SELECT 1 FROM mgmt_gateways WHERE id=$1 AND tenant_id=$2 AND enabled)",
     )
     .bind(&id)
@@ -2079,12 +2083,12 @@ async fn create_task(
     let cipher = app.cipher.read().await;
     let mut tx = app.pool.begin().await?;
     cipher.lock_storage(&mut tx).await?;
-    let exists: bool = sqlx::query_scalar(
+    let exists: bool = db::query_scalar(
         "SELECT EXISTS(SELECT 1 FROM mgmt_gateways WHERE id=$1 AND tenant_id=$2 AND enabled)",
     )
     .bind(&id)
     .bind(&p.tenant_id)
-    .fetch_one(&mut *tx)
+    .fetch_one(&mut tx)
     .await?;
     if !exists {
         return Err(ApiError::new(StatusCode::NOT_FOUND, "NOT_FOUND"));
@@ -2093,10 +2097,12 @@ async fn create_task(
         crate::gateway_certificate::maintenance_guard(&mut tx,&p.tenant_id,&id).await?;
     }
     // Serialize admission only, not task execution, so limits hold under concurrent requests.
-    sqlx::query("SELECT pg_advisory_xact_lock(794654,1)")
-        .execute(&mut *tx)
-        .await?;
-    let previous=sqlx::query("SELECT id,tenant_id,gateway_id,operation,state,input FROM mgmt_tasks WHERE actor_id=$1 AND gateway_id=$2 AND idempotency_key=$3").bind(p.id).bind(&id).bind(&input.idempotency_key).fetch_optional(&mut *tx).await?;
+    if !tx.is_sqlite() {
+        db::query("SELECT pg_advisory_xact_lock(794654,1)")
+            .execute(&mut tx)
+            .await?;
+    }
+    let previous=db::query("SELECT id,tenant_id,gateway_id,operation,state,input FROM mgmt_tasks WHERE actor_id=$1 AND gateway_id=$2 AND idempotency_key=$3").bind(p.id).bind(&id).bind(&input.idempotency_key).fetch_optional(&mut tx).await?;
     let replay = previous.is_some();
     let previous_payload=previous.as_ref().map(|row|cipher.open_row(row,"input")).transpose()?;
     crate::imported_tasks::materialize(&mut payload,previous_payload.as_ref()).map_err(|_|ApiError::new(StatusCode::CONFLICT,"CONFLICT"))?;
@@ -2133,38 +2139,55 @@ async fn create_task(
             } else {
                 "kura.snapshot.write"
             };
-            let capable: bool = sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM mgmt_gateways WHERE id=$1 AND capabilities ? $2 AND ($3<>29 OR capabilities ? 'recovery.ordinary.v1') AND last_seen>now()-interval '15 seconds')")
-                .bind(&id).bind(capability).bind(operation).fetch_one(&mut *tx).await?;
+            let gw_cap_row = db::query(
+                "SELECT capabilities,last_seen,online_reported,connection_epoch FROM mgmt_gateways WHERE id=$1",
+            )
+            .bind(&id)
+            .fetch_optional(&mut tx)
+            .await?;
+            let now_utc = Utc::now();
+            let (capable, system_online) = if let Some(gw_row) = gw_cap_row {
+                let caps: Vec<String> =
+                    serde_json::from_value(gw_row.get::<Value, _>("capabilities")).unwrap_or_default();
+                let seen: Option<DateTime<Utc>> = gw_row.get("last_seen");
+                let fresh = seen.is_some_and(|at| now_utc - at < chrono::Duration::seconds(15));
+                let has = |c: &str| caps.iter().any(|x| x == c);
+                let ok = fresh && has(capability) && (operation != 29 || has("recovery.ordinary.v1"));
+                let sys_ok = fresh
+                    && gw_row.get::<bool, _>("online_reported")
+                    && gw_row.get::<Option<Uuid>, _>("connection_epoch").is_some()
+                    && has("system.control.v1");
+                (ok, sys_ok)
+            } else {
+                (false, false)
+            };
             if !capable {
                 return Err(ApiError::new(
                     StatusCode::UNPROCESSABLE_ENTITY,
                     "UNSUPPORTED",
                 ));
             }
-            if matches!(operation, 23..=28) {
-                let online:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM mgmt_gateways WHERE id=$1 AND online_reported AND connection_epoch IS NOT NULL AND capabilities ? 'system.control.v1' AND last_seen>now()-interval '15 seconds')").bind(&id).fetch_one(&mut *tx).await?;
-                if !online {
-                    return Err(ApiError::new(StatusCode::CONFLICT, "CONFLICT"));
-                }
+            if matches!(operation, 23..=28) && !system_online {
+                return Err(ApiError::new(StatusCode::CONFLICT, "CONFLICT"));
             }
         }
         if yofc_management_protocol::has_side_effect(operation)
             && !matches!(operation, 7 | 18 | 19 | 28 | 33 | 43 | 44)
         {
-            let unresolved: bool = sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM mgmt_tasks WHERE gateway_id=$1 AND state='UNKNOWN' AND operation NOT IN (1,2,3,4,8,9,11,15,20,23,30,34,38,39,45,46,48,49))").bind(&id).fetch_one(&mut *tx).await?;
+            let unresolved: bool = db::query_scalar("SELECT EXISTS(SELECT 1 FROM mgmt_tasks WHERE gateway_id=$1 AND state='UNKNOWN' AND operation NOT IN (1,2,3,4,8,9,11,15,20,23,30,34,38,39,45,46,48,49))").bind(&id).fetch_one(&mut tx).await?;
             if unresolved {
                 return Err(ApiError::new(StatusCode::CONFLICT, "OUTCOME_UNKNOWN"));
             }
         }
         if let Some(original)=input.imported_firewall.as_ref().and_then(|request|request.original_task()) {
-            let generation:i64=sqlx::query_scalar("SELECT binding_generation FROM mgmt_gateways WHERE id=$1 AND tenant_id=$2 AND enabled FOR SHARE")
-                .bind(&id).bind(&p.tenant_id).fetch_one(&mut *tx).await?;
-            let original_operation:Option<i32>=sqlx::query_scalar("SELECT operation FROM mgmt_tasks WHERE id=$1 AND actor_id=$2 AND gateway_id=$3 AND tenant_id=$4 AND binding_generation=$5")
-                .bind(original).bind(p.id).bind(&id).bind(&p.tenant_id).bind(generation).fetch_optional(&mut *tx).await?;
+            let generation:i64=db::query_scalar("SELECT binding_generation FROM mgmt_gateways WHERE id=$1 AND tenant_id=$2 AND enabled FOR SHARE")
+                .bind(&id).bind(&p.tenant_id).fetch_one(&mut tx).await?;
+            let original_operation:Option<i32>=db::query_scalar("SELECT operation FROM mgmt_tasks WHERE id=$1 AND actor_id=$2 AND gateway_id=$3 AND tenant_id=$4 AND binding_generation=$5")
+                .bind(original).bind(p.id).bind(&id).bind(&p.tenant_id).bind(generation).fetch_optional(&mut tx).await?;
             let allowed=match operation {45=>original_operation.is_some_and(|v|matches!(v,40..=44)),48=>original_operation==Some(47),_=>original_operation==Some(40)};
             if !allowed {return Err(ApiError::new(StatusCode::NOT_FOUND,"NOT_FOUND"));}
         }
-        let counts=sqlx::query("SELECT count(*) AS total,count(*) FILTER(WHERE tenant_id=$1) AS tenant,count(*) FILTER(WHERE gateway_id=$2) AS gateway FROM mgmt_tasks WHERE state IN ('QUEUED','RUNNING','UNKNOWN')").bind(&p.tenant_id).bind(&id).fetch_one(&mut *tx).await?;
+        let counts=db::query("SELECT count(*) AS total,count(*) FILTER(WHERE tenant_id=$1) AS tenant,count(*) FILTER(WHERE gateway_id=$2) AS gateway FROM mgmt_tasks WHERE state IN ('QUEUED','RUNNING','UNKNOWN')").bind(&p.tenant_id).bind(&id).fetch_one(&mut tx).await?;
         if counts.get::<i64, _>("total") >= 10000
             || counts.get::<i64, _>("tenant") >= 1000
             || counts.get::<i64, _>("gateway") >= 100
@@ -2178,7 +2201,7 @@ async fn create_task(
     let r = if let Some(previous) = previous {
         previous
     } else {
-        let gateway_row=sqlx::query("SELECT binding_generation,connection_epoch,online_reported,last_seen FROM mgmt_gateways WHERE id=$1 AND tenant_id=$2 AND enabled FOR SHARE").bind(&id).bind(&p.tenant_id).fetch_optional(&mut *tx).await.map_err(|_| ApiError::new(StatusCode::SERVICE_UNAVAILABLE, "INTERNAL"))?.ok_or(ApiError::new(StatusCode::NOT_FOUND, "NOT_FOUND"))?;
+        let gateway_row=db::query("SELECT binding_generation,connection_epoch,online_reported,last_seen FROM mgmt_gateways WHERE id=$1 AND tenant_id=$2 AND enabled FOR SHARE").bind(&id).bind(&p.tenant_id).fetch_optional(&mut tx).await.map_err(|_| ApiError::new(StatusCode::SERVICE_UNAVAILABLE, "INTERNAL"))?.ok_or(ApiError::new(StatusCode::NOT_FOUND, "NOT_FOUND"))?;
         let binding_generation: i64 = gateway_row.get("binding_generation");
         let power_epoch = if matches!(operation, 24..=29 | 31..=37 | 40..=43 | 47) {
             let online: bool = gateway_row.get("online_reported");
@@ -2201,8 +2224,14 @@ async fn create_task(
             operation,
         };
         let encrypted = cipher.seal(&context, "input", &payload)?;
-        sqlx::query("INSERT INTO mgmt_tasks(id,gateway_id,tenant_id,actor_id,operation,idempotency_key,binding_generation,expires_at,input,dispatch_epoch) VALUES($1,$2,$3,$4,$5,$6,$7,now()+CASE WHEN $5=54 THEN interval '10 minutes' WHEN $5 IN (25,27,50) THEN interval '5 minutes' ELSE interval '30 seconds' END,$8,$9) RETURNING id,tenant_id,gateway_id,operation,state,input")
-        .bind(context.id).bind(&id).bind(&p.tenant_id).bind(p.id).bind(operation).bind(input.idempotency_key).bind(binding_generation).bind(encrypted).bind(power_epoch).fetch_one(&mut *tx).await?
+        let task_expires = Utc::now()
+            + match operation {
+                54 => chrono::Duration::minutes(10),
+                25 | 27 | 50 => chrono::Duration::minutes(5),
+                _ => chrono::Duration::seconds(30),
+            };
+        db::query("INSERT INTO mgmt_tasks(id,gateway_id,tenant_id,actor_id,operation,idempotency_key,binding_generation,expires_at,input,dispatch_epoch) VALUES($1,$2,$3,$4,$5,$6,$7,$10,$8,$9) RETURNING id,tenant_id,gateway_id,operation,state,input")
+        .bind(context.id).bind(&id).bind(&p.tenant_id).bind(p.id).bind(operation).bind(input.idempotency_key).bind(binding_generation).bind(encrypted).bind(power_epoch).bind(task_expires).fetch_one(&mut tx).await?
     };
     let previous_input = cipher.open_row(&r, "input")?;
     // Additive optional payloads do not invalidate pre-upgrade idempotency receipts.
@@ -2220,7 +2249,7 @@ async fn create_task(
     let task_id = r.get::<Uuid, _>("id");
     if !replay {
         db::event(
-            &mut *tx,
+            &mut tx,
             &p.tenant_id,
             "task",
             &task_id.to_string(),
@@ -2230,7 +2259,7 @@ async fn create_task(
         .await
         .map_err(|_| ApiError::new(StatusCode::SERVICE_UNAVAILABLE, "INTERNAL"))?;
     }
-    sqlx::query("INSERT INTO mgmt_audit(tenant_id,actor,operation,target,outcome) VALUES($1,$2,$3,$4,'ACCEPTED')").bind(&p.tenant_id).bind(p.id.to_string()).bind(&input.operation).bind(task_id.to_string()).execute(&mut *tx).await?;
+    db::query("INSERT INTO mgmt_audit(tenant_id,actor,operation,target,outcome) VALUES($1,$2,$3,$4,'ACCEPTED')").bind(&p.tenant_id).bind(p.id.to_string()).bind(&input.operation).bind(task_id.to_string()).execute(&mut tx).await?;
     tx.commit().await?;
     Ok((
         StatusCode::ACCEPTED,
@@ -2247,7 +2276,7 @@ async fn tasks(
     let cipher = app.cipher.read().await;
     let mut tx = app.pool.begin().await?;
     cipher.lock_storage(&mut tx).await?;
-    let rows=sqlx::query("SELECT id,tenant_id,gateway_id,operation,state,error,result,created_at,expires_at FROM mgmt_tasks WHERE tenant_id=$1 ORDER BY created_at DESC LIMIT 100 OFFSET $2").bind(p.tenant_id).bind(page.offset.unwrap_or(0).clamp(0,100000)).fetch_all(&mut *tx).await?;
+    let rows=db::query("SELECT id,tenant_id,gateway_id,operation,state,error,result,created_at,expires_at FROM mgmt_tasks WHERE tenant_id=$1 ORDER BY created_at DESC LIMIT 100 OFFSET $2").bind(p.tenant_id).bind(page.offset.unwrap_or(0).clamp(0,100000)).fetch_all(&mut tx).await?;
     let items = rows
         .into_iter()
         .map(|r| task_json(r, &cipher, p.role == "admin"))
@@ -2256,13 +2285,13 @@ async fn tasks(
     Ok(Json(json!({"items":items})))
 }
 pub(crate) async fn find_task_intent(
-    pool: &PgPool,
+    pool: &DbPool,
     tenant: &str,
     actor: Uuid,
     gateway: &str,
     key: &str,
 ) -> Result<Option<Uuid>, sqlx::Error> {
-    sqlx::query_scalar("SELECT id FROM mgmt_tasks WHERE tenant_id=$1 AND actor_id=$2 AND gateway_id=$3 AND idempotency_key=$4")
+    db::query_scalar("SELECT id FROM mgmt_tasks WHERE tenant_id=$1 AND actor_id=$2 AND gateway_id=$3 AND idempotency_key=$4")
         .bind(tenant).bind(actor).bind(gateway).bind(key).fetch_optional(pool).await
 }
 async fn task_intent(
@@ -2284,7 +2313,7 @@ async fn task_intent(
     Ok(Json(json!({"id":id})))
 }
 fn task_json(
-    r: sqlx::postgres::PgRow,
+    r: DbRow,
     cipher: &TaskCipher,
     admin: bool,
 ) -> Result<Value, ApiError> {
@@ -2313,8 +2342,8 @@ async fn task(
     let cipher = app.cipher.read().await;
     let mut tx = app.pool.begin().await?;
     cipher.lock_storage(&mut tx).await?;
-    let row = sqlx::query("SELECT id,tenant_id,gateway_id,operation,state,error,result,created_at FROM mgmt_tasks WHERE tenant_id=$1 AND id=$2")
-        .bind(p.tenant_id).bind(id).fetch_optional(&mut *tx).await?
+    let row = db::query("SELECT id,tenant_id,gateway_id,operation,state,error,result,created_at FROM mgmt_tasks WHERE tenant_id=$1 AND id=$2")
+        .bind(p.tenant_id).bind(id).fetch_optional(&mut tx).await?
         .ok_or(ApiError::new(StatusCode::NOT_FOUND,"NOT_FOUND"))?;
     let value = task_json(row, &cipher, p.role == "admin")?;
     tx.commit().await?;
@@ -2350,13 +2379,13 @@ async fn events(
                 Ok(current) if current.can_query() && current.tenant_id==p.tenant_id => {},
                 _ => break,
             }
-            let bounds=sqlx::query("SELECT coalesce(min(id),0) AS lo,coalesce(max(id),0) AS hi FROM mgmt_events").fetch_one(&app.pool).await;
+            let bounds=db::query("SELECT coalesce(min(id),0) AS lo,coalesce(max(id),0) AS hi FROM mgmt_events").fetch_one(&app.pool).await;
             let Ok(bounds)=bounds else{break};
             if cursor<bounds.get::<i64,_>("lo").saturating_sub(1) || cursor>bounds.get::<i64,_>("hi") {
                 cursor=bounds.get("hi");
                 yield Ok::<_,std::convert::Infallible>(Event::default().id(cursor.to_string()).event("resync").data("{}"));
             }
-            let rows=sqlx::query("SELECT id,kind,target,revision,data,created_at FROM mgmt_events WHERE tenant_id=$1 AND id>$2 ORDER BY id LIMIT 100").bind(&p.tenant_id).bind(cursor).fetch_all(&app.pool).await;
+            let rows=db::query("SELECT id,kind,target,revision,data,created_at FROM mgmt_events WHERE tenant_id=$1 AND id>$2 ORDER BY id LIMIT 100").bind(&p.tenant_id).bind(cursor).fetch_all(&app.pool).await;
             let Ok(rows)=rows else{break};
             for r in rows {
                 cursor=r.get("id");
@@ -2382,6 +2411,7 @@ mod nm_http_tests;
 #[cfg(test)]
 mod password_setup_tests {
     use super::*;
+    use sqlx::{PgPool, Row};
     #[tokio::test]
     #[ignore = "requires explicit isolated PostgreSQL URL; uses its own disposable schema"]
     async fn postgres_initial_password_setup_is_authenticated_atomic_and_cannot_bypass_later_changes()
@@ -2403,7 +2433,7 @@ mod password_setup_tests {
             .await
             .unwrap();
         sqlx::migrate!("../../migrations").run(&pool).await.unwrap();
-        auth::ensure_bootstrap_admin(&pool).await.unwrap();
+        auth::ensure_bootstrap_admin(&crate::db::DbPool::Postgres(pool.clone())).await.unwrap();
         let row = sqlx::query(
             "SELECT id,password_hash,must_change_password FROM mgmt_users WHERE username='admin'",
         )
@@ -2434,7 +2464,7 @@ mod password_setup_tests {
             web_dir: String::new(),
             state_dir: String::new(),
         };
-        let app = App::new(pool.clone(), config, TaskCipher::load(&key).unwrap(), key).unwrap();
+        let app = App::new(crate::db::DbPool::Postgres(pool.clone()), config, TaskCipher::load(&key).unwrap(), key).unwrap();
         let mut sessions = Vec::new();
         for _ in 0..2 {
             let token = auth::random_token();
@@ -2495,12 +2525,12 @@ mod password_setup_tests {
         );
         assert_ne!(first.is_ok(), second.is_ok());
         let winner = if first.is_ok() { 0 } else { 1 };
-        let principal = auth::principal(&pool, &sessions[winner])
+        let principal = auth::principal(&crate::db::DbPool::Postgres(pool.clone()), &sessions[winner])
             .await
             .ok()
             .unwrap();
         assert!(!principal.must_change_password);
-        assert!(auth::principal(&pool, &sessions[1 - winner]).await.is_err());
+        assert!(auth::principal(&crate::db::DbPool::Postgres(pool.clone()), &sessions[1 - winner]).await.is_err());
         assert_eq!(
             change_password(
                 State(app.clone()),
@@ -2537,6 +2567,7 @@ mod password_setup_tests {
 #[cfg(test)]
 mod gateway_registration_tests {
     use super::*;
+    use sqlx::{PgPool, Row};
     #[tokio::test]
     #[ignore = "requires explicit isolated DATABASE_URL"]
     async fn postgres_registration_http_authority_atomicity_and_no_replacement() {
@@ -2575,7 +2606,7 @@ mod gateway_registration_tests {
             web_dir: String::new(),
             state_dir: String::new(),
         };
-        let app = App::new(pool.clone(), config, TaskCipher::load(&key).unwrap(), key).unwrap();
+        let app = App::new(crate::db::DbPool::Postgres(pool.clone()), config, TaskCipher::load(&key).unwrap(), key).unwrap();
         let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
         let base = format!("http://{}", listener.local_addr().unwrap());
         let server = tokio::spawn(async move {

@@ -6,7 +6,7 @@ import { Login } from "./Login";
 import { setupApi } from "../../api/setup";
 import { ServerCsr, type CsrSelection } from "../settings/ServerCsr";
 
-type Status = { configured: boolean; maintenance?: boolean; authenticated?: boolean; installationId?: string; certificateFingerprint?: string; csrf?: string; blockingOperationId?: string | null; operationId?: string; origin?: string; listenAddress?: string };
+type Status = { configured: boolean; maintenance?: boolean; authenticated?: boolean; installationId?: string; certificateFingerprint?: string; csrf?: string; blockingOperationId?: string | null; operationId?: string; origin?: string; listenAddress?: string; defaultSqliteUrl?: string };
 type Original = { operationId: string; state: "PENDING" | "APPLIED" | "UNKNOWN" | "REJECTED"; origin: string; observedConfiguration: boolean };
 type Saved = { operationId: string; installationId: string; origin: string };
 type Credential = { schemaVersion: number; installationId: string; token: string; certificateFingerprint: string };
@@ -22,6 +22,7 @@ export function InitialSetup() {
   const [operation, setOperation] = useState<Original>();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<unknown>();
+  const [dbEngine, setDbEngine] = useState<"sqlite" | "postgres">("sqlite");
   const [draft, setDraft] = useState({ origin: location.origin, grpc: "0.0.0.0:18444", dbHost: "localhost", dbPort: "5432", dbName: "console", dbUser: "console", dbPassword: "", username: "", tenant: "", password: "" });
   const [pem, setPem] = useState({ cert: "", key: "", ca: "" });
   const [identityMode, setIdentityMode] = useState("generated");
@@ -100,11 +101,14 @@ export function InitialSetup() {
     if (!status?.installationId || !status.csrf || saved !== null || status.blockingOperationId || !confirmed || busy) return;
     const request = { operationId: crypto.randomUUID(), installationId: status.installationId, origin: draft.origin };
     const host = draft.dbHost.includes(":") && !draft.dbHost.startsWith("[") ? `[${draft.dbHost}]` : draft.dbHost;
+    const databaseUrl = dbEngine === "sqlite"
+      ? (status.defaultSqliteUrl ?? "")
+      : `postgres://${encodeURIComponent(draft.dbUser)}:${encodeURIComponent(draft.dbPassword)}@${host}:${draft.dbPort}/${encodeURIComponent(draft.dbName)}`;
     setBusy(true); setConfirmed(false); setError(undefined);
     try {
       localStorage.setItem(savedKey, JSON.stringify(request)); setSaved(request); // Before dispatch; no secrets stored.
       setOperation(await setupApi<Original>("/operations", "POST", { operationId: request.operationId, origin: draft.origin,
-        grpcAddress: draft.grpc, databaseUrl: `postgres://${encodeURIComponent(draft.dbUser)}:${encodeURIComponent(draft.dbPassword)}@${host}:${draft.dbPort}/${encodeURIComponent(draft.dbName)}`,
+        grpcAddress: draft.grpc, databaseUrl,
         username: draft.username, tenantId: draft.tenant, password: draft.password, serverPem: pem.cert, serverKey: pem.key, ...(csrId ? { serverCsrId: csrId } : {}), clientCaPem: pem.ca }, status.csrf));
     } catch (e) { setError(e); }
     finally { setPem({ cert: "", key: "", ca: "" }); setDraft(v => ({ ...v, password: "", dbPassword: "" })); setBusy(false); }
@@ -145,8 +149,20 @@ export function InitialSetup() {
     </Card>}
     {!status?.configured && status?.authenticated && !originalId && <>
       <Card title={t("installation.center")}><Space direction="vertical" style={{ width: "100%" }}>
-        {field("origin", t("installation.origin"))}{field("grpc", t("installation.grpc"))}<Alert type="info" title={t("installation.emptyDatabase")} />
-        {field("dbHost", t("installation.dbHost"))}{field("dbPort", t("installation.dbPort"))}{field("dbName", t("installation.dbName"))}{field("dbUser", t("installation.dbUser"))}{field("dbPassword", t("installation.dbPassword"), true)}
+        {field("origin", t("installation.origin"))}{field("grpc", t("installation.grpc"))}
+        <label>{t("installation.dbEngine")}<br />
+          <Radio.Group aria-label={t("installation.dbEngine")} value={dbEngine} disabled={busy || !!originalId} onChange={e => { setDbEngine(e.target.value); setConfirmed(false); setFingerprints(undefined); revision.current++; }}>
+            <Radio.Button value="sqlite">{t("installation.dbSqlite")}</Radio.Button>
+            <Radio.Button value="postgres">{t("installation.dbPostgres")}</Radio.Button>
+          </Radio.Group>
+        </label>
+        {dbEngine === "sqlite" ? <>
+          <Alert type="info" title={t("installation.sqliteNotice")} />
+          {status.defaultSqliteUrl && <Typography.Text type="secondary">{t("installation.sqlitePath")}: <code>{status.defaultSqliteUrl}</code></Typography.Text>}
+        </> : <>
+          <Alert type="info" title={t("installation.emptyDatabase")} />
+          {field("dbHost", t("installation.dbHost"))}{field("dbPort", t("installation.dbPort"))}{field("dbName", t("installation.dbName"))}{field("dbUser", t("installation.dbUser"))}{field("dbPassword", t("installation.dbPassword"), true)}
+        </>}
       </Space></Card>
       <Card title={t("installation.certificates")}><Space direction="vertical" style={{ width: "100%" }}><p>{t("installation.externalCa")}</p>
         <Radio.Group aria-label={t("csr.mode")} value={identityMode} disabled={busy || csrBlocked} onChange={e => { setIdentityMode(e.target.value); setCsrId(undefined); setPem(v => ({ ...v, cert: "", key: "" })); setConfirmed(false); setFingerprints(undefined); revision.current++; }}>

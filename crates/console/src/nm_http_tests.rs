@@ -2,6 +2,7 @@
 //! operations, mirroring `firewall_http_tests.rs`. Requires an explicit
 //! isolated PostgreSQL fixture; retains all data.
 use super::*;
+use sqlx::PgPool;
 use serde_json::json;
 use uuid::Uuid;
 
@@ -34,7 +35,8 @@ async fn postgres_nm_http_admission_contract_mirrors_the_firewall_family() {
     let key = directory.join("task.key");
     crate::task_crypto::create_key(&key).unwrap();
     let cipher = TaskCipher::load(&key).unwrap();
-    assert_eq!(cipher.prepare_storage(&pool).await.unwrap(), 0);
+    let db_pool = crate::db::DbPool::Postgres(pool.clone());
+    assert_eq!(cipher.prepare_storage(&db_pool).await.unwrap(), 0);
     let config = Config {
         http_addr: "127.0.0.1:0".parse().unwrap(),
         grpc_addr: "127.0.0.1:0".parse().unwrap(),
@@ -45,7 +47,7 @@ async fn postgres_nm_http_admission_contract_mirrors_the_firewall_family() {
         web_dir: String::new(),
         state_dir: String::new(),
     };
-    let app = App::new(pool.clone(), config, cipher.clone(), key).unwrap();
+    let app = App::new(db_pool.clone(), config, cipher.clone(), key).unwrap();
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
     let base = format!("http://{}", listener.local_addr().unwrap());
     struct Stop(tokio::task::JoinHandle<()>);

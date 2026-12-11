@@ -1,6 +1,6 @@
 # Multi-stage build for the YOFC management console (Rust + React).
-# Result: a self-contained ubuntu:24.04 runtime image; PostgreSQL runs as a
-# separate service (see compose.yml).
+# Result: a self-contained ubuntu:24.04 runtime image with embedded SQLite by
+# default; PostgreSQL remains optional as an external service.
 FROM node:24-alpine AS web
 WORKDIR /build
 COPY frontend/react/package.json frontend/react/package-lock.json ./frontend/react/
@@ -15,6 +15,7 @@ ENV CARGO_BUILD_JOBS=2 CARGO_INCREMENTAL=0
 COPY Cargo.toml Cargo.lock rust-toolchain.toml ./
 COPY crates ./crates
 COPY migrations ./migrations
+COPY migrations_sqlite ./migrations_sqlite
 RUN cargo build --release --workspace --locked --message-format=json
 
 FROM ubuntu:24.04

@@ -1,9 +1,8 @@
 //! Durable recovery slots are written before changing the database binding.
 //! Startup selects by the authenticated DB key-check, never by file order or
 //! a blind "pending" rename. Old slots remain available for retained backups.
-use crate::task_crypto::TaskCipher;
+use crate::{db::{self, DbPool}, task_crypto::TaskCipher};
 use anyhow::{Context, Result, ensure};
-use sqlx::PgPool;
 use std::{
     fs,
     os::unix::fs::{MetadataExt, PermissionsExt},
@@ -96,9 +95,9 @@ pub(crate) fn has_retained_key(active: &Path, state: &Path, fingerprint: &str) -
     Ok(candidates(active, state)?.iter().any(|cipher| cipher.fingerprint() == fingerprint))
 }
 
-pub async fn recover(pool: &PgPool, active: &Path, state: &Path) -> Result<TaskCipher> {
+pub async fn recover(pool: &DbPool, active: &Path, state: &Path) -> Result<TaskCipher> {
     let bound: bool =
-        sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM mgmt_task_crypto WHERE singleton)")
+        db::query_scalar("SELECT EXISTS(SELECT 1 FROM mgmt_task_crypto WHERE singleton)")
             .fetch_one(pool)
             .await?;
     if !bound {

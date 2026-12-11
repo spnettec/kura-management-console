@@ -94,17 +94,18 @@ async fn assert_clear(pool: &PgPool, cipher: &TaskCipher) {
     assert_eq!(rows.len() as i64, COUNT);
     for row in rows {
         let n = row.get::<Uuid, _>("id").as_u128();
+        let db_row = crate::db::DbRow::Postgres(row);
         assert_eq!(
-            cipher.open_row(&row, "input").unwrap(),
+            cipher.open_row(&db_row, "input").unwrap(),
             json!({"private":"legacy-input-fixture","ordinal":n.to_string()})
         );
         if n % 2 == 0 {
             assert_eq!(
-                cipher.open_row(&row, "result").unwrap(),
+                cipher.open_row(&db_row, "result").unwrap(),
                 json!({"private":"legacy-result-fixture","ordinal":n.to_string()})
             );
         } else {
-            assert!(row.get::<Option<Value>, _>("result").is_none());
+            assert!(db_row.get::<Option<Value>, _>("result").is_none());
         }
     }
 }
@@ -115,6 +116,7 @@ async fn assert_clear(pool: &PgPool, cipher: &TaskCipher) {
 async fn seed_legacy_encrypted_database_for_dump() {
     let root = directory();
     let pool = pool().await;
+    let db_pool = crate::db::DbPool::Postgres(pool.clone());
     assert_eq!(
         sqlx::query_scalar::<_, i64>(
             "SELECT count(*) FROM information_schema.tables WHERE table_schema='public'"
@@ -148,7 +150,7 @@ async fn seed_legacy_encrypted_database_for_dump() {
             .execute(&pool).await.unwrap();
     }
     db::audit(
-        &pool,
+        &db_pool,
         "legacy",
         "fixture-only",
         "legacy.before-upgrade",
@@ -159,7 +161,7 @@ async fn seed_legacy_encrypted_database_for_dump() {
     .unwrap();
     task_crypto::create_key(&root.join("original.key")).unwrap();
     let original = TaskCipher::load(&root.join("original.key")).unwrap();
-    assert_eq!(original.prepare_storage(&pool).await.unwrap(), COUNT as u64);
+    assert_eq!(original.prepare_storage(&db_pool).await.unwrap(), COUNT as u64);
     private_new(
         &root.join("passphrase"),
         b"synthetic-upgrade-backup-passphrase",
@@ -197,6 +199,7 @@ async fn seed_legacy_encrypted_database_for_dump() {
 async fn restored_legacy_database_upgrades_and_rekeys_without_losing_history() {
     let root = directory();
     let pool = pool().await;
+    let db_pool = crate::db::DbPool::Postgres(pool.clone());
     let old = load(&root.join("legacy-baseline.json"));
     assert_eq!(
         baseline(&pool).await,
@@ -213,14 +216,14 @@ async fn restored_legacy_database_upgrades_and_rekeys_without_losing_history() {
     fs::create_dir(&state).unwrap();
     fs::set_permissions(&state, fs::Permissions::from_mode(0o700)).unwrap();
     assert!(
-        task_key_store::recover(&pool, &root.join("missing.key"), &state)
+        task_key_store::recover(&db_pool, &root.join("missing.key"), &state)
             .await
             .is_err()
     );
     assert!(!root.join("missing.key").exists());
     task_crypto::create_key(&root.join("unrelated.key")).unwrap();
     let unrelated = TaskCipher::load(&root.join("unrelated.key")).unwrap();
-    assert!(unrelated.prepare_storage(&pool).await.is_err());
+    assert!(unrelated.prepare_storage(&db_pool).await.is_err());
     assert_eq!(baseline(&pool).await, old);
     private_new(
         &root.join("wrong-passphrase"),
@@ -241,7 +244,7 @@ async fn restored_legacy_database_upgrades_and_rekeys_without_losing_history() {
         &root.join("passphrase"),
     )
     .unwrap();
-    let original = task_key_store::recover(&pool, &root.join("restored-original.key"), &state)
+    let original = task_key_store::recover(&db_pool, &root.join("restored-original.key"), &state)
         .await
         .unwrap();
     assert_eq!(
@@ -250,7 +253,7 @@ async fn restored_legacy_database_upgrades_and_rekeys_without_losing_history() {
             .unwrap()
             .fingerprint()
     );
-    assert_eq!(original.prepare_storage(&pool).await.unwrap(), 0);
+    assert_eq!(original.prepare_storage(&db_pool).await.unwrap(), 0);
     assert_clear(&pool, &original).await;
     task_crypto::create_key(&root.join("replacement.key")).unwrap();
     let replacement = TaskCipher::load(&root.join("replacement.key")).unwrap();
@@ -262,7 +265,7 @@ async fn restored_legacy_database_upgrades_and_rekeys_without_losing_history() {
     )
     .unwrap();
     assert_eq!(
-        original.rotate_storage(&replacement, &pool).await.unwrap(),
+        original.rotate_storage(&replacement, &db_pool).await.unwrap(),
         COUNT as u64
     );
     assert_clear(&pool, &replacement).await;
@@ -272,11 +275,11 @@ async fn restored_legacy_database_upgrades_and_rekeys_without_losing_history() {
     assert_ne!(after["payloads"], old["payloads"]);
     assert_eq!(after["binding"]["version"], 2);
     // A stale configured file must select the durable authenticated new slot.
-    let selected = task_key_store::recover(&pool, &root.join("original.key"), &state)
+    let selected = task_key_store::recover(&db_pool, &root.join("original.key"), &state)
         .await
         .unwrap();
     assert_eq!(selected.fingerprint(), replacement.fingerprint());
-    assert_eq!(selected.prepare_storage(&pool).await.unwrap(), 0);
+    assert_eq!(selected.prepare_storage(&db_pool).await.unwrap(), 0);
     assert_clear(&pool, &selected).await;
     task_crypto::restore_key(
         &root.join("replacement.backup"),
@@ -285,8 +288,8 @@ async fn restored_legacy_database_upgrades_and_rekeys_without_losing_history() {
     )
     .unwrap();
     let restored = TaskCipher::load(&root.join("restored-replacement.key")).unwrap();
-    assert!(restored.matches_storage(&pool).await.unwrap());
-    assert!(!original.matches_storage(&pool).await.unwrap());
+    assert!(restored.matches_storage(&db_pool).await.unwrap());
+    assert!(!original.matches_storage(&db_pool).await.unwrap());
     assert_clear(&pool, &restored).await;
     assert_eq!(baseline(&pool).await, after);
     save(&root.join("upgraded-baseline.json"), &after);
@@ -309,11 +312,12 @@ async fn restored_legacy_database_upgrades_and_rekeys_without_losing_history() {
 async fn historical_database_backup_selects_its_old_key_after_later_rekey() {
     let root = directory();
     let pool = pool().await;
+    let db_pool = crate::db::DbPool::Postgres(pool.clone());
     let old = load(&root.join("legacy-baseline.json"));
     assert_eq!(baseline(&pool).await, old);
     sqlx::migrate!("../../migrations").run(&pool).await.unwrap();
     let selected = task_key_store::recover(
-        &pool,
+        &db_pool,
         &root.join("replacement.key"),
         &root.join("upgraded-state"),
     )
@@ -325,12 +329,12 @@ async fn historical_database_backup_selects_its_old_key_after_later_rekey() {
             .unwrap()
             .fingerprint()
     );
-    assert_eq!(selected.prepare_storage(&pool).await.unwrap(), 0);
+    assert_eq!(selected.prepare_storage(&db_pool).await.unwrap(), 0);
     assert_clear(&pool, &selected).await;
     assert!(
         !TaskCipher::load(&root.join("restored-replacement.key"))
             .unwrap()
-            .matches_storage(&pool)
+            .matches_storage(&db_pool)
             .await
             .unwrap()
     );

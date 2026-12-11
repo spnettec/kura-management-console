@@ -1,5 +1,6 @@
 //! Fresh isolated PostgreSQL + real loopback HTTP. No agent/system mutation.
 use super::*;
+use sqlx::{PgPool, Row};
 use prost::Message;
 use sha2::{Digest, Sha256};
 use yofc_management_protocol::v1::{ErrorCode, TaskResult, TaskState};
@@ -33,7 +34,8 @@ async fn postgres_firewall_http_encryption_authority_unknown_and_connection_epoc
     let key = directory.join("task.key");
     crate::task_crypto::create_key(&key).unwrap();
     let cipher = TaskCipher::load(&key).unwrap();
-    assert_eq!(cipher.prepare_storage(&pool).await.unwrap(), 0);
+    let db_pool = crate::db::DbPool::Postgres(pool.clone());
+    assert_eq!(cipher.prepare_storage(&db_pool).await.unwrap(), 0);
     let config = Config {
         http_addr: "127.0.0.1:0".parse().unwrap(),
         grpc_addr: "127.0.0.1:0".parse().unwrap(),
@@ -44,7 +46,7 @@ async fn postgres_firewall_http_encryption_authority_unknown_and_connection_epoc
         web_dir: String::new(),
         state_dir: String::new(),
     };
-    let app = App::new(pool.clone(), config, cipher.clone(), key).unwrap();
+    let app = App::new(db_pool.clone(), config, cipher.clone(), key).unwrap();
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
     let base = format!("http://{}", listener.local_addr().unwrap());
     struct Stop(tokio::task::JoinHandle<()>);
@@ -239,26 +241,27 @@ async fn postgres_firewall_http_encryption_authority_unknown_and_connection_epoc
     // Simulate a delivered write whose transport reply was lost. No agent or
     // system action runs: this exercises actual center state transitions.
     sqlx::query("UPDATE mgmt_tasks SET state='RUNNING',dispatch_epoch=$2,lease_until=now()-interval '1 second',expires_at=now()-interval '1 second' WHERE id=$1").bind(id).bind(epoch).execute(&pool).await.unwrap();
-    let mut tx = pool.begin().await.unwrap();
+    let mut tx = db_pool.begin().await.unwrap();
     crate::task_lifecycle::expire_tasks(&mut tx).await.unwrap();
     tx.commit().await.unwrap();
     let next = Uuid::new_v4();
-    let mut tx = pool.begin().await.unwrap();
-    sqlx::query("UPDATE mgmt_gateways SET connection_epoch=$1,last_seen=now() WHERE id='firewall'")
+    let mut tx = db_pool.begin().await.unwrap();
+    db::query("UPDATE mgmt_gateways SET connection_epoch=$1,last_seen=now() WHERE id='firewall'")
         .bind(next)
-        .execute(&mut *tx)
+        .execute(&mut tx)
         .await
         .unwrap();
     crate::task_lifecycle::on_connect(&mut tx, "firewall", 1)
         .await
         .unwrap();
     tx.commit().await.unwrap();
-    let queries = crate::task_lifecycle::reconciliation_batch(&pool, "firewall", next, 1)
+    let queries = crate::task_lifecycle::reconciliation_batch(&db_pool, "firewall", next, 1)
         .await
         .unwrap();
     assert_eq!(queries, vec![id.to_string()]);
     let row=sqlx::query("SELECT id,tenant_id,gateway_id,operation,state,input,idempotency_key,expires_at FROM mgmt_tasks WHERE id=$1").bind(id).fetch_one(&pool).await.unwrap();
     assert_eq!(row.get::<String, _>("state"), "UNKNOWN");
+    let row = crate::db::DbRow::Postgres(row);
     let payload = cipher.open_row(&row, "input").unwrap();
     let command = crate::firewall_tasks::command(
         id.to_string(),
@@ -278,12 +281,12 @@ async fn postgres_firewall_http_encryption_authority_unknown_and_connection_epoc
     let mut bad = value.clone();
     bad["reconciliation"]["requestSha256"] = json!("d".repeat(64));
     assert!(
-        crate::task_lifecycle::apply_result(&pool, &cipher, "firewall", "a", next, result(&bad))
+        crate::task_lifecycle::apply_result(&db_pool, &cipher, "firewall", "a", next, result(&bad))
             .await
             .is_err()
     );
     for _ in 0..2 {
-        crate::task_lifecycle::apply_result(&pool, &cipher, "firewall", "a", next, result(&value))
+        crate::task_lifecycle::apply_result(&db_pool, &cipher, "firewall", "a", next, result(&value))
             .await
             .unwrap();
     }
@@ -326,10 +329,10 @@ async fn postgres_firewall_http_encryption_authority_unknown_and_connection_epoc
         .unwrap();
     let confirm = Uuid::parse_str(confirm["id"].as_str().unwrap()).unwrap();
     let last = Uuid::new_v4();
-    let mut tx = pool.begin().await.unwrap();
-    sqlx::query("UPDATE mgmt_gateways SET connection_epoch=$1,last_seen=now() WHERE id='firewall'")
+    let mut tx = db_pool.begin().await.unwrap();
+    db::query("UPDATE mgmt_gateways SET connection_epoch=$1,last_seen=now() WHERE id='firewall'")
         .bind(last)
-        .execute(&mut *tx)
+        .execute(&mut tx)
         .await
         .unwrap();
     crate::task_lifecycle::on_connect(&mut tx, "firewall", 1)

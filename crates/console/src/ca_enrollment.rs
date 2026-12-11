@@ -1,11 +1,15 @@
 //! Bulk enrollment of external, public client certificates under the active CA and custody policy.
 use crate::{
-    auth, auth::Principal, ca_policy, ca_signing, db, gateway_certificate, gateway_registration,
+    auth,
+    auth::Principal,
+    ca_policy, ca_signing,
+    db::{self, DbPool, DbTransaction},
+    gateway_certificate, gateway_registration,
 };
 use anyhow::{Context, Result, ensure};
 use rustls::{pki_types::UnixTime, server::danger::ClientCertVerifier};
 use serde::{Deserialize, Serialize};
-use sqlx::{Acquire, PgConnection, PgPool, Postgres, Transaction, types::Json};
+use serde_json::Value;
 use std::{collections::HashSet, sync::Arc};
 use uuid::Uuid;
 
@@ -139,14 +143,13 @@ impl Trust {
     }
 }
 
-#[derive(sqlx::FromRow)]
 struct Proposal {
     operation_id: Uuid,
     ca_fingerprint: String,
     ca_generation: Option<Uuid>,
     policy_revision: i64,
     required_count: i16,
-    entries: Json<Vec<Entry>>,
+    entries: Vec<Entry>,
     decision_approver_ids: Option<Vec<Uuid>>,
     rejection_code: Option<String>,
     signing_manifest_sha256: Option<String>,
@@ -199,7 +202,6 @@ impl Proposal {
             required_count: self.required_count,
             entries: self
                 .entries
-                .0
                 .into_iter()
                 .map(|entry| {
                     let mut gateway = entry.gateway;
@@ -222,7 +224,7 @@ impl Proposal {
 }
 
 async fn find(
-    conn: &mut PgConnection,
+    tx: &mut DbTransaction<'_>,
     tenant: &str,
     id: Uuid,
     write: bool,
@@ -237,34 +239,61 @@ async fn find(
     } else {
         query
     };
-    Ok(sqlx::query_as(query)
+    let row = db::query(query)
         .bind(tenant)
         .bind(id)
-        .fetch_optional(conn)
-        .await?)
+        .fetch_optional(tx)
+        .await?;
+    row.map(|r| {
+        Ok(Proposal {
+            operation_id: r.get("operation_id"),
+            ca_fingerprint: r.get("ca_fingerprint"),
+            ca_generation: r.get("ca_generation"),
+            policy_revision: r.get("policy_revision"),
+            required_count: r.get("required_count"),
+            entries: serde_json::from_value(r.get::<Value, _>("entries"))?,
+            decision_approver_ids: r.get("decision_approver_ids"),
+            rejection_code: r.get("rejection_code"),
+            signing_manifest_sha256: r.get("signing_manifest_sha256"),
+        })
+    })
+    .transpose()
 }
 
 async fn votes(
-    conn: &mut PgConnection,
+    tx: &mut DbTransaction<'_>,
     tenant: &str,
     id: Uuid,
     policy: &ca_policy::Policy,
 ) -> Result<Vec<Uuid>> {
-    Ok(sqlx::query_scalar(
-        "SELECT u.id FROM ca_enrollment_batch_approvals a JOIN mgmt_users u ON u.id=a.approver_id
-         WHERE a.operation_id=$1 AND u.tenant_id=$2 AND u.enabled AND u.role='admin'
-           AND NOT u.must_change_password AND ($3::uuid[] IS NULL OR u.id=ANY($3))
-         ORDER BY u.id FOR SHARE OF u",
-    )
-    .bind(id)
-    .bind(tenant)
-    .bind(&policy.custodian_ids)
-    .fetch_all(conn)
-    .await?)
+    if let Some(ids) = &policy.custodian_ids {
+        Ok(db::query_scalar(
+            "SELECT u.id FROM ca_enrollment_batch_approvals a JOIN mgmt_users u ON u.id=a.approver_id
+             WHERE a.operation_id=$1 AND u.tenant_id=$2 AND u.enabled AND u.role='admin'
+               AND NOT u.must_change_password AND u.id=ANY($3)
+             ORDER BY u.id FOR SHARE OF u",
+        )
+        .bind(id)
+        .bind(tenant)
+        .bind(ids)
+        .fetch_all(tx)
+        .await?)
+    } else {
+        Ok(db::query_scalar(
+            "SELECT u.id FROM ca_enrollment_batch_approvals a JOIN mgmt_users u ON u.id=a.approver_id
+             WHERE a.operation_id=$1 AND u.tenant_id=$2 AND u.enabled AND u.role='admin'
+               AND NOT u.must_change_password
+             ORDER BY u.id FOR SHARE OF u",
+        )
+        .bind(id)
+        .bind(tenant)
+        .fetch_all(tx)
+        .await?)
+    }
 }
 
 async fn observe(
-    conn: &mut PgConnection,
+    tx: &mut DbTransaction<'_>,
     actor: &Principal,
     proposal: Proposal,
     policy: &ca_policy::Policy,
@@ -272,20 +301,20 @@ async fn observe(
 ) -> Result<Status> {
     let stale = proposal.stale(policy, trust);
     let count = if !stale && !proposal.terminal() {
-        votes(&mut *conn, &actor.tenant_id, proposal.operation_id, policy)
+        votes(tx, &actor.tenant_id, proposal.operation_id, policy)
             .await?
             .len()
     } else {
         0
     };
-    let viewer_approved = sqlx::query_scalar(
+    let viewer_approved: bool = db::query_scalar(
         "SELECT EXISTS(SELECT 1 FROM ca_enrollment_batch_approvals WHERE operation_id=$1 AND approver_id=$2)",
-    ).bind(proposal.operation_id).bind(actor.id).fetch_one(conn).await?;
+    ).bind(proposal.operation_id).bind(actor.id).fetch_one(tx).await?;
     Ok(proposal.status(count, viewer_approved, stale))
 }
 
 pub(crate) async fn status(
-    pool: &PgPool,
+    pool: &DbPool,
     actor: &Principal,
     id: Uuid,
     trust: &Trust,
@@ -308,7 +337,7 @@ pub(crate) enum Submission {
 }
 
 pub(crate) async fn propose(
-    pool: &PgPool,
+    pool: &DbPool,
     actor: &Principal,
     mut batch: Batch,
     trust: &Trust,
@@ -323,10 +352,9 @@ pub(crate) async fn propose(
         if require_signing && original.signing_manifest_sha256.is_none() {
             return Ok(Submission::SigningMismatch);
         }
-        if original.entries.0.len() != batch.entries.len()
+        if original.entries.len() != batch.entries.len()
             || !original
                 .entries
-                .0
                 .iter()
                 .zip(&batch.entries)
                 .all(|(prior, incoming)| prior.gateway.same_certificate(&incoming.gateway))
@@ -367,17 +395,17 @@ pub(crate) async fn propose(
     if trust.verify(&batch.entries).is_err() {
         return Ok(Submission::InvalidCertificate);
     }
-    let inserted = sqlx::query(
+    let inserted = db::query(
         "INSERT INTO ca_enrollment_batches(operation_id,tenant_id,ca_fingerprint,ca_generation,policy_revision,
             required_count,entries,signing_manifest_sha256)
          VALUES($1,$2,$3,$4,$5,$6,$7,$8) ON CONFLICT DO NOTHING",
     ).bind(id).bind(tenant).bind(&trust.fingerprint).bind(trust.generation).bind(policy.revision).bind(policy.required_count)
-        .bind(Json(&batch.entries)).bind(signing_manifest).execute(&mut *tx).await?;
+        .bind(serde_json::to_value(&batch.entries)?).bind(signing_manifest).execute(&mut tx).await?;
     if inserted.rows_affected() != 1 {
         return Ok(Submission::Conflict);
     }
     db::audit(
-        &mut *tx,
+        &mut tx,
         tenant,
         &actor.username,
         "gateway.enrollment.batch.propose",
@@ -393,9 +421,9 @@ pub(crate) async fn propose(
 }
 
 /// This is called while holding the TLS runtime's change lock. Policy and voter
-/// locks remain held until PostgreSQL commits the whole batch and its receipt.
+/// locks remain held until the database commits the whole batch and its receipt.
 pub(crate) async fn approve(
-    pool: &PgPool,
+    pool: &DbPool,
     actor: &Principal,
     id: Uuid,
     trust: &Trust,
@@ -414,17 +442,17 @@ pub(crate) async fn approve(
     if !policy.permits(actor.id) || !ca_policy::eligible(&mut tx, tenant, &[actor.id]).await? {
         return Ok(None);
     }
-    let inserted = sqlx::query(
+    let inserted = db::query(
         "INSERT INTO ca_enrollment_batch_approvals(operation_id,approver_id)
          VALUES($1,$2) ON CONFLICT DO NOTHING",
     )
     .bind(id)
     .bind(actor.id)
-    .execute(&mut *tx)
+    .execute(&mut tx)
     .await?;
     if inserted.rows_affected() == 1 {
         db::audit(
-            &mut *tx,
+            &mut tx,
             tenant,
             &actor.username,
             "gateway.enrollment.batch.approve",
@@ -436,30 +464,29 @@ pub(crate) async fn approve(
     let approvers = votes(&mut tx, tenant, id, &policy).await?;
     let count = approvers.len();
     if count >= proposal.required_count as usize {
-        if trust.verify(&proposal.entries.0).is_err() {
+        if trust.verify(&proposal.entries).is_err() {
             proposal.rejection_code = Some("CERTIFICATE_INVALID".into());
         } else if proposal
             .entries
-            .0
             .iter()
             .any(|entry| entry.gateway.renewal.is_some())
         {
-            if !renew_all(&mut tx, actor, &proposal.entries.0).await? {
+            if !renew_all(&mut tx, actor, &proposal.entries).await? {
                 proposal.rejection_code = Some("RENEWAL_FENCED".into());
             }
-        } else if !register_all(&mut tx, actor, &proposal.entries.0).await? {
+        } else if !register_all(&mut tx, actor, &proposal.entries).await? {
             proposal.rejection_code = Some("GATEWAY_CONFLICT".into());
         }
         proposal.decision_approver_ids = Some(approvers);
-        sqlx::query("UPDATE ca_enrollment_batches SET decision_approver_ids=$2,rejection_code=$3 WHERE operation_id=$1")
-            .bind(id).bind(&proposal.decision_approver_ids).bind(&proposal.rejection_code).execute(&mut *tx).await?;
+        db::query("UPDATE ca_enrollment_batches SET decision_approver_ids=$2,rejection_code=$3 WHERE operation_id=$1")
+            .bind(id).bind(&proposal.decision_approver_ids).bind(&proposal.rejection_code).execute(&mut tx).await?;
         let outcome = if proposal.rejection_code.is_none() {
             "SUCCEEDED"
         } else {
             "REJECTED"
         };
         db::audit(
-            &mut *tx,
+            &mut tx,
             tenant,
             &actor.username,
             "gateway.enrollment.batch.apply",
@@ -473,7 +500,7 @@ pub(crate) async fn approve(
 }
 
 async fn register_all(
-    tx: &mut Transaction<'_, Postgres>,
+    tx: &mut DbTransaction<'_>,
     actor: &Principal,
     entries: &[Entry],
 ) -> Result<bool> {
@@ -508,7 +535,7 @@ async fn register_all(
 }
 
 async fn renew_all(
-    tx: &mut Transaction<'_, Postgres>,
+    tx: &mut DbTransaction<'_>,
     actor: &Principal,
     entries: &[Entry],
 ) -> Result<bool> {
@@ -646,7 +673,7 @@ mod tests {
             ca_generation: None,
             policy_revision: 0,
             required_count: 2,
-            entries: Json(batch.entries),
+            entries: batch.entries,
             decision_approver_ids: None,
             rejection_code: None,
             signing_manifest_sha256: None,

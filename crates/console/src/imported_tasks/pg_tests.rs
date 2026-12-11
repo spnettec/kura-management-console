@@ -4,6 +4,7 @@ use crate::task_crypto::{TaskCipher, TaskContext};
 use chrono::{DateTime, Duration, Utc};
 use serde_json::json;
 use sqlx::{
+    Row,
     PgPool,
     postgres::{PgConnectOptions, PgPoolOptions},
 };
@@ -39,7 +40,8 @@ async fn fixture() -> Fixture {
     std::fs::set_permissions(&directory, std::fs::Permissions::from_mode(0o700)).unwrap();
     crate::task_crypto::create_key(&directory.join("task.key")).unwrap();
     let cipher = TaskCipher::load(&directory.join("task.key")).unwrap();
-    cipher.prepare_storage(&pool).await.unwrap();
+    let db_pool = crate::db::DbPool::Postgres(pool.clone());
+    cipher.prepare_storage(&db_pool).await.unwrap();
     let actor = Uuid::new_v4();
     let other = Uuid::new_v4();
     let epoch = Uuid::new_v4();
@@ -113,7 +115,7 @@ impl Fixture {
     }
     async fn result(&self, query: &ReadCommand, data: &Value) -> Result<(), tonic::Status> {
         crate::task_lifecycle::apply_result(
-            &self.pool,
+            &crate::db::DbPool::Postgres(self.pool.clone()),
             &self.cipher,
             "imported",
             "imported",
@@ -245,7 +247,7 @@ async fn postgres_imported_query_resolves_only_exact_owned_original_with_ack_and
             .unwrap();
     let stored: Value = row.get("result");
     assert!(!stored.to_string().contains("recordSha256"));
-    let opened = f.cipher.open_row(&row, "result").unwrap();
+    let opened = f.cipher.open_row(&crate::db::DbRow::Postgres(row), "result").unwrap();
     assert_eq!(
         opened["reconciliation"]["source"],
         "firewall.imported.original.v1"
@@ -381,7 +383,8 @@ async fn postgres_imported_reconnect_and_expiry_keep_reads_and_unissued_writes_d
         .execute(&f.pool)
         .await
         .unwrap();
-    let mut tx = f.pool.begin().await.unwrap();
+    let db_pool = crate::db::DbPool::Postgres(f.pool.clone());
+    let mut tx = db_pool.begin().await.unwrap();
     crate::task_lifecycle::on_connect(&mut tx, "imported", 1)
         .await
         .unwrap();
@@ -391,7 +394,8 @@ async fn postgres_imported_reconnect_and_expiry_keep_reads_and_unissued_writes_d
     for read in &reads {
         assert_eq!(f.state(&read.command_id).await, "RUNNING");
     }
-    let mut tx = f.pool.begin().await.unwrap();
+    let db_pool = crate::db::DbPool::Postgres(f.pool.clone());
+    let mut tx = db_pool.begin().await.unwrap();
     crate::task_lifecycle::expire_tasks(&mut tx).await.unwrap();
     tx.commit().await.unwrap();
     for read in &reads {

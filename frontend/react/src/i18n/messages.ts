@@ -1,6 +1,6 @@
 // Each entry must have Chinese and English. Keys are checked at call sites.
 export const messages = {
-  "databaseRecovery.title": ["PostgreSQL 备份与恢复", "PostgreSQL backup and restore"],
+  "databaseRecovery.title": ["数据库备份与恢复", "Database backup and restore"],
   "databaseRecovery.token": ["本机维护令牌", "Local maintenance token"],
   "databaseRecovery.connect": ["进入数据库维护", "Open database maintenance"],
   "databaseRecovery.backup": ["备份原数据库", "Back up the original database"],
@@ -8,7 +8,7 @@ export const messages = {
   "databaseRecovery.download": ["下载数据库归档", "Download database archive"],
   "databaseRecovery.downloaded": ["已生成数据库归档。", "Database archive generated."],
   "databaseRecovery.restore": ["恢复到独立数据库", "Restore to a separate database"],
-  "databaseRecovery.target": ["目标 PostgreSQL 数据库 {name}", "Destination PostgreSQL database {name}"],
+  "databaseRecovery.target": ["目标数据库 {name}", "Destination database {name}"],
   "databaseRecovery.archive": ["数据库归档", "Database archive"],
   "databaseRecovery.confirm": ["我已核对目标数据库为空，并确认将归档恢复到该库。", "I verified that the destination is empty and confirm restoring the archive there."],
   "databaseRecovery.restoreStart": ["开始恢复", "Start restore"],
@@ -361,6 +361,11 @@ export const messages = {
   "installation.center": ["中心地址和数据库", "Console address and database"],
   "installation.origin": ["中心 HTTPS 地址", "Console HTTPS address"],
   "installation.grpc": ["代理通道监听地址", "Agent channel listen address"],
+  "installation.dbEngine": ["数据库引擎", "Database engine"],
+  "installation.dbSqlite": ["内置 SQLite（默认）", "Embedded SQLite (default)"],
+  "installation.dbPostgres": ["外部 PostgreSQL（可选）", "External PostgreSQL (optional)"],
+  "installation.sqliteNotice": ["默认使用内置 SQLite 数据库，数据保存在中心私有状态目录，无需部署外部数据库。", "Uses the embedded SQLite database stored inside the console's private state directory. No external database server is required."],
+  "installation.sqlitePath": ["SQLite 数据库地址", "SQLite database URL"],
   "installation.emptyDatabase": ["请选择专用的空 PostgreSQL 数据库。向导不会覆盖现有数据库或接管已有安装。", "Use a dedicated empty PostgreSQL database. The wizard does not overwrite an existing database or take over another installation."],
   "installation.dbHost": ["数据库主机", "Database host"],
   "installation.dbPort": ["数据库端口", "Database port"],

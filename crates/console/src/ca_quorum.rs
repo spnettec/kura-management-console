@@ -1,11 +1,15 @@
 //! Approval of a specific client CA activation. The CA signing key stays external.
-use crate::{auth::Principal, ca_policy, db, tls_runtime::ActivationRequest};
+use crate::{
+    auth::Principal,
+    ca_policy,
+    db::{self, DbPool, DbTransaction},
+    tls_runtime::ActivationRequest,
+};
 use anyhow::Result;
 use serde::{Deserialize, Serialize};
-use sqlx::{PgPool, Postgres, Transaction};
 use uuid::Uuid;
 
-#[derive(Clone, Debug, PartialEq, Eq, sqlx::FromRow)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub(crate) struct Target {
     pub operation_id: Uuid,
     pub generation_id: Uuid,
@@ -68,7 +72,7 @@ impl Evidence {
 pub(crate) struct Authorization {
     target: Target,
     evidence: Option<Evidence>,
-    _locks: Option<Transaction<'static, Postgres>>,
+    _locks: Option<DbTransaction<'static>>,
 }
 
 impl Authorization {
@@ -86,13 +90,13 @@ impl Authorization {
     }
 }
 
-pub(crate) async fn approve(pool: &PgPool, actor: &Principal, target: &Target) -> Result<Option<Status>> {
+pub(crate) async fn approve(pool: &DbPool, actor: &Principal, target: &Target) -> Result<Option<Status>> {
     let mut tx = pool.begin().await?;
     let policy = ca_policy::lock_for_activation(&mut tx, &actor.tenant_id).await?;
     if !policy.permits(actor.id) || !ca_policy::eligible(&mut tx, &actor.tenant_id, &[actor.id]).await? {
         return Ok(None);
     }
-    sqlx::query(
+    db::query(
         "INSERT INTO ca_activation_proposals(operation_id,tenant_id,generation_id,expected_generation,pending_revision,policy_revision)
          VALUES($1,$2,$3,$4,$5,$6) ON CONFLICT DO NOTHING",
     )
@@ -102,15 +106,15 @@ pub(crate) async fn approve(pool: &PgPool, actor: &Principal, target: &Target) -
     .bind(target.expected_generation)
     .bind(&target.pending_revision)
     .bind(policy.revision)
-    .execute(&mut *tx)
+    .execute(&mut tx)
     .await?;
     let recorded = matching_revision(&mut tx, &actor.tenant_id, target.operation_id, policy.revision).await?;
     if recorded.as_ref() != Some(target) {
         return Ok(None);
     }
-    let written = sqlx::query(
-        "INSERT INTO ca_operation_approvals(tenant_id,operation_id,operation_kind,generation_id,approver,approver_id,status)
-         SELECT tenant_id,$1,'generation-activate',$2,username,id,'approved'
+    let written = db::query(
+        "INSERT INTO ca_operation_approvals(id,tenant_id,operation_id,operation_kind,generation_id,approver,approver_id,status)
+         SELECT $5,tenant_id,$1,'generation-activate',$2,username,id,'approved'
          FROM mgmt_users WHERE id=$3 AND tenant_id=$4
          ON CONFLICT DO NOTHING",
     )
@@ -118,11 +122,12 @@ pub(crate) async fn approve(pool: &PgPool, actor: &Principal, target: &Target) -
     .bind(target.generation_id)
     .bind(actor.id)
     .bind(&actor.tenant_id)
-    .execute(&mut *tx)
+    .bind(Uuid::new_v4())
+    .execute(&mut tx)
     .await?;
     if written.rows_affected() == 1 {
         db::audit(
-            &mut *tx,
+            &mut tx,
             &actor.tenant_id,
             &actor.username,
             "settings.client-ca.approve",
@@ -135,18 +140,11 @@ pub(crate) async fn approve(pool: &PgPool, actor: &Principal, target: &Target) -
     status(pool, &actor.tenant_id, target.operation_id).await
 }
 
-pub(crate) async fn status(pool: &PgPool, tenant: &str, id: Uuid) -> Result<Option<Status>> {
-    let row: Option<(Uuid, Uuid, String, i64, bool, i16, i64)> = sqlx::query_as(
+pub(crate) async fn status(pool: &DbPool, tenant: &str, id: Uuid) -> Result<Option<Status>> {
+    let row = db::query(
         "SELECT p.generation_id,p.expected_generation,p.pending_revision,
-             p.policy_revision,p.policy_revision<>COALESCE(q.revision,0),
-             GREATEST(COALESCE(q.quorum_size,2),2)::smallint,
-             (SELECT COUNT(DISTINCT a.approver_id)
-              FROM ca_operation_approvals a JOIN mgmt_users u ON u.id=a.approver_id
-              WHERE a.tenant_id=p.tenant_id AND a.operation_id=p.operation_id
-                AND a.generation_id=p.generation_id AND a.operation_kind='generation-activate'
-                AND a.status='approved' AND u.tenant_id=p.tenant_id AND u.enabled
-                AND u.role='admin' AND NOT u.must_change_password
-                AND (q.custodian_ids IS NULL OR u.id=ANY(q.custodian_ids)))
+             p.policy_revision,COALESCE(q.revision,0) AS current_revision,
+             q.quorum_size,q.custodian_ids
          FROM ca_activation_proposals p LEFT JOIN ca_quorum_policy q ON q.tenant_id=p.tenant_id
          WHERE p.operation_id=$1 AND p.tenant_id=$2",
     )
@@ -154,7 +152,49 @@ pub(crate) async fn status(pool: &PgPool, tenant: &str, id: Uuid) -> Result<Opti
     .bind(tenant)
     .fetch_optional(pool)
     .await?;
-    Ok(row.map(|(generation_id, expected_generation, pending_revision, policy_revision, stale, required_count, approved_count)| Status {
+    let Some(row) = row else {
+        return Ok(None);
+    };
+    let generation_id: Uuid = row.get("generation_id");
+    let expected_generation: Uuid = row.get("expected_generation");
+    let pending_revision: String = row.get("pending_revision");
+    let policy_revision: i64 = row.get("policy_revision");
+    let current_revision: i64 = row.get("current_revision");
+    let required_count: i16 = row.get::<Option<i16>, _>("quorum_size").unwrap_or(2).max(2);
+    let custodian_ids: Option<Vec<Uuid>> = row.get("custodian_ids");
+    let stale = policy_revision != current_revision;
+    let approved_count: i64 = if let Some(ids) = custodian_ids {
+        db::query_scalar(
+            "SELECT COUNT(DISTINCT a.approver_id)
+             FROM ca_operation_approvals a JOIN mgmt_users u ON u.id=a.approver_id
+             WHERE a.tenant_id=$1 AND a.operation_id=$2
+               AND a.generation_id=$3 AND a.operation_kind='generation-activate'
+               AND a.status='approved' AND u.tenant_id=$1 AND u.enabled
+               AND u.role='admin' AND NOT u.must_change_password
+               AND u.id=ANY($4)",
+        )
+        .bind(tenant)
+        .bind(id)
+        .bind(generation_id)
+        .bind(ids)
+        .fetch_one(pool)
+        .await?
+    } else {
+        db::query_scalar(
+            "SELECT COUNT(DISTINCT a.approver_id)
+             FROM ca_operation_approvals a JOIN mgmt_users u ON u.id=a.approver_id
+             WHERE a.tenant_id=$1 AND a.operation_id=$2
+               AND a.generation_id=$3 AND a.operation_kind='generation-activate'
+               AND a.status='approved' AND u.tenant_id=$1 AND u.enabled
+               AND u.role='admin' AND NOT u.must_change_password",
+        )
+        .bind(tenant)
+        .bind(id)
+        .bind(generation_id)
+        .fetch_one(pool)
+        .await?
+    };
+    Ok(Some(Status {
         operation_id: id,
         generation_id,
         expected_generation,
@@ -168,21 +208,27 @@ pub(crate) async fn status(pool: &PgPool, tenant: &str, id: Uuid) -> Result<Opti
 }
 
 async fn matching_revision(
-    conn: &mut sqlx::PgConnection, tenant: &str, id: Uuid, revision: i64,
+    tx: &mut DbTransaction<'_>, tenant: &str, id: Uuid, revision: i64,
 ) -> Result<Option<Target>> {
-    Ok(sqlx::query_as(
+    let row = db::query(
         "SELECT operation_id,generation_id,expected_generation,pending_revision FROM ca_activation_proposals
          WHERE operation_id=$1 AND tenant_id=$2 AND policy_revision=$3 FOR SHARE",
     )
     .bind(id)
     .bind(tenant)
     .bind(revision)
-    .fetch_optional(conn)
-    .await?)
+    .fetch_optional(tx)
+    .await?;
+    Ok(row.map(|r| Target {
+        operation_id: r.get("operation_id"),
+        generation_id: r.get("generation_id"),
+        expected_generation: r.get("expected_generation"),
+        pending_revision: r.get("pending_revision"),
+    }))
 }
 
 pub(crate) async fn check_activation_quorum(
-    pool: &PgPool,
+    pool: &DbPool,
     actor: &Principal,
     target: Target,
 ) -> Result<Option<Authorization>> {
@@ -193,30 +239,46 @@ pub(crate) async fn check_activation_quorum(
     if proposal.as_ref() != Some(&target) {
         return Ok(None);
     }
-    let approver_ids: Vec<Uuid> = sqlx::query_scalar(
-        "SELECT u.id FROM ca_operation_approvals a JOIN mgmt_users u ON u.id=a.approver_id
-         WHERE a.tenant_id=$1 AND a.operation_id=$2 AND a.generation_id=$3
-           AND a.operation_kind='generation-activate' AND a.status='approved'
-           AND u.tenant_id=$1 AND u.enabled AND u.role='admin' AND NOT u.must_change_password
-           AND ($4::uuid[] IS NULL OR u.id=ANY($4))
-         ORDER BY u.id FOR SHARE OF a,u",
-    )
-    .bind(tenant)
-    .bind(target.operation_id)
-    .bind(target.generation_id)
-    .bind(&policy.custodian_ids)
-    .fetch_all(&mut *tx).await?;
+    let approver_ids: Vec<Uuid> = if let Some(ids) = &policy.custodian_ids {
+        db::query_scalar(
+            "SELECT u.id FROM ca_operation_approvals a JOIN mgmt_users u ON u.id=a.approver_id
+             WHERE a.tenant_id=$1 AND a.operation_id=$2 AND a.generation_id=$3
+               AND a.operation_kind='generation-activate' AND a.status='approved'
+               AND u.tenant_id=$1 AND u.enabled AND u.role='admin' AND NOT u.must_change_password
+               AND u.id=ANY($4)
+             ORDER BY u.id FOR SHARE OF a,u",
+        )
+        .bind(tenant)
+        .bind(target.operation_id)
+        .bind(target.generation_id)
+        .bind(ids)
+        .fetch_all(&mut tx)
+        .await?
+    } else {
+        db::query_scalar(
+            "SELECT u.id FROM ca_operation_approvals a JOIN mgmt_users u ON u.id=a.approver_id
+             WHERE a.tenant_id=$1 AND a.operation_id=$2 AND a.generation_id=$3
+               AND a.operation_kind='generation-activate' AND a.status='approved'
+               AND u.tenant_id=$1 AND u.enabled AND u.role='admin' AND NOT u.must_change_password
+             ORDER BY u.id FOR SHARE OF a,u",
+        )
+        .bind(tenant)
+        .bind(target.operation_id)
+        .bind(target.generation_id)
+        .fetch_all(&mut tx)
+        .await?
+    };
     let required_count = policy.required_count;
     if approver_ids.len() < required_count as usize {
         return Ok(None);
     }
-    let eligible_actor: Option<Uuid> = sqlx::query_scalar(
+    let eligible_actor: Option<Uuid> = db::query_scalar(
         "SELECT id FROM mgmt_users WHERE id=$1 AND tenant_id=$2
          AND enabled AND role='admin' AND NOT must_change_password FOR SHARE",
     )
     .bind(actor.id)
     .bind(tenant)
-    .fetch_optional(&mut *tx).await?;
+    .fetch_optional(&mut tx).await?;
     if eligible_actor.is_none() {
         return Ok(None);
     }

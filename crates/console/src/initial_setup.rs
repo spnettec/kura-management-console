@@ -6,6 +6,7 @@ use crate::{
     auth,
     config::Config,
     console_settings::{self, SavedSettings, Selection},
+    db::{self, DbKind, DbPool},
     http::ApiError,
     settings_files as files,
     task_crypto::TaskCipher,
@@ -59,6 +60,7 @@ struct SetupInput {
     operation_id: Uuid,
     origin: String,
     grpc_address: SocketAddr,
+    #[serde(default)]
     database_url: String,
     username: String,
     tenant_id: String,
@@ -84,7 +86,7 @@ struct Candidate {
     settings: SavedSettings,
     selection: Selection,
     password_hash: String,
-    pool: sqlx::PgPool,
+    pool: DbPool,
 }
 struct Job {
     id: Uuid,
@@ -293,12 +295,25 @@ impl Setup {
             !input.operation_id.is_nil() && input.database_url.len() <= 4096,
             "invalid setup identity"
         );
+        if input.database_url.trim().is_empty()
+            || input.database_url == "sqlite"
+            || input.database_url == "sqlite://default"
+        {
+            input.database_url = db::default_sqlite_url(&self.root);
+        }
         ensure!(
-            (input.database_url.starts_with("postgres://")
-                || input.database_url.starts_with("postgresql://"))
-                && !input.database_url.chars().any(char::is_control),
+            !input.database_url.chars().any(char::is_control),
             "invalid database URL"
         );
+        let db_kind = DbKind::from_url(&input.database_url)?;
+        if db_kind == DbKind::Sqlite {
+            let path = db::sqlite_path_from_url(&input.database_url)?
+                .context("setup requires a file-backed sqlite database path")?;
+            ensure!(
+                path.is_absolute(),
+                "sqlite database path must be absolute"
+            );
+        }
         for name in [&input.username, &input.tenant_id] {
             ensure!(
                 !name.is_empty() && name.len() <= 128 && !name.chars().any(char::is_control),
@@ -364,17 +379,11 @@ impl Setup {
             operation_id: settings.operation_id,
             digest: auth::hash(&bytes),
         };
-        let pool = sqlx::postgres::PgPoolOptions::new()
-            .max_connections(3)
-            .acquire_timeout(Duration::from_secs(5))
-            .connect(&settings.database_url)
-            .await?;
-        let mut conn = pool.acquire().await?;
+        let pool = db::connect_pool(&settings.database_url, 3, true).await?;
         ensure!(
-            empty_schema(&mut conn).await?,
+            empty_schema(&pool).await?,
             "setup requires a dedicated empty database"
         );
-        drop(conn);
         let password_hash =
             tokio::task::spawn_blocking(move || auth::password_hash(&input.password)).await??;
         Ok(Candidate {
@@ -386,54 +395,88 @@ impl Setup {
     }
     async fn apply(&self, candidate: Candidate, username: String, tenant: String) -> Result<()> {
         let pool = &candidate.pool;
-        let mut conn = pool.acquire().await?;
-        let acquired: bool = sqlx::query_scalar("SELECT pg_try_advisory_lock(794654,24)")
-            .fetch_one(&mut *conn)
-            .await?;
-        ensure!(acquired, "database installation is already in use");
-        let result:Result<()>=async {
-            ensure!(empty_schema(&mut conn).await?,"database changed before installation");
-            sqlx::migrate!("../../migrations").run(pool).await?;
-            let cipher=TaskCipher::load(FsPath::new(&candidate.settings.data_key_file))?;
-            ensure!(cipher.prepare_storage(pool).await?==0,"unexpected existing task payloads");
-            let mut tx=pool.begin().await?;
-            sqlx::query("INSERT INTO mgmt_users(id,tenant_id,username,password_hash,role,must_change_password) VALUES($1,$2,$3,$4,'admin',false)")
-                .bind(Uuid::new_v4()).bind(&tenant).bind(&username).bind(&candidate.password_hash).execute(&mut *tx).await?;
-            sqlx::query("INSERT INTO mgmt_console_installation(singleton,installation_id,setup_operation_id,config_digest) VALUES(true,$1,$2,$3)")
-                .bind(candidate.settings.installation_id).bind(candidate.settings.operation_id).bind(&candidate.selection.digest).execute(&mut *tx).await?;
-            crate::db::audit(&mut *tx,&tenant,&username,"console.initial-setup",&candidate.settings.operation_id.to_string(),"COMMITTED").await?;
-            tx.commit().await?;
-            files::publish_new(&self.root.join("console-config-active.json"),&serde_json::to_vec(&candidate.selection)?)?;
-            if files::publish_new(&operation_path(&self.root,candidate.settings.operation_id,"receipt"),&serde_json::to_vec(&candidate.selection)?).is_err() {
-                *self.uncertain_receipt.lock().unwrap()=Some(candidate.settings.operation_id);
-                anyhow::bail!("setup receipt durability is uncertain");
+        let result: Result<()> = match pool {
+            DbPool::Postgres(pg) => {
+                let mut conn = pg.acquire().await?;
+                let acquired: bool = sqlx::query_scalar("SELECT pg_try_advisory_lock(794654,24)")
+                    .fetch_one(&mut *conn)
+                    .await?;
+                ensure!(acquired, "database installation is already in use");
+                let res = self.apply_inner(pool, &candidate, &username, &tenant).await;
+                // Session advisory locks must never be returned to a connection pool.
+                let unlocked = sqlx::query("SELECT pg_advisory_unlock(794654,24)")
+                    .execute(&mut *conn)
+                    .await;
+                if unlocked.is_err() {
+                    let _ = conn.close().await;
+                } else {
+                    drop(conn);
+                }
+                res
             }
-            self.ready.send_replace(true);
-            Ok(())
-        }.await;
-        // Session advisory locks must never be returned to a connection pool.
-        let unlocked = sqlx::query("SELECT pg_advisory_unlock(794654,24)")
-            .execute(&mut *conn)
-            .await;
-        if unlocked.is_err() {
-            let _ = conn.close().await;
-        } else {
-            drop(conn);
-        }
+            DbPool::Sqlite(_) => self.apply_inner(pool, &candidate, &username, &tenant).await,
+        };
         pool.close().await;
         result
     }
+    async fn apply_inner(
+        &self,
+        pool: &DbPool,
+        candidate: &Candidate,
+        username: &str,
+        tenant: &str,
+    ) -> Result<()> {
+        ensure!(empty_schema(pool).await?, "database changed before installation");
+        pool.migrate().await?;
+        let cipher = TaskCipher::load(FsPath::new(&candidate.settings.data_key_file))?;
+        ensure!(
+            cipher.prepare_storage(pool).await? == 0,
+            "unexpected existing task payloads"
+        );
+        let mut tx = pool.begin().await?;
+        db::query("INSERT INTO mgmt_users(id,tenant_id,username,password_hash,role,must_change_password) VALUES($1,$2,$3,$4,'admin',false)")
+            .bind(Uuid::new_v4()).bind(tenant).bind(username).bind(&candidate.password_hash).execute(&mut tx).await?;
+        db::query("INSERT INTO mgmt_console_installation(singleton,installation_id,setup_operation_id,config_digest) VALUES(true,$1,$2,$3)")
+            .bind(candidate.settings.installation_id).bind(candidate.settings.operation_id).bind(&candidate.selection.digest).execute(&mut tx).await?;
+        crate::db::audit(&mut tx,tenant,username,"console.initial-setup",&candidate.settings.operation_id.to_string(),"COMMITTED").await?;
+        tx.commit().await?;
+        files::publish_new(&self.root.join("console-config-active.json"),&serde_json::to_vec(&candidate.selection)?)?;
+        if files::publish_new(&operation_path(&self.root,candidate.settings.operation_id,"receipt"),&serde_json::to_vec(&candidate.selection)?).is_err() {
+            *self.uncertain_receipt.lock().unwrap()=Some(candidate.settings.operation_id);
+            anyhow::bail!("setup receipt durability is uncertain");
+        }
+        self.ready.send_replace(true);
+        Ok(())
+    }
 }
 
-async fn empty_schema(conn: &mut sqlx::PgConnection) -> Result<bool> {
-    Ok(!sqlx::query_scalar::<_,bool>("SELECT EXISTS(SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname=current_schema() AND c.relkind IN ('r','p','v','m','S','f'))").fetch_one(conn).await?)
+async fn empty_schema(pool: &DbPool) -> Result<bool> {
+    match pool {
+        DbPool::Postgres(pg) => Ok(!sqlx::query_scalar::<_, bool>(
+            "SELECT EXISTS(SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname=current_schema() AND c.relkind IN ('r','p','v','m','S','f'))",
+        )
+        .fetch_one(pg)
+        .await?),
+        DbPool::Sqlite(sq) => Ok(!sqlx::query_scalar::<_, bool>(
+            "SELECT EXISTS(SELECT 1 FROM sqlite_master WHERE type IN ('table','view') AND name NOT LIKE 'sqlite_%')",
+        )
+        .fetch_one(sq)
+        .await?),
+    }
 }
 
 async fn info(
     State(setup): State<Arc<Setup>>,
     headers: HeaderMap,
 ) -> Result<Json<Value>, ApiError> {
-    let mut body = json!({"configured":false,"installationId":setup.credential.installation_id,"certificateFingerprint":setup.credential.certificate_fingerprint,"listenAddress":setup.listen,"authenticated":false});
+    let mut body = json!({
+        "configured": false,
+        "installationId": setup.credential.installation_id,
+        "certificateFingerprint": setup.credential.certificate_fingerprint,
+        "listenAddress": setup.listen,
+        "defaultSqliteUrl": db::default_sqlite_url(&setup.root),
+        "authenticated": false
+    });
     body["maintenance"]=json!(setup.gate.status().map_err(private_error)?.is_some());
     if let Ok(session) = setup.session(&headers, false) {
         body["authenticated"] = json!(true);
@@ -940,21 +983,17 @@ pub(crate) async fn maintenance_check(root: &FsPath) -> Result<()> {
     };
     let database = crate::config::setting("DATABASE_URL")?
         .unwrap_or_else(|| saved.settings.database_url.clone());
-    let pool = sqlx::postgres::PgPoolOptions::new()
-        .max_connections(1)
-        .acquire_timeout(std::time::Duration::from_secs(5))
-        .connect(&database)
-        .await?;
+    let pool = db::connect_pool(&database, 1, false).await?;
     console_settings::verify_database(&pool, &saved).await?;
     require_settled_tasks(&pool).await?;
     pool.close().await;
     Ok(())
 }
 
-pub(crate) async fn require_settled_tasks(pool: &sqlx::PgPool) -> Result<()> {
+pub(crate) async fn require_settled_tasks(pool: &DbPool) -> Result<()> {
     let unsettled: i64 = tokio::time::timeout(
         std::time::Duration::from_secs(5),
-        sqlx::query_scalar(
+        db::query_scalar(
             "SELECT count(*) FROM mgmt_tasks WHERE state IN ('QUEUED','RUNNING','UNKNOWN')",
         )
         .fetch_one(pool),
@@ -991,7 +1030,6 @@ pub(crate) async fn run_if_needed(root: PathBuf) -> Result<Option<TcpListener>> 
         return Ok(None);
     }
     let required = [
-        "DATABASE_URL",
         "CONSOLE_DATA_KEY_FILE",
         "CONSOLE_ORIGIN",
         "CONSOLE_TLS_CERT",
@@ -1004,11 +1042,12 @@ pub(crate) async fn run_if_needed(root: PathBuf) -> Result<Option<TcpListener>> 
             present += 1;
         }
     }
+    let has_db_url = crate::config::setting("DATABASE_URL")?.is_some();
     if present == required.len() {
         return Ok(None);
     }
     ensure!(
-        present == 0,
+        present == 0 && !has_db_url,
         "partial legacy environment configuration; preserve it and complete the explicit configuration"
     );
     let web = if let Some(path) = crate::config::setting("CONSOLE_WEB_DIR")? {

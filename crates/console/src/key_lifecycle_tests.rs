@@ -1,5 +1,6 @@
 //! Adversarial key/TLS lifecycle contracts. Only a fresh private review DB is supported.
 use super::*;
+use sqlx::PgPool;
 use std::os::unix::fs::PermissionsExt;
 
 struct Fixture {
@@ -33,7 +34,8 @@ async fn fixture() -> Fixture {
     std::fs::set_permissions(&dir, std::fs::Permissions::from_mode(0o700)).unwrap();
     crate::task_crypto::create_key(&dir.join("task.key")).unwrap();
     let cipher = TaskCipher::load(&dir.join("task.key")).unwrap();
-    cipher.prepare_storage(&pool).await.unwrap();
+    let db_pool = crate::db::DbPool::Postgres(pool.clone());
+    cipher.prepare_storage(&db_pool).await.unwrap();
     let actor = Uuid::new_v4();
     let token = auth::random_token();
     sqlx::query("INSERT INTO mgmt_users(id,tenant_id,username,password_hash,role,must_change_password) VALUES($1,'review','review-owner','unused','admin',false)").bind(actor).execute(&pool).await.unwrap();
@@ -48,7 +50,7 @@ async fn fixture() -> Fixture {
         web_dir: String::new(),
         state_dir: dir.to_string_lossy().into(),
     };
-    let app = App::new(pool, config, cipher, dir.join("task.key")).unwrap();
+    let app = App::new(db_pool, config, cipher, dir.join("task.key")).unwrap();
     let mut headers = HeaderMap::new();
     headers.insert(
         header::COOKIE,
@@ -100,7 +102,7 @@ async fn rotating_task_key_must_preserve_undelivered_identity_bundle_ciphertext(
             b"fixture-only-undelivered-identity",
         )
         .unwrap();
-    sqlx::query("INSERT INTO mgmt_gateways(id,tenant_id,name,certificate_sha256,identity_bundle_ciphertext,identity_bundle_issued_at,identity_bundle_token_hash) VALUES('review-gateway','review','review','fixture-fingerprint',$1,$2,'fixture-token-hash')").bind(serde_json::to_string(&sealed).unwrap()).bind(issued).execute(&f.app.pool).await.unwrap();
+    sqlx::query("INSERT INTO mgmt_gateways(id,tenant_id,name,certificate_sha256,identity_bundle_ciphertext,identity_bundle_issued_at,identity_bundle_token_hash) VALUES('review-gateway','review','review','fixture-fingerprint',$1,$2,'fixture-token-hash')").bind(serde_json::to_string(&sealed).unwrap()).bind(issued).execute(f.app.pool.pg()).await.unwrap();
     assert!(
         rotate(&f).await.is_ok(),
         "first rotation fixture must complete"
@@ -108,7 +110,7 @@ async fn rotating_task_key_must_preserve_undelivered_identity_bundle_ciphertext(
     let stored: String = sqlx::query_scalar(
         "SELECT identity_bundle_ciphertext FROM mgmt_gateways WHERE id='review-gateway'",
     )
-    .fetch_one(&f.app.pool)
+    .fetch_one(f.app.pool.pg())
     .await
     .unwrap();
     let stored: Value = serde_json::from_str(&stored).unwrap();
@@ -412,18 +414,19 @@ async fn task_inputs_and_results_remain_readable_and_unchanged_after_rekey() {
     let cipher = f.app.cipher.read().await;
     let sealed_input = cipher.seal(&context, "input", &input).unwrap();
     let sealed_result = cipher.seal(&context, "result", &result).unwrap();
-    sqlx::query("INSERT INTO mgmt_gateways(id,tenant_id,name,certificate_sha256) VALUES('review-task-gateway','review','review','task-fixture-fingerprint')").execute(&f.app.pool).await.unwrap();
-    sqlx::query("INSERT INTO mgmt_tasks(id,gateway_id,tenant_id,actor_id,operation,idempotency_key,binding_generation,expires_at,input,result,state) SELECT $1,'review-task-gateway','review',id,1,'review-task',1,now()+interval '30 seconds',$2,$3,'SUCCEEDED' FROM mgmt_users WHERE username='review-owner'").bind(id).bind(sealed_input.clone()).bind(sealed_result.clone()).execute(&f.app.pool).await.unwrap();
+    sqlx::query("INSERT INTO mgmt_gateways(id,tenant_id,name,certificate_sha256) VALUES('review-task-gateway','review','review','task-fixture-fingerprint')").execute(f.app.pool.pg()).await.unwrap();
+    sqlx::query("INSERT INTO mgmt_tasks(id,gateway_id,tenant_id,actor_id,operation,idempotency_key,binding_generation,expires_at,input,result,state) SELECT $1,'review-task-gateway','review',id,1,'review-task',1,now()+interval '30 seconds',$2,$3,'SUCCEEDED' FROM mgmt_users WHERE username='review-owner'").bind(id).bind(sealed_input.clone()).bind(sealed_result.clone()).execute(f.app.pool.pg()).await.unwrap();
     drop(cipher);
     assert!(rotate(&f).await.is_ok());
     let row = sqlx::query(
         "SELECT id,tenant_id,gateway_id,operation,input,result FROM mgmt_tasks WHERE id=$1",
     )
     .bind(id)
-    .fetch_one(&f.app.pool)
+    .fetch_one(f.app.pool.pg())
     .await
     .unwrap();
     let cipher = f.app.cipher.read().await;
+    let row = crate::db::DbRow::Postgres(row);
     assert_eq!(cipher.open_row(&row, "input").unwrap(), input);
     assert_eq!(cipher.open_row(&row, "result").unwrap(), result);
     assert_ne!(row.get::<Value, _>("input"), sealed_input);
@@ -519,7 +522,7 @@ async fn client_ca_http_rejects_leaf_and_unauthorized_settings_writes() {
     .await;
     assert!(matches!(result, Err(ApiError(StatusCode::FORBIDDEN, _))));
     sqlx::query("UPDATE mgmt_users SET role='viewer' WHERE username='review-owner'")
-        .execute(&f.app.pool)
+        .execute(f.app.pool.pg())
         .await
         .unwrap();
     let result = settings_client_ca_put(

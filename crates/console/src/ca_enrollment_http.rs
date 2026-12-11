@@ -115,8 +115,7 @@ async fn signing_original(
 ) -> Result<ca_signing::Batch, ApiError> {
     let actor = auth::principal(&app.pool, headers).await?;
     require_admin(&actor)?;
-    let mut conn = app.pool.acquire().await?;
-    match ca_signing::lookup(&mut conn, &actor.tenant_id, id).await? {
+    match ca_signing::lookup(&app.pool, &actor.tenant_id, id).await? {
         ca_signing::Lookup::Original(batch, _) => Ok(batch),
         _ => Err(ApiError::new(StatusCode::NOT_FOUND, "NOT_FOUND")),
     }

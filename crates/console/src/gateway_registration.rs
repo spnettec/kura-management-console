@@ -1,7 +1,7 @@
 //! Center-side enrollment only. Never sends identity or ownership changes to an agent.
+use crate::db::{self, DbPool, DbTransaction};
 use anyhow::{Result, ensure};
 use base64::{Engine, engine::general_purpose::STANDARD};
-use sqlx::PgPool;
 
 pub fn certificate_sha256(value: &str) -> Result<String> {
     ensure!(value.len() <= 32768, "certificate too large");
@@ -35,7 +35,7 @@ pub fn validate(id: &str, tenant: &str, name: &str) -> Result<()> {
 }
 
 pub async fn register(
-    pool: &PgPool,
+    pool: &DbPool,
     id: &str,
     tenant: &str,
     name: &str,
@@ -48,7 +48,7 @@ pub async fn register(
 }
 
 pub async fn register_in_transaction(
-    tx: &mut sqlx::Transaction<'_, sqlx::Postgres>,
+    tx: &mut DbTransaction<'_>,
     id: &str,
     tenant: &str,
     name: &str,
@@ -56,10 +56,10 @@ pub async fn register_in_transaction(
     actor: &str,
 ) -> Result<(), sqlx::Error> {
     // Plain INSERT: neither ordinary registration nor duplicate requests can replace a binding.
-    sqlx::query("INSERT INTO mgmt_gateways(id,tenant_id,name,certificate_sha256,binding_generation) VALUES($1,$2,$3,$4,1)")
-        .bind(id).bind(tenant).bind(name).bind(fingerprint).execute(&mut **tx).await?;
+    db::query("INSERT INTO mgmt_gateways(id,tenant_id,name,certificate_sha256,binding_generation) VALUES($1,$2,$3,$4,1)")
+        .bind(id).bind(tenant).bind(name).bind(fingerprint).execute(&mut *tx).await?;
     crate::db::audit(
-        &mut **tx,
+        &mut *tx,
         tenant,
         actor,
         "gateway.register",
@@ -69,7 +69,7 @@ pub async fn register_in_transaction(
     .await
     .map_err(|_| sqlx::Error::Protocol("registration audit failed".into()))?;
     crate::db::event(
-        &mut **tx,
+        &mut *tx,
         tenant,
         "gateway",
         id,

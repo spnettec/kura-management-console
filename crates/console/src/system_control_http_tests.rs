@@ -1,11 +1,12 @@
 //! Actual loopback HTTP and isolated PostgreSQL; no native system actions.
 use super::*;
+use sqlx::Row;
 
 #[tokio::test]
 #[ignore = "requires an explicit isolated PostgreSQL database"]
 async fn postgres_system_http_authority_caps_and_original_intent_are_enforced() {
     let url = std::env::var("DATABASE_URL").unwrap();
-    let admin = PgPool::connect(&url).await.unwrap();
+    let admin = sqlx::PgPool::connect(&url).await.unwrap();
     let schema = format!("system_http_{}", Uuid::new_v4().simple());
     sqlx::query(&format!("CREATE SCHEMA {schema}"))
         .execute(&admin)
@@ -40,7 +41,8 @@ async fn postgres_system_http_authority_caps_and_original_intent_are_enforced() 
         web_dir: String::new(),
         state_dir: String::new(),
     };
-    let app = App::new(pool.clone(), config, cipher.clone(), key.clone()).unwrap();
+    let db_pool = crate::db::DbPool::Postgres(pool.clone());
+    let app = App::new(db_pool.clone(), config, cipher.clone(), key.clone()).unwrap();
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
     let base = format!("http://{}", listener.local_addr().unwrap());
     let server = tokio::spawn(async move {
@@ -251,6 +253,7 @@ async fn postgres_system_http_authority_caps_and_original_intent_are_enforced() 
         assert!(
             (row.get::<f64, _>("ttl") - if [2, 4].contains(&n) { 300.0 } else { 30.0 }).abs() < 1.0
         );
+        let row = crate::db::DbRow::Postgres(row);
         let plain = cipher.open_row(&row, "input").unwrap();
         if [2, 4, 5].contains(&n) {
             assert_eq!(plain["systemControlAction"], action);

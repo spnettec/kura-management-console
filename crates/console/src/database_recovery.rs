@@ -1,6 +1,9 @@
-//! Offline PostgreSQL backup and restore for the installation administrator.
+//! Offline database backup and restore (SQLite and PostgreSQL) for the installation administrator.
 use crate::{
-    auth, console_settings, http::ApiError, maintenance, settings_files as files, task_key_store,
+    auth, console_settings,
+    db::{self, DbKind, DbPool},
+    http::ApiError,
+    maintenance, settings_files as files, task_key_store,
 };
 use anyhow::{Context, Result, ensure};
 use axum::{
@@ -16,7 +19,7 @@ use ring::{
     rand::{SecureRandom, SystemRandom},
 };
 use serde_json::{Value, json};
-use sqlx::postgres::PgPoolOptions;
+use sqlx::Row;
 use std::{
     path::{Path, PathBuf},
     process::Stdio,
@@ -43,50 +46,80 @@ const MAX_ARCHIVE: u64 = 1024 * 1024 * 1024;
 const DATABASE_TIMEOUT: Duration = Duration::from_secs(600);
 
 struct Database {
+    kind: DbKind,
     url: String,
     public_url: String,
     password: Option<String>,
     name: String,
+    sqlite_path: Option<PathBuf>,
 }
 
 impl Database {
     fn parse(url: String) -> Result<Self> {
-        let mut parsed =
-            url::Url::parse(&url).map_err(|_| anyhow::anyhow!("invalid database URL"))?;
-        ensure!(
-            matches!(parsed.scheme(), "postgres" | "postgresql")
-                && parsed.host().is_some()
-                && !parsed.username().is_empty()
-                && parsed.path().len() > 1
-                && !parsed.path()[1..].contains('/')
-                && parsed.fragment().is_none()
-                && parsed.query_pairs().all(|(key, _)| matches!(
-                    key.as_ref(),
-                    "sslmode" | "application_name" | "connect_timeout"
-                )),
-            "database recovery requires a single PostgreSQL URL with supported connection options"
-        );
-        let password = parsed
-            .password()
-            .map(|value| {
-                percent_encoding::percent_decode_str(value)
-                    .decode_utf8()
-                    .map(|text| text.into_owned())
-            })
-            .transpose()
-            .context("invalid database credential encoding")?;
-        let name = percent_encoding::percent_decode_str(&parsed.path()[1..])
-            .decode_utf8()?
-            .into_owned();
-        parsed
-            .set_password(None)
-            .map_err(|_| anyhow::anyhow!("invalid database URL"))?;
-        Ok(Self {
-            url,
-            public_url: parsed.to_string(),
-            password,
-            name,
-        })
+        match DbKind::from_url(&url)? {
+            DbKind::Sqlite => {
+                let path = db::sqlite_path_from_url(&url)?
+                    .context("database recovery requires a file-backed SQLite database")?;
+                ensure!(
+                    path.is_absolute(),
+                    "SQLite recovery database path must be absolute"
+                );
+                let name = path
+                    .file_name()
+                    .and_then(|n| n.to_str())
+                    .unwrap_or("console.db")
+                    .to_owned();
+                let public_url = format!("sqlite://{}", path.display());
+                Ok(Self {
+                    kind: DbKind::Sqlite,
+                    url: public_url.clone(),
+                    public_url,
+                    password: None,
+                    name,
+                    sqlite_path: Some(path),
+                })
+            }
+            DbKind::Postgres => {
+                let mut parsed =
+                    url::Url::parse(&url).map_err(|_| anyhow::anyhow!("invalid database URL"))?;
+                ensure!(
+                    matches!(parsed.scheme(), "postgres" | "postgresql")
+                        && parsed.host().is_some()
+                        && !parsed.username().is_empty()
+                        && parsed.path().len() > 1
+                        && !parsed.path()[1..].contains('/')
+                        && parsed.fragment().is_none()
+                        && parsed.query_pairs().all(|(key, _)| matches!(
+                            key.as_ref(),
+                            "sslmode" | "application_name" | "connect_timeout"
+                        )),
+                    "database recovery requires a single PostgreSQL URL with supported connection options"
+                );
+                let password = parsed
+                    .password()
+                    .map(|value| {
+                        percent_encoding::percent_decode_str(value)
+                            .decode_utf8()
+                            .map(|text| text.into_owned())
+                    })
+                    .transpose()
+                    .context("invalid database credential encoding")?;
+                let name = percent_encoding::percent_decode_str(&parsed.path()[1..])
+                    .decode_utf8()?
+                    .into_owned();
+                parsed
+                    .set_password(None)
+                    .map_err(|_| anyhow::anyhow!("invalid database URL"))?;
+                Ok(Self {
+                    kind: DbKind::Postgres,
+                    url,
+                    public_url: parsed.to_string(),
+                    password,
+                    name,
+                    sqlite_path: None,
+                })
+            }
+        }
     }
 
     fn tool(&self, program: &str) -> Command {
@@ -107,12 +140,8 @@ impl Database {
         command
     }
 
-    async fn connect(&self) -> Result<sqlx::PgPool> {
-        Ok(PgPoolOptions::new()
-            .max_connections(1)
-            .acquire_timeout(Duration::from_secs(5))
-            .connect(&self.url)
-            .await?)
+    async fn connect(&self) -> Result<DbPool> {
+        db::connect_pool(&self.url, 1, false).await
     }
 }
 
@@ -202,17 +231,53 @@ async fn bound_database(state: &Recovery, database: &Database) -> Result<String>
     Ok(cipher.fingerprint())
 }
 
-async fn identity(pool: &sqlx::PgPool) -> Result<Value> {
-    Ok(sqlx::query_scalar(
-        "SELECT json_build_object('database',current_database(),
-        'oid',(SELECT oid::text FROM pg_database WHERE datname=current_database()))",
-    )
-    .fetch_one(pool)
-    .await?)
+async fn identity(pool: &DbPool) -> Result<Value> {
+    match pool {
+        DbPool::Postgres(pg) => Ok(sqlx::query_scalar(
+            "SELECT json_build_object('database',current_database(),
+            'oid',(SELECT oid::text FROM pg_database WHERE datname=current_database()))",
+        )
+        .fetch_one(pg)
+        .await?),
+        DbPool::Sqlite(sq) => {
+            let rows = sqlx::query("PRAGMA database_list").fetch_all(sq).await?;
+            let path = rows
+                .into_iter()
+                .find(|r| r.get::<String, _>("name") == "main")
+                .map(|r| r.get::<String, _>("file"))
+                .unwrap_or_default();
+            Ok(json!({"engine": "sqlite", "path": path}))
+        }
+    }
 }
 
 async fn empty_target(target: &Database) -> Result<Value> {
+    if target.kind == DbKind::Sqlite {
+        let path = target
+            .sqlite_path
+            .as_ref()
+            .context("SQLite restore target path required")?;
+        if path.try_exists()? {
+            let pool = db::connect_pool(&target.url, 1, false).await?;
+            let has_tables: bool = match &pool {
+                DbPool::Sqlite(sq) => sqlx::query_scalar(
+                    "SELECT EXISTS(SELECT 1 FROM sqlite_master WHERE type IN ('table','view') AND name NOT LIKE 'sqlite_%')",
+                )
+                .fetch_one(sq)
+                .await?,
+                _ => unreachable!(),
+            };
+            pool.close().await;
+            ensure!(!has_tables, "dedicated empty SQLite restore database required");
+        } else if let Some(parent) = path.parent() {
+            ensure!(parent.is_dir(), "SQLite restore target directory missing");
+        }
+        return Ok(json!({"engine": "sqlite", "path": path.display().to_string()}));
+    }
     let pool = target.connect().await?;
+    let DbPool::Postgres(pg) = &pool else {
+        unreachable!();
+    };
     let allowed: bool = sqlx::query_scalar(
         "SELECT current_schema()='public'
            AND (SELECT NOT (rolsuper OR rolcreaterole OR rolcreatedb OR rolreplication OR rolbypassrls)
@@ -231,7 +296,7 @@ async fn empty_target(target: &Database) -> Result<Value> {
            AND NOT EXISTS(SELECT 1 FROM pg_type WHERE typnamespace='public'::regnamespace)
            AND NOT EXISTS(SELECT 1 FROM pg_extension WHERE extname<>'plpgsql')
            AND NOT EXISTS(SELECT 1 FROM pg_stat_activity WHERE datname=current_database() AND pid<>pg_backend_pid())"
-    ).fetch_one(&pool).await?;
+    ).fetch_one(pg).await?;
     ensure!(
         allowed,
         "dedicated empty restore database and non-privileged role required"
@@ -268,32 +333,68 @@ async fn signed_backup(state: &Recovery) -> Result<(File, u64)> {
     let mut output = File::from_std(tempfile::tempfile_in(&state.directory)?);
     output.write_all(MAGIC).await?;
     output.write_all(fingerprint.as_bytes()).await?;
-    let mut command = state.source.tool("pg_dump");
-    let mut child = command
-        .args([
-            "--format=custom",
-            "--no-owner",
-            "--no-privileges",
-            "--no-tablespaces",
-            "--no-publications",
-            "--no-subscriptions",
-            "--lock-wait-timeout=5000",
-        ])
-        .stdout(Stdio::piped())
-        .spawn()?;
     let mut mac = state.mac();
     mac.update(fingerprint.as_bytes());
-    let total = spool(
-        child.stdout.take().context("missing backup stream")?,
-        &mut output,
-        MAX_ARCHIVE - MAGIC.len() as u64 - 64 - TAG_SIZE,
-        Some(&mut mac),
-    )
-    .await?;
-    ensure!(
-        total > 0 && child.wait().await?.success(),
-        "PostgreSQL backup failed"
-    );
+    let total = match state.source.kind {
+        DbKind::Sqlite => {
+            let snapshot_path = state
+                .directory
+                .join(format!("backup-{}.sqlite", Uuid::new_v4()));
+            let pool = state.source.connect().await?;
+            let vacuum_res = match &pool {
+                DbPool::Sqlite(sq) => {
+                    sqlx::query("VACUUM INTO ?1")
+                        .bind(snapshot_path.to_string_lossy().as_ref())
+                        .execute(sq)
+                        .await
+                }
+                _ => unreachable!(),
+            };
+            pool.close().await;
+            if let Err(err) = vacuum_res {
+                let _ = std::fs::remove_file(&snapshot_path);
+                return Err(err.into());
+            }
+            let snap_file = File::open(&snapshot_path).await;
+            let _ = std::fs::remove_file(&snapshot_path);
+            let total = spool(
+                snap_file?,
+                &mut output,
+                MAX_ARCHIVE - MAGIC.len() as u64 - 64 - TAG_SIZE,
+                Some(&mut mac),
+            )
+            .await?;
+            ensure!(total > 0, "SQLite backup failed");
+            total
+        }
+        DbKind::Postgres => {
+            let mut command = state.source.tool("pg_dump");
+            let mut child = command
+                .args([
+                    "--format=custom",
+                    "--no-owner",
+                    "--no-privileges",
+                    "--no-tablespaces",
+                    "--no-publications",
+                    "--no-subscriptions",
+                    "--lock-wait-timeout=5000",
+                ])
+                .stdout(Stdio::piped())
+                .spawn()?;
+            let total = spool(
+                child.stdout.take().context("missing backup stream")?,
+                &mut output,
+                MAX_ARCHIVE - MAGIC.len() as u64 - 64 - TAG_SIZE,
+                Some(&mut mac),
+            )
+            .await?;
+            ensure!(
+                total > 0 && child.wait().await?.success(),
+                "PostgreSQL backup failed"
+            );
+            total
+        }
+    };
     output.write_all(mac.sign().as_ref()).await?;
     output.seek(std::io::SeekFrom::Start(0)).await?;
     Ok((output, total + MAGIC.len() as u64 + 64 + TAG_SIZE))
@@ -353,33 +454,59 @@ async fn authenticated_archive(state: &Recovery, body: Body) -> Result<(File, St
 async fn restore_archive(
     state: &Recovery,
     target: &Database,
-    archive: File,
+    mut archive: File,
     fingerprint: &str,
     expected: &Value,
 ) -> Result<()> {
-    // pg_restore consumes only an archive authenticated for this installation,
+    // Only an archive authenticated for this installation is consumed,
     // and the destination was validated as an empty, isolated database.
     ensure!(
         empty_target(target).await? == *expected,
         "restore target changed after acceptance"
     );
-    let status = target
-        .tool("pg_restore")
-        .args([
-            "--format=custom",
-            "--single-transaction",
-            "--exit-on-error",
-            "--no-owner",
-            "--no-privileges",
-            "--no-tablespaces",
-            "--no-publications",
-            "--no-subscriptions",
-        ])
-        .stdin(Stdio::from(archive.into_std().await))
-        .stdout(Stdio::null())
-        .status()
-        .await?;
-    ensure!(status.success(), "PostgreSQL restore failed");
+    match target.kind {
+        DbKind::Sqlite => {
+            let dest = target
+                .sqlite_path
+                .as_ref()
+                .context("SQLite restore destination path required")?;
+            let tmp = dest
+                .parent()
+                .context("SQLite restore destination needs a parent directory")?
+                .join(format!(".restore-{}.sqlite", Uuid::new_v4()));
+            let mut out = File::create(&tmp).await?;
+            tokio::io::copy(&mut archive, &mut out).await?;
+            out.sync_all().await?;
+            drop(out);
+            #[cfg(unix)]
+            {
+                use std::os::unix::fs::PermissionsExt;
+                std::fs::set_permissions(&tmp, std::fs::Permissions::from_mode(0o600))?;
+            }
+            std::fs::rename(&tmp, dest)?;
+            let _ = std::fs::remove_file(format!("{}-wal", dest.display()));
+            let _ = std::fs::remove_file(format!("{}-shm", dest.display()));
+        }
+        DbKind::Postgres => {
+            let status = target
+                .tool("pg_restore")
+                .args([
+                    "--format=custom",
+                    "--single-transaction",
+                    "--exit-on-error",
+                    "--no-owner",
+                    "--no-privileges",
+                    "--no-tablespaces",
+                    "--no-publications",
+                    "--no-subscriptions",
+                ])
+                .stdin(Stdio::from(archive.into_std().await))
+                .stdout(Stdio::null())
+                .status()
+                .await?;
+            ensure!(status.success(), "PostgreSQL restore failed");
+        }
+    }
     ensure!(
         bound_database(state, target).await? == fingerprint,
         "restored task key differs from the archive"
@@ -389,14 +516,14 @@ async fn restore_archive(
         identity(&pool).await? == *expected,
         "restored database identity changed"
     );
-    sqlx::query("DELETE FROM mgmt_sessions")
+    db::query("DELETE FROM mgmt_sessions")
         .execute(&pool)
         .await?;
     pool.close().await;
     Ok(())
 }
 
-pub(crate) async fn verify_cutover(root: &Path, pool: &sqlx::PgPool) -> Result<()> {
+pub(crate) async fn verify_cutover(root: &Path, pool: &DbPool) -> Result<()> {
     let directory = root.join("database-recovery");
     if !directory.try_exists()? {
         return Ok(());

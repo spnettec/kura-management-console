@@ -1,5 +1,6 @@
-# Default deployment: open the setup page and select PostgreSQL there.
-# No database password, TLS bind mount or application credential is required.
+# Default deployment: embedded SQLite stored in console-data; open the setup
+# page to initialize with embedded SQLite (default) or optional PostgreSQL.
+# No external database, TLS bind mount or application credential is required.
 services:
   console:
     build:

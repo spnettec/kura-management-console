@@ -1,13 +1,15 @@
 //! Public PKCS#10 handoffs from gateway-local identities to an external signer.
 use crate::{
     auth::{self, Principal},
-    ca_policy, db, gateway_certificate, gateway_registration, provisioning,
+    ca_policy,
+    db::{self, DbPool, DbTransaction},
+    gateway_certificate, gateway_registration, provisioning,
 };
 use anyhow::{Context, Result, anyhow, ensure};
 use base64::{Engine, engine::general_purpose::STANDARD};
 use ring::signature;
 use serde::{Deserialize, Serialize};
-use sqlx::{PgConnection, PgPool, types::Json};
+use serde_json::Value;
 use std::collections::HashSet;
 use uuid::Uuid;
 use x509_cert::{
@@ -286,10 +288,14 @@ impl Batch {
 
 // A signing request and its enrollment share the UUID namespace. Lock the
 // original identifier across both inserts, including when neither row exists.
-pub(crate) async fn lock_id(conn: &mut PgConnection, id: Uuid) -> Result<()> {
-    sqlx::query("SELECT pg_advisory_xact_lock(hashtextextended($1, 1031))")
+pub(crate) async fn lock_id(tx: &mut DbTransaction<'_>, id: Uuid) -> Result<()> {
+    if tx.is_sqlite() {
+        // SQLite transactions already acquire BEGIN IMMEDIATE write locks.
+        return Ok(());
+    }
+    db::query("SELECT pg_advisory_xact_lock(hashtextextended($1, 1031))")
         .bind(id.to_string())
-        .execute(conn)
+        .execute(tx)
         .await?;
     Ok(())
 }
@@ -300,16 +306,23 @@ pub(crate) enum Lookup {
     Original(Batch, String),
 }
 
-pub(crate) async fn lookup(conn: &mut PgConnection, tenant: &str, id: Uuid) -> Result<Lookup> {
-    let row: Option<(String, String, Json<Vec<Entry>>)> = sqlx::query_as(
+pub(crate) async fn lookup<'e>(
+    exec: impl db::DbExecutor<'e>,
+    tenant: &str,
+    id: Uuid,
+) -> Result<Lookup> {
+    let row = db::query(
         "SELECT tenant_id,manifest_sha256,entries FROM ca_signing_requests WHERE operation_id=$1",
     )
     .bind(id)
-    .fetch_optional(conn)
+    .fetch_optional(exec)
     .await?;
-    let Some((owner, digest, Json(entries))) = row else {
+    let Some(row) = row else {
         return Ok(Lookup::Missing);
     };
+    let owner: String = row.get("tenant_id");
+    let digest: String = row.get("manifest_sha256");
+    let entries: Vec<Entry> = serde_json::from_value(row.get::<Value, _>("entries"))?;
     if owner != tenant {
         return Ok(Lookup::Foreign);
     }
@@ -329,7 +342,7 @@ pub(crate) async fn lookup(conn: &mut PgConnection, tenant: &str, id: Uuid) -> R
 }
 
 pub(crate) async fn create(
-    pool: &PgPool,
+    pool: &DbPool,
     actor: &Principal,
     batch: Batch,
 ) -> Result<Option<Status>> {
@@ -348,12 +361,12 @@ pub(crate) async fn create(
     if !policy.permits(actor.id) || !ca_policy::eligible(&mut tx, tenant, &[actor.id]).await? {
         return Ok(None);
     }
-    let occupied: bool = sqlx::query_scalar(
+    let occupied: bool = db::query_scalar(
         "SELECT EXISTS(
         SELECT 1 FROM ca_enrollment_batches WHERE operation_id=$1)",
     )
     .bind(batch.id)
-    .fetch_one(&mut *tx)
+    .fetch_one(&mut tx)
     .await?;
     if occupied {
         return Ok(None);
@@ -368,28 +381,28 @@ pub(crate) async fn create(
                 }
                 return Err(anyhow!("renewal admission failed: {}", error.code()));
             }
-            let current: bool = sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM mgmt_gateways
+            let current: bool = db::query_scalar("SELECT EXISTS(SELECT 1 FROM mgmt_gateways
                 WHERE id=$1 AND tenant_id=$2 AND name=$3 AND certificate_sha256=$4 AND binding_generation=$5)")
                 .bind(&entry.public.id).bind(tenant).bind(&entry.public.name)
                 .bind(&binding.previous_certificate_sha256).bind(binding.previous_binding_generation)
-                .fetch_one(&mut *tx).await?;
+                .fetch_one(&mut tx).await?;
             if !current {
                 return Ok(None);
             }
         }
     }
-    sqlx::query(
+    db::query(
         "INSERT INTO ca_signing_requests(operation_id,tenant_id,manifest_sha256,entries)
         VALUES($1,$2,$3,$4)",
     )
     .bind(batch.id)
     .bind(tenant)
     .bind(&status.manifest_sha256)
-    .bind(Json(&batch.entries))
-    .execute(&mut *tx)
+    .bind(serde_json::to_value(&batch.entries)?)
+    .execute(&mut tx)
     .await?;
     db::audit(
-        &mut *tx,
+        &mut tx,
         tenant,
         &actor.username,
         "gateway.enrollment.signing.prepare",

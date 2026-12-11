@@ -1,10 +1,10 @@
+use crate::db::{self, DbPool};
 use crate::http::ApiError;
 use argon2::{Argon2, PasswordHash, PasswordHasher, PasswordVerifier, password_hash::SaltString};
 use axum::http::{HeaderMap, StatusCode};
 use rand_core::{OsRng, RngCore};
 use serde::Serialize;
 use sha2::{Digest, Sha256};
-use sqlx::{PgPool, Row};
 use uuid::Uuid;
 
 pub fn random_token() -> String {
@@ -64,12 +64,12 @@ pub fn cookie(headers: &HeaderMap) -> Option<String> {
         .split(';')
         .find_map(|p| p.trim().strip_prefix("kura_session=").map(str::to_owned))
 }
-pub async fn principal(pool: &PgPool, headers: &HeaderMap) -> Result<Principal, ApiError> {
+pub async fn principal(pool: &DbPool, headers: &HeaderMap) -> Result<Principal, ApiError> {
     let token = cookie(headers).ok_or(ApiError::unauthorized())?;
     if token.len() != 64 {
         return Err(ApiError::unauthorized());
     }
-    let row=sqlx::query("SELECT u.id,u.tenant_id,u.username,u.role,s.csrf,u.must_change_password FROM mgmt_sessions s JOIN mgmt_users u ON u.id=s.user_id WHERE s.token_hash=$1 AND s.expires_at>now() AND u.enabled")
+    let row=db::query("SELECT u.id,u.tenant_id,u.username,u.role,s.csrf,u.must_change_password FROM mgmt_sessions s JOIN mgmt_users u ON u.id=s.user_id WHERE s.token_hash=$1 AND s.expires_at>now() AND u.enabled")
         .bind(hash(token.as_bytes())).fetch_optional(pool).await?.ok_or(ApiError::unauthorized())?;
     Ok(Principal {
         id: row.get("id"),
@@ -131,9 +131,9 @@ pub fn csrf(headers: &HeaderMap, p: &Principal, expected: &str) -> Result<(), Ap
 /// Seed the well-known bootstrap administrator exactly once: only when the
 /// deployment has no enabled admin at all. admin/admin must be rotated at first
 /// login (must_change_password) before the session is allowed to do anything.
-pub async fn ensure_bootstrap_admin(pool: &PgPool) -> anyhow::Result<()> {
+pub async fn ensure_bootstrap_admin(pool: &DbPool) -> anyhow::Result<()> {
     let existing: i64 =
-        sqlx::query_scalar("SELECT count(*) FROM mgmt_users WHERE enabled AND role='admin'")
+        db::query_scalar("SELECT count(*) FROM mgmt_users WHERE enabled AND role='admin'")
             .fetch_one(pool)
             .await?;
     if existing > 0 {
@@ -143,18 +143,18 @@ pub async fn ensure_bootstrap_admin(pool: &PgPool) -> anyhow::Result<()> {
         .await
         .map_err(|_| anyhow::anyhow!("bootstrap hash join"))??;
     let mut tx = pool.begin().await?;
-    let inserted: Option<Uuid> = sqlx::query_scalar(
+    let inserted: Option<Uuid> = db::query_scalar(
         "INSERT INTO mgmt_users(id,tenant_id,username,password_hash,role,must_change_password) \
          VALUES($1,'default','admin',$2,'admin',true) \
          ON CONFLICT (username) DO NOTHING RETURNING id",
     )
     .bind(Uuid::new_v4())
     .bind(&encoded)
-    .fetch_optional(&mut *tx)
+    .fetch_optional(&mut tx)
     .await?;
     if inserted.is_some() {
-        sqlx::query("INSERT INTO mgmt_audit(tenant_id,actor,operation,target,outcome) VALUES('default','system','user.bootstrap','admin','SUCCEEDED')")
-            .execute(&mut *tx)
+        db::query("INSERT INTO mgmt_audit(tenant_id,actor,operation,target,outcome) VALUES('default','system','user.bootstrap','admin','SUCCEEDED')")
+            .execute(&mut tx)
             .await?;
     }
     tx.commit().await?;

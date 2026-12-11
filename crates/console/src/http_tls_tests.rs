@@ -1,5 +1,6 @@
 //! New isolated TLS activation acceptance. No old acceptance fixture is reused.
 use super::*;
+use sqlx::{PgPool, Row};
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 #[ignore = "requires a fresh private YOFC_REVIEW_PG_URL"]
@@ -11,9 +12,9 @@ async fn server_csr_upload_receipts_live_rejection_and_original_signed_outcome()
     let signed_operation = Uuid::new_v4();
     let foreign_token = auth::random_token(); let foreign_user = Uuid::new_v4();
     sqlx::query("INSERT INTO mgmt_users(id,tenant_id,username,password_hash,role,must_change_password) VALUES($1,'tls-review','csr-receipt-operator','unused','operator',false)")
-        .bind(foreign_user).execute(&f.app.pool).await.unwrap();
+        .bind(foreign_user).execute(f.app.pool.pg()).await.unwrap();
     sqlx::query("INSERT INTO mgmt_sessions(token_hash,user_id,csrf,expires_at) VALUES($1,$2,'operator-csrf',now()+interval '1 hour')")
-        .bind(auth::hash(foreign_token.as_bytes())).bind(foreign_user).execute(&f.app.pool).await.unwrap();
+        .bind(auth::hash(foreign_token.as_bytes())).bind(foreign_user).execute(f.app.pool.pg()).await.unwrap();
     for (method, suffix) in [(reqwest::Method::GET, format!("/{id}/imports/{rejected_operation}")),
         (reqwest::Method::PUT, format!("/{id}/certificate"))] {
         let input = json!({"operationId":rejected_operation,"serverPem":CERT2});
@@ -133,7 +134,8 @@ async fn fixture() -> Fixture {
     }
     crate::task_crypto::create_key(&root.join("task.key")).unwrap();
     let cipher = TaskCipher::load(&root.join("task.key")).unwrap();
-    cipher.prepare_storage(&pool).await.unwrap();
+    let db_pool = crate::db::DbPool::Postgres(pool.clone());
+    cipher.prepare_storage(&db_pool).await.unwrap();
     let token = auth::random_token();
     let actor = Uuid::new_v4();
     sqlx::query("INSERT INTO mgmt_users(id,tenant_id,username,password_hash,role,must_change_password) VALUES($1,'tls-review','tls-review-admin','unused','admin',false)").bind(actor).execute(&pool).await.unwrap();
@@ -155,7 +157,7 @@ async fn fixture() -> Fixture {
         state_dir: root.join("state").to_str().unwrap().into(),
     };
     let runtime = TlsRuntime::open(cfg.clone()).unwrap();
-    let mut app = App::new(pool.clone(), cfg, cipher, root.join("task.key")).unwrap();
+    let mut app = App::new(db_pool.clone(), cfg, cipher, root.join("task.key")).unwrap();
     app.tls = Some(runtime.clone());
     let router = router(app.clone()).into_make_service_with_connect_info::<std::net::SocketAddr>();
     let web = tokio::spawn(async move {
@@ -168,7 +170,7 @@ async fn fixture() -> Fixture {
     });
     let control = crate::grpc::ControlService {
         gate: app.gate.clone(),
-        pool,
+        pool: db_pool.clone(),
         cipher: app.cipher.clone(),
         slots: Arc::new(Semaphore::new(128)),
         state_dir: std::path::PathBuf::from(&app.config.state_dir),
@@ -230,9 +232,9 @@ async fn approval_admin(f: &Fixture, username: &str, tenant: &str) -> (Uuid, Str
     let id = Uuid::new_v4();
     let token = auth::random_token();
     sqlx::query("INSERT INTO mgmt_users(id,tenant_id,username,password_hash,role,must_change_password) VALUES($1,$2,$3,'unused','admin',false)")
-        .bind(id).bind(tenant).bind(username).execute(&f.app.pool).await.unwrap();
+        .bind(id).bind(tenant).bind(username).execute(f.app.pool.pg()).await.unwrap();
     sqlx::query("INSERT INTO mgmt_sessions(token_hash,user_id,csrf,expires_at) VALUES($1,$2,'tls-review-csrf',now()+interval '1 hour')")
-        .bind(auth::hash(token.as_bytes())).bind(id).execute(&f.app.pool).await.unwrap();
+        .bind(auth::hash(token.as_bytes())).bind(id).execute(f.app.pool.pg()).await.unwrap();
     (id, format!("kura_session={token}"))
 }
 
@@ -249,7 +251,7 @@ async fn approve_ca(f: &Fixture, request: &ActivationRequest, session: Option<&s
 async fn configured_custody_policy_controls_https_publication_and_grpc_trust() {
     let f = fixture().await;
     let first_id: Uuid = sqlx::query_scalar("SELECT id FROM mgmt_users WHERE username='tls-review-admin'")
-        .fetch_one(&f.app.pool).await.unwrap();
+        .fetch_one(f.app.pool.pg()).await.unwrap();
     let (second_id, second) = approval_admin(&f, "custody-second", "tls-review").await;
     let (third_id, third) = approval_admin(&f, "custody-third", "tls-review").await;
     let (_, outsider) = approval_admin(&f, "custody-outsider", "tls-review").await;
@@ -261,7 +263,7 @@ async fn configured_custody_policy_controls_https_publication_and_grpc_trust() {
             "INSERT INTO mgmt_gateways(id,tenant_id,name,certificate_sha256,enabled)
              VALUES($1,'tls-review',$1,$2,true)",
         ).bind(gateway).bind(crate::settings::certificate_fingerprint(pem).unwrap())
-            .execute(&f.app.pool).await.unwrap();
+            .execute(f.app.pool.pg()).await.unwrap();
     }
     let (_old_sender, mut old) = hello(&f, "one", "custody-one").await.unwrap();
     assert!(matches!(old.message().await.unwrap().unwrap().payload, Some(console_frame::Payload::Welcome(_))));
@@ -452,7 +454,7 @@ async fn configuration_update_readiness_tracks_the_authenticated_stream() {
     let certificate = include_str!("../tests/fixtures/tls-live/client-one.pem");
     sqlx::query("INSERT INTO mgmt_gateways(id,tenant_id,name,certificate_sha256,enabled) VALUES($1,'tls-review',$1,$2,true)")
         .bind(gateway).bind(crate::settings::certificate_fingerprint(certificate).unwrap())
-        .execute(&f.app.pool).await.unwrap();
+        .execute(f.app.pool.pg()).await.unwrap();
     let read_capability = "kura.configuration.get";
     let (negotiated, mut stream) = hello_with_capabilities(
         &f,
@@ -478,7 +480,7 @@ async fn configuration_update_readiness_tracks_the_authenticated_stream() {
                     "SELECT sequence,capabilities,connection_epoch FROM mgmt_gateways WHERE id=$1",
                 )
                 .bind(gateway)
-                .fetch_one(&f.app.pool)
+                .fetch_one(f.app.pool.pg())
                 .await
                 .unwrap();
                 if seen == sequence {
@@ -550,7 +552,7 @@ async fn configuration_update_readiness_tracks_the_authenticated_stream() {
     assert_eq!(
         sqlx::query_scalar::<_, i64>("SELECT COUNT(*) FROM mgmt_tasks WHERE gateway_id=$1")
             .bind(gateway)
-            .fetch_one(&f.app.pool)
+            .fetch_one(f.app.pool.pg())
             .await
             .unwrap(),
         0
@@ -656,10 +658,10 @@ async fn tls_runtime_http_and_real_grpc_activation_are_joint_and_idempotent() {
     assert_eq!(approval["quorumMet"], true);
     let query = format!("/settings/tls-activation/approvals/{}", request.operation_id);
     assert_eq!(read(&f, &query).await, approval);
-    sqlx::query("UPDATE mgmt_users SET enabled=false WHERE id=$1").bind(second_id).execute(&f.app.pool).await.unwrap();
+    sqlx::query("UPDATE mgmt_users SET enabled=false WHERE id=$1").bind(second_id).execute(f.app.pool.pg()).await.unwrap();
     assert_eq!(f.client.post(&activation).json(&request).send().await.unwrap().status(), reqwest::StatusCode::CONFLICT);
     assert!(f.app.tls.as_ref().unwrap().operation(request.operation_id).unwrap().is_none());
-    sqlx::query("UPDATE mgmt_users SET enabled=true WHERE id=$1").bind(second_id).execute(&f.app.pool).await.unwrap();
+    sqlx::query("UPDATE mgmt_users SET enabled=true WHERE id=$1").bind(second_id).execute(f.app.pool.pg()).await.unwrap();
     let target = f.app.tls.as_ref().unwrap().activation_approval_target(&request).unwrap().unwrap();
     let principal = auth::Principal {
         id: second_id, tenant_id: "tls-review".into(), username: "tls-second-admin".into(),
@@ -672,7 +674,7 @@ async fn tls_runtime_http_and_real_grpc_activation_are_joint_and_idempotent() {
         "INSERT INTO ca_quorum_policy(tenant_id,quorum_size,total_approvers)
          SELECT tenant_id,3,3 FROM mgmt_users WHERE id=$1",
     ] {
-        let mut concurrent = f.app.pool.begin().await.unwrap();
+        let mut concurrent = f.app.pool.pg().begin().await.unwrap();
         sqlx::query("SET LOCAL lock_timeout='200ms'").execute(&mut *concurrent).await.unwrap();
         let error = sqlx::query(mutation).bind(second_id).execute(&mut *concurrent).await.unwrap_err();
         assert_eq!(error.as_database_error().unwrap().code().as_deref(), Some("55P03"));
@@ -695,7 +697,7 @@ async fn tls_runtime_http_and_real_grpc_activation_are_joint_and_idempotent() {
     let intent: Value = serde_json::from_slice(&intent_raw).unwrap();
     assert_eq!(intent["schemaVersion"], 2);
     let first_id: Uuid = sqlx::query_scalar("SELECT id FROM mgmt_users WHERE username='tls-review-admin'")
-        .fetch_one(&f.app.pool).await.unwrap();
+        .fetch_one(f.app.pool.pg()).await.unwrap();
     let mut approvers = vec![first_id, second_id];
     approvers.sort_unstable();
     assert_eq!(intent["caApproval"], json!({"tenantId":"tls-review", "requiredCount":2, "approverIds":approvers}));
@@ -733,7 +735,7 @@ async fn tls_runtime_http_and_real_grpc_activation_are_joint_and_idempotent() {
     let count: i64 = sqlx::query_scalar(
         "SELECT count(*) FROM mgmt_audit WHERE operation='settings.tls.activate'",
     )
-    .fetch_one(&f.app.pool)
+    .fetch_one(f.app.pool.pg())
     .await
     .unwrap();
     assert_eq!(count, 1);
@@ -792,8 +794,8 @@ async fn tls_runtime_http_auth_csrf_and_missing_receipt_do_not_repeat_activation
     for role in ["viewer", "operator", "recovery"] {
         let id = Uuid::new_v4();
         let token = auth::random_token();
-        sqlx::query("INSERT INTO mgmt_users(id,tenant_id,username,password_hash,role,must_change_password) VALUES($1,'tls-review',$2,'unused',$2,false)").bind(id).bind(role).execute(&f.app.pool).await.unwrap();
-        sqlx::query("INSERT INTO mgmt_sessions(token_hash,user_id,csrf,expires_at) VALUES($1,$2,'tls-review-csrf',now()+interval '1 hour')").bind(auth::hash(token.as_bytes())).bind(id).execute(&f.app.pool).await.unwrap();
+        sqlx::query("INSERT INTO mgmt_users(id,tenant_id,username,password_hash,role,must_change_password) VALUES($1,'tls-review',$2,'unused',$2,false)").bind(id).bind(role).execute(f.app.pool.pg()).await.unwrap();
+        sqlx::query("INSERT INTO mgmt_sessions(token_hash,user_id,csrf,expires_at) VALUES($1,$2,'tls-review-csrf',now()+interval '1 hour')").bind(auth::hash(token.as_bytes())).bind(id).execute(f.app.pool.pg()).await.unwrap();
         let response = f
             .client
             .get(format!("{}/api/v1/settings/tls-activation", f.origin))
@@ -889,8 +891,8 @@ async fn server_csr_live_admin_permissions_external_signature_and_unknown_stage_
     let id=Uuid::new_v4();
     let input=json!({"requestId":id,"origin":f.origin});
     let token=auth::random_token();let user=Uuid::new_v4();
-    sqlx::query("INSERT INTO mgmt_users(id,tenant_id,username,password_hash,role,must_change_password) VALUES($1,'tls-review','csr-operator','unused','operator',false)").bind(user).execute(&f.app.pool).await.unwrap();
-    sqlx::query("INSERT INTO mgmt_sessions(token_hash,user_id,csrf,expires_at) VALUES($1,$2,'operator-csrf',now()+interval '1 hour')").bind(auth::hash(token.as_bytes())).bind(user).execute(&f.app.pool).await.unwrap();
+    sqlx::query("INSERT INTO mgmt_users(id,tenant_id,username,password_hash,role,must_change_password) VALUES($1,'tls-review','csr-operator','unused','operator',false)").bind(user).execute(f.app.pool.pg()).await.unwrap();
+    sqlx::query("INSERT INTO mgmt_sessions(token_hash,user_id,csrf,expires_at) VALUES($1,$2,'operator-csrf',now()+interval '1 hour')").bind(auth::hash(token.as_bytes())).bind(user).execute(f.app.pool.pg()).await.unwrap();
     for (method,suffix) in [(reqwest::Method::GET,String::new()),(reqwest::Method::GET,format!("/{id}")),(reqwest::Method::POST,String::new()),(reqwest::Method::PUT,format!("/{id}/certificate")),(reqwest::Method::POST,format!("/{id}/retire")),(reqwest::Method::POST,format!("/{id}/stage"))] {
         let response=f.client.request(method.clone(),format!("{base}{suffix}")).header(reqwest::header::COOKIE,"").json(&input).send().await.unwrap();assert_eq!(response.status(),reqwest::StatusCode::UNAUTHORIZED);
         let response=f.client.request(method.clone(),format!("{base}{suffix}")).header(reqwest::header::COOKIE,format!("kura_session={token}")).header("x-csrf-token","operator-csrf").json(&input).send().await.unwrap();assert_eq!(response.status(),reqwest::StatusCode::FORBIDDEN);
@@ -926,8 +928,8 @@ async fn gateway_certificate_original_receipts_survive_response_loss_and_later_r
     let old = crate::gateway_registration::certificate_sha256(CERT1).unwrap();
     let new = crate::gateway_registration::certificate_sha256(CERT2).unwrap();
     sqlx::query("INSERT INTO mgmt_gateways(id,tenant_id,name,certificate_sha256) VALUES($1,'tls-review','rotation review',$2)")
-        .bind(gateway).bind(&old).execute(&f.app.pool).await.unwrap();
-    sqlx::query("UPDATE mgmt_gateways SET binding_generation=7 WHERE id=$1").bind(gateway).execute(&f.app.pool).await.unwrap();
+        .bind(gateway).bind(&old).execute(f.app.pool.pg()).await.unwrap();
+    sqlx::query("UPDATE mgmt_gateways SET binding_generation=7 WHERE id=$1").bind(gateway).execute(f.app.pool.pg()).await.unwrap();
     let endpoint = format!("{}/api/v1/gateways/{gateway}/certificate",f.origin);
     let operation = Uuid::new_v4();
     let body = json!({"operationId":operation,"previousCertificateSha256":old,"previousBindingGeneration":7,"clientCertificatePem":CERT2});
@@ -959,8 +961,8 @@ async fn gateway_certificate_original_receipts_survive_response_loss_and_later_r
     assert_eq!(value["previousBindingGeneration"],8);
     assert_eq!(value["bindingGeneration"],9);
     let audit:i64=sqlx::query_scalar("SELECT count(*) FROM mgmt_audit WHERE target=$1 AND operation='gateway.certificate.rotate' AND outcome='SUCCEEDED'")
-        .bind(gateway).fetch_one(&f.app.pool).await.unwrap();assert_eq!(audit,2);
-    sqlx::query("DELETE FROM mgmt_gateway_certificate_rotations WHERE operation_id=$1").bind(operation).execute(&f.app.pool).await.unwrap();
+        .bind(gateway).fetch_one(f.app.pool.pg()).await.unwrap();assert_eq!(audit,2);
+    sqlx::query("DELETE FROM mgmt_gateway_certificate_rotations WHERE operation_id=$1").bind(operation).execute(f.app.pool.pg()).await.unwrap();
     assert_eq!(read(&f,&original_path).await["state"],"UNKNOWN");
     assert_eq!(f.client.post(&endpoint).json(&body).send().await.unwrap().status(),reqwest::StatusCode::CONFLICT);
     let blocked:Value=f.client.post(&endpoint).json(&json!({"operationId":Uuid::new_v4(),"previousCertificateSha256":old,"clientCertificatePem":CERT2}))
@@ -969,7 +971,7 @@ async fn gateway_certificate_original_receipts_survive_response_loss_and_later_r
     assert_eq!(read(&f,&format!("/gateways/{gateway}")).await["certificateSha256"],old);
     let mut tx=f.app.pool.begin().await.unwrap();
     assert!(crate::gateway_certificate::maintenance_guard(&mut tx,"tls-review",gateway).await.is_err());
-    let missing: i64=sqlx::query_scalar("SELECT count(*) FROM mgmt_gateway_certificate_rotations WHERE operation_id=$1").bind(operation).fetch_one(&f.app.pool).await.unwrap();assert_eq!(missing,0);
+    let missing: i64=sqlx::query_scalar("SELECT count(*) FROM mgmt_gateway_certificate_rotations WHERE operation_id=$1").bind(operation).fetch_one(f.app.pool.pg()).await.unwrap();assert_eq!(missing,0);
     println!("ROTATION_ORIGINAL_FIXTURE gateway={gateway} first={operation} next={next} retainedMissingFirstReceipt=true");
 }
 
@@ -981,7 +983,7 @@ async fn gateway_certificate_legacy_rotation_keeps_generation_for_installed_setu
     let old = crate::gateway_registration::certificate_sha256(CERT1).unwrap();
     let new = crate::gateway_registration::certificate_sha256(CERT2).unwrap();
     sqlx::query("INSERT INTO mgmt_gateways(id,tenant_id,name,certificate_sha256,binding_generation) VALUES($1,'tls-review','legacy setup tool',$2,5)")
-        .bind(gateway).bind(&old).execute(&f.app.pool).await.unwrap();
+        .bind(gateway).bind(&old).execute(f.app.pool.pg()).await.unwrap();
     let operation = Uuid::new_v4();
     let receipt: Value = f.client.post(format!("{}/api/v1/gateways/{gateway}/certificate", f.origin))
         .json(&json!({"operationId":operation,"previousCertificateSha256":old,"clientCertificatePem":CERT2}))
@@ -1004,7 +1006,7 @@ async fn gateway_certificate_generation_receipts_reject_stale_races_and_exhausti
     let old = crate::gateway_registration::certificate_sha256(CERT1).unwrap();
     let new = crate::gateway_registration::certificate_sha256(CERT2).unwrap();
     sqlx::query("INSERT INTO mgmt_gateways(id,tenant_id,name,certificate_sha256,binding_generation) VALUES($1,'tls-review','generation review',$2,3)")
-        .bind(gateway).bind(&old).execute(&f.app.pool).await.unwrap();
+        .bind(gateway).bind(&old).execute(f.app.pool.pg()).await.unwrap();
     let endpoint = format!("{}/api/v1/gateways/{gateway}/certificate", f.origin);
     let operation = Uuid::new_v4();
     let stale: Value = f.client.post(&endpoint).json(&json!({"operationId":operation,
@@ -1027,7 +1029,7 @@ async fn gateway_certificate_generation_receipts_reject_stale_races_and_exhausti
     assert!(matches!(crate::gateway_certificate::reserve(&f.app.pool, &pending, "synthetic-race-review", None).await, Ok(true)));
     // A synthetic concurrent administrative generation change. No task executor runs.
     sqlx::query("UPDATE mgmt_gateways SET binding_generation=4 WHERE id=$1")
-        .bind(gateway).execute(&f.app.pool).await.unwrap();
+        .bind(gateway).execute(f.app.pool.pg()).await.unwrap();
     let mut tx = f.app.pool.begin().await.unwrap();
     assert!(matches!(crate::gateway_certificate::begin_application(&mut tx, &pending).await, Ok(false)));
     tx.commit().await.unwrap();
@@ -1036,7 +1038,7 @@ async fn gateway_certificate_generation_receipts_reject_stale_races_and_exhausti
     assert_eq!(rejected["previousBindingGeneration"], 3);
     assert_eq!(rejected["bindingGeneration"], 4);
     sqlx::query("UPDATE mgmt_gateways SET binding_generation=$2 WHERE id=$1")
-        .bind(gateway).bind(i64::MAX).execute(&f.app.pool).await.unwrap();
+        .bind(gateway).bind(i64::MAX).execute(f.app.pool.pg()).await.unwrap();
     let exhausted: Value = f.client.post(&endpoint).json(&json!({"operationId":Uuid::new_v4(),
         "previousCertificateSha256":old,"previousBindingGeneration":i64::MAX,"clientCertificatePem":CERT2}))
         .send().await.unwrap().error_for_status().unwrap().json().await.unwrap();
@@ -1073,7 +1075,7 @@ async fn gateway_certificate_generation_migration_preserves_real_v25_original_re
     sqlx::query("INSERT INTO mgmt_gateway_certificate_rotations(operation_id,gateway_id,tenant_id,previous_certificate_sha256,certificate_sha256,certificate_pem_sha256,bundle_requested,state,accepted_revision,actor,accepted_at) VALUES($1,$2,'tls-review',$3,$4,$5,false,'APPLIED',2,'legacy-admin',now())")
         .bind(operation).bind(gateway).bind(&previous).bind(&certificate).bind(auth::hash(b"legacy PEM")).execute(&pool).await.unwrap();
     sqlx::migrate!("../../migrations").run(&pool).await.unwrap();
-    let receipt = crate::gateway_certificate::read(&pool, "tls-review", gateway, operation).await.ok().unwrap();
+    let receipt = crate::gateway_certificate::read(&crate::db::DbPool::Postgres(pool.clone()), "tls-review", gateway, operation).await.ok().unwrap();
     assert_eq!(receipt["state"], "APPLIED");
     assert_eq!(receipt["receiptVersion"], 1);
     assert!(receipt["previousBindingGeneration"].is_null());
@@ -1084,7 +1086,7 @@ async fn gateway_certificate_generation_migration_preserves_real_v25_original_re
         .bind(gateway).fetch_one(&pool).await.unwrap();
     assert_eq!(generation, 17);
     sqlx::query("UPDATE mgmt_gateways SET binding_generation=19 WHERE id=$1").bind(gateway).execute(&pool).await.unwrap();
-    assert_eq!(crate::gateway_certificate::read(&pool, "tls-review", gateway, operation).await.ok().unwrap(), receipt);
+    assert_eq!(crate::gateway_certificate::read(&crate::db::DbPool::Postgres(pool.clone()), "tls-review", gateway, operation).await.ok().unwrap(), receipt);
     println!("ROTATION_V25_MIGRATION schema={schema} operation={operation} legacy_generations_not_backfilled=true");
 }
 
@@ -1097,7 +1099,7 @@ async fn gateway_certificate_original_receipts_registry_gateway_mismatch_fences_
     let old = crate::gateway_registration::certificate_sha256(CERT1).unwrap();
     let new = crate::gateway_registration::certificate_sha256(CERT2).unwrap();
     sqlx::query("INSERT INTO mgmt_gateways(id,tenant_id,name,certificate_sha256) VALUES($1,'tls-review','registry mismatch',$2),($3,'tls-review','registry other',$4)")
-        .bind(gateway).bind(&old).bind(other).bind("a".repeat(64)).execute(&f.app.pool).await.unwrap();
+        .bind(gateway).bind(&old).bind(other).bind("a".repeat(64)).execute(f.app.pool.pg()).await.unwrap();
     let operation = Uuid::new_v4();
     let endpoint = format!("{}/api/v1/gateways/{gateway}/certificate", f.origin);
     let original:Value = f.client.post(&endpoint).json(&json!({"operationId":operation,"previousCertificateSha256":old,"clientCertificatePem":CERT2}))
@@ -1106,7 +1108,7 @@ async fn gateway_certificate_original_receipts_registry_gateway_mismatch_fences_
     // A restored or damaged registry can disagree while the public receipt still exists.
     // Do not repair it or infer the old outcome from the current credential.
     sqlx::query("UPDATE mgmt_gateway_certificate_rotation_ids SET gateway_id=$2 WHERE operation_id=$1")
-        .bind(operation).bind(other).execute(&f.app.pool).await.unwrap();
+        .bind(operation).bind(other).execute(f.app.pool.pg()).await.unwrap();
     let path = format!("/gateways/{gateway}/certificate-operations/{operation}");
     assert_eq!(read(&f, &path).await["state"], "UNKNOWN");
     let mut tx = f.app.pool.begin().await.unwrap();
@@ -1120,7 +1122,7 @@ async fn gateway_certificate_original_receipts_registry_gateway_mismatch_fences_
     assert_eq!(read(&f, &format!("/gateways/{gateway}")).await["certificateSha256"], new);
     assert_eq!(read(&f, &path).await["state"], "UNKNOWN");
     let retained:String = sqlx::query_scalar("SELECT gateway_id FROM mgmt_gateway_certificate_rotation_ids WHERE operation_id=$1")
-        .bind(operation).fetch_one(&f.app.pool).await.unwrap();
+        .bind(operation).fetch_one(f.app.pool.pg()).await.unwrap();
     assert_eq!(retained, other);
     println!("ROTATION_REGISTRY_MISMATCH_FIXTURE gateway={gateway} operation={operation} registryMismatchRetained=true laterWritesFenced=true");
 }
@@ -1132,7 +1134,7 @@ async fn gateway_certificate_original_receipts_reject_bad_material_and_fence_pen
     let old=crate::gateway_registration::certificate_sha256(CERT1).unwrap();
     let new=crate::gateway_registration::certificate_sha256(CERT2).unwrap();
     sqlx::query("INSERT INTO mgmt_gateways(id,tenant_id,name,certificate_sha256) VALUES($1,'tls-review','rotation pending',$2)")
-        .bind(gateway).bind(&old).execute(&f.app.pool).await.unwrap();
+        .bind(gateway).bind(&old).execute(f.app.pool.pg()).await.unwrap();
     let endpoint=format!("{}/api/v1/gateways/{gateway}/certificate",f.origin);
     let rejected=Uuid::new_v4();
     let response:Value=f.client.post(&endpoint).json(&json!({"operationId":rejected,"previousCertificateSha256":old,"clientCertificatePem":CERT2,"clientKeyPem":KEY1}))
@@ -1150,18 +1152,18 @@ async fn gateway_certificate_original_receipts_reject_bad_material_and_fence_pen
         .send().await.unwrap().error_for_status().unwrap().json().await.unwrap();
     assert_eq!(later["state"],"REJECTED");assert_eq!(later["rejectionCode"],"RECOVERY_REQUIRED");
     // Receipt loss keeps the independent UUID registry and gateway pending pointer. No backfill or retry.
-    sqlx::query("DELETE FROM mgmt_gateway_certificate_rotations WHERE operation_id=$1").bind(pending.operation).execute(&f.app.pool).await.unwrap();
+    sqlx::query("DELETE FROM mgmt_gateway_certificate_rotations WHERE operation_id=$1").bind(pending.operation).execute(f.app.pool.pg()).await.unwrap();
     assert_eq!(read(&f,&path).await["state"],"UNKNOWN");
     assert_eq!(f.client.post(&endpoint).json(&json!({"operationId":pending.operation,"previousCertificateSha256":old,"clientCertificatePem":CERT2}))
         .send().await.unwrap().status(),reqwest::StatusCode::CONFLICT);
     let foreign_token=auth::random_token();let actor=Uuid::new_v4();
-    sqlx::query("INSERT INTO mgmt_users(id,tenant_id,username,password_hash,role,must_change_password) VALUES($1,'other-review','rotation-foreign','unused','admin',false)").bind(actor).execute(&f.app.pool).await.unwrap();
-    sqlx::query("INSERT INTO mgmt_sessions(token_hash,user_id,csrf,expires_at) VALUES($1,$2,'other-csrf',now()+interval '1 hour')").bind(auth::hash(foreign_token.as_bytes())).bind(actor).execute(&f.app.pool).await.unwrap();
+    sqlx::query("INSERT INTO mgmt_users(id,tenant_id,username,password_hash,role,must_change_password) VALUES($1,'other-review','rotation-foreign','unused','admin',false)").bind(actor).execute(f.app.pool.pg()).await.unwrap();
+    sqlx::query("INSERT INTO mgmt_sessions(token_hash,user_id,csrf,expires_at) VALUES($1,$2,'other-csrf',now()+interval '1 hour')").bind(auth::hash(foreign_token.as_bytes())).bind(actor).execute(f.app.pool.pg()).await.unwrap();
     assert_eq!(f.client.get(format!("{}/api/v1{path}",f.origin)).header(reqwest::header::COOKIE,format!("kura_session={foreign_token}")).send().await.unwrap().status(),reqwest::StatusCode::NOT_FOUND);
-    sqlx::query("UPDATE mgmt_users SET role='viewer' WHERE id=$1").bind(actor).execute(&f.app.pool).await.unwrap();
+    sqlx::query("UPDATE mgmt_users SET role='viewer' WHERE id=$1").bind(actor).execute(f.app.pool.pg()).await.unwrap();
     assert_eq!(f.client.get(format!("{}/api/v1{path}",f.origin)).header(reqwest::header::COOKIE,format!("kura_session={foreign_token}")).send().await.unwrap().status(),reqwest::StatusCode::FORBIDDEN);
     assert_eq!(f.client.post(&endpoint).header("x-csrf-token","wrong").json(&json!({"operationId":Uuid::new_v4(),"previousCertificateSha256":old,"clientCertificatePem":CERT2})).send().await.unwrap().status(),reqwest::StatusCode::FORBIDDEN);
-    let applied:i64=sqlx::query_scalar("SELECT count(*) FROM mgmt_gateway_certificate_rotations WHERE gateway_id=$1 AND state='APPLIED'").bind(gateway).fetch_one(&f.app.pool).await.unwrap();assert_eq!(applied,0);
+    let applied:i64=sqlx::query_scalar("SELECT count(*) FROM mgmt_gateway_certificate_rotations WHERE gateway_id=$1 AND state='APPLIED'").bind(gateway).fetch_one(f.app.pool.pg()).await.unwrap();assert_eq!(applied,0);
     println!("ROTATION_PENDING_FIXTURE gateway={gateway} rejected={rejected} pending={} retainedMissingPendingReceipt=true",pending.operation);
 }
 
@@ -1169,36 +1171,36 @@ async fn gateway_certificate_original_receipts_reject_bad_material_and_fence_pen
 #[ignore = "requires a fresh private YOFC_REVIEW_PG_URL"]
 async fn gateway_certificate_original_receipts_guard_writes_and_never_reexport_bundle() {
     let f=fixture().await;
-    let actor:Uuid=sqlx::query_scalar("SELECT id FROM mgmt_users WHERE username='tls-review-admin'").fetch_one(&f.app.pool).await.unwrap();
+    let actor:Uuid=sqlx::query_scalar("SELECT id FROM mgmt_users WHERE username='tls-review-admin'").fetch_one(f.app.pool.pg()).await.unwrap();
     for state in ["QUEUED","RUNNING","UNKNOWN"] {
         let gateway=format!("rotation-guard-{}",state.to_ascii_lowercase());
         let old=auth::hash(state.as_bytes());let task=Uuid::new_v4();
-        sqlx::query("INSERT INTO mgmt_gateways(id,tenant_id,name,certificate_sha256) VALUES($1,'tls-review','synthetic write admission case',$2)").bind(&gateway).bind(&old).execute(&f.app.pool).await.unwrap();
+        sqlx::query("INSERT INTO mgmt_gateways(id,tenant_id,name,certificate_sha256) VALUES($1,'tls-review','synthetic write admission case',$2)").bind(&gateway).bind(&old).execute(f.app.pool.pg()).await.unwrap();
         // Synthetic encrypted admission rows, not actual remote execution or an UNKNOWN resolution.
         let context=crate::task_crypto::TaskContext{id:task,tenant:"tls-review".into(),gateway:gateway.clone(),operation:12};
         let encrypted=f.app.cipher.read().await.seal(&context,"input",&json!({"fixture":"synthetic non-secret admission"})).unwrap();
         sqlx::query("INSERT INTO mgmt_tasks(id,gateway_id,tenant_id,actor_id,operation,idempotency_key,state,expires_at,input,binding_generation) VALUES($1,$2,'tls-review',$3,12,$4,$5,now()+interval '1 hour',$6,1)")
-            .bind(task).bind(&gateway).bind(actor).bind(task.to_string()).bind(state).bind(&encrypted).execute(&f.app.pool).await.unwrap();
+            .bind(task).bind(&gateway).bind(actor).bind(task.to_string()).bind(state).bind(&encrypted).execute(f.app.pool.pg()).await.unwrap();
         let value:Value=f.client.post(format!("{}/api/v1/gateways/{gateway}/certificate",f.origin)).json(&json!({"operationId":Uuid::new_v4(),"previousCertificateSha256":old,"clientCertificatePem":CERT2})).send().await.unwrap().error_for_status().unwrap().json().await.unwrap();
         assert_eq!(value["state"],"REJECTED");assert_eq!(value["rejectionCode"],"CONFLICT");
-        let retained:String=sqlx::query_scalar("SELECT state FROM mgmt_tasks WHERE id=$1").bind(task).fetch_one(&f.app.pool).await.unwrap();assert_eq!(retained,state);
+        let retained:String=sqlx::query_scalar("SELECT state FROM mgmt_tasks WHERE id=$1").bind(task).fetch_one(f.app.pool.pg()).await.unwrap();assert_eq!(retained,state);
         assert_eq!(read(&f,&format!("/gateways/{gateway}")).await["certificateSha256"],old);
     }
     let gateway="rotation-bundle-review";let old=auth::hash(b"bundle-old-credential");let operation=Uuid::new_v4();
-    sqlx::query("INSERT INTO mgmt_gateways(id,tenant_id,name,certificate_sha256) VALUES($1,'tls-review','bundle original',$2)").bind(gateway).bind(&old).execute(&f.app.pool).await.unwrap();
+    sqlx::query("INSERT INTO mgmt_gateways(id,tenant_id,name,certificate_sha256) VALUES($1,'tls-review','bundle original',$2)").bind(gateway).bind(&old).execute(f.app.pool.pg()).await.unwrap();
     let response:Value=f.client.post(format!("{}/api/v1/gateways/{gateway}/certificate",f.origin)).json(&json!({"operationId":operation,"previousCertificateSha256":old,"clientCertificatePem":CERT2,"clientKeyPem":KEY2})).send().await.unwrap().error_for_status().unwrap().json().await.unwrap();
     assert_eq!(response["state"],"APPLIED");let token=response["identityBundleToken"].as_str().unwrap();
     let original=read(&f,&format!("/gateways/{gateway}/certificate-operations/{operation}")).await;
     assert_eq!(original["state"],"APPLIED");assert_eq!(original["bundleRequested"],true);assert_eq!(original["identityBundleTokenRecoverable"],false);
     assert!(original.get("identityBundleToken").is_none());assert!(!original.to_string().contains("PRIVATE KEY"));assert!(!original.to_string().contains(token));
-    let row=sqlx::query("SELECT identity_bundle_token_hash,identity_bundle_ciphertext FROM mgmt_gateways WHERE id=$1").bind(gateway).fetch_one(&f.app.pool).await.unwrap();
+    let row=sqlx::query("SELECT identity_bundle_token_hash,identity_bundle_ciphertext FROM mgmt_gateways WHERE id=$1").bind(gateway).fetch_one(f.app.pool.pg()).await.unwrap();
     assert_eq!(row.get::<String,_>("identity_bundle_token_hash"),auth::hash(token.as_bytes()));assert!(!row.get::<String,_>("identity_bundle_ciphertext").contains("PRIVATE KEY"));
     let duplicate_gateway="rotation-duplicate-review";let duplicate_old=auth::hash(b"duplicate-old");
-    sqlx::query("INSERT INTO mgmt_gateways(id,tenant_id,name,certificate_sha256) VALUES($1,'tls-review','duplicate public credential',$2)").bind(duplicate_gateway).bind(&duplicate_old).execute(&f.app.pool).await.unwrap();
+    sqlx::query("INSERT INTO mgmt_gateways(id,tenant_id,name,certificate_sha256) VALUES($1,'tls-review','duplicate public credential',$2)").bind(duplicate_gateway).bind(&duplicate_old).execute(f.app.pool.pg()).await.unwrap();
     let duplicate:Value=f.client.post(format!("{}/api/v1/gateways/{duplicate_gateway}/certificate",f.origin)).json(&json!({"operationId":Uuid::new_v4(),"previousCertificateSha256":duplicate_old,"clientCertificatePem":CERT2})).send().await.unwrap().error_for_status().unwrap().json().await.unwrap();
     assert_eq!(duplicate["state"],"REJECTED");assert_eq!(duplicate["rejectionCode"],"CONFLICT");
     let pending_gateway="rotation-task-admission-review";let pending_old=auth::hash(b"pending-old");
-    sqlx::query("INSERT INTO mgmt_gateways(id,tenant_id,name,certificate_sha256) VALUES($1,'tls-review','pending task admission',$2)").bind(pending_gateway).bind(&pending_old).execute(&f.app.pool).await.unwrap();
+    sqlx::query("INSERT INTO mgmt_gateways(id,tenant_id,name,certificate_sha256) VALUES($1,'tls-review','pending task admission',$2)").bind(pending_gateway).bind(&pending_old).execute(f.app.pool.pg()).await.unwrap();
     let pending=crate::gateway_certificate::Request{operation:Uuid::new_v4(),gateway:pending_gateway.into(),tenant:"tls-review".into(),previous:pending_old,certificate:Some(crate::gateway_registration::certificate_sha256(CERT1).unwrap()),pem_hash:auth::hash(CERT1.as_bytes()),bundle:false,previous_generation:None};
     assert!(crate::gateway_certificate::reserve(&f.app.pool,&pending,"test-supervisor",None).await.ok().unwrap());
     let endpoint=format!("{}/api/v1/gateways/{pending_gateway}/tasks",f.origin);
@@ -1206,7 +1208,7 @@ async fn gateway_certificate_original_receipts_guard_writes_and_never_reexport_b
     assert_eq!(response.status(),reqwest::StatusCode::CONFLICT);
     let response=f.client.post(&endpoint).json(&json!({"operation":"agent.status","idempotencyKey":Uuid::new_v4()})).send().await.unwrap();
     assert_eq!(response.status(),reqwest::StatusCode::ACCEPTED);
-    let writes:i64=sqlx::query_scalar("SELECT count(*) FROM mgmt_tasks WHERE gateway_id=$1 AND operation<>1").bind(pending_gateway).fetch_one(&f.app.pool).await.unwrap();assert_eq!(writes,0);
+    let writes:i64=sqlx::query_scalar("SELECT count(*) FROM mgmt_tasks WHERE gateway_id=$1 AND operation<>1").bind(pending_gateway).fetch_one(f.app.pool.pg()).await.unwrap();assert_eq!(writes,0);
     println!("ROTATION_GUARDS_FIXTURE bundleOperation={operation} pendingOperation={} bundleNeverDownloaded=true syntheticWriteStatesRetained=true",pending.operation);
 }
 
@@ -1214,13 +1216,13 @@ async fn gateway_certificate_original_receipts_guard_writes_and_never_reexport_b
 #[ignore = "requires a fresh private YOFC_REVIEW_PG_URL"]
 async fn gateway_certificate_original_receipts_refuse_late_write_without_legacy_false_success() {
     let f=fixture().await;
-    let actor:Uuid=sqlx::query_scalar("SELECT id FROM mgmt_users WHERE username='tls-review-admin'").fetch_one(&f.app.pool).await.unwrap();
+    let actor:Uuid=sqlx::query_scalar("SELECT id FROM mgmt_users WHERE username='tls-review-admin'").fetch_one(f.app.pool.pg()).await.unwrap();
     for legacy in [true,false] {
         let gateway=format!("rotation-late-write-{}",if legacy{"legacy"}else{"current"});
         let old=auth::hash(gateway.as_bytes());
-        sqlx::query("INSERT INTO mgmt_gateways(id,tenant_id,name,certificate_sha256) VALUES($1,'tls-review','late write injection',$2)").bind(&gateway).bind(&old).execute(&f.app.pool).await.unwrap();
+        sqlx::query("INSERT INTO mgmt_gateways(id,tenant_id,name,certificate_sha256) VALUES($1,'tls-review','late write injection',$2)").bind(&gateway).bind(&old).execute(f.app.pool.pg()).await.unwrap();
         // Hold only the later credential phase. The short public intent transaction can commit first.
-        let mut barrier=f.app.pool.begin().await.unwrap();
+        let mut barrier=f.app.pool.pg().begin().await.unwrap();
         sqlx::query("SELECT singleton FROM mgmt_task_crypto WHERE singleton FOR UPDATE").execute(&mut *barrier).await.unwrap();
         let mut body=json!({"previousCertificateSha256":old,"clientCertificatePem":CERT2});
         if !legacy {body["operationId"]=json!(Uuid::new_v4());}
@@ -1228,7 +1230,7 @@ async fn gateway_certificate_original_receipts_refuse_late_write_without_legacy_
         let request=tokio::spawn(async move {client.post(url).json(&body).send().await.unwrap()});
         let mut operation=None;
         for _ in 0..100 {
-            operation=sqlx::query_scalar::<_,Option<Uuid>>("SELECT certificate_rotation_pending_id FROM mgmt_gateways WHERE id=$1").bind(&gateway).fetch_one(&f.app.pool).await.unwrap();
+            operation=sqlx::query_scalar::<_,Option<Uuid>>("SELECT certificate_rotation_pending_id FROM mgmt_gateways WHERE id=$1").bind(&gateway).fetch_one(f.app.pool.pg()).await.unwrap();
             if operation.is_some(){break;}
             tokio::time::sleep(Duration::from_millis(10)).await;
         }
@@ -1236,13 +1238,13 @@ async fn gateway_certificate_original_receipts_refuse_late_write_without_legacy_
         let task=Uuid::new_v4();let context=crate::task_crypto::TaskContext{id:task,tenant:"tls-review".into(),gateway:gateway.clone(),operation:12};
         let encrypted=f.app.cipher.read().await.seal(&context,"input",&json!({"fixture":"late synthetic admission, no remote execution"})).unwrap();
         sqlx::query("INSERT INTO mgmt_tasks(id,gateway_id,tenant_id,actor_id,operation,idempotency_key,state,expires_at,input,binding_generation) VALUES($1,$2,'tls-review',$3,12,$4,'QUEUED',now()+interval '1 hour',$5,1)")
-            .bind(task).bind(&gateway).bind(actor).bind(task.to_string()).bind(encrypted).execute(&f.app.pool).await.unwrap();
+            .bind(task).bind(&gateway).bind(actor).bind(task.to_string()).bind(encrypted).execute(f.app.pool.pg()).await.unwrap();
         barrier.rollback().await.unwrap();
         let response=request.await.unwrap();assert_eq!(response.status(),reqwest::StatusCode::CONFLICT);
         let original=read(&f,&format!("/gateways/{gateway}/certificate-operations/{operation}")).await;
         assert_eq!(original["state"],"REJECTED");assert_eq!(original["rejectionCode"],"CONFLICT");
         assert_eq!(read(&f,&format!("/gateways/{gateway}")).await["certificateSha256"],old);
-        let retained:String=sqlx::query_scalar("SELECT state FROM mgmt_tasks WHERE id=$1").bind(task).fetch_one(&f.app.pool).await.unwrap();assert_eq!(retained,"QUEUED");
+        let retained:String=sqlx::query_scalar("SELECT state FROM mgmt_tasks WHERE id=$1").bind(task).fetch_one(f.app.pool.pg()).await.unwrap();assert_eq!(retained,"QUEUED");
         println!("ROTATION_LATE_ADMISSION_FIXTURE gateway={gateway} operation={operation} knownRejectionNoCredentialWrite=true");
     }
 }

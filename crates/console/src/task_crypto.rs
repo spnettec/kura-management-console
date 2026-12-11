@@ -1,3 +1,4 @@
+use crate::db::{self, DbPool, DbRow, DbTransaction};
 use aes_gcm::{
     Aes256Gcm, KeyInit, Nonce,
     aead::{Aead, Payload},
@@ -6,7 +7,6 @@ use anyhow::{Context, Result, bail, ensure};
 use argon2::{Algorithm, Argon2, Params, Version};
 use rand_core::{OsRng, RngCore};
 use serde_json::{Value, json};
-use sqlx::{PgPool, Row, postgres::PgRow};
 use std::{
     fs::{self, File, OpenOptions},
     io::{Read, Write},
@@ -40,7 +40,7 @@ pub struct TaskContext {
     pub operation: i32,
 }
 impl TaskContext {
-    pub fn from_row(row: &PgRow) -> Result<Self> {
+    pub fn from_row(row: &DbRow) -> Result<Self> {
         Ok(Self {
             id: row.try_get("id")?,
             tenant: row.try_get("tenant_id")?,
@@ -263,10 +263,10 @@ impl TaskCipher {
 
     /// Take this before gateway/task locks and retain it until transaction end.
     /// A second console or a CLI with a stale key cannot publish ciphertext.
-    pub async fn lock_storage(&self, tx: &mut sqlx::Transaction<'_, sqlx::Postgres>) -> Result<()> {
+    pub async fn lock_storage(&self, tx: &mut DbTransaction<'_>) -> Result<()> {
         let check: Value =
-            sqlx::query_scalar("SELECT key_check FROM mgmt_task_crypto WHERE singleton FOR SHARE")
-                .fetch_one(&mut **tx)
+            db::query_scalar("SELECT key_check FROM mgmt_task_crypto WHERE singleton FOR SHARE")
+                .fetch_one(tx)
                 .await?;
         ensure!(
             self.open_bytes(CHECK_AAD, &check)? == CHECK_VALUE,
@@ -275,9 +275,9 @@ impl TaskCipher {
         Ok(())
     }
 
-    pub async fn matches_storage(&self, pool: &PgPool) -> Result<bool> {
+    pub async fn matches_storage(&self, pool: &DbPool) -> Result<bool> {
         let check: Option<Value> =
-            sqlx::query_scalar("SELECT key_check FROM mgmt_task_crypto WHERE singleton")
+            db::query_scalar("SELECT key_check FROM mgmt_task_crypto WHERE singleton")
                 .fetch_optional(pool)
                 .await?;
         Ok(check.is_some_and(|c| {
@@ -399,7 +399,7 @@ impl TaskCipher {
         )?)
     }
 
-    pub fn open_row(&self, row: &PgRow, field: &str) -> Result<Value> {
+    pub fn open_row(&self, row: &DbRow, field: &str) -> Result<Value> {
         self.open(
             &TaskContext::from_row(row)?,
             field,
@@ -410,17 +410,19 @@ impl TaskCipher {
     // First upgrade: one transaction locks out old writers, encrypts retained
     // rows in bounded pages, validates the guard, and binds the database to key.
     // Later starts verify the key without rewriting any ciphertext or history.
-    pub async fn prepare_storage(&self, pool: &PgPool) -> Result<u64> {
+    pub async fn prepare_storage(&self, pool: &DbPool) -> Result<u64> {
         let mut tx = pool.begin().await?;
-        sqlx::query("SET LOCAL lock_timeout='10s'")
-            .execute(&mut *tx)
-            .await?;
-        sqlx::query("SELECT pg_advisory_xact_lock(794654,2)")
-            .execute(&mut *tx)
-            .await?;
+        if !tx.is_sqlite() {
+            db::query("SET LOCAL lock_timeout='10s'")
+                .execute(&mut tx)
+                .await?;
+            db::query("SELECT pg_advisory_xact_lock(794654,2)")
+                .execute(&mut tx)
+                .await?;
+        }
         let check: Option<Value> =
-            sqlx::query_scalar("SELECT key_check FROM mgmt_task_crypto WHERE singleton FOR UPDATE")
-                .fetch_optional(&mut *tx)
+            db::query_scalar("SELECT key_check FROM mgmt_task_crypto WHERE singleton FOR UPDATE")
+                .fetch_optional(&mut tx)
                 .await?;
         if let Some(check) = check {
             ensure!(
@@ -430,14 +432,21 @@ impl TaskCipher {
             tx.commit().await?;
             return Ok(0);
         }
-        sqlx::query("LOCK TABLE mgmt_tasks IN ACCESS EXCLUSIVE MODE")
-            .execute(&mut *tx)
-            .await?;
+        if !tx.is_sqlite() {
+            db::query("LOCK TABLE mgmt_tasks IN ACCESS EXCLUSIVE MODE")
+                .execute(&mut tx)
+                .await?;
+        }
         let mut last: Option<Uuid> = None;
         let mut migrated = 0;
         loop {
-            let rows = sqlx::query("SELECT id,tenant_id,gateway_id,operation,input,result FROM mgmt_tasks WHERE ($1::uuid IS NULL OR id>$1) ORDER BY id LIMIT 100")
-                .bind(last).fetch_all(&mut *tx).await?;
+            let rows = if let Some(last_id) = last {
+                db::query("SELECT id,tenant_id,gateway_id,operation,input,result FROM mgmt_tasks WHERE id>$1 ORDER BY id LIMIT 100")
+                    .bind(last_id).fetch_all(&mut tx).await?
+            } else {
+                db::query("SELECT id,tenant_id,gateway_id,operation,input,result FROM mgmt_tasks ORDER BY id LIMIT 100")
+                    .fetch_all(&mut tx).await?
+            };
             if rows.is_empty() {
                 break;
             }
@@ -459,26 +468,28 @@ impl TaskCipher {
                 let result = result
                     .map(|r| self.seal(&context, "result", &r))
                     .transpose()?;
-                sqlx::query("UPDATE mgmt_tasks SET input=$2,result=$3 WHERE id=$1")
+                db::query("UPDATE mgmt_tasks SET input=$2,result=$3 WHERE id=$1")
                     .bind(context.id)
                     .bind(input)
                     .bind(result)
-                    .execute(&mut *tx)
+                    .execute(&mut tx)
                     .await?;
                 last = Some(context.id);
                 migrated += 1;
             }
         }
-        sqlx::query("ALTER TABLE mgmt_tasks ALTER COLUMN input DROP DEFAULT")
-            .execute(&mut *tx)
-            .await?;
-        sqlx::query(r#"ALTER TABLE mgmt_tasks ADD CONSTRAINT mgmt_tasks_encrypted_payloads CHECK(
-            (input->'$yofcTask' = '1'::jsonb AND jsonb_typeof(input->'nonce')='string' AND jsonb_typeof(input->'ciphertext')='string') IS TRUE
-            AND (result IS NULL OR (result->'$yofcTask' = '1'::jsonb AND jsonb_typeof(result->'nonce')='string' AND jsonb_typeof(result->'ciphertext')='string') IS TRUE)
-        )"#).execute(&mut *tx).await?;
-        sqlx::query("INSERT INTO mgmt_task_crypto(singleton,version,key_check) VALUES(true,1,$1)")
+        if !tx.is_sqlite() {
+            db::query("ALTER TABLE mgmt_tasks ALTER COLUMN input DROP DEFAULT")
+                .execute(&mut tx)
+                .await?;
+            db::query(r#"ALTER TABLE mgmt_tasks ADD CONSTRAINT mgmt_tasks_encrypted_payloads CHECK(
+                (input->'$yofcTask' = '1'::jsonb AND jsonb_typeof(input->'nonce')='string' AND jsonb_typeof(input->'ciphertext')='string') IS TRUE
+                AND (result IS NULL OR (result->'$yofcTask' = '1'::jsonb AND jsonb_typeof(result->'nonce')='string' AND jsonb_typeof(result->'ciphertext')='string') IS TRUE)
+            )"#).execute(&mut tx).await?;
+        }
+        db::query("INSERT INTO mgmt_task_crypto(singleton,version,key_check) VALUES(true,1,$1)")
             .bind(self.seal_bytes(CHECK_AAD, CHECK_VALUE)?)
-            .execute(&mut *tx)
+            .execute(&mut tx)
             .await?;
         tx.commit().await?;
         Ok(migrated)
@@ -487,21 +498,24 @@ impl TaskCipher {
     /// Rotate the bound storage key in one transaction. The old cipher proves
     /// every retained payload, the new cipher rekeys it, and the binding is
     /// updated only after all rows have been converted and verified.
-    pub async fn rotate_storage(&self, new: &TaskCipher, pool: &PgPool) -> Result<u64> {
+    pub async fn rotate_storage(&self, new: &TaskCipher, pool: &DbPool) -> Result<u64> {
         let mut tx = pool.begin().await?;
-        sqlx::query("SET LOCAL lock_timeout='10s'")
-            .execute(&mut *tx)
-            .await?;
-        sqlx::query("SELECT pg_advisory_xact_lock(794654,2)")
-            .execute(&mut *tx)
-            .await?;
-        let binding: (i32, Value) = sqlx::query_as(
+        if !tx.is_sqlite() {
+            db::query("SET LOCAL lock_timeout='10s'")
+                .execute(&mut tx)
+                .await?;
+            db::query("SELECT pg_advisory_xact_lock(794654,2)")
+                .execute(&mut tx)
+                .await?;
+        }
+        let binding = db::query(
             "SELECT version,key_check FROM mgmt_task_crypto WHERE singleton FOR UPDATE",
         )
-        .fetch_one(&mut *tx)
+        .fetch_one(&mut tx)
         .await
         .context("task storage is not initialized")?;
-        let (version, check) = binding;
+        let version: i32 = binding.try_get("version")?;
+        let check: Value = binding.try_get("key_check")?;
         ensure!(
             matches!(version, 1 | 2),
             "unsupported task storage key version"
@@ -515,14 +529,21 @@ impl TaskCipher {
             "new task data key must differ from the current key"
         );
         // Non-crypto lifecycle writers use gateway -> task lock order too.
-        sqlx::query("LOCK TABLE mgmt_gateways,mgmt_tasks IN ACCESS EXCLUSIVE MODE")
-            .execute(&mut *tx)
-            .await?;
+        if !tx.is_sqlite() {
+            db::query("LOCK TABLE mgmt_gateways,mgmt_tasks IN ACCESS EXCLUSIVE MODE")
+                .execute(&mut tx)
+                .await?;
+        }
         let mut last: Option<Uuid> = None;
         let mut rotated = 0;
         loop {
-            let rows = sqlx::query("SELECT id,tenant_id,gateway_id,operation,input,result FROM mgmt_tasks WHERE ($1::uuid IS NULL OR id>$1) ORDER BY id LIMIT 100")
-                .bind(last).fetch_all(&mut *tx).await?;
+            let rows = if let Some(last_id) = last {
+                db::query("SELECT id,tenant_id,gateway_id,operation,input,result FROM mgmt_tasks WHERE id>$1 ORDER BY id LIMIT 100")
+                    .bind(last_id).fetch_all(&mut tx).await?
+            } else {
+                db::query("SELECT id,tenant_id,gateway_id,operation,input,result FROM mgmt_tasks ORDER BY id LIMIT 100")
+                    .fetch_all(&mut tx).await?
+            };
             if rows.is_empty() {
                 break;
             }
@@ -539,18 +560,18 @@ impl TaskCipher {
                 let result = result
                     .map(|r| new.seal(&context, "result", &self.open(&context, "result", &r)?))
                     .transpose()?;
-                sqlx::query("UPDATE mgmt_tasks SET input=$2,result=$3 WHERE id=$1")
+                db::query("UPDATE mgmt_tasks SET input=$2,result=$3 WHERE id=$1")
                     .bind(context.id)
                     .bind(input)
                     .bind(result)
-                    .execute(&mut *tx)
+                    .execute(&mut tx)
                     .await?;
                 last = Some(context.id);
                 rotated += 1;
             }
         }
-        let bundles = sqlx::query("SELECT id,identity_bundle_issued_at,identity_bundle_ciphertext FROM mgmt_gateways WHERE identity_bundle_ciphertext IS NOT NULL")
-            .fetch_all(&mut *tx).await?;
+        let bundles = db::query("SELECT id,identity_bundle_issued_at,identity_bundle_ciphertext FROM mgmt_gateways WHERE identity_bundle_ciphertext IS NOT NULL")
+            .fetch_all(&mut tx).await?;
         for row in bundles {
             let id: String = row.try_get("id")?;
             let issued: chrono::DateTime<chrono::Utc> = row.try_get("identity_bundle_issued_at")?;
@@ -558,15 +579,15 @@ impl TaskCipher {
             let encrypted: Value = serde_json::from_str(&encrypted)?;
             let clear = self.open_identity_bundle(&id, issued.timestamp_millis(), &encrypted)?;
             let rekeyed = new.seal_identity_bundle(&id, issued.timestamp_millis(), &clear)?;
-            sqlx::query("UPDATE mgmt_gateways SET identity_bundle_ciphertext=$2 WHERE id=$1")
+            db::query("UPDATE mgmt_gateways SET identity_bundle_ciphertext=$2 WHERE id=$1")
                 .bind(id)
                 .bind(serde_json::to_string(&rekeyed)?)
-                .execute(&mut *tx)
+                .execute(&mut tx)
                 .await?;
         }
-        sqlx::query("UPDATE mgmt_task_crypto SET version=2,key_check=$1 WHERE singleton")
+        db::query("UPDATE mgmt_task_crypto SET version=2,key_check=$1 WHERE singleton")
             .bind(new.seal_bytes(CHECK_AAD, CHECK_VALUE)?)
-            .execute(&mut *tx)
+            .execute(&mut tx)
             .await?;
         tx.commit().await?;
         Ok(rotated)
@@ -576,6 +597,7 @@ impl TaskCipher {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use sqlx::PgPool;
     use std::os::unix::fs::{PermissionsExt, symlink};
 
     fn fixture() -> (tempfile::TempDir, TaskCipher) {
@@ -794,7 +816,7 @@ mod tests {
         sqlx::query("INSERT INTO mgmt_tasks(id,gateway_id,tenant_id,actor_id,operation,idempotency_key,expires_at,input) VALUES($1,'crypto','crypto',$2,1,'bad',now(),$3)")
             .bind(bad).bind(user).bind(json!({"$yofcTask":1})).execute(&pool).await.unwrap();
         let (_dir, cipher) = fixture();
-        assert!(cipher.prepare_storage(&pool).await.is_err());
+        assert!(cipher.prepare_storage(&crate::db::DbPool::Postgres(pool.clone())).await.is_err());
         let untouched: i64 = sqlx::query_scalar(
             "SELECT count(*) FROM mgmt_tasks WHERE input->>'private'='test-only-input-secret'",
         )
@@ -819,7 +841,7 @@ mod tests {
             .await
             .unwrap();
         let (first, concurrent) =
-            tokio::join!(cipher.prepare_storage(&pool), cipher.prepare_storage(&pool));
+            { let dp = crate::db::DbPool::Postgres(pool.clone()); tokio::join!(cipher.prepare_storage(&dp), cipher.prepare_storage(&dp)) };
         let mut migrated = vec![first.unwrap(), concurrent.unwrap()];
         migrated.sort();
         assert_eq!(migrated, vec![0, 102]);
@@ -840,13 +862,14 @@ mod tests {
         .await
         .unwrap()
         {
+            let db_row = crate::db::DbRow::Postgres(row);
             assert_eq!(
-                cipher.open_row(&row, "input").unwrap(),
+                cipher.open_row(&db_row, "input").unwrap(),
                 json!({"private":"test-only-input-secret"})
             );
-            if row.get::<Option<Value>, _>("result").is_some() {
+            if db_row.get::<Option<Value>, _>("result").is_some() {
                 assert_eq!(
-                    cipher.open_row(&row, "result").unwrap(),
+                    cipher.open_row(&db_row, "result").unwrap(),
                     json!({"private":"test-only-result-secret"})
                 );
             }
@@ -866,16 +889,16 @@ mod tests {
                 .is_err()
         );
         let (_wrong_dir, wrong) = fixture();
-        assert!(wrong.prepare_storage(&pool).await.is_err());
-        assert_eq!(cipher.prepare_storage(&pool).await.unwrap(), 0);
+        assert!(wrong.prepare_storage(&crate::db::DbPool::Postgres(pool.clone())).await.is_err());
+        assert_eq!(cipher.prepare_storage(&crate::db::DbPool::Postgres(pool.clone())).await.unwrap(), 0);
         let rotated_dir = tempfile::tempdir().unwrap();
         fs::set_permissions(rotated_dir.path(), fs::Permissions::from_mode(0o700)).unwrap();
         let rotated_path = rotated_dir.path().join("task.key");
         create_key(&rotated_path).unwrap();
         let rotated = TaskCipher::load(&rotated_path).unwrap();
-        let tasks = rotated.rotate_storage(&cipher, &pool).await;
+        let tasks = rotated.rotate_storage(&cipher, &crate::db::DbPool::Postgres(pool.clone())).await;
         assert!(tasks.is_err(), "rotation arguments were reversed");
-        let migrated = cipher.rotate_storage(&rotated, &pool).await.unwrap();
+        let migrated = cipher.rotate_storage(&rotated, &crate::db::DbPool::Postgres(pool.clone())).await.unwrap();
         assert_eq!(migrated, 102);
         let version: i32 =
             sqlx::query_scalar("SELECT version FROM mgmt_task_crypto WHERE singleton")
@@ -883,8 +906,8 @@ mod tests {
                 .await
                 .unwrap();
         assert_eq!(version, 2);
-        assert!(cipher.prepare_storage(&pool).await.is_err());
-        assert_eq!(rotated.prepare_storage(&pool).await.unwrap(), 0);
+        assert!(cipher.prepare_storage(&crate::db::DbPool::Postgres(pool.clone())).await.is_err());
+        assert_eq!(rotated.prepare_storage(&crate::db::DbPool::Postgres(pool.clone())).await.unwrap(), 0);
         for row in sqlx::query(
             "SELECT id,tenant_id,gateway_id,operation,input,result FROM mgmt_tasks WHERE id<>$1",
         )
@@ -893,13 +916,14 @@ mod tests {
         .await
         .unwrap()
         {
+            let db_row = crate::db::DbRow::Postgres(row);
             assert_eq!(
-                rotated.open_row(&row, "input").unwrap(),
+                rotated.open_row(&db_row, "input").unwrap(),
                 json!({"private":"test-only-input-secret"})
             );
-            if row.get::<Option<Value>, _>("result").is_some() {
+            if db_row.get::<Option<Value>, _>("result").is_some() {
                 assert_eq!(
-                    rotated.open_row(&row, "result").unwrap(),
+                    rotated.open_row(&db_row, "result").unwrap(),
                     json!({"private":"test-only-result-secret"})
                 );
             }

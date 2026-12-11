@@ -137,35 +137,62 @@ impl ApprovalAction {
 /// Shared by HTTP and the root CLI. Actor permissions, tenant membership,
 /// separation of duties, transition and audit are committed together.
 pub async fn decide_approval(
-    pool: &sqlx::PgPool,
+    pool: &crate::db::DbPool,
     tenant: Option<&str>,
     id: uuid::Uuid,
     actor: uuid::Uuid,
     action: ApprovalAction,
 ) -> Result<Option<String>> {
-    use sqlx::Row;
     let mut tx = pool.begin().await?;
-    let sql = match action {
-        ApprovalAction::Approve => {
-            "UPDATE mgmt_transfer_approvals a SET approved_by=$2,approved_at=now(),status='APPROVED' FROM mgmt_users u WHERE a.id=$1 AND a.status='PENDING' AND a.approved_by IS NULL AND u.id=$2 AND u.enabled AND u.tenant_id=a.tenant_id AND u.role='admin' AND u.id<>a.requested_by AND ($3::text IS NULL OR a.tenant_id=$3) RETURNING a.tenant_id,a.gateway_id"
+    let row = match (action, tenant) {
+        (ApprovalAction::Approve, Some(t)) => {
+            crate::db::query(
+                "UPDATE mgmt_transfer_approvals AS a SET approved_by=$2,approved_at=now(),status='APPROVED' FROM mgmt_users u WHERE a.id=$1 AND a.status='PENDING' AND a.approved_by IS NULL AND u.id=$2 AND u.enabled AND u.tenant_id=a.tenant_id AND u.role='admin' AND u.id<>a.requested_by AND a.tenant_id=$3 RETURNING a.tenant_id,a.gateway_id",
+            )
+            .bind(id)
+            .bind(actor)
+            .bind(t)
+            .fetch_optional(&mut tx)
+            .await?
         }
-        ApprovalAction::Reject | ApprovalAction::Revoke => {
-            "UPDATE mgmt_transfer_approvals a SET status=$4,closed_at=now() FROM mgmt_users u WHERE a.id=$1 AND a.status IN ('PENDING','APPROVED') AND u.id=$2 AND u.enabled AND u.tenant_id=a.tenant_id AND u.role='admin' AND ($3::text IS NULL OR a.tenant_id=$3) RETURNING a.tenant_id,a.gateway_id"
+        (ApprovalAction::Approve, None) => {
+            crate::db::query(
+                "UPDATE mgmt_transfer_approvals AS a SET approved_by=$2,approved_at=now(),status='APPROVED' FROM mgmt_users u WHERE a.id=$1 AND a.status='PENDING' AND a.approved_by IS NULL AND u.id=$2 AND u.enabled AND u.tenant_id=a.tenant_id AND u.role='admin' AND u.id<>a.requested_by RETURNING a.tenant_id,a.gateway_id",
+            )
+            .bind(id)
+            .bind(actor)
+            .fetch_optional(&mut tx)
+            .await?
+        }
+        (ApprovalAction::Reject | ApprovalAction::Revoke, Some(t)) => {
+            crate::db::query(
+                "UPDATE mgmt_transfer_approvals AS a SET status=$4,closed_at=now() FROM mgmt_users u WHERE a.id=$1 AND a.status IN ('PENDING','APPROVED') AND u.id=$2 AND u.enabled AND u.tenant_id=a.tenant_id AND u.role='admin' AND a.tenant_id=$3 RETURNING a.tenant_id,a.gateway_id",
+            )
+            .bind(id)
+            .bind(actor)
+            .bind(t)
+            .bind(action.status())
+            .fetch_optional(&mut tx)
+            .await?
+        }
+        (ApprovalAction::Reject | ApprovalAction::Revoke, None) => {
+            crate::db::query(
+                "UPDATE mgmt_transfer_approvals AS a SET status=$3,closed_at=now() FROM mgmt_users u WHERE a.id=$1 AND a.status IN ('PENDING','APPROVED') AND u.id=$2 AND u.enabled AND u.tenant_id=a.tenant_id AND u.role='admin' RETURNING a.tenant_id,a.gateway_id",
+            )
+            .bind(id)
+            .bind(actor)
+            .bind(action.status())
+            .fetch_optional(&mut tx)
+            .await?
         }
     };
-    let query = sqlx::query(sql).bind(id).bind(actor).bind(tenant);
-    let query = if matches!(action, ApprovalAction::Approve) {
-        query
-    } else {
-        query.bind(action.status())
-    };
-    let Some(row) = query.fetch_optional(&mut *tx).await? else {
+    let Some(row) = row else {
         return Ok(None);
     };
     let gateway: String = row.get("gateway_id");
     let tenant: String = row.get("tenant_id");
     crate::db::audit(
-        &mut *tx,
+        &mut tx,
         &tenant,
         &actor.to_string(),
         action.audit(),
@@ -245,21 +272,21 @@ mod endpoint_tests {
         sqlx::query("INSERT INTO mgmt_transfer_approvals(id,tenant_id,gateway_id,expected_generation,to_generation,new_gateway_id,new_endpoint,new_client_ca_sha256,new_client_certificate_sha256,requested_by) VALUES($1,'a','gateway',1,2,'gateway','https://other.invalid','ca','cert',$2)").bind(id).bind(actors[0]).execute(&db).await.unwrap();
         for actor in [actors[0], actors[2], actors[3]] {
             assert!(
-                decide_approval(&db, None, id, actor, ApprovalAction::Approve)
+                decide_approval(&crate::db::DbPool::Postgres(db.clone()), None, id, actor, ApprovalAction::Approve)
                     .await
                     .unwrap()
                     .is_none()
             );
         }
         assert!(
-            decide_approval(&db, Some("b"), id, actors[1], ApprovalAction::Approve)
+            decide_approval(&crate::db::DbPool::Postgres(db.clone()), Some("b"), id, actors[1], ApprovalAction::Approve)
                 .await
                 .unwrap()
                 .is_none()
         );
         sqlx::query("ALTER TABLE mgmt_audit ADD CONSTRAINT reject_approval CHECK(operation<>'transfer.approval.approve')").execute(&db).await.unwrap();
         assert!(
-            decide_approval(&db, Some("a"), id, actors[1], ApprovalAction::Approve)
+            decide_approval(&crate::db::DbPool::Postgres(db.clone()), Some("a"), id, actors[1], ApprovalAction::Approve)
                 .await
                 .is_err()
         );
@@ -275,25 +302,25 @@ mod endpoint_tests {
             .await
             .unwrap();
         assert_eq!(
-            decide_approval(&db, Some("a"), id, actors[1], ApprovalAction::Approve)
+            decide_approval(&crate::db::DbPool::Postgres(db.clone()), Some("a"), id, actors[1], ApprovalAction::Approve)
                 .await
                 .unwrap(),
             Some("gateway".into())
         );
         assert!(
-            decide_approval(&db, None, id, actors[1], ApprovalAction::Approve)
+            decide_approval(&crate::db::DbPool::Postgres(db.clone()), None, id, actors[1], ApprovalAction::Approve)
                 .await
                 .unwrap()
                 .is_none()
         );
         assert!(
-            decide_approval(&db, None, id, actors[0], ApprovalAction::Revoke)
+            decide_approval(&crate::db::DbPool::Postgres(db.clone()), None, id, actors[0], ApprovalAction::Revoke)
                 .await
                 .unwrap()
                 .is_some()
         );
         assert!(
-            decide_approval(&db, None, id, actors[0], ApprovalAction::Reject)
+            decide_approval(&crate::db::DbPool::Postgres(db.clone()), None, id, actors[0], ApprovalAction::Reject)
                 .await
                 .unwrap()
                 .is_none()

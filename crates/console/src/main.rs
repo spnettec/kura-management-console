@@ -35,7 +35,6 @@ mod task_lifecycle;
 mod transfer;
 use anyhow::{Context, Result, ensure};
 use ring::signature::{Ed25519KeyPair, KeyPair};
-use sqlx::Row;
 use std::{
     env, fs,
     io::Write,
@@ -309,8 +308,9 @@ async fn main() -> Result<()> {
         );
         let old = task_crypto::TaskCipher::load(old_path)?;
         let new = task_crypto::TaskCipher::load(new_path)?;
-        let pool =
-            db::connect(&env::var("DATABASE_URL").context("DATABASE_URL is required")?).await?;
+        let db_url = config::setting("DATABASE_URL")?
+            .unwrap_or_else(|| db::default_sqlite_url(&gate_root));
+        let pool = db::connect(&db_url).await?;
         let rotated = old.rotate_storage(&new, &pool).await?;
         db::audit(
             &pool,
@@ -363,7 +363,7 @@ async fn main() -> Result<()> {
                 !args[2].is_empty() && args[2].len() <= 128 && !args[3].is_empty(),
                 "invalid identity"
             );
-            sqlx::query("INSERT INTO mgmt_users(id,tenant_id,username,password_hash,role) VALUES($1,$2,$3,$4,$5)").bind(Uuid::new_v4()).bind(&args[3]).bind(&args[2]).bind(hash).bind(&args[4]).execute(&pool).await?;
+            db::query("INSERT INTO mgmt_users(id,tenant_id,username,password_hash,role) VALUES($1,$2,$3,$4,$5)").bind(Uuid::new_v4()).bind(&args[3]).bind(&args[2]).bind(hash).bind(&args[4]).execute(&pool).await?;
             db::audit(
                 &pool,
                 &args[3],
@@ -410,8 +410,8 @@ async fn main() -> Result<()> {
             let expires_ms = transfer_expires_at_unix_ms(now_ms, expires_in)?;
             let transfer_id = Uuid::new_v4();
             let mut tx = pool.begin().await?;
-            let approval = sqlx::query(
-                "UPDATE mgmt_transfer_approvals a SET status='ISSUED',closed_at=now() \
+            let approval = db::query(
+                "UPDATE mgmt_transfer_approvals AS a SET status='ISSUED',closed_at=now() \
                  FROM mgmt_gateways g,mgmt_transfer_signers s,mgmt_users u \
                  WHERE a.id=$1 AND a.status='APPROVED' AND a.gateway_id=g.id \
                    AND a.tenant_id=g.tenant_id AND g.id=$2 AND g.enabled \
@@ -434,21 +434,21 @@ async fn main() -> Result<()> {
             .bind(new_endpoint)
             .bind(&ca_hash)
             .bind(&cert_hash)
-            .fetch_optional(&mut *tx)
+            .fetch_optional(&mut tx)
             .await?
             .context("approved transfer does not match this operator, signer, and exact request")?;
             let tenant = approval.get::<String, _>("tenant_id");
-            sqlx::query(
+            db::query(
                 "INSERT INTO mgmt_transfer_issuances(transfer_id,approval_id,signer_key_id,issued_by) VALUES($1,$2,$3,$4)",
             )
             .bind(transfer_id)
             .bind(approval_id)
             .bind(signer_key_id)
             .bind(operator)
-            .execute(&mut *tx)
+            .execute(&mut tx)
             .await?;
             db::audit(
-                &mut *tx,
+                &mut tx,
                 &tenant,
                 &operator.to_string(),
                 "transfer.issue",
@@ -513,11 +513,11 @@ async fn main() -> Result<()> {
             let cert_hash = certificate_hash(&args[7])?;
             let requester = Uuid::parse_str(&args[8]).context("requester must be a user UUID")?;
             let mut tx = pool.begin().await?;
-            let gateway = sqlx::query(
+            let gateway = db::query(
                 "SELECT tenant_id,binding_generation FROM mgmt_gateways WHERE id=$1 AND enabled",
             )
             .bind(gateway_id)
-            .fetch_optional(&mut *tx)
+            .fetch_optional(&mut tx)
             .await?
             .context("gateway not found or disabled")?;
             ensure!(
@@ -526,9 +526,9 @@ async fn main() -> Result<()> {
             );
             let tenant = gateway.get::<String, _>("tenant_id");
             let requester_row =
-                sqlx::query("SELECT tenant_id,role FROM mgmt_users WHERE id=$1 AND enabled")
+                db::query("SELECT tenant_id,role FROM mgmt_users WHERE id=$1 AND enabled")
                     .bind(requester)
-                    .fetch_optional(&mut *tx)
+                    .fetch_optional(&mut tx)
                     .await?
                     .context("requester not found or disabled")?;
             ensure!(
@@ -537,12 +537,12 @@ async fn main() -> Result<()> {
                 "requester must be an enabled tenant admin"
             );
             let approval_id = Uuid::new_v4();
-            sqlx::query("INSERT INTO mgmt_transfer_approvals(id,tenant_id,gateway_id,expected_generation,to_generation,new_gateway_id,new_endpoint,new_client_ca_sha256,new_client_certificate_sha256,requested_by) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)")
+            db::query("INSERT INTO mgmt_transfer_approvals(id,tenant_id,gateway_id,expected_generation,to_generation,new_gateway_id,new_endpoint,new_client_ca_sha256,new_client_certificate_sha256,requested_by) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)")
                 .bind(approval_id).bind(&tenant).bind(gateway_id).bind(expected_generation).bind(expected_generation+1)
                 .bind(new_gateway).bind(new_endpoint).bind(&ca_hash).bind(&cert_hash).bind(requester)
-                .execute(&mut *tx).await?;
+                .execute(&mut tx).await?;
             db::audit(
-                &mut *tx,
+                &mut tx,
                 &tenant,
                 &requester.to_string(),
                 "transfer.approval.request",
@@ -584,9 +584,9 @@ async fn main() -> Result<()> {
             let digest = auth::hash(&public_der);
             let mut tx = pool.begin().await?;
             let actor_row =
-                sqlx::query("SELECT tenant_id,role FROM mgmt_users WHERE id=$1 AND enabled")
+                db::query("SELECT tenant_id,role FROM mgmt_users WHERE id=$1 AND enabled")
                     .bind(actor)
-                    .fetch_optional(&mut *tx)
+                    .fetch_optional(&mut tx)
                     .await?
                     .context("actor not found or disabled")?;
             ensure!(
@@ -594,11 +594,11 @@ async fn main() -> Result<()> {
                     && actor_row.get::<&str, _>("role") == "admin",
                 "signer registration requires an enabled tenant admin"
             );
-            let inserted=sqlx::query("INSERT INTO mgmt_transfer_signers(key_id,tenant_id,public_key_sha256) VALUES($1,$2,$3) ON CONFLICT (key_id) DO NOTHING RETURNING key_id")
-                .bind(key_id).bind(tenant).bind(&digest).fetch_optional(&mut *tx).await?;
+            let inserted=db::query("INSERT INTO mgmt_transfer_signers(key_id,tenant_id,public_key_sha256) VALUES($1,$2,$3) ON CONFLICT (key_id) DO NOTHING RETURNING key_id")
+                .bind(key_id).bind(tenant).bind(&digest).fetch_optional(&mut tx).await?;
             if inserted.is_none() {
-                let existing=sqlx::query("SELECT tenant_id,public_key_sha256,status FROM mgmt_transfer_signers WHERE key_id=$1")
-                    .bind(key_id).fetch_optional(&mut *tx).await?.context("signer key id already exists")?;
+                let existing=db::query("SELECT tenant_id,public_key_sha256,status FROM mgmt_transfer_signers WHERE key_id=$1")
+                    .bind(key_id).fetch_optional(&mut tx).await?.context("signer key id already exists")?;
                 ensure!(
                     existing.get::<String, _>("tenant_id") == *tenant
                         && existing.get::<String, _>("public_key_sha256") == digest
@@ -607,7 +607,7 @@ async fn main() -> Result<()> {
                 );
             }
             db::audit(
-                &mut *tx,
+                &mut tx,
                 tenant,
                 &actor.to_string(),
                 "transfer.signer.register",
@@ -627,13 +627,13 @@ async fn main() -> Result<()> {
             let key_id = &args[2];
             let actor = Uuid::parse_str(&args[3]).context("actor must be a user UUID")?;
             let mut tx = pool.begin().await?;
-            let row=sqlx::query(
-                "UPDATE mgmt_transfer_signers s SET status='REVOKED',revoked_at=now()                  FROM mgmt_users u WHERE s.key_id=$1 AND s.status='ACTIVE'                    AND u.id=$2 AND u.enabled AND u.tenant_id=s.tenant_id AND u.role='admin'                  RETURNING s.tenant_id"
-            ).bind(key_id).bind(actor).fetch_optional(&mut *tx).await?
+            let row=db::query(
+                "UPDATE mgmt_transfer_signers AS s SET status='REVOKED',revoked_at=now()                  FROM mgmt_users u WHERE s.key_id=$1 AND s.status='ACTIVE'                    AND u.id=$2 AND u.enabled AND u.tenant_id=s.tenant_id AND u.role='admin'                  RETURNING s.tenant_id"
+            ).bind(key_id).bind(actor).fetch_optional(&mut tx).await?
              .context("active signer is missing or actor is not its enabled tenant admin")?;
             let tenant = row.get::<String, _>("tenant_id");
             db::audit(
-                &mut *tx,
+                &mut tx,
                 &tenant,
                 &actor.to_string(),
                 "transfer.signer.revoke",
@@ -653,23 +653,31 @@ async fn main() -> Result<()> {
             let transfer_id = Uuid::parse_str(&args[2]).context("transfer id must be a UUID")?;
             let actor = Uuid::parse_str(&args[3]).context("actor must be a user UUID")?;
             let mut tx = pool.begin().await?;
-            let row = sqlx::query(
-                "UPDATE mgmt_transfer_issuances i SET revoked_at=now(),revoked_by=$2 \
-                 FROM mgmt_users u,mgmt_transfer_approvals a \
-                 WHERE i.transfer_id=$1 AND i.revoked_at IS NULL AND a.id=i.approval_id \
-                   AND u.id=$2 AND u.enabled AND u.tenant_id=a.tenant_id AND u.role='admin' \
-                 RETURNING a.tenant_id,a.gateway_id",
+            let row = db::query(
+                "SELECT a.tenant_id,a.gateway_id FROM mgmt_transfer_issuances i \
+                 JOIN mgmt_transfer_approvals a ON a.id=i.approval_id \
+                 JOIN mgmt_users u ON u.id=$2 AND u.enabled AND u.tenant_id=a.tenant_id AND u.role='admin' \
+                 WHERE i.transfer_id=$1 AND i.revoked_at IS NULL FOR UPDATE",
             )
             .bind(transfer_id)
             .bind(actor)
-            .fetch_optional(&mut *tx)
+            .fetch_optional(&mut tx)
             .await?
             .context("unrevoked issuance is missing or actor is not its enabled tenant admin")?;
-            use sqlx::Row;
+            let changed = db::query(
+                "UPDATE mgmt_transfer_issuances SET revoked_at=now(),revoked_by=$2 \
+                 WHERE transfer_id=$1 AND revoked_at IS NULL",
+            )
+            .bind(transfer_id)
+            .bind(actor)
+            .execute(&mut tx)
+            .await?
+            .rows_affected();
+            ensure!(changed == 1, "unrevoked issuance is missing or actor is not its enabled tenant admin");
             let tenant: String = row.get("tenant_id");
             let gateway: String = row.get("gateway_id");
             db::audit(
-                &mut *tx,
+                &mut tx,
                 &tenant,
                 &actor.to_string(),
                 "transfer.revocation",
@@ -704,7 +712,7 @@ async fn main() -> Result<()> {
             ensure!(matches!(args.len(),4|5),"usage: rotate-gateway-certificate GATEWAY_ID CERT_PEM [EXPECTED_BINDING_GENERATION]");
             let pem=fs::read_to_string(&args[3])?;
             let fingerprint=gateway_registration::certificate_sha256(&pem)?;
-            let gateway=sqlx::query("SELECT tenant_id,certificate_sha256 FROM mgmt_gateways WHERE id=$1")
+            let gateway=db::query("SELECT tenant_id,certificate_sha256 FROM mgmt_gateways WHERE id=$1")
                 .bind(&args[2]).fetch_optional(&pool).await?.context("gateway not found")?;
             let original=gateway_certificate::Request { operation:Uuid::new_v4(),gateway:args[2].clone(),
                 tenant:gateway.get("tenant_id"),previous:gateway.get("certificate_sha256"),
@@ -718,14 +726,14 @@ async fn main() -> Result<()> {
             let ready=gateway_certificate::begin_application(&mut tx,&original).await
                 .map_err(|_|anyhow::anyhow!("certificate rotation outcome uncertain; do not resend"))?;
             if !ready { tx.commit().await?;anyhow::bail!("certificate rotation rejected before credential change"); }
-            let row=sqlx::query("UPDATE mgmt_gateways SET certificate_sha256=$2,connection_epoch=NULL,last_seen=NULL,online_reported=false,kura_available=false,revision=revision+1 WHERE id=$1 AND tenant_id=$3 AND certificate_sha256=$4 RETURNING revision")
+            let row=db::query("UPDATE mgmt_gateways SET certificate_sha256=$2,connection_epoch=NULL,last_seen=NULL,online_reported=false,kura_available=false,revision=revision+1 WHERE id=$1 AND tenant_id=$3 AND certificate_sha256=$4 RETURNING revision")
                 .bind(&original.gateway).bind(&fingerprint).bind(&original.tenant).bind(&original.previous)
-                .fetch_one(&mut *tx).await?;
+                .fetch_one(&mut tx).await?;
             let revision:i64=row.get("revision");
             gateway_certificate::applied(&mut tx,&original,revision).await
                 .map_err(|_|anyhow::anyhow!("certificate rotation outcome uncertain; do not resend"))?;
-            db::audit(&mut *tx,&original.tenant,"local-admin","gateway.certificate.rotate",&original.gateway,"SUCCEEDED").await?;
-            db::event(&mut *tx,&original.tenant,"gateway",&original.gateway,revision,serde_json::json!({"online":false,"identityChanged":true})).await?;
+            db::audit(&mut tx,&original.tenant,"local-admin","gateway.certificate.rotate",&original.gateway,"SUCCEEDED").await?;
+            db::event(&mut tx,&original.tenant,"gateway",&original.gateway,revision,serde_json::json!({"online":false,"identityChanged":true})).await?;
             tx.commit().await?;
             println!("{}",gateway_certificate::read(&pool,&original.tenant,&original.gateway,original.operation).await
                 .map_err(|_|anyhow::anyhow!("read original certificate rotation receipt failed; do not resend"))?);
@@ -738,25 +746,24 @@ async fn main() -> Result<()> {
             );
             let mut tx = pool.begin().await?;
             if args[1]=="set-gateway-binding-generation" {
-                let tenant:String=sqlx::query_scalar("SELECT tenant_id FROM mgmt_gateways WHERE id=$1")
-                    .bind(&args[2]).fetch_one(&mut *tx).await?;
+                let tenant:String=db::query_scalar("SELECT tenant_id FROM mgmt_gateways WHERE id=$1")
+                    .bind(&args[2]).fetch_one(&mut tx).await?;
                 gateway_certificate::maintenance_guard(&mut tx,&tenant,&args[2]).await
                     .map_err(|_|anyhow::anyhow!("certificate history requires recovery; binding generation unchanged"))?;
             }
             let row=if args[1]=="set-gateway-enabled" {
                   let enabled=args[3].parse::<bool>().context("expected true or false")?;
-                  sqlx::query("UPDATE mgmt_gateways SET enabled=$2,connection_epoch=NULL,last_seen=NULL,online_reported=false,kura_available=false,revision=revision+1 WHERE id=$1 RETURNING tenant_id,revision")
-                      .bind(&args[2]).bind(enabled).fetch_optional(&mut *tx).await?
+                  db::query("UPDATE mgmt_gateways SET enabled=$2,connection_epoch=NULL,last_seen=NULL,online_reported=false,kura_available=false,revision=revision+1 WHERE id=$1 RETURNING tenant_id,revision")
+                      .bind(&args[2]).bind(enabled).fetch_optional(&mut tx).await?
               } else {
                   let generation=args[3].parse::<i64>().context("expected positive binding generation")?;
                   ensure!(generation >= 1, "binding generation must be positive");
-                  sqlx::query("UPDATE mgmt_gateways SET binding_generation=$2,connection_epoch=NULL,last_seen=NULL,online_reported=false,kura_available=false,revision=revision+1 WHERE id=$1 RETURNING tenant_id,revision")
-                      .bind(&args[2]).bind(generation).fetch_optional(&mut *tx).await?
+                  db::query("UPDATE mgmt_gateways SET binding_generation=$2,connection_epoch=NULL,last_seen=NULL,online_reported=false,kura_available=false,revision=revision+1 WHERE id=$1 RETURNING tenant_id,revision")
+                      .bind(&args[2]).bind(generation).fetch_optional(&mut tx).await?
               }.context("gateway not found")?;
-            use sqlx::Row;
             let tenant = row.get::<String, _>("tenant_id");
             db::audit(
-                &mut *tx,
+                &mut tx,
                 &tenant,
                 "local-admin",
                 &args[1],
@@ -765,7 +772,7 @@ async fn main() -> Result<()> {
             )
             .await?;
             db::event(
-                &mut *tx,
+                &mut tx,
                 &tenant,
                 "gateway",
                 &args[2],

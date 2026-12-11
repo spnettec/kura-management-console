@@ -1,11 +1,11 @@
 use crate::{
-    auth, db,
+    auth,
+    db::{self, DbPool},
     task_crypto::TaskCipher,
     task_lifecycle::{self, apply_result, expire_tasks, reconciliation_batch},
 };
-use chrono::{DateTime, Utc};
-use serde_json::json;
-use sqlx::{PgPool, Row};
+use chrono::{DateTime, Duration as ChronoDuration, Utc};
+use serde_json::{Value, json};
 use std::{pin::Pin, sync::Arc, time::Duration};
 use tokio::sync::{Semaphore, mpsc};
 use tokio_stream::{Stream, wrappers::ReceiverStream};
@@ -20,7 +20,7 @@ use yofc_management_protocol::{
 #[derive(Clone)]
 pub struct ControlService {
     pub(crate) gate: Arc<crate::maintenance::Gate>,
-    pub pool: PgPool,
+    pub pool: DbPool,
     // Shared with HTTP. Each DB operation holds a read guard through commit;
     // rotation takes the exclusive guard and durable DB binding lock.
     pub cipher: std::sync::Arc<tokio::sync::RwLock<TaskCipher>>,
@@ -71,7 +71,7 @@ impl Control for ControlService {
             .first()
             .ok_or(Status::unauthenticated("UNAUTHENTICATED"))?;
         let fingerprint = auth::hash(leaf.as_ref());
-        let row = sqlx::query(
+        let row = db::query(
             "SELECT id,tenant_id,binding_generation FROM mgmt_gateways WHERE certificate_sha256=$1 AND enabled",
         )
         .bind(&fingerprint)
@@ -124,7 +124,7 @@ impl Control for ControlService {
         let admission = self.gate.enter().map_err(|_|Status::unavailable("MAINTENANCE"))?;
         let mut transaction = self.pool.begin().await.map_err(internal)?;
         // Old queued or running work is not leased by a newer binding generation.
-        let owned=sqlx::query("UPDATE mgmt_gateways SET connection_epoch=$2,agent_version=$3,boot_id=$4,capabilities=$5,sequence=0 WHERE id=$1 AND binding_generation=$6 RETURNING id").bind(&gateway).bind(epoch).bind(hello.agent_version).bind(hello.boot_id).bind(json!(capabilities)).bind(binding_generation).fetch_optional(&mut *transaction).await.map_err(internal)?;
+        let owned=db::query("UPDATE mgmt_gateways SET connection_epoch=$2,agent_version=$3,boot_id=$4,capabilities=$5,sequence=0 WHERE id=$1 AND binding_generation=$6 RETURNING id").bind(&gateway).bind(epoch).bind(hello.agent_version).bind(hello.boot_id).bind(json!(capabilities)).bind(binding_generation).fetch_optional(&mut transaction).await.map_err(internal)?;
         if owned.is_none() {
             return Err(Status::permission_denied("FORBIDDEN"));
         }
@@ -178,7 +178,7 @@ impl Control for ControlService {
             .first()
             .ok_or(Status::unauthenticated("UNAUTHENTICATED"))?;
         let fingerprint = auth::hash(leaf.as_ref());
-        let row = sqlx::query(
+        let row = db::query(
             "SELECT id,tenant_id FROM mgmt_gateways WHERE certificate_sha256=$1 AND enabled",
         )
         .bind(&fingerprint)
@@ -190,7 +190,7 @@ impl Control for ControlService {
         let tenant: String = row.get("tenant_id");
         let transfer_id = Uuid::parse_str(request.get_ref().transfer_id.trim())
             .map_err(|_| Status::invalid_argument("INVALID_ARGUMENT"))?;
-        let issuance = sqlx::query(
+        let issuance = db::query(
             "SELECT i.revoked_at FROM mgmt_transfer_issuances i \
              JOIN mgmt_transfer_approvals a ON a.id=i.approval_id \
              WHERE i.transfer_id=$1 AND a.gateway_id=$2",
@@ -235,7 +235,7 @@ impl Control for ControlService {
             .first()
             .ok_or(Status::unauthenticated("UNAUTHENTICATED"))?;
         let fingerprint = auth::hash(leaf.as_ref());
-        let row = sqlx::query(
+        let row = db::query(
             "SELECT id,tenant_id FROM mgmt_gateways WHERE certificate_sha256=$1 AND enabled",
         )
         .bind(&fingerprint)
@@ -262,14 +262,14 @@ impl Control for ControlService {
         let cipher = self.cipher.read().await;
         let mut tx = self.pool.begin().await.map_err(internal)?;
         cipher.lock_storage(&mut tx).await.map_err(internal)?;
-        let task_row = sqlx::query(
+        let task_row = db::query(
             "SELECT id,tenant_id,gateway_id,operation,input FROM mgmt_tasks \
              WHERE id=$1 AND gateway_id=$2 AND tenant_id=$3 AND operation IN (50,54) AND state='RUNNING' AND expires_at>now()",
         )
         .bind(command_id)
         .bind(&gateway)
         .bind(&tenant)
-        .fetch_optional(&mut *tx)
+        .fetch_optional(&mut tx)
         .await
         .map_err(internal)?
         .ok_or(Status::permission_denied("FORBIDDEN"))?;
@@ -337,8 +337,48 @@ impl Control for ControlService {
         Ok(Response::new(Box::pin(ReceiverStream::new(stream_rx))))
     }
 }
+fn gateway_supports_operation(
+    capabilities: &[String],
+    operation: i32,
+    dispatch_epoch: Option<Uuid>,
+    current_epoch: Uuid,
+) -> bool {
+    let has = |cap: &str| capabilities.iter().any(|c| c == cap);
+    if (matches!(operation, 24..=29)
+        || matches!(operation, 31..=33)
+        || matches!(operation, 34..=37))
+        && dispatch_epoch != Some(current_epoch)
+    {
+        return false;
+    }
+    match operation {
+        12 => has("kura.configuration.update"),
+        13 | 14 => has("kura.snapshot.write"),
+        15..=19 => has("ordinary.boot.v1"),
+        20..=22 => has("recovery.ordinary.v1"),
+        29 => has("recovery.ordinary.cancel.v1") && has("recovery.ordinary.v1"),
+        23 => has("system.control.v1"),
+        24 | 25 => has("system.control.v1") && has("service.restart.v1"),
+        26 | 27 => has("system.control.v1") && has("system.reboot.v1"),
+        28 => has("system.control.v1"),
+        30..=33 => has("firewall.remote.v1"),
+        34..=37 => has("nm.remote.v1"),
+        38 | 39 | 44 | 45 | 46 | 48 => has("firewall.imported.original.v1"),
+        40 | 41 | 42 | 43 | 47 => {
+            dispatch_epoch == Some(current_epoch)
+                && has("firewall.imported.original.v1")
+                && has("firewall.imported.write.v1")
+        }
+        49 => has("kura.catalog.read.v1"),
+        50..=52 => has("kura.deployment.write.v1"),
+        53 => has("kura.admin.write.v1"),
+        54 => has("system.package.upgrade.v1"),
+        _ => true,
+    }
+}
+
 async fn run_stream(
-    pool: &PgPool,
+    pool: &DbPool,
     ciphers: &Arc<tokio::sync::RwLock<TaskCipher>>,
     gate: &crate::maintenance::Gate,
     session: GatewaySession,
@@ -368,33 +408,49 @@ async fn run_stream(
                 let Some(frame)=frame? else{return Ok(())};
                 let _admission=gate.wait_enter().await.map_err(|_|Status::unavailable("MAINTENANCE"))?;
                 // Every message checks current certificate assignment, disablement and connection ownership.
-                let current:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM mgmt_gateways WHERE id=$1 AND enabled AND connection_epoch=$2 AND certificate_sha256=$3 AND binding_generation=$4)").bind(gateway).bind(epoch).bind(fingerprint).bind(binding_generation).fetch_one(pool).await.map_err(internal)?;
+                let current:bool=db::query_scalar("SELECT EXISTS(SELECT 1 FROM mgmt_gateways WHERE id=$1 AND enabled AND connection_epoch=$2 AND certificate_sha256=$3 AND binding_generation=$4)").bind(gateway).bind(epoch).bind(fingerprint).bind(binding_generation).fetch_one(pool).await.map_err(internal)?;
                 if !current{return Err(Status::permission_denied("FORBIDDEN"));}
                 match frame.payload {
                     Some(agent_frame::Payload::Heartbeat(h))=>{
                         if h.sequence>i64::MAX as u64 || h.uptime_seconds>i64::MAX as u64{return Err(Status::invalid_argument("INVALID_ARGUMENT"));}
                         let mut transaction=pool.begin().await.map_err(internal)?;
-                        let configuration_ready = session.configuration_update_readiness
-                            .then_some(h.kura_available && h.configuration_update_ready == Some(true));
-                        let updated = sqlx::query(
+                        let existing = db::query(
+                            "SELECT capabilities FROM mgmt_gateways WHERE id=$1 AND connection_epoch=$2 AND sequence<$3 AND enabled AND certificate_sha256=$4 AND binding_generation=$5 FOR UPDATE",
+                        )
+                        .bind(gateway)
+                        .bind(epoch)
+                        .bind(h.sequence as i64)
+                        .bind(fingerprint)
+                        .bind(binding_generation)
+                        .fetch_optional(&mut transaction)
+                        .await
+                        .map_err(internal)?;
+                        let Some(existing) = existing else {
+                            return Err(Status::invalid_argument("CONFLICT"));
+                        };
+                        let mut caps: Vec<String> = serde_json::from_value(existing.get::<Value, _>("capabilities")).unwrap_or_default();
+                        if let Some(ready) = session.configuration_update_readiness.then_some(h.kura_available && h.configuration_update_ready == Some(true)) {
+                            if ready {
+                                if !caps.iter().any(|c| c == CONFIGURATION_UPDATE_CAPABILITY) {
+                                    caps.push(CONFIGURATION_UPDATE_CAPABILITY.to_owned());
+                                }
+                            } else {
+                                caps.retain(|c| c != CONFIGURATION_UPDATE_CAPABILITY);
+                            }
+                        }
+                        let updated = db::query(
                             "UPDATE mgmt_gateways SET last_seen=now(), kura_available=$3, uptime_seconds=$4,
-                                sequence=$5, revision=revision+1, online_reported=true,
-                                capabilities=CASE
-                                    WHEN NOT $6::boolean THEN capabilities - ($7::text)
-                                    WHEN $6::boolean AND NOT (capabilities ? $7::text)
-                                        THEN capabilities || jsonb_build_array($7::text)
-                                    ELSE capabilities
-                                END
+                                sequence=$5, revision=revision+1, online_reported=true, capabilities=$6
                              WHERE id=$1 AND connection_epoch=$2 AND sequence<$5
-                               AND enabled AND certificate_sha256=$8 AND binding_generation=$9
+                               AND enabled AND certificate_sha256=$7 AND binding_generation=$8
                              RETURNING revision")
                             .bind(gateway).bind(epoch).bind(h.kura_available).bind(h.uptime_seconds as i64)
-                            .bind(h.sequence as i64).bind(configuration_ready).bind(CONFIGURATION_UPDATE_CAPABILITY)
+                            .bind(h.sequence as i64).bind(json!(caps))
                             .bind(fingerprint).bind(binding_generation)
-                            .fetch_optional(&mut *transaction).await.map_err(internal)?;
+                            .fetch_optional(&mut transaction).await.map_err(internal)?;
                         let Some(updated)=updated else{return Err(Status::invalid_argument("CONFLICT"))};
                         last_heartbeat=tokio::time::Instant::now();
-                        db::event(&mut *transaction,tenant,"gateway",gateway,updated.get("revision"),json!({"online":true,"kuraAvailable":h.kura_available})).await.map_err(internal)?;
+                        db::event(&mut transaction,tenant,"gateway",gateway,updated.get("revision"),json!({"online":true,"kuraAvailable":h.kura_available})).await.map_err(internal)?;
                         transaction.commit().await.map_err(internal)?;
                     }
                     Some(agent_frame::Payload::Result(r))=>{
@@ -411,7 +467,7 @@ async fn run_stream(
                     Err(_)=>return Err(Status::unavailable("MAINTENANCE")),
                 };
                 if last_heartbeat.elapsed()>Duration::from_secs(15){return Err(Status::deadline_exceeded("TIMEOUT"));}
-                let current:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM mgmt_gateways WHERE id=$1 AND enabled AND connection_epoch=$2 AND certificate_sha256=$3)").bind(gateway).bind(epoch).bind(fingerprint).fetch_one(pool).await.map_err(internal)?;
+                let current:bool=db::query_scalar("SELECT EXISTS(SELECT 1 FROM mgmt_gateways WHERE id=$1 AND enabled AND connection_epoch=$2 AND certificate_sha256=$3)").bind(gateway).bind(epoch).bind(fingerprint).fetch_one(pool).await.map_err(internal)?;
                 if !current{return Err(Status::permission_denied("FORBIDDEN"));}
                 // Only reads may be leased again. Uncertain writes use receipt queries.
                 let cipher = ciphers.read().await;
@@ -419,13 +475,63 @@ async fn run_stream(
                 cipher.lock_storage(&mut transaction).await.map_err(internal)?;
                 // Serialize task admission against reconnect/disablement before
                 // locking tasks, using the same gateway -> task lock order as receipts.
-                let owned=sqlx::query("SELECT id FROM mgmt_gateways WHERE id=$1 AND enabled AND connection_epoch=$2 AND binding_generation=$3 FOR SHARE")
-                    .bind(gateway).bind(epoch).bind(binding_generation).fetch_optional(&mut *transaction).await.map_err(internal)?;
-                if owned.is_none(){return Err(Status::permission_denied("FORBIDDEN"));}
-                let row=sqlx::query("UPDATE mgmt_tasks SET state='RUNNING',lease_until=now()+CASE WHEN operation=54 THEN interval '300 seconds' WHEN operation=50 THEN interval '120 seconds' ELSE interval '10 seconds' END,dispatch_epoch=$2 WHERE id=(SELECT id FROM mgmt_tasks WHERE gateway_id=$1 AND binding_generation=$3 AND EXISTS(SELECT 1 FROM mgmt_gateways g WHERE g.id=$1 AND g.enabled AND g.connection_epoch=$2 AND g.binding_generation=$3) AND (operation<>12 OR EXISTS(SELECT 1 FROM mgmt_gateways g WHERE g.id=$1 AND g.capabilities ? 'kura.configuration.update')) AND (operation NOT IN (13,14) OR EXISTS(SELECT 1 FROM mgmt_gateways g WHERE g.id=$1 AND g.capabilities ? 'kura.snapshot.write')) AND (operation NOT BETWEEN 15 AND 19 OR EXISTS(SELECT 1 FROM mgmt_gateways g WHERE g.id=$1 AND g.capabilities ? 'ordinary.boot.v1')) AND (operation NOT BETWEEN 20 AND 22 OR EXISTS(SELECT 1 FROM mgmt_gateways g WHERE g.id=$1 AND g.capabilities ? 'recovery.ordinary.v1')) AND (operation<>29 OR EXISTS(SELECT 1 FROM mgmt_gateways g WHERE g.id=$1 AND g.capabilities ? 'recovery.ordinary.cancel.v1' AND g.capabilities ? 'recovery.ordinary.v1')) AND (operation NOT BETWEEN 23 AND 28 OR EXISTS(SELECT 1 FROM mgmt_gateways g WHERE g.id=$1 AND g.capabilities ? 'system.control.v1')) AND (operation NOT IN (24,25) OR EXISTS(SELECT 1 FROM mgmt_gateways g WHERE g.id=$1 AND g.capabilities ? 'service.restart.v1')) AND (operation NOT IN (26,27) OR EXISTS(SELECT 1 FROM mgmt_gateways g WHERE g.id=$1 AND g.capabilities ? 'system.reboot.v1')) AND ((operation NOT BETWEEN 24 AND 29 AND operation NOT BETWEEN 31 AND 33 AND operation NOT BETWEEN 34 AND 37) OR dispatch_epoch=$2) AND (operation NOT BETWEEN 30 AND 33 OR EXISTS(SELECT 1 FROM mgmt_gateways g WHERE g.id=$1 AND g.capabilities ? 'firewall.remote.v1')) AND (operation NOT BETWEEN 34 AND 37 OR EXISTS(SELECT 1 FROM mgmt_gateways g WHERE g.id=$1 AND g.capabilities ? 'nm.remote.v1')) AND (operation NOT BETWEEN 38 AND 48 OR EXISTS(SELECT 1 FROM mgmt_gateways g WHERE g.id=$1 AND g.capabilities ? 'firewall.imported.original.v1')) AND (operation NOT IN (40,41,42,43,47) OR (dispatch_epoch=$2 AND EXISTS(SELECT 1 FROM mgmt_gateways g WHERE g.id=$1 AND g.capabilities ? 'firewall.imported.write.v1'))) AND (operation<>49 OR EXISTS(SELECT 1 FROM mgmt_gateways g WHERE g.id=$1 AND g.capabilities ? 'kura.catalog.read.v1')) AND (operation NOT BETWEEN 50 AND 52 OR EXISTS(SELECT 1 FROM mgmt_gateways g WHERE g.id=$1 AND g.capabilities ? 'kura.deployment.write.v1')) AND (operation<>53 OR EXISTS(SELECT 1 FROM mgmt_gateways g WHERE g.id=$1 AND g.capabilities ? 'kura.admin.write.v1')) AND (operation<>54 OR EXISTS(SELECT 1 FROM mgmt_gateways g WHERE g.id=$1 AND g.capabilities ? 'system.package.upgrade.v1')) AND (state='QUEUED' OR (state='RUNNING' AND operation IN (1,2,3,4,8,9,11,15,20,23,30,34,38,39,45,46,48,49))) AND expires_at>now() AND (SELECT count(*) FROM mgmt_tasks current_tasks WHERE current_tasks.gateway_id=$1 AND current_tasks.state='RUNNING' AND current_tasks.lease_until>now() AND current_tasks.dispatch_epoch=$2)<2 AND (lease_until IS NULL OR lease_until<now()) ORDER BY created_at LIMIT 1 FOR UPDATE SKIP LOCKED) RETURNING id,tenant_id,gateway_id,operation,expires_at,idempotency_key,input").bind(gateway).bind(epoch).bind(binding_generation).fetch_optional(&mut *transaction).await.map_err(internal)?;
+                let owned=db::query("SELECT id,capabilities FROM mgmt_gateways WHERE id=$1 AND enabled AND connection_epoch=$2 AND binding_generation=$3 FOR SHARE")
+                    .bind(gateway).bind(epoch).bind(binding_generation).fetch_optional(&mut transaction).await.map_err(internal)?;
+                let Some(owned) = owned else {return Err(Status::permission_denied("FORBIDDEN"));};
+                let gw_caps: Vec<String> = serde_json::from_value(owned.get::<Value, _>("capabilities")).unwrap_or_default();
+                let running_count: i64 = db::query_scalar(
+                    "SELECT count(*) FROM mgmt_tasks WHERE gateway_id=$1 AND state='RUNNING' AND lease_until>now() AND dispatch_epoch=$2",
+                )
+                .bind(gateway)
+                .bind(epoch)
+                .fetch_one(&mut transaction)
+                .await
+                .map_err(internal)?;
+                let row = if running_count < 2 {
+                    let candidates = db::query(
+                        "SELECT id,operation,dispatch_epoch FROM mgmt_tasks \
+                         WHERE gateway_id=$1 AND binding_generation=$2 \
+                           AND (state='QUEUED' OR (state='RUNNING' AND operation IN (1,2,3,4,8,9,11,15,20,23,30,34,38,39,45,46,48,49))) \
+                           AND expires_at>now() AND (lease_until IS NULL OR lease_until<now()) \
+                         ORDER BY created_at LIMIT 32 FOR UPDATE SKIP LOCKED",
+                    )
+                    .bind(gateway)
+                    .bind(binding_generation)
+                    .fetch_all(&mut transaction)
+                    .await
+                    .map_err(internal)?;
+                    let picked = candidates.into_iter().find(|c| {
+                        let op: i32 = c.get("operation");
+                        let dep: Option<Uuid> = c.get("dispatch_epoch");
+                        gateway_supports_operation(&gw_caps, op, dep, epoch)
+                    });
+                    if let Some(candidate) = picked {
+                        let task_id: Uuid = candidate.get("id");
+                        let op: i32 = candidate.get("operation");
+                        let lease_secs = match op {
+                            54 => 300,
+                            50 => 120,
+                            _ => 10,
+                        };
+                        let lease_until = Utc::now() + ChronoDuration::seconds(lease_secs);
+                        db::query(
+                            "UPDATE mgmt_tasks SET state='RUNNING',lease_until=$2,dispatch_epoch=$3 WHERE id=$1 RETURNING id,tenant_id,gateway_id,operation,expires_at,idempotency_key,input",
+                        )
+                        .bind(task_id)
+                        .bind(lease_until)
+                        .bind(epoch)
+                        .fetch_optional(&mut transaction)
+                        .await
+                        .map_err(internal)?
+                    } else {
+                        None
+                    }
+                } else {
+                    None
+                };
                 let payload = row.as_ref().map(|r| cipher.open_row(r,"input")).transpose().map_err(internal)?;
                 if let Some(ref r)=row {
-                    db::event(&mut *transaction,tenant,"task",&r.get::<Uuid,_>("id").to_string(),0,json!({"state":"RUNNING"})).await.map_err(internal)?;
+                    db::event(&mut transaction,tenant,"task",&r.get::<Uuid,_>("id").to_string(),0,json!({"state":"RUNNING"})).await.map_err(internal)?;
                 }
                 transaction.commit().await.map_err(internal)?;
                 if let (Some(r),Some(payload))=(row,payload) {
@@ -443,7 +549,7 @@ async fn run_stream(
     }
 }
 pub async fn maintenance(
-    pool: PgPool,
+    pool: DbPool,
     gate: Arc<crate::maintenance::Gate>,
     state_dir: std::path::PathBuf,
 ) {
@@ -454,12 +560,13 @@ pub async fn maintenance(
         let Ok(_admission)=gate.enter() else{continue};
         let result: anyhow::Result<()>=async {
             let mut transaction=pool.begin().await?;
-            let rows=sqlx::query("UPDATE mgmt_gateways SET online_reported=false,revision=revision+1 WHERE online_reported AND (NOT enabled OR last_seen<now()-interval '15 seconds') RETURNING id,tenant_id,revision").fetch_all(&mut *transaction).await?;
-            for r in rows{db::event(&mut *transaction,&r.get::<String,_>("tenant_id"),"gateway",&r.get::<String,_>("id"),r.get("revision"),json!({"online":false})).await?;}
+            let cutoff = Utc::now() - ChronoDuration::seconds(15);
+            let rows=db::query("UPDATE mgmt_gateways SET online_reported=false,revision=revision+1 WHERE online_reported AND (NOT enabled OR last_seen<$1) RETURNING id,tenant_id,revision").bind(cutoff).fetch_all(&mut transaction).await?;
+            for r in rows{db::event(&mut transaction,&r.get::<String,_>("tenant_id"),"gateway",&r.get::<String,_>("id"),r.get("revision"),json!({"online":false})).await?;}
             expire_tasks(&mut transaction).await?;
             transaction.commit().await?;
-            sqlx::query("DELETE FROM mgmt_events WHERE id<(SELECT coalesce(max(id),0)-10000 FROM mgmt_events)").execute(&pool).await?;
-            sqlx::query("DELETE FROM mgmt_sessions WHERE expires_at<now()").execute(&pool).await?;
+            db::query("DELETE FROM mgmt_events WHERE id<(SELECT coalesce(max(id),0)-10000 FROM mgmt_events)").execute(&pool).await?;
+            db::query("DELETE FROM mgmt_sessions WHERE expires_at<now()").execute(&pool).await?;
             Ok(())
         }.await;
         if let Err(e) = result {

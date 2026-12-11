@@ -1,11 +1,13 @@
 //! CA custody policy proposals are approved under the current policy before publication.
-use crate::{auth::Principal, db};
+use crate::{
+    auth::Principal,
+    db::{self, DbPool, DbTransaction},
+};
 use anyhow::Result;
 use serde::{Deserialize, Serialize};
-use sqlx::{PgConnection, PgPool};
 use uuid::Uuid;
 
-#[derive(Debug, Serialize, sqlx::FromRow)]
+#[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub(crate) struct Policy {
     pub revision: i64,
@@ -31,26 +33,33 @@ impl Policy {
     }
 }
 
-pub(crate) async fn load(conn: &mut PgConnection, tenant: &str) -> Result<Policy> {
-    Ok(sqlx::query_as(
-        "SELECT revision,GREATEST(quorum_size,2)::smallint AS required_count,custodian_ids
-        FROM ca_quorum_policy WHERE tenant_id=$1",
+pub(crate) async fn load(tx: &mut DbTransaction<'_>, tenant: &str) -> Result<Policy> {
+    let row = db::query(
+        "SELECT revision,quorum_size,custodian_ids FROM ca_quorum_policy WHERE tenant_id=$1",
     )
     .bind(tenant)
-    .fetch_optional(conn)
-    .await?
-    .unwrap_or_default())
+    .fetch_optional(tx)
+    .await?;
+    Ok(row
+        .map(|r| Policy {
+            revision: r.get("revision"),
+            required_count: r.get::<i16, _>("quorum_size").max(2),
+            custodian_ids: r.get("custodian_ids"),
+        })
+        .unwrap_or_default())
 }
 
-pub(crate) async fn lock_for_activation(conn: &mut PgConnection, tenant: &str) -> Result<Policy> {
+pub(crate) async fn lock_for_activation(tx: &mut DbTransaction<'_>, tenant: &str) -> Result<Policy> {
     // This lock also covers the initial INSERT for a tenant using the default.
-    sqlx::query("LOCK TABLE ca_quorum_policy IN SHARE MODE")
-        .execute(&mut *conn)
-        .await?;
-    load(conn, tenant).await
+    if !tx.is_sqlite() {
+        db::query("LOCK TABLE ca_quorum_policy IN SHARE MODE")
+            .execute(&mut *tx)
+            .await?;
+    }
+    load(tx, tenant).await
 }
 
-#[derive(Debug, PartialEq, Eq, Serialize, Deserialize, sqlx::FromRow)]
+#[derive(Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub(crate) struct Change {
     operation_id: Uuid,
@@ -73,9 +82,7 @@ impl Change {
     }
 }
 
-#[derive(sqlx::FromRow)]
 struct Proposal {
-    #[sqlx(flatten)]
     change: Change,
     approval_required_count: i16,
     applied_approver_ids: Option<Vec<Uuid>>,
@@ -122,19 +129,22 @@ pub(crate) struct Overview {
     viewer_can_propose: bool,
 }
 
-#[derive(Serialize, sqlx::FromRow)]
+#[derive(Serialize)]
 struct Admin {
     id: Uuid,
     username: String,
 }
 
-pub(crate) async fn overview(pool: &PgPool, actor: &Principal) -> Result<Overview> {
+pub(crate) async fn overview(pool: &DbPool, actor: &Principal) -> Result<Overview> {
     let mut tx = pool.begin().await?;
     let tenant = &actor.tenant_id;
     let policy = lock_for_activation(&mut tx, tenant).await?;
-    let eligible_admins: Vec<Admin> = sqlx::query_as("SELECT id,username FROM mgmt_users
+    let eligible_admins: Vec<Admin> = db::query("SELECT id,username FROM mgmt_users
         WHERE tenant_id=$1 AND enabled AND role='admin' AND NOT must_change_password ORDER BY username,id")
-        .bind(tenant).fetch_all(&mut *tx).await?;
+        .bind(tenant).fetch_all(&mut tx).await?.into_iter().map(|r| Admin {
+            id: r.get("id"),
+            username: r.get("username"),
+        }).collect();
     let viewer_can_propose =
         policy.permits(actor.id) && eligible_admins.iter().any(|admin| admin.id == actor.id);
     Ok(Overview {
@@ -144,51 +154,74 @@ pub(crate) async fn overview(pool: &PgPool, actor: &Principal) -> Result<Overvie
     })
 }
 
-async fn find(conn: &mut PgConnection, tenant: &str, id: Uuid) -> Result<Option<Proposal>> {
-    Ok(sqlx::query_as(
+async fn find(tx: &mut DbTransaction<'_>, tenant: &str, id: Uuid) -> Result<Option<Proposal>> {
+    let row = db::query(
         "SELECT operation_id,expected_revision,required_count,custodian_ids,
             approval_required_count,applied_approver_ids
         FROM ca_policy_proposals WHERE tenant_id=$1 AND operation_id=$2",
     )
     .bind(tenant)
     .bind(id)
-    .fetch_optional(conn)
-    .await?)
+    .fetch_optional(tx)
+    .await?;
+    Ok(row.map(|r| Proposal {
+        change: Change {
+            operation_id: r.get("operation_id"),
+            expected_revision: r.get("expected_revision"),
+            required_count: r.get("required_count"),
+            custodian_ids: r.get("custodian_ids"),
+        },
+        approval_required_count: r.get("approval_required_count"),
+        applied_approver_ids: r.get("applied_approver_ids"),
+    }))
 }
 
 async fn votes(
-    conn: &mut PgConnection,
+    tx: &mut DbTransaction<'_>,
     tenant: &str,
     id: Uuid,
     policy: &Policy,
 ) -> Result<Vec<Uuid>> {
-    Ok(sqlx::query_scalar(
-        "SELECT u.id FROM ca_policy_approvals a JOIN mgmt_users u ON u.id=a.approver_id
-        WHERE a.operation_id=$1 AND u.tenant_id=$2 AND u.enabled AND u.role='admin'
-        AND NOT u.must_change_password AND ($3::uuid[] IS NULL OR u.id=ANY($3))
-        ORDER BY u.id FOR SHARE OF u",
-    )
-    .bind(id)
-    .bind(tenant)
-    .bind(&policy.custodian_ids)
-    .fetch_all(conn)
-    .await?)
+    if let Some(ids) = &policy.custodian_ids {
+        Ok(db::query_scalar(
+            "SELECT u.id FROM ca_policy_approvals a JOIN mgmt_users u ON u.id=a.approver_id
+            WHERE a.operation_id=$1 AND u.tenant_id=$2 AND u.enabled AND u.role='admin'
+            AND NOT u.must_change_password AND u.id=ANY($3)
+            ORDER BY u.id FOR SHARE OF u",
+        )
+        .bind(id)
+        .bind(tenant)
+        .bind(ids)
+        .fetch_all(tx)
+        .await?)
+    } else {
+        Ok(db::query_scalar(
+            "SELECT u.id FROM ca_policy_approvals a JOIN mgmt_users u ON u.id=a.approver_id
+            WHERE a.operation_id=$1 AND u.tenant_id=$2 AND u.enabled AND u.role='admin'
+            AND NOT u.must_change_password
+            ORDER BY u.id FOR SHARE OF u",
+        )
+        .bind(id)
+        .bind(tenant)
+        .fetch_all(tx)
+        .await?)
+    }
 }
 
-pub(crate) async fn eligible(conn: &mut PgConnection, tenant: &str, ids: &[Uuid]) -> Result<bool> {
-    let active: Vec<Uuid> = sqlx::query_scalar(
+pub(crate) async fn eligible(tx: &mut DbTransaction<'_>, tenant: &str, ids: &[Uuid]) -> Result<bool> {
+    let active: Vec<Uuid> = db::query_scalar(
         "SELECT id FROM mgmt_users
         WHERE tenant_id=$1 AND enabled AND role='admin' AND NOT must_change_password AND id=ANY($2)
         ORDER BY id FOR SHARE",
     )
     .bind(tenant)
     .bind(ids)
-    .fetch_all(conn)
+    .fetch_all(tx)
     .await?;
     Ok(active.len() == ids.len())
 }
 
-pub(crate) async fn status(pool: &PgPool, actor: &Principal, id: Uuid) -> Result<Option<Status>> {
+pub(crate) async fn status(pool: &DbPool, actor: &Principal, id: Uuid) -> Result<Option<Status>> {
     let mut tx = pool.begin().await?;
     let tenant = &actor.tenant_id;
     let policy = lock_for_activation(&mut tx, tenant).await?;
@@ -199,14 +232,14 @@ pub(crate) async fn status(pool: &PgPool, actor: &Principal, id: Uuid) -> Result
 }
 
 async fn observe(
-    conn: &mut PgConnection,
+    tx: &mut DbTransaction<'_>,
     actor: &Principal,
     proposal: Proposal,
     policy: &Policy,
 ) -> Result<Status> {
     let count = if proposal.change.expected_revision == policy.revision {
         votes(
-            &mut *conn,
+            tx,
             &actor.tenant_id,
             proposal.change.operation_id,
             policy,
@@ -216,19 +249,19 @@ async fn observe(
     } else {
         0
     };
-    let viewer_approved = sqlx::query_scalar(
+    let viewer_approved: bool = db::query_scalar(
         "SELECT EXISTS(
         SELECT 1 FROM ca_policy_approvals WHERE operation_id=$1 AND approver_id=$2)",
     )
     .bind(proposal.change.operation_id)
     .bind(actor.id)
-    .fetch_one(conn)
+    .fetch_one(tx)
     .await?;
     Ok(proposal.status(policy.revision, count, viewer_approved))
 }
 
 pub(crate) async fn propose(
-    pool: &PgPool,
+    pool: &DbPool,
     actor: &Principal,
     change: Change,
 ) -> Result<Option<Status>> {
@@ -250,14 +283,14 @@ pub(crate) async fn propose(
     {
         return Ok(None);
     }
-    let inserted = sqlx::query("INSERT INTO ca_policy_proposals
+    let inserted = db::query("INSERT INTO ca_policy_proposals
         (operation_id,tenant_id,expected_revision,required_count,custodian_ids,approval_required_count)
         VALUES($1,$2,$3,$4,$5,$6) ON CONFLICT DO NOTHING")
         .bind(id).bind(tenant).bind(change.expected_revision).bind(change.required_count)
-        .bind(&change.custodian_ids).bind(policy.required_count).execute(&mut *tx).await?;
+        .bind(&change.custodian_ids).bind(policy.required_count).execute(&mut tx).await?;
     if inserted.rows_affected() == 1 {
         db::audit(
-            &mut *tx,
+            &mut tx,
             tenant,
             &actor.username,
             "settings.client-ca.policy.propose",
@@ -273,14 +306,16 @@ pub(crate) async fn propose(
         .map(|original| original.status(policy.revision, 0, false)))
 }
 
-pub(crate) async fn approve(pool: &PgPool, actor: &Principal, id: Uuid) -> Result<Option<Status>> {
+pub(crate) async fn approve(pool: &DbPool, actor: &Principal, id: Uuid) -> Result<Option<Status>> {
     let mut tx = pool.begin().await?;
     let tenant = &actor.tenant_id;
     // Serializes publication (also when the default has no tenant row) and
     // conflicts with the lock held through synchronous TLS publication.
-    sqlx::query("LOCK TABLE ca_quorum_policy IN SHARE ROW EXCLUSIVE MODE")
-        .execute(&mut *tx)
-        .await?;
+    if !tx.is_sqlite() {
+        db::query("LOCK TABLE ca_quorum_policy IN SHARE ROW EXCLUSIVE MODE")
+            .execute(&mut tx)
+            .await?;
+    }
     let policy = load(&mut tx, tenant).await?;
     let Some(mut proposal) = find(&mut tx, tenant, id).await? else {
         return Ok(None);
@@ -297,17 +332,17 @@ pub(crate) async fn approve(pool: &PgPool, actor: &Principal, id: Uuid) -> Resul
     {
         return Ok(None);
     }
-    let inserted = sqlx::query(
+    let inserted = db::query(
         "INSERT INTO ca_policy_approvals(operation_id,approver_id)
         VALUES($1,$2) ON CONFLICT DO NOTHING",
     )
     .bind(id)
     .bind(actor.id)
-    .execute(&mut *tx)
+    .execute(&mut tx)
     .await?;
     if inserted.rows_affected() == 1 {
         db::audit(
-            &mut *tx,
+            &mut tx,
             tenant,
             &actor.username,
             "settings.client-ca.policy.approve",
@@ -321,18 +356,18 @@ pub(crate) async fn approve(pool: &PgPool, actor: &Principal, id: Uuid) -> Resul
     if count >= policy.required_count as usize {
         let revision = change.expected_revision + 1;
         let roster_size = i16::try_from(change.custodian_ids.len())?;
-        sqlx::query("INSERT INTO ca_quorum_policy(tenant_id,revision,quorum_size,total_approvers,custodian_ids)
+        db::query("INSERT INTO ca_quorum_policy(tenant_id,revision,quorum_size,total_approvers,custodian_ids)
             VALUES($1,$2,$3,$4,$5) ON CONFLICT (tenant_id) DO UPDATE SET revision=EXCLUDED.revision,
             quorum_size=EXCLUDED.quorum_size,total_approvers=EXCLUDED.total_approvers,custodian_ids=EXCLUDED.custodian_ids")
             .bind(tenant).bind(revision).bind(change.required_count).bind(roster_size)
-            .bind(&change.custodian_ids).execute(&mut *tx).await?;
-        sqlx::query("UPDATE ca_policy_proposals SET applied_approver_ids=$2 WHERE operation_id=$1")
+            .bind(&change.custodian_ids).execute(&mut tx).await?;
+        db::query("UPDATE ca_policy_proposals SET applied_approver_ids=$2 WHERE operation_id=$1")
             .bind(id)
             .bind(&approvals)
-            .execute(&mut *tx)
+            .execute(&mut tx)
             .await?;
         db::audit(
-            &mut *tx,
+            &mut tx,
             tenant,
             &actor.username,
             "settings.client-ca.policy.publish",

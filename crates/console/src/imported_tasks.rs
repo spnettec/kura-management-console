@@ -1,12 +1,12 @@
 //! Encrypted imported task admission and strict receipt ownership validation.
 #[cfg(test)]
 mod pg_tests;
+use crate::db::{self, DbRow, DbTransaction};
 use anyhow::{Context, Result, ensure};
 use prost::Message;
 use ring::rand::{SecureRandom, SystemRandom};
 use serde_json::Value;
 use sha2::{Digest, Sha256};
-use sqlx::{PgConnection, Row};
 use uuid::Uuid;
 use yofc_management_protocol::{
     imported::{DecisionEvidence, Envelope, OriginalResolution, Request},
@@ -228,15 +228,15 @@ pub(crate) fn valid_receipt(
 /// Rebuild the exact encrypted original command. A gateway's valid mTLS identity
 /// alone cannot relabel another actor/generation/task's receipt as this result.
 pub(crate) async fn check_original(
-    connection: &mut PgConnection,
+    connection: &mut DbTransaction<'_>,
     cipher: &crate::task_crypto::TaskCipher,
-    current: &sqlx::postgres::PgRow,
+    current: &DbRow,
     data: &Value,
 ) -> Result<()> {
     let Some(id) = data["originalTaskId"].as_str() else {
         return Ok(());
     };
-    let row = sqlx::query("SELECT id,tenant_id,gateway_id,operation,input,idempotency_key,expires_at,actor_id,binding_generation,state FROM mgmt_tasks WHERE id=$1 AND gateway_id=$2 AND tenant_id=$3 FOR UPDATE")
+    let row = db::query("SELECT id,tenant_id,gateway_id,operation,input,idempotency_key,expires_at,actor_id,binding_generation,state FROM mgmt_tasks WHERE id=$1 AND gateway_id=$2 AND tenant_id=$3 FOR UPDATE")
         .bind(Uuid::parse_str(id)?).bind(current.get::<String,_>("gateway_id")).bind(current.get::<String,_>("tenant_id"))
         .fetch_optional(&mut *connection).await?.context("CONFLICT: original task unavailable")?;
     ensure!(
@@ -267,7 +267,7 @@ pub(crate) async fn check_original(
             matches!(original.operation, 41..=44),
             "CONFLICT: original action family"
         );
-        let parent=sqlx::query("SELECT id,tenant_id,gateway_id,operation,input,idempotency_key,expires_at FROM mgmt_tasks WHERE id=$1 AND gateway_id=$2 AND tenant_id=$3 AND actor_id=$4 AND binding_generation=$5 AND operation=40")
+        let parent=db::query("SELECT id,tenant_id,gateway_id,operation,input,idempotency_key,expires_at FROM mgmt_tasks WHERE id=$1 AND gateway_id=$2 AND tenant_id=$3 AND actor_id=$4 AND binding_generation=$5 AND operation=40")
             .bind(parent).bind(row.get::<String,_>("gateway_id")).bind(row.get::<String,_>("tenant_id"))
             .bind(row.get::<Uuid,_>("actor_id")).bind(row.get::<i64,_>("binding_generation"))
             .fetch_optional(&mut *connection).await?.context("CONFLICT: original preparation owner")?;
@@ -336,7 +336,7 @@ pub(crate) async fn check_original(
                 "result",
                 &resolved,
             )?;
-            let changed=sqlx::query("UPDATE mgmt_tasks SET state=$3,error=$4,result=$2,lease_until=NULL WHERE id=$1 AND state IN ('RUNNING','UNKNOWN')")
+            let changed=db::query("UPDATE mgmt_tasks SET state=$3,error=$4,result=$2,lease_until=NULL WHERE id=$1 AND state IN ('RUNNING','UNKNOWN')")
                 .bind(row.get::<Uuid,_>("id")).bind(encrypted).bind(state).bind(error).execute(&mut *connection).await?.rows_affected();
             if changed == 1 {
                 let tenant = row.get::<String, _>("tenant_id");

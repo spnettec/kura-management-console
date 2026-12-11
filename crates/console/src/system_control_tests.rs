@@ -1,4 +1,5 @@
 use super::*;
+use sqlx::{PgPool, Row};
 use prost::Message;
 use sha2::{Digest, Sha256};
 use yofc_management_protocol::v1::SystemControlAction;
@@ -247,7 +248,7 @@ async fn postgres_system_unleased_queue_expires_on_connection_change_but_issued_
     ] {
         sqlx::query("INSERT INTO mgmt_tasks(id,gateway_id,tenant_id,actor_id,operation,idempotency_key,state,binding_generation,expires_at,lease_until,dispatch_epoch) VALUES($1,'system','system-test',$2,$3,$4,$5,1,now()+interval '5 minutes',now()+interval '5 minutes',$6)").bind(id).bind(actor).bind(op).bind(id.to_string()).bind(state).bind(epoch).execute(&db).await.unwrap();
     }
-    let mut tx = db.begin().await.unwrap();
+    let mut tx = crate::db::DbTransaction::Postgres(db.begin().await.unwrap());
     on_connect(&mut tx, "system", 1).await.unwrap();
     tx.commit().await.unwrap();
     for id in stale {
@@ -269,7 +270,7 @@ async fn postgres_system_unleased_queue_expires_on_connection_change_but_issued_
     assert!(states.contains(&(fresh, "QUEUED".into())));
     assert!(states.contains(&(issued, "UNKNOWN".into())));
     assert!(states.contains(&(read, "RUNNING".into())));
-    let ids = reconciliation_batch(&db, "system", current, 1)
+    let ids = reconciliation_batch(&crate::db::DbPool::Postgres(db.clone()), "system", current, 1)
         .await
         .unwrap();
     assert_eq!(ids, vec![issued.to_string()]);
@@ -338,7 +339,7 @@ async fn postgres_system_expired_original_receipt_is_encrypted_bound_and_audited
             ..Default::default()
         };
         value["reconciliation"] = json!({"source":"system.control.journal.v1","commandId":id.to_string(),"operation":op,"requestSha256":format!("{:x}",Sha256::digest(command.encode_to_vec())),"transactionId":value["id"],"journalSha256":"a".repeat(64),"decisionSha256":"b".repeat(64)});
-        let mut tx = db.begin().await.unwrap();
+        let mut tx = crate::db::DbTransaction::Postgres(db.begin().await.unwrap());
         expire_tasks(&mut tx).await.unwrap();
         tx.commit().await.unwrap();
         let state: String = sqlx::query_scalar("SELECT state FROM mgmt_tasks WHERE id=$1")
@@ -369,19 +370,20 @@ async fn postgres_system_expired_original_receipt_is_encrypted_bound_and_audited
             let mut bad = value.clone();
             bad["reconciliation"][field] = json!("wrong");
             assert!(
-                apply_result(&db, &cipher, "system", "system-test", epoch, make(&bad))
+                apply_result(&crate::db::DbPool::Postgres(db.clone()), &cipher, "system", "system-test", epoch, make(&bad))
                     .await
                     .is_err(),
                 "{field}"
             );
         }
         for _ in 0..2 {
-            apply_result(&db, &cipher, "system", "system-test", epoch, make(&value))
+            apply_result(&crate::db::DbPool::Postgres(db.clone()), &cipher, "system", "system-test", epoch, make(&value))
                 .await
                 .unwrap();
         }
         let row=sqlx::query("SELECT id,tenant_id,gateway_id,operation,state,input,result FROM mgmt_tasks WHERE id=$1").bind(id).fetch_one(&db).await.unwrap();
         assert_eq!(row.get::<String, _>("state"), expected.as_str_name());
+        let row = crate::db::DbRow::Postgres(row);
         assert_eq!(cipher.open_row(&row, "result").unwrap(), value);
         assert!(
             !row.get::<Value, _>("result")

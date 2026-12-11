@@ -1,11 +1,11 @@
 //! Task state transitions and receipt reconciliation. Transport adapters do not
 //! decide whether an ambiguous write can be replayed.
 use crate::{
-    db,
+    db::{self, DbPool, DbTransaction},
     task_crypto::{TaskCipher, TaskContext},
 };
+use chrono::{Duration, Utc};
 use serde_json::{Value, json};
-use sqlx::{PgPool, Row};
 use tonic::Status;
 use uuid::Uuid;
 use yofc_management_protocol::{MAX_FRAME, v1::*};
@@ -17,19 +17,19 @@ fn internal(e: impl std::fmt::Display) -> Status {
 /// Called after locking/replacing the gateway connection epoch, in the same
 /// transaction. A reconnect never proves that a delivered write had no effect.
 pub(crate) async fn on_connect(
-    tx: &mut sqlx::Transaction<'_, sqlx::Postgres>,
+    tx: &mut DbTransaction<'_>,
     gateway: &str,
     generation: i64,
 ) -> anyhow::Result<()> {
-    let changed = sqlx::query("UPDATE mgmt_tasks SET state=CASE WHEN state='RUNNING' AND operation NOT IN (1,2,3,4,8,9,11,15,20,23,30,34,38,39,45,46,48,49) THEN 'UNKNOWN' ELSE 'EXPIRED' END,error=CASE WHEN state='RUNNING' AND operation NOT IN (1,2,3,4,8,9,11,15,20,23,30,34,38,39,45,46,48,49) THEN 'OUTCOME_UNKNOWN' ELSE 'BINDING_GENERATION_CHANGED' END,lease_until=NULL WHERE gateway_id=$1 AND ((binding_generation<>$2 AND state IN ('QUEUED','RUNNING')) OR (binding_generation=$2 AND state='RUNNING' AND operation NOT IN (1,2,3,4,8,9,11,15,20,23,30,34,38,39,45,46,48,49))) RETURNING id,tenant_id,state")
-        .bind(gateway).bind(generation).fetch_all(&mut **tx).await?;
+    let changed = db::query("UPDATE mgmt_tasks SET state=CASE WHEN state='RUNNING' AND operation NOT IN (1,2,3,4,8,9,11,15,20,23,30,34,38,39,45,46,48,49) THEN 'UNKNOWN' ELSE 'EXPIRED' END,error=CASE WHEN state='RUNNING' AND operation NOT IN (1,2,3,4,8,9,11,15,20,23,30,34,38,39,45,46,48,49) THEN 'OUTCOME_UNKNOWN' ELSE 'BINDING_GENERATION_CHANGED' END,lease_until=NULL WHERE gateway_id=$1 AND ((binding_generation<>$2 AND state IN ('QUEUED','RUNNING')) OR (binding_generation=$2 AND state='RUNNING' AND operation NOT IN (1,2,3,4,8,9,11,15,20,23,30,34,38,39,45,46,48,49))) RETURNING id,tenant_id,state")
+        .bind(gateway).bind(generation).fetch_all(&mut *tx).await?;
     for row in changed {
         let id = row.get::<Uuid, _>("id").to_string();
         let tenant: String = row.get("tenant_id");
         let state: String = row.get("state");
-        db::event(&mut **tx, &tenant, "task", &id, 0, json!({"state":state})).await?;
+        db::event(&mut *tx, &tenant, "task", &id, 0, json!({"state":state})).await?;
         db::audit(
-            &mut **tx,
+            &mut *tx,
             &tenant,
             gateway,
             if state == "UNKNOWN" {
@@ -45,13 +45,13 @@ pub(crate) async fn on_connect(
     // Reads can be leased again; queued writes retain their original deadline.
     // A system action is approved for the currently live connection, not an
     // offline queue. Unleased work from another epoch is definitively expired.
-    let stale=sqlx::query("UPDATE mgmt_tasks SET state='EXPIRED',error='TIMEOUT',lease_until=NULL WHERE gateway_id=$1 AND binding_generation=$2 AND state='QUEUED' AND (operation BETWEEN 24 AND 29 OR operation BETWEEN 31 AND 33 OR operation BETWEEN 35 AND 37 OR operation IN (40,41,42,43,47)) AND dispatch_epoch IS DISTINCT FROM (SELECT connection_epoch FROM mgmt_gateways WHERE id=$1) RETURNING id,tenant_id")
-        .bind(gateway).bind(generation).fetch_all(&mut **tx).await?;
+    let stale=db::query("UPDATE mgmt_tasks SET state='EXPIRED',error='TIMEOUT',lease_until=NULL WHERE gateway_id=$1 AND binding_generation=$2 AND state='QUEUED' AND (operation BETWEEN 24 AND 29 OR operation BETWEEN 31 AND 33 OR operation BETWEEN 35 AND 37 OR operation IN (40,41,42,43,47)) AND dispatch_epoch IS DISTINCT FROM (SELECT connection_epoch FROM mgmt_gateways WHERE id=$1) RETURNING id,tenant_id")
+        .bind(gateway).bind(generation).fetch_all(&mut *tx).await?;
     for row in stale {
         let id = row.get::<Uuid, _>("id").to_string();
         let tenant: String = row.get("tenant_id");
         db::event(
-            &mut **tx,
+            &mut *tx,
             &tenant,
             "task",
             &id,
@@ -60,7 +60,7 @@ pub(crate) async fn on_connect(
         )
         .await?;
         db::audit(
-            &mut **tx,
+            &mut *tx,
             &tenant,
             gateway,
             "task.system.connection.expire",
@@ -69,8 +69,8 @@ pub(crate) async fn on_connect(
         )
         .await?;
     }
-    sqlx::query("UPDATE mgmt_tasks SET lease_until=NULL WHERE gateway_id=$1 AND binding_generation=$2 AND state='RUNNING' AND operation IN (1,2,3,4,8,9,11,15,20,23,30,34,38,39,45,46,48,49)")
-        .bind(gateway).bind(generation).execute(&mut **tx).await?;
+    db::query("UPDATE mgmt_tasks SET lease_until=NULL WHERE gateway_id=$1 AND binding_generation=$2 AND state='RUNNING' AND operation IN (1,2,3,4,8,9,11,15,20,23,30,34,38,39,45,46,48,49)")
+        .bind(gateway).bind(generation).execute(&mut *tx).await?;
     Ok(())
 }
 fn valid_result(result: &TaskResult) -> Result<(TaskState, ErrorCode, Value), Status> {
@@ -531,7 +531,7 @@ fn system_proof(data: &Value, command: &ReadCommand, state: TaskState) -> bool {
 }
 
 pub(crate) async fn apply_result(
-    pool: &PgPool,
+    pool: &DbPool,
     cipher: &TaskCipher,
     gateway: &str,
     tenant: &str,
@@ -544,13 +544,13 @@ pub(crate) async fn apply_result(
     let mut tx = pool.begin().await.map_err(internal)?;
     cipher.lock_storage(&mut tx).await.map_err(internal)?;
     // Hold ownership stable while recording a receipt, including late replies.
-    let owned=sqlx::query("SELECT id FROM mgmt_gateways WHERE id=$1 AND tenant_id=$2 AND enabled AND connection_epoch=$3 FOR SHARE")
-        .bind(gateway).bind(tenant).bind(epoch).fetch_optional(&mut *tx).await.map_err(internal)?;
+    let owned=db::query("SELECT id FROM mgmt_gateways WHERE id=$1 AND tenant_id=$2 AND enabled AND connection_epoch=$3 FOR SHARE")
+        .bind(gateway).bind(tenant).bind(epoch).fetch_optional(&mut tx).await.map_err(internal)?;
     if owned.is_none() {
         return Err(Status::permission_denied("FORBIDDEN"));
     }
-    let previous=sqlx::query("SELECT id,tenant_id,gateway_id,operation,state,input,idempotency_key,expires_at,actor_id,binding_generation FROM mgmt_tasks WHERE id=$1 AND gateway_id=$2 AND tenant_id=$3 AND dispatch_epoch=$4 AND state IN ('RUNNING','UNKNOWN') FOR UPDATE")
-        .bind(id).bind(gateway).bind(tenant).bind(epoch).fetch_optional(&mut *tx).await.map_err(internal)?;
+    let previous=db::query("SELECT id,tenant_id,gateway_id,operation,state,input,idempotency_key,expires_at,actor_id,binding_generation FROM mgmt_tasks WHERE id=$1 AND gateway_id=$2 AND tenant_id=$3 AND dispatch_epoch=$4 AND state IN ('RUNNING','UNKNOWN') FOR UPDATE")
+        .bind(id).bind(gateway).bind(tenant).bind(epoch).fetch_optional(&mut tx).await.map_err(internal)?;
     if let Some(previous) = previous {
         let operation: i32 = previous.get("operation");
         let firewall_reconciliation =
@@ -686,12 +686,14 @@ pub(crate) async fn apply_result(
         };
         // Only a terminal receipt resolves uncertainty. The original TTL cannot
         // turn an already completed side effect into an expiry.
-        sqlx::query("UPDATE mgmt_tasks SET state=$2,error=$3,result=$4,lease_until=CASE WHEN $2 IN ('RUNNING','UNKNOWN') THEN now()+interval '10 seconds' ELSE NULL END WHERE id=$1")
-            .bind(id).bind(state.as_str_name()).bind(if error==ErrorCode::Unspecified{None}else{Some(error.as_str_name())})    .bind(&data)
-            .execute(&mut *tx).await.map_err(internal)?;
+        let lease_until = matches!(state, TaskState::Running | TaskState::Unknown)
+            .then(|| Utc::now() + Duration::seconds(10));
+        db::query("UPDATE mgmt_tasks SET state=$2,error=$3,result=$4,lease_until=$5 WHERE id=$1")
+            .bind(id).bind(state.as_str_name()).bind(if error==ErrorCode::Unspecified{None}else{Some(error.as_str_name())}).bind(&data).bind(lease_until)
+            .execute(&mut tx).await.map_err(internal)?;
         if previous != state.as_str_name() {
             db::event(
-                &mut *tx,
+                &mut tx,
                 tenant,
                 "task",
                 &id.to_string(),
@@ -701,7 +703,7 @@ pub(crate) async fn apply_result(
             .await
             .map_err(internal)?;
             db::audit(
-                &mut *tx,
+                &mut tx,
                 tenant,
                 gateway,
                 "task.result",
@@ -712,7 +714,7 @@ pub(crate) async fn apply_result(
             .map_err(internal)?;
             if previous == "UNKNOWN" && matches!(state, TaskState::Succeeded | TaskState::Failed) {
                 db::audit(
-                    &mut *tx,
+                    &mut tx,
                     tenant,
                     gateway,
                     if proved {
@@ -745,13 +747,14 @@ pub(crate) async fn apply_result(
 }
 
 pub(crate) async fn reconciliation_batch(
-    pool: &PgPool,
+    pool: &DbPool,
     gateway: &str,
     epoch: Uuid,
     binding_generation: i64,
 ) -> anyhow::Result<Vec<String>> {
-    let rows=sqlx::query("UPDATE mgmt_tasks SET dispatch_epoch=$2,lease_until=now()+interval '10 seconds' WHERE id IN (SELECT id FROM mgmt_tasks WHERE gateway_id=$1 AND binding_generation=$3 AND EXISTS(SELECT 1 FROM mgmt_gateways g WHERE g.id=$1 AND g.enabled AND g.connection_epoch=$2 AND g.binding_generation=$3) AND state='UNKNOWN' AND (lease_until IS NULL OR lease_until<now()) ORDER BY lease_until NULLS FIRST,created_at LIMIT 2 FOR UPDATE SKIP LOCKED) RETURNING id")
-        .bind(gateway).bind(epoch).bind(binding_generation).fetch_all(pool).await?;
+    let lease_until = Utc::now() + Duration::seconds(10);
+    let rows=db::query("UPDATE mgmt_tasks SET dispatch_epoch=$2,lease_until=$4 WHERE id IN (SELECT id FROM mgmt_tasks WHERE gateway_id=$1 AND binding_generation=$3 AND EXISTS(SELECT 1 FROM mgmt_gateways g WHERE g.id=$1 AND g.enabled AND g.connection_epoch=$2 AND g.binding_generation=$3) AND state='UNKNOWN' AND (lease_until IS NULL OR lease_until<now()) ORDER BY lease_until NULLS FIRST,created_at LIMIT 2 FOR UPDATE SKIP LOCKED) RETURNING id")
+        .bind(gateway).bind(epoch).bind(binding_generation).bind(lease_until).fetch_all(pool).await?;
     Ok(rows
         .iter()
         .map(|r| r.get::<Uuid, _>("id").to_string())
@@ -759,15 +762,15 @@ pub(crate) async fn reconciliation_batch(
 }
 
 pub(crate) async fn expire_tasks(
-    tx: &mut sqlx::Transaction<'_, sqlx::Postgres>,
+    tx: &mut DbTransaction<'_>,
 ) -> anyhow::Result<()> {
-    let uncertain=sqlx::query("UPDATE mgmt_tasks SET state='UNKNOWN',error='OUTCOME_UNKNOWN',lease_until=NULL WHERE state='RUNNING' AND operation NOT IN (1,2,3,4,8,9,11,15,20,23,30,34,38,39,45,46,48,49) AND (expires_at<now() OR lease_until<now()) RETURNING id,tenant_id")
-        .fetch_all(&mut **tx).await?;
+    let uncertain=db::query("UPDATE mgmt_tasks SET state='UNKNOWN',error='OUTCOME_UNKNOWN',lease_until=NULL WHERE state='RUNNING' AND operation NOT IN (1,2,3,4,8,9,11,15,20,23,30,34,38,39,45,46,48,49) AND (expires_at<now() OR lease_until<now()) RETURNING id,tenant_id")
+        .fetch_all(&mut *tx).await?;
     for r in uncertain {
         let tenant: String = r.get("tenant_id");
         let id = r.get::<Uuid, _>("id").to_string();
         db::event(
-            &mut **tx,
+            &mut *tx,
             &tenant,
             "task",
             &id,
@@ -776,7 +779,7 @@ pub(crate) async fn expire_tasks(
         )
         .await?;
         db::audit(
-            &mut **tx,
+            &mut *tx,
             &tenant,
             "console",
             "task.uncertain",
@@ -785,13 +788,13 @@ pub(crate) async fn expire_tasks(
         )
         .await?;
     }
-    let expired=sqlx::query("UPDATE mgmt_tasks SET state='EXPIRED',error='TIMEOUT' WHERE state IN ('QUEUED','RUNNING') AND expires_at<now() RETURNING id,tenant_id")
-        .fetch_all(&mut **tx).await?;
+    let expired=db::query("UPDATE mgmt_tasks SET state='EXPIRED',error='TIMEOUT' WHERE state IN ('QUEUED','RUNNING') AND expires_at<now() RETURNING id,tenant_id")
+        .fetch_all(&mut *tx).await?;
     for r in expired {
         let tenant: String = r.get("tenant_id");
         let id = r.get::<Uuid, _>("id").to_string();
         db::event(
-            &mut **tx,
+            &mut *tx,
             &tenant,
             "task",
             &id,
@@ -799,7 +802,7 @@ pub(crate) async fn expire_tasks(
             json!({"state":"EXPIRED"}),
         )
         .await?;
-        db::audit(&mut **tx, &tenant, "console", "task.expire", &id, "EXPIRED").await?;
+        db::audit(&mut *tx, &tenant, "console", "task.expire", &id, "EXPIRED").await?;
     }
     Ok(())
 }
@@ -811,6 +814,7 @@ mod system_control_tests;
 #[cfg(test)]
 mod tests {
     use super::*;
+    use sqlx::{PgPool, Row};
     #[test]
     fn handoff_proof_requires_original_wire_identity_and_selected_scope() {
         use prost::Message;
@@ -1068,8 +1072,9 @@ mod tests {
         let key = keydir.path().join("task.key");
         crate::task_crypto::create_key(&key).unwrap();
         let cipher = TaskCipher::load(&key).unwrap();
-        assert_eq!(cipher.prepare_storage(&db).await.unwrap(), 3);
-        let mut tx = db.begin().await.unwrap();
+        assert_eq!(cipher.prepare_storage(&crate::db::DbPool::Postgres(db.clone())).await.unwrap(), 3);
+        let db_pool = crate::db::DbPool::Postgres(db.clone());
+        let mut tx = db_pool.begin().await.unwrap();
         expire_tasks(&mut tx).await.unwrap();
         tx.commit().await.unwrap();
         for (id, expected) in [(write, "UNKNOWN"), (read, "EXPIRED"), (queued, "EXPIRED")] {
@@ -1081,7 +1086,7 @@ mod tests {
             assert_eq!(state, expected);
         }
         assert_eq!(
-            reconciliation_batch(&db, "test", epoch, 1).await.unwrap(),
+            reconciliation_batch(&crate::db::DbPool::Postgres(db.clone()), "test", epoch, 1).await.unwrap(),
             vec![write.to_string()]
         );
         let running = TaskResult {
@@ -1090,7 +1095,7 @@ mod tests {
             error: 0,
             result_json: b"{}".to_vec(),
         };
-        apply_result(&db, &cipher, "test", "test", epoch, running)
+        apply_result(&crate::db::DbPool::Postgres(db.clone()), &cipher, "test", "test", epoch, running)
             .await
             .unwrap();
         let state: String = sqlx::query_scalar("SELECT state FROM mgmt_tasks WHERE id=$1")
@@ -1115,7 +1120,7 @@ mod tests {
             }})).unwrap(),
         };
         assert!(
-            apply_result(&db, &cipher, "test", "test", epoch, completed.clone())
+            apply_result(&crate::db::DbPool::Postgres(db.clone()), &cipher, "test", "test", epoch, completed.clone())
                 .await
                 .is_err()
         );
@@ -1125,21 +1130,21 @@ mod tests {
             .await
             .unwrap();
         assert!(
-            reconciliation_batch(&db, "test", epoch, 1)
+            reconciliation_batch(&crate::db::DbPool::Postgres(db.clone()), "test", epoch, 1)
                 .await
                 .unwrap()
                 .is_empty()
         );
         assert_eq!(
-            reconciliation_batch(&db, "test", fresh, 1).await.unwrap(),
+            reconciliation_batch(&crate::db::DbPool::Postgres(db.clone()), "test", fresh, 1).await.unwrap(),
             vec![write.to_string()]
         );
         assert!(
-            apply_result(&db, &cipher, "test", "other", fresh, completed.clone())
+            apply_result(&crate::db::DbPool::Postgres(db.clone()), &cipher, "test", "other", fresh, completed.clone())
                 .await
                 .is_err()
         );
-        apply_result(&db, &cipher, "test", "test", fresh, completed.clone())
+        apply_result(&crate::db::DbPool::Postgres(db.clone()), &cipher, "test", "test", fresh, completed.clone())
             .await
             .unwrap();
         let state: String = sqlx::query_scalar("SELECT state FROM mgmt_tasks WHERE id=$1")
@@ -1153,7 +1158,7 @@ mod tests {
             error: ErrorCode::Internal as i32,
             ..completed.clone()
         };
-        apply_result(&db, &cipher, "test", "test", fresh, failed)
+        apply_result(&crate::db::DbPool::Postgres(db.clone()), &cipher, "test", "test", fresh, failed)
             .await
             .unwrap();
         let state: String = sqlx::query_scalar("SELECT state FROM mgmt_tasks WHERE id=$1")
@@ -1167,7 +1172,7 @@ mod tests {
             .await
             .unwrap();
         assert!(
-            apply_result(&db, &cipher, "test", "test", fresh, completed)
+            apply_result(&crate::db::DbPool::Postgres(db.clone()), &cipher, "test", "test", fresh, completed)
                 .await
                 .is_err()
         );
@@ -1238,7 +1243,7 @@ mod tests {
             records.push((id, generation, operation, state, expected));
         }
         for _ in 0..2 {
-            let mut tx = db.begin().await.unwrap();
+            let mut tx = crate::db::DbTransaction::Postgres(db.begin().await.unwrap());
             on_connect(&mut tx, "test", 4).await.unwrap();
             tx.commit().await.unwrap();
         }
@@ -1339,7 +1344,7 @@ mod tests {
             data["reconciliation"] = json!({"source":"ordinary.boot.journal.v1","commandId":id,"operation":op,"transactionId":txn,"requestSha256":format!("{:x}",Sha256::digest(command.encode_to_vec())),"journalSha256":"a".repeat(64),"decisionSha256":"b".repeat(64)});
             records.push((id, data));
         }
-        assert_eq!(cipher.prepare_storage(&db).await.unwrap(), 4);
+        assert_eq!(cipher.prepare_storage(&crate::db::DbPool::Postgres(db.clone())).await.unwrap(), 4);
         for (id, data) in records {
             let mut bad = data.clone();
             bad["reconciliation"]["requestSha256"] = json!("c".repeat(64));
@@ -1350,7 +1355,7 @@ mod tests {
                 result_json: serde_json::to_vec(v).unwrap(),
             };
             assert!(
-                apply_result(&db, &cipher, "boot", "test", epoch, receipt(&bad))
+                apply_result(&crate::db::DbPool::Postgres(db.clone()), &cipher, "boot", "test", epoch, receipt(&bad))
                     .await
                     .is_err()
             );
@@ -1363,7 +1368,7 @@ mod tests {
                 "UNKNOWN"
             );
             for _ in 0..2 {
-                apply_result(&db, &cipher, "boot", "test", epoch, receipt(&data))
+                apply_result(&crate::db::DbPool::Postgres(db.clone()), &cipher, "boot", "test", epoch, receipt(&data))
                     .await
                     .unwrap();
             }
@@ -1375,6 +1380,7 @@ mod tests {
             .await
             .unwrap();
             assert_eq!(row.get::<String, _>("state"), "SUCCEEDED");
+            let row = crate::db::DbRow::Postgres(row);
             assert_eq!(cipher.open_row(&row, "result").unwrap(), data);
             assert!(row.get::<Value, _>("result").get("ciphertext").is_some());
         }
@@ -1437,6 +1443,7 @@ mod handoff_tests {
     #[tokio::test]
     #[ignore = "requires an explicit isolated PostgreSQL database"]
     async fn postgres_handoff_late_receipt_is_encrypted_bound_and_never_requeued() {
+        use sqlx::PgPool;
         let url = std::env::var("DATABASE_URL").unwrap();
         let admin = PgPool::connect(&url).await.unwrap();
         let schema = format!("handoff_{}", Uuid::new_v4().simple());
@@ -1475,7 +1482,7 @@ mod handoff_tests {
         let input=cipher.seal(&context,"input",&json!({"ordinaryHandoffAction":{"transactionId":value["id"],"confirmationToken":Uuid::new_v4().to_string()}})).unwrap();
         sqlx::query("INSERT INTO mgmt_tasks(id,gateway_id,tenant_id,actor_id,operation,idempotency_key,state,binding_generation,expires_at,lease_until,dispatch_epoch,input) VALUES($1,'handoff','test',$2,22,$3,'RUNNING',1,now()-interval '30 seconds',now()-interval '20 seconds',$4,$5)").bind(id).bind(actor).bind(id.to_string()).bind(epoch).bind(input).execute(&db).await.unwrap();
         assert_eq!(
-            crate::http::find_task_intent(&db, "test", actor, "handoff", &id.to_string())
+            crate::http::find_task_intent(&crate::db::DbPool::Postgres(db.clone()), "test", actor, "handoff", &id.to_string())
                 .await
                 .unwrap(),
             Some(id)
@@ -1487,13 +1494,14 @@ mod handoff_tests {
             ("test", actor, "handoff", Uuid::new_v4().to_string()),
         ] {
             assert_eq!(
-                crate::http::find_task_intent(&db, tenant, user, gateway, &key)
+                crate::http::find_task_intent(&crate::db::DbPool::Postgres(db.clone()), tenant, user, gateway, &key)
                     .await
                     .unwrap(),
                 None
             );
         }
-        let mut tx = db.begin().await.unwrap();
+        let db_pool = crate::db::DbPool::Postgres(db.clone());
+        let mut tx = db_pool.begin().await.unwrap();
         expire_tasks(&mut tx).await.unwrap();
         on_connect(&mut tx, "handoff", 1).await.unwrap();
         tx.commit().await.unwrap();
@@ -1512,19 +1520,19 @@ mod handoff_tests {
         let mut bad = value.clone();
         bad["id"] = json!(format!("handoff-{}", Uuid::new_v4()));
         assert!(
-            apply_result(&db, &cipher, "handoff", "test", epoch, make(&bad))
+            apply_result(&crate::db::DbPool::Postgres(db.clone()), &cipher, "handoff", "test", epoch, make(&bad))
                 .await
                 .is_err()
         );
         let mut bad = value.clone();
         bad["kuraRecoveryVerified"] = json!(true);
         assert!(
-            apply_result(&db, &cipher, "handoff", "test", epoch, make(&bad))
+            apply_result(&crate::db::DbPool::Postgres(db.clone()), &cipher, "handoff", "test", epoch, make(&bad))
                 .await
                 .is_err()
         );
         for _ in 0..2 {
-            apply_result(&db, &cipher, "handoff", "test", epoch, make(&value))
+            apply_result(&crate::db::DbPool::Postgres(db.clone()), &cipher, "handoff", "test", epoch, make(&value))
                 .await
                 .unwrap();
         }
@@ -1535,6 +1543,7 @@ mod handoff_tests {
         .fetch_one(&db)
         .await
         .unwrap();
+        let row = crate::db::DbRow::Postgres(row);
         assert_eq!(row.get::<String, _>("state"), "SUCCEEDED");
         assert_eq!(cipher.open_row(&row, "result").unwrap(), value);
         assert!(
@@ -1563,6 +1572,7 @@ mod handoff_tests {
         check_handoff_original_receipt(29).await;
     }
     async fn check_handoff_original_receipt(operation: i32) {
+        use sqlx::PgPool;
         let url = std::env::var("DATABASE_URL").unwrap();
         let admin = PgPool::connect(&url).await.unwrap();
         let schema = format!("handoff_{}", Uuid::new_v4().simple());
@@ -1605,7 +1615,7 @@ mod handoff_tests {
         let input=cipher.seal(&context,"input",&json!({"ordinaryHandoffAction":{"transactionId":value["id"],"confirmationToken":token}})).unwrap();
         sqlx::query("INSERT INTO mgmt_tasks(id,gateway_id,tenant_id,actor_id,operation,idempotency_key,state,binding_generation,expires_at,lease_until,dispatch_epoch,input) VALUES($1,'handoff','test',$2,$6,$3,'RUNNING',1,now()-interval '30 seconds',now()-interval '20 seconds',$4,$5)").bind(id).bind(actor).bind(id.to_string()).bind(epoch).bind(input).bind(operation).execute(&db).await.unwrap();
         assert_eq!(
-            crate::http::find_task_intent(&db, "test", actor, "handoff", &id.to_string())
+            crate::http::find_task_intent(&crate::db::DbPool::Postgres(db.clone()), "test", actor, "handoff", &id.to_string())
                 .await
                 .unwrap(),
             Some(id)
@@ -1617,7 +1627,7 @@ mod handoff_tests {
             ("test", actor, "handoff", Uuid::new_v4().to_string()),
         ] {
             assert_eq!(
-                crate::http::find_task_intent(&db, tenant, user, gateway, &key)
+                crate::http::find_task_intent(&crate::db::DbPool::Postgres(db.clone()), tenant, user, gateway, &key)
                     .await
                     .unwrap(),
                 None
@@ -1643,7 +1653,8 @@ mod handoff_tests {
         use prost::Message;
         use sha2::{Digest, Sha256};
         value["reconciliation"] = json!({"source":"ordinary.handoff.journal.v1","commandId":id.to_string(),"operation":operation,"requestSha256":format!("{:x}",Sha256::digest(command.encode_to_vec())),"transactionId":value["id"],"journalSha256":"a".repeat(64),"decisionSha256":"b".repeat(64)});
-        let mut tx = db.begin().await.unwrap();
+        let db_pool = crate::db::DbPool::Postgres(db.clone());
+        let mut tx = db_pool.begin().await.unwrap();
         expire_tasks(&mut tx).await.unwrap();
         on_connect(&mut tx, "handoff", 1).await.unwrap();
         tx.commit().await.unwrap();
@@ -1662,14 +1673,14 @@ mod handoff_tests {
         let mut bad = value.clone();
         bad["id"] = json!(format!("handoff-{}", Uuid::new_v4()));
         assert!(
-            apply_result(&db, &cipher, "handoff", "test", epoch, make(&bad))
+            apply_result(&crate::db::DbPool::Postgres(db.clone()), &cipher, "handoff", "test", epoch, make(&bad))
                 .await
                 .is_err()
         );
         let mut bad = value.clone();
         bad["kuraRecoveryVerified"] = json!(true);
         assert!(
-            apply_result(&db, &cipher, "handoff", "test", epoch, make(&bad))
+            apply_result(&crate::db::DbPool::Postgres(db.clone()), &cipher, "handoff", "test", epoch, make(&bad))
                 .await
                 .is_err()
         );
@@ -1684,7 +1695,7 @@ mod handoff_tests {
             let mut bad = value.clone();
             bad["reconciliation"][field] = json!("wrong");
             assert!(
-                apply_result(&db, &cipher, "handoff", "test", epoch, make(&bad))
+                apply_result(&crate::db::DbPool::Postgres(db.clone()), &cipher, "handoff", "test", epoch, make(&bad))
                     .await
                     .is_err()
             );
@@ -1698,14 +1709,14 @@ mod handoff_tests {
                 let mut bad = value.clone();
                 bad[field] = json!(flag);
                 assert!(
-                    apply_result(&db, &cipher, "handoff", "test", epoch, make(&bad))
+                    apply_result(&crate::db::DbPool::Postgres(db.clone()), &cipher, "handoff", "test", epoch, make(&bad))
                         .await
                         .is_err()
                 );
             }
         }
         for _ in 0..2 {
-            apply_result(&db, &cipher, "handoff", "test", epoch, make(&value))
+            apply_result(&crate::db::DbPool::Postgres(db.clone()), &cipher, "handoff", "test", epoch, make(&value))
                 .await
                 .unwrap();
         }
@@ -1716,6 +1727,7 @@ mod handoff_tests {
         .fetch_one(&db)
         .await
         .unwrap();
+        let row = crate::db::DbRow::Postgres(row);
         assert_eq!(row.get::<String, _>("state"), "SUCCEEDED");
         assert_eq!(cipher.open_row(&row, "result").unwrap(), value);
         assert!(
