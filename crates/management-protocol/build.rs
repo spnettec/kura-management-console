@@ -29,6 +29,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .type_attribute("KuraDeploymentInstallUpload", "#[derive(serde::Serialize, serde::Deserialize)] #[serde(rename_all=\"camelCase\", deny_unknown_fields)]")
         .type_attribute("KuraDeploymentInstallUrl", "#[derive(serde::Serialize, serde::Deserialize)] #[serde(rename_all=\"camelCase\", deny_unknown_fields)]")
         .type_attribute("KuraDeploymentUninstall", "#[derive(serde::Serialize, serde::Deserialize)] #[serde(rename_all=\"camelCase\", deny_unknown_fields)]")
+        .type_attribute("KuraAdminAction", "#[derive(serde::Serialize, serde::Deserialize)] #[serde(rename_all=\"camelCase\", deny_unknown_fields, default)]")
         .compile_with_config(config, &["proto/management/v1/control.proto"], &["proto"])?;
     println!("cargo:rerun-if-changed=proto/management/v1/control.proto");
     Ok(())

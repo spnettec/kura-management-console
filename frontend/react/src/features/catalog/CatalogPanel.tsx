@@ -26,6 +26,10 @@ export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Sessio
     user.role === "admin" &&
     gateway.online &&
     gateway.capabilities.includes("kura.deployment.write.v1");
+  const canAdmin =
+    user.role === "admin" &&
+    gateway.online &&
+    gateway.capabilities.includes("kura.admin.write.v1");
 
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<unknown>();
@@ -44,6 +48,7 @@ export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Sessio
 
   const [installUrl, setInstallUrl] = useState("");
   const [targetPid, setTargetPid] = useState("");
+  const [newInstancePid, setNewInstancePid] = useState("");
   const [snapshotId, setSnapshotId] = useState("");
   const fileRef = useRef<HTMLInputElement | null>(null);
 
@@ -66,6 +71,33 @@ export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Sessio
         user.csrf,
       );
       return await pollTask(accepted.id);
+    } catch (e) {
+      setError(e);
+      return undefined;
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function runAdmin(action: Record<string, unknown>, detail: string): Promise<unknown> {
+    if (!canAdmin || busy) return undefined;
+    setBusy(true);
+    setError(undefined);
+    setNotice(undefined);
+    try {
+      const accepted = await api<{ id: string }>(
+        `/gateways/${encodeURIComponent(gateway.id)}/tasks`,
+        "POST",
+        {
+          operation: "kura.admin.action",
+          idempotencyKey: crypto.randomUUID(),
+          kuraAdminAction: action,
+        },
+        user.csrf,
+      );
+      const outcome = await pollTask(accepted.id);
+      setNotice(t("catalog.success", { detail }));
+      return outcome;
     } catch (e) {
       setError(e);
       return undefined;
@@ -321,6 +353,51 @@ export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Sessio
                       key: "state",
                       render: (v: unknown) => <Tag>{String(v ?? "")}</Tag>,
                     },
+                    ...(canAdmin
+                      ? [
+                          {
+                            title: t("catalog.col.actions"),
+                            key: "actions",
+                            render: (_: unknown, row: Record<string, unknown>) => (
+                              <Space size="small">
+                                <Button
+                                  size="small"
+                                  disabled={busy}
+                                  onClick={() =>
+                                    void runAdmin(
+                                      {
+                                        method: "kura.bundle.start",
+                                        target: String(row.name ?? ""),
+                                        version: String(row.version ?? ""),
+                                      },
+                                      `${String(row.name ?? "")} start`,
+                                    )
+                                  }
+                                >
+                                  {t("catalog.bundle.start")}
+                                </Button>
+                                <Popconfirm
+                                  title={t("catalog.bundle.stopConfirm")}
+                                  onConfirm={() =>
+                                    void runAdmin(
+                                      {
+                                        method: "kura.bundle.stop",
+                                        target: String(row.name ?? ""),
+                                        version: String(row.version ?? ""),
+                                      },
+                                      `${String(row.name ?? "")} stop`,
+                                    )
+                                  }
+                                >
+                                  <Button size="small" danger disabled={busy}>
+                                    {t("catalog.bundle.stop")}
+                                  </Button>
+                                </Popconfirm>
+                              </Space>
+                            ),
+                          },
+                        ]
+                      : []),
                   ]}
                 />
               </Space>
@@ -449,6 +526,49 @@ export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Sessio
                     {t("catalog.factory.defaultBtn")}
                   </Button>
                 </Space.Compact>
+                {canAdmin && (
+                  <Space.Compact style={{ width: "100%" }}>
+                    <Input
+                      value={newInstancePid}
+                      placeholder={t("catalog.factory.createPidPlaceholder")}
+                      onChange={(e) => setNewInstancePid(e.target.value)}
+                    />
+                    <Button
+                      type="primary"
+                      disabled={!targetPid.trim() || !newInstancePid.trim() || busy}
+                      onClick={() =>
+                        void runAdmin(
+                          {
+                            method: "kura.factory.create",
+                            pid: targetPid.trim(),
+                            target: newInstancePid.trim(),
+                            takeSnapshot: true,
+                          },
+                          `${targetPid.trim()} -> ${newInstancePid.trim()}`,
+                        )
+                      }
+                    >
+                      {t("catalog.factory.create")}
+                    </Button>
+                    <Popconfirm
+                      title={t("catalog.factory.deleteConfirm")}
+                      onConfirm={() =>
+                        void runAdmin(
+                          {
+                            method: "kura.factory.delete",
+                            pid: targetPid.trim(),
+                            takeSnapshot: true,
+                          },
+                          targetPid.trim(),
+                        )
+                      }
+                    >
+                      <Button danger disabled={!targetPid.trim() || busy}>
+                        {t("catalog.factory.delete")}
+                      </Button>
+                    </Popconfirm>
+                  </Space.Compact>
+                )}
                 {factoryData !== undefined && (
                   <pre style={{ maxHeight: 320, overflow: "auto", fontSize: 12 }}>
                     {JSON.stringify(factoryData, null, 2)}
@@ -521,6 +641,29 @@ export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Sessio
                         </Tag>
                       ),
                     },
+                    ...(canAdmin
+                      ? [
+                          {
+                            title: t("catalog.col.actions"),
+                            key: "actions",
+                            render: (_: unknown, row: Record<string, unknown>) => (
+                              <Popconfirm
+                                title={t("catalog.tamper.resetConfirm")}
+                                onConfirm={() =>
+                                  void runAdmin(
+                                    { method: "kura.tamper.reset", pid: String(row.pid ?? "") },
+                                    String(row.pid ?? ""),
+                                  )
+                                }
+                              >
+                                <Button size="small" danger disabled={busy}>
+                                  {t("catalog.tamper.reset")}
+                                </Button>
+                              </Popconfirm>
+                            ),
+                          },
+                        ]
+                      : []),
                   ]}
                 />
               </Space>
@@ -593,6 +736,33 @@ export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Sessio
                       { title: t("catalog.col.type"), dataIndex: "type", key: "type" },
                       { title: t("catalog.col.subject"), dataIndex: "subjectDN", key: "subjectDN", ellipsis: true },
                       { title: t("catalog.col.expires"), dataIndex: "expirationDate", key: "expirationDate" },
+                      ...(canAdmin
+                        ? [
+                            {
+                              title: t("catalog.col.actions"),
+                              key: "actions",
+                              render: (_: unknown, row: Record<string, unknown>) => (
+                                <Popconfirm
+                                  title={t("catalog.keystore.deleteConfirm")}
+                                  onConfirm={() =>
+                                    void runAdmin(
+                                      {
+                                        method: "kura.keystore.entry.delete",
+                                        pid: String(row.keystoreServicePid ?? ""),
+                                        target: String(row.alias ?? ""),
+                                      },
+                                      `${String(row.keystoreServicePid ?? "")}:${String(row.alias ?? "")}`,
+                                    )
+                                  }
+                                >
+                                  <Button size="small" danger disabled={busy}>
+                                    {t("catalog.keystore.deleteEntry")}
+                                  </Button>
+                                </Popconfirm>
+                              ),
+                            },
+                          ]
+                        : []),
                     ]}
                   />
                 )}

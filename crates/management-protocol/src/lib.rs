@@ -18,6 +18,18 @@ pub const CONFIGURATION_UPDATE_CAPABILITY: &str = "kura.configuration.update";
 pub const CONFIGURATION_UPDATE_READINESS: &str = "kura.configuration.update.readiness.v1";
 pub const KURA_CATALOG_READ_CAPABILITY: &str = "kura.catalog.read.v1";
 pub const KURA_DEPLOYMENT_WRITE_CAPABILITY: &str = "kura.deployment.write.v1";
+pub const KURA_ADMIN_WRITE_CAPABILITY: &str = "kura.admin.write.v1";
+pub const ADMIN_ACTION_METHODS: &[&str] = &[
+    "kura.factory.create",
+    "kura.factory.delete",
+    "kura.bundle.start",
+    "kura.bundle.stop",
+    "kura.tamper.reset",
+    "kura.keystore.certificate.put",
+    "kura.keystore.keypair.create",
+    "kura.keystore.csr",
+    "kura.keystore.entry.delete",
+];
 pub const CATALOG_READ_METHODS: &[&str] = &[
     "kura.configuration.factoryPids",
     "kura.factory.list",
@@ -202,6 +214,185 @@ impl v1::KuraDeploymentUninstall {
     }
 }
 
+impl v1::KuraAdminAction {
+    pub fn parameters(&self) -> Option<(&'static str, Value)> {
+        let method = ADMIN_ACTION_METHODS
+            .iter()
+            .copied()
+            .find(|candidate| *candidate == self.method)?;
+        let no_extra_crypto = self.algorithm.is_empty()
+            && self.key_size == 0
+            && self.signature_algorithm.is_empty()
+            && self.attributes.is_empty()
+            && self.certificate_pem.is_empty();
+        match method {
+            "kura.factory.create" => {
+                if !valid_pid(&self.pid)
+                    || !valid_pid(&self.target)
+                    || !self.version.is_empty()
+                    || !no_extra_crypto
+                {
+                    return None;
+                }
+                Some((
+                    method,
+                    serde_json::json!({
+                        "factoryPid": self.pid,
+                        "pid": self.target,
+                        "takeSnapshot": self.take_snapshot,
+                    }),
+                ))
+            }
+            "kura.factory.delete" => {
+                if !valid_pid(&self.pid)
+                    || !self.target.is_empty()
+                    || !self.version.is_empty()
+                    || !no_extra_crypto
+                {
+                    return None;
+                }
+                Some((
+                    method,
+                    serde_json::json!({
+                        "pid": self.pid,
+                        "takeSnapshot": self.take_snapshot,
+                    }),
+                ))
+            }
+            "kura.bundle.start" | "kura.bundle.stop" => {
+                if !self.pid.is_empty()
+                    || !valid_pid(&self.target)
+                    || self.target.len() > 256
+                    || self.version.trim().is_empty()
+                    || self.version.len() > 128
+                    || self.version.chars().any(char::is_control)
+                    || !no_extra_crypto
+                {
+                    return None;
+                }
+                Some((
+                    method,
+                    serde_json::json!({
+                        "name": self.target,
+                        "version": self.version,
+                    }),
+                ))
+            }
+            "kura.tamper.reset" => {
+                if !valid_pid(&self.pid)
+                    || !self.target.is_empty()
+                    || !self.version.is_empty()
+                    || !no_extra_crypto
+                {
+                    return None;
+                }
+                Some((method, serde_json::json!({ "pid": self.pid })))
+            }
+            "kura.keystore.certificate.put" => {
+                if !valid_pid(&self.pid)
+                    || !valid_pid(&self.target)
+                    || self.target.len() > 256
+                    || !self.version.is_empty()
+                    || !self.algorithm.is_empty()
+                    || self.key_size != 0
+                    || !self.signature_algorithm.is_empty()
+                    || !self.attributes.is_empty()
+                    || self.certificate_pem.trim().is_empty()
+                    || self.certificate_pem.len() > 16384
+                {
+                    return None;
+                }
+                Some((
+                    method,
+                    serde_json::json!({
+                        "keystoreServicePid": self.pid,
+                        "alias": self.target,
+                        "certificatePem": self.certificate_pem,
+                    }),
+                ))
+            }
+            "kura.keystore.keypair.create" => {
+                if !valid_pid(&self.pid)
+                    || !valid_pid(&self.target)
+                    || self.target.len() > 256
+                    || !self.version.is_empty()
+                    || !matches!(self.algorithm.as_str(), "RSA" | "EC")
+                    || !matches!(self.key_size, 256 | 384 | 521 | 2048 | 3072 | 4096)
+                    || self.signature_algorithm.trim().is_empty()
+                    || self.signature_algorithm.len() > 64
+                    || self.signature_algorithm.chars().any(char::is_control)
+                    || self.attributes.trim().is_empty()
+                    || self.attributes.len() > 1024
+                    || self.attributes.chars().any(char::is_control)
+                    || !self.certificate_pem.is_empty()
+                {
+                    return None;
+                }
+                Some((
+                    method,
+                    serde_json::json!({
+                        "keystoreServicePid": self.pid,
+                        "alias": self.target,
+                        "algorithm": self.algorithm,
+                        "size": self.key_size,
+                        "signatureAlgorithm": self.signature_algorithm,
+                        "attributes": self.attributes,
+                    }),
+                ))
+            }
+            "kura.keystore.csr" => {
+                if !valid_pid(&self.pid)
+                    || !valid_pid(&self.target)
+                    || self.target.len() > 256
+                    || !self.version.is_empty()
+                    || !self.algorithm.is_empty()
+                    || self.key_size != 0
+                    || self.signature_algorithm.trim().is_empty()
+                    || self.signature_algorithm.len() > 64
+                    || self.signature_algorithm.chars().any(char::is_control)
+                    || self.attributes.trim().is_empty()
+                    || self.attributes.len() > 1024
+                    || self.attributes.chars().any(char::is_control)
+                    || !self.certificate_pem.is_empty()
+                {
+                    return None;
+                }
+                Some((
+                    method,
+                    serde_json::json!({
+                        "keystoreServicePid": self.pid,
+                        "alias": self.target,
+                        "attributes": self.attributes,
+                        "signatureAlgorithm": self.signature_algorithm,
+                    }),
+                ))
+            }
+            "kura.keystore.entry.delete" => {
+                if !valid_pid(&self.pid)
+                    || !valid_pid(&self.target)
+                    || self.target.len() > 256
+                    || !self.version.is_empty()
+                    || !no_extra_crypto
+                {
+                    return None;
+                }
+                Some((
+                    method,
+                    serde_json::json!({
+                        "keystoreServicePid": self.pid,
+                        "alias": self.target,
+                    }),
+                ))
+            }
+            _ => None,
+        }
+    }
+
+    pub fn valid(&self) -> bool {
+        self.parameters().is_some()
+    }
+}
+
 impl v1::KuraSnapshotSave {
     pub fn valid(&self) -> bool {
         snapshot_id(&self.expected_latest_id, true)
@@ -356,6 +547,8 @@ impl v1::ReadCommand {
                 .kura_deployment_uninstall
                 .as_ref()
                 .is_none_or(|v| v.valid())
+            && (self.operation == 53) == self.kura_admin_action.is_some()
+            && self.kura_admin_action.as_ref().is_none_or(|v| v.valid())
     }
 }
 

@@ -93,6 +93,7 @@ enum Operation { OPERATION_UNSPECIFIED = 0; AGENT_STATUS = 1; KURA_CONFIGURATION
   KURA_DEPLOYMENT_INSTALL_UPLOAD = 50;
   KURA_DEPLOYMENT_INSTALL_URL = 51;
   KURA_DEPLOYMENT_UNINSTALL = 52;
+  KURA_ADMIN_ACTION = 53;
 }
 message ReadCommand {
   string command_id = 1;
@@ -121,6 +122,20 @@ message ReadCommand {
   KuraDeploymentInstallUpload kura_deployment_install_upload = 21;
   KuraDeploymentInstallUrl kura_deployment_install_url = 22;
   KuraDeploymentUninstall kura_deployment_uninstall = 23;
+  KuraAdminAction kura_admin_action = 24;
+}
+// Bounded administrative Kura write action (R389 batch 2: factory, bundle, tamper, keystore).
+message KuraAdminAction {
+  string method = 1;
+  string pid = 2;
+  string target = 3;
+  string version = 4;
+  string algorithm = 5;
+  uint32 key_size = 6;
+  string signature_algorithm = 7;
+  string attributes = 8;
+  string certificate_pem = 9;
+  bool take_snapshot = 10;
 }
 // Read-only catalog query routed to one of the 12 fixed bridge catalog methods.
 message KuraCatalogRead {

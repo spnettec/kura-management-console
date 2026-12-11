@@ -1722,6 +1722,8 @@ struct CreateTask {
     kura_deployment_install_url: Option<yofc_management_protocol::v1::KuraDeploymentInstallUrl>,
     #[serde(default)]
     kura_deployment_uninstall: Option<yofc_management_protocol::v1::KuraDeploymentUninstall>,
+    #[serde(default)]
+    kura_admin_action: Option<yofc_management_protocol::v1::KuraAdminAction>,
 }
 
 async fn upload_deployment_package(
@@ -1871,6 +1873,7 @@ async fn create_task(
         "kura.deployment.install.upload" => 50,
         "kura.deployment.install.url" => 51,
         "kura.deployment.uninstall" => 52,
+        "kura.admin.action" => 53,
         _ => {
             return Err(ApiError::new(
                 StatusCode::UNPROCESSABLE_ENTITY,
@@ -1878,7 +1881,7 @@ async fn create_task(
             ));
         }
     };
-    if matches!(operation, 5..=7 | 10 | 12..=48 | 50..=52) && p.role != "admin" {
+    if matches!(operation, 5..=7 | 10 | 12..=48 | 50..=53) && p.role != "admin" {
         db::audit(
             &app.pool,
             &p.tenant_id,
@@ -1965,14 +1968,19 @@ async fn create_task(
             .kura_deployment_uninstall
             .as_ref()
             .is_some_and(|v| !v.valid())
+        || (operation == 53) != input.kura_admin_action.is_some()
+        || input
+            .kura_admin_action
+            .as_ref()
+            .is_some_and(|v| !v.valid())
     {
         return Err(ApiError::new(StatusCode::BAD_REQUEST, "INVALID_ARGUMENT"));
     }
-    let mut payload = json!({"importedFirewall":input.imported_firewall.as_ref().map(|request|json!({"request":request})),"firewallChange":input.firewall_change,"firewallAction":input.firewall_action,"nmChange":input.nm_change,"nmAction":input.nm_action,"networkChange":input.network_change,"networkAction":input.network_action,"networkTakeover":input.network_takeover,"kuraConfiguration":input.kura_configuration,"kuraConfigurationUpdate":input.kura_configuration_update,"kuraSnapshotSave":input.kura_snapshot_save,"kuraSnapshotRollback":input.kura_snapshot_rollback,"ordinaryBootAction":input.ordinary_boot_action,"ordinaryHandoffAction":input.ordinary_handoff_action,"systemControlAction":input.system_control_action,"kuraCatalogRead":input.kura_catalog_read,"kuraDeploymentInstallUpload":input.kura_deployment_install_upload,"kuraDeploymentInstallUrl":input.kura_deployment_install_url,"kuraDeploymentUninstall":input.kura_deployment_uninstall});
+    let mut payload = json!({"importedFirewall":input.imported_firewall.as_ref().map(|request|json!({"request":request})),"firewallChange":input.firewall_change,"firewallAction":input.firewall_action,"nmChange":input.nm_change,"nmAction":input.nm_action,"networkChange":input.network_change,"networkAction":input.network_action,"networkTakeover":input.network_takeover,"kuraConfiguration":input.kura_configuration,"kuraConfigurationUpdate":input.kura_configuration_update,"kuraSnapshotSave":input.kura_snapshot_save,"kuraSnapshotRollback":input.kura_snapshot_rollback,"ordinaryBootAction":input.ordinary_boot_action,"ordinaryHandoffAction":input.ordinary_handoff_action,"systemControlAction":input.system_control_action,"kuraCatalogRead":input.kura_catalog_read,"kuraDeploymentInstallUpload":input.kura_deployment_install_upload,"kuraDeploymentInstallUrl":input.kura_deployment_install_url,"kuraDeploymentUninstall":input.kura_deployment_uninstall,"kuraAdminAction":input.kura_admin_action});
     if serde_json::to_vec(&payload)
         .map_err(|_| ApiError::new(StatusCode::BAD_REQUEST, "INVALID_ARGUMENT"))?
         .len()
-        > if matches!(operation,38..=48) {yofc_management_protocol::imported::MAX_PAYLOAD+512} else {16384}
+        > if matches!(operation,38..=48) {yofc_management_protocol::imported::MAX_PAYLOAD+512} else if operation == 53 {20480} else {16384}
     {
         return Err(ApiError::new(
             StatusCode::PAYLOAD_TOO_LARGE,
@@ -2007,11 +2015,13 @@ async fn create_task(
     let previous_payload=previous.as_ref().map(|row|cipher.open_row(row,"input")).transpose()?;
     crate::imported_tasks::materialize(&mut payload,previous_payload.as_ref()).map_err(|_|ApiError::new(StatusCode::CONFLICT,"CONFLICT"))?;
     if !replay {
-        if operation == 12 || matches!(operation, 13..=52) {
+        if operation == 12 || matches!(operation, 13..=53) {
             let capability = if operation == 49 {
                 yofc_management_protocol::KURA_CATALOG_READ_CAPABILITY
             } else if matches!(operation, 50..=52) {
                 yofc_management_protocol::KURA_DEPLOYMENT_WRITE_CAPABILITY
+            } else if operation == 53 {
+                yofc_management_protocol::KURA_ADMIN_WRITE_CAPABILITY
             } else if matches!(operation,38..=48) {
                   if matches!(operation,40..=43|47) {yofc_management_protocol::imported::WRITE_CAPABILITY} else {yofc_management_protocol::imported::CAPABILITY}
               } else if matches!(operation, 30..=33) {
