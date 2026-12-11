@@ -11,7 +11,7 @@
   - `07-screenshots.sh` 退出 0（已截取 `gateways-overview.png`）；
   - `check-run.py` 退出 0（0 行错误类日志命中，四份安装回执、六组件摘要、中心镜像配对、四个独立 CSR/证书/绑定均核对）；
   - 现场四台来宾、`yofc-r408` compose 容器/卷/网络、httpd 及 `root-run1/share` 已清理；R21 Root 前后 diff 为空；宿主可用空间 371 GiB。
-- **发行清单**：已落库 [docs/releases/v2026.12.1-yofc/manifest.json](../../releases/v2026.12.1-yofc/manifest.json) 与 [README.md](../../releases/v2026.12.1-yofc/README.md)；待用户确认后在 7 仓各自 fork 远端创建并推送 `v2026.12.1-yofc` 附注标签。
+- **发行清单与正式打标（2026-12-11 用户确认）**：已于 7 仓各自的 `heyoulin` 远端创建并推送 `v2026.12.1-yofc` 附注标签（5 个有上游仓库的 `origin` 回读为空），并补录 7 个 `tagObject` 至 [docs/releases/v2026.12.1-yofc/manifest.json](../../releases/v2026.12.1-yofc/manifest.json) 与 [README.md](../../releases/v2026.12.1-yofc/README.md)；`v2026.12.0-yofc` 保持不动。
 
 不改签收，完整 **8/12**。
 
