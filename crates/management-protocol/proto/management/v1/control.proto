@@ -94,6 +94,7 @@ enum Operation { OPERATION_UNSPECIFIED = 0; AGENT_STATUS = 1; KURA_CONFIGURATION
   KURA_DEPLOYMENT_INSTALL_URL = 51;
   KURA_DEPLOYMENT_UNINSTALL = 52;
   KURA_ADMIN_ACTION = 53;
+  KURA_PACKAGE_UPGRADE = 54;
 }
 message ReadCommand {
   string command_id = 1;
@@ -123,6 +124,15 @@ message ReadCommand {
   KuraDeploymentInstallUrl kura_deployment_install_url = 22;
   KuraDeploymentUninstall kura_deployment_uninstall = 23;
   KuraAdminAction kura_admin_action = 24;
+  KuraPackageUpgrade kura_package_upgrade = 25;
+}
+// Install or upgrade an allowlisted YOFC Kura .deb package staged on the console
+// and downloaded via DownloadArtifact.
+message KuraPackageUpgrade {
+  string artifact_id = 1;
+  string filename = 2;
+  uint64 size_bytes = 3;
+  string sha256 = 4;
 }
 // Bounded administrative Kura write action (R389 batch 2: factory, bundle, tamper, keystore).
 message KuraAdminAction {

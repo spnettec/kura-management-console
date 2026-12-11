@@ -30,6 +30,10 @@ export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Sessio
     user.role === "admin" &&
     gateway.online &&
     gateway.capabilities.includes("kura.admin.write.v1");
+  const canUpgrade =
+    user.role === "admin" &&
+    gateway.online &&
+    gateway.capabilities.includes("system.package.upgrade.v1");
 
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<unknown>();
@@ -51,6 +55,7 @@ export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Sessio
   const [newInstancePid, setNewInstancePid] = useState("");
   const [snapshotId, setSnapshotId] = useState("");
   const fileRef = useRef<HTMLInputElement | null>(null);
+  const debFileRef = useRef<HTMLInputElement | null>(null);
 
   async function runCatalog(
     method: string,
@@ -195,6 +200,58 @@ export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Sessio
         }),
       );
       if (fileRef.current) fileRef.current.value = "";
+    } catch (e) {
+      setError(e);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function uploadAndUpgradeDeb() {
+    const file = debFileRef.current?.files?.[0];
+    if (!file || !canUpgrade || busy) return;
+    setBusy(true);
+    setError(undefined);
+    setNotice(undefined);
+    try {
+      const uploadRes = await fetch(
+        `/api/v1/gateways/${encodeURIComponent(gateway.id)}/packages/upload`,
+        {
+          method: "POST",
+          credentials: "same-origin",
+          headers: {
+            "X-CSRF-Token": user.csrf,
+            "X-Filename": encodeURIComponent(file.name),
+          },
+          body: file,
+        },
+      );
+      const staged = await uploadRes.json().catch(() => ({}));
+      if (!uploadRes.ok) {
+        throw new ApiError(staged.error ?? "INVALID_ARGUMENT", uploadRes.status);
+      }
+      const accepted = await api<{ id: string }>(
+        `/gateways/${encodeURIComponent(gateway.id)}/tasks`,
+        "POST",
+        {
+          operation: "system.package.upgrade",
+          idempotencyKey: crypto.randomUUID(),
+          kuraPackageUpgrade: {
+            artifactId: staged.artifactId,
+            filename: staged.filename,
+            sizeBytes: staged.sizeBytes,
+            sha256: staged.sha256,
+          },
+        },
+        user.csrf,
+      );
+      const outcome = (await pollTask(accepted.id, 300000)) as Record<string, unknown>;
+      setNotice(
+        t("catalog.success", {
+          detail: `${String(outcome?.package ?? file.name)} ${String(outcome?.version ?? "")}`.trim(),
+        }),
+      );
+      if (debFileRef.current) debFileRef.current.value = "";
     } catch (e) {
       setError(e);
     } finally {
@@ -411,6 +468,14 @@ export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Sessio
                 <Button disabled={!canRead || busy} loading={busy} onClick={() => void loadSystemPackages()}>
                   {t("catalog.refresh")}
                 </Button>
+                {canUpgrade && (
+                  <Space wrap>
+                    <input ref={debFileRef} type="file" accept=".deb" aria-label={t("catalog.upgrade.label")} />
+                    <Button type="primary" disabled={busy} loading={busy} onClick={() => void uploadAndUpgradeDeb()}>
+                      {t("catalog.upgrade.button")}
+                    </Button>
+                  </Space>
+                )}
                 <Table
                   size="small"
                   pagination={{ pageSize: 10 }}

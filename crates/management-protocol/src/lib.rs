@@ -13,12 +13,14 @@ use tokio::io::{AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt};
 pub const PROTOCOL_MAJOR: u32 = 1;
 pub const MAX_FRAME: usize = 1_048_576;
 pub const MAX_DEPLOYMENT_PACKAGE_BYTES: u64 = 64 * 1024 * 1024;
+pub const MAX_SOFTWARE_PACKAGE_BYTES: u64 = 256 * 1024 * 1024;
 pub const ARTIFACT_CHUNK_BYTES: usize = 256 * 1024;
 pub const CONFIGURATION_UPDATE_CAPABILITY: &str = "kura.configuration.update";
 pub const CONFIGURATION_UPDATE_READINESS: &str = "kura.configuration.update.readiness.v1";
 pub const KURA_CATALOG_READ_CAPABILITY: &str = "kura.catalog.read.v1";
 pub const KURA_DEPLOYMENT_WRITE_CAPABILITY: &str = "kura.deployment.write.v1";
 pub const KURA_ADMIN_WRITE_CAPABILITY: &str = "kura.admin.write.v1";
+pub const SYSTEM_PACKAGE_UPGRADE_CAPABILITY: &str = "system.package.upgrade.v1";
 pub const ADMIN_ACTION_METHODS: &[&str] = &[
     "kura.factory.create",
     "kura.factory.delete",
@@ -211,6 +213,22 @@ impl v1::KuraDeploymentUninstall {
                 .name
                 .chars()
                 .any(|c| c.is_control() || c.is_whitespace() || c == '/' || c == '\\')
+    }
+}
+
+impl v1::KuraPackageUpgrade {
+    pub fn valid(&self) -> bool {
+        canonical_uuid(&self.artifact_id)
+            && !self.filename.is_empty()
+            && self.filename.len() <= 255
+            && self.filename.ends_with(".deb")
+            && !self.filename.contains('/')
+            && !self.filename.contains('\\')
+            && !self.filename.contains("..")
+            && !self.filename.chars().any(char::is_control)
+            && self.size_bytes > 0
+            && self.size_bytes <= MAX_SOFTWARE_PACKAGE_BYTES
+            && valid_sha256_hex(&self.sha256)
     }
 }
 
@@ -549,6 +567,11 @@ impl v1::ReadCommand {
                 .is_none_or(|v| v.valid())
             && (self.operation == 53) == self.kura_admin_action.is_some()
             && self.kura_admin_action.as_ref().is_none_or(|v| v.valid())
+            && (self.operation == 54) == self.kura_package_upgrade.is_some()
+            && self
+                .kura_package_upgrade
+                .as_ref()
+                .is_none_or(|v| v.valid())
     }
 }
 

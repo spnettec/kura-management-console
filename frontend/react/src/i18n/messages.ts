@@ -87,9 +87,11 @@ export const messages = {
   "operation.51": ["URL 安装部署包", "Install deployment package from URL"],
   "operation.52": ["卸载部署包", "Uninstall deployment package"],
   "operation.53": ["Kura 管理写操作", "Kura admin write action"],
+  "operation.54": ["下发网关软件包升级", "Gateway software package upgrade"],
   "capability.catalogRead": ["网关目录只读", "Gateway catalog read"],
   "capability.deploymentWrite": ["部署包管理", "Deployment package write"],
   "capability.adminWrite": ["Kura 工厂/包/密钥库管理", "Kura factory/bundle/keystore write"],
+  "capability.packageUpgrade": ["网关软件升级", "Gateway software upgrade"],
   "state.OBSERVING": ["正在记录来源", "Recording source"],
   "state.OBSERVED": ["来源已记录", "Source recorded"],
   "state.REJECTING": ["正在记录拒绝结果", "Recording rejection"],
@@ -956,6 +958,8 @@ export const messages = {
   "catalog.tamper.resetConfirm": ["确认复位防篡改状态？", "Reset tamper status?"],
   "catalog.keystore.deleteEntry": ["删除条目", "Delete entry"],
   "catalog.keystore.deleteConfirm": ["确认删除该密钥库条目？", "Delete this keystore entry?"],
+  "catalog.upgrade.label": ["上传 YOFC Kura .deb 软件包并安装升级", "Upload YOFC Kura .deb package to install/upgrade"],
+  "catalog.upgrade.button": ["上传并升级 (.deb)", "Upload & upgrade (.deb)"],
 } satisfies Record<string, readonly [string, string]>;
 
 export type MessageKey = keyof typeof messages;
