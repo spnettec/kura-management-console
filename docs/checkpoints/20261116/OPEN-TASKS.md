@@ -1,3 +1,22 @@
+## 2026-12-11 R405 R389 第一批（1–11 项）+ 提前的部署包上传/安装/卸载（#15）三制品重出与实机联验全部通过
+
+- **本轮制品（基于各自 `heyoulin-kura` 分支头，发行标签 `v2026.12.0-yofc` 未动）**：
+  - 协议包：`yofc-management-protocol-0.1.0.crate`（SHA-256 `46d914e7…`，`.management-restart-20261201/catalog-deploy-r405/protocol/`）
+  - 桥与 Networking：`networking-r405.deb`（`e25b53ee…`）与 `bridge-r405.jar`（`61d118e`，打入 Agent 包 `/usr/share/kura-management-agent/java/`）
+  - Agent ARM64：`kura-management-agent_0.1.0~r405.ee82a5d-3_arm64.deb`（SHA-256 `9d712893…`）
+  - 中心镜像：`yofc-console-arm64:r405-m0033`（`sha256:cea29e54…`，`08591d0f`）
+- **实机联验抓出并当场修复的 3 个真实问题**：
+  1. `mgmt_tasks_operation_check` 旧约束上限停在 48 → 新增迁移 [0033_catalog_and_deployment_tasks.sql](../../migrations/0033_catalog_and_deployment_tasks.sql) 扩至 52（`08591d0f`）。
+  2. `org.eclipse.kura.management.bridge.jar` 随 Agent 包分发，首次打包复用了旧 `bridge-input.jar` → 改用 `kura-networking` 新编的 `bridge-r405.jar` 重打 Agent 包。
+  3. 网关无 `extendedProperties` 时桥返回了 `result: null`，被 Agent `Option<Value>` 判为缺少结果（`KURA_UNAVAILABLE`）→ 改为返回 `{}`（`kura-networking` `61d118e`，bundle 176 项测试全过）。
+- **实机终验结果（全新 OrbStack Debian 13 ARM64 网关 `yofc-gw-1` + compose 中心，`ALL R405 LIVE CHECKS PASSED`，`rc=0`）**：
+  - 网关在线、`kuraAvailable=True`，宣告 `kura.catalog.read.v1` 与 `kura.deployment.write.v1`。
+  - **1–11 项全部实机通过**：`factoryPids`（22 组件）、`factory.list`（26 工厂）、`factory.definition`（`org.eclipse.kura.asset` 中文）、`configuration.default`（`HttpsKeystore` 中文）、`snapshot.get`（id=0，12 组件）、`inventory.summary`、`bundles`（244）、`deploymentPackages`（初始 0）、`systemPackages`（341）、`kuraProperties`（61 键）、`frameworkProperties`（`YOFC SMART IOT EDGE GATEWAY V6.0.0-SNAPSHOT`）、`extendedProperties`、`tamper.list`（0）、`keystore.list`（2）、`keystore.entries`（3，仅元数据无私钥）。
+  - **#15 部署包上传/安装/卸载实机全链路通过**：构造合规 OSGi `.dp`（`com.yofc.r405.test` `1.0.0`）→ HTTP `POST /api/v1/gateways/yofc-gw-1/deployment-packages/upload`（201）→ op 50 经 mTLS gRPC `DownloadArtifact` + Agent SHA-256 校验 + UDS 分片上传 → 桥调 `DeploymentAgentService` → `kura.inventory.deploymentPackages` 实测查到 `com.yofc.r405.test` 已安装 → op 52 卸载 → 实测查到已移除。
+- **清理**：`yofc-gw-1`、`yofc-r405` compose 容器/卷/网络/httpd 及构建中间目录（`release-source`、独立二进制副本、`root-run1/share`、旧中间镜像）已删；R21 未动。
+
+不改签收，完整 **8/12**。
+
 ## 2026-12-10 R404 R401 候选 Core 四网关终验一次通过；Core 标签第四次移至 `1011f51307` 并同步发行记录；R389 第 10–11 项补齐
 
 - **R401 四网关终验通过**：切换代理节点后 `cdn-images.orbstack.dev` 畅通，停掉旧守护后直接运行 `four-gateway-r401/control/run1.sh`——**12 步一次通过**（`ALL STEPS PASSED`，4/4 台 `online=True` 且 `kuraAvailable=True`，`check-run.py` 0 条错误类日志命中，`rc=0`，四台来宾/compose/卷/httpd 全清，R21 未动）。
