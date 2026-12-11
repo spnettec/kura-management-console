@@ -1,3 +1,20 @@
+## 2026-12-11 R409 管理中心新增内置 SQLite 默认数据库，PostgreSQL 改为可选；双模式单测、回归与实装 E2E 全部通过
+
+- **实现（`kura-management-console` `heyoulin-kura` 分支 `ccd358fe` + `f43e4929`，既有发行标签 `v2026.12.0-yofc` 与 `v2026.12.1-yofc` 未动）**：
+  - 依赖与迁移：`sqlx 0.8` 启用 `sqlite` 特性（静态内嵌 `libsqlite3-sys`）；保留全部 PostgreSQL 迁移 `migrations/0001..0035` 原样不动，新增等价 SQLite 迁移 `migrations_sqlite/0001_management_sqlite.sql`（定宽 UTC RFC3339 毫秒时间戳、规范 UUID 文本、JSON 文本映射 JSONB/`uuid[]`、完整 CHECK/FK/部分唯一索引）；默认库路径 `sqlite://{CONSOLE_STATE_DIR}/console.db`（WAL、`foreign_keys = ON`、`synchronous = FULL`、`busy_timeout = 10s`、`0600` 权限）。
+  - 双后端抽象层（`crates/console/src/db.rs`）与全部 18 个业务模块迁移：`DbPool`/`DbTransaction`（SQLite `BEGIN IMMEDIATE` + 嵌套 savepoint）/`DbRow`/`DbQuery` + 词法感知 `translate_sql_for_sqlite`（`$N`→`?N`、`now()`、`= ANY($N)`→`json_each`、去 `FOR UPDATE/SHARE`、`IS [NOT] DISTINCT FROM`、去 `RETURNING` 表别名限定）；`initial_setup.rs` 默认接受空/`sqlite`/`sqlite://default`/`sqlite:///abs/path` 并在 `GET /api/setup/status` 暴露 `defaultSqliteUrl`，同时继续支持 `postgres://` / `postgresql://`；`database_recovery.rs` 支持 SQLite `VACUUM INTO` 离线备份与原子恢复（与 PG `pg_dump`/`pg_restore` 并存）。
+  - 前端与容器：React `InitialSetup.tsx` 新增双语数据库引擎选择器，默认选中**内置 SQLite（默认）**，切换为**外部 PostgreSQL（可选）**时展开 PG 地址输入；`docker/Dockerfile` 与 `docker/Dockerfile.dockerignore` 打包 `migrations_sqlite/`。
+- **单测与回归**：
+  - `npm run build`（`tsc --noEmit && vite build`）0 错误；
+  - `cargo test --workspace` **158/158 通过**（含 `sqlite_file_backed_full_console_subsystem_workflow` 覆盖 WAL/0600、管理员、密文轮换、网关登记、移交、证书轮换、任务生命周期、CA 策略 `uuid[]` 与 `VACUUM INTO` 离线快照）；
+  - 实时 PostgreSQL 16 回归测试 **4/4 通过**。
+- **双模式实装 E2E（同镜像 `yofc-console-arm64:sqlite-r409`，`sha256:89992e3a…`，修订 `f43e4929`）**：
+  - **默认内置 SQLite 模式（无任何 PostgreSQL 容器）**：`GET /api/setup/status` 返回 `defaultSqliteUrl: "sqlite:///var/lib/kura-management-console/console.db"`；初始化向导传空 `databaseUrl` 一次完成（`SETUP-ROUTES-RETIRED`）；容器内生成 `console.db`（`600` + `-wal`/`-shm`）；OrbStack 网关 `yofc-gw-1` 安装并方案 A 登记后 `online=true`、`kuraAvailable=true`，派发 op 49 `kura.catalog.read`（`kura.inventory.summary`）返回 `SUCCEEDED`（585 项）；重启控制台容器后管理员登录、任务历史（`persistedTaskCount=1`）持久保留且 `yofc-gw-1` 自动重连恢复在线。
+  - **可选 PostgreSQL 模式（`postgres:16-alpine` + `postgres://...`）**：`03-console.sh` 初始化与登录通过，核实未生成 `console.db`；`yofc-gw-1` 安装登记后 `online=true`、`kuraAvailable=true`，op 49 `kura.catalog.read` 返回 `SUCCEEDED`（585 项）。
+- **清理**：双轮测试 `yofc-gw-1`、`yofc-r409-sq`/`yofc-r409-pg` compose 资源、`yofc-r409-pg-db`、httpd 及 `share/` 临时目录全部清净；`yofc-publication-r21-20261201` 未动；宿主可用空间 367 GiB。
+
+不改签收，完整 **8/12**。
+
 ## 2026-12-11 R408 `v2026.12.1-yofc` 候选发行集四网关终验一次通过；候选发行清单已落库（待确认打标）
 
 - **候选发行集（7 仓均干净已推送，`v2026.12.0-yofc` 标签未动）**：
