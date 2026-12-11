@@ -86,7 +86,8 @@
 
 ---
 
-**进度（2026-12-11，R405–R406）**：
+**进度（2026-12-11，R405–R407）**：
 - **第一批 1–11 项 + #15（部署包上传/安装/卸载）**（R405）：已完成全链路代码、三制品构建与实机联验（`ALL R405 LIVE CHECKS PASSED`）。
 - **第二批核心写操作 #14（工厂实例新建/删除）、#16（Bundle 启停含桥保护）、#17（密钥库导入证书/生成密钥对/生成 CSR/删除条目）、#18（防篡改复位）**（R406）：已完成全链路代码（op 53 `kura.admin.action`）、迁移 0034、双语前端与实机联验（`ALL R406 BATCH 2 LIVE CHECKS PASSED`）。
-- 发行标签 `v2026.12.0-yofc` 未动；剩余可选项（12、13、19 容器、20 指纹重载）及“网关软件升级经管理中心下发”待后续按需推进。
+- **网关软件升级经管理中心下发**（R407）：已完成全链路代码（op 54 `system.package.upgrade`、`system.package.upgrade.v1`、迁移 0035、root socket-activated `package_updater.py` 与系统包页签 `.deb` 上传升级）与实机联验（`kura-networking` 实机升级通过，`ALL R407 PACKAGE UPGRADE LIVE CHECKS PASSED`）。
+- 发行标签 `v2026.12.0-yofc` 未动；剩余可选项（12、13、19 容器、20 指纹重载）待后续按需推进。

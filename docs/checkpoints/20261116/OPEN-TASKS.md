@@ -1,3 +1,17 @@
+## 2026-12-11 R407 经管理中心下发网关软件 `.deb` 升级全链路实现与实机联验一次通过
+
+- **设计原则**：不放宽 `yofc-management-agent` 非 root systemd 沙箱（`NoNewPrivileges=yes`、`CapabilityBoundingSet=`、`TemporaryFileSystem=/var/lib:ro`），复用 mTLS gRPC `DownloadArtifact` 流；特权包安装由固定 root socket-activated helper（`kura-management-package-updater.socket` + `@.service` + `package_updater.py`）执行。
+- **实现（`heyoulin-kura` 分支头，发行标签 `v2026.12.0-yofc` 未动）**：
+  - Agent（`kura-management-agent` `817cafc`）：新增 `packaging/package_updater.py`（核对 `SO_PEERCRED` UID 仅限 `root`/`kura-management-agent`、路径严格限定 `/var/lib/kura-management-agent-runtime/staged-<uuid>.deb` 且 `O_NOFOLLOW`、校验 `!<arch>\n` 魔数 / <= 256 MiB / SHA-256 / `dpkg-deb -f` YOFC 包白名单、执行 `dpkg --install --force-confold`、执行后删除暂存文件）、`kura-management-package-updater.socket`（`SocketMode=0660`、`SocketGroup=kura-management-agent`、`MaxConnections=1`）与 `@.service`（`PrivateNetwork=yes`、`RuntimeMaxSec=300`）；`kura-management-agent-v2.service` 增 `Wants=kura-management-package-updater.socket`；存在 `/run/kura-management-package-updater.sock` 时宣告能力 `system.package.upgrade.v1`；实现 op 54 下载暂存并调 helper。
+  - 协议与中心（`kura-management-console` `e8f7b6c3`）：新增 `KURA_PACKAGE_UPGRADE = 54`（`MAX_SOFTWARE_PACKAGE_BYTES = 256 MiB`）、迁移 [0035_package_upgrade_task.sql](../../migrations/0035_package_upgrade_task.sql)（`mgmt_tasks_operation_check` 扩至 54）、`store_deb`/`open_deb`、`POST /api/v1/gateways/{id}/packages/upload`（256 MiB 路由上限、仅 admin、CSRF）、`DownloadArtifact` 放行 op 54（租约 300s、超时 10min），以及 React `CatalogPanel` 系统包页签中的 `.deb` 上传与升级界面。
+- **实机联验（全新 OrbStack Debian 13 ARM64 网关 `yofc-gw-1` + `yofc-console-arm64:r407` `sha256:29ed5730…` + `kura-management-agent_0.1.0~r407.817cafc-1_arm64.deb` `a4282939…`，`ALL R407 PACKAGE UPGRADE LIVE CHECKS PASSED`，`rc=0`）**：
+  - 网关初始装 `networking-r386.deb`（`3.0.0~git20261207212819.3b40be2-386`），在线并宣告 `system.package.upgrade.v1`；
+  - 经 `POST /api/v1/gateways/yofc-gw-1/packages/upload` 上传 `networking-r405.deb`（9,428,440 字节，SHA-256 `e25b53ee…`）→ 派发 op 54 → `SUCCEEDED`（返回包名 `kura-networking`、版本 `3.0.0~git20261211002353.cd75134-405`、`installed: true`）；
+  - 经 `kura.inventory.systemPackages` 实测确认版本已升级为 `3.0.0~git20261211002353.cd75134-405`。
+- **清理**：`yofc-gw-1`、`yofc-r407` compose 容器/卷/网络/httpd 及构建中间目录（`release-source`、独立二进制副本、`root-run1/share`）已清；R21 未动。
+
+不改签收，完整 **8/12**。
+
 ## 2026-12-11 R406 R389 第二批核心写操作（#14 工厂实例、#16 Bundle 启停、#17 密钥库写入、#18 防篡改复位）全链路实现与实机联验全部通过
 
 - **实现（`heyoulin-kura` 分支头，发行标签 `v2026.12.0-yofc` 未动）**：
