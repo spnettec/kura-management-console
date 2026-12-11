@@ -1,3 +1,18 @@
+## 2026-12-11 R406 R389 第二批核心写操作（#14 工厂实例、#16 Bundle 启停、#17 密钥库写入、#18 防篡改复位）全链路实现与实机联验全部通过
+
+- **实现（`heyoulin-kura` 分支头，发行标签 `v2026.12.0-yofc` 未动）**：
+  - 桥（`kura-networking` `2f1454e`）：新增 `AdminCommands.java`（9 个写方法：`kura.factory.create / delete`、`kura.bundle.start / stop` 含 `org.eclipse.osgi` 与 `org.eclipse.kura.management.bridge` 停止保护、`kura.tamper.reset`、`kura.keystore.certificate.put / keypair.create / csr / entry.delete`），bundle 单测 **179/179 通过**。
+  - 协议与中心（`kura-management-console` `f29c37c8`）：新增 `KURA_ADMIN_ACTION = 53`（仅 admin、写操作）、`KURA_ADMIN_WRITE_CAPABILITY = "kura.admin.write.v1"`、迁移 [0034_admin_action_task.sql](../../migrations/0034_admin_action_task.sql)（`mgmt_tasks_operation_check` 扩至 53）与 React `CatalogPanel` 双语管理按钮（工厂新建/删除、Bundle 启停、防篡改复位、密钥库删除条目）。
+  - Agent（`kura-management-agent` `bbcaa69`）：支持 op 53 与 `AGENT_KURA_ADMIN`（默认 1，可设 0 关闭）；首轮联验抓出 `call_deployment`/`call_admin` 传 `write=false` 导致 `FORBIDDEN`/`CONFLICT` 被折叠且超时只有 2 秒，已改为 `write=true`（25s 预算 + 精确错误透传）。
+- **实机联验（全新 OrbStack Debian 13 ARM64 网关 `yofc-gw-1` + `yofc-console-arm64:r406` `sha256:95ee9987…` + `kura-management-agent_0.1.0~r406.bbcaa69-2_arm64.deb` `99ae7483…`，`ALL R406 BATCH 2 LIVE CHECKS PASSED`，`rc=0`）**：
+  - 宣告 `kura.admin.write.v1`；
+  - **#14**：新建 `org.eclipse.kura.wire.Timer -> r406-test-instance` 并查实存在 → 删除并查实移除；
+  - **#16**：停止 `org.eclipse.kura.management.bridge` 被 `FORBIDDEN` 拦截；`org.eclipse.kura.rest.packages.provider` 停止与重启均 `SUCCEEDED`；
+  - **#17**：在 `HttpsKeystore` 生成 RSA-2048 密钥对 `r406-test-key` → 生成 CSR（891 字符有效 PEM）→ 删除条目全部 `SUCCEEDED`。
+- **清理**：`yofc-gw-1`、`yofc-r406` compose 容器/卷/网络/httpd 及构建中间目录（`release-source`、独立二进制副本、`root-run1/share`）已清；R21 未动。
+
+不改签收，完整 **8/12**。
+
 ## 2026-12-11 R405 R389 第一批（1–11 项）+ 提前的部署包上传/安装/卸载（#15）三制品重出与实机联验全部通过
 
 - **本轮制品（基于各自 `heyoulin-kura` 分支头，发行标签 `v2026.12.0-yofc` 未动）**：
