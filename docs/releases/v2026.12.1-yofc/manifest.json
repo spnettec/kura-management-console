@@ -1,0 +1,154 @@
+{
+  "release": "v2026.12.1-yofc",
+  "date": "2026-12-11",
+  "status": "candidate-verified-awaiting-tag",
+  "previousRelease": "v2026.12.0-yofc",
+  "branch": "heyoulin-kura",
+  "tagType": "annotated",
+  "workspace": "/Users/heyoulin/iot-kura-develop/git",
+  "highlights": [
+    "R389 第一批（1–11 项）只读目录与诊断：工厂/组件/默认配置/快照内容、Bundles/部署包/系统包/清单摘要、Kura/框架/扩展属性、防篡改状态、密钥库元数据只读（op 49 kura.catalog.read，能力 kura.catalog.read.v1）",
+    "R389 #15 部署包上传/安装/卸载：经 mTLS gRPC DownloadArtifact 流式传输 + UDS 分片上传到桥（op 50–52，能力 kura.deployment.write.v1）",
+    "R389 第二批核心写操作（#14 工厂实例新建/删除、#16 Bundle 启停含核心/桥保护、#17 密钥库导入证书/生成密钥对/生成 CSR/删除条目、#18 防篡改复位；op 53 kura.admin.action，能力 kura.admin.write.v1）",
+    "经管理中心下发网关软件 .deb 升级（op 54 system.package.upgrade，能力 system.package.upgrade.v1）：复用 DownloadArtifact 流 + 固定 root socket-activated helper（kura-management-package-updater.socket/@.service + package_updater.py），不放宽 Agent 非 root systemd 沙箱"
+  ],
+  "verification": {
+    "fourGateway": {
+      "round": "R408",
+      "scene": ".management-restart-20261201/four-gateway-r408",
+      "root": "root-run1",
+      "entry": "docs/e2e-scripts-20261126/00-run-all.sh",
+      "environment": "OrbStack Debian 13 ARM64 来宾 ×4 + docker compose 中心",
+      "result": "12/12 步 OK，transcript 末尾 ALL STEPS PASSED；4/4 台 online=True 且 kuraAvailable=True；07-screenshots rc=0；check-run rc=0（0 条错误类日志命中）；四份安装回执、六组件摘要、中心镜像配对、四个独立 CSR/证书/绑定均核对；清理后零残留且 R21 未动"
+    },
+    "featureLive": [
+      {
+        "round": "R405",
+        "scope": "R389 第一批 1–11 项全量只读 + #15 部署包上传/安装/卸载全链路",
+        "result": "ALL R405 LIVE CHECKS PASSED (rc=0)"
+      },
+      {
+        "round": "R406",
+        "scope": "R389 第二批核心写操作（#14 工厂实例、#16 Bundle 启停含桥保护、#17 密钥库 RSA-2048/CSR/删除、#18 防篡改复位）",
+        "result": "ALL R406 BATCH 2 LIVE CHECKS PASSED (rc=0)"
+      },
+      {
+        "round": "R407",
+        "scope": "经管理中心下发网关软件 .deb 升级（kura-networking 实机从 r386 升至 r405 并在 systemPackages 回读验证）",
+        "result": "ALL R407 PACKAGE UPGRADE LIVE CHECKS PASSED (rc=0)"
+      }
+    ]
+  },
+  "components": {
+    "core": {
+      "repository": "kura",
+      "remote": "heyoulin",
+      "remoteUrl": "https://github.com/spnettec/kura.git",
+      "branch": "heyoulin-kura",
+      "plannedTag": "v2026.12.1-yofc",
+      "revision": "1011f513076affca99e76d5e56311acc6e722d89",
+      "unchangedSince": "v2026.12.0-yofc",
+      "deb": {
+        "file": "kura_6.0.0+api2~git20261208144228.1011f51-1_arm64.deb",
+        "sha256": "1b0b91b5cc025938cdd388897a015565fea20fd84f016d88642c604643773124",
+        "arch": "arm64",
+        "artifactSource": "/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/recovery-main-core-r400/artifacts/kura_6.0.0+api2~git20261208144228.1011f51-1_arm64.deb"
+      }
+    },
+    "agent": {
+      "repository": "kura-management-agent",
+      "remote": "heyoulin",
+      "remoteUrl": "https://github.com/spnettec/kura-management-agent.git",
+      "branch": "heyoulin-kura",
+      "plannedTag": "v2026.12.1-yofc",
+      "revision": "817cafc30e6aef58f82d54664b0f967b828223e2",
+      "deb": {
+        "file": "kura-management-agent_0.1.0~r407.817cafc-1_arm64.deb",
+        "sha256": "a42829394b72a75a454b3f05f4fd0dfe25602614ddf024e13dbf93a48c5b3b70",
+        "arch": "arm64",
+        "artifactSource": "/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/pkg-upgrade-r407/artifacts/agent-deb/kura-management-agent_0.1.0~r407.817cafc-1_arm64.deb",
+        "bundledBridgeRevision": "2f1454ee8843796eb852b8438dff1f82dd12087f",
+        "builtWith": "R407：复用已核验的工作区离线缓存交叉构建（runtime profile native-nonroot-v1，maximumGlibc 2.34），内含 kura-networking 2f1454e 编译的 org.eclipse.kura.management.bridge.jar 与 kura-management-package-updater socket/service/helper"
+      }
+    },
+    "networking": {
+      "repository": "kura-networking",
+      "remote": "heyoulin",
+      "remoteUrl": "https://github.com/spnettec/kura-networking.git",
+      "branch": "heyoulin-kura",
+      "plannedTag": "v2026.12.1-yofc",
+      "revision": "2f1454ee8843796eb852b8438dff1f82dd12087f",
+      "deb": {
+        "file": "networking-r408.deb",
+        "sha256": "d9103d116e921086514ebd5eb63b7823fdf463e47499524734716abdaf4dcdf1",
+        "arch": "all",
+        "artifactSource": "/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/four-gateway-r408/artifacts/networking-r408.deb",
+        "builtWith": "R408：maven-networking.sh 离线缓存链打包；org.eclipse.kura.management.bridge 单测 179/179 通过（R406）"
+      }
+    },
+    "gwt": {
+      "repository": "kura-management-ui",
+      "remote": "heyoulin",
+      "remoteUrl": "https://github.com/spnettec/kura-management-ui.git",
+      "branch": "heyoulin-kura",
+      "plannedTag": "v2026.12.1-yofc",
+      "revision": "e03c80742607d65e2ee4d8eec08873defb81d1e2",
+      "unchangedSince": "v2026.12.0-yofc",
+      "deb": {
+        "file": "kura-management-ui_3.0.0+api2~git20261203075433.e03c807-1_all.deb",
+        "sha256": "6ee7203d6325328878b66aca4c2f064b127d4467dc7f54e381695062a2b54176",
+        "arch": "all",
+        "artifactSource": "/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/no-dispatch-terminal-r196/artifacts/kura-management-ui_3.0.0+api2~git20261203075433.e03c807-1_all.deb"
+      }
+    },
+    "deployment": {
+      "repository": "kura-deployment",
+      "remote": "heyoulin",
+      "remoteUrl": "https://github.com/spnettec/kura-deployment.git",
+      "branch": "heyoulin-kura",
+      "plannedTag": "v2026.12.1-yofc",
+      "revision": "a893fa5dfcede729a9f3cf5c201dfd17c5eff65a",
+      "unchangedSince": "v2026.12.0-yofc",
+      "deb": {
+        "file": "deployment-successor.deb",
+        "sha256": "38a8dc7f073f29a845ce2647e25804be38d9a19feb6ccaf9c671be44a6171ff9",
+        "arch": "all",
+        "artifactSource": "/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/system-update-verifier-r211/artifacts/deployment-successor.deb"
+      }
+    },
+    "wires": {
+      "repository": "kura-wires",
+      "remote": "heyoulin",
+      "remoteUrl": "https://github.com/spnettec/kura-wires.git",
+      "branch": "heyoulin-kura",
+      "plannedTag": "v2026.12.1-yofc",
+      "revision": "36b6aff1105f608e6114fef1373f8735905fcb80",
+      "unchangedSince": "v2026.12.0-yofc",
+      "deb": {
+        "file": "kura-wires_3.0.0+api2~git20261202191014.36b6aff-1_all.deb",
+        "sha256": "55bf27ddc9e02ab323266b13783078ec10b0ff8d5093f7e8216ee232e8c6b706",
+        "arch": "all",
+        "artifactSource": "/Users/heyoulin/iot-kura-develop/git/.management-restart-20261201/workspace-storage-r154/artifacts/kura-wires_3.0.0+api2~git20261202191014.36b6aff-1_all.deb"
+      }
+    },
+    "console": {
+      "repository": "kura-management-console",
+      "remote": "origin",
+      "remoteUrl": "https://github.com/spnettec/kura-management-console.git",
+      "branch": "heyoulin-kura",
+      "plannedTag": "v2026.12.1-yofc",
+      "revision": "e8f7b6c3ca7189c5827647ffe65d46d96066d2df",
+      "image": {
+        "tag": "yofc-console-arm64:r407",
+        "id": "sha256:29ed5730a42b1a87100df9e4a4688c63d5c1c51ff5ee2a33c67d3b5c87c27a5e",
+        "buildDefinition": "docker/Dockerfile",
+        "revisionLabel": "e8f7b6c3ca7189c5827647ffe65d46d96066d2df",
+        "imageInputsUnchangedThrough": "e024ef30a1957dc17154d480e9fb06d5a19c9cc8"
+      }
+    }
+  },
+  "notes": [
+    "本清单为已通过 R405–R408 全量实机与四网关终验的 v2026.12.1-yofc 候选发行集；v2026.12.0-yofc 发行标签未改动。",
+    "待用户确认后，在 7 个仓库各自的 fork 远端（kura-management-console 为 origin，其余 6 仓为 heyoulin；绝不推送至上游 origin）打附注标签 v2026.12.1-yofc 并补录 tagObject。"
+  ]
+}

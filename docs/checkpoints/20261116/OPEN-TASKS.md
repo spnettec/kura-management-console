@@ -1,3 +1,20 @@
+## 2026-12-11 R408 `v2026.12.1-yofc` 候选发行集四网关终验一次通过；候选发行清单已落库（待确认打标）
+
+- **候选发行集（7 仓均干净已推送，`v2026.12.0-yofc` 标签未动）**：
+  - `kura` `1011f51307`（同 `v2026.12.0-yofc`，`kura_6.0.0+api2~git20261208144228.1011f51-1_arm64.deb`，SHA-256 `1b0b91b5…`）
+  - `kura-management-agent` `817cafc`（`kura-management-agent_0.1.0~r407.817cafc-1_arm64.deb`，SHA-256 `a4282939…`，内含 `2f1454e` 桥 JAR 与 `kura-management-package-updater`）
+  - `kura-networking` `2f1454e`（`networking-r408.deb`，SHA-256 `d9103d11…`）
+  - `kura-management-console` `e8f7b6c3`（镜像 `yofc-console-arm64:r407`，`sha256:29ed5730…`，构建输入至当前头无变化）
+  - `kura-management-ui` `e03c807`、`kura-deployment` `a893fa5`、`kura-wires` `36b6aff`（同 `v2026.12.0-yofc`）
+- **四网关终验结果（`.management-restart-20261201/four-gateway-r408/root-run1`，官方入口 `00-run-all.sh`）**：
+  - **12/12 步一次通过**（`ALL STEPS PASSED`），**4/4 台 `online=True` 且 `kuraAvailable=True`**；
+  - `07-screenshots.sh` 退出 0（已截取 `gateways-overview.png`）；
+  - `check-run.py` 退出 0（0 行错误类日志命中，四份安装回执、六组件摘要、中心镜像配对、四个独立 CSR/证书/绑定均核对）；
+  - 现场四台来宾、`yofc-r408` compose 容器/卷/网络、httpd 及 `root-run1/share` 已清理；R21 Root 前后 diff 为空；宿主可用空间 371 GiB。
+- **发行清单**：已落库 [docs/releases/v2026.12.1-yofc/manifest.json](../../releases/v2026.12.1-yofc/manifest.json) 与 [README.md](../../releases/v2026.12.1-yofc/README.md)；待用户确认后在 7 仓各自 fork 远端创建并推送 `v2026.12.1-yofc` 附注标签。
+
+不改签收，完整 **8/12**。
+
 ## 2026-12-11 R407 经管理中心下发网关软件 `.deb` 升级全链路实现与实机联验一次通过
 
 - **设计原则**：不放宽 `yofc-management-agent` 非 root systemd 沙箱（`NoNewPrivileges=yes`、`CapabilityBoundingSet=`、`TemporaryFileSystem=/var/lib:ro`），复用 mTLS gRPC `DownloadArtifact` 流；特权包安装由固定 root socket-activated helper（`kura-management-package-updater.socket` + `@.service` + `package_updater.py`）执行。
