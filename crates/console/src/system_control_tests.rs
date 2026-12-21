@@ -295,6 +295,8 @@ async fn postgres_system_unleased_queue_expires_on_connection_change_but_issued_
 #[ignore = "requires an explicit isolated PostgreSQL database"]
 async fn postgres_system_expired_original_receipt_is_encrypted_bound_and_audited_once() {
     let (admin, db, _, cipher, actor) = isolated_database().await;
+    let db_pool = crate::db::DbPool::Postgres(db.clone());
+    assert_eq!(cipher.prepare_storage(&db_pool).await.unwrap(), 0);
     let epoch = Uuid::new_v4();
     sqlx::query("INSERT INTO mgmt_gateways(id,tenant_id,name,certificate_sha256,connection_epoch,binding_generation) VALUES('system','system-test','system','unused',$1,1)").bind(epoch).execute(&db).await.unwrap();
     for (op, application) in [(25, false), (27, true)] {

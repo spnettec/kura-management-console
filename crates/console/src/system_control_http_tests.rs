@@ -39,9 +39,10 @@ async fn postgres_system_http_authority_caps_and_original_intent_are_enforced() 
         tls_key: String::new(),
         client_ca: String::new(),
         web_dir: String::new(),
-        state_dir: String::new(),
+        state_dir: directory.to_str().unwrap().to_owned(),
     };
     let db_pool = crate::db::DbPool::Postgres(pool.clone());
+    assert_eq!(cipher.prepare_storage(&db_pool).await.unwrap(), 0);
     let app = App::new(db_pool.clone(), config, cipher.clone(), key.clone()).unwrap();
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
     let base = format!("http://{}", listener.local_addr().unwrap());

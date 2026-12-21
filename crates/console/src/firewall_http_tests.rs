@@ -44,7 +44,7 @@ async fn postgres_firewall_http_encryption_authority_unknown_and_connection_epoc
         tls_key: String::new(),
         client_ca: String::new(),
         web_dir: String::new(),
-        state_dir: String::new(),
+        state_dir: directory.to_str().unwrap().to_owned(),
     };
     let app = App::new(db_pool.clone(), config, cipher.clone(), key).unwrap();
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();

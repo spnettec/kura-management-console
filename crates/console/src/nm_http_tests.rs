@@ -45,7 +45,7 @@ async fn postgres_nm_http_admission_contract_mirrors_the_firewall_family() {
         tls_key: String::new(),
         client_ca: String::new(),
         web_dir: String::new(),
-        state_dir: String::new(),
+        state_dir: directory.to_str().unwrap().to_owned(),
     };
     let app = App::new(db_pool.clone(), config, cipher.clone(), key).unwrap();
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();

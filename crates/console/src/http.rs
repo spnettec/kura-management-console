@@ -2508,9 +2508,12 @@ mod password_setup_tests {
             tls_key: String::new(),
             client_ca: String::new(),
             web_dir: String::new(),
-            state_dir: String::new(),
+            state_dir: directory.path().to_str().unwrap().to_owned(),
         };
-        let app = App::new(crate::db::DbPool::Postgres(pool.clone()), config, TaskCipher::load(&key).unwrap(), key).unwrap();
+        let db_pool = crate::db::DbPool::Postgres(pool.clone());
+        let cipher = TaskCipher::load(&key).unwrap();
+        assert_eq!(cipher.prepare_storage(&db_pool).await.unwrap(), 0);
+        let app = App::new(db_pool, config, cipher, key).unwrap();
         let mut sessions = Vec::new();
         for _ in 0..2 {
             let token = auth::random_token();
@@ -2650,9 +2653,12 @@ mod gateway_registration_tests {
             tls_key: String::new(),
             client_ca: String::new(),
             web_dir: String::new(),
-            state_dir: String::new(),
+            state_dir: directory.path().to_str().unwrap().to_owned(),
         };
-        let app = App::new(crate::db::DbPool::Postgres(pool.clone()), config, TaskCipher::load(&key).unwrap(), key).unwrap();
+        let db_pool = crate::db::DbPool::Postgres(pool.clone());
+        let cipher = TaskCipher::load(&key).unwrap();
+        assert_eq!(cipher.prepare_storage(&db_pool).await.unwrap(), 0);
+        let app = App::new(db_pool, config, cipher, key).unwrap();
         let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
         let base = format!("http://{}", listener.local_addr().unwrap());
         let server = tokio::spawn(async move {

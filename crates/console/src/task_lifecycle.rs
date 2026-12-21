@@ -1471,6 +1471,8 @@ mod handoff_tests {
         let key = keydir.join("key");
         crate::task_crypto::create_key(&key).unwrap();
         let cipher = TaskCipher::load(&key).unwrap();
+        let db_pool = crate::db::DbPool::Postgres(db.clone());
+        assert_eq!(cipher.prepare_storage(&db_pool).await.unwrap(), 0);
         let id = Uuid::new_v4();
         let value = completed();
         let context = TaskContext {
@@ -1600,6 +1602,8 @@ mod handoff_tests {
         let key = keydir.join("key");
         crate::task_crypto::create_key(&key).unwrap();
         let cipher = TaskCipher::load(&key).unwrap();
+        let db_pool = crate::db::DbPool::Postgres(db.clone());
+        assert_eq!(cipher.prepare_storage(&db_pool).await.unwrap(), 0);
         let id = Uuid::new_v4();
         let mut value = completed();
         if operation == 29 {
