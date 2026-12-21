@@ -10,7 +10,7 @@ const storage="yofc.imported:imported-user:imported-gateway:1";
 const candidate={schemaVersion:4,ipv4:{inputPolicy:"accept",forwardPolicy:"drop",outputPolicy:"accept",allowIcmp:false},
   ipv6:{inputPolicy:"accept",forwardPolicy:"drop",outputPolicy:"accept",allowIcmp:false},input:[],portForward:[],nat:[]};
 const codes:Record<string,number>={view:38,review:39,prepare:40,apply:41,confirm:42,rollback:43,cancel:44,outcome:45,sourceReview:46,sourceObserve:47,sourceOutcome:48};
-type Options={readonly?:boolean;lostApply?:boolean;phase?:string;expired?:boolean;saved?:boolean;missingIntent?:boolean;wrongOriginal?:boolean;lostQueryOnce?:boolean};
+type Options={readonly?:boolean;lostApply?:boolean;dropApplyResponse?:boolean;phase?:string;expired?:boolean;saved?:boolean;missingIntent?:boolean;wrongOriginal?:boolean;lostQueryOnce?:boolean};
 async function fixture(page:Page,options:Options={}) {
   const writes:any[]=[],tasks:Record<string,any>={},intents:Record<string,string>={};
   let phase=options.phase,proposalId=operationId,preparation=preparedId;
@@ -28,7 +28,7 @@ async function fixture(page:Page,options:Options={}) {
       negativeAcknowledged:value.state==="REJECTED",confirmedDecision:value.state==="COMMITTED"}:null});
   const task=(id:string,operation:number,result:any,state="SUCCEEDED")=>({id,gatewayId:"imported-gateway",operation,state,error:state==="UNKNOWN"?"OUTCOME_UNKNOWN":null,result,createdAt:new Date().toISOString()});
   if(options.saved)await page.addInitScript(({storage,preparedId})=>sessionStorage.setItem(`${storage}:prepare`,preparedId),{storage,preparedId});
-  if(options.missingIntent)await page.addInitScript(({storage,key})=>sessionStorage.setItem(`${storage}:write`,JSON.stringify({kind:"prepare",key})),{storage,key:randomUUID()});
+  if(options.missingIntent)await page.addInitScript(({storage,key,kind})=>sessionStorage.setItem(`${storage}:write`,JSON.stringify({kind,key})),{storage,key:randomUUID(),kind:options.saved?"apply":"prepare"});
   tasks[preparedId]=task(preparedId,40,wrap(40,receipt(),preparedId));
   await page.route("**/api/v1/session",r=>r.fulfill({json:{id:"imported-user",username:"fixture",tenantId:"test",role:"admin",csrf:"imported-fixture"}}));
   await page.route("**/api/v1/gateways?*",r=>r.fulfill({json:{items:[{id:"imported-gateway",name:"Imported fixture",online:true,enabled:true,kuraAvailable:false,revision:0,bindingGeneration:1,
@@ -65,11 +65,12 @@ async function fixture(page:Page,options:Options={}) {
     if(kind==="sourceObserve"){proposalId=request.observation.operationId;phase="OBSERVED";target=id;value={...receipt(),kind:"SOURCE_OBSERVATION",kernelEffect:false};}
     const lostQuery=kind==="outcome"&&options.lostQueryOnce; if(lostQuery)options.lostQueryOnce=false;
     tasks[id]=task(id,operation,wrap(operation,value,target),kind==="apply"&&options.lostApply||lostQuery?"UNKNOWN":"SUCCEEDED");
+    if(kind==="apply"&&options.dropApplyResponse)return r.abort("failed");
     return r.fulfill({status:202,json:{id}});
   });
   await page.goto("/gateways");await openGatewayTool(page, page.getByRole("link",{name:"Imported fixture imported-gateway",exact:true}), "imported");
   const panel=page.getByRole("region",{name:/^(已接管防火墙|Imported firewall)$/});
-  return {writes,panel,read:()=>panel.getByRole("button",{name:/^(读取确认值|Read confirmed values)/}).click(),
+  return {writes,panel,intents,read:()=>panel.getByRole("button",{name:/^(读取确认值|Read confirmed values)/}).click(),
     query:()=>panel.getByRole("button",{name:/^(查询原操作结果|Query original operation)$/}).click()};
 }
 async function prepare(page:Page,f:Awaited<ReturnType<typeof fixture>>) {
@@ -97,11 +98,41 @@ for(const language of ["zh-CN","en-US"] as const)test(`form review through expli
 test("UNKNOWN apply is queried by its original task and is never dispatched again",async({page})=>{
   const f=await fixture(page,{lostApply:true});await prepare(page,f);
   await f.panel.getByRole("button",{name:"临时应用原提案",exact:true}).click();
+  await expect(f.panel).toContainText("执行结果尚不确定");
   await expect(f.panel).toContainText("原任务尚未核定");await expect(f.panel.getByRole("timer")).toHaveCount(0);
   await page.reload();
   await f.query();await expect(f.panel.getByRole("timer")).toBeVisible();
   expect(f.writes.filter(v=>v.importedFirewall.kind==="apply")).toHaveLength(1);
-  expect(f.writes.at(-1).importedFirewall.kind).toBe("outcome");
+  const apply=f.writes.find(v=>v.importedFirewall.kind==="apply");
+  expect(f.writes.at(-1).importedFirewall).toEqual({kind:"outcome",originalTaskId:f.intents[apply.idempotencyKey]});
+});
+test("lost apply response resolves the admitted task by key before looking up its outcome",async({page})=>{
+  const f=await fixture(page,{lostApply:true,dropApplyResponse:true});
+  await prepare(page,f);
+  const lost=page.waitForEvent("requestfailed",request=>request.method()==="POST"&&request.url().endsWith("/tasks"));
+  await f.panel.getByRole("button",{name:"临时应用原提案",exact:true}).click();
+  await lost;
+  const apply=f.writes.find(v=>v.importedFirewall.kind==="apply");
+  const original=f.intents[apply.idempotencyKey];
+  expect(original).toBeTruthy();
+  await page.reload();
+  await expect(f.panel).toContainText("原任务尚未核定");
+  await f.query();
+  await expect.poll(()=>f.writes.at(-1)?.importedFirewall).toEqual({kind:"outcome",originalTaskId:original});
+  await expect(f.panel.getByRole("timer")).toBeVisible();
+  expect(f.writes.map(v=>v.importedFirewall.kind)).toEqual(["view","review","prepare","apply","outcome"]);
+  expect(await page.evaluate(storage=>sessionStorage.getItem(`${storage}:write`),storage)).toBeNull();
+});
+test("missing apply intent never falls back to an older preparation",async({page})=>{
+  const f=await fixture(page,{saved:true,phase:"WAIT_CONFIRM",missingIntent:true});
+  const pending=await page.evaluate(storage=>sessionStorage.getItem(`${storage}:write`),storage);
+  expect(pending).toBeTruthy();
+  await f.query();
+  await expect(f.panel.getByRole("button",{name:"查询原操作结果",exact:true})).toBeEnabled();
+  expect(f.writes).toEqual([]);
+  expect(await page.evaluate(storage=>sessionStorage.getItem(`${storage}:write`),storage)).toBe(pending);
+  await expect(f.panel.getByRole("timer")).toHaveCount(0);
+  await expect(f.panel.getByRole("button",{name:"确认保留规则",exact:true})).toBeDisabled();
 });
 test("lost admission and NOT_FOUND preserve correlation without replacement",async({page})=>{
   const f=await fixture(page,{missingIntent:true});await f.read();await f.read();await f.query();
