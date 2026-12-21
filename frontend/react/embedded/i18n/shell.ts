@@ -1,0 +1,25 @@
+// SPDX-License-Identifier: EPL-2.0
+// Simplified Chinese, English
+export const shellText = {
+  backToOverview: ["返回概览", "Back to overview"],
+  cannotOpen: ["当前无法打开此功能", "Feature unavailable"],
+  checkInstalledModulesServiceReadinessAndYourPermissions: ["请检查已安装模块、服务状态和账号权限。", "Check installed modules, service readiness and your permissions."],
+  closeMenu: ["关闭菜单", "Close menu"],
+  dataConnectivity: ["数据与连接", "Data & connectivity"],
+  deployment: ["部署包", "Deployment"],
+  featureUnavailable: ["功能不可用", "Feature unavailable"],
+  gatewayConsole: ["网关控制台", "Gateway Console"],
+  gatewayFeatures: ["网关功能", "Gateway features"],
+  gatewayKeys: ["网关加密密钥", "Gateway keys"],
+  identityOrPermissionsChangedSignInAgain: ["登录身份或权限有变化，请重新登录。", "Identity or permissions changed. Sign in again."],
+  leaveAndDiscardUnsavedChanges: ["离开会丢弃未保存的修改。确定继续？", "Leave and discard unsaved changes?"],
+  legacyConsole: ["原控制台", "Legacy console"],
+  localManagementUnavailableCheckServicesAndPermissions: ["本机管理服务不可用。请检查共享模块及权限。", "Local management unavailable. Check services and permissions."],
+  refreshAvailableFeatures: ["刷新功能列表", "Refresh available features"],
+  refreshFeatures: ["刷新功能列表", "Refresh features"],
+  security: ["安全", "Security"],
+  sessionExpiredSignInAgain: ["会话已失效，请重新登录。", "Session expired. Sign in again."],
+  signOut: ["退出", "Sign out"],
+  signOutNotConfirmedCloseYourBrowserTo: ["无法确认网关已注销。请关闭浏览器以保护会话。", "Sign-out not confirmed. Close your browser to protect the session."],
+  toggleNavigation: ["切换导航", "Toggle navigation"],
+} as const;

@@ -1,0 +1,26 @@
+// SPDX-License-Identifier: EPL-2.0
+// Simplified Chinese, English
+export const scriptsText = {
+  camelLoadsRouteDefinitionsInATemporaryContext: ["Camel 会在临时上下文加载路由定义。请仅校验可信来源的内容。", "Camel loads route definitions in a temporary context. Only check trusted input."],
+  checkSyntaxWithTheGatewaysLanguageServicesValidation: ["使用网关已安装的语言服务检查语法，校验结果不会写入配置。", "Check syntax with the gateway’s language services. Validation does not change configuration."],
+  checkedWithWarnings: ["校验完成，有警告", "Checked with warnings"],
+  checking: ["校验中…", "Checking…"],
+  clearTheCurrentScript: ["清空当前脚本？", "Clear the current script?"],
+  columnNumber: [" · 第 {count} 列", " · Col {count}"],
+  invalidValidationResponse: ["校验响应无效", "Invalid validation response"],
+  issues: [" 条", " issues"],
+  language: ["语言", "Language"],
+  line: ["行", "line"],
+  lineNumber: ["第 {count} 行", "Line {count}"],
+  pasteCodeHere: ["在这里输入或粘贴脚本", "Paste code here"],
+  scriptExceedsTheValidationLimit: ["脚本超出校验大小限制。", "Script exceeds the validation limit."],
+  scriptSource: ["脚本内容", "Script source"],
+  showingTheFirst: ["仅显示前 ", "Showing the first "],
+  syntaxCheckPassed: ["语法校验通过", "Syntax check passed"],
+  syntaxErrors: ["语法错误", "Syntax errors"],
+  theEngineCouldNotValidateThisScript: ["当前引擎无法校验此脚本", "The engine could not validate this script"],
+  thisValidatorIsNotInstalledOnTheGateway: ["网关未注册对应的校验服务。", "This validator is not installed on the gateway."],
+  validate: ["快捷校验", "Validate"],
+  validateScript: ["校验脚本", "Validate script"],
+  warning: ["警告 · ", "Warning · "],
+} as const;

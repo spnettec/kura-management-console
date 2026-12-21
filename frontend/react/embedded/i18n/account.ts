@@ -1,0 +1,28 @@
+// SPDX-License-Identifier: EPL-2.0
+// Simplified Chinese, English
+export const accountText = {
+  backToSignIn: ["返回登录", "Back to sign in"],
+  changePassword: ["更改密码", "Change password"],
+  changeYourPasswordToContinue: ["此账号需要先更改密码才能继续。", "Change your password to continue."],
+  chooseADifferentPassword: ["新密码不能与原密码相同。", "Choose a different password."],
+  clientCertificateSignIn: ["前往证书登录端口", "Client certificate sign-in"],
+  confirmPassword: ["确认新密码", "Confirm password"],
+  currentPassword: ["当前密码", "Current password"],
+  currentSession: ["当前会话", "Current session"],
+  gateway: ["网关地址", "Gateway"],
+  localGateway: ["本机网关", "Local gateway"],
+  newPassword: ["新密码", "New password"],
+  password: ["密码", "Password"],
+  passwordChanged: ["密码已更新。", "Password changed."],
+  permissions: ["账号权限", "Permissions"],
+  setANewPassword: ["请设置新密码", "Set a new password"],
+  signIn: ["登录控制台", "Sign in"],
+  signInAction: ["登录", "Sign in"],
+  signInFailedCheckYourCredentialsOrClient: ["登录失败，请检查账号和密码或客户端证书。", "Sign-in failed. Check your credentials or client certificate."],
+  signInWithAClientCertificate: ["使用客户端证书登录", "Sign in with a client certificate"],
+  signingIn: ["登录中…", "Signing in…"],
+  theGatewayHasNoEnabledSignInMethod: ["网关未启用密码或证书登录。", "The gateway has no enabled sign-in method."],
+  theNewPasswordDidNotMeetTheGateway: ["新密码不符合网关策略。请重新登录后修改。", "The new password did not meet the gateway policy. Sign in again."],
+  thePasswordsDoNotMatch: ["两次输入的新密码不一致。", "The passwords do not match."],
+  useThisGatewaysKuraAccount: ["使用此网关的 Kura 账号登录", "Use this gateway’s Kura account"],
+} as const;
