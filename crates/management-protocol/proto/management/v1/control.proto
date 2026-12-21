@@ -10,6 +10,44 @@ service Control {
   // mTLS gateway identity only. Streams a staged artifact authorized by an active RUNNING task.
   rpc DownloadArtifact(ArtifactDownloadRequest) returns (stream ArtifactChunk);
 }
+// Optional read-only Agent companion on the existing mTLS listener.
+// One active Control session is required. No path, command or journal filter
+// is supplied by the caller. Replies are ephemeral, never task receipts.
+service GatewayLogs {
+  rpc Watch(stream LogReply) returns (stream LogQuery);
+}
+// Advisory observation for Agent-first installations. Only Control heartbeats
+// can assert a registered Kura bridge. This RPC never grants access.
+service BridgeMonitor {
+  rpc Report(BridgeObservation) returns (BridgeAck);
+}
+message BridgeObservation {
+  string gateway_id = 1;
+  uint64 binding_generation = 2;
+  bool installed = 3;
+  bool authorized = 4;
+}
+message BridgeAck {}
+enum LogSource {
+  LOG_SOURCE_UNSPECIFIED = 0;
+  AGENT_JOURNAL = 1;
+  KURA_JOURNAL = 2;
+  KURA_APPLICATION = 3;
+}
+// Empty cursor requests the newest page. A nonempty cursor points strictly
+// before the oldest record returned by this source on the prior page.
+message LogQuery { string id = 1; LogSource source = 2; string cursor = 3; }
+message LogReply {
+  string id = 1;
+  repeated string lines = 2;
+  bool truncated = 3;
+  bool unavailable = 4;
+  // First frame only. Both fields must match the authenticated control binding.
+  string gateway_id = 5;
+  uint64 binding_generation = 6;
+  string next_cursor = 7;
+  bool cursor_expired = 8;
+}
 message ArtifactDownloadRequest {
   string command_id = 1;
   string artifact_id = 2;
@@ -20,7 +58,7 @@ message ArtifactChunk {
   bool eof = 3;
 }
 message AgentFrame {
-  oneof payload { Hello hello = 1; Heartbeat heartbeat = 2; TaskResult result = 3; }
+  oneof payload { Hello hello = 1; Heartbeat heartbeat = 2; TaskResult result = 3; AgentUpgradeReport agent_upgrade_report = 4; }
 }
 message Hello {
   uint32 protocol_major = 1;
@@ -37,9 +75,47 @@ message Heartbeat {
   uint64 uptime_seconds = 3;
   // Used only when the authenticated Hello negotiated configuration readiness.
   optional bool configuration_update_ready = 4;
+  // Host observation is independent of the optional Kura bridge. Missing = no fresh sample.
+  HostHealth health = 5;
+}
+message HostHealth {
+  optional uint32 cpu_basis_points = 1; // 10000 = 100%, absent until two CPU samples.
+  MemoryUsage memory = 2;
+  JvmUsage jvm = 3;
+}
+message MemoryUsage {
+  uint64 total_bytes = 1;
+  uint64 available_bytes = 2;
+}
+message JvmUsage {
+  uint32 processes = 1;
+  uint64 rss_bytes = 2;
+  uint32 os_threads = 3;
+  HotspotUsage hotspot = 4;
+}
+// Aggregated only over VMs with readable HotSpot counters. No command lines or paths.
+message HotspotUsage {
+  uint32 observed = 1;
+  uint64 heap_used_bytes = 2;
+  uint64 heap_committed_bytes = 3;
+  uint32 live_threads = 4;
+  uint64 gc_collections = 5;
 }
 message ConsoleFrame {
-  oneof payload { Welcome welcome = 1; ReadCommand command = 2; TaskQuery task_query = 3; }
+  oneof payload { Welcome welcome = 1; ReadCommand command = 2; TaskQuery task_query = 3; AgentUpgrade agent_upgrade = 4; }
+}
+// Only the currently enrolled release server may supply the signed Agent deb.
+// No command, URL, signing key or shell arguments are accepted over Control.
+message AgentUpgrade {
+  string id = 1;
+  string expected_version = 2;
+  string target_version = 3;
+  string sha256 = 4;
+}
+message AgentUpgradeReport {
+  string id = 1;
+  string state = 2;
+  string error = 3;
 }
 // Read receipts only. Never authorizes starting or replaying an action.
 // Requires the agent capability task.reconcile.v1; at most 16 UUIDs per frame.
@@ -133,6 +209,10 @@ message KuraPackageUpgrade {
   string filename = 2;
   uint64 size_bytes = 3;
   string sha256 = 4;
+  // Nonempty actions require system.package.manage.v1 and a live connection epoch.
+  string action = 5;
+  string package_name = 6;
+  string expected_version = 7;
 }
 // Bounded administrative Kura write action (R389 batch 2: factory, bundle, tamper, keystore).
 message KuraAdminAction {

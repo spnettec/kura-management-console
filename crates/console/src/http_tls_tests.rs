@@ -513,6 +513,7 @@ async fn configuration_update_readiness_tracks_the_authenticated_stream() {
                 kura_available: available,
                 uptime_seconds: sequence,
                 configuration_update_ready: ready,
+                health: None,
             })),
         })
         .await

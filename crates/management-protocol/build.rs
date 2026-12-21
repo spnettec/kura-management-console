@@ -5,6 +5,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     // Connect is the protocol RPC name; omit Tonic's same-named endpoint constructor.
     tonic_prost_build::configure()
         .build_transport(false)
+        .type_attribute("HostHealth", "#[derive(serde::Serialize, serde::Deserialize)] #[serde(rename_all=\"camelCase\")]")
+        .type_attribute("MemoryUsage", "#[derive(serde::Serialize, serde::Deserialize)] #[serde(rename_all=\"camelCase\")]")
+        .type_attribute("JvmUsage", "#[derive(serde::Serialize, serde::Deserialize)] #[serde(rename_all=\"camelCase\")]")
+        .type_attribute("HotspotUsage", "#[derive(serde::Serialize, serde::Deserialize)] #[serde(rename_all=\"camelCase\")]")
         .type_attribute("WiredConfig", "#[derive(serde::Serialize, serde::Deserialize)] #[serde(rename_all=\"camelCase\", deny_unknown_fields)]")
         .type_attribute("StaticRoute", "#[derive(serde::Serialize, serde::Deserialize)] #[serde(rename_all=\"camelCase\", deny_unknown_fields)]")
         .type_attribute("NetworkChange", "#[derive(serde::Serialize, serde::Deserialize)] #[serde(rename_all=\"camelCase\", deny_unknown_fields)]")
@@ -30,7 +34,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .type_attribute("KuraDeploymentInstallUrl", "#[derive(serde::Serialize, serde::Deserialize)] #[serde(rename_all=\"camelCase\", deny_unknown_fields)]")
         .type_attribute("KuraDeploymentUninstall", "#[derive(serde::Serialize, serde::Deserialize)] #[serde(rename_all=\"camelCase\", deny_unknown_fields)]")
         .type_attribute("KuraAdminAction", "#[derive(serde::Serialize, serde::Deserialize)] #[serde(rename_all=\"camelCase\", deny_unknown_fields, default)]")
-        .type_attribute("KuraPackageUpgrade", "#[derive(serde::Serialize, serde::Deserialize)] #[serde(rename_all=\"camelCase\", deny_unknown_fields)]")
+        .type_attribute("KuraPackageUpgrade", "#[derive(serde::Serialize, serde::Deserialize)] #[serde(rename_all=\"camelCase\", deny_unknown_fields, default)]")
         .compile_with_config(config, &["proto/management/v1/control.proto"], &["proto"])?;
     println!("cargo:rerun-if-changed=proto/management/v1/control.proto");
     Ok(())

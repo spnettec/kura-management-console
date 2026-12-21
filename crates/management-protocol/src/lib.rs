@@ -21,6 +21,7 @@ pub const KURA_CATALOG_READ_CAPABILITY: &str = "kura.catalog.read.v1";
 pub const KURA_DEPLOYMENT_WRITE_CAPABILITY: &str = "kura.deployment.write.v1";
 pub const KURA_ADMIN_WRITE_CAPABILITY: &str = "kura.admin.write.v1";
 pub const SYSTEM_PACKAGE_UPGRADE_CAPABILITY: &str = "system.package.upgrade.v1";
+pub const PACKAGE_MANAGEMENT: &str = "system.package.manage.v1";
 pub const ADMIN_ACTION_METHODS: &[&str] = &[
     "kura.factory.create",
     "kura.factory.delete",
@@ -218,6 +219,22 @@ impl v1::KuraDeploymentUninstall {
 
 impl v1::KuraPackageUpgrade {
     pub fn valid(&self) -> bool {
+        let no_file = self.artifact_id.is_empty() && self.filename.is_empty()
+            && self.sha256.is_empty() && self.size_bytes == 0;
+        let target = matches!(self.package_name.as_str(),
+            "kura-core" | "kura-networking" | "kura-management-ui" | "kura-deployment"
+            | "kura-wires" | "kura-artemis" | "kura-camel" | "kura-cloud" | "kura-container"
+            | "kura-opcua" | "kura-position" | "kura-triton" | "kura-yofc-runtime" | "kura-firewall-only");
+        let installed = target && !self.expected_version.is_empty() && self.expected_version.len() <= 128
+            && self.expected_version.bytes().all(|b| b.is_ascii_alphanumeric() || b".:+~-".contains(&b));
+        match self.action.as_str() {
+            "inventory" => return no_file && self.package_name.is_empty() && self.expected_version.is_empty(),
+            "remove" => return no_file && installed,
+            "install" if target && self.expected_version.is_empty() => (),
+            "upgrade" | "reinstall" if installed => (),
+            "" if self.package_name.is_empty() && self.expected_version.is_empty() => (),
+            _ => return false,
+        }
         canonical_uuid(&self.artifact_id)
             && !self.filename.is_empty()
             && self.filename.len() <= 255
@@ -907,6 +924,7 @@ mod tests {
             kura_available: true,
             uptime_seconds: 10,
             configuration_update_ready: None,
+            health: None,
         };
         assert_eq!(h.encode_to_vec(), vec![8, 1, 16, 1, 24, 10]);
         let heartbeat_withdrawal = v1::Heartbeat {
@@ -1149,5 +1167,32 @@ mod boot_contract_tests {
             name: "../bad".into()
         }
         .valid());
+    }
+}
+
+#[cfg(test)]
+mod package_tests {
+    use super::v1::KuraPackageUpgrade;
+    use serde_json::json;
+    #[test]
+    fn legacy_upload_and_inventory_are_distinct_from_removal() {
+        let mut old: KuraPackageUpgrade = serde_json::from_value(json!({
+            "artifactId": uuid::Uuid::new_v4().to_string(), "filename":"core.deb",
+            "sizeBytes": 2048, "sha256":"a".repeat(64)
+        })).unwrap();
+        assert!(old.valid());
+        old.action="remove".into();
+        assert!(!old.valid());
+        let mut cmd: KuraPackageUpgrade = serde_json::from_value(json!({"action":"inventory"})).unwrap();
+        assert!(cmd.valid());
+        cmd.action="remove".into();
+        cmd.package_name="kura-core".into();
+        assert!(!cmd.valid());
+        cmd.expected_version="6.0.0+api2~git-1".into();
+        assert!(cmd.valid());
+        cmd.package_name="kura-management-agent".into();
+        assert!(!cmd.valid());
+        cmd.package_name="kura-wires; other".into();
+        assert!(!cmd.valid());
     }
 }
