@@ -41,6 +41,8 @@ kura-management-console/
 
 中心记录和网关服务日志都按从新到旧的顺序显示。每页最多 100 条，在记录区向下滚动或点击“加载更多”可追加更早的记录。筛选范围涵盖已经加载的所有页。点击“刷新日志”返回最新一页。Kura 应用日志只读取网关当前的 `/var/log/kura.log`。
 
+网关服务日志按原文显示，可能含凭据或业务数据。中心仅记录读取操作和结果，不保存返回的日志正文。分享截图或复制日志前，请检查其中的敏感信息。
+
 使用外部 PostgreSQL 时，停机维护期间可从独立 HTTPS 页面执行 [PostgreSQL 备份与恢复](docs/database-recovery.md)。
 中心与 Agent 的 Cargo 归档、来源校验和配对步骤见 [管理协议 crate 发行](docs/protocol-release.md)。
 
@@ -61,7 +63,10 @@ cargo build --release --workspace --locked
 
 - 服务端单元测试：`cargo test --workspace`。
 - 前端：`npm run build` 内含 TypeScript 类型检查。
-- 单网关采用方案 A。在原 GWT 的远程管理页生成并下载 CSR，外部 CA 签回后，将公开叶证书登记到中心，回到网关暂存并核对材料，再绑定并单独开启中心通道。续期时按原网关及绑定代际核对回执。[单网关操作和实装回执](docs/checkpoints/20261201/client-ca-release-acceptance.md)
+- 在新网关上安装 Agent。由中心管理员[生成授权密钥](docs/manual/gateway-health-agent-first-20261212/index.html#trust)，在网关执行 `sudo yofcgw start --auth-key-stdin` 并粘贴密钥。确认看板显示在线后，再测试 Kura 安装或管理操作。[旧版 GWT 与外部 CA 的 CSR 配对记录](docs/checkpoints/20261201/client-ca-release-acceptance.md)。
+- 首次配置的 Playwright 测试会写入中心。中英文用例各自使用全新的临时中心，将 `YOFC_INITIAL_SETUP_SCENE` 指向该次测试目录。`live-center/browser-input.json` 默认只需 `username` 和 `password`，测试会验证内置 SQLite。测试外部 PostgreSQL 时同时提供 `databaseHost`、`databasePort`、`databaseName`、`databaseUser` 和 `databasePassword`。每次使用独立空库。
+- CA 变更测试仅在专用测试中心运行。将 `YOFC_TLS_LIVE_URL` 指向该实例，为 `tls-browser-admin` 和 `tls-browser-approver` 创建两个独立的管理员账号，分别用 `YOFC_TLS_LIVE_PASSWORD_FILE` 和 `YOFC_TLS_LIVE_APPROVER_PASSWORD_FILE` 指定受限的密码文件。两个浏览器会话审批同一提案后才能激活。
+- 旧版配置并发测试使用本机内存数据，覆盖冲突和写入回执丢失。构建 `KURA_UI_MODE=dual` 或 `web2`，在 `frontend/react` 运行 `npm ci`，安装 Chrome 后，从多仓库根目录执行 `python3 kura-management-ui/bundles/org.eclipse.kura.web2.test/src/browser/run_configuration_browser.py --console "$PWD/kura-management-console" --maven-repo "$HOME/.m2/repository" --java-home "$JAVA_HOME"`。使用自定义 Maven 缓存时传入实际路径。
 - 维护既有身份包或已留存的 CSR 时，管理员在 Cockpit 审查本机状态，确认进入维护，读取原停机回执后再导入。导入完成后单独激活。页面显示 UNKNOWN 或有未决事务时，保留原维护号和现场供核对。[身份包](docs/checkpoints/20261201/legacy-bundle-maintenance-r95/README.md) · [CSR 签回](docs/checkpoints/20261201/legacy-csr-live-r97/README.md)
 - 历史 R86 四网关验收采用三台 Debian OrbStack、一台 Ubuntu Parallels、Docker 中心和独立 PostgreSQL。R86 保留了该版的 4/4 原始结果。[R86 图文手册](docs/manual/e2e-deployment-manual-r86.html) · [R86 演示文稿](docs/manual/e2e-deployment-manual-r86.pptx) · [历史 PostgreSQL 验证入口](docs/e2e-scripts-20261126/README.md)
 
