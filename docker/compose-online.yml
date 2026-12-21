@@ -1,0 +1,11 @@
+# Optional overlay for a prepared, persistent online enrollment volume.
+services:
+  console:
+    environment:
+      CONSOLE_JOIN_DIR: /run/yofc-join
+    volumes:
+      - online-join:/run/yofc-join:ro
+volumes:
+  online-join:
+    external: true
+    name: ${YOFC_JOIN_VOLUME:?Set YOFC_JOIN_VOLUME to the prepared volume}
