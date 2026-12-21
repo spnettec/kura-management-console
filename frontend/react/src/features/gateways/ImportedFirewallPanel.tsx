@@ -74,7 +74,7 @@ export function ImportedFirewallPanel({gateway,user}:{gateway:Gateway;user:Sessi
     if(kind==="sourceObserve"||kind==="sourceOutcome"&&value.receipt.state==="OBSERVED")setObservationReview(undefined);
     setResult(value);setClock(Date.now());setApproved(false);return value;
   }
-  async function poll(original:Correlation,slot:string):Promise<ImportedResult|undefined> {
+  async function resolveTaskId(original:Correlation,slot:string):Promise<string|undefined> {
     if(!original.id) {
       try {const found=await read<{id:string}>(`${base}/task-intents/${encodeURIComponent(original.key)}`);
         if(!uuid(found.id))throw new ApiError("CONFLICT",0);original.id=found.id;retained(slot,original);rememberOriginal(original.kind,found.id);
@@ -83,10 +83,15 @@ export function ImportedFirewallPanel({gateway,user}:{gateway:Gateway;user:Sessi
         return;
       }throw e;}
     }
-    setLastTask(original.id);const until=Date.now()+35000;
+    return original.id;
+  }
+  async function poll(original:Correlation,slot:string):Promise<ImportedResult|undefined> {
+    const id=await resolveTaskId(original,slot);
+    if(!id)return;
+    setLastTask(id);const until=Date.now()+35000;
     do {
-      const task:Task=await read<Task>(`/tasks/${encodeURIComponent(original.id!)}`);
-      if(task.id!==original.id||task.gatewayId!==gateway.id||task.operation!==importedOperations[original.kind])throw new ApiError("CONFLICT",0);
+      const task:Task=await read<Task>(`/tasks/${encodeURIComponent(id)}`);
+      if(task.id!==id||task.gatewayId!==gateway.id||task.operation!==importedOperations[original.kind])throw new ApiError("CONFLICT",0);
       if(["FAILED","EXPIRED"].includes(task.state)) {sessionStorage.removeItem(`${storage}:${slot}`);setResult(undefined);setFresh(false);setApproved(false);if(slot==="write")setPending(false);}
       const value=accept(task,original);
       if(value) {sessionStorage.removeItem(`${storage}:${slot}`);if(slot==="write")setPending(false);return value;}
@@ -132,8 +137,10 @@ export function ImportedFirewallPanel({gateway,user}:{gateway:Gateway;user:Sessi
     setResult(undefined);setFresh(false);setApproved(false);
     const unresolved=remembered("write");
     if(source&&unresolved&&unresolved.kind!=="sourceObserve")return;
-    const id=unresolved?.id??(source?observation:prepare);
-    if(!id) {if(unresolved)await poll(unresolved,"write");return;}
+    // A reload can leave just the pending write's key. Its preparation is
+    // a different task, even if both belong to the same transaction.
+    const id=unresolved ? await resolveTaskId(unresolved,"write") : (source?observation:prepare);
+    if(!id)return;
     const value=await run(source||unresolved?.kind==="sourceObserve"?"sourceOutcome":"outcome",{originalTaskId:id});
     if(value&&unresolved?.id===value.originalTaskId) {
       // The center resolves only a hash-bound original with durable evidence.
@@ -159,7 +166,7 @@ export function ImportedFirewallPanel({gateway,user}:{gateway:Gateway;user:Sessi
     {error!=null&&<Alert type="error" showIcon title={errorText(error,t)}/>}
     {pending&&<Alert type="warning" title={t("imported.unknown")}/>}
     <Space wrap><Button disabled={!allowed||!gateway.online||busy} onClick={()=>void action(load)}>{t("imported.read")}</Button>
-      <Button disabled={!allowed||!gateway.online||busy||!queryReady} onClick={()=>void action(()=>query(!prepare&&!!observation))}>{t("imported.query")}</Button></Space>
+      <Button disabled={!allowed||!gateway.online||busy||!queryReady} onClick={()=>void action(()=>query(!pending&&!prepare&&!!observation))}>{t("imported.query")}</Button></Space>
     {lastTask&&<p>{t("boot.task")}: <code>{lastTask}</code></p>}
     {view&&<><p>{t("imported.revision")}: {view.revision} · {t("imported.version")}: {view.candidate?.schemaVersion??"—"}</p>
       <p>{t("imported.source")}: <code style={{overflowWrap:"anywhere"}}>{view.sourceDigest}</code></p>
