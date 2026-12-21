@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>网关健康、Agent 升级与 Kura 软件包管理 · YOFC 管理中心</title>
+<style>
+:root{--ink:#132c42;--muted:#50677b;--green:#00745f;--border:#dbe5ec;scroll-padding-top:2rem}
+*{box-sizing:border-box}
+body{background:#f5f8fa;color:var(--ink);font:16px/1.82 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;overflow-wrap:anywhere}
+header{background:#122a40;color:white;padding:2.5rem 0 2.8rem;border-bottom:5px solid #40cbb2}
+header div,.layout{width:min(1240px,92%);margin:auto}
+header b{font-size:18px;letter-spacing:1px}header span{color:#98f0df;font-size:14px;padding-inline-start:1rem}
+h1{font-size:clamp(26px,3.5vw,44px);line-height:1.35;margin:1rem 0 .65rem;letter-spacing:.01em}
+header p{margin:0;color:#d0deeb}
+.layout{display:grid;grid-template-columns:215px minmax(0,1fr);align-items:start;gap:2rem;padding:2rem 0 5rem}
+nav{position:sticky;top:1rem;padding:1.25rem .4rem;display:grid;gap:.4rem;font-size:14px}
+nav b{margin:0 0 .4rem 10px;color:var(--muted)}nav a{color:var(--ink);padding:.38rem .7rem;text-decoration:none;border-radius:7px}
+nav a:hover,nav a:focus-visible{background:#def4ee;color:var(--green)}
+main{min-width:0}
+section{border:1px solid var(--border);background:#fff;padding:clamp(1rem,3vw,2.4rem);border-radius:15px;margin-bottom:1.3rem}
+h2,h3{line-height:1.45;margin:0 0 .8rem}h2{font-size:24px}h3{font-size:18px;color:var(--green);margin-top:1.65rem}
+p{margin:.6rem 0}strong{font-weight:650}a{color:#00665b}ol,ul{padding-inline-start:1.4rem}li+li{margin-top:.45rem}
+figure{margin:1.3rem 0 .15rem}figure button{display:block;cursor:zoom-in;padding:0;width:100%;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#f5f8fa}
+img{display:block;width:100%;height:auto}figcaption{color:var(--muted);font-size:14px;margin:.5rem 0}
+code{font: .875em/1.65 ui-monospace,Menlo,Consolas,monospace;background:#edf3f6;padding:.12em .28em;border-radius:4px}
+pre{padding:1rem 1.2rem;background:#10283b;color:#ebf7ff;border-radius:9px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+pre code{font-size:13px;padding:0;background:none}
+aside{border-inline-start:4px solid #08a184;background:#eff9f6;padding:.8rem 1rem;margin:1.2rem 0 .8rem;border-radius:5px}
+aside.caution{border-color:#cc7a15;background:#fff7e9;color:#704316}
+table{width:100%;border-collapse:collapse;margin:1rem 0;text-align:left;font-size:14px}th,td{padding:.65rem .75rem;border-bottom:1px solid var(--border);vertical-align:top}thead{background:#f1f6fa}th:first-child{width:24%}
+details{margin-top:1.2rem;border-top:1px solid var(--border);padding-top:.8rem}summary{color:var(--green);cursor:pointer;font-weight:600}
+.phone img{width:min(100%,360px);margin:auto}.phone button{max-height:540px;overflow:auto}
+dialog{border:none;border-radius:10px;padding:.6rem;width:min(97vw,1600px);height:auto;max-height:95vh;overflow:auto}
+dialog::backdrop{background:#0c2039dc}dialog button{position:sticky;top:.1rem;display:block;margin-left:auto;background:var(--ink);color:#fff;padding:.5rem 1rem;border:none;border-radius:6px;cursor:pointer}dialog img{width:auto;max-width:100%;margin:auto}
+:focus-visible{outline:3px solid #0d86ce;outline-offset:3px}
+@media(max-width:900px){.layout{display:block;padding-top:.5rem}nav{position:static;display:flex;flex-wrap:wrap}nav b{display:none}nav a{background:white;padding:.3rem .6rem}header{padding:1.5rem 0}th,td{padding:.45rem}}
+@media print{body{background:white;font-size:10pt}header{color:var(--ink);background:white;padding:.5rem 0}header p,header span{color:var(--muted)}nav,dialog,.phone{display:none}.layout,header div{display:block;width:auto}section{border:0;padding:0;break-before:page}section:first-child{break-before:auto}figure,tr,pre{break-inside:avoid}figure img{max-height:17cm;object-fit:contain}pre{color:black;background:#eee}h2,h3{break-after:avoid}}
+</style>
+</head>
+<body>
+<header><div><b>YOFC ＋ 管理中心</b><span>操作手册　2026.12.17</span>
+<h1>网关健康、Agent 升级与 Kura 软件包管理</h1>
+<p>在线安装 Agent　→　密钥注册　→　从中心升级 Agent 和维护 Kura</p></div></header>
+<div class="layout">
+<nav aria-label="手册目录"><b>快速跳转</b>
+<a href="#start">01　流程与条件</a><a href="#center">02　中心与 SQLite</a>
+<a href="#agent">03　在线安装 Agent</a><a href="#trust">04　注册、换中心与注销</a>
+<a href="#health">05　健康看板</a><a href="#logs">05.1　日志与故障分析</a><a href="#install">06　安装 Kura</a>
+<a href="#module">07　升级、重装与卸载</a><a href="#recovery">08　核对回执与排障</a><a href="#backup">09　停机与备份</a><a href="#record">10　实测记录</a>
+</nav>
+<main>
+<section id="start"><h2>01　从一台空网关开始</h2>
+<p>首次接入请按第 2 至 6 节操作。已有可信 Agent 的网关可以直接打开<strong>健康看板 → 管理 → 软件包管理</strong>。点击文中的截图可放大。</p>
+<table><thead><tr><th scope="col">位置</th><th scope="col">准备工作</th></tr></thead><tbody>
+<tr><th scope="row">管理中心</th><td>运行 Docker Compose，准备持久化卷。浏览器访问 HTTPS 18443，网关主动连接 gRPC 18444。首次配置使用内置 SQLite。</td></tr>
+<tr><th scope="row">网关</th><td>本次验证为 ARM64 的 Debian 13 或 Ubuntu 26.04，使用 systemd、apt、Python 3 和 OpenSSL。具备 sudo 权限、准确时钟、可用的软件源和足够的磁盘空间。首次运行无需 Java。</td></tr>
+<tr><th scope="row">证书管理员</th><td>准备服务器证书及其信任链、签发网关证书的客户端 CA。中心证书的 SAN 必须覆盖浏览器和各 Agent 实际连接的域名或 IP。</td></tr>
+<tr><th scope="row">发布负责人</th><td>准备来源可信且与架构、Core API 匹配的 deb、发行清单及 SHA-256。此次使用管理中心候选版和新版 Agent，保留原 Kura 发行包。</td></tr>
+</tbody></table>
+<aside>每台网关使用唯一 ID 和独立私钥。以下命令假设操作一台全新网关。已有身份、未决请求或旧安装目录时，先核对原记录，保留现有数据。</aside>
+<figure><img src="images/agent-first.png" alt="四台可信 Agent 在线，其中三台没有 JVM"><figcaption>图 1　三个 Debian 网关还没装 Kura，CPU 和内存已经可见。Ubuntu 网关已启用 JVM 采集。</figcaption></figure>
+</section>
+<section id="center"><h2>02　启动单容器管理中心</h2>
+<p>进入 <code>kura-management-console</code> 仓库，按以下命令构建当前源码。已有中心请先完成第 9 节备份，确认要使用的项目名与数据卷。空卷才需要首次配置。</p>
+<pre><code>cd docker
+docker compose -p yofc-center up -d --build
+docker compose -p yofc-center ps
+umask 077
+docker compose -p yofc-center exec -T -u 0 console \
+  cat /var/lib/kura-management-console/setup/installation-credential.json \
+  &gt; installation-credential.json</code></pre>
+<ol>
+<li>在受信任的管理网络中访问 <code>https://中心地址:18443/setup</code>。通过独立可信途径核对临时证书的 SHA-256 与凭据中的 <code>certificateFingerprint</code>。若不一致，立即停止。</li>
+<li>选择刚导出的凭据 JSON，勾选已核对信任信息，点击<strong>解锁首次配置</strong>。不要把凭据提交到仓库或发给网关。</li>
+<li>HTTPS 地址填写浏览器实际访问的源，例如 <code>https://console.example.com:18443</code>。示例使用 <code>0.0.0.0:18444</code> 监听 Agent。将访问范围限制到需要的管理网络。</li>
+<li>保留<strong>内置 SQLite（默认）</strong>。数据库位于 <code>/var/lib/kura-management-console/console.db</code>，由 <code>console-data</code> 卷持久化。只有明确选择外部 PostgreSQL 才需要配置它。</li>
+<li>在中心生成服务器密钥和 CSR 并上传签回证书，或导入已有服务器证书和匹配的服务器私钥。上传<strong>网关公共 CA 证书</strong>用于验证客户端。CA 私钥始终留在签发端。</li>
+<li>单团队版已预设组织标识，只需填写管理员账号和独立密码。点击<strong>核对本次配置与证书指纹</strong>，确认无误后初始化。安装成功后从中心 HTTPS 地址登录，移除临时下载的安装凭据并妥善保管恢复材料。</li>
+</ol>
+<figure><img src="images/setup.png" alt="中心首次配置页中的内置 SQLite 默认选项"><figcaption>图 2　新数据卷的首次配置。原版截图中密码区域已遮挡。新版已省去组织标识输入框。localhost 仅用于浏览器与中心位于同一宿主机的场景。</figcaption></figure>
+</section>
+<section id="agent"><h2>03　在线安装 Agent</h2>
+<p>中心已配置在线安装时，在顶部点击<strong>授权密钥</strong>，复制「网关接入」中的第一条命令，在网关终端执行。下图来自隔离验证中心，使用时请复制自己中心的地址和指纹。安装不依赖 Kura。网关需有 curl、sudo 或 root 权限和可用的 apt 源。</p>
+<figure><img src="images/auth-keys.png" alt="授权密钥列表和可复制的网关安装及注册命令"><figcaption>图 2a　查看密钥的使用方式、使用次数、过期时间和状态。下方可以直接复制安装命令。</figcaption></figure>
+<p>如果服务器证书已获系统信任，可直接执行以下命令。使用私有 CA 时，复制页面带 <code>--pinnedpubkey</code> 的完整命令。先确认管理页面可信，保留指纹校验参数。安装脚本自动配置服务器 CA、校验两个 deb 的 SHA-256 和架构，再安装 Agent 和日志组件。</p>
+<pre><code>curl -fsSL https://console.example.com:18443/installer.sh | sudo sh
+sudo yofcgw status</code></pre>
+<p>首次安装后显示 <code>Not registered</code> 属于正常状态。请按第 4 节注册。已经配对且使用当前版本的网关无需重复安装。</p>
+<details><summary>首次发布在线安装包 · 在中心宿主机操作一次</summary>
+<p>在管理中心仓库根目录执行。将示例地址、服务器 CA、服务器公开证书、两个 ARM64 安装包路径换成实际值。使用独立持久卷保存在线签发材料。脚本需要 Docker 和 <code>python:3.12-slim</code>，首次运行生成独立的客户端签发证书。手工签发的原 CA 私钥不进入容器。</p>
+<pre><code>export YOFC_JOIN_VOLUME=yofc-center_join
+./scripts/publish-online-join.sh https://console.example.com:18443 https://console.example.com:18444 \
+  ./server-ca.pem ./server.pem ./agent.deb ./logs.deb
+docker compose -p yofc-center -f docker/compose.yml -f docker/compose-online.yml up -d --wait console</code></pre>
+<p>中心只读挂载此卷。后续重建仍需带上两个 Compose 文件和同一卷名。更新包时重新执行发布命令。更新服务器证书时同时更新发布卷并核对指纹。不要删除或重建原签发密钥，否则原在线网关无法重连。授权密钥按钮不可用时，检查卷名、读取权限、有效的证书链与 Agent 包。首次安装和后续升级只使用经过核验的制品。</p>
+<p><strong>保存发布签名密钥。</strong>发布脚本还需要宿主机的 OpenSSL。首次发布时默认在 <code>~/.config/yofc-management/</code> 下创建以卷名开头、以 <code>-agent-release.pem</code> 结尾的私钥。也可用 <code>YOFC_AGENT_SIGNING_KEY</code> 指定专用私钥路径。只把公钥和包签名放入发布卷，私钥单独备份，限制为发布管理员可读。丢失原私钥时应先找回备份。已有网关会拒绝其他密钥签名的升级包。</p>
+<p>发布下一版时，选择版本号更高、适用于当前架构的 Agent deb，使用原卷名、签名私钥和服务器证书重新执行上述发布脚本。当前一个发布卷只提供一种架构的一套包。刷新看板即可发现新版，不必重建中心容器。</p></details>
+</section>
+<section id="trust"><h2>04　注册、换中心与注销</h2>
+<ol>
+<li>用管理员账号登录中心，点击<strong>授权密钥 → 生成新密钥</strong>。填写便于识别的名称，默认单次使用、有效期 1 小时。批量接入时才勾选「允许多台网关重复使用」。</li>
+<li>生成后立即复制密钥。明文只显示一次。关闭弹窗后如已丢失，禁用原密钥并重新生成。使用可信渠道交给操作网关的人员。</li>
+<li>在网关上执行下方命令。出现 <code>Auth key</code> 提示后粘贴密钥并回车。输入不会显示。等待 <code>connected</code> 为真，再查看状态。</li>
+</ol>
+<pre><code>sudo yofcgw start --auth-key-stdin
+sudo yofcgw status</code></pre>
+<figure><img src="images/auth-create.png" alt="生成密钥弹窗，默认一小时、单次使用"><figcaption>图 2b　密钥名称仅用于管理接入凭据，网关名称可在注册后修改。</figcaption></figure>
+<p>也支持 <code>sudo yofcgw start --auth-key=新中心密钥</code>。直接传参可能进入命令历史或进程参数。首次注册时，网关生成私钥和 CSR，中心分配 UUID 并签发客户端证书。默认名称取网关连接中心所用本机接口的 IP。进入<strong>健康看板 → 管理 → 改名</strong>修改名称，ID 保持不变。</p>
+<figure><img src="images/auth-renamed.png" alt="完成改名的网关已在线，标题下方显示自动生成的 UUID"><figcaption>图 2c　网关已上线，未安装 Kura 仍可查看 CPU 和内存。</figcaption></figure>
+<h3>换中心或立即退出远程管理</h3>
+<table><thead><tr><th>场景</th><th>网关本机操作</th></tr></thead><tbody>
+<tr><th>换到新中心</th><td>直接执行 <code>sudo yofcgw start --auth-key-stdin</code>，粘贴新中心的密钥。无需重新安装或向旧中心申请解绑。新密钥带有目标地址和公钥指纹。密钥无效时原连接保留。新证书和连接预检通过后，Agent 切断原通道，启用新的 UUID 和证书。</td></tr>
+<tr><th>怀疑旧中心失陷</th><td>先执行 <code>sudo yofcgw logout</code>，再从可信新中心注册。注销立即在网关移除旧配对、关闭远程开关。本机服务继续运行。不要从可疑中心下载或执行安装脚本。已经执行的操作不会自动撤销。</td></tr>
+<tr><th>核对结果</th><td>执行 <code>sudo yofcgw status</code>。注销应显示 <code>Not registered</code>。新注册应显示新 ID、目标中心及 <code>CONNECTED</code>。原中心收到签名通知后将旧记录标记为停用，历史记录保留。无法联系时自动重试，本机退出不等待确认。</td></tr>
+<tr><th>禁用或删除密钥</th><td>在中心密钥列表操作，只阻止后续注册。要让已登记网关退出管理，在网关上执行注销命令。</td></tr>
+<tr><th>升级 Agent</th><td>已支持远程升级的网关直接用<a href="#agent-update">看板的升级按钮</a>。旧版首次启用时，在「授权密钥」页面展开「升级、查看状态与注销」并复制升级命令。已信任服务器时可用 <code>curl -fsSL https://console.example.com:18443/installer.sh | sudo sh -s -- upgrade</code>。在维护窗口执行，可能短暂停止 Agent 和正在运行的 Kura。升级后核对 ID 和连接。遇到待处理任务或中断的维护请求时保留原请求和数据，先核对回执。</td></tr>
+</tbody></table>
+<aside>在线安装适用于匹配架构的原生 Agent。旧版尚无 yofcgw 时先升级。手工签发和在线注册是两条独立的接入流程，同一台网关只选其一。</aside>
+<details><summary>兼容旧流程 · 手工安装、签发证书与登记</summary>
+<p>把经审核的 Agent deb 复制到网关，核对架构和 SHA-256。下例使用带自动桥接的 ARM64 候选包。<strong>已配对的旧版网关</strong>直接参阅<a href="#bridge">本机桥接与旧网关升级</a>，跳过安装主包和重新登记。换用新版本时同时更新文件名和摘要。</p>
+<pre><code>dpkg --print-architecture
+DEB=kura-management-agent_0.1.0~r412.bridge4-1_arm64.deb
+echo "64a5c046407ca42e12c87977f1404d182091baff64025da2a94c68da4e580204  $DEB" | sha256sum -c -
+sudo apt-get update
+sudo apt-get install python3 "./$DEB"
+dpkg-query -W kura-management-agent
+sudo yofc-management-agent host-health</code></pre>
+<p>安装后远程管理初始关闭。下面的命令在网关本地生成密钥并输出证书签名请求（CSR）。把示例 ID 换成本机 ID，最多 128 个英文字母、数字、下划线或连字符。</p>
+<pre><code>umask 077
+GW=yofc-gw-4
+sudo kura-agent-pair request "$GW" &gt; "$GW.csr"
+openssl req -in "$GW.csr" -noout -verify -subject</code></pre>
+<aside>只将 CSR 交给证书管理员。保留网关生成的私钥和初始化记录。同一未绑定网关重复读取 CSR 时使用原 ID。</aside>
+
+<h3>签发客户端证书</h3>
+<p>由受信任的管理员核实设备、组织、ID 和公钥后签发仅用于客户端认证的叶证书。以下是实验环境采用的扩展示例，生产环境按本单位 CA 流程操作。</p>
+<pre><code>GW=yofc-gw-4
+openssl req -in "$GW.csr" -noout -verify -subject
+cat &gt; client.ext &lt;&lt;'EOF'
+basicConstraints=critical,CA:FALSE
+keyUsage=critical,digitalSignature
+extendedKeyUsage=clientAuth
+subjectKeyIdentifier=hash
+authorityKeyIdentifier=keyid,issuer
+EOF
+openssl x509 -req -in "$GW.csr" -CA client-ca.pem -CAkey client-ca.key \
+  -set_serial "0x$(openssl rand -hex 16)" -days 365 -sha256 \
+  -extfile client.ext -out "$GW-leaf.pem"
+openssl verify -purpose sslclient -CAfile client-ca.pem "$GW-leaf.pem"
+openssl x509 -in "$GW-leaf.pem" -noout -fingerprint -sha256</code></pre>
+<h3>中心登记</h3>
+<p>管理员在健康看板点击<strong>登记网关</strong>，输入相同 ID 和易识别的显示名称，选择仅粘贴证书的方式，把完整的叶证书 PEM 填入表单。核对指纹、勾选确认、点击<strong>确认登记</strong>。此时网关允许处于离线状态。登记本身不会开启网关的远程管理。</p>
+<figure><img src="images/registration.png" alt="核对网关 ID、客户端叶证书和 SHA-256 指纹"><figcaption>图 3　中心仅登记本机生成密钥所对应的公开叶证书。</figcaption></figure>
+<h3>网关绑定</h3>
+<p>通过可信渠道向网关下发它的叶证书和验证中心服务器的公共 CA 文件。在网关本地执行以下命令。主机名必须由网关解析到中心，并与服务器证书匹配。</p>
+<pre><code>GW=yofc-gw-4
+sudo kura-agent-pair bind \
+  --endpoint https://console.example.com:18444 \
+  --ca server-ca.pem --cert "$GW-leaf.pem"
+sudo kura-agent-pair status
+systemctl is-active kura-management-agent-v2.service</code></pre>
+<p>本机看到 <code>CONNECTED</code> 且中心显示<strong>在线</strong>后，管理员才能管理软件包。若绑定后连接超时，先检查原登记、服务器名称、端口、时间与证书链。只有本机已保存正确配对、明确要启用通道时，才执行 <code>sudo kura-agent-pair enable</code>。</p>
+</details>
+</section>
+<section id="health"><h2>05　使用健康看板</h2>
+<p>登录后先看左上角的 Agent 在线数和更新时间。点击 CPU、内存或 JVM 卡片，按用量从高到低排列。也可用<strong>需关注、离线、待采集、正常</strong>筛选，再按名称、网关 ID 或在线 IP 搜索。概览统计全部网关，列表每页显示 20 台。</p>
+<p>在列表中查看<strong>IP 地址</strong>，点击网关名称后也能在网关 ID 旁查看。新版 Agent 上报它连接管理中心时实际使用的本机 IPv4 或 IPv6 地址。若只看到标有<strong>连接来源</strong>的地址，说明中心只拿到了连接对端地址。经过 NAT 或代理时，这个地址可能属于转发设备。可按第 3 节升级 Agent。</p>
+<p>网关离线、地址缺失或页面数据过期时，IP 一栏显示 <code>---</code>。连接恢复并收到心跳后，页面自动显示当前地址。网关名称独立保存，注册时以 IP 命名的网关也可以随时改名。</p>
+<figure><img src="images/gateway-ip.png" alt="一号车间在线，IP 地址列显示 192.168.139.46"><figcaption>图 3a　网关已改名为“一号车间”，仍可用当前 IP 找到它。</figcaption></figure>
+<figure><img src="images/gateway-ip-offline.png" alt="同一网关离线，详情页 IP 地址显示三个短横线"><figcaption>图 3b　停止 Agent 后，详情页的 IP 地址变为 <code>---</code>。最近心跳可帮助确定断开时间。</figcaption></figure>
+<figure><img src="images/desktop.png" alt="三台 OrbStack 和一台 Parallels 运行时的健康看板"><figcaption>图 4　此前四网关验收时的实际读数。当前操作入口请看图 6a。各卡片标明参与均值计算的台数。未上报的指标不计入均值。</figcaption></figure>
+<table><thead><tr><th scope="col">读数</th><th scope="col">如何判断</th></tr></thead><tbody>
+<tr><th scope="row">管理通道</th><td>Agent 通过 mTLS 主动连接中心。超过约 15 秒未收到心跳，网关被视为离线。页面刷新失败时隐藏旧资源值并停用变更入口。</td></tr>
+<tr><th scope="row">CPU</th><td>Agent 每 5 秒采样，按两次主机 CPU 计数差计算。可见 cgroup v2 根有限额时，用消耗的 CPU 时间除以该时间段内的配额。首个样本没有差值时显示横线。</td></tr>
+<tr><th scope="row">内存</th><td>通常使用总量减可用量。有限额的 cgroup v2 根按 memory.current 扣除 inactive_file 估算工作集。图中每台 OrbStack 上限为 2 GiB。</td></tr>
+<tr><th scope="row">JVM</th><td>进程层汇总可见 java 进程数、RSS 和系统线程。启用观察服务后可获取兼容 HotSpot PerfData v2 的已用堆、已提交堆、活跃 Java 线程和累计 GC 次数。堆百分比以已提交堆为分母。详情标明实际观测到的 JVM 数量。</td></tr>
+<tr><th scope="row">需关注</th><td>CPU 或内存达到 85%，或可观测的 JVM 堆用量达到 90%。这是当前样本的提醒。中心只保存最新样本，没有历史趋势或外部告警。</td></tr>
+<tr><th scope="row">Kura 桥接</th><td>网关内 Kura 与 Agent 的本机连接。管理通道在线时，即使桥接断开，仍可监测资源、管理软件包和读取已配置的服务日志。参阅<a href="#bridge">状态说明与升级步骤</a>。</td></tr>
+</tbody></table>
+<h3 id="agent-update">在管理中心升级 Agent</h3>
+<p>网关名称下方显示完整的 Debian 包版本，包括发行号。网关详情页也显示同一版本。离线时，版本旁的「上次上报」指最后一次连接时的读数。旧网关若只显示 <code>0.1.0</code>，请先看第 4 节的兼容升级。</p>
+<ol>
+<li>管理员打开<strong>健康看板</strong>，核对网关名称、ID、IP 和当前版本。选择已安排的维护窗口，确认没有进行中的任务。在版本号下点击<strong>升级 Agent</strong>。也可以进入网关详情，在名称下方点击同一按钮。</li>
+<li>在确认窗口核对网关和新旧版本。点击<strong>确认升级</strong>一次。此后可以离开页面，返回看板即可查看结果。无需登录网关、上传安装包或重新注册。</li>
+<li>等待网关下载并验证签名和 SHA-256。安装时 Agent 会短暂断线，原来正在运行的 Kura 也会重启。中心收到新连接、正确的目标版本及同一请求的成功回执后，显示<strong>升级成功</strong>。确认管理通道在线。原来已桥接的网关还需等待 Kura 桥接恢复并检查 JVM 数据。</li>
+</ol>
+<figure><img src="images/agent-upgrade-offer.png" alt="网关名称下显示完整的 Agent 版本和升级 Agent 按钮"><figcaption>点击当前版本下方的「升级 Agent」。同版本和低版本均不提供升级按钮。</figcaption></figure>
+<figure><img src="images/agent-upgrade-confirm.png" alt="确认将 yofc-gw-4 的 Agent 从 update1 升至 update2"><figcaption>确认框显示目标网关、版本变化和重启影响。点「取消」可退出。</figcaption></figure>
+<figure><img src="images/agent-upgrade-result.png" alt="网关在线，目标版本已上报，升级成功，Kura 已连接"><figcaption>看板已显示完整新版本，管理通道和 Kura 桥接均已恢复。</figcaption></figure>
+<table><thead><tr><th>现象</th><th>处理方法</th></tr></thead><tbody>
+<tr><th>没有升级按钮</th><td>进入网关详情看版本旁的提示。检查管理员权限、实时连接、硬件架构和第 3 节所述签名发布包。只有已启用远程升级且在线的网关可以执行。中心使用当前发布卷中匹配架构的包，按 Debian 版本顺序比较。</td></tr>
+<tr><th>提示状态已变化</th><td>刷新看板，核对当前版本、签名包以及是否有进行中的任务。若确认期间发布包被替换，须重新核对目标后再确认。</td></tr>
+<tr><th>升级失败</th><td>查看网关日志及中心操作记录。下载失败时检查网关访问 HTTPS 端口和服务器 CA。校验失败时核对原发布公钥、目标版本、架构和包摘要。不要绕过签名校验。</td></tr>
+<tr><th>升级结果待核实</th><td>先等原连接恢复，保留原请求和网关数据。超过约 9 分钟仍无结果时，核对网关服务和原安装回执。中心不会因断线重发安装命令。不要删除待处理文件或强制重新安装。</td></tr>
+</tbody></table>
+<h3>启用 JVM 堆、线程和 GC 指标</h3>
+<p>先确认 Java 进程实际运行用户。对要观测的每个普通用户启用一份 Agent 观察服务。下例使用 Core 默认用户 <code>kurad</code>，安装 Core 并启动 JVM 后执行。其他 Java 应用改成实际用户名即可。</p>
+<pre><code>ps -C java -o pid,user,comm
+JVM_UID=$(id -u kurad)
+sudo systemctl enable --now "yofc-jvm-observer@$JVM_UID.service"
+sudo systemctl status "yofc-jvm-observer@$JVM_UID.service" --no-pager
+sudo yofc-management-agent host-health</code></pre>
+<p>等候两个采样周期后，点击网关名或<strong>管理</strong>查看详情。观察服务读取同 UID 的本机性能计数，无需 JMX 端口或改动 Kura。未发现 JVM、未授权用户、私有临时目录隔离、关闭 PerfData 或格式不兼容时，堆数据可能缺失。请区分“未发现 JVM”和“堆指标未上报”。</p>
+<figure><img src="images/gateway-resource.png" alt="Parallels 网关详情显示已用堆、RSS、线程与 GC 指标"><figcaption>图 5　整页显示网关详情。点击上方栏目切换工具，返回网关列表时保留原筛选条件和分页。</figcaption></figure>
+<details><summary>查看手机布局</summary><figure class="phone"><img src="images/mobile.png" alt="宽度为 390 像素的手机看板"><figcaption>图 6　此前四网关验收时的窄屏布局按网关分组显示，向下滚动查看其他网关。</figcaption></figure></details>
+</section>
+<section id="logs"><h2>05.1　查看网关日志</h2>
+<p>在网关列表找到目标设备，选择行末的<strong>日志</strong>。页面顶部显示网关名称、ID 和 Agent 在线状态。进入<strong>管理</strong>后也可以点主导航中的<strong>日志</strong>。先核对网关 ID，再按时间排查。</p>
+<figure><img src="images/gateway-list.png" alt="健康看板中每台网关都有管理和日志两个入口"><figcaption>图 6a　点击管理进入完整详情页，点击日志直接查看该网关的记录。</figcaption></figure>
+<h3>中心记录</h3>
+<p>查看最近的连接变化、登记、任务和日志读取结果，每页最多 100 条，按时间从新到旧排列。网关离线时，中心仍能显示已保存的记录。连续相同的心跳会合并。记录来自中心现有的事件和审计数据，连接事件的保留期有限。点击<strong>刷新日志</strong>更新记录。在<strong>任务记录</strong>里可用任务编号前缀核对详细回执。</p>
+<figure><img src="images/gateway-activity.png" alt="中心记录显示网关连接和多次日志读取结果"><figcaption>图 6b　日志读取留下操作和结果记录，中心不保存返回的日志正文。</figcaption></figure>
+<h3>在网关上启用服务日志</h3>
+<p>已按第 4 节使用 <code>kura-agent-pair</code> 完成配对的网关，安装一次配套的日志组件即可。它沿用 Agent 的证书与远程开关，通过原有 18444 端口向中心发起独立的双向认证连接。无需为网关开放新端口，无需重装 Agent 或重启 Kura。以下命令用于本次 ARM64 包，配套中心需要支持日志接口。</p>
+<pre><code>LOG_DEB=kura-management-agent-logs_0.1.0~r411.logs2-1_arm64.deb
+echo "43b7c4697154e068e271ec1ed205920005336ec6fe2a4a681aa75980ed72fc73  $LOG_DEB" | sha256sum -c - &amp;&amp;
+  sudo dpkg -i "./$LOG_DEB"
+sudo systemctl enable --now yofc-agent-logs.service
+sudo kura-agent-pair status
+systemctl is-active kura-management-agent-v2.service yofc-agent-logs.service</code></pre>
+<p>核对摘要并确认安装成功后再启用服务。若从旧版升级，安装后执行 <code>sudo systemctl restart yofc-agent-logs.service</code>，让正在运行的组件使用新版本。正常时配对状态为 <code>CONNECTED</code>，两个服务均为 <code>active</code>。关闭日志组件可执行 <code>sudo systemctl disable --now yofc-agent-logs.service</code>，这会保留 Agent 与中心的配对。</p>
+<h3>向下滚动，查看更早的记录</h3>
+<ol>
+<li>在<strong>中心记录</strong>表格或<strong>网关服务日志</strong>的深色日志框内向下滚动。第一屏显示最新一页，接近底部时自动追加更早的记录。已有记录保留在原处。</li>
+<li>也可以点右下角的<strong>加载更多</strong>。输入关键词会筛选已经加载的所有页。若结果太少、无法滚动或没有匹配，仍可点此按钮继续查找。清空筛选框可恢复上下文。</li>
+<li>看到<strong>已到最早可读记录</strong>，说明这个来源已读完。点<strong>刷新日志</strong>会丢弃已加载的历史页并回到最新一页。若保留了关键词，清空后可看到整页。</li>
+</ol>
+<figure><img src="images/gateway-page.png" alt="Kura 应用日志的筛选框、滚动提示和加载更多按钮"><figcaption>图 6c　从已加载的 200 行中筛出 15 行含 FilesystemLogProvider 的记录，下方仍可加载更多。</figcaption></figure>
+<figure><img src="images/gateway-end.png" alt="读完 619 行 Kura 日志后，底部显示已到最早可读记录"><figcaption>图 6d　这台网关的当前日志共 619 行。读到第 7 页时，最下方是文件开头的启动记录。</figcaption></figure>
+<h3>Kura 退出后的排障顺序</h3>
+<ol>
+<li>管理员打开<strong>网关服务日志 → Kura 应用日志</strong>。组件以 <code>kurad</code> 用户直接读取 <code>/var/log/kura.log</code> 末尾。只要文件还在且可读，Kura 进程退出、Java 管理桥未连接时也能读取。先看顶部最新记录的时间，再查找 <code>Exception</code> 或 <code>Caused by</code>。清空筛选框可查看上下文。</li>
+<li>切到<strong>Kura 服务</strong>。按时间核对 <code>kura.service</code> 的启动、停止、退出码或系统终止记录。systemd 时间按 UTC 展示，页面读取时间按浏览器时区显示。不要仅凭桥接状态判断服务是否崩溃。</li>
+<li>切到<strong>Agent 服务</strong>查看 <code>kura-management-agent-v2.service</code> 的连接和重试记录。网关掉电、Agent 离线或远程开关关闭时，请先看<strong>中心记录</strong>。</li>
+</ol>
+<figure><img src="images/gateway-stopped.png" alt="在 Kura 服务日志中用 Stopped kura.service 筛选已有停止记录"><figcaption>图 6e　筛选历史停止事件。停止记录本身不能证明异常退出。</figcaption></figure>
+<aside class="caution">服务日志按原文显示，不做脱敏。每页最多读取 100 行、128 KiB，单行上限 8 KiB。超长记录可能被截断。仅限管理员，注意截图和复制内容中的敏感信息。Kura 应用日志只读取当前文件，不跨文件读取已轮转的归档。文件轮转、截断或 systemd 记录被清理后，若页面提示读取位置已失效，请刷新日志。需要更早的故障片段时，应及时保留网关上的原始文件。</aside>
+<details><summary>无法读取服务日志时如何核对</summary>
+<pre><code>systemctl status yofc-agent-logs.service --no-pager
+sudo journalctl -u yofc-agent-logs.service -n 30 --no-pager
+systemctl is-active yofc-agent-journal.socket yofc-agent-kura-log.socket
+sudo -u kurad test -r /var/log/kura.log &amp;&amp; echo readable
+sudo journalctl -u kura.service -n 100 --utc --no-pager</code></pre>
+<p>组件未连接时先核对中心版本、配对和两个服务的状态。Kura 文件读取失败时，检查 <code>kurad</code> 账户、文件所有者和保留策略。本版仅支持上述固定来源，不接受自定义路径。无需放宽整机日志的权限。</p></details>
+</section>
+<section id="install"><h2>06　从中心安装 Kura</h2>
+<figure><img src="images/gateway-package.png" alt="网关管理页面中的软件包管理栏目"><figcaption>图 6f　管理员在管理页打开软件包管理。图 7 至 14 保留四网关验收时的操作和回执截图。</figcaption></figure>
+<aside class="caution">deb 维护脚本会以系统管理员权限运行。只上传已审核的发行包。SHA-256 可校验文件一致性，包名允许列表与文件摘要都无法代替发布者审核。请事先备份网关的配置、证书和业务数据。</aside>
+<ol>
+<li>在目标网关确认 <code>apt-get update</code> 成功、架构正确、磁盘空间充足。首次安装会通过已有软件源解析 Java、NetworkManager 等系统依赖，安排好维护窗口与本地恢复通道。</li>
+<li>管理员进入<strong>健康看板 → 目标网关 → 管理 → 软件包管理 → 读取已装模块</strong>。若已装 Core，改用第 7 节对应的版本操作。</li>
+<li>在<strong>Kura 软件包</strong>中选 <code>kura-core</code>，确认<strong>操作类型</strong>为“安装”。选择本地 deb 文件，单包上限 256 MiB。正式包文件名可能以 <code>kura_</code> 开头，以 deb 内部 Package 字段为准。</li>
+<li>点击<strong>上传并核对</strong>。对照发行清单逐字核对网关 ID、软件包、操作、文件名、大小及 SHA-256。勾选确认，点击<strong>确认安装 kura-core</strong>一次。上传和执行为两个独立步骤。</li>
+<li>等待中心返回任务编号和结果。Agent 下载并核对文件，校验架构、包名、版本和摘要。首次安装 Core 后尝试启动 <code>kura.service</code>。若提示服务未启动，先看日志，再决定如何修复。</li>
+</ol>
+<figure><img src="images/yofc-gw-4-kura-core-install-review.png" alt="Parallels 的 Core 包安装前核对界面"><figcaption>图 7　在 Ubuntu 网关安装 195.8 MiB 的 Core 包。此时还没有 JVM。</figcaption></figure>
+<figure><img src="images/yofc-gw-4-kura-core-install-result.png" alt="Core 安装完成并启动服务的回执"><figcaption>图 8　核对实际安装版本及服务状态。需要业务就绪证明时，应额外验证应用接口。</figcaption></figure>
+<pre><code>dpkg-query -W kura-core kura-management-agent
+systemctl is-active kura.service kura-management-agent-v2.service
+sudo journalctl -u kura.service -n 60 --no-pager</code></pre>
+<h3 id="bridge">本机桥接与旧网关升级</h3>
+<p><strong>新装网关</strong>使用第 3 节的 Agent 包并完成配对即可。安装 Core 之后，Agent 等待包管理器和当前任务结束，核对配对记录、服务身份、控制组和任务库，然后授权本机 <code>kurad</code> 使用管理套接字。若先装了 Core，配对成功后也会执行检查。</p>
+<aside>首次授权会短暂停止并恢复原来运行的 Agent 和 Kura。安排在维护时段操作。安装任务成功后，请等 Kura 启动和下一次心跳。无需重装 Core 或再次提交任务。</aside>
+<p><strong>从独立桥接包升级到内置桥接的 Agent</strong>　使用管理中心当前提供的在线升级命令。安装器在停止服务前，分别记录路径监听、定时器和桥接观察服务的开机设置与运行状态。升级成功后会自动恢复，原先禁用的项仍保持禁用。手动启动过的禁用项会恢复运行，下次开机仍按原设置处理。无需重新配对。</p>
+<p>可用下列只读命令核对结果。若软件包已成功升级，仅在恢复单元时中断，确认没有待处理的原生维护请求后，可对同一版本再次执行在线升级。安装器会继续恢复尚未完成的设置。之前用旧脚本完成升级且没有留下记录的网关，需依据原来的配置核对。</p>
+<pre><code>systemctl is-enabled yofc-agent-bridge.path yofc-agent-bridge.timer yofc-agent-bridge-observer.service
+systemctl is-active yofc-agent-bridge.path yofc-agent-bridge.timer yofc-agent-bridge-observer.service
+sudo python3 -IB /usr/lib/yofc-agent-bridge/auto_bridge.py --check</code></pre>
+<p><strong>已配对的旧网关</strong>使用 <code>kura-agent-pair</code> 登记，且仍保留原生非 Root 版 Agent 时，只需安装兼容包。适用于已经装好 Core 和准备以后再装的两种情况。新版主包已内置同一功能，两个包不要同时安装。</p>
+<pre><code>dpkg-query -W kura-management-agent
+sudo kura-agent-pair status
+DEB=kura-management-agent-bridge_0.1.0~r412.bridge4-1_arm64.deb
+echo "d87281fa0faa3ff47b16c3cac3e9f9580c67408193f15d57a4e5fcf501ca3b05  $DEB" | sha256sum -c - &amp;&amp;
+  sudo dpkg -i "./$DEB"</code></pre>
+<table><thead><tr><th>桥接状态</th><th>下一步</th></tr></thead><tbody>
+<tr><th scope="row">未安装</th><td>未检测到 Core 服务单元。需要 Kura 时，按本节步骤上传并安装。</td></tr>
+<tr><th scope="row">未授权</th><td>有 Core 服务，尚未检测到授权记录。等待自动检查。若持续显示，核对下方日志和是否有未确认的任务。</td></tr>
+<tr><th scope="row">已连接</th><td>Agent 心跳已确认桥接连通。进入<strong>管理 → 配置和目录 → 列出 Kura 配置</strong>，确认能读到配置列表。</td></tr>
+<tr><th scope="row">连接异常</th><td>已检测到授权记录，桥接还未连通。启动期间可能短暂出现。持续异常时先查看 Kura 服务和应用日志。</td></tr>
+<tr><th scope="row">未连接</th><td>没有近期桥接诊断信息。核对 Agent 版本、管理通道及状态上报服务。</td></tr>
+</tbody></table>
+<figure><img src="images/bridge-connected.png" alt="Parallels 网关的管理通道在线，Kura 桥接已连接"><figcaption>图 8a　旧版 Agent 安装兼容组件后的实测。网关 yofc-gw-4 的管理通道在线，Kura 桥接已连接。</figcaption></figure>
+<pre><code>systemctl is-active kura-management-agent-v2 kura
+systemctl is-active yofc-agent-bridge.path yofc-agent-bridge.timer yofc-agent-bridge-observer
+sudo journalctl -u yofc-agent-bridge.service -n 40 --no-pager
+sudo python3 -I -B /usr/lib/yofc-agent-bridge/auto_bridge.py --check</code></pre>
+<p>一次性检查服务完成后回到 inactive 属于正常现象。包状态变化会触发检查，另有约 45 秒的定时重试。遇到未知执行结果、身份变化或人工授权冲突时，保留原始回执并核对原任务。不要手改 UID、放开套接字权限或重新配对。</p>
+<p>卸载 Core 时仅撤销本组件建立且未改变的授权，原始记录归档到 <code>/var/lib/yofc-agent-bridge/</code>。重装后重新申请本机授权。自动桥接不会开启其他配置写入或网络管理权限。</p>
+<p>需要安装其他模块时，每次先读取现有模块，再选目标，例如 <code>kura-wires</code>。按发行清单确认模块依赖与安装顺序。完成后若需要加载新的 OSGi 模块，请按模块说明在维护窗口核对服务并安排重启。</p>
+</section>
+<section id="module"><h2>07　按模块维护与卸载</h2>
+<p>每次变更从<strong>读取已装模块</strong>开始。点击已装模块或在列表中选择软件包。确认版本后根据以下规则执行，完成后重新读取并检查业务。</p>
+<table><thead><tr><th scope="col">操作</th><th scope="col">选择条件与结果</th></tr></thead><tbody>
+<tr><th scope="row">安装</th><td>网关尚未安装该模块。提交所选模块的 deb，首次安装可能额外获取系统依赖。</td></tr>
+<tr><th scope="row">升级</th><td>上传同包名、更高 Debian 版本的 deb。版本以 dpkg 的比较结果为准。旧版本、同版本和选错模块都会被拒绝。</td></tr>
+<tr><th scope="row">重新安装</th><td>上传与已装版本相同的同名 deb。不会主动重装其他 Kura 模块。若 dpkg 处于半配置状态，先在本机诊断。</td></tr>
+<tr><th scope="row">卸载</th><td>无需上传文件。仅移除选中的包，先检查依赖冲突，使用 dpkg remove，保留配置，不执行 purge 和级联卸载。安装脚本对业务数据的处理仍以包本身为准。</td></tr>
+</tbody></table>
+<figure><img src="images/yofc-gw-1-kura-wires-upgrade-review.png" alt="选择 Wires 模块并核对更高版本"><figcaption>图 9　从旧版 Wires 升级到指定版本，其他模块不随该选择重装。</figcaption></figure>
+<figure><img src="images/yofc-gw-1-kura-wires-reinstall-result.png" alt="同版本 Wires 重装成功的任务回执"><figcaption>图 10　同版本重新安装已完成。</figcaption></figure>
+<h3>卸载整个 Kura 运行时</h3>
+<ol>
+<li>先备份。明确停机影响，保留独立的本地访问途径，特别是涉及网络模块时。</li>
+<li>先移除依赖 Core 的附加包，每次只选一个模块，并核对成功回执。遇到依赖冲突先查看反向依赖，避免强制移除。</li>
+<li>最后选择 <code>kura-core</code>，选<strong>卸载</strong>，核对目标后确认。此入口不提供移除 Agent 的操作。Java 用户不再需要观察服务时，可单独停用该用户对应的观察实例。</li>
+</ol>
+<pre><code>apt-cache rdepends --installed kura-core
+dpkg -l kura-core kura-wires kura-management-agent
+systemctl is-active kura-management-agent-v2.service
+sudo yofc-management-agent host-health</code></pre>
+<aside>dpkg 显示 <code>rc</code> 表示包已移除、配置记录仍在。Agent 应保持在线。如果没有其他 Java 进程，看板将显示“未发现 JVM”。</aside>
+<figure><img src="images/yofc-gw-1-kura-core-remove-review.png" alt="卸载 Core 前确认目标和依赖风险"><figcaption>图 11　先卸载附加模块，再核对 Core 的当前版本。</figcaption></figure>
+<figure><img src="images/yofc-gw-1-kura-core-remove-result.png" alt="中心收到 Core 卸载成功回执"><figcaption>图 12　Core 已卸载，Agent 仍可管理网关。</figcaption></figure>
+</section>
+<section id="recovery"><h2>08　核对原任务与排障</h2>
+<p>点击顶部<strong>任务记录</strong>按状态筛选或搜索当前页的任务编号、网关 ID、操作。点击任务名查看完整回执。软件包操作共用“管理网关软件包”类别，结果中的 <code>action</code>、<code>package</code>、<code>version</code> 区分实际动作。</p>
+<aside class="caution">如果收到 UNKNOWN、页面超时、断线或回执不匹配，请保留原网关、原任务编号或请求编号以及本地业务数据。不要重发。提交响应丢失时，在同一浏览器标签页刷新，重新打开同一网关的“软件包管理”，点击<strong>核对原任务</strong>。该按钮只读取原任务。查不到记录时仍须保留现场，联系管理员查证。</aside>
+<figure><img src="images/receipt-missing.png" alt="响应丢失时提示核对原任务，阻止再次提交"><figcaption>图 13　测试时主动中断了浏览器接收响应的过程，中心已接收请求。</figcaption></figure>
+<figure><img src="images/receipt-confirmed.png" alt="使用原请求编号找到已完成的安装任务"><figcaption>图 14　同一标签页刷新后，原任务核对成功。网关只收到一次安装请求。</figcaption></figure>
+<table><thead><tr><th scope="col">现象</th><th scope="col">排查顺序</th></tr></thead><tbody>
+<tr><th scope="row">无法登记或绑定</th><td>检查客户端叶证书与 CSR 公钥是否一致、网关 ID、证书有效期、服务端 SAN 和两条信任链。确认连接的是 18444 的 gRPC 监听地址。已登记时先核对原记录。</td></tr>
+<tr><th scope="row">没有软件包入口</th><td>确认管理员身份、Agent 已升级到支持 <code>system.package.manage.v1</code> 的版本、双向认证完成且有新鲜心跳。离线时上传和任务下发都会被拒绝。</td></tr>
+<tr><th scope="row">升级或卸载冲突</th><td>重新读取模块列表，检查当前版本、软件包状态和反向依赖。若已有其他包管理操作，请待其正常结束。不要删除 dpkg 锁。</td></tr>
+<tr><th scope="row">JVM 堆为空</th><td>查看 Java 进程 UID、观察服务、同用户临时目录和 PerfData 可见性。多 JVM 的汇总只覆盖观测成功的进程。共享用户下的其他 Java 进程也会计入。</td></tr>
+<tr><th scope="row">服务启动异常</th><td>检查软件源、所需的 JRE、宿主资源、端口及日志。务必区分包安装成功、服务已启动和本机 Java 管理桥已授权三个状态。</td></tr>
+</tbody></table>
+<pre><code>sudo kura-agent-pair status
+sudo journalctl -u kura-management-agent-v2.service -n 80 --no-pager
+sudo journalctl -u 'kura-management-package-updater@*' -n 80 --no-pager
+sudo journalctl -u 'yofc-jvm-observer@*' -n 30 --no-pager
+sudo dpkg --audit
+sudo tail -n 40 /var/log/dpkg.log</code></pre>
+</section>
+<section id="backup"><h2>09　SQLite 停机、备份与恢复</h2>
+<aside>使用在线接入时，还要在停止中心后备份 <code>YOFC_JOIN_VOLUME</code> 指向的卷。该卷包含在线签发私钥。用下面相同的 tar 方法单独导出并加密保存。恢复时把它还原到独立空卷，设置 <code>YOFC_JOIN_VOLUME</code> 指向恢复卷，并在创建和启动时带上 <code>-f compose.yml -f compose-online.yml</code>。只恢复数据库无法恢复签发材料。</aside>
+<p>在 <code>docker</code> 目录执行。确认所有任务都有最终结果，记录正在使用的中心版本。完整备份同一数据卷，包括 TLS 身份、任务加密材料、数据库与制品。以下示例只适用于本手册的 Compose 项目名。请先确认实际卷名。</p>
+<pre><code>docker compose -p yofc-center ps
+docker volume inspect yofc-center_console-data
+docker compose -p yofc-center stop console
+umask 077
+BACKUP="console-$(date +%Y%m%d-%H%M%S).tar.gz"
+docker run --rm --network none -v yofc-center_console-data:/state:ro \
+  debian:trixie tar -C /state -czf - . &gt; "$BACKUP"
+tar -tzf "$BACKUP" | grep '/console.db$'
+shasum -a 256 "$BACKUP"
+docker compose -p yofc-center start console</code></pre>
+<p>只需停机节省资源时，使用 <code>docker compose -p yofc-center stop</code>，后续用 <code>start</code>。备份含敏感材料，请加密离线保管。不要把运行中的单个 db 文件作为完整备份。</p>
+<details><summary>从完整冷备恢复到新卷</summary>
+<p>核对备份摘要、相同版本和容器用户 UID/GID。停止旧实例，保持原卷完整。以下 <code>yofc-restore</code> 应当是全新项目，若卷已存在立即停止。旧中心与恢复中心不得同时服务同一批网关。</p>
+<pre><code>docker compose -p yofc-center stop console
+docker volume inspect yofc-restore_console-data
+# 上一条必须明确显示卷不存在。使用经核验的同版本镜像。
+docker compose -p yofc-restore create console
+docker run --rm -i --network none -v yofc-restore_console-data:/state \
+  debian:trixie sh -ec 'test -z "$(ls -A /state)" &amp;&amp; tar -C /state -xzpf -' &lt; "$BACKUP"
+docker compose -p yofc-restore start console
+docker compose -p yofc-restore ps</code></pre>
+<p>检查登录、网关 ID、管理通道、原任务和新的采样时间。若系统意外进入首次配置页，先停机核对卷与镜像，不要在恢复卷重复初始化。若恢复失败，停止恢复实例，保留现场，再启动原项目。</p>
+</details>
+</section>
+<section id="record"><h2>10　实测记录与适用范围</h2>
+<h3>2026 年 12 月 17 日 · 从健康看板升级 Parallels 网关</h3>
+<p>验证环境为 Docker 内置 SQLite、Parallels Ubuntu 26.04 ARM64 网关 <code>yofc-gw-4</code>。先将旧版 <code>0.1.0~r414.ip1-1</code> 一次性迁移至 <code>0.1.0~r415.update1-1</code>，随后通过实际看板发起升级至 <code>0.1.0~r415.update2-1</code>。约 6 秒收到新连接和成功回执，约 12 秒确认桥接恢复。时间仅代表本次环境。</p>
+<p>中心与网关回执编号一致，已安装包摘要与发布包一致。网关 ID、IP、注册证书、Kura 版本、桥接授权和三个桥接单元的自启动设置保持原状。错误摘要、错误来源版本、无效 CSRF 令牌及重复请求均被拒绝。</p>
+<h3>2026 年 12 月 13 日 · Parallels 实机升级与 IP 核对</h3>
+<p>启动 Ubuntu 26.04 ARM64 虚拟机后，旧版 Agent 的连接来源为 <code>192.168.147.1</code>。网关通过 <code>enp0s5</code> 连接中心，实际使用 <code>10.211.55.55</code>。从 <code>0.1.0~r410.health2-1</code> 在线升级至 <code>0.1.0~r414.ip1-1</code>，保留网关 ID、客户端证书和本机桥接授权。当时的安装器需要手动恢复桥接服务。现行在线升级流程已自动处理，详见下方验证记录。列表、详情、日志页及按 IP 搜索均已核对。</p>
+<figure><img src="images/parallels-ip1.png" alt="Parallels 网关 yofc-gw-4 在线，显示 10.211.55.55，Kura 桥接已连接"><figcaption>Parallels 升级后的健康看板。IP 与网关连接管理中心所用的本机地址一致。</figcaption></figure>
+<p>在网关执行以下命令进行复核。将示例中的管理中心 IP 和端口替换为现场值。在路由结果中找 <code>src</code>，并查看 Agent 连接的本地地址。</p>
+<pre><code>ip -br addr
+ip route get 10.211.55.2
+sudo ss -tnp | grep ':18444'
+dpkg-query -W kura-management-agent
+sudo yofcgw status</code></pre>
+<h3>2026 年 12 月 13 日 · 桥接单元自动恢复验证</h3>
+<p>从升级前快照恢复了一台隔离的 Parallels Ubuntu 26.04 ARM64 测试机。每轮均从原有 Agent <code>r410.health2</code> 和独立桥接包 <code>r412.bridge4</code> 升级到 <code>r414.ip1</code>。修复随管理中心提供的 <code>installer.sh</code> 发布。下列验证使用相同脚本，三项全部启用的一轮直接从运行中的中心下载执行。</p>
+<table><thead><tr><th scope="col">升级前设置</th><th scope="col">升级后</th><th scope="col">系统重启后</th></tr></thead><tbody>
+<tr><th scope="row">三个单元均自启且运行</th><td>全部自动恢复，未手动启用或启动</td><td>三个单元均已启动</td></tr>
+<tr><th scope="row">仅定时器自启，只有路径监听在运行</th><td>自启和运行状态分别保持</td><td>仅定时器启动</td></tr>
+<tr><th scope="row">路径监听被屏蔽，定时器临时启用，观察服务手动启动</th><td>屏蔽、临时启用和手动运行均保持</td><td>此组合未做重启测试</td></tr>
+</tbody></table>
+<p>各轮均核对了配对文件、证书、初始化回执及原桥接授权。副本不能连接原管理通道，避免使用相同网关身份同时上线。中心更新后，原机 <code>yofc-gw-4</code> 在线，地址仍为 <code>10.211.55.55</code>，Kura 桥接已连接。</p>
+<h3>2026 年 12 月 13 日 · 早期隔离网关 IP 验证</h3>
+<p>在独立的 Debian 13 ARM64 网关上，从 <code>0.1.0~r413.join6-1</code> 升级到 <code>0.1.0~r414.ip1-1</code>。升级前显示连接来源，升级后显示网卡地址，网关 ID 和名称保持不变。停止 Agent 后检查了列表、详情和接口，重启后地址自动恢复。运行中的 SQLite 中心已更新，当时 Parallels 网关保持挂起，已核对其离线显示。后续启动和升级结果见本节首段。</p>
+<h3>2026 年 12 月 13 日 · 网关自主注册</h3>
+<p>两套隔离的 SQLite 中心与一台 Debian 13 ARM64 OrbStack 网关完成在线安装、单次密钥注册、IP 默认名、改名、跨中心切换、离线注销和重启验证。暂停原中心时能持新密钥加入另一中心。注销后重启虚拟机，Agent 运行，绑定和远程开关均关闭。原中心恢复后记录自动停用。升级至 <code>0.1.0~r413.join6-1</code> 后核对包摘要、原 ID、连接和同版本再次升级。此轮沿用原中心 SQLite 卷，保留 Parallels 登记，未唤醒或升级该虚拟机。</p>
+<h3>早期部署和四网关验证</h3>
+<p>2026 年 12 月 12 日，在 1 个 Docker 中心、3 台 Debian 13 ARM64 OrbStack 和 1 台 Ubuntu 26.04 ARM64 Parallels 上实测。测试容器在已有 R409 运行镜像中挂载本轮构建的 Linux ARM64 服务端和 React 静态文件。第 2 节给出从源码重新构建的入口。</p>
+<table><thead><tr><th scope="col">核对项</th><th scope="col">现场结果</th></tr></thead><tbody>
+<tr><th scope="row">独立接入</th><td>首轮四台均在没有 Kura 时安装并绑定 Agent。第二轮三台已修正 cgroup 配额的 Agent 和一台保留原身份的 Parallels 同时在线。未授权本机 Java 管理桥。</td></tr>
+<tr><th scope="row">Parallels</th><td>本轮安装 Agent health2 和原发行版 Core。观察服务通过本机 systemd 覆盖项使用正常的 /proc 可见性。重启后 Agent、Core、观察服务均自动恢复。health3 已包含此修正。</td></tr>
+<tr><th scope="row">模块变更</th><td>health3 网关通过浏览器安装 Core、安装 Wires、升级、同版本重装、卸载 Wires、卸载 Core。卸载后 Agent 在线，未发现 JVM。单模块操作实测对象为 Wires。</td></tr>
+<tr><th scope="row">失败处理</th><td>停止一台 Agent 后，上传返回 HTTP 409，已撤销能力的任务请求返回 422。另一台在安装响应被截断后通过原请求找回成功回执。最终 15 条软件包任务全部成功，其中含 8 次清单读取和 7 次实际变更。</td></tr>
+<tr><th scope="row">默认数据库</th><td>首次配置实际使用 SQLite。仅登记 Parallels 的冷备恢复到空卷后，原证书绑定和采样均恢复。原四网关演示结束后已清理临时网关。随后在 Parallels 上重新接入完整镜像的 SQLite 中心。</td></tr>
+</tbody></table>
+<h3>整页管理和日志功能追加验证</h3>
+<p>日志功能验证时，2026 年 12 月 12 日，完整 ARM64 镜像 <code>yofc-health-resume:20261212-history</code> 启动后使用原 SQLite 卷。原证书连接一台 Parallels 网关，实际读取 Kura 应用、Kura 服务、Agent 服务三种日志。当时网关本机 Java 管理桥尚未授权。另在隔离的进程、网络和挂载命名空间中运行同一文件读取器，在看不到 Kura 进程和管理套接字的条件下分 7 页读完 619 行日志，前 6 页各 100 行，最后 19 行。按原文逐行比对，内容和顺序一致。测试期间没有停止正在运行的 Kura。</p>
+<p>实际页面向下滚动自动加载到 200 行，继续手动加载至 619 行，刷新后回到最新 100 行。另在独立 SQLite 测试中心分 3 页读取 206 条记录。翻页期间插入的新记录未混入旧页。</p>
+<details><summary>核对原四网关使用的发行包</summary>
+<pre><code>kura-core 6.0.0+api2~git20261208144228.1011f51-1  arm64
+SHA-256  1b0b91b5cc025938cdd388897a015565fea20fd84f016d88642c604643773124
+
+kura-wires 3.0.0+api2~git20261202183932.6e40ef4-1  all
+SHA-256  19554ba5761c2f58ed669a9bb03a524cb27255006f22d5893299fa416c8522c5
+
+kura-wires 3.0.0+api2~git20261202191014.36b6aff-1  all
+SHA-256  55bf27ddc9e02ab323266b13783078ec10b0ff8d5093f7e8216ee232e8c6b706</code></pre>
+</details>
+<p>本次未改动 Kura 源码。物理网关、其他架构、其他可选模块的完整组合与实际工业网络切换未纳入本轮签收。</p>
+<h3>自动桥接与旧版升级</h3>
+<p>2026 年 12 月 12 日，管理中心更新至 <code>yofc-health-resume:20261212-bridge2</code>，沿用原 SQLite 数据卷。Parallels 的 Ubuntu 26.04.1 ARM64 网关保留原 health2 Agent 和已安装的 Core，单独安装 bridge4 兼容包。管理中心确认已连接，列出配置和读取清单摘要均成功。升级前的证书、配对、初始化、开关和任务记录核对一致。重复检查未重启服务。</p>
+<p>全新 Debian 13 ARM64 临时网关通过主包配对，未装 Core 时显示“未安装”。从中心上传同一发行版 Core 后，第一次检查因包管理未结束而延后，定时重试完成了授权。卸载后管理通道在线，原授权已撤销。再次安装后自动恢复桥接。两次安装后都成功读取了配置列表和清单摘要。卸载与重装只在临时网关执行。</p>
+</section>
+</main></div>
+<dialog aria-label="截图放大预览"><button type="button">关闭预览</button><img alt=""></dialog>
+<script>
+const dialog = document.querySelector("dialog")
+const preview = dialog.querySelector("img")
+for (const img of document.querySelectorAll("figure img")) {
+  const control = document.createElement("button")
+  control.type = "button"
+  control.setAttribute("aria-label", "放大查看" + img.alt)
+  img.before(control)
+  control.append(img)
+  control.onclick = () => {
+    preview.alt = img.alt
+    preview.src = img.src
+    dialog.showModal()
+    dialog.scrollTop = 0
+  }
+}
+dialog.querySelector("button").onclick = () => dialog.close()
+dialog.onclick = e => { if (e.target === dialog) dialog.close() }
+</script>
+</body></html>
