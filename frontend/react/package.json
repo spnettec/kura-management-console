@@ -11,6 +11,9 @@
     "typecheck": "tsc --noEmit",
     "generate": "openapi-typescript ../../docs/openapi-v1.json -o src/api/schema.d.ts",
     "build": "npm run typecheck && vite build",
+    "build:embedded": "tsc -p embedded && python3 embedded/build.py",
+    "test:embedded": "node --test embedded/*.test.mjs embedded/browser.mjs",
+    "check:embedded": "node embedded/live-check.mjs",
     "test:browser": "playwright test",
     "test:imported": "playwright test --config playwright.imported.config.ts"
   },
