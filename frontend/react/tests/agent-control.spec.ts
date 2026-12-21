@@ -4,6 +4,7 @@ import {resolve} from 'node:path';
 // Browser/bridge contracts only. No native controller, PAM or service is invoked.
 const storage='yofc.kura.local-switch-grant.v1';
 const scope='d31eb6d9-7213-49ac-884e-e02ce42de42b';
+const maintenance='6f8c5750-7660-443b-a7fa-aa0195fcad17';
 const original='8b4f452e-04fe-46b8-8b0c-6fabee8898b2';
 type Model={request:string|null,pending:boolean,active:boolean,initialization?:string,source?:string};
 async function bridge(page:Page,mode='normal',model:Model={request:null,pending:false,active:false}) {
@@ -20,6 +21,16 @@ async function bridge(page:Page,mode='normal',model:Model={request:null,pending:
       readiness:model.pending?'REFUSED':'READY',allStopped:!model.active,
       services:['kura.service','kura-management-agent-v2.service','kura-management-agent-enrollment.socket','kura-management-enrollment-reader.socket'].map(unit=>
         ({unit,state:model.active?'active':'inactive',pid:unit.endsWith('.socket')?null:model.active?42:0,connections:unit.endsWith('.socket')?0:null,jobPending:false}))};
+    if(command==='agent-maintenance-active') {
+      if(model.active || mode==='no-receipt')return null;
+      return {operationId:maintenance,initializationId:namespace,state:'STOPPED',
+        currentStopped:mode!=='changed-units',authorizationId:mode==='different-grant'?scope:model.request};
+    }
+    expect(['agent-authorize','agent-complete','agent-status']).toContain(command);
+    if(command!=='agent-status'){
+      expect(args).toContain('--maintenance');
+      expect(args[args.indexOf('--maintenance')+1]).toBe(maintenance);
+    }
     const request=args[args.indexOf('--operation')+1],initial=args[args.indexOf('--initialization')+1];
     expect(initial).toBe(namespace);expect(options.superuser).toBe('require');
     const saved=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)!),storage);
@@ -83,13 +94,28 @@ test('another Root context is read without querying or replacing the saved origi
   await page.goto('/');await inspect(page);await expect(page.locator('#agentObserve')).toBeDisabled();
   await page.locator('#agentObserve').dispatchEvent('click');
   await idle(page);await expect(page.locator('#agentResult')).toContainText('another installation');
-  expect(calls.every(row=>row.args[2]==='agent-overview')).toBe(true);
+  expect(calls.every(row=>['agent-overview','agent-maintenance-active'].includes(row.args[2]))).toBe(true);
   expect(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)!).requestId,storage)).toBe(original);
 });
 test('running services do not offer a grant or perform stop and start through this page',async({page})=>{
   const {calls}=await bridge(page,'active');await page.goto('/');await inspect(page);
   await expect(page.locator('#agentGrant')).toBeDisabled();await expect(page.locator('#agentApprove')).toBeDisabled();
-  expect(writes(calls)).toHaveLength(0);expect(calls.every(row=>row.args[2]==='agent-overview')).toBe(true);
+  expect(writes(calls)).toHaveLength(0);expect(calls.every(row=>['agent-overview','agent-maintenance-active'].includes(row.args[2]))).toBe(true);
+});
+for (const mode of ['no-receipt', 'changed-units']) {
+  test(`inactive services alone cannot authorize a grant: ${mode}`, async ({page})=>{
+    const {calls}=await bridge(page,mode);await page.goto('/');await inspect(page);
+    await expect(page.locator('#agentGrant')).toBeDisabled();
+    await expect(page.locator('#agentApprove')).toBeDisabled();
+    expect(calls.map(row=>row.args[2])).toEqual(['agent-overview','agent-maintenance-active']);
+  });
+}
+test('a different maintenance authorization cannot complete a pending grant',async({page})=>{
+  const {calls}=await bridge(page,'different-grant',{request:original,pending:true,active:false});
+  await page.goto('/');await inspect(page);await page.locator('#agentObserve').click();await idle(page);
+  await expect(page.locator('#agentComplete')).toBeDisabled();
+  expect(calls.some(row=>row.args[2]==='agent-status')).toBe(true);
+  expect(writes(calls)).toHaveLength(0);
 });
 test('storage failure blocks dispatch before the Root authorization boundary',async({page})=>{
   const {calls}=await bridge(page);await page.goto('/');await inspect(page);

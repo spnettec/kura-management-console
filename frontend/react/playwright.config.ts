@@ -40,12 +40,30 @@ const liveProfile = process.env.KURA_BROWSER_LIVE_PROFILE;
 if (liveProfile && !liveProfiles[liveProfile]) {
   throw new Error(`KURA_BROWSER_LIVE_PROFILE must be one of ${Object.keys(liveProfiles).join(", ")}`);
 }
+const cockpit = ["**/agent-control.spec.ts", "**/host-installer.spec.ts", "**/native-package.spec.ts"];
+const cockpitUrl = "http://127.0.0.1:18472";
+
 export default defineConfig({
   testDir: "tests",
-  // Live fixtures have distinct lifecycle/preconditions and are explicitly selected after the local gate.
+  // The host installer and Agent controls are delivered by Cockpit at its own origin.
+  // Live profiles keep their original, explicitly selected setup and lifecycle.
   ...(liveProfile
     ? { testMatch: liveProfiles[liveProfile] }
-    : { testIgnore: Object.values(liveProfiles) }),
+    : {
+        projects: [
+          { name: "console", testIgnore: [...Object.values(liveProfiles), ...cockpit] },
+          {
+            name: "cockpit",
+            testMatch: cockpit,
+            use: { baseURL: cockpitUrl, locale: "en-US", viewport: { width: 1280, height: 1350 } },
+          },
+        ],
+        webServer: {
+          command: "python3 -m http.server 18472 --bind 127.0.0.1 --directory ../../packaging/cockpit",
+          url: cockpitUrl,
+          reuseExistingServer: false,
+        },
+      }),
   workers: 1,
   fullyParallel: false,
   use: {
