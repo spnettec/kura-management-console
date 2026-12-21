@@ -3633,11 +3633,967 @@
           }
         }
       }
+    },
+    "/api/v1/gateways/{id}/packages/upload": {
+      "post": {
+        "operationId": "uploadGatewayPackage",
+        "description": "Stage a Debian archive for a gateway with an authenticated active Agent. Administrators must inspect the returned SHA-256 before submitting a separate package task.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Filename",
+            "required": true,
+            "description": "Percent-encoded basename ending in .deb",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary",
+                "maxLength": 268435456
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Staged package receipt",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatewayPackageArtifact"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid filename or archive"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Admin authority and CSRF protection required"
+          },
+          "404": {
+            "description": "Gateway not enabled for this tenant"
+          },
+          "409": {
+            "description": "No suitable live Agent connection"
+          },
+          "413": {
+            "description": "Archive too large"
+          },
+          "503": {
+            "description": "Storage unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/gateways/{id}/logs": {
+      "get": {
+        "description": "Read up to 100 older connection changes and operations per page in the authenticated tenant. No task payloads.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 512
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatewayLogs"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Typed API error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Typed API error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Typed API error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Typed API error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Typed API error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/gateways/{id}/service-logs": {
+      "post": {
+        "description": "Admin only. Fetch up to 100 lines from the paired Agent over mTLS. The response is not stored in the task history.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReadServiceLogs"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceLogs"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Typed API error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Typed API error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Typed API error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Typed API error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Typed API error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Typed API error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Typed API error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unsupported source or unexpected field",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/join": {
+      "get": {
+        "summary": "List gateway keys (administrator)",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "createdAt": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "expiresAt": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "format": "date-time"
+                          },
+                          "reusable": {
+                            "type": "boolean"
+                          },
+                          "disabled": {
+                            "type": "boolean"
+                          },
+                          "uses": {
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "createdAt",
+                          "expiresAt",
+                          "reusable",
+                          "disabled",
+                          "uses"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "installer": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "origin": {
+                              "type": "string"
+                            },
+                            "pin": {
+                              "type": "string"
+                            },
+                            "architecture": {
+                              "type": "string"
+                            },
+                            "version": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "origin",
+                            "pin",
+                            "architecture",
+                            "version"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "now": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "installer",
+                    "now"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create a key (returned only once)",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "authKey": {
+                      "type": "string"
+                    },
+                    "expiresAt": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date-time"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "authKey",
+                    "expiresAt"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "reusable": {
+                    "type": "boolean"
+                  },
+                  "minutes": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      15,
+                      60,
+                      1440,
+                      10080,
+                      43200,
+                      129600
+                    ]
+                  }
+                },
+                "required": [
+                  "name",
+                  "reusable",
+                  "minutes"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/join/{id}": {
+      "post": {
+        "summary": "Disable a key",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "delete": {
+        "summary": "Remove a key",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/join/redeem": {
+      "post": {
+        "summary": "Enroll or resume a gateway certificate request",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "certificatePem": {
+                      "type": "string"
+                    },
+                    "endpoint": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "certificatePem",
+                    "endpoint"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "authKey": {
+                    "type": "string"
+                  },
+                  "csr": {
+                    "type": "string"
+                  },
+                  "ip": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "authKey",
+                  "csr",
+                  "ip"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/join/leave": {
+      "post": {
+        "summary": "Acknowledge a signed local disconnect",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "received": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "received"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "certificatePem": {
+                    "type": "string"
+                  },
+                  "signature": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "certificatePem",
+                  "signature"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/gateways/{id}/name": {
+      "put": {
+        "summary": "Change the display name",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/gateways/{id}/agent-upgrade": {
+      "post": {
+        "summary": "Upgrade the authenticated Agent to the published signed package (administrator)",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "expectedVersion": {
+                    "type": "string"
+                  },
+                  "targetVersion": {
+                    "type": "string"
+                  },
+                  "sha256": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "expectedVersion",
+                  "targetVersion",
+                  "sha256"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Queued. Follow agentUpdate on the gateway for the verified outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "state": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "state"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied"
+          },
+          "409": {
+            "description": "Release, gateway or maintenance state changed"
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
+      "HostHealth": {
+        "type": "object",
+        "properties": {
+          "bridgeStatus": {
+            "description": "Fresh local observation when the live control heartbeat reports no Kura registration. Omitted for older gateways.",
+            "type": "string",
+            "enum": [
+              "NOT_INSTALLED",
+              "UNAUTHORIZED",
+              "DISCONNECTED"
+            ]
+          },
+          "cpuBasisPoints": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "memory": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "totalBytes": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  "availableBytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "totalBytes",
+                  "availableBytes"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "jvm": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "processes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "rssBytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "osThreads": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "hotspot": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "observed": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "heapUsedBytes": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "heapCommittedBytes": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "liveThreads": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "gcCollections": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "observed",
+                          "heapUsedBytes",
+                          "heapCommittedBytes",
+                          "liveThreads",
+                          "gcCollections"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "processes",
+                  "rssBytes",
+                  "osThreads",
+                  "hotspot"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "cpuBasisPoints",
+          "memory",
+          "jvm"
+        ],
+        "description": "Latest fresh host observation from the Agent. A missing counter is unavailable. CPU uses basis points. JVM process counters and optional HotSpot heap counters have different coverage."
+      },
       "Gateway": {
+        "description": "A tenant gateway. Health is absent or null for legacy Agents and offline devices.",
         "type": "object",
         "properties": {
           "id": {
@@ -3676,6 +4632,16 @@
           "revision": {
             "type": "integer"
           },
+          "health": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HostHealth"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "uptimeSeconds": {
             "type": "integer"
           },
@@ -3688,6 +4654,88 @@
           "certificateSha256": {
             "type": "string",
             "pattern": "^[a-f0-9]{64}$"
+          },
+          "ipAddress": {
+            "description": "Current management interface IP. Null while offline or unavailable. Display only.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ipSource": {
+            "description": "agent reports its local socket IP. peer is the observed transport address and may reflect NAT.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "agent",
+              "peer",
+              null
+            ]
+          },
+          "agentUpdate": {
+            "type": "object",
+            "properties": {
+              "availableVersion": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sha256": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "canUpgrade": {
+                "type": "boolean"
+              },
+              "reason": {
+                "type": "string",
+                "enum": [
+                  "UNAVAILABLE",
+                  "ARCHITECTURE",
+                  "LEGACY",
+                  "AVAILABLE",
+                  "CURRENT"
+                ]
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "IDLE",
+                  "QUEUED",
+                  "RUNNING",
+                  "FAILED",
+                  "UNKNOWN",
+                  "SUCCEEDED"
+                ]
+              },
+              "targetVersion": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "error": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "availableVersion",
+              "sha256",
+              "canUpgrade",
+              "reason",
+              "state",
+              "targetVersion",
+              "error"
+            ],
+            "additionalProperties": false
           }
         },
         "required": [
@@ -3801,7 +4849,13 @@
               45,
               46,
               47,
-              48
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54
             ]
           },
           "state": {
@@ -3973,7 +5027,13 @@
               "firewall.imported.outcome",
               "firewall.imported.source.review",
               "firewall.imported.source.observe",
-              "firewall.imported.source.outcome"
+              "firewall.imported.source.outcome",
+              "kura.catalog.read",
+              "kura.deployment.install.upload",
+              "kura.deployment.install.url",
+              "kura.deployment.uninstall",
+              "kura.admin.action",
+              "system.package.upgrade"
             ]
           },
           "idempotencyKey": {
@@ -4037,6 +5097,9 @@
           },
           "importedFirewall": {
             "$ref": "#/components/schemas/ImportedFirewallRequest"
+          },
+          "kuraPackageUpgrade": {
+            "$ref": "#/components/schemas/KuraPackageUpgrade"
           }
         },
         "required": [
@@ -7410,6 +8473,195 @@
           "operationId",
           "state"
         ]
+      },
+      "KuraPackageUpgrade": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Admin only. Nonempty actions require system.package.manage.v1 and an active authenticated Agent. Inventory and remove omit the artifact fields.",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "inventory",
+              "install",
+              "upgrade",
+              "reinstall",
+              "remove"
+            ]
+          },
+          "packageName": {
+            "type": "string"
+          },
+          "expectedVersion": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "artifactId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "filename": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "sizeBytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 268435456
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      },
+      "GatewayPackageArtifact": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "artifactId",
+          "filename",
+          "sha256",
+          "sizeBytes"
+        ],
+        "properties": {
+          "artifactId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "filename": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "sizeBytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 268435456
+          }
+        }
+      },
+      "GatewayLogEntry": {
+        "type": "object",
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "task",
+              "gateway.register",
+              "gateway.logs.agent",
+              "gateway.logs.kura",
+              "gateway.logs.application",
+              "online",
+              "offline",
+              "heartbeat",
+              "bridgeUp",
+              "bridgeDown"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "operation": {
+            "type": "integer"
+          },
+          "state": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "at",
+          "kind"
+        ],
+        "additionalProperties": false
+      },
+      "GatewayLogs": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "$ref": "#/components/schemas/GatewayLogEntry"
+            }
+          },
+          "nextCursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 512,
+            "description": "Pass unchanged to read older entries. Null marks the end of available history."
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "ReadServiceLogs": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "agent",
+              "kura",
+              "application"
+            ]
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 512,
+            "description": "Optional position from the previous page for this gateway and source"
+          }
+        },
+        "required": [
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "ServiceLogs": {
+        "type": "object",
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "lines": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "string",
+              "maxLength": 8192
+            }
+          },
+          "truncated": {
+            "type": "boolean"
+          },
+          "nextCursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 512,
+            "description": "Pass unchanged to read older entries. Null marks the end of available history."
+          }
+        },
+        "required": [
+          "at",
+          "lines",
+          "truncated"
+        ],
+        "additionalProperties": false
       }
     },
     "securitySchemes": {
