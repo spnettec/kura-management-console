@@ -1,0 +1,7 @@
+.snapshots { display: grid; gap: 16px; min-width: 0; }
+.snapshots > ul { list-style: none; padding: 0; margin: 0; }
+.snapshots > ul > li { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 11px 0; border-top: 1px solid #e4ebf2; }
+.snapshots > ul > li > div:first-child { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; font-variant-numeric: tabular-nums; }
+.snapshots > ul > li > div:first-child > span:last-child:not(.ant-tag), .snapshots .muted { color: #536a80; font-size: 13px; }
+.snapshots .ant-pagination { margin-left: auto; }
+.snapshot-ids { padding: 15px 0; font-variant-numeric: tabular-nums; }

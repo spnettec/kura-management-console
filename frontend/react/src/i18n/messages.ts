@@ -1,7 +1,5 @@
 // Each entry must have Chinese and English. Keys are checked at call sites.
 export const messages = {
-  "installation.tenant": ["组织标识", "Organization identifier"],
-  "gateway.status": ["查询状态", "Query status"],
   "pkg.agentOnly": ["仅 Agent", "Agent only"],
   "pkg.incomplete": ["软件包状态异常，请在本机处理后重新读取。", "Unexpected package state. Resolve it locally and reload the inventory."],
   "pkg.idle": ["未安装", "Not installed"],

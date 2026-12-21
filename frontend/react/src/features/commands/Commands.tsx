@@ -1,10 +1,15 @@
-import { Alert, Drawer, Table, Tag } from "antd";
+import { Alert, Drawer, Input, Table, Tag } from "antd";
 import { useState } from "react";
 import type { Task } from "../../api/client";
 import { LanguageSwitcher, useI18n } from "../../i18n/I18n";
 import { translatedCode } from "../../i18n/core";
 export function Commands({ items }: { items: Task[] }) {
   const { t, dateTime } = useI18n();
+  const [query,setQuery] = useState("");
+  const [state,setState] = useState("");
+  const term=query.trim().toLowerCase();
+  const visible=items.filter(item=>(!state||item.state===state) &&
+    [item.id,item.gatewayId,translatedCode(t,"operation",item.operation)].some(value=>value.toLowerCase().includes(term)));
   const [selectedId, setSelectedId] = useState<string>();
   const selected = items.find(task => task.id === selectedId);
   const result = selected?.result as { id?: unknown; state?: unknown; bootVerified?: unknown; kuraRecoveryVerified?: unknown; plan?: { id?: unknown; state?: unknown; bootVerified?: unknown; kuraRecoveryVerified?: unknown }; submitted?: unknown; newManagementConnectionVerified?:unknown; reconciliation?: { source?: unknown; state?: unknown; commandId?: unknown; operation?: unknown; transactionId?:unknown; requestSha256?:unknown; journalSha256?:unknown } } | null;
@@ -47,10 +52,22 @@ export function Commands({ items }: { items: Task[] }) {
   const configurationProof = proved && proof?.source === "configuration.journal.v1";
   return (
     <>
+      <div className="fleet-toolbar">
+        <div className="fleet-heading"><h2>{t("table.tasks")}</h2></div>
+        <div className="fleet-search">
+          <Input allowClear value={query} onChange={e=>setQuery(e.target.value)} aria-label={t("health.taskSearch")} placeholder={t("health.taskSearch")}/>
+          <select value={state} onChange={e=>setState(e.target.value)} aria-label={t("task.state")}>
+            <option value="">{t("health.taskAll")}</option>
+            {["QUEUED","RUNNING","SUCCEEDED","FAILED","EXPIRED","UNKNOWN"].map(code=>
+              <option key={code} value={code}>{translatedCode(t,"state",code)} ({items.filter(item=>item.state===code).length})</option>)}
+          </select>
+        </div>
+      </div>
       <Table<Task>
+        scroll={{x:720}}
         rowKey="id"
         pagination={false}
-        dataSource={items}
+        dataSource={visible}
         columns={[
           {
             title: t("task.name"),

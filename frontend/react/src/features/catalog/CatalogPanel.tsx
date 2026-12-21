@@ -33,7 +33,8 @@ export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Sessio
   const canUpgrade =
     user.role === "admin" &&
     gateway.online &&
-    gateway.capabilities.includes("system.package.upgrade.v1");
+    gateway.capabilities.includes("system.package.upgrade.v1") &&
+    !gateway.capabilities.includes("system.package.manage.v1");
 
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<unknown>();

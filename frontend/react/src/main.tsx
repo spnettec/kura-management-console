@@ -20,11 +20,36 @@ import { InitialSetup } from "./features/access/InitialSetup";
 import { Settings } from "./features/settings/Settings";
 import { DatabaseRecovery } from "./features/settings/DatabaseRecovery";
 import { ChangePassword } from "./features/access/ChangePassword";
+import { Icon } from "./features/gateways/HealthBoard";
+import { RegisterGateway } from "./features/gateways/RegisterGateway";
+import { useGatewayRoute } from "./features/gateways/gatewayRoute";
+import { JoinKeys } from "./features/gateways/JoinKeys";
 import { Gateways } from "./features/gateways/Gateways";
 import { Commands } from "./features/commands/Commands";
 import "./style.css";
+import "./features/gateways/gatewayPage.css";
+// Use the complete tenant roster, not just the first hundred devices.
+async function roster(signal: AbortSignal) {
+  const rows = new Map<string, Gateway>();
+  for (let offset = 0; offset <= 100000; offset += 100) {
+    const { items } = await api<{ items: Gateway[] }>(
+      `/gateways?offset=${offset}`,
+      "GET",
+      undefined,
+      undefined,
+      signal,
+    );
+    for (const gateway of items) {
+      if (rows.has(gateway.id)) throw new Error("Roster changed while paging");
+      rows.set(gateway.id, gateway);
+    }
+    if (items.length < 100) return Array.from(rows.values());
+  }
+  throw new Error("Gateway limit exceeded");
+}
+
 function App() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [user, setUser] = useState<Session | null>();
   const [gateways, setGateways] = useState<Gateway[]>([]);
   const [tasks, setTasks] = useState<Task[]>([]);
@@ -33,17 +58,30 @@ function App() {
     "connecting" | "online" | "reconnecting"
   >("connecting");
   const [offset, setOffset] = useState(0);
+  const [updated, setUpdated] = useState<number>();
+  const [stale, setStale] = useState(false);
+  const [loadError, setLoadError] = useState<unknown>();
+  const [sent, setSent] = useState(false);
+  const controller = useRef<AbortController | undefined>(undefined);
   const sessionGeneration = useRef(0);
   const refreshSequence = useRef(0);
   const clearSessionData = useCallback(() => {
     sessionGeneration.current++;
+    controller.current?.abort();
+    setUpdated(undefined);
+    setStale(false);
+    setLoadError(undefined);
+    setSent(false);
+    setStream("connecting");
     setGateways([]);
     setTasks([]);
     setOffset(0);
     setError(null);
   }, []);
+  const route = useGatewayRoute();
   const commands = location.pathname === "/commands";
-  const settings = location.pathname === "/settings";
+  const keys = location.pathname === "/keys";
+  const settings = keys || location.pathname === "/settings";
   const loadSession = useCallback(async () => {
     clearSessionData();
     const generation = sessionGeneration.current;
@@ -63,18 +101,37 @@ function App() {
   const refresh = useCallback(async () => {
     const generation = sessionGeneration.current;
     const sequence = ++refreshSequence.current;
+    controller.current?.abort();
+    const request = new AbortController();
+    controller.current = request;
+    const timer = setTimeout(() => request.abort(), 12000);
     try {
-      const [g, t] = await Promise.all([
-        api<{ items: Gateway[] }>(`/gateways?offset=${offset}`),
-        api<{ items: Task[] }>(`/tasks?offset=${offset}`),
-      ]);
-      if (
-        generation === sessionGeneration.current &&
-        sequence === refreshSequence.current
-      ) {
-        setGateways(g.items);
-        setTasks(t.items);
+      if (commands) {
+        const result = await api<{ items: Task[] }>(
+          `/tasks?offset=${offset}`,
+          "GET",
+          undefined,
+          undefined,
+          request.signal,
+        );
+        if (
+          generation !== sessionGeneration.current ||
+          sequence !== refreshSequence.current
+        )
+          return;
+        setTasks(result.items);
+      } else if (!settings) {
+        const result = await roster(request.signal);
+        if (
+          generation !== sessionGeneration.current ||
+          sequence !== refreshSequence.current
+        )
+          return;
+        setGateways(result);
       }
+      setUpdated(Date.now());
+      setStale(false);
+      setLoadError(undefined);
     } catch (e) {
       if (
         generation !== sessionGeneration.current ||
@@ -84,48 +141,82 @@ function App() {
       if (e instanceof ApiError && e.status === 401) {
         clearSessionData();
         setUser(null);
-      } else setError(e);
+      } else {
+        setStale(true);
+        setLoadError(e);
+      }
+    } finally {
+      clearTimeout(timer);
+      if (controller.current === request) controller.current = undefined;
     }
-  }, [offset, clearSessionData]);
+  }, [offset, commands, settings, clearSessionData]);
   useEffect(() => {
     void loadSession();
   }, [loadSession]);
   useEffect(() => {
     if (!user || user.mustChangePassword) return;
-    void refresh();
     const source = new EventSource("/api/v1/events");
-    let closed = false;
-    let running = false;
-    let dirty = false;
+    let closed = false,
+      dirty = false,
+      running = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
+    let lastRequest = 0;
     const schedule = () => {
       dirty = true;
       if (closed || running || timer) return;
-      timer = setTimeout(async () => {
-        timer = undefined;
-        if (closed) return;
-        dirty = false;
-        running = true;
-        await refresh();
-        running = false;
-        if (dirty) schedule();
-      }, 100);
+      // One trailing read for bursts of simultaneous heartbeats.
+      timer = setTimeout(
+        async () => {
+          timer = undefined;
+          if (closed) return;
+          dirty = false;
+          running = true;
+          lastRequest = Date.now();
+          await refresh();
+          running = false;
+          if (dirty) schedule();
+        },
+        Math.max(100, 1000 - (Date.now() - lastRequest)),
+      );
     };
-    source.onopen = () => setStream("online");
+    schedule();
+    source.onopen = () => {
+      setStream("online");
+      schedule();
+    };
     source.onerror = () => {
       setStream("reconnecting");
-      void loadSession();
+      schedule();
     };
-    for (const event of ["gateway", "task", "resync"])
-      source.addEventListener(event, schedule);
+    source.addEventListener(commands ? "task" : "gateway", schedule);
+    source.addEventListener("resync", schedule);
+    const interval = setInterval(() => {
+      if (!document.hidden && Date.now() - lastRequest >= 7000) schedule();
+    }, 2500);
+    const visible = () => {
+      if (!document.hidden) schedule();
+    };
+    document.addEventListener("visibilitychange", visible);
     return () => {
       closed = true;
       clearTimeout(timer);
+      clearInterval(interval);
+      document.removeEventListener("visibilitychange", visible);
       source.close();
+      ++refreshSequence.current;
+      controller.current?.abort();
     };
-  }, [user?.id, refresh, loadSession]);
+  }, [user?.id, user?.mustChangePassword, commands, refresh]);
+  useEffect(() => {
+    if (!updated || settings) return;
+    const expire = setTimeout(
+      () => setStale(true),
+      Math.max(0, updated + 15000 - Date.now()),
+    );
+    return () => clearTimeout(expire);
+  }, [updated, settings]);
   async function command(id: string, operation: string) {
-    if (!user) return;
+    if (!user || stale) return;
     try {
       await api(
         `/gateways/${encodeURIComponent(id)}/tasks`,
@@ -134,6 +225,7 @@ function App() {
         user.csrf,
       );
       setError(null);
+      setSent(true);
       await refresh();
     } catch (e) {
       setError(e);
@@ -157,154 +249,209 @@ function App() {
     );
   if (!user) return <Login onLogin={loadSession} />;
   if (user.mustChangePassword)
-    return (
-      <ChangePassword
-        user={user}
-        onDone={loadSession}
-      />
-    );
-  const online = gateways.filter((g) => g.online).length;
+    return <ChangePassword user={user} onDone={loadSession} />;
+  const title = keys ? t("join.title") : settings
+    ? t("app.settings")
+    : commands
+      ? t("app.tasks")
+      : t("app.gateways");
+  const dashboard = !commands && !settings;
+  const detail = dashboard && !!route.id;
+  const live = (
+    <div className="live-line" role="status">
+      <span className={`stream ${stale ? "stale" : stream}`}>
+        <i />
+        {stale
+          ? t("health.unavailable")
+          : stream === "reconnecting"
+            ? t("health.slow")
+            : t(`stream.${stream}`)}
+      </span>
+      {updated && (
+        <time dateTime={new Date(updated).toISOString()}>
+          {t("health.sync", {
+            time: new Date(updated).toLocaleTimeString(locale, {
+              hour12: false,
+            }),
+          })}
+        </time>
+      )}
+    </div>
+  );
+  const refreshButton = (
+    <Button icon={<Icon name="refresh" />} onClick={() => void refresh()}>
+      {t("app.refresh")}
+    </Button>
+  );
+  const nav = [
+    {
+      href: "/gateways",
+      label: t("health.title"),
+      icon: "pulse" as const,
+      active: dashboard,
+    },
+    {
+      href: "/commands",
+      label: t("app.tasks"),
+      icon: "tasks" as const,
+      active: commands,
+    },
+    ...(user.role === "admin"
+      ? [
+          {
+            href: "/keys",
+            label: t("join.title"),
+            icon: "shield" as const,
+            active: keys,
+          },
+          {
+            href: "/settings",
+            label: t("app.settings"),
+            icon: "settings" as const,
+            active: settings && !keys,
+          },
+        ]
+      : []),
+  ];
   return (
     <div className="app-shell">
-      <aside className="sidebar">
-        <a className="brand" href="/gateways">
-          YOFC<span>{t("app.center")}</span>
-        </a>
-        <p className="nav-caption">{t("app.workspace")}</p>
-        <nav>
-          <a className={!commands ? "active" : ""} href="/gateways">
-            <span>◫</span>
-            {t("app.gateways")}
+      <header className="console-header">
+        <div className="header-content">
+          <a
+            className="brand"
+            href="/gateways"
+            onClick={detail ? route.follow : undefined}
+          >
+            YOFC<span>{t("app.center")}</span>
           </a>
-          <a className={commands ? "active" : ""} href="/commands">
-            <span>≡</span>
-            {t("app.tasks")}
-          </a>
-          {user.role === "admin" && (
-            <a className={settings ? "active" : ""} href="/settings">
-              <span>⚙</span>
-              {t("app.settings")}
-            </a>
-          )}
-        </nav>
-        <div className="sidebar-bottom">
-          <span className="connection-dot" />
-          {t(`stream.${stream}`)}
-          <small>{t("app.channel")}</small>
-        </div>
-      </aside>
-      <div className="workspace">
-        <header className="topbar">
-          <span>
-            {t("app.operations")} <span className="slash">/</span>{" "}
-            {settings ? t("app.settings") : commands ? t("app.tasks") : t("app.gateways")}
-          </span>
-          <Space>
+          <nav aria-label={t("app.workspace")}>
+            {nav.map((n) => (
+              <a
+                key={n.href}
+                aria-current={n.active ? "page" : undefined}
+                href={n.href}
+                onClick={detail && n.active ? route.follow : undefined}
+              >
+                <Icon name={n.icon} />
+                {n.label}
+              </a>
+            ))}
+          </nav>
+          <div className="account">
             <LanguageSwitcher />
-            <span>{user.username}</span>
+            <span className="username">{user.username}</span>
             <TagRole role={user.role} />
             <Button type="text" onClick={() => void logout()}>
               {t("app.logout")}
             </Button>
-          </Space>
-        </header>
-        <main className="main-content">
+          </div>
+        </div>
+      </header>
+      <main className="main-content">
+        {!detail && (
           <div className="page-heading">
             <div>
-              <p className="eyebrow">
-                  {t(settings ? "page.settingsEyebrow" : commands ? "page.tasksEyebrow" : "page.gatewaysEyebrow")}
-              </p>
-              <h1>{settings ? t("app.settings") : commands ? t("app.tasks") : t("app.gateways")}</h1>
-              <p className="muted">
-                {settings ? t("settings.description") : commands ? t("tasks.description") : t("overview.description")}
-              </p>
+              <h1>{title}</h1>
+              {!settings && live}
             </div>
-            {!settings && <Button onClick={() => void refresh()}>{t("app.refresh")}</Button>}
-          </div>
-          {error != null && (
-            <Alert
-              title={errorText(error, t)}
-              type="error"
-              closable
-              onClose={() => setError(null)}
-            />
-          )}
-          <div className="metrics">
-            <div>
-              <span>{t("metrics.gateways")}</span>
-              <strong>{gateways.length.toString().padStart(2, "0")}</strong>
-              <small>{t("metrics.registered")}</small>
-            </div>
-            <div>
-              <span>{t("metrics.online")}</span>
-              <strong className="green">
-                {online.toString().padStart(2, "0")}
-              </strong>
-              <small>{t("metrics.heartbeat")}</small>
-            </div>
-            <div>
-              <span>{t("metrics.kura")}</span>
-              <strong>
-                {gateways
-                  .filter((g) => g.online && g.kuraAvailable)
-                  .length.toString()
-                  .padStart(2, "0")}
-              </strong>
-              <small>{t("metrics.bridge")}</small>
-            </div>
-            <div>
-              <span>{t("metrics.pending")}</span>
-              <strong>
-                {tasks
-                    .filter((t) => ["QUEUED", "RUNNING", "UNKNOWN"].includes(t.state))
-                  .length.toString()
-                  .padStart(2, "0")}
-              </strong>
-              <small>{t("metrics.tasks")}</small>
-            </div>
-          </div>
-          <section className="data-card">
-            <div className="section-heading">
-              <h2>{settings ? t("app.settings") : commands ? t("table.tasks") : t("table.gateways")}</h2>
-              <span className="muted">{t(`stream.${stream}`)}</span>
-            </div>
-            {settings ? (
-              <Settings user={user} />
-            ) : commands ? (
-              <Commands items={tasks} />
-            ) : (
-              <Gateways
-                onRegistered={() => void refresh()}
-                items={gateways}
-                user={user}
-                onCommand={(id, op) => void command(id, op)}
-              />
+            {!settings && (
+              <div className="page-buttons">
+                {refreshButton}
+                {dashboard && (
+                  <RegisterGateway
+                    key={user.id}
+                    user={user}
+                    onRegistered={() => void refresh()}
+                  />
+                )}
+              </div>
             )}
-            <div className="pagination">
-              <span className="muted">
-                {t("pagination.page", { page: offset / 100 + 1 })}
-              </span>
-              <Space>
-                <Button
-                  disabled={offset === 0}
-                  onClick={() => setOffset(Math.max(0, offset - 100))}
-                >
-                  {t("pagination.previous")}
-                </Button>
-                <Button
-                  disabled={(commands ? tasks : gateways).length < 100}
-                  onClick={() => setOffset(offset + 100)}
-                >
-                  {t("pagination.next")}
-                </Button>
-              </Space>
-            </div>
+          </div>
+        )}
+        {error != null && (
+          <Alert
+            type="error"
+            closable
+            title={errorText(error, t)}
+            onClose={() => setError(null)}
+          />
+        )}
+        {sent && (
+          <Alert
+            type="success"
+            closable
+            title={<a href="/commands">{t("health.sent")}</a>}
+            onClose={() => setSent(false)}
+          />
+        )}
+        {stale && (
+          <Alert
+            type="warning"
+            showIcon
+            title={updated ? t("health.stale") : errorText(loadError, t)}
+          />
+        )}
+        {settings ? (
+          <section className="data-card">
+            {keys ? <JoinKeys key={user.id} user={user} /> : <Settings user={user} />}
           </section>
-          <footer className="workspace-footer">
-            YOFC EDGE OPERATIONS<span>{t("app.footer")}</span>
-          </footer>
-        </main>
-      </div>
+        ) : !updated ? (
+          !stale && (
+            <div className="load-box">
+              <Spin />
+              {dashboard ? t("health.loading") : t("app.loading")}
+            </div>
+          )
+        ) : commands ? (
+          <>
+            <div className="metrics">
+              <div>
+                {t("metrics.pending")}{" "}
+                <strong>
+                  {tasks
+                    .filter((task) =>
+                      ["QUEUED", "RUNNING", "UNKNOWN"].includes(task.state),
+                    )
+                    .length.toString()
+                    .padStart(2, "0")}
+                </strong>
+              </div>
+            </div>
+            <section className="data-card">
+              <Commands items={tasks} />
+              <div className="pagination">
+                <span>{t("pagination.page", { page: offset / 100 + 1 })}</span>
+                <Space>
+                  <Button
+                    disabled={offset === 0}
+                    onClick={() => setOffset(offset - 100)}
+                  >
+                    {t("pagination.previous")}
+                  </Button>
+                  <Button
+                    disabled={tasks.length < 100}
+                    onClick={() => setOffset(offset + 100)}
+                  >
+                    {t("pagination.next")}
+                  </Button>
+                </Space>
+              </div>
+            </section>
+          </>
+        ) : (
+          <Gateways
+            key={user.id}
+            onRenamed={() => void refresh()}
+            items={gateways}
+            route={route}
+            live={live}
+            refresh={refreshButton}
+            stale={stale}
+            user={user}
+            onCommand={(id, op) => void command(id, op)}
+          />
+        )}
+      </main>
     </div>
   );
 }
@@ -315,8 +462,13 @@ function TagRole({ role }: { role: string }) {
 createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <I18nProvider>
-        {location.pathname === "/database-recovery" ? <DatabaseRecovery /> :
-          location.pathname === "/setup" ? <InitialSetup /> : <App />}
+      {location.pathname === "/database-recovery" ? (
+        <DatabaseRecovery />
+      ) : location.pathname === "/setup" ? (
+        <InitialSetup />
+      ) : (
+        <App />
+      )}
     </I18nProvider>
   </React.StrictMode>,
 );

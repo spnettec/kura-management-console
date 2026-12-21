@@ -23,7 +23,7 @@ export function InitialSetup() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<unknown>();
   const [dbEngine, setDbEngine] = useState<"sqlite" | "postgres">("sqlite");
-  const [draft, setDraft] = useState({ origin: location.origin, grpc: "0.0.0.0:18444", dbHost: "localhost", dbPort: "5432", dbName: "console", dbUser: "console", dbPassword: "", username: "", tenant: "", password: "" });
+  const [draft, setDraft] = useState({ origin: location.origin, grpc: "0.0.0.0:18444", dbHost: "localhost", dbPort: "5432", dbName: "console", dbUser: "console", dbPassword: "", username: "", password: "" });
   const [pem, setPem] = useState({ cert: "", key: "", ca: "" });
   const [identityMode, setIdentityMode] = useState("generated");
   const [csrId, setCsrId] = useState<string>();
@@ -109,7 +109,7 @@ export function InitialSetup() {
       localStorage.setItem(savedKey, JSON.stringify(request)); setSaved(request); // Before dispatch; no secrets stored.
       setOperation(await setupApi<Original>("/operations", "POST", { operationId: request.operationId, origin: draft.origin,
         grpcAddress: draft.grpc, databaseUrl,
-        username: draft.username, tenantId: draft.tenant, password: draft.password, serverPem: pem.cert, serverKey: pem.key, ...(csrId ? { serverCsrId: csrId } : {}), clientCaPem: pem.ca }, status.csrf));
+        username: draft.username, tenantId: "default", password: draft.password, serverPem: pem.cert, serverKey: pem.key, ...(csrId ? { serverCsrId: csrId } : {}), clientCaPem: pem.ca }, status.csrf));
     } catch (e) { setError(e); }
     finally { setPem({ cert: "", key: "", ca: "" }); setDraft(v => ({ ...v, password: "", dbPassword: "" })); setBusy(false); }
   }
@@ -173,8 +173,8 @@ export function InitialSetup() {
         {file("ca", t("installation.clientCa"))}
       </Space></Card>
       <Card title={t("installation.administrator")}><Space direction="vertical" style={{ width: "100%" }}>
-        {field("tenant", t("installation.tenant"))}{field("username", t("installation.username"))}{field("password", t("installation.password"), true)}
-        <Button disabled={busy || !pem.cert || (!pem.key && !csrId) || !pem.ca || !draft.username || !draft.tenant || new TextEncoder().encode(draft.password).length < 12} onClick={() => void review()}>{t("installation.review")}</Button>
+        {field("username", t("installation.username"))}{field("password", t("installation.password"), true)}
+        <Button disabled={busy || !pem.cert || (!pem.key && !csrId) || !pem.ca || !draft.username || new TextEncoder().encode(draft.password).length < 12} onClick={() => void review()}>{t("installation.review")}</Button>
         {fingerprints && <><p>{t("installation.serverCert")}<br /><code>{fingerprints.cert}</code></p><p>{t("installation.clientCa")}<br /><code>{fingerprints.ca}</code></p></>}
         <Checkbox checked={confirmed} disabled={busy || !fingerprints} onChange={e => setConfirmed(e.target.checked)}>{t("installation.confirm")}</Checkbox>
         <Button type="primary" disabled={busy || saved !== null || !confirmed || !fingerprints} loading={busy} onClick={() => void submit()}>{t("installation.submit")}</Button>

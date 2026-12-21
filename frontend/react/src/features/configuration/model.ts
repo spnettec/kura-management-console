@@ -1,8 +1,13 @@
-import { ApiError, api, type Session, type Task } from "../../api/client";
+import { ApiError } from "../../api/errors";
 import type { components } from "../../api/schema";
 
-export type Configuration = components["schemas"]["KuraConfigurationView"];
-export type Property = components["schemas"]["KuraConfigurationProperty"];
+export type Configuration = Omit<components["schemas"]["KuraConfigurationView"], "properties"> & {
+  properties: Property[];
+  fieldCount?: number;
+  fieldPage?: number;
+  fieldPageSize?: number;
+};
+export type Property = components["schemas"]["KuraConfigurationProperty"] & { deferred?: boolean; bytes?: number };
 export type ConfigurationUpdate = components["schemas"]["KuraConfigurationUpdate"];
 const types = new Set(["STRING", "BOOLEAN", "BYTE", "SHORT", "INTEGER", "LONG", "FLOAT", "DOUBLE", "CHAR", "PASSWORD", "UNKNOWN"]);
 const object = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
@@ -25,6 +30,9 @@ export function configuration(value: unknown, pid: string): Configuration {
   if (value.componentKind !== undefined && !["CONFIGURABLE", "SELF_CONFIGURING"].includes(String(value.componentKind))) throw invalid();
   if (value.conditionalWrite !== undefined && !["PROVIDER_MONITOR", "COMPONENT_VIEW"].includes(String(value.conditionalWrite))) throw invalid();
   if (value.directConfigAdminCas !== undefined && value.directConfigAdminCas !== false) throw invalid();
+  if (value.fieldCount !== undefined && (!Number.isSafeInteger(value.fieldCount) || Number(value.fieldCount) < value.properties.length ||
+      Number(value.fieldCount) > 8192 || !Number.isSafeInteger(value.fieldPage) || Number(value.fieldPage) < 0 ||
+      ![128, 512].includes(Number(value.fieldPageSize)))) throw invalid();
   const keys = new Set<string>();
   for (const field of value.properties) {
     if (!object(field) || typeof field.id !== "string" || keys.has(field.id) || !types.has(String(field.type)) ||
@@ -45,6 +53,8 @@ export function configuration(value: unknown, pid: string): Configuration {
           (field.present && !field.redacted && field.value !== null &&
             Array.isArray(field.value) !== (field.valueShape !== "SCALAR"))) throw invalid();
     }
+    if (field.deferred !== undefined && (field.deferred !== true || field.redacted !== true ||
+      field.redaction !== "UNSUPPORTED" || field.editable !== false || !Number.isSafeInteger(field.bytes))) throw invalid();
     keys.add(field.id);
     if (field.redacted) {
       if (Object.hasOwn(field, "value") || !["SECRET", "UNSUPPORTED"].includes(String(field.redaction))) throw invalid();
@@ -119,33 +129,7 @@ export function configurationPatch(view: Configuration, selected: Record<string,
   return patch;
 }
 
-export function configurationSubmission(task: Task, gateway: string, pid: string, revision: string): boolean {
-  if (task.gatewayId !== gateway) throw invalid();
-  if (task.state !== "SUCCEEDED") return false;
-  const value: unknown = task.result;
-  if (!object(value) || value.pid !== pid || value.submitted !== true || value.previousRevision !== revision) throw invalid();
-  return true;
-}
-
 export function configurationPids(value: unknown): string[] {
   if (!Array.isArray(value) || value.length > 10000 || value.some(v => typeof v !== "string" || !v || v.length > 512)) throw invalid();
   return [...new Set(value as string[])].sort();
-}
-
-export async function readTask(gatewayId: string, user: Session, operation: "kura.configuration.list" | "kura.configuration.get",
-  target: components["schemas"]["KuraConfigurationTarget"] | undefined, signal: AbortSignal): Promise<unknown> {
-  const accepted = await api<{ id: string }>(`/gateways/${encodeURIComponent(gatewayId)}/tasks`, "POST",
-    { operation, idempotencyKey: crypto.randomUUID(), ...(target ? { kuraConfiguration: target } : {}) }, user.csrf, signal);
-  const deadline = Date.now() + 35000;
-  while (Date.now() < deadline) {
-    signal.throwIfAborted();
-    const task = await api<Task>(`/tasks/${encodeURIComponent(accepted.id)}`, "GET", undefined, undefined, signal);
-    if (task.id !== accepted.id || task.gatewayId !== gatewayId) throw invalid();
-    if (!["QUEUED", "RUNNING"].includes(task.state)) {
-      if (task.state !== "SUCCEEDED") throw new ApiError(task.error ?? task.state, 0);
-      return task.result;
-    }
-    await new Promise(resolve => setTimeout(resolve, 500));
-  }
-  throw new ApiError("TASK_PENDING", 0);
 }

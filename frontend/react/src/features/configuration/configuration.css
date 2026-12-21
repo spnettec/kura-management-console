@@ -1,0 +1,40 @@
+.configuration-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.component-picker {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  gap: 12px;
+  align-items: center;
+  background: #f2f6fa;
+  border-radius: 8px;
+  padding: 16px;
+}
+.component-title, .configuration-editor {
+  display: flex;
+  gap: 9px 20px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.component-title > div:first-child, .configuration-editor > p:first-child { flex: 1 1 280px; }
+.component-title .ant-input-affix-wrapper { max-width: 250px; }
+.component-title h3, .component-title h4 { margin: 0 0 5px; font-size: 17px; font-weight: 650; }
+.configuration-panel .muted { color: #536a80; font-size: 13px; line-height: 1.6; margin: 0; }
+.configuration-editor .ant-alert { width: 100%; }
+.configuration-value { white-space: pre-wrap; max-height: 250px; overflow: auto; margin: 0; font-size: 13px; }
+.configuration-panel .ant-table-cell { overflow-wrap: anywhere; }
+@media (max-width: 830px) {
+  .component-picker { grid-template-columns: minmax(0,1fr) auto; }
+  .component-picker .ant-select { grid-row: 2; grid-column: 1 / -1; }
+  .component-picker .ant-btn { grid-column: 1 / -1; }
+}
+
+.configuration-import { margin: 12px 0 0; }
+.configuration-import summary { color: #146d60; font-weight: 600; cursor: pointer; }
+.configuration-import input { max-width: 100%; }
+.compact-field-label { display: none; }

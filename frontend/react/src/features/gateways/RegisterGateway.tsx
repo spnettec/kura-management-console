@@ -83,7 +83,7 @@ export function RegisterGateway({ user, onRegistered }: { user: Session; onRegis
   }
   if (user.role !== "admin") return null;
   return <>
-    <Button onClick={() => setOpen(true)}>{t("registration.open")}</Button>
+    <Button type="primary" icon={<span aria-hidden="true">＋</span>} onClick={() => setOpen(true)}>{t("registration.open")}</Button>
     <Modal title={t("registration.open")} open={open} onCancel={() => setOpen(false)} footer={null} destroyOnHidden={false} closable={!busy} maskClosable={!busy}>
       <LanguageSwitcher />
       <p>{t("registration.description")}</p>
@@ -99,7 +99,7 @@ export function RegisterGateway({ user, onRegistered }: { user: Session; onRegis
         <Button disabled={frozen || !id || !name || !pem || (withKey && !key)} onClick={() => void review()}>{t("registration.review")}</Button>
         {fingerprint && <p>{t("registration.fingerprint")}<br /><code style={{ overflowWrap: "anywhere" }}>{fingerprint}</code></p>}
         <Checkbox checked={confirmed} disabled={!fingerprint || frozen} onChange={e => setConfirmed(e.target.checked)}>{t("registration.confirm")}</Checkbox>
-        <Button type="primary" disabled={!confirmed || !fingerprint || frozen} loading={busy} onClick={() => void register()}>{t("registration.submit")}</Button>
+        <Button type="primary" disabled={!confirmed || !fingerprint || frozen} aria-label={t("registration.submit")} aria-busy={busy} loading={busy} onClick={() => void register()}>{t("registration.submit")}</Button>
         {error !== undefined && <Alert type="error" title={errorText(error, t)} />}
         {uncertain && <><Alert type="warning" title={t("registration.uncertain")} /><Button disabled={busy} onClick={() => void reconcile()}>{t("registration.reconcile")}</Button></>}
         {absent && <Alert type="info" title={t("registration.absent")} />}

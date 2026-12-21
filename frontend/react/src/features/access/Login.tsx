@@ -91,6 +91,8 @@ export function Login({ onLogin }: { onLogin: () => Promise<void> }) {
               htmlType="submit"
               block
               loading={busy}
+              aria-label={t("login.submit")}
+              aria-busy={busy}
             >
               {t("login.submit")}
             </Button>
