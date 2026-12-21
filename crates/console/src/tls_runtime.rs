@@ -159,9 +159,20 @@ fn resolve(base: &Config, manifest: &Manifest) -> Result<Active> {
     for certificate in rustls_pemfile::certs(&mut ca.as_slice()) {
         roots.add(certificate?)?;
     }
-    let verifier = rustls::server::WebPkiClientVerifier::builder(Arc::new(roots)).build()?;
+    // The optional online issuer is restricted to gateway transport. Manual
+    // CA enrollment and its approval policy use only the configured roots.
+    let verifier = rustls::server::WebPkiClientVerifier::builder(Arc::new(roots.clone())).build()?;
+    let transport_verifier = if let Some(root) = std::env::var_os("CONSOLE_JOIN_DIR") {
+        let pem = std::fs::read(Path::new(&root).join("issuer.pem"))?;
+        let mut issuer = rustls_pemfile::certs(&mut pem.as_slice()).collect::<std::io::Result<Vec<_>>>()?;
+        ensure!(issuer.len() == 1, "Expected one online gateway issuer");
+        roots.add(issuer.pop().unwrap())?;
+        rustls::server::WebPkiClientVerifier::builder(Arc::new(roots)).build()?
+    } else {
+        verifier.clone()
+    };
     let mut grpc = rustls::ServerConfig::builder()
-        .with_client_cert_verifier(verifier.clone())
+        .with_client_cert_verifier(transport_verifier)
         .with_single_cert(certs, parse_key()?)?;
     grpc.alpn_protocols = vec![b"h2".to_vec()];
     let mut manifest = manifest.clone();

@@ -14,6 +14,7 @@ mod imported_tasks;
 mod gateway_registration;
 mod gateway_certificate;
 mod grpc;
+mod log_stream;
 mod http;
 mod provisioning;
 mod settings;
@@ -800,6 +801,7 @@ async fn main() -> Result<()> {
     let grpc_listener = tokio::net::TcpListener::from_std(listeners::bind(cfg.grpc_addr)?)?;
     let state_dir = std::path::PathBuf::from(&cfg.state_dir);
     let control = grpc::ControlService {
+        logs: app.logs.clone(),
         gate: gate.clone(),
         pool: pool.clone(),
         cipher: app.cipher.clone(),
@@ -808,6 +810,10 @@ async fn main() -> Result<()> {
     };
     let grpc = Server::builder()
         .concurrency_limit_per_connection(4)
+        .add_service(yofc_management_protocol::v1::bridge_monitor_server::BridgeMonitorServer::new(control.clone())
+            .max_decoding_message_size(1024).max_encoding_message_size(1024))
+        .add_service(yofc_management_protocol::v1::gateway_logs_server::GatewayLogsServer::new(control.clone())
+            .max_decoding_message_size(256 * 1024).max_encoding_message_size(1024))
         .add_service(
             ControlServer::new(control)
                 .max_decoding_message_size(MAX_FRAME)

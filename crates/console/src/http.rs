@@ -1,7 +1,13 @@
+#[path = "agent_upgrade.rs"]
+pub(crate) mod agent_upgrade;
+#[path = "join_http.rs"]
+mod join_http;
 #[path = "server_csr_http.rs"]
 mod server_csr_http;
 #[path = "ca_policy_http.rs"]
 mod ca_policy_http;
+#[path = "gateway_log_http.rs"]
+mod gateway_log_http;
 #[path = "ca_enrollment_http.rs"]
 mod ca_enrollment_http;
 use crate::{
@@ -47,6 +53,7 @@ mod http_tls_tests;
 
 #[derive(Clone)]
 pub struct App {
+    pub(crate) logs: crate::log_stream::Registry,
     pub pool: DbPool,
     // Shared so the runtime task-key rotation swaps it without a restart.
     pub cipher: Arc<tokio::sync::RwLock<TaskCipher>>,
@@ -73,6 +80,7 @@ impl App {
             task_key_file,
             tls: None,
             gate,
+            logs: Default::default(),
             login_slots: Arc::new(Semaphore::new(4)),
             attempts: Default::default(),
             sse_slots: Arc::new(Semaphore::new(128)),
@@ -170,11 +178,17 @@ pub fn router(app: App) -> Router {
         .route("/api/v1/auth/logout",post(logout))
         .route("/api/v1/session",get(session))
         .route("/api/v1/gateways",get(gateways).post(register_gateway))
+        .route("/api/v1/join",get(join_http::list).post(join_http::issue))
+        .route("/api/v1/join/{id}",axum::routing::delete(join_http::remove).post(join_http::disable))
+        .route("/api/v1/gateways/{id}/agent-upgrade",post(agent_upgrade::start))
+        .route("/api/v1/gateways/{id}/name",axum::routing::put(join_http::rename))
         .merge(deferred_ca_writes())
         .route("/api/v1/gateway-enrollment-batches/{id}", get(ca_enrollment_http::status))
         .route("/api/v1/gateway-enrollment-batches/signing-requests/{id}", get(ca_enrollment_http::signing_status))
         .route("/api/v1/gateway-enrollment-batches/signing-requests/{id}/bundle", get(ca_enrollment_http::signing_download))
         .route("/api/v1/gateways/{id}",get(gateway))
+        .route("/api/v1/gateways/{id}/logs",get(gateway_log_http::center))
+        .route("/api/v1/gateways/{id}/service-logs",post(gateway_log_http::service))
         .route("/api/v1/gateways/{id}/identity-bundle",get(identity_bundle))
         .route("/api/v1/gateways/{id}/certificate",post(rotate_gateway_certificate))
           .route("/api/v1/gateways/{id}/certificate-operations/{operation}",get(gateway_certificate_operation))
@@ -222,9 +236,14 @@ pub fn router(app: App) -> Router {
         .route("/api/v1/transfer/issuances/{transferId}/revoke",post(revoke_transfer_issuance))
         .route("/api/v1/events",get(events))
         .layer(axum::middleware::from_fn_with_state(app.clone(), enforce_password_change))
+        // No browser session on these routes. Redemption authenticates its own authorization key.
+        .route("/installer.sh",get(join_http::installer))
+        .route("/installer/{file}",get(join_http::package))
+        .route("/api/v1/join/redeem",post(join_http::redeem))
+        .route("/api/v1/join/leave",post(join_http::leave))
         .layer(axum::middleware::from_fn_with_state(app.gate.clone(), crate::maintenance::admit))
         .route_service("/",index.clone()).route_service("/login",index.clone())
-          .route_service("/gateways",index.clone()).route_service("/commands",index.clone()).route_service("/setup",index.clone()).route_service("/settings",index)
+          .route_service("/gateways",index.clone()).route_service("/keys",index.clone()).route_service("/commands",index.clone()).route_service("/setup",index.clone()).route_service("/settings",index)
         .nest_service("/assets",ServeDir::new(format!("{}/assets",app.config.web_dir)))
         .fallback(||async{ApiError::new(StatusCode::NOT_FOUND,"NOT_FOUND")})
         .method_not_allowed_fallback(||async{ApiError::new(StatusCode::METHOD_NOT_ALLOWED,"UNSUPPORTED")})
@@ -1645,12 +1664,25 @@ async fn settings_task_key_rotate(
         .into_response())
 }
 
-fn gateway_json(r: DbRow) -> Value {
+fn gateway_json(r: DbRow, release: Option<&join_http::Release>) -> Value {
     let enabled: bool = r.get("enabled");
     let last_seen: Option<DateTime<Utc>> = r.get("last_seen");
-    let online = enabled
+    let online = enabled && r.get::<bool,_>("online_reported")
         && last_seen.is_some_and(|at| Utc::now() - at < chrono::Duration::seconds(15));
-    json!({"id":r.get::<String,_>("id"),"name":r.get::<String,_>("name"),"online":online,"enabled":enabled,"kuraAvailable":r.get::<bool,_>("kura_available"),"lastSeen":last_seen,"agentVersion":r.get::<Option<String>,_>("agent_version"),"capabilities":r.get::<Value,_>("capabilities"),"revision":r.get::<i64,_>("revision"),"uptimeSeconds":r.get::<i64,_>("uptime_seconds"),"bindingGeneration":r.get::<i64,_>("binding_generation"),"certificateSha256":r.get::<String,_>("certificate_sha256")})
+    let health = online.then(|| r.get::<Value, _>("health"));
+    let current = |column| if online { r.get::<Option<String>,_>(column) } else { None };
+    json!({
+        "id":r.get::<String,_>("id"),"name":r.get::<String,_>("name"),
+        "ipAddress":current("connection_ip"),"ipSource":current("ip_source"),
+        "online":online,"health":health,"enabled":enabled,
+        "kuraAvailable":r.get::<bool,_>("kura_available"),"lastSeen":last_seen,
+        "agentUpdate":agent_upgrade::view(&r,online,release),
+        "agentVersion":r.get::<Option<String>,_>("agent_version"),
+        "capabilities":r.get::<Value,_>("capabilities"),"revision":r.get::<i64,_>("revision"),
+        "uptimeSeconds":r.get::<i64,_>("uptime_seconds"),
+        "bindingGeneration":r.get::<i64,_>("binding_generation"),
+        "certificateSha256":r.get::<String,_>("certificate_sha256")
+    })
 }
 const GATEWAYS: &str = "SELECT * FROM mgmt_gateways";
 async fn gateways(
@@ -1670,8 +1702,9 @@ async fn gateways(
     .bind(page.offset.unwrap_or(0).clamp(0, 100000))
     .fetch_all(&app.pool)
     .await?;
+    let release=join_http::signed_release();
     Ok(Json(
-        json!({"items":rows.into_iter().map(gateway_json).collect::<Vec<_>>(),"limit":100}),
+        json!({"items":rows.into_iter().map(|r|gateway_json(r,release.as_ref())).collect::<Vec<_>>(),"limit":100}),
     ))
 }
 async fn gateway(
@@ -1687,7 +1720,7 @@ async fn gateway(
         .fetch_optional(&app.pool)
         .await?
         .ok_or(ApiError::new(StatusCode::NOT_FOUND, "NOT_FOUND"))?;
-    Ok(Json(gateway_json(row)))
+    Ok(Json(gateway_json(row,join_http::signed_release().as_ref())))
 }
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
@@ -1760,15 +1793,21 @@ async fn upload_software_package(
         .map_err(|_| ApiError::new(StatusCode::SERVICE_UNAVAILABLE, "INTERNAL"))?;
         return Err(ApiError::forbidden());
     }
-    let exists: bool = db::query_scalar(
-        "SELECT EXISTS(SELECT 1 FROM mgmt_gateways WHERE id=$1 AND tenant_id=$2 AND enabled)",
+    let row = db::query(
+        "SELECT last_seen,online_reported,connection_epoch,capabilities FROM mgmt_gateways WHERE id=$1 AND tenant_id=$2 AND enabled",
     )
     .bind(&id)
     .bind(&p.tenant_id)
-    .fetch_one(&app.pool)
-    .await?;
-    if !exists {
-        return Err(ApiError::new(StatusCode::NOT_FOUND, "NOT_FOUND"));
+    .fetch_optional(&app.pool)
+    .await?
+    .ok_or(ApiError::new(StatusCode::NOT_FOUND, "NOT_FOUND"))?;
+    let caps: Vec<String> = serde_json::from_value(row.get::<Value, _>("capabilities")).unwrap_or_default();
+    if !row.get::<bool,_>("online_reported")
+        || row.get::<Option<Uuid>,_>("connection_epoch").is_none()
+        || row.get::<Option<DateTime<Utc>>,_>("last_seen").is_none_or(|at| Utc::now() - at >= chrono::Duration::seconds(15))
+        || !caps.iter().any(|v| v == yofc_management_protocol::SYSTEM_PACKAGE_UPGRADE_CAPABILITY)
+    {
+        return Err(ApiError::new(StatusCode::CONFLICT, "CONFLICT"));
     }
     let raw_name = headers
         .get("x-filename")
@@ -2107,6 +2146,11 @@ async fn create_task(
     let previous_payload=previous.as_ref().map(|row|cipher.open_row(row,"input")).transpose()?;
     crate::imported_tasks::materialize(&mut payload,previous_payload.as_ref()).map_err(|_|ApiError::new(StatusCode::CONFLICT,"CONFLICT"))?;
     if !replay {
+        let update = db::query("SELECT agent_upgrade FROM mgmt_gateways WHERE id=$1 FOR SHARE")
+            .bind(&id).fetch_one(&mut tx).await?.get::<Value,_>("agent_upgrade");
+        if agent_upgrade::busy(&update) {
+            return Err(ApiError::new(StatusCode::CONFLICT,"CONFLICT"));
+        }
         if operation == 12 || matches!(operation, 13..=54) {
             let capability = if operation == 49 {
                 yofc_management_protocol::KURA_CATALOG_READ_CAPABILITY
@@ -2114,6 +2158,8 @@ async fn create_task(
                 yofc_management_protocol::KURA_DEPLOYMENT_WRITE_CAPABILITY
             } else if operation == 53 {
                 yofc_management_protocol::KURA_ADMIN_WRITE_CAPABILITY
+            } else if operation == 54 && input.kura_package_upgrade.as_ref().is_some_and(|v| !v.action.is_empty()) {
+                yofc_management_protocol::PACKAGE_MANAGEMENT
             } else if operation == 54 {
                 yofc_management_protocol::SYSTEM_PACKAGE_UPGRADE_CAPABILITY
             } else if matches!(operation,38..=48) {
@@ -2203,7 +2249,7 @@ async fn create_task(
     } else {
         let gateway_row=db::query("SELECT binding_generation,connection_epoch,online_reported,last_seen FROM mgmt_gateways WHERE id=$1 AND tenant_id=$2 AND enabled FOR SHARE").bind(&id).bind(&p.tenant_id).fetch_optional(&mut tx).await.map_err(|_| ApiError::new(StatusCode::SERVICE_UNAVAILABLE, "INTERNAL"))?.ok_or(ApiError::new(StatusCode::NOT_FOUND, "NOT_FOUND"))?;
         let binding_generation: i64 = gateway_row.get("binding_generation");
-        let power_epoch = if matches!(operation, 24..=29 | 31..=37 | 40..=43 | 47) {
+        let power_epoch = if matches!(operation, 24..=29 | 31..=37 | 40..=43 | 47 | 54) {
             let online: bool = gateway_row.get("online_reported");
             let seen: Option<DateTime<Utc>> = gateway_row.get("last_seen");
             let epoch: Option<Uuid> = gateway_row.get("connection_epoch");

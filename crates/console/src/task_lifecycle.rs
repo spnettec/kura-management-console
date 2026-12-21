@@ -45,7 +45,7 @@ pub(crate) async fn on_connect(
     // Reads can be leased again; queued writes retain their original deadline.
     // A system action is approved for the currently live connection, not an
     // offline queue. Unleased work from another epoch is definitively expired.
-    let stale=db::query("UPDATE mgmt_tasks SET state='EXPIRED',error='TIMEOUT',lease_until=NULL WHERE gateway_id=$1 AND binding_generation=$2 AND state='QUEUED' AND (operation BETWEEN 24 AND 29 OR operation BETWEEN 31 AND 33 OR operation BETWEEN 35 AND 37 OR operation IN (40,41,42,43,47)) AND dispatch_epoch IS DISTINCT FROM (SELECT connection_epoch FROM mgmt_gateways WHERE id=$1) RETURNING id,tenant_id")
+    let stale=db::query("UPDATE mgmt_tasks SET state='EXPIRED',error='TIMEOUT',lease_until=NULL WHERE gateway_id=$1 AND binding_generation=$2 AND state='QUEUED' AND (operation BETWEEN 24 AND 29 OR operation BETWEEN 31 AND 33 OR operation BETWEEN 35 AND 37 OR operation IN (40,41,42,43,47,54)) AND dispatch_epoch IS DISTINCT FROM (SELECT connection_epoch FROM mgmt_gateways WHERE id=$1) RETURNING id,tenant_id")
         .bind(gateway).bind(generation).fetch_all(&mut *tx).await?;
     for row in stale {
         let id = row.get::<Uuid, _>("id").to_string();

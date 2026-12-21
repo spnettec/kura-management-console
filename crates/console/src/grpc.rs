@@ -19,6 +19,7 @@ use yofc_management_protocol::{
 
 #[derive(Clone)]
 pub struct ControlService {
+    pub(crate) logs: crate::log_stream::Registry,
     pub(crate) gate: Arc<crate::maintenance::Gate>,
     pub pool: DbPool,
     // Shared with HTTP. Each DB operation holds a read guard through commit;
@@ -27,7 +28,30 @@ pub struct ControlService {
     pub slots: Arc<Semaphore>,
     pub state_dir: std::path::PathBuf,
 }
+// Untrusted counters cannot break a heartbeat or turn absent data into a zero reading.
+fn health_json(health: Option<HostHealth>) -> Value {
+    const MAX_SAFE: u64 = (1 << 53) - 1;
+    let Some(mut health) = health else { return Value::Null };
+    health.cpu_basis_points = health.cpu_basis_points.filter(|n| *n <= 10_000);
+    health.memory = health.memory.filter(|m| {
+        (1..=MAX_SAFE).contains(&m.total_bytes) && m.available_bytes <= m.total_bytes
+    });
+    health.jvm = health.jvm.filter(|j| {
+        j.rss_bytes <= MAX_SAFE && (j.processes > 0 || (j.rss_bytes == 0 && j.os_threads == 0))
+    });
+    if let Some(jvm) = &mut health.jvm {
+        jvm.hotspot = jvm.hotspot.filter(|s| {
+            (1..=jvm.processes).contains(&s.observed)
+                && (1..=MAX_SAFE).contains(&s.heap_committed_bytes)
+                && s.heap_used_bytes <= s.heap_committed_bytes
+                && s.gc_collections <= MAX_SAFE
+        });
+    }
+    json!(health)
+}
+
 struct GatewaySession {
+    companions: crate::log_stream::ControlLease,
     gateway: String,
     tenant: String,
     fingerprint: String,
@@ -40,7 +64,7 @@ fn internal(e: impl std::fmt::Display) -> Status {
     tracing::error!(error=%e,"control operation failed");
     Status::unavailable("INTERNAL")
 }
-fn transport_identity<T>(request: &Request<T>) -> Result<(Arc<Vec<rustls::pki_types::CertificateDer<'static>>>, tokio_util::sync::CancellationToken), Status> {
+pub(crate) fn transport_identity<T>(request: &Request<T>) -> Result<(Arc<Vec<rustls::pki_types::CertificateDer<'static>>>, tokio_util::sync::CancellationToken), Status> {
     if let Some(info) = request.extensions().get::<crate::tls_transport::GatewayTls>() {
         if info.epoch.is_cancelled() { return Err(Status::permission_denied("FORBIDDEN")); }
         return Ok((info.tls.peer_certs().ok_or(Status::unauthenticated("UNAUTHENTICATED"))?, info.epoch.clone()));
@@ -53,6 +77,40 @@ fn transport_identity<T>(request: &Request<T>) -> Result<(Arc<Vec<rustls::pki_ty
     }
     Err(Status::unauthenticated("UNAUTHENTICATED"))
 }
+// The Agent knows its local interface even through NAT. Older Agents
+// supply no metadata, so distinguish their observed peer from a local IP.
+fn connection_ip<T>(request: &Request<T>) -> (Option<String>, Option<String>) {
+    let reported = request.metadata().get("x-yofc-gateway-ip")
+        .and_then(|value| value.to_str().ok())
+        .and_then(|value| value.parse::<std::net::IpAddr>().ok())
+        .map(|ip| ip.to_canonical())
+        .filter(|ip| !ip.is_unspecified() && !ip.is_multicast() && !ip.is_loopback()
+            && *ip != std::net::IpAddr::V4(std::net::Ipv4Addr::BROADCAST));
+    if let Some(ip) = reported {
+        return (Some(ip.to_string()), Some("agent".into()));
+    }
+    let peer = request.extensions().get::<crate::tls_transport::GatewayTls>()
+        .and_then(|info| info.tls.get_ref().remote_addr())
+        .or_else(|| request.remote_addr());
+    match peer {
+        Some(addr) => (Some(addr.ip().to_canonical().to_string()), Some("peer".into())),
+        None => (None, None),
+    }
+}
+
+#[test]
+fn gateway_ip_accepts_only_addresses_and_canonicalizes_mapped_v4() {
+    let mut request = Request::new(());
+    for invalid in ["", "bad", "10.0.0.1:42", "::", "224.0.0.1", "127.0.0.1", "10.0.1.1,10.0.1.2"] {
+        request.metadata_mut().insert("x-yofc-gateway-ip", invalid.parse().unwrap());
+        assert_eq!(connection_ip(&request), (None, None));
+    }
+    for (raw, expected) in [("::ffff:192.0.2.11", "192.0.2.11"), ("2001:db8::5", "2001:db8::5")] {
+        request.metadata_mut().insert("x-yofc-gateway-ip", raw.parse().unwrap());
+        assert_eq!(connection_ip(&request), (Some(expected.into()), Some("agent".into())));
+    }
+}
+
 #[tonic::async_trait]
 impl Control for ControlService {
     type ConnectStream = Pin<Box<dyn Stream<Item = Result<ConsoleFrame, Status>> + Send>>;
@@ -82,6 +140,7 @@ impl Control for ControlService {
         let gateway: String = row.get("id");
         let tenant: String = row.get("tenant_id");
         let binding_generation: i64 = row.get("binding_generation");
+        let (ip, ip_source) = connection_ip(&request);
         let mut input = request.into_inner();
         let frame = tokio::time::timeout(Duration::from_secs(5), input.message())
             .await
@@ -105,7 +164,7 @@ impl Control for ControlService {
             return Err(Status::permission_denied("FORBIDDEN"));
         }
         let binding_generation = hello.binding_generation as i64;
-        if hello.agent_version.len() > 64
+        if hello.agent_version.len() > 128
             || hello.boot_id.len() > 64
             || hello.capabilities.len() > 32
             || hello.capabilities.iter().any(|s| s.len() > 128)
@@ -124,7 +183,14 @@ impl Control for ControlService {
         let admission = self.gate.enter().map_err(|_|Status::unavailable("MAINTENANCE"))?;
         let mut transaction = self.pool.begin().await.map_err(internal)?;
         // Old queued or running work is not leased by a newer binding generation.
-        let owned=db::query("UPDATE mgmt_gateways SET connection_epoch=$2,agent_version=$3,boot_id=$4,capabilities=$5,sequence=0 WHERE id=$1 AND binding_generation=$6 RETURNING id").bind(&gateway).bind(epoch).bind(hello.agent_version).bind(hello.boot_id).bind(json!(capabilities)).bind(binding_generation).fetch_optional(&mut transaction).await.map_err(internal)?;
+        let owned = db::query(
+            "UPDATE mgmt_gateways SET connection_epoch=$2,agent_version=$3,boot_id=$4,capabilities=$5,
+                sequence=0,health='null',online_reported=false,connection_ip=$7,ip_source=$8
+             WHERE id=$1 AND binding_generation=$6 AND enabled RETURNING id",
+        )
+        .bind(&gateway).bind(epoch).bind(hello.agent_version).bind(hello.boot_id)
+        .bind(json!(capabilities)).bind(binding_generation).bind(ip).bind(ip_source)
+        .fetch_optional(&mut transaction).await.map_err(internal)?;
         if owned.is_none() {
             return Err(Status::permission_denied("FORBIDDEN"));
         }
@@ -138,6 +204,7 @@ impl Control for ControlService {
         let pool = self.pool.clone();
         let cipher = self.cipher.clone();
         let gate = self.gate.clone();
+        let log_session = self.logs.control(epoch);
         tokio::spawn(async move {
             let _permit = permit;
             let work = run_stream(
@@ -145,6 +212,7 @@ impl Control for ControlService {
                 &cipher,
                 &gate,
                 GatewaySession {
+                    companions: log_session,
                     gateway,
                     tenant,
                     fingerprint,
@@ -344,7 +412,7 @@ fn gateway_supports_operation(
     current_epoch: Uuid,
 ) -> bool {
     let has = |cap: &str| capabilities.iter().any(|c| c == cap);
-    if (matches!(operation, 24..=29)
+    if (matches!(operation, 24..=29 | 54)
         || matches!(operation, 31..=33)
         || matches!(operation, 34..=37))
         && dispatch_epoch != Some(current_epoch)
@@ -440,18 +508,22 @@ async fn run_stream(
                         }
                         let updated = db::query(
                             "UPDATE mgmt_gateways SET last_seen=now(), kura_available=$3, uptime_seconds=$4,
-                                sequence=$5, revision=revision+1, online_reported=true, capabilities=$6
+                                sequence=$5, revision=revision+1, online_reported=true, capabilities=$6, health=$9
                              WHERE id=$1 AND connection_epoch=$2 AND sequence<$5
                                AND enabled AND certificate_sha256=$7 AND binding_generation=$8
                              RETURNING revision")
                             .bind(gateway).bind(epoch).bind(h.kura_available).bind(h.uptime_seconds as i64)
                             .bind(h.sequence as i64).bind(json!(caps))
                             .bind(fingerprint).bind(binding_generation)
+                            .bind(session.companions.with_bridge(health_json(h.health), h.kura_available))
                             .fetch_optional(&mut transaction).await.map_err(internal)?;
                         let Some(updated)=updated else{return Err(Status::invalid_argument("CONFLICT"))};
                         last_heartbeat=tokio::time::Instant::now();
-                        db::event(&mut transaction,tenant,"gateway",gateway,updated.get("revision"),json!({"online":true,"kuraAvailable":h.kura_available})).await.map_err(internal)?;
+                        db::event(&mut transaction,tenant,"gateway",gateway,updated.get("revision"),json!({"online":true,"kuraAvailable":h.kura_available,"connected":h.sequence==1})).await.map_err(internal)?;
                         transaction.commit().await.map_err(internal)?;
+                    }
+                    Some(agent_frame::Payload::AgentUpgradeReport(r))=>{
+                        crate::http::agent_upgrade::report(pool,tenant,gateway,epoch,binding_generation,r).await.map_err(internal)?;
                     }
                     Some(agent_frame::Payload::Result(r))=>{
                         let cipher = ciphers.read().await;
@@ -475,9 +547,14 @@ async fn run_stream(
                 cipher.lock_storage(&mut transaction).await.map_err(internal)?;
                 // Serialize task admission against reconnect/disablement before
                 // locking tasks, using the same gateway -> task lock order as receipts.
-                let owned=db::query("SELECT id,capabilities FROM mgmt_gateways WHERE id=$1 AND enabled AND connection_epoch=$2 AND binding_generation=$3 FOR SHARE")
+                let owned=db::query("SELECT id,capabilities,agent_upgrade FROM mgmt_gateways WHERE id=$1 AND enabled AND connection_epoch=$2 AND binding_generation=$3 FOR UPDATE")
                     .bind(gateway).bind(epoch).bind(binding_generation).fetch_optional(&mut transaction).await.map_err(internal)?;
                 let Some(owned) = owned else {return Err(Status::permission_denied("FORBIDDEN"));};
+                if let Some(upgrade)=crate::http::agent_upgrade::dispatch(&mut transaction,tenant,gateway,epoch,binding_generation,owned.get("agent_upgrade")).await.map_err(internal)? {
+                    transaction.commit().await.map_err(internal)?;
+                    tx.try_send(Ok(ConsoleFrame{payload:Some(console_frame::Payload::AgentUpgrade(upgrade))})).map_err(|_|Status::resource_exhausted("RESOURCE_EXHAUSTED"))?;
+                    continue;
+                }
                 let gw_caps: Vec<String> = serde_json::from_value(owned.get::<Value, _>("capabilities")).unwrap_or_default();
                 let running_count: i64 = db::query_scalar(
                     "SELECT count(*) FROM mgmt_tasks WHERE gateway_id=$1 AND state='RUNNING' AND lease_until>now() AND dispatch_epoch=$2",
@@ -572,5 +649,36 @@ pub async fn maintenance(
         if let Err(e) = result {
             tracing::error!(error=%e,"maintenance failed");
         }
+    }
+}
+
+#[cfg(test)]
+mod health_tests {
+    use super::*;
+
+    #[test]
+    fn bad_counters_are_individually_unavailable() {
+        assert_eq!(health_json(None), Value::Null);
+        let raw = HostHealth {
+            cpu_basis_points: Some(10001),
+            memory: Some(MemoryUsage { total_bytes: 2, available_bytes: 3 }),
+            jvm: Some(JvmUsage {
+                processes: 1, rss_bytes: 42, os_threads: 2,
+                hotspot: Some(HotspotUsage { observed: 2, heap_used_bytes: 16, heap_committed_bytes: 8, ..Default::default() }),
+            }),
+        };
+        let safe = health_json(Some(raw));
+        assert!(safe["cpuBasisPoints"].is_null() && safe["memory"].is_null());
+        assert!(safe["jvm"]["hotspot"].is_null());
+        assert_eq!(safe["jvm"]["rssBytes"], 42);
+    }
+
+    #[test]
+    fn software_operations_are_never_leased_on_another_connection() {
+        let caps = vec![yofc_management_protocol::SYSTEM_PACKAGE_UPGRADE_CAPABILITY.into()];
+        let current = Uuid::new_v4();
+        assert!(gateway_supports_operation(&caps, 54, Some(current), current));
+        assert!(!gateway_supports_operation(&caps, 54, Some(Uuid::new_v4()), current));
+        assert!(!gateway_supports_operation(&caps, 54, None, current));
     }
 }

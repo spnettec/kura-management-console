@@ -8,7 +8,7 @@
 
 - 浏览器 ↔ 中心：HTTPS REST API + SSE（端口 18443）。
 - 中心 ↔ agent：agent 主动建立的 gRPC 双向流（端口 18444），mTLS 双向认证。
-- 持久化：PostgreSQL（compose 里独立容器 `yofc-e2e-pg` 同网络）。
+- 默认使用内置 SQLite，`console.db` 位于中心的 `console-data` 持久卷。首次配置可选外部 PostgreSQL。
 - 仅网关 agent 执行 Netplan/nftables 与离线恢复；中心不直接写网关文件。
 - 首次配置：从数据卷读安装凭据 `installation-credential.json`，
   `/api/setup/pair` → `/api/setup/operations`，完成后 setup 路由下线。
@@ -23,6 +23,7 @@
 kura-management-console/
 ├── crates/              # Rust 工作区：console（Axum+Tonic 服务端）、management-protocol（Protobuf 契约）
 ├── frontend/react/      # React + TypeScript + Vite 前端（中英文，词库约定见 docs/console-i18n-20261101.md）
+├── migrations_sqlite/   # 默认 SQLite 迁移
 ├── migrations/          # PostgreSQL 迁移（sqlx）
 ├── docker/              # compose.yml、Dockerfile（node 构建 React、rust 构建服务端、ubuntu:24.04 运行）、entrypoint
 ├── packaging/           # 中心实例与桌面/驾驶舱部署工具（agent_control、docker_control 等）
@@ -32,7 +33,15 @@ kura-management-console/
 
 ## 构建与运行
 
-中心停机维护期间可从独立 HTTPS 页面执行 [PostgreSQL 备份与恢复](docs/database-recovery.md)。
+先阅读[网关健康、日志与 Kura 软件包管理图文手册](docs/manual/gateway-health-agent-first-20261212/index.html)。首次部署可在没有 Kura 的网关上手动安装 Agent，完成证书登记和双向认证后，再从“管理 → 软件包管理”上传 deb。SQLite 请停机备份完整数据卷。
+
+新版原生 Agent 配对后自动检查并授权受支持的本机 Kura 服务。已通过 `kura-agent-pair` 配对的老网关可以安装独立兼容包，保留原证书和任务。首次授权时服务会短暂重启。看板依据 Agent 的实际连接心跳显示“已连接”，其他情况结合近期上报区分“未安装”“未授权”“连接异常”。缺少诊断信息时保留“未连接”。参见[本机桥接与旧网关升级](docs/manual/gateway-health-agent-first-20261212/index.html#bridge)。
+
+网关列表的“管理”打开独立详情页。“日志”按网关展示中心连接和操作记录。管理员安装配套的 Agent 日志组件后，还可以直接读取 Kura 应用日志及 Kura、Agent 的 systemd 日志。组件使用原配对证书，无需 Kura 进程在线。详见[日志安装与故障分析](docs/manual/gateway-health-agent-first-20261212/index.html#logs)。
+
+中心记录和网关服务日志都按从新到旧的顺序显示。每页最多 100 条，在记录区向下滚动或点击“加载更多”可追加更早的记录。筛选范围涵盖已经加载的所有页。点击“刷新日志”返回最新一页。Kura 应用日志只读取网关当前的 `/var/log/kura.log`。
+
+使用外部 PostgreSQL 时，停机维护期间可从独立 HTTPS 页面执行 [PostgreSQL 备份与恢复](docs/database-recovery.md)。
 中心与 Agent 的 Cargo 归档、来源校验和配对步骤见 [管理协议 crate 发行](docs/protocol-release.md)。
 
 ```bash
@@ -40,10 +49,10 @@ kura-management-console/
 cargo build --release --workspace --locked
 
 # 前端（类型检查 + Vite 构建，产物 frontend/react/dist）
-cd frontend/react && npm ci && npm run build
+(cd frontend/react && npm ci && npm run build)
 
 # 容器（多阶段：node 构建前端 → rust 构建服务端 → ubuntu:24.04 运行）
-cd docker && docker compose build --no-cache && docker compose up -d
+(cd docker && docker compose -p yofc-center up -d --build)
 ```
 
 开发期前端热更新：`cd frontend/react && npm run dev`（默认指向本机中心的 HTTPS API）。
@@ -54,7 +63,7 @@ cd docker && docker compose build --no-cache && docker compose up -d
 - 前端：`npm run build` 内含 TypeScript 类型检查。
 - 单网关采用方案 A。在原 GWT 的远程管理页生成并下载 CSR，外部 CA 签回后，将公开叶证书登记到中心，回到网关暂存并核对材料，再绑定并单独开启中心通道。续期时按原网关及绑定代际核对回执。[单网关操作和实装回执](docs/checkpoints/20261201/client-ca-release-acceptance.md)
 - 维护既有身份包或已留存的 CSR 时，管理员在 Cockpit 审查本机状态，确认进入维护，读取原停机回执后再导入。导入完成后单独激活。页面显示 UNKNOWN 或有未决事务时，保留原维护号和现场供核对。[身份包](docs/checkpoints/20261201/legacy-bundle-maintenance-r95/README.md) · [CSR 签回](docs/checkpoints/20261201/legacy-csr-live-r97/README.md)
-- 四网关验收采用三台 Debian OrbStack、一台 Ubuntu Parallels、Docker 中心和独立 PostgreSQL。R86 保留了该版的 4/4 原始结果。[R86 图文手册](docs/manual/e2e-deployment-manual-r86.html) · [R86 演示文稿](docs/manual/e2e-deployment-manual-r86.pptx) · [当前部署入口](docs/e2e-scripts-20261126/README.md)
+- 历史 R86 四网关验收采用三台 Debian OrbStack、一台 Ubuntu Parallels、Docker 中心和独立 PostgreSQL。R86 保留了该版的 4/4 原始结果。[R86 图文手册](docs/manual/e2e-deployment-manual-r86.html) · [R86 演示文稿](docs/manual/e2e-deployment-manual-r86.pptx) · [历史 PostgreSQL 验证入口](docs/e2e-scripts-20261126/README.md)
 
 
 ## 历史说明

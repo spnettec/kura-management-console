@@ -169,6 +169,7 @@ async fn fixture() -> Fixture {
             .unwrap();
     });
     let control = crate::grpc::ControlService {
+        logs: app.logs.clone(),
         gate: app.gate.clone(),
         pool: db_pool.clone(),
         cipher: app.cipher.clone(),
