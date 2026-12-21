@@ -150,12 +150,12 @@ export function InitialSetup() {
     {!status?.configured && status?.authenticated && !originalId && <>
       <Card title={t("installation.center")}><Space direction="vertical" style={{ width: "100%" }}>
         {field("origin", t("installation.origin"))}{field("grpc", t("installation.grpc"))}
-        <label>{t("installation.dbEngine")}<br />
+        <div>{t("installation.dbEngine")}<br />
           <Radio.Group aria-label={t("installation.dbEngine")} value={dbEngine} disabled={busy || !!originalId} onChange={e => { setDbEngine(e.target.value); setConfirmed(false); setFingerprints(undefined); revision.current++; }}>
             <Radio.Button value="sqlite">{t("installation.dbSqlite")}</Radio.Button>
             <Radio.Button value="postgres">{t("installation.dbPostgres")}</Radio.Button>
           </Radio.Group>
-        </label>
+        </div>
         {dbEngine === "sqlite" ? <>
           <Alert type="info" title={t("installation.sqliteNotice")} />
           {status.defaultSqliteUrl && <Typography.Text type="secondary">{t("installation.sqlitePath")}: <code>{status.defaultSqliteUrl}</code></Typography.Text>}
