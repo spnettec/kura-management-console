@@ -37,8 +37,9 @@ for (const locale of ["zh", "en"] as const) {
     await page.waitForTimeout(2300);
     await expect(page.getByText("attempts=4 accepted=3", { exact: true })).toBeVisible();
     await page.screenshot({ path: `../../target/gwt-concurrent-configuration-20261107/browser/unknown-${locale}.png` });
-    // An explicit stale retry also cannot add another accepted write.
-    await apply();
-    await expect(page.getByText("attempts=5 accepted=3", { exact: true })).toBeVisible();
+    // The production editor seals writes when the outcome is unknown. A second request is unsafe.
+    await expect(field).toBeDisabled();
+    await expect(page.getByRole("button", { name: locale === "en" ? /^.*Apply$/ : /^.*应用$/ })).toBeDisabled();
+    await expect(page.getByText("attempts=4 accepted=3", { exact: true })).toBeVisible();
   });
 }
