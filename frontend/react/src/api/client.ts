@@ -5,14 +5,8 @@ export type Task = components["schemas"]["Task"];
 export type TransferSigner = components["schemas"]["TransferSigner"];
 export type TransferApproval = components["schemas"]["TransferApproval"];
 export type TransferIssuance = components["schemas"]["TransferIssuance"];
-export class ApiError extends Error {
-  constructor(
-    public code: string,
-    public status: number,
-  ) {
-    super(code);
-  }
-}
+import { ApiError } from "./errors";
+export { ApiError } from "./errors";
 export async function api<T>(
   path: string,
   method = "GET",

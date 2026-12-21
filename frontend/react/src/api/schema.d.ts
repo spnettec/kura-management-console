@@ -2883,10 +2883,662 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/gateways/{id}/packages/upload": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Stage a Debian archive for a gateway with an authenticated active Agent. Administrators must inspect the returned SHA-256 before submitting a separate package task. */
+        post: operations["uploadGatewayPackage"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/gateways/{id}/logs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Read up to 100 older connection changes and operations per page in the authenticated tenant. No task payloads. */
+        get: {
+            parameters: {
+                query?: {
+                    cursor?: string;
+                };
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Success */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["GatewayLogs"];
+                    };
+                };
+                /** @description Typed API error */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Typed API error */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Typed API error */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Typed API error */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Typed API error */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/gateways/{id}/service-logs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Admin only. Fetch up to 100 lines from the paired Agent over mTLS. The response is not stored in the task history. */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    Origin: string;
+                    "X-CSRF-Token": string;
+                };
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ReadServiceLogs"];
+                };
+            };
+            responses: {
+                /** @description Success */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ServiceLogs"];
+                    };
+                };
+                /** @description Typed API error */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Typed API error */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Typed API error */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Typed API error */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Typed API error */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Unsupported source or unexpected field */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Typed API error */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Typed API error */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/join": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List gateway keys (administrator) */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Success */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            items: {
+                                id: string;
+                                name: string;
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** Format: date-time */
+                                expiresAt: string | null;
+                                reusable: boolean;
+                                disabled: boolean;
+                                uses: number;
+                            }[];
+                            installer: {
+                                origin: string;
+                                pin: string;
+                                architecture: string;
+                                version: string;
+                            } | null;
+                            /** Format: date-time */
+                            now: string;
+                        };
+                    };
+                };
+                /** @description Access denied */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        /** Create a key (returned only once) */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        name: string;
+                        reusable: boolean;
+                        /** @enum {integer} */
+                        minutes: 0 | 15 | 60 | 1440 | 10080 | 43200 | 129600;
+                    };
+                };
+            };
+            responses: {
+                /** @description Success */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            id: string;
+                            authKey: string;
+                            /** Format: date-time */
+                            expiresAt: string | null;
+                        };
+                    };
+                };
+                /** @description Access denied */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/join/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Disable a key */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Success */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            id: string;
+                        };
+                    };
+                };
+                /** @description Access denied */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        /** Remove a key */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Success */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            id: string;
+                        };
+                    };
+                };
+                /** @description Access denied */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/join/redeem": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Enroll or resume a gateway certificate request */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        authKey: string;
+                        csr: string;
+                        ip: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Success */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            id: string;
+                            certificatePem: string;
+                            endpoint: string;
+                        };
+                    };
+                };
+                /** @description Access denied */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/join/leave": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Acknowledge a signed local disconnect */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        id: string;
+                        certificatePem: string;
+                        signature: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Success */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            received: boolean;
+                        };
+                    };
+                };
+                /** @description Access denied */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/gateways/{id}/name": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Change the display name */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        name: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Success */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            id: string;
+                            name: string;
+                        };
+                    };
+                };
+                /** @description Access denied */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/gateways/{id}/agent-upgrade": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Upgrade the authenticated Agent to the published signed package (administrator) */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        expectedVersion: string;
+                        targetVersion: string;
+                        sha256: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Queued. Follow agentUpdate on the gateway for the verified outcome. */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            id: string;
+                            state: string;
+                        };
+                    };
+                };
+                /** @description Access denied */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Release, gateway or maintenance state changed */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** @description Latest fresh host observation from the Agent. A missing counter is unavailable. CPU uses basis points. JVM process counters and optional HotSpot heap counters have different coverage. */
+        HostHealth: {
+            /**
+             * @description Fresh local observation when the live control heartbeat reports no Kura registration. Omitted for older gateways.
+             * @enum {string}
+             */
+            bridgeStatus?: "NOT_INSTALLED" | "UNAUTHORIZED" | "DISCONNECTED";
+            cpuBasisPoints: number | null;
+            memory: {
+                totalBytes: number;
+                availableBytes: number;
+            } | null;
+            jvm: {
+                processes: number;
+                rssBytes: number;
+                osThreads: number;
+                hotspot: {
+                    observed: number;
+                    heapUsedBytes: number;
+                    heapCommittedBytes: number;
+                    liveThreads: number;
+                    gcCollections: number;
+                } | null;
+            } | null;
+        };
+        /** @description A tenant gateway. Health is absent or null for legacy Agents and offline devices. */
         Gateway: {
             id: string;
             name: string;
@@ -2897,6 +3549,7 @@ export interface components {
             agentVersion: string | null;
             capabilities: string[];
             revision: number;
+            health?: components["schemas"]["HostHealth"] | null;
             uptimeSeconds: number;
             /**
              * Format: int64
@@ -2904,6 +3557,24 @@ export interface components {
              */
             bindingGeneration: number;
             certificateSha256?: string;
+            /** @description Current management interface IP. Null while offline or unavailable. Display only. */
+            ipAddress?: string | null;
+            /**
+             * @description agent reports its local socket IP. peer is the observed transport address and may reflect NAT.
+             * @enum {string|null}
+             */
+            ipSource?: "agent" | "peer" | null;
+            agentUpdate?: {
+                availableVersion: string | null;
+                sha256: string | null;
+                canUpgrade: boolean;
+                /** @enum {string} */
+                reason: "UNAVAILABLE" | "ARCHITECTURE" | "LEGACY" | "AVAILABLE" | "CURRENT";
+                /** @enum {string} */
+                state: "IDLE" | "QUEUED" | "RUNNING" | "FAILED" | "UNKNOWN" | "SUCCEEDED";
+                targetVersion: string | null;
+                error: string | null;
+            };
         };
         Session: {
             id: string;
@@ -2919,7 +3590,7 @@ export interface components {
             id: string;
             gatewayId: string;
             /** @enum {integer} */
-            operation: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30 | 31 | 32 | 33 | 34 | 35 | 36 | 37 | 38 | 39 | 40 | 41 | 42 | 43 | 44 | 45 | 46 | 47 | 48;
+            operation: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30 | 31 | 32 | 33 | 34 | 35 | 36 | 37 | 38 | 39 | 40 | 41 | 42 | 43 | 44 | 45 | 46 | 47 | 48 | 49 | 50 | 51 | 52 | 53 | 54;
             /** @enum {string} */
             state: "QUEUED" | "RUNNING" | "SUCCEEDED" | "FAILED" | "EXPIRED" | "UNKNOWN";
             /** @enum {string|null} */
@@ -2944,7 +3615,7 @@ export interface components {
         /** @description network.prepare requires networkChange; network.confirm/rollback/transaction require networkAction. Other operations reject these fields. Writes require admin. Task success reports execution of the request; inspect result.state for the independent network transaction outcome. Takeover plan/prepare require networkTakeover; takeover.prepare is admin-only. kura.configuration.get requires kuraConfiguration with pid and en/zh locale; all other operations reject that target. It is a read operation available to operator/admin. kura.configuration.update requires admin and kuraConfigurationUpdate, a current revision and typed set-only properties. Gateway capability must be enabled. Omitted fields and passwords stay unchanged. Unknown writes are never automatically replayed. kura.snapshot.save and kura.snapshot.rollback require admin, the matching typed payload, and gateway capability kura.snapshot.write. They do not rewind confirmed system network. Rollback is not a selective PID restore; components absent from the snapshot may return to defaults. Unknown snapshot actions are never automatically replayed. ordinary.boot.status/prepare/execute/cancel/reconcile require admin and fresh ordinary.boot.v1 capability. Only execute/cancel accept ordinaryBootAction. The gateway uses its fixed local grant; callers cannot supply command/unit/path. Status separates latest transaction and confirmed policy. Policy completion is not boot or business certification; UNKNOWN is never replayed. recovery.ordinary.status/prepare/execute require admin and fresh recovery.ordinary.v1 capability, disabled by default on the gateway. Prepare selects only the current locally committed completion and fixed profile. Execute and cancel accept ordinaryHandoffAction with the original handoff UUID and confirmation token. Cancellation additionally requires recovery.ordinary.cancel.v1, the live connection epoch and a 30-second deadline; older agents do not imply this support. It only abandons an unissued prepared handoff, preserves the approved parent and its original command evidence, and never clears RECOVERY_REQUIRED or invokes a unit. Expiry alone leaves an otherwise unchanged unissued plan prepared for explicit cancellation. Execution starts the fixed ordinary Kura once after stopping old recovery services; administrator-selected checks do not certify full recovery or reboot. Unknown requests are only queried and never replayed. service.status/restart.prepare/restart and system.reboot.prepare/reboot plus system.control.cancel require admin and fresh system.control.v1. Restart and host reboot require distinct local grants and advertised service.restart.v1/system.reboot.v1; all are off by default. Only restart, reboot and cancel accept systemControlAction. New writes are bound to the live connection epoch, with fixed 5-minute execution deadlines and 30-second other task deadlines. Stale unleased writes expire on reconnect; issued writes become UNKNOWN and are only queried. The agent controls the installation-fixed Kura unit and bounded cgroup; no caller shell/unit/path is accepted. Reboot acceptance is UNKNOWN until an actual changed boot identity is observed. Process transition and optional administrator-selected business checks are reported separately and never certify full Kura recovery. Cancellation only applies to unissued plans. Pending managed transactions and RECOVERY_REQUIRED block new writes. Firewall operations30-33 require admin and fresh firewall.remote.v1 capability. Only prepare accepts firewallChange, only confirm/rollback accept firewallAction. Writes are bound to the live connection epoch; unleased writes from an old connection expire, delivered writes remain UNKNOWN and are never requeued. Actual agent post-apply fresh authenticated connection is required for confirm. Prepare task success means applied WAIT_CONFIRM, not final confirmation. Query the original task after UNKNOWN. Input/result use existing encrypted storage. Non-admin task queries remove confirmationToken. Imported operations 38–48 use only importedFirewall and require the matching kind. Original actions and queries must belong to the same creator, gateway and binding generation. Imported queries verify the exact original and parent command hashes and immutable phase markers before resolving uncertainty; absent ACK/decision/history proof keeps UNKNOWN. A different committed phase marker resolves the unentered command as FAILED without redispatch. Confirmation requires an authenticated management connection established after the original forward ACK; the agent reconnects automatically, and the UI queries the original operation before enabling its countdown. A recovered confirm additionally requires its command-bound encrypted connection proof. Imported proposals retain source, revision, cohort and explicit destination prefixes. */
         CreateTask: {
             /** @enum {string} */
-            operation: "agent.status" | "kura.configuration.list" | "kura.snapshot.list" | "network.inspect" | "network.prepare" | "network.confirm" | "network.rollback" | "network.transaction" | "network.takeover.plan" | "network.takeover.prepare" | "kura.configuration.get" | "kura.configuration.update" | "kura.snapshot.save" | "kura.snapshot.rollback" | "ordinary.boot.status" | "ordinary.boot.prepare" | "ordinary.boot.execute" | "ordinary.boot.cancel" | "ordinary.boot.reconcile" | "recovery.ordinary.status" | "recovery.ordinary.prepare" | "recovery.ordinary.execute" | "service.status" | "service.restart.prepare" | "service.restart" | "system.reboot.prepare" | "system.reboot" | "system.control.cancel" | "recovery.ordinary.cancel" | "firewall.view" | "firewall.prepare" | "firewall.confirm" | "firewall.rollback" | "nm.view" | "nm.prepare" | "nm.confirm" | "nm.rollback" | "firewall.imported.view" | "firewall.imported.review" | "firewall.imported.prepare" | "firewall.imported.apply" | "firewall.imported.confirm" | "firewall.imported.rollback" | "firewall.imported.cancel" | "firewall.imported.outcome" | "firewall.imported.source.review" | "firewall.imported.source.observe" | "firewall.imported.source.outcome";
+            operation: "agent.status" | "kura.configuration.list" | "kura.snapshot.list" | "network.inspect" | "network.prepare" | "network.confirm" | "network.rollback" | "network.transaction" | "network.takeover.plan" | "network.takeover.prepare" | "kura.configuration.get" | "kura.configuration.update" | "kura.snapshot.save" | "kura.snapshot.rollback" | "ordinary.boot.status" | "ordinary.boot.prepare" | "ordinary.boot.execute" | "ordinary.boot.cancel" | "ordinary.boot.reconcile" | "recovery.ordinary.status" | "recovery.ordinary.prepare" | "recovery.ordinary.execute" | "service.status" | "service.restart.prepare" | "service.restart" | "system.reboot.prepare" | "system.reboot" | "system.control.cancel" | "recovery.ordinary.cancel" | "firewall.view" | "firewall.prepare" | "firewall.confirm" | "firewall.rollback" | "nm.view" | "nm.prepare" | "nm.confirm" | "nm.rollback" | "firewall.imported.view" | "firewall.imported.review" | "firewall.imported.prepare" | "firewall.imported.apply" | "firewall.imported.confirm" | "firewall.imported.rollback" | "firewall.imported.cancel" | "firewall.imported.outcome" | "firewall.imported.source.review" | "firewall.imported.source.observe" | "firewall.imported.source.outcome" | "kura.catalog.read" | "kura.deployment.install.upload" | "kura.deployment.install.url" | "kura.deployment.uninstall" | "kura.admin.action" | "system.package.upgrade";
             idempotencyKey: string;
             networkChange?: components["schemas"]["NetworkChange"];
             networkAction?: components["schemas"]["NetworkAction"];
@@ -2963,6 +3634,7 @@ export interface components {
             /** @description Original NM operation UUID plus the confirmation token. Only nm.confirm/nm.rollback accept it. */
             nmAction?: components["schemas"]["NmAction"] | null;
             importedFirewall?: components["schemas"]["ImportedFirewallRequest"];
+            kuraPackageUpgrade?: components["schemas"]["KuraPackageUpgrade"];
         };
         TaskReceipt: {
             /** Format: uuid */
@@ -3794,6 +4466,54 @@ export interface components {
             previousBindingGeneration?: number | null;
             /** @description Version 2 proposed generation, exactly previous + 1. Only APPLIED proves it was committed. Null for old version 1 receipts or exhausted generation rejections. */
             bindingGeneration?: number | null;
+        };
+        /** @description Admin only. Nonempty actions require system.package.manage.v1 and an active authenticated Agent. Inventory and remove omit the artifact fields. */
+        KuraPackageUpgrade: {
+            /** @enum {string} */
+            action?: "inventory" | "install" | "upgrade" | "reinstall" | "remove";
+            packageName?: string;
+            expectedVersion?: string;
+            /** Format: uuid */
+            artifactId?: string;
+            filename?: string;
+            sizeBytes?: number;
+            sha256?: string;
+        };
+        GatewayPackageArtifact: {
+            /** Format: uuid */
+            artifactId: string;
+            filename: string;
+            sha256: string;
+            sizeBytes: number;
+        };
+        GatewayLogEntry: {
+            /** Format: date-time */
+            at: string;
+            /** @enum {string} */
+            kind: "task" | "gateway.register" | "gateway.logs.agent" | "gateway.logs.kura" | "gateway.logs.application" | "online" | "offline" | "heartbeat" | "bridgeUp" | "bridgeDown";
+            /** Format: uuid */
+            id?: string;
+            operation?: number;
+            state?: string;
+        };
+        GatewayLogs: {
+            items: components["schemas"]["GatewayLogEntry"][];
+            /** @description Pass unchanged to read older entries. Null marks the end of available history. */
+            nextCursor?: string | null;
+        };
+        ReadServiceLogs: {
+            /** @enum {string} */
+            source: "agent" | "kura" | "application";
+            /** @description Optional position from the previous page for this gateway and source */
+            cursor?: string;
+        };
+        ServiceLogs: {
+            /** Format: date-time */
+            at: string;
+            lines: string[];
+            truncated: boolean;
+            /** @description Pass unchanged to read older entries. Null marks the end of available history. */
+            nextCursor?: string | null;
         };
     };
     responses: never;
@@ -5116,6 +5836,86 @@ export interface operations {
             };
             /** @description Gateway not owned by tenant */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    uploadGatewayPackage: {
+        parameters: {
+            query?: never;
+            header: {
+                Origin: string;
+                "X-CSRF-Token": string;
+                /** @description Percent-encoded basename ending in .deb */
+                "X-Filename": string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/octet-stream": string;
+            };
+        };
+        responses: {
+            /** @description Staged package receipt */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GatewayPackageArtifact"];
+                };
+            };
+            /** @description Invalid filename or archive */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authentication required */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Admin authority and CSRF protection required */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Gateway not enabled for this tenant */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description No suitable live Agent connection */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Archive too large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Storage unavailable */
+            503: {
                 headers: {
                     [name: string]: unknown;
                 };

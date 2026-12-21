@@ -9,7 +9,7 @@ import {
 import { ConfigProvider, type FormInstance } from "antd";
 import zhCN from "antd/locale/zh_CN";
 import enUS from "antd/locale/en_US";
-import { ApiError } from "../api/client";
+import { ApiError } from "../api/errors";
 import {
   localeStorageKey,
   resolveLocale,
@@ -37,10 +37,12 @@ function initialLocale(): Locale {
   return resolveLocale(saved, navigator.languages ?? [navigator.language]);
 }
 
-export function I18nProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocale] = useState(initialLocale);
+export function I18nProvider({ children, embeddedLocale }: { children: ReactNode; embeddedLocale?: Locale }) {
+  const [preference, setLocale] = useState(() => embeddedLocale ?? initialLocale());
+  const locale = embeddedLocale ?? preference;
   const t = useMemo(() => translator(locale), [locale]);
   useEffect(() => {
+    if (embeddedLocale) return;
     document.documentElement.lang = locale;
     document.title = t("app.title");
     try {
@@ -48,7 +50,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     } catch {
       /* Switching still works in memory. */
     }
-  }, [locale, t]);
+  }, [locale, t, embeddedLocale]);
   const value = useMemo(
     () => ({
       locale,
