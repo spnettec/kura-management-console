@@ -156,10 +156,14 @@ test("Live console certificate upload and activation through the settings UI", a
   test.skip(!process.env.YOFC_TLS_LIVE_URL, "New isolated live center is explicitly selected");
   const url = process.env.YOFC_TLS_LIVE_URL!;
   const password = readFileSync(process.env.YOFC_TLS_LIVE_PASSWORD_FILE!, "utf8").trim();
+  const approverPassword = readFileSync(process.env.YOFC_TLS_LIVE_APPROVER_PASSWORD_FILE!, "utf8").trim();
+  const browser = page.context().browser()!;
   await page.goto(`${url}/settings`);
   await page.getByLabel(/账号|Username/).fill("tls-browser-admin");
   await page.getByLabel(/密码|Password/, { exact: true }).fill(password);
   await page.getByRole("button", { name: /^(登\s*录|Sign in)$/ }).click();
+  await page.getByText("导入已有服务器证书和私钥", { exact: true }).click();
+  await expect(page.getByRole("radio", { name: "导入已有服务器证书和私钥", exact: true })).toBeChecked();
   const fixtureDir = resolve(import.meta.dirname, "../../../crates/console/tests/fixtures/tls-live");
   await page.getByLabel("选择文件: 服务器证书 PEM", { exact: true }).setInputFiles(resolve(fixtureDir, "server-two.pem"));
   await page.getByLabel("选择文件: 服务器私钥 PEM", { exact: true }).setInputFiles(resolve(fixtureDir, "server-two.key"));
@@ -175,8 +179,40 @@ test("Live console certificate upload and activation through the settings UI", a
   await ca.getByRole("button", { name: "上传客户端 CA", exact: true }).click();
   await expect(ca).toContainText("已暂存");
   const activation = page.locator(".ant-card").filter({ has: page.locator(".ant-card-head-title", { hasText: labels["zh-CN"].title }) });
+  const apply = activation.getByRole("button", { name: /使本批证书生效$/ });
+  const approve = "批准本批 CA 变更";
+  const review = "读取原提案";
+  const proposal = "CA 激活提案编号（UUID）";
   await activation.getByRole("checkbox").check();
-  await activation.getByRole("button", { name: labels["zh-CN"].apply, exact: true }).click();
+  await expect(apply).toBeDisabled();
+  await activation.getByRole("button", { name: approve, exact: true }).click();
+  await expect(activation.getByRole("status").filter({ hasText: "有效管理员批准" })).toContainText("1/2");
+  const id = await activation.getByLabel(proposal, { exact: true }).inputValue();
+  expect(id).toMatch(/^[a-f0-9-]{36}$/);
+  await activation.getByRole("checkbox").check();
+  await expect(apply).toBeDisabled();
+
+  const second = await browser.newContext({ locale: "zh-CN", ignoreHTTPSErrors: test.info().project.use.ignoreHTTPSErrors });
+  try {
+    const other = await second.newPage();
+    await other.goto(`${url}/settings`);
+    await other.getByLabel("账号", { exact: true }).fill("tls-browser-approver");
+    await other.getByLabel("密码", { exact: true }).fill(approverPassword);
+    await other.getByRole("button", { name: /^登\s*录$/ }).click();
+    const card = other.locator(".ant-card").filter({ has: other.locator(".ant-card-head-title", { hasText: labels["zh-CN"].title }) });
+    await card.getByLabel(proposal, { exact: true }).fill(id);
+    await card.getByRole("button", { name: review, exact: true }).click();
+    await expect(card).toContainText("1/2");
+    await card.getByRole("checkbox").check();
+    await card.getByRole("button", { name: approve, exact: true }).click();
+    await expect(card).toContainText("2/2");
+  } finally {
+    await second.close();
+  }
+  await activation.getByRole("button", { name: review, exact: true }).click();
+  await expect(activation.getByRole("status").filter({ hasText: "有效管理员批准" })).toContainText("2/2");
+  await activation.getByRole("checkbox").check();
+  await apply.click();
   await activation.getByRole("button", { name: labels["zh-CN"].observe, exact: true }).click();
   await expect(activation).toContainText(labels["zh-CN"].done);
   await page.reload(); await expect(activation).toContainText(labels["zh-CN"].done);

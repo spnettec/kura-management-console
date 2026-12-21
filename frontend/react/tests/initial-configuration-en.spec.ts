@@ -13,6 +13,7 @@ test("English fresh console initializes through UI with current database binding
   page.on("request", async request => {
     if (request.method() !== "POST" || !request.url().endsWith("/api/setup/operations")) return;
     const body = request.postDataJSON();
+    expect(body.databaseUrl).toMatch(data.databaseHost ? /^postgres:/ : /^sqlite:/);
     const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("yofc.console.initial-setup.v1")!));
     expect(saved.operationId).toBe(body.operationId);
     expect(saved).not.toHaveProperty("password"); expect(saved).not.toHaveProperty("databaseUrl"); expect(saved).not.toHaveProperty("serverKey");
@@ -23,12 +24,21 @@ test("English fresh console initializes through UI with current database binding
   await page.getByLabel("Installation credential file (JSON)", { exact: true }).setInputFiles(resolve(scene, "live-center-en/state/setup/installation-credential.json"));
   await page.getByRole("checkbox", { name: "I checked the browser certificate fingerprint against the trusted installation credential.", exact: true }).check();
   await page.getByRole("button", { name: "Unlock initial setup", exact: true }).click();
+  await expect(page.getByRole("radio", { name: "Embedded SQLite (default)", exact: true })).toBeChecked();
+  if (data.databaseHost) {
+    await page.getByText("External PostgreSQL (optional)", { exact: true }).click();
+    await expect(page.getByRole("radio", { name: "External PostgreSQL (optional)", exact: true })).toBeChecked();
+    for (const [label, value] of [
+      ["Database host", data.databaseHost], ["Database port", data.databasePort], ["Database name", data.databaseName],
+      ["Database account", data.databaseUser], ["Database password", data.databasePassword],
+    ]) await page.getByLabel(label, { exact: true }).fill(value);
+  }
   for (const [label, value] of [
     ["Console HTTPS address", "https://localhost:18466"], ["Agent channel listen address", "127.0.0.1:18467"],
-    ["Database host", data.databaseHost], ["Database port", data.databasePort], ["Database name", data.databaseName],
-    ["Database account", data.databaseUser], ["Database password", data.databasePassword],
     ["Administrator account", data.username], ["Administrator password (at least 12 bytes)", data.password],
   ]) await page.getByLabel(label, { exact: true }).fill(value);
+  await page.getByText("Import existing server certificate and key", { exact: true }).click();
+  await expect(page.getByRole("radio", { name: "Import existing server certificate and key", exact: true })).toBeChecked();
   for (const [label, file] of [["Console server certificate file", "server-one.pem"], ["Console server private key file", "server-one.key"], ["Gateway public CA certificate file", "ca-one.pem"]]) {
     const input = page.getByLabel(label, { exact: true }); await expect(input).toBeEnabled(); await input.setInputFiles(resolve(fixture, file));
   }

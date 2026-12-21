@@ -13,6 +13,7 @@ test("Fresh console initializes through UI and switches service in the same proc
   page.on("request", async request => {
     if (request.method() !== "POST" || !request.url().endsWith("/api/setup/operations")) return;
     const body = request.postDataJSON();
+    expect(body.databaseUrl).toMatch(data.databaseHost ? /^postgres:/ : /^sqlite:/);
     const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("yofc.console.initial-setup.v1")!));
     expect(saved.operationId).toBe(body.operationId);
     expect(saved).not.toHaveProperty("password"); expect(saved).not.toHaveProperty("databaseUrl"); expect(saved).not.toHaveProperty("serverKey");
@@ -22,12 +23,21 @@ test("Fresh console initializes through UI and switches service in the same proc
   await page.getByLabel("安装凭据文件（JSON）", { exact: true }).setInputFiles(resolve(scene, "live-center/state/setup/installation-credential.json"));
   await page.getByRole("checkbox", { name: "我已核对浏览器证书指纹与可信安装凭据一致。", exact: true }).check();
   await page.getByRole("button", { name: "解锁首次配置", exact: true }).click();
+  await expect(page.getByRole("radio", { name: "内置 SQLite（默认）", exact: true })).toBeChecked();
+  if (data.databaseHost) {
+    await page.getByText("外部 PostgreSQL（可选）", { exact: true }).click();
+    await expect(page.getByRole("radio", { name: "外部 PostgreSQL（可选）", exact: true })).toBeChecked();
+    for (const [label, value] of [
+      ["数据库主机", data.databaseHost], ["数据库端口", data.databasePort], ["数据库名称", data.databaseName],
+      ["数据库账号", data.databaseUser], ["数据库密码", data.databasePassword],
+    ]) await page.getByLabel(label, { exact: true }).fill(value);
+  }
   for (const [label, value] of [
     ["中心 HTTPS 地址", "https://localhost:18464"], ["代理通道监听地址", "127.0.0.1:18465"],
-    ["数据库主机", data.databaseHost], ["数据库端口", data.databasePort], ["数据库名称", data.databaseName],
-    ["数据库账号", data.databaseUser], ["数据库密码", data.databasePassword],
     ["管理员账号", data.username], ["管理员密码（至少12字节）", data.password],
   ]) await page.getByLabel(label, { exact: true }).fill(value);
+  await page.getByText("导入已有服务器证书和私钥", { exact: true }).click();
+  await expect(page.getByRole("radio", { name: "导入已有服务器证书和私钥", exact: true })).toBeChecked();
   for (const [label, file] of [["中心服务器证书文件", "server-one.pem"], ["中心服务器私钥文件", "server-one.key"], ["网关公共 CA 证书文件", "ca-one.pem"]]) {
     const input = page.getByLabel(label, { exact: true }); await expect(input).toBeEnabled(); await input.setInputFiles(resolve(fixture, file));
   }
