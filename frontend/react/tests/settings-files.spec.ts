@@ -42,6 +42,7 @@ test("CA file selection requires fingerprint review and confirmation before one 
 });
 test("TLS file replacement clears confirmation and file controls translate", async ({ page }) => {
   const writes = await open(page);
+  await page.getByText("导入已有服务器证书和私钥", { exact: true }).click();
   await page.getByLabel("选择文件: 服务器证书 PEM", { exact: true }).setInputFiles({ name: "server.pem", mimeType: "application/x-pem-file", buffer: leaf });
   await page.getByLabel("选择文件: 服务器私钥 PEM", { exact: true }).setInputFiles({ name: "server.key", mimeType: "application/x-pem-file", buffer: key });
   const card = page.getByLabel("服务器证书 PEM", { exact: true }).locator("xpath=ancestor::*[contains(@class,'ant-card ')]");

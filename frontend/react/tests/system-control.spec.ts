@@ -1,3 +1,4 @@
+import { openGatewayTool } from "./gateway-navigation";
 import { expect, test, type Page } from "@playwright/test";
 import { resolve } from "node:path";
 import { mkdirSync } from "node:fs";
@@ -33,14 +34,14 @@ async function open(page:Page,options:{role?:string;capable?:boolean;reboot?:boo
     if(lostPrepare&&op===24)return r.abort("connectionreset");
     return r.fulfill({status:202,json:{id:task}});
   });
-  const select=async()=>page.getByRole("button",{name:"System fixture system-gateway",exact:true}).click();
+  const select=async()=>openGatewayTool(page, page.getByRole("link",{name:"System fixture system-gateway",exact:true}), "system", role === "admin" && capable);
   await page.goto("/gateways");await select();
   return {writes,tasks,select,panel:page.getByRole("region",{name:/Kura (重启与主机重启|restart and host reboot)/}),complete(){const task=Object.values(tasks).find(v=>[25,27].includes(v.operation))!;transaction={...transaction,state:"COMPLETED",processRestartVerified:true,hostRebootVerified:task.operation===27};task.state="SUCCEEDED";task.error=null;task.result=transaction;}};
 }
 test("fixed Kura restart requires review, works while Kura is unavailable and separates process from business",async({page})=>{
   const f=await open(page);await f.panel.getByRole("button",{name:"读取服务及原任务状态"}).click();await f.panel.getByRole("button",{name:"准备重启 Kura"}).click();
   await expect(f.panel).toContainText("kura.service (PID 123)");await expect(f.panel.getByRole("button",{name:"确认重启 Kura",exact:true})).toBeDisabled();
-  await page.getByRole("dialog",{name:"System fixture",exact:true}).getByRole("combobox",{name:"语言 / Language"}).selectOption("en-US");
+  await page.locator("header.console-header").getByRole("combobox",{name:"语言 / Language"}).selectOption("en-US");
   await expect(f.panel).toContainText("System process verification only");
   mkdirSync(evidence,{recursive:true});await page.screenshot({path:resolve(evidence,"restart-review-en.png"),animations:"disabled"});
   await f.panel.getByRole("checkbox").check();await f.panel.getByRole("button",{name:"Confirm Kura restart",exact:true}).click();
@@ -51,7 +52,7 @@ test("lost prepare acknowledgement restores the exact task by intent without sto
   const f=await open(page,{lostPrepare:true});await f.panel.getByRole("button",{name:"读取服务及原任务状态"}).click();await f.panel.getByRole("button",{name:"准备重启 Kura"}).click();
   await expect(f.panel).toContainText("不会自动重发");
   expect(await page.evaluate(()=>JSON.stringify(sessionStorage))).not.toContain(token);
-  await page.reload();await f.select();await f.panel.getByRole("button",{name:"读取服务及原任务状态"}).click();
+  await page.reload();await f.panel.getByRole("button",{name:"读取服务及原任务状态"}).click();
   await expect(f.panel).toContainText("kura.service (PID 123)");await f.panel.getByRole("checkbox").check();await f.panel.getByRole("button",{name:"确认重启 Kura",exact:true}).click();
   await expect(f.panel).toContainText("Kura 进程切换: 已证实");
   expect(f.writes.filter(v=>v.operation==="service.restart.prepare")).toHaveLength(1);expect(f.writes.filter(v=>v.operation==="service.restart")).toHaveLength(1);
@@ -59,7 +60,7 @@ test("lost prepare acknowledgement restores the exact task by intent without sto
 test("host reboot keeps UNKNOWN across reload and only reads the original task until observed",async({page})=>{
   const f=await open(page,{unknown:true});await f.panel.getByRole("button",{name:"读取服务及原任务状态"}).click();await f.panel.getByRole("button",{name:"准备重启主机"}).click();
   await expect(f.panel.getByRole("button",{name:"确认重启主机",exact:true})).toBeDisabled();await f.panel.getByRole("checkbox").check();await f.panel.getByRole("button",{name:"确认重启主机",exact:true}).click();await expect(f.panel).toContainText("不会自动重发");
-  await page.reload();await f.select();await f.panel.getByRole("button",{name:"读取服务及原任务状态"}).click();
+  await page.reload();await f.panel.getByRole("button",{name:"读取服务及原任务状态"}).click();
   await expect(f.panel).toContainText("AWAITING_BOOT");await expect(f.panel.getByRole("button",{name:"准备重启主机"})).toBeDisabled();await expect(f.panel.getByRole("button",{name:"准备重启 Kura"})).toBeDisabled();
   f.complete();await f.panel.getByRole("button",{name:"读取服务及原任务状态"}).click();await expect(f.panel).toContainText("主机启动换代: 已证实");
   expect(f.writes.filter(v=>v.operation==="system.reboot.prepare")).toHaveLength(1);expect(f.writes.filter(v=>v.operation==="system.reboot")).toHaveLength(1);

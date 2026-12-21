@@ -1,3 +1,4 @@
+import { openGatewayTool } from "./gateway-navigation";
 import { test, expect } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -23,7 +24,7 @@ test("takeover review and explicit consent UI contract (stubbed task results)", 
   await page.getByLabel("账号", { exact: true }).fill("admin");
   await page.getByLabel("密码", { exact: true }).fill(readFileSync(resolve(process.env.KURA_BROWSER_FIXTURE || resolve(import.meta.dirname, "../../../.phase1-dev"), "admin.password"), "utf8"));
   await page.getByRole("button", { name: /登\s*录/ }).click();
-  await page.getByRole("button", { name: /本机开发网关 dev-gateway/ }).click();
+  await openGatewayTool(page, page.getByRole("link", { name: /本机开发网关 dev-gateway/ }), "network");
   const panel = page.getByRole("region", { name: "有线网络管理" });
   await panel.getByRole("button", { name: "读取网络状态" }).click();
   await panel.getByLabel("待接管接口").fill("fixture0");

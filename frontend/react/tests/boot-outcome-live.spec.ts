@@ -1,3 +1,4 @@
+import { openGatewayTool } from "./gateway-navigation";
 import { expect, test } from "@playwright/test";
 import { readFileSync, writeFileSync } from "node:fs";
 const b = process.env.KURA_BOOT_EVIDENCE_ROOT;
@@ -13,7 +14,7 @@ test("actual original boot task survives domain process exit and is proved by th
   await page.getByLabel("账号", { exact: true }).fill(host.testAdmin);
   await page.getByLabel("密码", { exact: true }).fill(readFileSync(`${host.fixture}/${host.testAdmin}.password`, "utf8"));
   await page.getByRole("button", { name: /登\s*录/ }).click();
-  await page.getByRole("button", { name: `本轮原命令启动策略核定 ${orb.gateway}`, exact: true }).click();
+  await openGatewayTool(page, page.getByRole("link", { name: `本轮原命令启动策略核定 ${orb.gateway}`, exact: true }), "boot");
   const panel = page.getByRole("region", { name: /Kura (启动策略|boot policy)/ });
   const resume = process.env.KURA_BOOT_RESUME_PREPARE_TASK;
   if (resume) {

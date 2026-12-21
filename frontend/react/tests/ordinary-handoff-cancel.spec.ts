@@ -1,3 +1,4 @@
+import { openGatewayTool } from "./gateway-navigation";
 import { expect, test, type Page } from "@playwright/test";
 const id="handoff-11111111-1111-4111-8111-111111111111";
 const token="22222222-2222-4222-8222-222222222222";
@@ -31,20 +32,20 @@ async function open(page: Page, options: {role?:string;capable?:boolean;unknown?
     tasks[task]={id:task,gatewayId:"handoff-gateway",operation,state:options.unknown&&[22,29].includes(operation)?"UNKNOWN":"SUCCEEDED",error:options.unknown&&[22,29].includes(operation)?"OUTCOME_UNKNOWN":null,result};
     return r.fulfill({status:202,json:{id:task,state:"QUEUED"}});
   });
-  await page.goto("/gateways");await page.getByRole("button",{name:"Handoff fixture handoff-gateway",exact:true}).click();
+  await page.goto("/gateways");await openGatewayTool(page, page.getByRole("link",{name:"Handoff fixture handoff-gateway",exact:true}), "handoff", role === "admin" && options.capable !== false);
   return {writes,tasks,allowLookup:()=>{lookupReady=true;},panel:page.getByRole("region",{name:/Kura (普通配置交接|ordinary profile handoff)/})};
 }
 test("expired unissued handoff can be cancelled explicitly in both languages without starting Kura",async({page})=>{
  const f=await open(page,{expired:true});await f.panel.getByRole("button",{name:"读取交接状态与原任务"}).click();await f.panel.getByRole("button",{name:"准备并审阅普通配置交接"}).click();
  await expect(f.panel.getByRole("button",{name:"确认普通配置交接",exact:true})).toBeDisabled();await expect(f.panel.getByRole("button",{name:"取消尚未执行的交接计划"})).toBeEnabled();expect(await page.evaluate(()=>Object.values(sessionStorage).join(" "))).not.toContain(token);
- await page.getByRole("dialog").getByRole("combobox",{name:"语言 / Language"}).selectOption("en-US");await f.panel.getByRole("button",{name:"Cancel unissued handoff plan"}).click();await expect(f.panel).toContainText("ORDINARY_CANCELLED");await expect(f.panel.getByRole("button",{name:"Prepare and review ordinary handoff"})).toBeEnabled();
+ await page.locator("header.console-header").getByRole("combobox",{name:"语言 / Language"}).selectOption("en-US");await f.panel.getByRole("button",{name:"Cancel unissued handoff plan"}).click();await expect(f.panel).toContainText("ORDINARY_CANCELLED");await expect(f.panel.getByRole("button",{name:"Prepare and review ordinary handoff"})).toBeEnabled();
  await expect(f.panel.getByRole("button",{name:/Read handoff state and original task|读取交接状态与原任务/})).not.toHaveClass(/ant-btn-loading/);
  if(process.env.KURA_CANCEL_SCREENSHOT_ROOT)await page.screenshot({path:process.env.KURA_CANCEL_SCREENSHOT_ROOT+"/cancel-unissued-en.png",fullPage:true,animations:"disabled"});
  expect(f.writes.filter(v=>v.operation==="recovery.ordinary.cancel")).toHaveLength(1);expect(f.writes.filter(v=>v.operation==="recovery.ordinary.execute")).toHaveLength(0);
 });
 test("lost cancellation response reads its original intent after reload without replacement commands",async({page})=>{
  const f=await open(page,{lostCancel:true});await f.panel.getByRole("button",{name:"读取交接状态与原任务"}).click();await f.panel.getByRole("button",{name:"准备并审阅普通配置交接"}).click();await f.panel.getByRole("button",{name:"取消尚未执行的交接计划"}).click();await expect(f.panel).toContainText("不重发");
- await page.reload();await page.getByRole("button",{name:"Handoff fixture handoff-gateway",exact:true}).click();await f.panel.getByRole("button",{name:"读取交接状态与原任务"}).click();await expect(f.panel.getByRole("button",{name:"准备并审阅普通配置交接"})).toBeDisabled();
+ await page.reload();await f.panel.getByRole("button",{name:"读取交接状态与原任务"}).click();await expect(f.panel.getByRole("button",{name:"准备并审阅普通配置交接"})).toBeDisabled();
  f.allowLookup();await f.panel.getByRole("button",{name:"读取交接状态与原任务"}).click();await expect(f.panel).toContainText("ORDINARY_CANCELLED");await expect(f.panel.getByRole("button",{name:"准备并审阅普通配置交接"})).toBeEnabled();expect(f.writes.filter(v=>v.operation==="recovery.ordinary.cancel")).toHaveLength(1);expect(f.writes.filter(v=>v.operation==="recovery.ordinary.prepare")).toHaveLength(1);
  await expect(f.panel.getByRole("button",{name:/Read handoff state and original task|读取交接状态与原任务/})).not.toHaveClass(/ant-btn-loading/);
  if(process.env.KURA_CANCEL_SCREENSHOT_ROOT)await page.screenshot({path:process.env.KURA_CANCEL_SCREENSHOT_ROOT+"/cancel-original-intent-zh.png",fullPage:true,animations:"disabled"});

@@ -62,6 +62,6 @@ test("mismatched existing certificate keeps uncertain write blocked",async({page
 });
 test("explicit not-found requires fresh confirmation before manual registration",async({page})=>{
   const f=await open(page,"absent");const d=await prepare(page);await d.getByRole("button",{name:"确认登记",exact:true}).click();await d.getByRole("button",{name:"读取登记记录"}).click();
-  await expect(d.getByText(/当前租户未找到该记录/)).toBeVisible();await expect(d.getByRole("checkbox")).not.toBeChecked();await expect(d.getByRole("button",{name:"确认登记",exact:true})).toBeDisabled();expect(f.counts()).toEqual({writes:1,reads:1});
+  await expect(d.getByText(/未找到该记录/)).toBeVisible();await expect(d.getByRole("checkbox")).not.toBeChecked();await expect(d.getByRole("button",{name:"确认登记",exact:true})).toBeDisabled();expect(f.counts()).toEqual({writes:1,reads:1});
 });
 test("nonadmin has no registration controls",async({page})=>{await open(page,"success","operator");await expect(page.getByRole("button",{name:"登记网关",exact:true})).toHaveCount(0);});

@@ -1,3 +1,4 @@
+import { seedStatusReceipt } from "./gateway-navigation";
 import { test, expect, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 
@@ -45,7 +46,9 @@ test("installed package payload supports bilingual login, gateway status and tas
     path: `../../target/${evidencePrefix}-gateways-en.png`,
     fullPage: true,
   });
-  await row.getByRole("button", { name: "Query status", exact: true }).click();
+  await seedStatusReceipt(page, gatewayId!);
+  await row.getByRole("link", { name: "Logs", exact: true }).click();
+  await expect(page.locator(".activity-table")).toContainText("Agent status");
   await page.getByRole("link", { name: "Tasks", exact: false }).click();
   await expect(page.getByRole("heading", { name: "Tasks", exact: true })).toBeVisible();
   await expect(page.getByText("Completed", { exact: true }).first()).toBeVisible();

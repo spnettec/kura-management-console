@@ -17,6 +17,11 @@ for (const [listen,expected] of [
       blockingOperationId:null,listenAddress:listen}});
   });
   await page.goto('/setup');
+  await expect(page.getByLabel("组织标识", {exact:true})).toHaveCount(0);
+  await expect(page.getByRole('radio', {name:/内置 SQLite/})).toBeChecked();
+  await expect(page.getByRole('radio', {name:/外部 PostgreSQL/})).not.toBeChecked();
+  await page.getByRole('combobox', {name:'语言 / Language'}).selectOption('en-US');
+  await expect(page.getByRole('radio', {name:/Embedded SQLite/})).toBeChecked();
   await expect(page.getByLabel('Agent channel listen address',{exact:true})).toHaveValue(expected);
   await page.getByLabel('Agent channel listen address',{exact:true}).fill('127.0.0.1:39444');
   await expect(page.getByLabel('Agent channel listen address',{exact:true})).toHaveValue('127.0.0.1:39444');

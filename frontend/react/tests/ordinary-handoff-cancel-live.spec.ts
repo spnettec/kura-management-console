@@ -1,3 +1,4 @@
+import { openGatewayTool } from "./gateway-navigation";
 import { expect, test } from "@playwright/test";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
@@ -28,7 +29,7 @@ test("actual center cancels expired unissued handoffs without changing the appro
   await page.getByLabel("账号", { exact: true }).fill(host.testAdmin);
   await page.getByLabel("密码", { exact: true }).fill(readFileSync(`${host.fixture}/${host.testAdmin}.password`, "utf8"));
   await page.getByRole("button", { name: /登\s*录/ }).click();
-  await page.getByRole("button", { name: `本轮未执行交接计划取消 ${orb.gateway}`, exact: true }).click();
+  await openGatewayTool(page, page.getByRole("link", { name: `本轮未执行交接计划取消 ${orb.gateway}`, exact: true }), "handoff");
   if (resumed) {
     const session = await (await page.request.get("/api/v1/session")).json();
     expect(typeof session.id).toBe("string");
@@ -88,11 +89,11 @@ test("actual center cancels expired unissued handoffs without changing the appro
   await panel.getByRole("checkbox").uncheck();
   const firstCancelled = await cancel("", first.original.result.transactionId);
   await page.screenshot({ path: `${b}/cancel-live-zh.png`, fullPage: true, animations: "disabled" });
-  await page.getByRole("dialog").getByRole("combobox", { name: "语言 / Language" }).selectOption("en-US");
+  await page.locator("header.console-header").getByRole("combobox", { name: "语言 / Language" }).selectOption("en-US");
   await expect(panel.getByRole("button", { name: "Prepare and review ordinary handoff" })).toBeEnabled();
   await expect(panel).toContainText("ORDINARY_CANCELLED");
   await page.screenshot({ path: `${b}/cancel-live-en.png`, fullPage: true, animations: "disabled" });
-  await page.getByRole("dialog").getByRole("combobox", { name: "语言 / Language" }).selectOption("zh-CN");
+  await page.locator("header.console-header").getByRole("combobox", { name: "语言 / Language" }).selectOption("zh-CN");
 
   const second = await prepare("-second");
   expect(second.original.result.transactionId).not.toBe(first.original.result.transactionId);

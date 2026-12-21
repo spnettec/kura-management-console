@@ -1,3 +1,4 @@
+import { openGatewayTool } from "./gateway-navigation";
 import { test, expect, type Page } from "@playwright/test";
 import { readFileSync, mkdirSync } from "node:fs";
 import { resolve } from "node:path";
@@ -62,7 +63,7 @@ async function fixture(page:Page,language:Locale,mode:Mode="normal") {
   if(path.endsWith("/rotation-review")) {currentReads.push(path);return route.fulfill({json:{...gateway,certificateSha256:fingerprint,revision:2,bindingGeneration:2}});}
   return route.fulfill({status:404,json:{error:{code:"NOT_FOUND"}}});
  });
- await page.goto("/gateways");await page.getByRole("button",{name:/Rotation review/}).click();await page.getByRole("button",{name:t("rotation.open"),exact:true}).click();
+ await page.goto("/gateways");await openGatewayTool(page, page.getByRole("link",{name:/Rotation review/}), "certificate");await page.getByRole("button",{name:t("rotation.open"),exact:true}).click();
  const panel=page.getByRole("dialog",{name:t("rotation.open"),exact:true});
  return {page,panel,t,writes,originals,currentReads,downloads};
 }
@@ -94,7 +95,7 @@ for(const language of ["en-US","zh-CN"] as const) {
  });
  test(`lost rotation response recovers only original receipt after reload in ${language}`,async({page})=>{
   const f=await fixture(page,language,"lost-applied");await submit(f);await expect(f.panel.getByText(f.t("rotation.uncertain"),{exact:true})).toBeVisible();
-  const original=f.writes[0].operationId;await page.reload();await page.getByRole("button",{name:/Rotation review/}).click();await page.getByRole("button",{name:f.t("rotation.open"),exact:true}).click();
+  const original=f.writes[0].operationId;await page.reload();await page.getByRole("button",{name:f.t("rotation.open"),exact:true}).click();
   await expect(f.panel.getByText(f.t("rotation.doneCenterOnly"),{exact:true})).toBeVisible();expect(f.writes).toHaveLength(1);
   expect(f.originals.every(p=>p.endsWith(original))).toBe(true);expect(f.currentReads).toEqual([]);
   const evidence=process.env.YOFC_ROTATION_BROWSER_EVIDENCE;if(evidence){mkdirSync(evidence,{recursive:true});await f.panel.screenshot({animations:"disabled",path:resolve(evidence,`original-receipt-${language}.png`)});}
@@ -103,7 +104,7 @@ for(const language of ["en-US","zh-CN"] as const) {
   const f=await fixture(page,language,"missing");await submit(f);await f.panel.getByRole("button",{name:f.t("registration.reconcile"),exact:true}).click();
   await expect(f.panel.getByText(f.t("rotation.uncertain"),{exact:true})).toBeVisible();
   expect(f.currentReads).toEqual([]);await expect(f.panel.getByText(f.t("rotation.doneCenterOnly"),{exact:true})).toHaveCount(0);
-  await page.reload();await page.getByRole("button",{name:/Rotation review/}).click();await page.getByRole("button",{name:f.t("rotation.open"),exact:true}).click();
+  await page.reload();await page.getByRole("button",{name:f.t("rotation.open"),exact:true}).click();
   await expect(f.panel.getByText(f.t("rotation.uncertain"),{exact:true})).toBeVisible();await expect(f.panel.getByRole("button",{name:f.t("rotation.submit"),exact:true})).toBeDisabled();expect(f.writes).toHaveLength(1);
  });
  for(const mode of ["mismatch-id","mismatch-hash","mismatch-previous","mismatch-mode","mismatch-generation","missing-generation"] as const) test(`rotation ${mode} cannot settle the operation in ${language}`,async({page})=>{
@@ -137,7 +138,7 @@ for(const language of ["en-US","zh-CN"] as const) {
   const f=await fixture(page,language,"lost-download");await submit(f,true);const button=f.panel.getByRole("button",{name:f.t("rotation.bundleDownload"),exact:true});await button.click();
   await expect(button).toBeDisabled();await expect(f.panel.getByText(f.t("rotation.bundleUnknown"),{exact:true})).toBeVisible();expect(f.downloads).toHaveLength(1);
   const snapshots=await page.evaluate(()=>(window as any).__rotationDispatches);expect(snapshots.find((x:any)=>x.kind==="bundle").saved.bundleDownloadStarted).toBe(true);
-  await page.reload();await page.getByRole("button",{name:/Rotation review/}).click();await page.getByRole("button",{name:f.t("rotation.open"),exact:true}).click();await expect(f.panel.getByText(f.t("rotation.bundleUnavailable"),{exact:true})).toBeVisible();expect(f.downloads).toHaveLength(1);expect(f.writes).toHaveLength(1);
+  await page.reload();await page.getByRole("button",{name:f.t("rotation.open"),exact:true}).click();await expect(f.panel.getByText(f.t("rotation.bundleUnavailable"),{exact:true})).toBeVisible();expect(f.downloads).toHaveLength(1);expect(f.writes).toHaveLength(1);
  });
  test(`a stale fingerprint review cannot approve edited certificate bytes in ${language}`,async({page})=>{
   const f=await fixture(page,language);

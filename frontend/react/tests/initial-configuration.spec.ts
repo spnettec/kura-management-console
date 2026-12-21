@@ -26,7 +26,7 @@ test("Fresh console initializes through UI and switches service in the same proc
     ["中心 HTTPS 地址", "https://localhost:18464"], ["代理通道监听地址", "127.0.0.1:18465"],
     ["数据库主机", data.databaseHost], ["数据库端口", data.databasePort], ["数据库名称", data.databaseName],
     ["数据库账号", data.databaseUser], ["数据库密码", data.databasePassword],
-    ["组织标识", data.tenant], ["管理员账号", data.username], ["管理员密码（至少12字节）", data.password],
+    ["管理员账号", data.username], ["管理员密码（至少12字节）", data.password],
   ]) await page.getByLabel(label, { exact: true }).fill(value);
   for (const [label, file] of [["中心服务器证书文件", "server-one.pem"], ["中心服务器私钥文件", "server-one.key"], ["网关公共 CA 证书文件", "ca-one.pem"]]) {
     const input = page.getByLabel(label, { exact: true }); await expect(input).toBeEnabled(); await input.setInputFiles(resolve(fixture, file));

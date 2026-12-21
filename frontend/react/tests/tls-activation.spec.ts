@@ -110,6 +110,7 @@ for (const language of ["zh-CN", "en-US"] as const) {
     const f = await fixture(page, language, "lost");
     await f.approve(); await f.panel.getByRole("button", { name: f.l.apply, exact: true }).click();
     await expect(f.panel).toContainText(f.l.unknown);
+    await expect.poll(() => f.writes.length).toBe(1);
     const id = (f.writes[0] as typeof saved).operationId;
     await f.panel.getByRole("button", { name: f.l.observe, exact: true }).click();
     await page.reload(); await expect(f.panel).toContainText(f.l.unknown);

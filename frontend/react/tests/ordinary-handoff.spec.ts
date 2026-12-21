@@ -1,3 +1,4 @@
+import { openGatewayTool } from "./gateway-navigation";
 import { expect, test, type Page } from "@playwright/test";
 const id="handoff-11111111-1111-4111-8111-111111111111";
 const token="22222222-2222-4222-8222-222222222222";
@@ -28,21 +29,21 @@ async function open(page: Page, options: {role?:string;capable?:boolean;unknown?
     tasks[task]={id:task,gatewayId:"handoff-gateway",operation,state:options.unknown&&operation===22?"UNKNOWN":"SUCCEEDED",error:options.unknown&&operation===22?"OUTCOME_UNKNOWN":null,result};
     return r.fulfill({status:202,json:{id:task,state:"QUEUED"}});
   });
-  await page.goto("/gateways");await page.getByRole("button",{name:"Handoff fixture handoff-gateway",exact:true}).click();
+  await page.goto("/gateways");await openGatewayTool(page, page.getByRole("link",{name:"Handoff fixture handoff-gateway",exact:true}), "handoff", role === "admin" && options.capable !== false);
   return {writes,tasks,allowLookup:()=>{lookupReady=true;},panel:page.getByRole("region",{name:/Kura (普通配置交接|ordinary profile handoff)/})};
 }
 test("ordinary handoff reviews fixed checks, restores only the original prepare, and requires explicit bilingual approval",async({page})=>{
  const f=await open(page);await f.panel.getByRole("button",{name:"读取交接状态与原任务"}).click();await f.panel.getByRole("button",{name:"准备并审阅普通配置交接"}).click();
  await expect(f.panel).toContainText("business.ready");await expect(f.panel.getByRole("button",{name:"确认普通配置交接",exact:true})).toBeDisabled();
  expect(await page.evaluate(()=>Object.values(sessionStorage).join(" "))).not.toContain(token);
- await page.reload();await page.getByRole("button",{name:"Handoff fixture handoff-gateway",exact:true}).click();await f.panel.getByRole("button",{name:"读取交接状态与原任务"}).click();
+ await page.reload();await f.panel.getByRole("button",{name:"读取交接状态与原任务"}).click();
  await expect(f.panel).toContainText("business.ready");expect(f.writes.filter(v=>v.operation==="recovery.ordinary.prepare")).toHaveLength(1);
- await page.getByRole("dialog",{name:"Handoff fixture",exact:true}).getByRole("combobox",{name:"语言 / Language"}).selectOption("en-US");await expect(f.panel).toContainText("starts ordinary Kura once");
+ await page.locator("header.console-header").getByRole("combobox",{name:"语言 / Language"}).selectOption("en-US");await expect(f.panel).toContainText("starts ordinary Kura once");
  await f.panel.getByRole("checkbox").check();await f.panel.getByRole("button",{name:"Confirm ordinary handoff",exact:true}).click();await expect(f.panel).toContainText("ORDINARY_ACTIVE_APPROVED_CHECKS");expect(f.writes.filter(v=>v.operation==="recovery.ordinary.execute")).toHaveLength(1);
 });
 test("unknown handoff survives reload without trusting current unit state or sending a replacement",async({page})=>{
  const f=await open(page,{unknown:true});await f.panel.getByRole("button",{name:"读取交接状态与原任务"}).click();await f.panel.getByRole("button",{name:"准备并审阅普通配置交接"}).click();await f.panel.getByRole("checkbox").check();await f.panel.getByRole("button",{name:"确认普通配置交接",exact:true}).click();
- await expect(f.panel).toContainText("不重发");await page.reload();await page.getByRole("button",{name:"Handoff fixture handoff-gateway",exact:true}).click();await f.panel.getByRole("button",{name:"读取交接状态与原任务"}).click();
+ await expect(f.panel).toContainText("不重发");await page.reload();await f.panel.getByRole("button",{name:"读取交接状态与原任务"}).click();
  await expect(f.panel).toContainText("不重发");await expect(f.panel.getByRole("button",{name:"准备并审阅普通配置交接"})).toBeDisabled();expect(f.writes.filter(v=>v.operation==="recovery.ordinary.execute")).toHaveLength(1);expect(f.writes.filter(v=>v.operation==="recovery.ordinary.prepare")).toHaveLength(1);
 });
 test("an original late receipt is read through UNKNOWN without replay",async({page})=>{
@@ -52,7 +53,7 @@ test("an original late receipt is read through UNKNOWN without replay",async({pa
 });
 test("lost submission acknowledgement remains gated across reload with only an intent key",async({page})=>{
  const f=await open(page,{lost:true});await f.panel.getByRole("button",{name:"读取交接状态与原任务"}).click();await f.panel.getByRole("button",{name:"准备并审阅普通配置交接"}).click();await expect(f.panel).toContainText("不重发");
- await page.reload();await page.getByRole("button",{name:"Handoff fixture handoff-gateway",exact:true}).click();await f.panel.getByRole("button",{name:"读取交接状态与原任务"}).click();await expect(f.panel.getByRole("button",{name:"准备并审阅普通配置交接"})).toBeDisabled();expect(f.writes.filter(v=>v.operation==="recovery.ordinary.prepare")).toHaveLength(1);
+ await page.reload();await f.panel.getByRole("button",{name:"读取交接状态与原任务"}).click();await expect(f.panel.getByRole("button",{name:"准备并审阅普通配置交接"})).toBeDisabled();expect(f.writes.filter(v=>v.operation==="recovery.ordinary.prepare")).toHaveLength(1);
  f.allowLookup();await f.panel.getByRole("button",{name:"读取交接状态与原任务"}).click();await expect(f.panel).toContainText("business.ready");
  await expect(f.panel.getByText(/原请求仍待核对/)).toHaveCount(0);await expect(f.panel.getByRole("button",{name:"确认普通配置交接",exact:true})).toBeDisabled();
  expect(f.writes.filter(v=>v.operation==="recovery.ordinary.prepare")).toHaveLength(1);

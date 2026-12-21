@@ -1,3 +1,4 @@
+import { openGatewayTool } from "./gateway-navigation";
 import { expect, test, type Page } from "@playwright/test";
 import { configuration, configurationPatch } from "../src/features/configuration/model";
 
@@ -57,7 +58,7 @@ async function fixture(page: Page, role = "admin", capability = true, ambiguous 
       result: body.operation === "kura.configuration.list" ? ["test.pid"] : view() });
     return route.fulfill({ status: 202, json: { id, state: "QUEUED" } });
   });
-  await page.goto("/gateways"); await page.getByRole("button", { name: "Write fixture write-gateway", exact: true }).click();
+  await page.goto("/gateways"); await openGatewayTool(page, page.getByRole("link", { name: "Write fixture write-gateway", exact: true }), "configuration");
   const panel = page.getByRole("region", { name: /Kura (配置浏览|configuration browser)/ });
   await panel.getByRole("button", { name: "列出 Kura 配置" }).click();
   await panel.getByRole("button", { name: "读取配置详情" }).click();
@@ -75,7 +76,7 @@ test("bilingual editor confirms only selected fields and keeps password unchange
   await editor.getByRole("checkbox", { name: /counter.*设置新值/ }).check();
   await editor.getByLabel("counter", { exact: true }).fill("9223372036854775807");
   await expect(editor.getByRole("button", { name: "确认并提交" })).toBeDisabled();
-  await page.getByRole("dialog", { name: "Write fixture", exact: true }).getByRole("combobox", { name: "语言 / Language" }).selectOption("en-US");
+  await page.locator("header.console-header").getByRole("combobox", { name: "语言 / Language" }).selectOption("en-US");
   await expect(editor.getByLabel("counter", { exact: true })).toHaveValue("9223372036854775807");
   await expect(editor.getByText(/Unchecked properties and passwords keep their values/)).toBeVisible();
   await expect(f.panel.getByText("Read only: localized definition differs from the base contract", { exact: true })).toBeVisible();
@@ -100,7 +101,7 @@ test("explicit password setting and UNKNOWN query never resubmit (stubbed tasks)
   await expect(f.panel.getByRole("button", { name: "修改配置", exact: true })).toBeDisabled();
   expect(f.writes[0].kuraConfigurationUpdate.properties).toEqual([{ id: "password", value: { text: "new-test-secret" } }]);
   expect(await f.panel.innerText()).not.toContain("new-test-secret");
-  await page.getByRole("dialog", { name: "Write fixture", exact: true }).getByRole("combobox", { name: "语言 / Language" }).selectOption("en-US");
+  await page.locator("header.console-header").getByRole("combobox", { name: "语言 / Language" }).selectOption("en-US");
   await expect(f.panel.getByText(/Submission outcome is unknown/)).toBeVisible();
   f.outcome("SUCCEEDED"); await f.panel.getByRole("button", { name: "Check submission" }).click();
   await expect(f.panel.getByText(/Configuration submission completed/)).toBeVisible();

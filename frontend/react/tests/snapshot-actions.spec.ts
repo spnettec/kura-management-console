@@ -1,3 +1,4 @@
+import { openGatewayTool } from "./gateway-navigation";
 import { expect, test, type Page } from "@playwright/test";
 
 async function open(page: Page, role = "admin", capability = true) {
@@ -15,7 +16,7 @@ async function open(page: Page, role = "admin", capability = true) {
     return route.fulfill({ status: 202, json: { id: "list-task", state: "QUEUED" } });
   });
   await page.goto("/gateways");
-  await page.getByRole("button", { name: "Snapshot fixture snapshot-gateway", exact: true }).click();
+  await openGatewayTool(page, page.getByRole("link", { name: "Snapshot fixture snapshot-gateway", exact: true }), "snapshots");
   return { writes, panel: page.getByRole("region", { name: /Kura (快照|snapshots)/ }) };
 }
 
@@ -27,7 +28,7 @@ test("snapshot panel explains non-selective rollback and submits only after bili
   await f.panel.getByRole("button", { name: "保存当前快照" }).click();
   const dialog = page.getByRole("dialog", { name: "保存当前快照" });
   await expect(dialog.getByRole("button", { name: "确认并提交" })).toBeDisabled();
-  await page.getByRole("dialog", { name: "Snapshot fixture", exact: true }).getByRole("combobox", { name: "语言 / Language" }).selectOption("en-US");
+  await page.locator("header.console-header").getByRole("combobox", { name: "语言 / Language" }).selectOption("en-US");
   await expect(page.getByRole("dialog", { name: "Save current snapshot" }).getByText(/does not change the running configuration or rewind system network/)).toBeVisible();
   await page.getByRole("checkbox", { name: /does not roll back system network/ }).check();
   await page.getByRole("button", { name: "Confirm and submit" }).click();

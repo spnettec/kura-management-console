@@ -1,3 +1,4 @@
+import { openGatewayTool } from "./gateway-navigation";
 import { test, expect } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -12,7 +13,7 @@ test("Parallels Ubuntu 26.04 reports real interfaces with observation-only permi
     readFileSync(resolve(import.meta.dirname, "../../../.phase1-dev/admin.password"), "utf8"),
   );
   await page.getByRole("button", { name: /登\s*录/ }).click();
-  await page.getByRole("button", { name: "Parallels Ubuntu 26.04 独立只读验证 parallels-2604-gateway" }).click();
+  await openGatewayTool(page, page.getByRole("link", { name: "Parallels Ubuntu 26.04 独立只读验证 parallels-2604-gateway" }), "network");
   const panel = page.getByRole("region", { name: "有线网络管理" });
   await panel.getByRole("button", { name: "读取网络状态" }).click();
   await expect(panel.getByText("仅观测，尚未授权接口接管", { exact: false })).toBeVisible();

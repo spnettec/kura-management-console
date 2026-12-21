@@ -1,3 +1,4 @@
+import { openGatewayTool } from "./gateway-navigation";
 import { expect, test, type Page } from "@playwright/test";
 import type { MessageKey } from "../src/i18n/messages";
 
@@ -100,7 +101,7 @@ async function open(page: Page) {
     return route.fulfill({ json: { transferId: issuances[0].transferId, signerKeyId: issuances[0].signerKeyId, status: "REVOKED" } });
   });
   await page.goto("/gateways");
-  await page.getByRole("button", { name: "Transfer fixture transfer-gateway", exact: true }).click();
+  await openGatewayTool(page, page.getByRole("link", { name: "Transfer fixture transfer-gateway", exact: true }), "transfer");
   const panel = page.getByRole("region", { name: /跨中心转移审批|Cross-center transfer approval/ });
   return { panel, signerWrites, requestWrites, approvalWrites, issuanceWrites, signerPem, caPem, certificatePem };
 }
@@ -136,7 +137,7 @@ test("transfer signer and approval UI require explicit bilingual authority", asy
     newClientCertificatePem: certificatePem,
   });
 
-  await page.getByRole("dialog", { name: "Transfer fixture", exact: true }).getByRole("combobox", { name: "语言 / Language" }).selectOption("en-US");
+  await page.locator("header.console-header").getByRole("combobox", { name: "语言 / Language" }).selectOption("en-US");
   await expect(panel.getByText("Approval only authorizes issuance; it does not transfer the gateway directly.")).toBeVisible();
   await expect(panel.getByText("Pending").first()).toBeVisible();
 });
@@ -152,7 +153,7 @@ test("issued transfer authorizations list and revoke bilingually", async ({ page
   await expect(panel.getByRole("button", { name: "撤销授权" })).toHaveCount(0);
   expect(fixture.issuanceWrites).toEqual(["4c1dd0aa-1111-4111-8111-111111111111"]);
 
-  await page.getByRole("dialog", { name: "Transfer fixture", exact: true }).getByRole("combobox", { name: "语言 / Language" }).selectOption("en-US");
+  await page.locator("header.console-header").getByRole("combobox", { name: "语言 / Language" }).selectOption("en-US");
   await expect(panel.getByText("Issued transfer authorizations")).toBeVisible();
   await expect(panel.getByText("Revocation only blocks one-time authorizations not yet consumed; completed transfers are unaffected and the approval is not reopened.")).toBeVisible();
   await expect(panel.getByText("Revoked").first()).toBeVisible();

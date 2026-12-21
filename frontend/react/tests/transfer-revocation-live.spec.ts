@@ -1,3 +1,4 @@
+import { openGatewayTool } from "./gateway-navigation";
 import { test, expect, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 
@@ -28,9 +29,8 @@ test("issued transfer authorizations are visible and revocable on the live conso
 
   const row = page.getByRole("row").filter({ hasText: gatewayId });
   await expect(row).toContainText(gatewayName!);
-  await page
-    .getByRole("button", { name: `${gatewayName} ${gatewayId}`, exact: true })
-    .click();
+  await openGatewayTool(page, page
+    .getByRole("link", { name: `${gatewayName} ${gatewayId}`, exact: true }), "transfer");
   const panel = page.getByRole("region", { name: /跨中心转移审批|Cross-center transfer approval/ });
   await expect(panel).toBeVisible();
 
@@ -53,7 +53,7 @@ test("issued transfer authorizations are visible and revocable on the live conso
   });
 
   await page
-    .getByRole("dialog", { name: gatewayName!, exact: true })
+    .locator("header.console-header")
     .getByRole("combobox", { name: "语言 / Language" })
     .selectOption("en-US");
   await expect(panel.getByText("Issued transfer authorizations")).toBeVisible();

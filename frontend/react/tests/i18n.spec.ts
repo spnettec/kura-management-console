@@ -1,3 +1,4 @@
+import { openGatewayTool, seedStatusReceipt } from "./gateway-navigation";
 import { test, expect, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -57,11 +58,10 @@ test("English detection, Chinese switching, existing errors and live login/tasks
     path: `../../target/${process.env.EVIDENCE_PREFIX || "i18n"}-gateways-en.png`,
     fullPage: true,
   });
-  await page
-    .getByRole("row")
-    .filter({ hasText: "dev-gateway" })
-    .getByRole("button", { name: "Query status", exact: true })
-    .click();
+  await seedStatusReceipt(page, "dev-gateway");
+  await page.getByRole("row").filter({ hasText: "dev-gateway" })
+    .getByRole("link", { name: "Logs", exact: true }).click();
+  await expect(page.locator(".activity-table")).toContainText("Agent status");
   await page.getByRole("link", { name: "Tasks", exact: false }).click();
   await expect(
     page.getByRole("heading", { name: "Tasks", exact: true }),
@@ -91,29 +91,29 @@ test("English detection, Chinese switching, existing errors and live login/tasks
   expect(errors).toEqual([]);
 });
 
-test("live network observation switches language in its drawer without losing results", async ({
+test("live network observation switches language on the gateway page without losing results", async ({
   page,
 }) => {
   await login(page);
-  await page.getByRole("button", { name: "本机开发网关 dev-gateway" }).click();
-  const drawer = page.getByRole("dialog");
-  await drawer.getByRole("button", { name: "Read network status" }).click();
+  await openGatewayTool(page, page.getByRole("link", { name: "本机开发网关 dev-gateway" }), "network");
+  const detail = page.locator(".app-shell");
+  await detail.getByRole("button", { name: "Read network status" }).click();
   await expect(
-    drawer.getByText("Observation only; interface takeover is not authorized", {
+    detail.getByText("Observation only; interface takeover is not authorized", {
       exact: false,
     }),
   ).toBeVisible();
-  await drawer
+  await detail
     .getByRole("combobox", { name: "语言 / Language" })
     .selectOption("zh-CN");
   await expect(
-    drawer.getByRole("region", { name: "有线网络管理" }),
+    detail.getByRole("region", { name: "有线网络管理" }),
   ).toBeVisible();
   await expect(
-    drawer.getByText("仅观测，尚未授权接口接管", { exact: false }),
+    detail.getByText("仅观测，尚未授权接口接管", { exact: false }),
   ).toBeVisible();
   await expect(
-    drawer.getByRole("button", { name: "应用候选配置" }),
+    detail.getByRole("button", { name: "应用候选配置" }),
   ).toHaveCount(0);
   await page.screenshot({
     path: `../../target/${process.env.EVIDENCE_PREFIX || "i18n"}-network-zh.png`,
@@ -205,55 +205,55 @@ test("bilingual network form, consent and transaction UI contract (stubbed task 
     await route.fulfill({ status: 202, json: { id, state: "QUEUED" } });
   });
   await page.goto("/gateways");
-  await page.getByRole("button", { name: "本机开发网关 dev-gateway" }).click();
-  const drawer = page.getByRole("dialog");
-  await drawer.getByRole("button", { name: "Read network status" }).click();
-  await drawer.getByLabel("Interface name", { exact: true }).fill("fixture0");
-  await drawer.getByRole("button", { name: "Add route" }).click();
-  await drawer
+  await openGatewayTool(page, page.getByRole("link", { name: "本机开发网关 dev-gateway" }), "network");
+  const detail = page.locator(".app-shell");
+  await detail.getByRole("button", { name: "Read network status" }).click();
+  await detail.getByLabel("Interface name", { exact: true }).fill("fixture0");
+  await detail.getByRole("button", { name: "Add route" }).click();
+  await detail
     .getByLabel("Route destination", { exact: true })
     .fill("192.0.2.0/24");
-  await drawer
+  await detail
     .getByRole("combobox", { name: "语言 / Language" })
     .selectOption("zh-CN");
-  await expect(drawer.getByLabel("接口名称", { exact: true })).toHaveValue(
+  await expect(detail.getByLabel("接口名称", { exact: true })).toHaveValue(
     "fixture0",
   );
-  await expect(drawer.getByLabel("路由目标", { exact: true })).toHaveValue(
+  await expect(detail.getByLabel("路由目标", { exact: true })).toHaveValue(
     "192.0.2.0/24",
   );
-  await drawer.getByLabel("待接管接口", { exact: true }).fill("fixture0");
-  await drawer.getByRole("button", { name: "预览接管计划" }).click();
+  await detail.getByLabel("待接管接口", { exact: true }).fill("fixture0");
+  await detail.getByRole("button", { name: "预览接管计划" }).click();
   await expect(
-    drawer.getByRole("button", { name: "应用接管候选" }),
+    detail.getByRole("button", { name: "应用接管候选" }),
   ).toBeDisabled();
-  await drawer
+  await detail
     .getByRole("combobox", { name: "语言 / Language" })
     .selectOption("en-US");
   await expect(
-    drawer.getByRole("button", { name: "Apply takeover candidate" }),
+    detail.getByRole("button", { name: "Apply takeover candidate" }),
   ).toBeDisabled();
-  await drawer.getByRole("checkbox", { name: /I have reviewed/ }).check();
-  await drawer
+  await detail.getByRole("checkbox", { name: /I have reviewed/ }).check();
+  await detail
     .getByRole("button", { name: "Apply takeover candidate" })
     .click();
   await expect(
-    drawer.getByText("Awaiting confirmation", { exact: true }),
+    detail.getByText("Awaiting confirmation", { exact: true }),
   ).toBeVisible();
   await expect(
-    drawer.getByRole("button", { name: "Confirm connectivity" }),
+    detail.getByRole("button", { name: "Confirm connectivity" }),
   ).toBeVisible();
-  await drawer.getByRole("button", { name: "Refresh transaction" }).click();
-  await expect(drawer.getByRole("alert").first()).toContainText(
+  await detail.getByRole("button", { name: "Refresh transaction" }).click();
+  await expect(detail.getByRole("alert").first()).toContainText(
     "The request conflicts",
   );
-  await drawer
+  await detail
     .getByRole("combobox", { name: "语言 / Language" })
     .selectOption("zh-CN");
-  await expect(drawer.getByRole("alert").first()).toContainText(
+  await expect(detail.getByRole("alert").first()).toContainText(
     "请求与当前状态",
   );
-  await expect(drawer.getByText("等待确认", { exact: true })).toBeVisible();
+  await expect(detail.getByText("等待确认", { exact: true })).toBeVisible();
   await page.screenshot({
     path: `../../target/${process.env.EVIDENCE_PREFIX || "i18n"}-transaction-zh.png`,
     fullPage: true,

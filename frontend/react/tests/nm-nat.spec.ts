@@ -1,3 +1,4 @@
+import { openGatewayTool } from "./gateway-navigation";
 import { test,expect,type Page } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { mkdirSync } from "node:fs";
@@ -47,7 +48,7 @@ async function fixture(page:Page,lostPrepare=false,mismatchedPrepare=false) {
     if(operation===35&&lostPrepare)return r.abort("connectionreset");
     return r.fulfill({status:202,json:{id}});
   });
-  const select=()=>page.getByRole("button",{name:"NAT fixture nat-gateway",exact:true}).click();
+  const select=()=>openGatewayTool(page, page.getByRole("link",{name:"NAT fixture nat-gateway",exact:true}), "nm");
   await page.goto("/gateways");await select();
   const panel=page.getByRole("region",{name:/^(NM 网络事务|NM network transactions)$/});
   const read=()=>panel.getByRole("button",{name:/^(读取 NM 来源与原任务|Read the NM source and original task)/}).click();
@@ -57,7 +58,7 @@ async function fixture(page:Page,lostPrepare=false,mismatchedPrepare=false) {
 for(const mode of ["keep","disable","replace"] as const) {
   test(`NM automatic NAT ${mode} is an explicit GUI intention`,async({page})=>{
     const f=await fixture(page);await f.read();
-    if(mode==="replace")await page.getByRole("dialog",{name:"NAT fixture",exact:true})
+    if(mode==="replace")await page.locator("header.console-header")
       .getByRole("combobox",{name:"语言 / Language"}).selectOption("en-US");
     const english=mode==="replace";
     const draft=f.panel.getByLabel(english?"Typed proposal (changes JSON array, ≤16 interfaces)":"类型化提案（changes JSON 数组，≤16 接口）",{exact:true});
@@ -89,7 +90,7 @@ test("lost NM prepare acknowledgement retains the original lookup after view ref
   await f.panel.getByRole("button",{name:"临时应用已审阅提案",exact:true}).click();
   await expect(f.panel).toContainText("不会重发");
   expect(await page.evaluate(()=>JSON.stringify(sessionStorage))).not.toContain(token);
-  await page.reload();await f.select();await f.read();
+  await page.reload();await f.read();
   await expect(f.panel.getByRole("button",{name:"显式回退提案",exact:true})).toBeEnabled();
   await f.read(); // A second unrelated view must retain the same original lookup.
   await expect(f.panel.getByRole("button",{name:"显式回退提案",exact:true})).toBeEnabled();

@@ -1,3 +1,4 @@
+import { openGatewayTool } from "./gateway-navigation";
 import { expect, test } from "@playwright/test";
 
 test("typed container projection keeps empty distinct from unset and masks password vectors in both languages (stubbed tasks)", async ({ page }) => {
@@ -30,14 +31,14 @@ test("typed container projection keeps empty distinct from unset and masks passw
     await route.fulfill({ status: 202, json: { id, state: "QUEUED" } });
   });
   await page.goto("/gateways");
-  await page.getByRole("button", { name: "Container fixture container-gateway" }).click();
+  await openGatewayTool(page, page.getByRole("link", { name: "Container fixture container-gateway" }), "configuration");
   const panel = page.getByRole("region", { name: /Kura (配置浏览|configuration browser)/ });
   await panel.getByRole("button", { name: "列出 Kura 配置" }).click();
   await panel.getByRole("button", { name: "读取配置详情" }).click();
   await expect(panel.getByText("[]", { exact: true })).toBeVisible();
   await expect(panel.getByText("未设置", { exact: true })).toBeVisible();
   await expect(panel.getByText("已脱敏", { exact: true })).toBeVisible();
-  await page.getByRole("dialog").getByRole("combobox", { name: "语言 / Language" }).selectOption("en-US");
+  await page.locator("header.console-header").getByRole("combobox", { name: "语言 / Language" }).selectOption("en-US");
   await expect(panel.getByText("[]", { exact: true })).toBeVisible();
   await expect(panel.getByText("Not set", { exact: true })).toBeVisible();
   await expect(panel.getByText("Redacted", { exact: true })).toBeVisible();

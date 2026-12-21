@@ -1,0 +1,668 @@
+import { expect, test, type Page } from "@playwright/test";
+
+function gateway(index: number) {
+  return {
+    id: "device-" + index,
+    name: "Gateway " + index,
+    bindingGeneration: 1,
+    online: true,
+    enabled: true,
+    kuraAvailable: false,
+    capabilities: ["system.package.manage.v1"],
+    lastSeen: new Date().toISOString(),
+    uptimeSeconds: 65,
+    health: {
+      cpuBasisPoints: 0,
+      memory: { totalBytes: 1073741824, availableBytes: 536870912 },
+      jvm: { processes: 0, osThreads: 0, rssBytes: 0, hotspot: null },
+    },
+  };
+}
+async function open(page: Page, items: object[], role = "admin") {
+  await page.addInitScript(() => {
+    class Stream extends EventTarget {
+      onopen?: () => void;
+      constructor() {
+        super();
+        setTimeout(() => this.onopen?.(), 1);
+        Object.defineProperty(window, "healthStream", {
+          value: this,
+          configurable: true,
+        });
+      }
+      close() {}
+    }
+    Object.defineProperty(window, "EventSource", { value: Stream });
+  });
+  await page.route("**/api/v1/session", (r) =>
+    r.fulfill({
+      json: {
+        id: "session",
+        username: "test",
+        tenantId: "test",
+        role,
+        csrf: "csrf",
+      },
+    }),
+  );
+  await page.route("**/api/v1/gateways?*", (r) => {
+    const offset = Number(
+      new URL(r.request().url()).searchParams.get("offset"),
+    );
+    return r.fulfill({ json: { items: items.slice(offset, offset + 100) } });
+  });
+  await page.goto("/gateways");
+  await expect(page.locator(".gateway-link").first()).toBeVisible();
+}
+test("complete roster, independent Agent readings, missing samples and multilingual filters", async ({
+  page,
+}) => {
+  const items: Array<object> = Array.from({ length: 100 }, (_, i) =>
+    gateway(i),
+  );
+  items.push({
+    ...gateway(100),
+    health: { ...gateway(100).health, cpuBasisPoints: 8500 },
+  });
+  items.push({
+    ...gateway(101),
+    online: false,
+    health: { ...gateway(101).health, cpuBasisPoints: 9999 },
+  });
+  items.push({ ...gateway(102), health: null });
+  await open(page, items);
+  await expect(page.locator(".fraction")).toHaveText(/102\s*\/\s*103/);
+  await expect(page.locator(".metric-card.cpu strong")).toHaveText("0.8%");
+  await expect(page.locator(".metric-card.heap strong")).toHaveText("—");
+  await expect(page.locator("tbody tr")).toHaveCount(20);
+  await expect(page.locator("tbody tr").first()).toContainText(
+    "CPU 使用率偏高",
+  );
+  await page.locator("button.attention").click();
+  await expect(page.locator("tbody tr")).toHaveCount(1);
+  await page.locator("button.off").click();
+  await expect(page.locator("tbody tr")).toContainText("device-101");
+  await expect(page.locator("tbody")).not.toContainText("99.9%");
+  await page.locator("button.unknown").click();
+  await expect(page.locator("tbody tr")).toContainText("device-102");
+  await page.locator("button.all").click();
+  await page
+    .getByRole("textbox", { name: "搜索名称、网关 ID 或 IP" })
+    .fill("device-99");
+  await expect(page.locator("tbody tr")).toContainText("0.0%");
+  await expect(page.locator("tbody tr")).toContainText("未发现 JVM");
+  await page.locator("header select").selectOption("en-US");
+  await expect(page.locator("tbody tr")).toHaveCount(1);
+  await expect(page.locator("tbody tr")).toContainText("No JVM detected");
+  await page.setViewportSize({ width: 360, height: 760 });
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(360);
+});
+test("without admin authority there is no package manager even for a capable Agent", async ({
+  page,
+}) => {
+  await open(page, [gateway(1)], "viewer");
+  await page.getByRole("link", { name: "管理", exact: true }).click();
+  await expect(page.getByRole("link", { name: "软件包管理" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "查询状态" })).toHaveCount(0);
+});
+test("JVM measurements refresh by event and an unreadable roster cannot keep showing green samples", async ({
+  page,
+}) => {
+  const items: object[] = [gateway(1)];
+  await open(page, items);
+  const notify = () =>
+    page.evaluate(() =>
+      (
+        window as unknown as { healthStream: EventTarget }
+      ).healthStream.dispatchEvent(new Event("gateway")),
+    );
+  items[0] = {
+    ...gateway(1),
+    health: {
+      ...gateway(1).health,
+      jvm: {
+        processes: 1,
+        rssBytes: 150,
+        osThreads: 9,
+        hotspot: {
+          observed: 1,
+          heapUsedBytes: 9,
+          heapCommittedBytes: 10,
+          liveThreads: 6,
+          gcCollections: 18,
+        },
+      },
+    },
+  };
+  await notify();
+  await expect(page.locator(".metric-card.heap strong")).toHaveText("90.0%");
+  await expect(page.locator("tbody")).toContainText("JVM 堆使用率偏高");
+  await page.route("**/api/v1/gateways?*", (r) =>
+    r.fulfill({ status: 503, json: { error: { code: "UNAVAILABLE" } } }),
+  );
+  await notify();
+  await expect(page.locator(".metric-card.heap strong")).toHaveText("—");
+  await expect(page.getByRole("button", { name: "查询状态" })).toHaveCount(0);
+  await page.getByRole("link", { name: "管理", exact: true }).click();
+  await page.getByRole("link", { name: "软件包管理" }).click();
+  await expect(
+    page.getByRole("button", { name: "读取已装模块" }),
+  ).toBeDisabled();
+});
+test("module removal pins inventory, needs confirmation, and never repeats an uncertain write", async ({
+  page,
+}) => {
+  const requests: Record<string, unknown>[] = [];
+  await page.route("**/api/v1/gateways/device-1/tasks", (r) => {
+    expect(r.request().headers()["x-csrf-token"]).toBe("csrf");
+    requests.push(r.request().postDataJSON().kuraPackageUpgrade);
+    return r.fulfill({ json: { id: "task-" + requests.length } });
+  });
+  await page.route("**/api/v1/tasks/task-*", (r) => {
+    const first = r.request().url().endsWith("task-1");
+    return r.fulfill({
+      json: {
+        id: first ? "task-1" : "task-2",
+        gatewayId: "device-1",
+        operation: 54,
+        state: first ? "SUCCEEDED" : "UNKNOWN",
+        result: first
+          ? {
+              packages: [
+                { package: "kura-wires", version: "1.0", state: "installed" },
+              ],
+            }
+          : null,
+      },
+    });
+  });
+  await open(page, [gateway(1)]);
+  await page.getByRole("link", { name: "管理", exact: true }).click();
+  await page.getByRole("link", { name: "软件包管理" }).click();
+  const d = page.getByRole("region", { name: "软件包管理" });
+  await d.getByRole("button", { name: "读取已装模块" }).click();
+  await d.getByLabel("Kura 软件包").selectOption("kura-wires");
+  await d.getByLabel("操作类型").selectOption("remove");
+  const submit = d.locator(".package-review button");
+  await expect(submit).toBeDisabled();
+  await d.getByRole("checkbox").check();
+  await submit.click();
+  await expect(d).toContainText("切勿重发");
+  await expect(submit).toBeDisabled();
+  await expect(d).toContainText("task-2");
+  await page.reload();
+  await expect(d).toBeVisible();
+  await expect(d).toContainText("切勿重发");
+  await expect(d.getByRole("button", { name: "读取已装模块" })).toBeDisabled();
+  await page.route("**/api/v1/gateways/device-1/task-intents/*", (r) =>
+    r.fulfill({ json: { id: "task-2" } }),
+  );
+  await page.route("**/api/v1/tasks/task-2", (r) =>
+    r.fulfill({
+      json: {
+        id: "task-2",
+        operation: 54,
+        gatewayId: "device-1",
+        state: "SUCCEEDED",
+        result: {
+          action: "remove",
+          package: "kura-wires",
+          version: "1.0",
+          removed: true,
+        },
+      },
+    }),
+  );
+  await d.getByRole("button", { name: "核对原任务" }).click();
+  await expect(d).toContainText("已完成卸载");
+  await expect(d.getByRole("button", { name: "读取已装模块" })).toBeEnabled();
+  expect(requests).toEqual([
+    { action: "inventory", packageName: "", expectedVersion: "" },
+    { action: "remove", packageName: "kura-wires", expectedVersion: "1.0" },
+  ]);
+});
+
+test("a gateway opens as a page with one active tool, history and roster state", async ({
+  page,
+}) => {
+  const items = Array.from({ length: 32 }, (_, i) => ({
+    ...gateway(i),
+    capabilities: [
+      "network.inspect",
+      "system.package.manage.v1",
+      "kura.configuration.list",
+      "kura.snapshot.write",
+      "system.control.v1",
+      "nm.remote.v1",
+    ],
+  }));
+  const posts: string[] = [];
+  page.on("request", (r) => {
+    if (r.method() === "POST") posts.push(r.url());
+  });
+  await open(page, items);
+  await page.locator(".fleet-search input").fill("device-");
+  await page.locator(".filters .good").click();
+  await page.locator(".fleet-search select").selectOption("name");
+  await page.locator(".pagination button").last().click();
+  const row = page
+    .getByRole("row")
+    .filter({ hasText: "device-9" })
+    .locator(".gateway-link");
+  await row.focus();
+  await page.keyboard.press("Enter");
+  const nav = page.locator(".gateway-nav");
+  await expect(page).toHaveURL(/gateway=device-9&view=resources$/);
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Gateway 9" }),
+  ).toBeFocused();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.locator(".fleet")).toBeHidden();
+  await expect(page.locator(".vitals")).toBeVisible();
+  await expect(page.getByRole("button", { name: "读取网络状态" })).toHaveCount(
+    0,
+  );
+  await nav.getByRole("link", { name: "配置和目录" }).click();
+  await expect(page.locator(".vitals")).toBeHidden();
+  await expect(
+    page.getByRole("button", { name: "列出 Kura 配置" }),
+  ).toBeVisible();
+  await page.locator(".tool-nav").getByRole("link", { name: "快照" }).click();
+  await expect(
+    page.getByRole("button", { name: "读取快照列表" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "列出 Kura 配置" }),
+  ).toHaveCount(0);
+  await nav.getByRole("link", { name: "网络和系统" }).click();
+  await expect(
+    page.getByRole("button", { name: "读取网络状态" }),
+  ).toBeVisible();
+  await page.goBack();
+  await expect(page.locator('.tool-nav [aria-current="page"]')).toHaveText(
+    "快照",
+  );
+  await page.goForward();
+  await expect(
+    page.getByRole("button", { name: "读取网络状态" }),
+  ).toBeVisible();
+  await nav.getByRole("link", { name: "软件包管理" }).click();
+  await expect(
+    page.getByRole("button", { name: "读取已装模块" }),
+  ).toBeVisible();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.getByRole("link", { name: "返回网关列表" }).click();
+  await expect(page).toHaveURL(/\/gateways$/);
+  await expect(row).toBeFocused();
+  await expect(page.locator(".fleet-search input")).toHaveValue("device-");
+  await expect(page.locator(".fleet-search select")).toHaveValue("name");
+  await expect(page.locator(".filters .good")).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await expect(page.locator(".pagination button").last()).toBeDisabled();
+  expect(posts).toEqual([]);
+});
+
+test("deep links are scoped to the roster, permissions and currently advertised capabilities", async ({
+  page,
+}) => {
+  const item = {
+    ...gateway(9),
+    id: "one & two",
+    capabilities: [
+      "network.inspect",
+      "system.package.manage.v1",
+      "system.control.v1",
+    ],
+  };
+  await open(page, [item], "viewer");
+  await page.goto("/gateways?gateway=one+%26+two&view=packages");
+  await expect(page.locator(".vitals")).toBeVisible();
+  await expect(page.getByRole("link", { name: "软件包管理" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "读取已装模块" })).toHaveCount(
+    0,
+  );
+  await page.goto("/gateways?gateway=one+%26+two&view=system");
+  await expect(page.locator(".vitals")).toBeVisible();
+  await expect(page.getByRole("link", { name: "身份与迁移" })).toHaveCount(0);
+  await page.goto("/gateways?gateway=absent&view=transfer");
+  await expect(page.getByText("网关不存在或当前账号无权访问")).toBeVisible();
+  await page.getByRole("link", { name: "返回网关列表" }).click();
+  await expect(page.locator(".gateway-link")).toBeVisible();
+});
+
+test("small screens, a language change and a reload keep the selected gateway section", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 760 });
+  const item = {
+    ...gateway(4),
+    name: "Parallels · Ubuntu 26.04",
+    capabilities: [
+      "system.package.manage.v1",
+      "network.inspect",
+      "kura.configuration.list",
+      "kura.snapshot.write",
+    ],
+  };
+  await open(page, [item]);
+  await page.getByRole("link", { name: "管理", exact: true }).click();
+  const nav = page.locator(".gateway-nav");
+  for (const link of await nav.getByRole("link").all()) {
+    await link.click();
+    await expect(link).toHaveAttribute("aria-current", "page");
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(360);
+  }
+  await nav.getByRole("link", { name: "配置和目录" }).click();
+  await page.locator(".tool-nav").getByRole("link", { name: "快照" }).click();
+  await page.locator("header select").selectOption("en-US");
+  await page.reload();
+  await expect(
+    page.getByRole("button", { name: "Read snapshot list" }),
+  ).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(item.name);
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(360);
+});
+
+test("row has only Manage and Logs. Service lines do not depend on the Kura bridge or create a task", async ({
+  page,
+}) => {
+  const reads: string[] = [];
+  const tasks: string[] = [];
+  page.on("request", (r) => {
+    if (r.url().endsWith("/tasks") && r.method() === "POST")
+      tasks.push(r.url());
+  });
+  await page.route("**/api/v1/gateways/device-4/logs", (r) =>
+    r.fulfill({
+      json: {
+        items: [
+          { at: new Date().toISOString(), kind: "online" },
+          {
+            at: new Date().toISOString(),
+            kind: "task",
+            operation: 1,
+            state: "SUCCEEDED",
+            id: "abcde123",
+          },
+        ],
+      },
+    }),
+  );
+  await page.route("**/api/v1/gateways/device-4/service-logs", (r) => {
+    const { source } = r.request().postDataJSON();
+    reads.push(source);
+    if (source === "kura")
+      return r.fulfill({
+        status: 503,
+        json: { error: { code: "LOG_UNAVAILABLE" } },
+      });
+    return r.fulfill({
+      json: {
+        lines:
+          source === "application"
+            ? [
+                "error <script>window.injected=1</script>",
+                "token=literal",
+                "x".repeat(500),
+              ]
+            : ["Agent connected"],
+        truncated: true,
+        at: new Date().toISOString(),
+      },
+    });
+  });
+  await open(page, [gateway(4)]);
+  const actions = page.locator("td.row-actions");
+  await expect(actions.getByRole("link")).toHaveText(["管理", "日志"]);
+  await expect(actions.getByRole("button")).toHaveCount(0);
+  await actions.getByRole("link", { name: "日志" }).click();
+  await expect(page).toHaveURL(/gateway=device-4&view=logs$/);
+  await expect(page.locator(".activity-table")).toContainText("Agent 已连接");
+  await expect(page.locator(".activity-table")).toContainText("Agent 状态");
+  expect(reads).toEqual([]);
+  await page.getByRole("link", { name: "网关服务日志" }).click();
+  const tail = page.locator(".service-tail");
+  await expect(tail).toContainText("token=literal");
+  await expect(tail.locator("script")).toHaveCount(0);
+  await page.setViewportSize({ width: 360, height: 780 });
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(360);
+  await page
+    .getByRole("searchbox", { name: "筛选已加载的日志" })
+    .fill("literal");
+  await expect(tail).toHaveText("token=literal");
+  await page.getByRole("button", { name: "Agent 服务", exact: true }).click();
+  await expect(tail).toHaveText("Agent connected");
+  await page.getByRole("button", { name: "Kura 服务", exact: true }).click();
+  await expect(page.locator(".gateway-logs [role=alert]")).toContainText(
+    "暂时无法读取",
+  );
+  await expect(tail).toHaveCount(0);
+  await page.getByRole("link", { name: "中心记录" }).click();
+  await expect(page.locator(".activity-table")).toBeVisible();
+  expect(reads).toEqual(["application", "agent", "kura"]);
+  expect(tasks).toEqual([]);
+});
+
+test("viewer sees only center logs and offline Agent stops local reads", async ({
+  page,
+}) => {
+  let requests = 0;
+  await page.route("**/api/v1/gateways/device-2/logs", (r) =>
+    r.fulfill({
+      json: { items: [{ at: new Date().toISOString(), kind: "offline" }] },
+    }),
+  );
+  await page.route("**/api/v1/gateways/device-2/service-logs", (r) => {
+    requests++;
+    return r.abort();
+  });
+  await open(page, [{ ...gateway(2), online: false }], "viewer");
+  await page.getByRole("link", { name: "日志" }).click();
+  await expect(page.locator(".activity-table")).toContainText("Agent 已断开");
+  await expect(page.getByRole("link", { name: "网关服务日志" })).toHaveCount(0);
+  await page.goto("/gateways?gateway=device-2&view=serviceLogs");
+  await expect(page.locator(".vitals")).toBeVisible();
+  await open(page, [{ ...gateway(2), online: false }]);
+  await page.getByRole("link", { name: "日志" }).click();
+  await page.getByRole("link", { name: "网关服务日志" }).click();
+  await expect(page.locator(".gateway-logs")).toContainText("Agent 离线");
+  expect(requests).toBe(0);
+});
+
+test("downward scrolling appends earlier center and service pages without jumping or double-fetching", async ({
+  page,
+}) => {
+  const pages: string[] = [];
+  const entries = Array.from({ length: 100 }, () => ({
+    at: new Date().toISOString(),
+    kind: "online",
+  }));
+  await page.route("**/api/v1/gateways/device-7/logs*", (r) => {
+    const cursor = new URL(r.request().url()).searchParams.get("cursor");
+    pages.push(cursor || "first");
+    return r.fulfill({
+      json: {
+        items: cursor ? [{ ...entries[0], kind: "offline" }] : entries,
+        nextCursor: cursor ? null : "earlier",
+      },
+    });
+  });
+  const reads: string[] = [];
+  await page.route("**/api/v1/gateways/device-7/service-logs", async (r) => {
+    const { cursor } = r.request().postDataJSON();
+    reads.push(cursor || "first");
+    const end = cursor === "L:1" ? 103 : cursor === "L:2" ? 3 : 203;
+    const n = Math.min(end, 100);
+    await r.fulfill({
+      json: {
+        lines: Array.from({ length: n }, (_, i) => "row-" + (end - n + i + 1)),
+        truncated: false,
+        at: new Date().toISOString(),
+        nextCursor: end === 203 ? "L:1" : end === 103 ? "L:2" : null,
+      },
+    });
+  });
+  await open(page, [gateway(7)]);
+  await page.getByRole("link", { name: "日志" }).click();
+  const center = page.locator(".activity-history");
+  await expect(center.locator("tbody tr")).toHaveCount(100);
+  await center.evaluate((e) => {
+    e.scrollTop = e.scrollHeight;
+  });
+  await expect(center.locator("tbody tr")).toHaveCount(101);
+  expect(pages).toEqual(["first", "earlier"]);
+  await page.getByRole("link", { name: "网关服务日志" }).click();
+  const log = page.locator(".service-tail");
+  await expect(log).toContainText("row-203");
+  expect(await log.evaluate((e) => e.scrollTop)).toBe(0);
+  expect(reads).toEqual(["first"]);
+  const bottom = await log.evaluate((e) => {
+    e.scrollTop = e.scrollHeight;
+    return e.scrollTop;
+  });
+  await expect(page.locator(".log-status")).toContainText("200 行");
+  expect(await log.evaluate((e) => e.scrollTop)).toBe(bottom);
+  await page.getByRole("button", { name: "加载更多" }).click();
+  await expect(page.locator(".history-footer")).toContainText(
+    "已到最早可读记录",
+  );
+  expect((await log.innerText()).split("\n")).toEqual(
+    Array.from({ length: 203 }, (_, i) => "row-" + (203 - i)),
+  );
+  expect(reads).toEqual(["first", "L:1", "L:2"]);
+  await page.getByRole("button", { name: "刷新日志" }).click();
+  await expect(page.locator(".log-status")).toContainText("100 行");
+  expect(await log.evaluate((e) => e.scrollTop)).toBe(0);
+  expect(reads).toEqual(["first", "L:1", "L:2", "first"]);
+});
+test("file rotation stops paging and preserves already read lines", async ({
+  page,
+}) => {
+  await page.route("**/api/v1/gateways/device-3/logs", (r) =>
+    r.fulfill({ json: { items: [] } }),
+  );
+  await page.route("**/api/v1/gateways/device-3/service-logs", (r) =>
+    r.request().postDataJSON().cursor
+      ? r.fulfill({
+          status: 409,
+          json: { error: { code: "LOG_CURSOR_EXPIRED" } },
+        })
+      : r.fulfill({
+          json: {
+            lines: ["crash trace"],
+            at: new Date().toISOString(),
+            nextCursor: "L:old",
+            truncated: false,
+          },
+        }),
+  );
+  await open(page, [gateway(3)]);
+  await page.getByRole("link", { name: "日志" }).click();
+  await page.getByRole("link", { name: "网关服务日志" }).click();
+  await page.getByRole("button", { name: "加载更多" }).click();
+  await expect(page.locator(".gateway-logs [role=alert]")).toContainText(
+    "请刷新日志",
+  );
+  await expect(page.locator(".service-tail")).toContainText("crash trace");
+  await expect(page.getByRole("button", { name: "加载更多" })).toHaveCount(0);
+});
+
+test("Kura status distinguishes absent, ungranted, failed and older bridges", async ({ page }) => {
+  const items = ["NOT_INSTALLED", "UNAUTHORIZED", "DISCONNECTED", "DISCONNECTED", undefined].map((bridgeStatus,i) => ({
+    ...gateway(i), kuraAvailable: i === 3, health: { ...gateway(i).health, bridgeStatus },
+  }));
+  await open(page, items);
+  for (const [i,label] of ["未安装","未授权","连接异常","已连接","未连接"].entries()) {
+    await expect(page.locator("tbody tr").filter({ hasText: "device-" + i })).toContainText(label);
+  }
+  await page.locator("button.attention").click();
+  await expect(page.locator("tbody tr")).toHaveCount(1);
+  await expect(page.locator("tbody tr")).toContainText("device-2");
+});
+
+
+test("current IP is independent of name, searchable and blank offline", async ({ page }) => {
+  const items = [
+    { ...gateway(1), ipAddress: "192.0.2.9", ipSource: "agent" },
+    { ...gateway(2), ipAddress: "192.0.2.99", online: false },
+    { ...gateway(3), ipAddress: "192.0.2.98", enabled: false },
+    { ...gateway(4), ipAddress: "2001:db8::1", ipSource: "peer" },
+    gateway(5),
+  ];
+  await open(page, items);
+  const row = (i: number) => page.locator("tbody tr").filter({ hasText: "device-" + i });
+  for (const i of [2, 3, 5]) await expect(row(i).locator(".gateway-ip")).toHaveText("---");
+  await expect(row(4).locator(".gateway-ip")).toContainText("连接来源");
+  const input = page.locator(".fleet-search input");
+  await input.fill("192.0.2.9");
+  await expect(page.locator("tbody tr")).toHaveCount(1);
+  await expect(row(1).locator(".gateway-ip")).toHaveText("192.0.2.9");
+  await row(1).locator(".gateway-link").click();
+  await expect(page.locator(".gateway-identity .gateway-ip")).toHaveText("192.0.2.9");
+  await page.locator(".back-link").click();
+  await input.fill("");
+  await row(2).locator(".gateway-link").click();
+  await expect(page.locator(".gateway-identity .gateway-ip")).toHaveText("---");
+  await expect(page.locator(".gateway-page")).not.toContainText("192.0.2.99");
+});
+
+const signedGateway = {
+  ...gateway(15),
+  agentVersion: "0.1.0~r415.update1-1",
+  agentUpdate: {
+    availableVersion: "0.1.0~r415.update2-1", sha256: "a".repeat(64),
+    state: "IDLE", reason: "AVAILABLE", canUpgrade: true,
+  },
+};
+
+test("Agent upgrade pins the confirmed release and awaits both reconnection and receipt", async ({ page }) => {
+  const items = [structuredClone(signedGateway)];
+  let sent = 0;
+  await page.route("**/api/v1/gateways/device-15/agent-upgrade", async (r) => {
+    sent++;
+    expect(r.request().method()).toBe("POST");
+    expect(r.request().headers()["x-csrf-token"]).toBe("csrf");
+    expect(r.request().postDataJSON()).toEqual({
+      expectedVersion: signedGateway.agentVersion,
+      targetVersion: signedGateway.agentUpdate.availableVersion,
+      sha256: signedGateway.agentUpdate.sha256,
+    });
+    Object.assign(items[0].agentUpdate, {state: "RUNNING", canUpgrade: false, targetVersion: signedGateway.agentUpdate.availableVersion});
+    items[0].online = false;
+    await r.fulfill({json: {id:"one",state:"QUEUED"}});
+  });
+  await open(page, items);
+  const label = page.locator(".fleet-table .agent-version");
+  await expect(label).toContainText(signedGateway.agentVersion);
+  await label.getByRole("button").click();
+  await expect(page.getByRole("dialog")).toContainText(signedGateway.agentUpdate.availableVersion);
+  await page.getByRole("button", {name: "确认升级"}).click();
+  await expect(label).toContainText("等待重连");
+  await expect(label.getByRole("button")).toHaveCount(0);
+  items[0].online = true;
+  items[0].agentVersion = signedGateway.agentUpdate.availableVersion;
+  Object.assign(items[0].agentUpdate, {state:"SUCCEEDED",reason:"CURRENT"});
+  await page.evaluate(() => (window as unknown as {healthStream:EventTarget}).healthStream.dispatchEvent(new Event("gateway")));
+  await expect(label).toContainText("升级成功");
+  await expect(label).toContainText(signedGateway.agentUpdate.availableVersion);
+  expect(sent).toBe(1);
+});
+
+test("viewers see the full version but cannot initiate Agent upgrades", async ({page}) => {
+  await open(page, [signedGateway], "viewer");
+  await expect(page.locator(".agent-version")).toContainText(signedGateway.agentVersion);
+  await expect(page.locator(".agent-version button")).toHaveCount(0);
+  await page.locator(".gateway-link").click();
+  await expect(page.locator(".gateway-heading .agent-version")).toContainText(signedGateway.agentUpdate.availableVersion);
+  await expect(page.locator(".agent-version button")).toHaveCount(0);
+});

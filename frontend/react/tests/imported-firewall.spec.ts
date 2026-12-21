@@ -1,3 +1,4 @@
+import { openGatewayTool } from "./gateway-navigation";
 import {test,expect,type Page} from "@playwright/test";
 import {randomUUID} from "node:crypto";
 import {mkdirSync} from "node:fs";
@@ -66,7 +67,7 @@ async function fixture(page:Page,options:Options={}) {
     tasks[id]=task(id,operation,wrap(operation,value,target),kind==="apply"&&options.lostApply||lostQuery?"UNKNOWN":"SUCCEEDED");
     return r.fulfill({status:202,json:{id}});
   });
-  await page.goto("/gateways");await page.getByRole("button",{name:"Imported fixture imported-gateway",exact:true}).click();
+  await page.goto("/gateways");await openGatewayTool(page, page.getByRole("link",{name:"Imported fixture imported-gateway",exact:true}), "imported");
   const panel=page.getByRole("region",{name:/^(已接管防火墙|Imported firewall)$/});
   return {writes,panel,read:()=>panel.getByRole("button",{name:/^(读取确认值|Read confirmed values)/}).click(),
     query:()=>panel.getByRole("button",{name:/^(查询原操作结果|Query original operation)$/}).click()};
@@ -80,7 +81,7 @@ async function prepare(page:Page,f:Awaited<ReturnType<typeof fixture>>) {
 }
 for(const language of ["zh-CN","en-US"] as const)test(`form review through explicit confirmation has no browser capabilities: ${language}`,async({page})=>{
   const f=await fixture(page);
-  if(language==="en-US")await page.getByRole("dialog",{name:"Imported fixture",exact:true}).getByRole("combobox",{name:"语言 / Language"}).selectOption(language);
+  if(language==="en-US")await page.locator("header.console-header").getByRole("combobox",{name:"语言 / Language"}).selectOption(language);
   await prepare(page,f);
   await f.panel.getByRole("button",{name:/^(临时应用原提案|Apply original proposal temporarily)$/}).click();
   await expect(f.panel.getByRole("timer")).toHaveCount(0);
@@ -97,7 +98,7 @@ test("UNKNOWN apply is queried by its original task and is never dispatched agai
   const f=await fixture(page,{lostApply:true});await prepare(page,f);
   await f.panel.getByRole("button",{name:"临时应用原提案",exact:true}).click();
   await expect(f.panel).toContainText("原任务尚未核定");await expect(f.panel.getByRole("timer")).toHaveCount(0);
-  await page.reload();await page.getByRole("button",{name:"Imported fixture imported-gateway",exact:true}).click();
+  await page.reload();
   await f.query();await expect(f.panel.getByRole("timer")).toBeVisible();
   expect(f.writes.filter(v=>v.importedFirewall.kind==="apply")).toHaveLength(1);
   expect(f.writes.at(-1).importedFirewall.kind).toBe("outcome");

@@ -1,3 +1,4 @@
+import { openGatewayTool } from "./gateway-navigation";
 import { expect, test } from "@playwright/test";
 import { readFileSync, writeFileSync } from "node:fs";
 const b = process.env.KURA_HANDOFF_EVIDENCE_ROOT;
@@ -13,7 +14,7 @@ test("actual bound center hands the approved completion to ordinary Kura exactly
   await page.getByLabel("账号", { exact: true }).fill(host.testAdmin);
   await page.getByLabel("密码", { exact: true }).fill(readFileSync(`${host.fixture}/${host.testAdmin}.password`, "utf8"));
   await page.getByRole("button", { name: /登\s*录/ }).click();
-  await page.getByRole("button", { name: `本轮普通配置中心交接 ${orb.gateway}`, exact: true }).click();
+  await openGatewayTool(page, page.getByRole("link", { name: `本轮普通配置中心交接 ${orb.gateway}`, exact: true }), "handoff");
   const panel = page.getByRole("region", { name: "Kura 普通配置交接", exact: true });
   await panel.getByRole("button", { name: "读取交接状态与原任务" }).click();
   await expect(panel).toContainText("COMPLETED_APPROVED_CHECKS");
@@ -29,7 +30,6 @@ test("actual bound center hands the approved completion to ordinary Kura exactly
   expect(await page.evaluate(() => Object.values(sessionStorage).join(" "))).not.toContain(original.result.confirmToken);
   // Restore only the authenticated original task; no replacement prepare.
   await page.reload();
-  await page.getByRole("button", { name: `本轮普通配置中心交接 ${orb.gateway}`, exact: true }).click();
   await panel.getByRole("button", { name: "读取交接状态与原任务" }).click();
   await expect(panel).toContainText(orb.ordinaryUnit);
   await expect(panel.getByRole("button", { name: "确认普通配置交接", exact: true })).toBeDisabled();

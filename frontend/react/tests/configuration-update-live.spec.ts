@@ -1,3 +1,4 @@
+import { openGatewayTool } from "./gateway-navigation";
 import { test, expect } from "@playwright/test";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -18,8 +19,8 @@ test("real bilingual conditional update keeps and explicitly sets a synthetic pa
   await page.getByLabel("账号", { exact: true }).fill("admin");
   await page.getByLabel("密码", { exact: true }).fill(readFileSync(resolve(fixture, "../admin.password"), "utf8"));
   await page.getByRole("button", { name: /登\s*录/ }).click();
-  await page.getByRole("button", { name: "Configuration update IDEA fixture configuration-update-idea-20261101", exact: true }).click();
-  const outer = page.getByRole("dialog", { name: "Configuration update IDEA fixture", exact: true });
+  await openGatewayTool(page, page.getByRole("link", { name: "Configuration update IDEA fixture configuration-update-idea-20261101", exact: true }), "configuration");
+  const outer = page.locator("header.console-header");
   const panel = page.getByRole("region", { name: /Kura (配置浏览|configuration browser)/ });
   await panel.getByRole("button", { name: "列出 Kura 配置" }).click();
   const pid = panel.getByRole("combobox", { name: "配置 PID" });

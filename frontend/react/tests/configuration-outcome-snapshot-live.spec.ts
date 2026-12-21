@@ -1,3 +1,4 @@
+import { openGatewayTool } from "./gateway-navigation";
 import { expect, test, type Page } from "@playwright/test";
 import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
@@ -60,7 +61,7 @@ test("real bilingual writes persist outcomes and explicit snapshots stay scoped"
   await page.getByLabel("账号", { exact: true }).fill("admin");
   await page.getByLabel("密码", { exact: true }).fill(readFileSync(resolve(fixture, "../admin.password"), "utf8"));
   await page.getByRole("button", { name: /登\s*录/ }).click();
-  await page.getByRole("button", { name: "Outcome snapshot IDEA fixture configuration-outcome-snapshot-idea-20261101", exact: true }).click();
+  await openGatewayTool(page, page.getByRole("link", { name: "Outcome snapshot IDEA fixture configuration-outcome-snapshot-idea-20261101", exact: true }), "configuration");
 
   // First write: keep the synthetic password while setting count to LONG_MAX.
   let flow = await readEditor(page, "修改配置", "读取配置详情");
@@ -86,7 +87,7 @@ test("real bilingual writes persist outcomes and explicit snapshots stay scoped"
 
   if (currentStage !== "set") {
   // Second write: explicitly set the password in English and prove typed PASSWORD handling.
-  const outer = page.getByRole("dialog", { name: "Outcome snapshot IDEA fixture", exact: true });
+  const outer = page.locator("header.console-header");
   await outer.getByRole("combobox", { name: "语言 / Language" }).selectOption("en-US");
   const englishPanel = page.getByRole("region", { name: /Kura (configuration browser)/ });
   await englishPanel.getByRole("button", { name: "Read configuration details" }).click();
@@ -119,8 +120,9 @@ test("real bilingual writes persist outcomes and explicit snapshots stay scoped"
   expect(new Set(records.map(record => record.commandId)).size).toBe(2);
 
   // Explicit save: current latest is 0. The one-use UI confirmation is asserted by default browser tests.
-  const outer = page.getByRole("dialog", { name: "Outcome snapshot IDEA fixture", exact: true });
+  const outer = page.locator("header.console-header");
   await outer.getByRole("combobox", { name: "语言 / Language" }).selectOption("en-US");
+  await page.locator('.tool-nav a[href$="view=snapshots"]').click();
   const snapshots = page.getByRole("region", { name: /Kura (快照|snapshots)/ });
   const snapshotRow = (id: string) => snapshots.locator("li").filter({ has: page.getByText(id, { exact: true }) });
   await page.screenshot({ path: "../../target/outcome-snapshot-live-before-snapshot.png", fullPage: true });

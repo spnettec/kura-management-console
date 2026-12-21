@@ -1,3 +1,4 @@
+import { authenticatedPost, openGatewayTool, seedStatusReceipt } from "./gateway-navigation";
 import { test, expect, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -29,23 +30,25 @@ test("HTTPS login, live gateway, task result, refresh and logout", async ({
   await expect(page.getByRole("alert")).toBeVisible();
   await login(page, "admin");
   await expect(
-    page.getByRole("button", { name: "本机开发网关 dev-gateway" }),
+    page.getByRole("link", { name: "本机开发网关 dev-gateway" }),
   ).toBeVisible();
   await expect(page.getByText("实时连接正常").first()).toBeVisible();
   await page.screenshot({
     path: `../../target/${process.env.EVIDENCE_PREFIX || "phase1"}-gateways.png`,
     fullPage: true,
   });
-  await page
-    .getByRole("row")
-    .filter({ hasText: "dev-gateway" })
-    .getByRole("button", { name: "查询状态", exact: true })
-    .click();
+  const path = "/api/v1/gateways/dev-gateway/service-logs";
+  expect(await authenticatedPost(page, path, { source: "agent", path: "/tmp/not-allowed" })).toBe(422);
+  expect(await authenticatedPost(page, path, { source: "other" })).toBe(422);
+  await seedStatusReceipt(page, "dev-gateway");
+  await page.getByRole("row").filter({ hasText: "dev-gateway" })
+    .getByRole("link", { name: "日志", exact: true }).click();
+  await expect(page.locator(".activity-table")).toContainText("Agent 状态");
   await page.getByRole("link", { name: "任务记录" }).click();
   await expect(
     page.getByRole("heading", { name: "任务记录", exact: true }),
   ).toBeVisible();
-  await expect(page.getByText("已完成").first()).toBeVisible();
+  await expect(page.getByRole("cell", { name: "已完成", exact: true }).first()).toBeVisible();
   await page.reload();
   await expect(
     page.getByRole("heading", { name: "任务记录", exact: true }),
@@ -56,21 +59,21 @@ test("HTTPS login, live gateway, task result, refresh and logout", async ({
   ).toBeVisible();
   expect(errors).toEqual([]);
 });
-test("viewer actions disabled; other tenant sees no gateway", async ({
+test("viewer reads center logs only; other tenant sees no gateway or logs", async ({
   page,
 }) => {
   await login(page, "viewer");
-  await expect(
-    page
-      .getByRole("row")
-      .filter({ hasText: "dev-gateway" })
-      .getByRole("button", { name: "查询状态", exact: true }),
-  ).toBeDisabled();
+  await page.getByRole("link", { name: "日志", exact: true }).click();
+  await expect(page.locator(".activity-table")).toBeVisible();
+  await expect(page.getByRole("link", { name: "网关服务日志" })).toHaveCount(0);
+  const path = "/api/v1/gateways/dev-gateway/service-logs";
+  expect(await authenticatedPost(page, path, { source: "application" })).toBe(403);
   await page.getByRole("button", { name: /退\s*出/ }).click();
   await login(page, "other");
+  expect(await page.evaluate(async () => (await fetch("/api/v1/gateways/dev-gateway/logs")).status)).toBe(404);
   await expect(page.getByText("还没有已登记的网关")).toBeVisible();
   await expect(
-    page.getByRole("button", { name: "本机开发网关 dev-gateway" }),
+    page.getByRole("link", { name: "本机开发网关 dev-gateway" }),
   ).toHaveCount(0);
 });
 test("network sources are observed through the live agent without enabling writes", async ({
@@ -79,7 +82,7 @@ test("network sources are observed through the live agent without enabling write
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await login(page, "admin");
-  await page.getByRole("button", { name: "本机开发网关 dev-gateway" }).click();
+  await openGatewayTool(page, page.getByRole("link", { name: "本机开发网关 dev-gateway" }), "network");
   const panel = page.getByRole("region", { name: "有线网络管理" });
   await panel.getByRole("button", { name: "读取网络状态" }).click();
   await expect(

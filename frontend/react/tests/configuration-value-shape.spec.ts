@@ -1,3 +1,4 @@
+import { openGatewayTool } from "./gateway-navigation";
 import { expect, test } from "@playwright/test";
 import { configuration, configurationPatch, isArrayProperty, type Configuration, type Property } from "../src/features/configuration/model";
 
@@ -67,7 +68,7 @@ test("bilingual configuration editor keeps scalar and one-element container fiel
     await route.fulfill({ status: 202, json: { id, state: "QUEUED" } });
   });
   await page.goto("/gateways");
-  await page.getByRole("button", { name: "Shape fixture shape", exact: true }).click();
+  await openGatewayTool(page, page.getByRole("link", { name: "Shape fixture shape", exact: true }), "configuration");
   const panel = page.getByRole("region", { name: /Kura (配置浏览|configuration browser)/ });
   await panel.getByRole("button", { name: "列出 Kura 配置" }).click();
   await panel.getByRole("button", { name: "读取配置详情" }).click();
@@ -80,7 +81,7 @@ test("bilingual configuration editor keeps scalar and one-element container fiel
   await editor.getByLabel("legacy", { exact: true }).fill(" spaced ");
   await editor.getByLabel("singleArray", { exact: true }).fill('["array"]');
   await editor.getByLabel("singleList", { exact: true }).fill('["list"]');
-  await page.getByRole("dialog", { name: "Shape fixture", exact: true }).getByRole("combobox", { name: "语言 / Language" }).selectOption("en-US");
+  await page.locator("header.console-header").getByRole("combobox", { name: "语言 / Language" }).selectOption("en-US");
   await expect(editor.getByLabel("legacy", { exact: true })).toHaveValue(" spaced ");
   await editor.getByRole("checkbox", { name: "I confirm updating 3 properties of fixture" }).check();
   await editor.getByRole("button", { name: "Confirm and submit" }).click();

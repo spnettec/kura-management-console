@@ -1,3 +1,4 @@
+import { openGatewayTool } from "./gateway-navigation";
 import { test, expect } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -18,9 +19,8 @@ test("real isolated Linux candidate and explicit rollback from the browser", asy
       ),
     );
   await page.getByRole("button", { name: /登\s*录/ }).click();
-  await page
-    .getByRole("button", { name: "网络事务隔离验证 network-gateway" })
-    .click();
+  await openGatewayTool(page, page
+    .getByRole("link", { name: "网络事务隔离验证 network-gateway" }), "network");
   const panel = page.getByRole("region", { name: "有线网络管理" });
   await panel.getByRole("button", { name: "读取网络状态" }).click();
   await expect(

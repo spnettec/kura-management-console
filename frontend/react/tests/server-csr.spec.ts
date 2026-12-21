@@ -14,7 +14,7 @@ const labels = {
 type Mode = "normal" | "lost-create" | "lost-import" | "missing" | "server-unknown" | "rejected-certificate" | "installed" | "lost-rejected-receipt" | "lost-applied-receipt" | "mismatched-import-receipt" | "mismatched-import-digest";
 async function fixture(page: Page, language: keyof typeof labels, setup = false, mode: Mode = "normal") {
   const writes: { method: string; url: string; body: any }[] = [], queries: string[] = [];
-  const origin = "https://localhost:28453";
+  const origin = new URL(test.info().project.use.baseURL ?? "https://localhost:28453").origin;
   const storage = `yofc.console.server-csr.v1:${setup ? "setup" : "settings"}:${setup ? installation : `${origin}:csr-admin`}`;
   let record: any = mode === "server-unknown" ? { requestId: id, state: "UNKNOWN" } : mode === "installed" ? { requestId:id, state:"INSTALLED", origin, installationOperationId:installation } : undefined;
   const configuration: any[] = [];
@@ -111,6 +111,8 @@ for (const language of ["zh-CN", "en-US"] as const) {
     const f = await fixture(page, language, false, mode);
     await f.panel.getByRole("button", { name: f.l.generate, exact: true }).click();
     await expect(f.panel).toContainText(f.l.unknown);
+    // The UI persists its pending state before the network dispatch.
+    await expect.poll(() => f.writes.length).toBe(1);
     const original = f.writes[0].body.requestId;
     await f.panel.getByRole("button", { name: f.l.observe, exact: true }).click();
     await page.reload(); await expect(f.panel).toContainText(f.l.unknown);
@@ -218,13 +220,13 @@ test("initial setup selects the signed local identity without uploading its priv
   await f.panel.getByLabel(f.l.upload, { exact: true }).setInputFiles({ name: "signed.pem", mimeType: "application/x-pem-file", buffer: Buffer.from(leaf) });
   await expect(f.panel).toContainText(f.l.signed);
   await page.getByLabel("Gateway public CA certificate file", { exact: true }).setInputFiles({ name: "ca.pem", mimeType: "application/x-pem-file", buffer: Buffer.from(ca) });
-  await page.getByLabel("Organization identifier", { exact: true }).fill("csr-review");
   await page.getByLabel("Administrator account", { exact: true }).fill("csr-admin");
   await page.getByLabel("Administrator password (at least 12 bytes)", { exact: true }).fill("A-strong-CSR-password");
   await page.getByRole("button", { name: "Review this configuration and certificate fingerprints", exact: true }).click();
   await page.getByRole("checkbox", { name: "I reviewed the console address, certificates and organization account, and approve initializing the dedicated empty database.", exact: true }).check();
   await page.getByRole("button", { name: "Initialize the management console", exact: true }).click();
   await expect.poll(() => f.configuration.length).toBe(1);
+  expect(f.configuration[0].tenantId).toBe("default");
   expect(f.configuration[0].serverCsrId).toBe(f.writes[0].body.requestId);
   expect(f.configuration[0].serverKey).toBe("");expect(JSON.stringify(f.configuration[0])).not.toContain("PRIVATE KEY");
 });

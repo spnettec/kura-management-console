@@ -1,3 +1,4 @@
+import { openGatewayTool } from "./gateway-navigation";
 import { test,expect,type Page } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { resolve } from "node:path";
@@ -43,7 +44,7 @@ async function fixture(page:Page,view:any,prepared=false) {
 
     return r.fulfill({status:202,json:{id}});
   });
-  const select=()=>page.getByRole("button",{name:"NAT fixture nat-gateway",exact:true}).click();
+  const select=()=>openGatewayTool(page, page.getByRole("link",{name:"NAT fixture nat-gateway",exact:true}), "nm");
   if(prepared)await page.addInitScript(({token,operationId})=>{
     sessionStorage.setItem("yofc.nm:nat-user:nat-gateway:1:prepare","saved-prepare-id");
   },{token,operationId});
@@ -58,7 +59,7 @@ async function fixture(page:Page,view:any,prepared=false) {
 for(const language of ["zh-CN","en-US"] as const) {
  test(`read-only NM view displays status without editor in ${language}`,async({page})=>{
   const f=await fixture(page,base);
-  if(language==="en-US")await page.getByRole("dialog",{name:"NAT fixture",exact:true}).getByRole("combobox",{name:"语言 / Language"}).selectOption(language);
+  if(language==="en-US")await page.locator("header.console-header").getByRole("combobox",{name:"语言 / Language"}).selectOption(language);
   await f.read();await expect(f.panel).toContainText(language==="en-US"?"Source digest":"来源摘要");
   await expect(f.panel).toContainText(language==="en-US"?"not authorized":"未授权");
   await expect(f.panel.getByRole("textbox")).toHaveCount(0);

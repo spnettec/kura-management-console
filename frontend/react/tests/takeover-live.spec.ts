@@ -1,3 +1,4 @@
+import { openGatewayTool } from "./gateway-navigation";
 import { test, expect } from "@playwright/test";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -14,7 +15,7 @@ test("real Linux takeover review, candidate and rollback from the browser", asyn
   await page.getByLabel("账号", { exact: true }).fill("admin");
   await page.getByLabel("密码", { exact: true }).fill(readFileSync(resolve(import.meta.dirname, "../../../.phase1-dev/admin.password"), "utf8"));
   await page.getByRole("button", { name: /登\s*录/ }).click();
-  await page.getByRole("button", { name: "网络事务隔离验证 network-gateway" }).click();
+  await openGatewayTool(page, page.getByRole("link", { name: "网络事务隔离验证 network-gateway" }), "network");
   const panel = page.getByRole("region", { name: "有线网络管理" });
   await panel.getByRole("button", { name: "读取网络状态" }).click();
   await panel.getByLabel("待接管接口").fill("yofc-adopt0");

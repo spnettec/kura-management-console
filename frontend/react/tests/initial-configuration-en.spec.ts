@@ -27,7 +27,7 @@ test("English fresh console initializes through UI with current database binding
     ["Console HTTPS address", "https://localhost:18466"], ["Agent channel listen address", "127.0.0.1:18467"],
     ["Database host", data.databaseHost], ["Database port", data.databasePort], ["Database name", data.databaseName],
     ["Database account", data.databaseUser], ["Database password", data.databasePassword],
-    ["Organization identifier", data.tenant], ["Administrator account", data.username], ["Administrator password (at least 12 bytes)", data.password],
+    ["Administrator account", data.username], ["Administrator password (at least 12 bytes)", data.password],
   ]) await page.getByLabel(label, { exact: true }).fill(value);
   for (const [label, file] of [["Console server certificate file", "server-one.pem"], ["Console server private key file", "server-one.key"], ["Gateway public CA certificate file", "ca-one.pem"]]) {
     const input = page.getByLabel(label, { exact: true }); await expect(input).toBeEnabled(); await input.setInputFiles(resolve(fixture, file));

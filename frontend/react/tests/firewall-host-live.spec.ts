@@ -1,3 +1,4 @@
+import { openGatewayTool } from "./gateway-navigation";
 import { test,expect } from "@playwright/test";
 import { readFileSync,openSync,closeSync,writeFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -9,7 +10,7 @@ test("fresh real host mTLS dispatch is read-only and rejects the one explicitly 
   const password=readFileSync(stack.passwordFile,"utf8").trim();
   await page.goto("/login");await page.getByLabel("账号",{exact:true}).fill(stack.reviewUser);await page.getByLabel("密码",{exact:true}).fill(password);await page.getByRole("button",{name:/登\s*录/}).click();
   await expect(page.getByRole("heading",{name:"网关总览",exact:true})).toBeVisible();
-  await page.getByRole("button",{name:"Remote firewall host fixture fw-host-gateway",exact:true}).click();
+  await openGatewayTool(page, page.getByRole("link",{name:"Remote firewall host fixture fw-host-gateway",exact:true}), "firewall");
   const panel=page.getByRole("region",{name:"防火墙事务",exact:true});await panel.getByRole("button",{name:/^读取确认值与原任务/}).click();await expect(panel).toContainText("网关未授权防火墙写入");
   await expect(panel.getByRole("button",{name:"临时应用已审阅规则",exact:true})).toBeDisabled();
   const key=crypto.randomUUID();const descriptor=openSync(resolve(fixture,"default-off-probe.json"),"wx",0o600);writeFileSync(descriptor,JSON.stringify({key,state:"before-one-post"}));closeSync(descriptor);

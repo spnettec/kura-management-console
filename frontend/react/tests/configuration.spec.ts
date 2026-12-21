@@ -1,3 +1,4 @@
+import { openGatewayTool } from "./gateway-navigation";
 import { expect, test, type Page } from "@playwright/test";
 import { configuration, configurationPids } from "../src/features/configuration/model";
 
@@ -49,7 +50,7 @@ async function fixture(page: Page, role = "admin", getSupported = true) {
     await route.fulfill({ status: 202, json: { id, state: "QUEUED" } });
   });
   await page.goto("/gateways");
-  await page.getByRole("button", { name: "Configuration fixture config-gateway" }).click();
+  await openGatewayTool(page, page.getByRole("link", { name: "Configuration fixture config-gateway" }), "configuration");
   return { requests, fail: (code: string) => { failure = code; } };
 }
 
@@ -65,7 +66,7 @@ test("bilingual configuration browser preserves values, masks secrets and transl
   await expect(panel.getByText("未设置", { exact: true })).toBeVisible();
   await expect(panel.getByText('""', { exact: true })).toBeVisible();
   expect(await panel.locator("script").count()).toBe(0);
-  await page.getByRole("dialog").getByRole("combobox", { name: "语言 / Language" }).selectOption("en-US");
+  await page.locator("header.console-header").getByRole("combobox", { name: "语言 / Language" }).selectOption("en-US");
   await expect(panel.getByText("Redacted", { exact: true })).toBeVisible();
   await expect(panel.getByText('"9223372036854775807"', { exact: true })).toBeVisible();
   expect(f.requests).toHaveLength(2);
@@ -77,7 +78,7 @@ test("bilingual configuration browser preserves values, masks secrets and transl
   await panel.getByRole("button", { name: "Read configuration details" }).click();
   await expect(panel.getByRole("alert")).toContainText("The agent remains manageable");
   await expect(panel.getByText("Test component", { exact: true })).toHaveCount(0);
-  await page.getByRole("dialog").getByRole("combobox", { name: "语言 / Language" }).selectOption("zh-CN");
+  await page.locator("header.console-header").getByRole("combobox", { name: "语言 / Language" }).selectOption("zh-CN");
   await expect(panel.getByRole("alert")).toContainText("agent 仍可管理");
   expect(f.requests).toHaveLength(4);
   expect(errors).toEqual([]);

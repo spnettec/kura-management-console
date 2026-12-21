@@ -1,3 +1,4 @@
+import { openGatewayTool } from "./gateway-navigation";
 import { expect, test, type Page } from "@playwright/test";
 const id="boot-11111111-1111-4111-8111-111111111111";
 const token="22222222-2222-4222-8222-222222222222";
@@ -18,15 +19,15 @@ async function open(page: Page, role="admin", capable=true, unknown=false) {
     tasks[task]={id:task,gatewayId:"boot-gateway",operation,state:unknown&&operation===17?"UNKNOWN":"SUCCEEDED",error:unknown&&operation===17?"OUTCOME_UNKNOWN":null,result};
     return r.fulfill({status:202,json:{id:task,state:"QUEUED"}});
   });
-  await page.goto("/gateways");await page.getByRole("button",{name:"Boot fixture boot-gateway",exact:true}).click();
+  await page.goto("/gateways");await openGatewayTool(page, page.getByRole("link",{name:"Boot fixture boot-gateway",exact:true}), "boot", role === "admin" && capable);
   return {writes,tasks,panel:page.getByRole("region",{name:/Kura (启动策略|boot policy)/})};
 }
 test("boot review requires confirmation, survives reload by original task and separates cancelled follow-up from confirmed policy",async({page})=>{
   const f=await open(page);await f.panel.getByRole("button",{name:"读取策略状态"}).click();await f.panel.getByRole("button",{name:"准备并审阅本机策略"}).click();
   await expect(f.panel.getByText("disable old.service")).toBeVisible();await expect(f.panel.getByRole("button",{name:"确认启动策略",exact:true})).toBeDisabled();
-  await page.reload();await page.getByRole("button",{name:"Boot fixture boot-gateway",exact:true}).click();await f.panel.getByRole("button",{name:"读取策略状态"}).click();
+  await page.reload();await f.panel.getByRole("button",{name:"读取策略状态"}).click();
   await expect(f.panel.getByText("enable ordinary.service")).toBeVisible();expect(f.writes.filter(v=>v.operation==="ordinary.boot.prepare")).toHaveLength(1);
-  await page.getByRole("dialog",{name:"Boot fixture",exact:true}).getByRole("combobox",{name:"语言 / Language"}).selectOption("en-US");
+  await page.locator("header.console-header").getByRole("combobox",{name:"语言 / Language"}).selectOption("en-US");
   await expect(f.panel).toContainText("without starting, stopping or restarting Kura");await f.panel.getByRole("checkbox").check();await f.panel.getByRole("button",{name:"Confirm boot policy",exact:true}).click();
   await expect(f.panel).toContainText("Confirmed policy: BOOT_POLICY_COMMITTED");await f.panel.getByRole("button",{name:"Prepare and review local policy"}).click();await f.panel.getByRole("button",{name:"Cancel unissued plan"}).click();
   await expect(f.panel).toContainText("Latest transaction: CANCELLED");await expect(f.panel).toContainText("Confirmed policy: BOOT_POLICY_COMMITTED");

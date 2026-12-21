@@ -1,3 +1,4 @@
+import { openGatewayTool } from "./gateway-navigation";
 import { resolve } from "node:path";
 import { mkdirSync } from "node:fs";
 const evidence=resolve(import.meta.dirname,"../../../target/remote-firewall-tasks-20261108/browser-approved");mkdirSync(evidence,{recursive:true});
@@ -22,7 +23,7 @@ async function fixture(page:Page,options:{role?:string;capable?:boolean;lostPrep
     if(options.lostPrepare&&operation===31)return r.abort("connectionreset");
     return r.fulfill({status:202,json:{id}});
   });
-  const select=()=>page.getByRole("button",{name:"Firewall fixture fw-gateway",exact:true}).click();await page.goto("/gateways");await select();
+  const select=()=>openGatewayTool(page, page.getByRole("link",{name:"Firewall fixture fw-gateway",exact:true}), "firewall", options.role !== "operator" && options.capable !== false);await page.goto("/gateways");await select();
   const panel=page.getByRole("region",{name:/^(防火墙事务|Firewall transactions)$/});
   const read=()=>panel.getByRole("button",{name:/^(读取确认值与原任务|Read confirmed values and original task)/}).click();
   return {writes,tasks,panel,select,read,complete(){const task=Object.values(tasks).find(v=>v.operation===32)!;task.state="SUCCEEDED";task.error=null;transaction={...transaction,state:"COMMITTED",newManagementConnectionVerified:true};task.result={...transaction,candidate:undefined,confirmationToken:undefined};candidate=submitted;revision++;},bump(){revision++;}};
@@ -45,18 +46,18 @@ test("frozen structured draft preserves every other category and needs a reread/
 test("lost prepare acknowledgement restores only its original task without caching candidate or token",async({page})=>{
   const f=await fixture(page,{lostPrepare:true});await f.read();const edited=f.panel.getByRole("group",{name:"目标端口范围",exact:true});await edited.getByLabel("起始端口",{exact:true}).fill("18887");await prepare(f);await expect(f.panel).toContainText("不会重发");
   const stored=await page.evaluate(()=>JSON.stringify(sessionStorage));expect(stored).not.toContain(token);expect(stored).not.toContain("192.0.2.0");expect(stored).not.toContain("candidate");
-  await page.reload();await f.select();await f.read();await expect(f.panel.getByRole("checkbox",{name:/^已重新读取并核对新管理连接/})).toBeVisible();
+  await page.reload();await f.read();await expect(f.panel.getByRole("checkbox",{name:/^已重新读取并核对新管理连接/})).toBeVisible();
   await expect(f.panel.getByRole("group",{name:"目标端口范围",exact:true}).getByLabel("起始端口",{exact:true})).toHaveValue("18887");
   await f.panel.getByRole("button",{name:"显式回退候选",exact:true}).click();await expect(f.panel).toContainText("候选已回退");await expect(f.panel).not.toContainText("剩余确认秒数");expect(f.writes.filter(v=>v.operation==="firewall.prepare")).toHaveLength(1);
 });
 test("UNKNOWN survives reload and no new write is issued until the exact original outcome is proved",async({page})=>{
   const f=await fixture(page,{unknownConfirm:true});await f.read();await prepare(f);await f.read();await f.panel.getByRole("checkbox",{name:/^已重新读取并核对新管理连接/}).check();await f.panel.getByRole("button",{name:"确认保留候选",exact:true}).click();await expect(f.panel).toContainText("不会重发");
-  await page.reload();await f.select();await f.read();await expect(f.panel).toContainText("不会重发");await expect(f.panel.getByRole("button",{name:"临时应用已审阅规则",exact:true})).toBeDisabled();
+  await page.reload();await f.read();await expect(f.panel).toContainText("不会重发");await expect(f.panel.getByRole("button",{name:"临时应用已审阅规则",exact:true})).toBeDisabled();
   f.complete();await f.read();await expect(f.panel).toContainText("规则已确认");expect(f.writes.filter(v=>v.operation==="firewall.confirm")).toHaveLength(1);expect(f.writes.filter(v=>v.operation==="firewall.prepare")).toHaveLength(1);
 });
 test("new connection readiness remains an authoritative gate and labels switch to English",async({page})=>{
   const f=await fixture(page,{connectionReady:false});await f.read();await prepare(f);await f.read();await expect(f.panel.getByRole("button",{name:"确认保留候选",exact:true})).toBeDisabled();
-  await page.getByRole("dialog",{name:"Firewall fixture",exact:true}).getByRole("combobox",{name:"语言 / Language"}).selectOption("en-US");await expect(f.panel).toContainText("Seconds left to confirm");await page.screenshot({path:resolve(evidence,"waiting-en.png"),animations:"disabled"});await f.panel.getByRole("button",{name:"Roll back candidate",exact:true}).click();await expect(f.panel).toContainText("The candidate was rolled back");await expect(f.panel).not.toContainText("Seconds left to confirm");
+  await page.locator("header.console-header").getByRole("combobox",{name:"语言 / Language"}).selectOption("en-US");await expect(f.panel).toContainText("Seconds left to confirm");await page.screenshot({path:resolve(evidence,"waiting-en.png"),animations:"disabled"});await f.panel.getByRole("button",{name:"Roll back candidate",exact:true}).click();await expect(f.panel).toContainText("The candidate was rolled back");await expect(f.panel).not.toContainText("Seconds left to confirm");
 });
 for(const [role,capable] of [["operator",true],["admin",false]] as const)test(`firewall panel hidden for ${role}, capability=${capable}`,async({page})=>{
   const f=await fixture(page,{role,capable});await expect(f.panel).toHaveCount(0);expect(f.writes).toHaveLength(0);
