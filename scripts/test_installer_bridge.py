@@ -102,6 +102,15 @@ fi
             self.assertEqual(' '.join(fields), value, name)
         self.assertFalse(self.plan.exists())
 
+    def test_upgrade_uses_verified_incoming_admin_before_stopping_any_service(self):
+        script = INSTALLER.read_text()
+        self.assertNotIn('python', script.lower())
+        self.assertNotIn('runtime_setup.py', script)
+        self.assertLess(script.index('init=$("$controller" native initialization-id)'), script.index('systemctl stop kura.service'))
+        self.assertIn('"$controller" native "$@"', script)
+        self.invoke('dpkg-deb() { :; }; upgrade_native', success=False)
+        self.assertFalse((self.root / 'actions').exists())
+
     def test_previously_enabled(self):
         initial = ['enabled active'] * 3
         self.replace(initial)

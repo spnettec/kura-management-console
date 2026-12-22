@@ -109,10 +109,13 @@ upgrade_native() {
     # Use the authenticated incoming controller for the native dpkg hand-off.
     # Never delete state, overwrite a pending request or force package scripts.
     [ ! -e "$admin/.source-update-pending.json" ] || die 'Resolve pending upgrade first'
-    init=$(python3 -I -c 'import json;print(json.load(open("/var/lib/kura-management-agent-admin/initialization.json"))["operationId"])')
+    dpkg-deb -x "$tmp/agent.deb" "$tmp/incoming"
+    controller="$tmp/incoming/usr/lib/kura-management-agent/yofc-agent-admin"
+    [ -f "$controller" ] && [ -x "$controller" ] && [ ! -L "$controller" ] || die 'A native Agent administrator is required'
+    init=$("$controller" native initialization-id)
+    [ -n "$init" ] || die 'Missing original Agent initialization'
     op=$(cat /proc/sys/kernel/random/uuid)
     echo "Upgrade request $op"
-    dpkg-deb -x "$tmp/agent.deb" "$tmp/incoming"
     cmd=prepare-source-update
     [ ! -e /etc/kura-management-runtime/kura-peer.json ] || cmd=prepare-local-kura-source-update
     set -- "$cmd" --initialization-id "$init" --request-id "$op" --package "$tmp/agent.deb" --sha256 '@AGENT@'
@@ -124,7 +127,7 @@ upgrade_native() {
     resume=yes
     [ "$core" = no ] || systemctl stop kura.service
     [ "$agent" = no ] || systemctl stop kura-management-agent-v2.service
-    python3 -IB "$tmp/incoming/usr/lib/kura-management-agent/runtime_setup.py" "$@"
+    "$controller" native "$@"
     dpkg -i "$tmp/agent.deb"
     verify_native
     restore_units
@@ -176,7 +179,7 @@ main() {
     if [ -z "$current" ]; then
         export DEBIAN_FRONTEND=noninteractive
         apt-get update -qq
-        apt-get -y --no-remove install python3 "$tmp/agent.deb"
+        apt-get -y --no-remove install "$tmp/agent.deb"
     elif [ "$incoming" != "$current" ]; then
         [ "$action" = upgrade ] || die 'Agent already installed. Use upgrade to change versions.'
         dpkg --compare-versions "$incoming" gt "$current" || die 'Downgrade refused'
