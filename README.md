@@ -35,6 +35,23 @@ kura-management-console/
 
 先阅读[网关健康、日志与 Kura 软件包管理图文手册](docs/manual/gateway-health-agent-first-20261212/index.html)。首次部署可在没有 Kura 的网关上手动安装 Agent，完成证书登记和双向认证后，再从“管理 → 软件包管理”上传 deb。SQLite 请停机备份完整数据卷。
 
+### 原生 Agent 的首次安装和跨版本升级
+
+在中心发布同架构的 Agent 和日志包。网关使用已受信任的 HTTPS 地址获取 `/installer.sh`。首次注册运行 `sudo yofcgw start --auth-key-stdin` 并输入授权密钥。连接建立后可从看板进入网关管理。
+
+```sh
+CENTER=https://center.example.org:18443
+curl -qfsS --proto '=https' "$CENTER/installer.sh" | sudo sh
+sudo yofcgw start --auth-key-stdin
+sudo yofcgw status
+```
+
+从旧版 Python 维护程序首次切换到 Rust 版时，在已登记网关执行 `curl -qfsS --proto '=https' "$CENTER/installer.sh" | sudo sh -s -- upgrade`。使用私有 CA 时加 `--cacert /path/to/approved-ca.pem`。旧安装器和旧网关的在线更新程序可能要求包内存在已移除的 Python 文件。新版安装器直接调用经校验的目标包内的 Rust 程序。保留旧 dpkg 钩子依赖，直至过渡完成。后续可用管理中心的一键升级。
+
+改绑网关不会替换网关上已核定的发行签名公钥。跨中心使用不同签名密钥时会拒绝升级。核对发行来源和签名公钥后再安排维护。遇到未决升级应保留原请求号和原始文件，先核对状态。
+
+### 网关管理
+
 新版原生 Agent 配对后自动检查并授权受支持的本机 Kura 服务。已通过 `kura-agent-pair` 配对的老网关可以安装独立兼容包，保留原证书和任务。首次授权时服务会短暂重启。看板依据 Agent 的实际连接心跳显示“已连接”，其他情况结合近期上报区分“未安装”“未授权”“连接异常”。缺少诊断信息时保留“未连接”。参见[本机桥接与旧网关升级](docs/manual/gateway-health-agent-first-20261212/index.html#bridge)。
 
 网关列表的“管理”打开独立详情页。“日志”按网关展示中心连接和操作记录。管理员安装配套的 Agent 日志组件后，还可以直接读取 Kura 应用日志及 Kura、Agent 的 systemd 日志。组件使用原配对证书，无需 Kura 进程在线。详见[日志安装与故障分析](docs/manual/gateway-health-agent-first-20261212/index.html#logs)。
