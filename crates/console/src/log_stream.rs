@@ -107,12 +107,12 @@ impl ControlLease {
             .unwrap()
             .get(&self.1)
             .and_then(|slot| slot.bridge);
-        if !connected && health.is_object() {
-            if let Some((_, status)) =
+        if !connected
+            && health.is_object()
+            && let Some((_, status)) =
                 observed.filter(|(at, _)| at.elapsed() < Duration::from_secs(20))
-            {
-                health["bridgeStatus"] = status.into();
-            }
+        {
+            health["bridgeStatus"] = status.into();
         }
         health
     }
