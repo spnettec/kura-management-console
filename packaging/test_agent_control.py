@@ -360,21 +360,35 @@ class NativeAgentPayloadTests(unittest.TestCase):
         temporary=tempfile.TemporaryDirectory();self.addCleanup(temporary.cleanup)
         self.setup=Setup(Path(temporary.name));self.control=AgentControl(self.setup);self.payload={}
         for name in FILES:self.write(name,b'unit-only fixed native file: '+name.encode())
+        self.write(module.PROGRAM,b'\x7fELF-test-image')
         self.write(SHARE+'package-v2',b'kura-management-agent-v2\n')
         files={name:hashlib.sha256(self.payload[name]).hexdigest() for name in FILES}
         self.write(SHARE+'native-profile.json',json.dumps({'schemaVersion':1,'profile':'native-nonroot-v1','files':files}).encode())
         self.write(SHARE+'source-manifest.json',json.dumps({'schemaVersion':2,'sourceFiles':[
-            {'path':'packaging/'+FILES[name],'sha256':digest} for name,digest in files.items()]}).encode())
+            {'path':'packaging/'+FILES[name],'sha256':digest} for name,digest in files.items()
+            if name!=module.PROGRAM]+[{'path':'src/bin/yofc-agent-admin.rs','sha256':'1'*64}]}).encode())
+        self.hook='/var/lib/dpkg/info/kura-management-agent.postinst'
+        record=json.dumps({'schemaVersion':1,'adminSha256':files[module.PROGRAM],'script':'postinst',
+                 'profile':'native-nonroot-v1','pair':{
+                 'sourceManifestSha256':hashlib.sha256(self.payload[SHARE+'source-manifest.json']).hexdigest(),
+                 'unitSha256':files['/usr/lib/systemd/system/kura-management-agent-v2.service']}}).encode()
+        self.write(self.hook,self.payload[module.PROGRAM]+record+len(record).to_bytes(4,'big')+b'YOFC-DEB-HOOK-v1\n')
 
     def write(self,name,data):
-        path=self.setup.path(name);path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(data);path.chmod(0o644)
+        path=self.setup.path(name);path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(data)
+        path.chmod(0o755 if name in (module.PROGRAM,getattr(self,'hook',None)) else 0o644)
         self.payload[name]=data;return path
 
     def test_root_paired_payload_is_checked_without_executing_fixture_programs(self):
         with patch.object(module.subprocess,'run') as run:
             self.control.verify();run.assert_not_called()
 
-    def test_changed_script_or_native_file_set_refuses_before_execution(self):
+    def test_changed_dpkg_binding_refuses_before_execution(self):
+        for changed in (self.payload[self.hook][:-1],self.payload[self.hook].replace(b'postinst',b'preinst!')):
+            self.write(self.hook,changed)
+            with self.assertRaises(RuntimeError): self.control.verify()
+
+    def test_changed_admin_or_native_file_set_refuses_before_execution(self):
         self.write(module.PROGRAM,b'changed code')
         with patch.object(module.subprocess,'run') as run,self.assertRaisesRegex(RuntimeError,'Root source pair'):
             self.control.invoke('inspect')

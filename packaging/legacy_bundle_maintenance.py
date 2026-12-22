@@ -25,13 +25,14 @@ class LegacyBundleMaintenance(AgentMaintenance):
         manifest = self.agent.decode(manifest_raw)
         fence = self.agent.decode(self.agent.protected(SHARE + 'root-fence.json'))
         pins = {row['path']: row['sha256'] for row in manifest['sourceFiles']}
-        setup_sha = sha256(self.agent.protected('/usr/lib/kura-management-agent/setup.py')).hexdigest()
+        setup_sha, pair = self.agent.admin_digest('legacy-root-v1')
         unit_path = '/usr/lib/systemd/system/' + UNIT
         wrapper = self.agent.protected('/usr/sbin/kura-agent-setup', modes=(0o755,))
-        if (wrapper != b'#!/bin/sh\nexec /usr/bin/python3 -I /usr/lib/kura-management-agent/setup.py "$@"\n'
+        if (wrapper != b'#!/bin/sh\nexec /usr/lib/kura-management-agent/yofc-agent-admin legacy "$@"\n'
                 or manifest.get('schemaVersion') != 2 or len(pins) != len(manifest['sourceFiles'])
                 or fence['sourceManifestSha256'] != sha256(manifest_raw).hexdigest()
-                or fence['setupSha256'] != setup_sha or setup_sha != pins.get('packaging/setup.py')
+                or fence['setupSha256'] != setup_sha or not pins.get('src/bin/yofc-agent-admin.rs')
+                or any(pair.get(key) != fence[key] for key in ('binarySha256', 'bridgeSha256'))
                 or sha256(self.agent.protected(unit_path)).hexdigest() != pins.get('packaging/' + UNIT)):
             raise RuntimeError('Installed legacy source and fixed unit could not be verified')
         result = self.agent.setup.run(['/usr/bin/systemctl', 'show', UNIT,

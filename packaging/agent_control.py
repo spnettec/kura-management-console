@@ -16,11 +16,9 @@ import uuid
 from urllib.parse import urlsplit
 from setup import Setup
 
-PROGRAM='/usr/lib/kura-management-agent/runtime_setup.py'
+PROGRAM='/usr/lib/kura-management-agent/yofc-agent-admin'
 SHARE='/usr/share/kura-management-agent/'
-FILES={PROGRAM:'runtime_setup.py','/usr/lib/kura-management-agent/setup.py':'setup.py',
-       '/usr/lib/kura-management-agent/enrollment_relay.py':'enrollment_relay.py',
-       '/usr/lib/kura-management-agent/enrollment_reader.py':'enrollment_reader.py',
+FILES={PROGRAM:None,
        **{'/usr/lib/systemd/system/'+name:name for name in [
            'kura-management-agent-v2.service','kura-management-agent-enrollment.socket',
            'kura-management-agent-enrollment@.service','kura-management-enrollment-reader.socket',
@@ -208,11 +206,32 @@ class AgentControl:
                     'fingerprint':fingerprint,'endpoint':endpoint,'caFingerprint':ca_fingerprint,
                     'bundleSha256':material_sha}
 
+    def admin_digest(self,profile):
+        # The administrator is a built artifact. The standalone dpkg hook
+        # binds its ELF image to this package's source and installation role.
+        image=self.protected(PROGRAM,modes=(0o755,),limit=48*1024*1024)
+        control=self.protected('/var/lib/dpkg/info/kura-management-agent.postinst',
+                               modes=(0o755,),limit=48*1024*1024)
+        magic=b'YOFC-DEB-HOOK-v1\n'
+        if (not image.startswith(b'\x7fELF') or not control.startswith(image)
+                or not control.endswith(magic)):
+            raise RuntimeError('Native code differs from its Root source pair')
+        trailer=control[len(image):-len(magic)]
+        if not 4<len(trailer)<=4100 or int.from_bytes(trailer[-4:],'big')!=len(trailer)-4:
+            raise RuntimeError('Invalid native package binding')
+        record=self.decode(trailer[:-4])
+        digest=hashlib.sha256(image).hexdigest()
+        if (record.get('schemaVersion')!=1 or record.get('script')!='postinst'
+                or record.get('profile')!=profile or record.get('adminSha256')!=digest):
+            raise RuntimeError('Invalid native package binding')
+        return digest,record['pair']
+
     def verify(self):
         if self.protected(SHARE+'package-v2')!=b'kura-management-agent-v2\n':
             raise RuntimeError('A separately installed native agent is required')
         meta=self.decode(self.protected(SHARE+'native-profile.json'))
-        source=self.decode(self.protected(SHARE+'source-manifest.json'))
+        source_raw=self.protected(SHARE+'source-manifest.json')
+        source=self.decode(source_raw)
         if (not isinstance(meta,dict) or set(meta)!={'schemaVersion','profile','files'}
                 or type(meta['schemaVersion']) is not int or meta['schemaVersion']!=1
                 or meta['profile']!='native-nonroot-v1' or not isinstance(meta['files'],dict)
@@ -223,18 +242,24 @@ class AgentControl:
         if not isinstance(rows,list) or not 1<=len(rows)<=4096:raise RuntimeError('Native source pins required')
         pins={row['path']:row['sha256'] for row in rows}
         if len(pins)!=len(rows):raise RuntimeError('Duplicate native source pin')
+        executable,pair=self.admin_digest(meta['profile'])
+        if (pair.get('sourceManifestSha256')!=hashlib.sha256(source_raw).hexdigest()
+                or pair.get('unitSha256')!=meta['files']['/usr/lib/systemd/system/kura-management-agent-v2.service']
+                or not re.fullmatch('[a-f0-9]{64}',pins.get('src/bin/yofc-agent-admin.rs',''))):
+            raise RuntimeError('Native code differs from its Root source pair')
         for name,relative in FILES.items():
             expected=meta['files'][name]
             if (not isinstance(expected,str) or not re.fullmatch('[a-f0-9]{64}',expected)
-                    or hashlib.sha256(self.protected(name)).hexdigest()!=expected
-                    or expected!=pins.get('packaging/'+relative)):
+                    or (name==PROGRAM and executable!=expected)
+                    or (name!=PROGRAM and (hashlib.sha256(self.protected(name)).hexdigest()!=expected
+                        or expected!=pins.get('packaging/'+relative)))):
                 raise RuntimeError('Native code differs from its Root source pair')
 
     def invoke(self,action,*args):
         self.verify()
         if self.setup.root!=Path('/'):
             raise RuntimeError('Native actions require the installed host controller')
-        result=subprocess.run(['/usr/bin/python3','-I',PROGRAM,action,*args],env=ENV,
+        result=subprocess.run([PROGRAM,'native',action,*args],env=ENV,
                               capture_output=True,text=True,timeout=45)
         if result.returncode or len(result.stdout)>65536:
             raise RuntimeError('Native operation is unverified; retain its original ID and observe')
