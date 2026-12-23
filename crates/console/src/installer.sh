@@ -7,10 +7,30 @@ umask 077
 
 die() { printf '%s\n' "$*" >&2; exit 1; }
 version() { dpkg-query -W -f='${db:Status-Status} ${Version}' "$1" 2>/dev/null || :; }
+release_key() {
+    pin="$config/agent-update.pem"
+    [ ! -L "$pin" ] || die 'Unexpected signing key link'
+    if [ -e "$pin" ]; then
+        [ -f "$pin" ] && [ -s "$pin" ] || die 'Invalid pinned signing key'
+        [ -n '@UPDATE_KEY@' ] || die 'Signed Agent release required'
+    fi
+    [ -n '@UPDATE_KEY@' ] || return 0
+    printf '%s' '@UPDATE_KEY@' | base64 -d >"$tmp/agent-update.pem"
+    if [ -e "$pin" ]; then
+        cmp -s "$tmp/agent-update.pem" "$pin" || die 'Agent signing key changed'
+    fi
+}
 fetch() {
     curl -q -fsS --proto '=https' --connect-timeout 15 --max-time 300 --cacert "$tmp/ca.pem" \
         "$origin/installer/$1.deb" -o "$tmp/$1.deb"
     printf '%s  %s\n' "$2" "$tmp/$1.deb" | sha256sum -c -
+    # Verify both root-installed packages before inspecting their control data.
+    if [ -n '@UPDATE_KEY@' ]; then
+        curl -qfsS --proto '=https' --connect-timeout 15 --max-time 30 --max-filesize 4096 \
+            --cacert "$tmp/ca.pem" "$origin/installer/$1.sig" -o "$tmp/$1.sig"
+        openssl dgst -sha256 -verify "$tmp/agent-update.pem" -signature "$tmp/$1.sig" \
+            "$tmp/$1.deb" || die "Invalid $1 signature"
+    fi
     [ "$(dpkg-deb -f "$tmp/$1.deb" Package)" = "$3" ] || die 'Unexpected package'
     [ "$(dpkg-deb -f "$tmp/$1.deb" Architecture)" = '@ARCH@' ] || die 'Unexpected architecture'
 }
@@ -159,21 +179,15 @@ main() {
     resume=no
     trap cleanup EXIT
     trap 'exit 1' INT TERM HUP
+    release_key
     printf '%s' '@CA@' | base64 -d >"$tmp/ca.pem"
     fetch agent '@AGENT@' kura-management-agent
     fetch logs '@LOGS@' kura-management-agent-logs
     incoming=$(dpkg-deb -f "$tmp/agent.deb" Version)
     bridge_plan="$config/bridge-upgrade-$incoming"
     if [ -n '@UPDATE_KEY@' ]; then
-        printf '%s' '@UPDATE_KEY@' | base64 -d >"$tmp/agent-update.pem"
-        if [ -e "$config/agent-update.pem" ]; then
-            cmp -s "$tmp/agent-update.pem" "$config/agent-update.pem" || die 'Agent signing key changed'
-        fi
-        curl -qfsS --proto '=https' --connect-timeout 15 --max-time 30 --cacert "$tmp/ca.pem" \
-            "$origin/installer/agent.sig" -o "$tmp/agent.sig"
-        openssl dgst -sha256 -verify "$tmp/agent-update.pem" -signature "$tmp/agent.sig" "$tmp/agent.deb" || die 'Invalid Agent signature'
         install -d -m700 "$config"
-        install -m600 "$tmp/agent-update.pem" "$config/agent-update.pem"
+        if [ ! -e "$pin" ]; then install -m600 "$tmp/agent-update.pem" "$pin"; fi
         printf '%s\n' "$origin" >"$config/origin"
     fi
     if [ -z "$current" ]; then

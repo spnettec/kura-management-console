@@ -355,10 +355,11 @@ pub(super) async fn redeem(
 pub(super) async fn installer() -> Result<Response, ApiError> {
     let (root, r) = release()?;
     let ca = fs::read(root.join("server-ca.pem")).map_err(|_| unavailable())?;
+    let update_key = installer_key(&root)?;
     let body = include_str!("installer.sh")
         .replace("@ORIGIN@", &r.origin)
         .replace("@CA@", &STANDARD.encode(ca))
-        .replace("@UPDATE_KEY@", &STANDARD.encode(fs::read(root.join("agent-update.pem")).unwrap_or_default()))
+        .replace("@UPDATE_KEY@", &STANDARD.encode(update_key))
         .replace("@ARCH@", &r.architecture)
         .replace("@AGENT@", &r.agent)
         .replace("@LOGS@", &r.logs);
@@ -368,8 +369,26 @@ pub(super) async fn installer() -> Result<Response, ApiError> {
     )
         .into_response())
 }
+fn installer_key(root: &std::path::Path) -> Result<Vec<u8>, ApiError> {
+    // A deliberately unsigned legacy directory has none of the three files.
+    // Never turn partial, unreadable or damaged release metadata into that mode.
+    let key = root.join("agent-update.pem");
+    let mut available = 0;
+    for path in [&key, &root.join("agent.sig"), &root.join("logs.sig")] {
+        match fs::symlink_metadata(path) {
+            Ok(m) if m.is_file() && (1..=4096).contains(&m.len()) => available += 1,
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => (),
+            _ => return Err(unavailable()),
+        }
+    }
+    match available {
+        0 => Ok(Vec::new()),
+        3 => fs::read(key).ok().filter(|v| !v.is_empty()).ok_or_else(unavailable),
+        _ => Err(unavailable()),
+    }
+}
 pub(super) async fn package(Path(name): Path<String>) -> Result<Response, ApiError> {
-    if !matches!(name.as_str(), "agent.deb" | "agent.sig" | "logs.deb" | "server-ca.pem") {
+    if !matches!(name.as_str(), "agent.deb" | "agent.sig" | "logs.deb" | "logs.sig" | "server-ca.pem") {
         return Err(ApiError::new(StatusCode::NOT_FOUND, "NOT_FOUND"));
     }
     let data = tokio::fs::read(directory()?.join(name))
@@ -383,6 +402,24 @@ pub(super) async fn package(Path(name): Path<String>) -> Result<Response, ApiErr
         data,
     )
         .into_response())
+}
+
+#[test]
+fn incomplete_release_cannot_produce_an_unsigned_installer() {
+    let dir = tempfile::tempdir().unwrap();
+    let root = dir.path();
+    assert_eq!(installer_key(root).ok(), Some(Vec::new()));
+    fs::write(root.join("agent.sig"), b"sig").unwrap();
+    assert!(installer_key(root).is_err());
+    fs::write(root.join("agent-update.pem"), b"public").unwrap();
+    assert!(installer_key(root).is_err());
+    fs::write(root.join("logs.sig"), b"sig").unwrap();
+    assert_eq!(installer_key(root).ok().as_deref(), Some(&b"public"[..]));
+    fs::write(root.join("agent-update.pem"), b"").unwrap();
+    assert!(installer_key(root).is_err());
+    fs::remove_file(root.join("agent-update.pem")).unwrap();
+    std::os::unix::fs::symlink("missing", root.join("agent-update.pem")).unwrap();
+    assert!(installer_key(root).is_err());
 }
 
 #[derive(Deserialize)]

@@ -29,6 +29,7 @@ stage=$(mktemp -d)
 trap 'rm -rf -- "$stage"' EXIT
 openssl pkey -in "$key" -pubout -out "$stage/agent-update.pem"
 openssl dgst -sha256 -sign "$key" -out "$stage/agent.sig" "$agent"
+openssl dgst -sha256 -sign "$key" -out "$stage/logs.sig" "$logs"
 docker volume inspect "$YOFC_JOIN_VOLUME" >/dev/null 2>&1 || docker volume create "$YOFC_JOIN_VOLUME" >/dev/null
 docker run --rm --network none --read-only --tmpfs /tmp:mode=1777,size=16m \
     -v "$stage:/signature:ro" -v "$YOFC_JOIN_VOLUME:/out" -v "$here/prepare-online-join.py:/prepare.py:ro" \
@@ -41,10 +42,11 @@ docker run --rm --network none --read-only --tmpfs /tmp:mode=1777,size=16m \
         echo "Restore the original Agent signing key before publishing." >&2; exit 1
     fi
     openssl dgst -sha256 -verify /signature/agent-update.pem -signature /signature/agent.sig /agent.deb
+    openssl dgst -sha256 -verify /signature/agent-update.pem -signature /signature/logs.sig /logs.deb
     python3 -IB /prepare.py --origin "$1" --endpoint "$2" --server-ca /ca.pem --server-cert /cert.pem \
         --agent /agent.deb --logs /logs.deb --directory /out
-    cp /signature/agent-update.pem /signature/agent.sig /out/
-    chown 999:999 /out/agent-update.pem /out/agent.sig
+    cp /signature/agent-update.pem /signature/agent.sig /signature/logs.sig /out/
+    chown 999:999 /out/agent-update.pem /out/agent.sig /out/logs.sig
     chmod 700 /out
     chown 999:999 /out /out/issuer.key /out/issuer.pem /out/release.json /out/server-ca.pem /out/agent.deb /out/logs.deb
     ' sh "$1" "$2"
