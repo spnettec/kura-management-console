@@ -31,7 +31,9 @@ openssl pkey -in "$key" -pubout -out "$stage/agent-update.pem"
 openssl dgst -sha256 -sign "$key" -out "$stage/agent.sig" "$agent"
 openssl dgst -sha256 -sign "$key" -out "$stage/logs.sig" "$logs"
 docker volume inspect "$YOFC_JOIN_VOLUME" >/dev/null 2>&1 || docker volume create "$YOFC_JOIN_VOLUME" >/dev/null
-docker run --rm --network none --read-only --tmpfs /tmp:mode=1777,size=16m \
+# dpkg-deb -f expands the control archive, including four native maintenance
+# hooks (about 24 MiB in the optimized ARM64 build). Keep scratch space bounded.
+docker run --rm --network none --read-only --tmpfs /tmp:mode=1777,size=64m \
     -v "$stage:/signature:ro" -v "$YOFC_JOIN_VOLUME:/out" -v "$here/prepare-online-join.py:/prepare.py:ro" \
     -v "$ca:/ca.pem:ro" -v "$cert:/cert.pem:ro" -v "$agent:/agent.deb:ro" -v "$logs:/logs.deb:ro" \
     python:3.12-slim sh -ec '
