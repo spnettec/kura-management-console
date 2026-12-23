@@ -20,8 +20,20 @@ import xml.etree.ElementTree as ET
 
 
 WORKSPACE = Path(__file__).resolve().parents[2]
-NAMES = ('artemis', 'camel', 'cloud', 'container', 'deployment', 'networking',
-         'opcua', 'position', 'triton', 'wires', 'yofc-runtime', 'management-ui')
+# Count jdeb input mappings, including directories that supply multiple JARs.
+# Check each package separately so an addition cannot hide another package's loss.
+PLUGIN_INPUT_COUNTS = {
+    'artemis': 2, 'camel': 2, 'cloud': 8, 'container': 2, 'deployment': 4,
+    'networking': 10, 'opcua': 2, 'position': 4, 'triton': 1, 'wires': 13, 'yofc-runtime': 1,
+}
+# The source POM contains the shared backend and both optional UI profiles.
+UI_JAR_INPUTS = (
+    'org.eclipse.kura.management.local-${web2.version}.jar',
+    '${web2.jar.name}-${web2.version}.jar',
+    'commons-csv-${commons-csv.version}.jar',
+    '${embedded.jar}',
+)
+NAMES = (*PLUGIN_INPUT_COUNTS, 'management-ui')
 NS = {'m': 'http://maven.apache.org/POM/4.0.0'}
 
 
@@ -35,20 +47,28 @@ def installer_name(name, action='install'):
 
 class PackageSourceTests(unittest.TestCase):
     def test_every_reviewed_jar_input_has_root_code_permissions(self):
-        count = 0
         for name in NAMES:
+            sources = []
             for data in ET.parse(distrib(name) / 'pom.xml').findall('.//m:dataSet/m:data', NS):
-                src = data.findtext('m:src', '', NS)
-                if '/plugins' not in src and '/input_files/' not in src:
+                src = data.findtext('m:src', '', NS).strip()
+                dst = data.findtext('m:dst', '', NS).strip()
+                if not ('/plugins' in src or '/input_files/' in src or src == '${embedded.jar}'
+                        or src.endswith('.jar') or dst.endswith('.jar')):
                     continue
+                sources.append(src)
                 with self.subTest(name=name, src=src):
                     mapper = data.find('m:mapper', NS)
                     self.assertIsNotNone(mapper)
+                    self.assertEqual('perm', mapper.findtext('m:type', '', NS))
                     self.assertEqual('root', mapper.findtext('m:user', '', NS))
                     self.assertEqual('root', mapper.findtext('m:group', '', NS))
                     self.assertEqual('644', mapper.findtext('m:filemode', '', NS))
-                    count += 1
-        self.assertEqual(51, count)  # 49 remaining sibling inputs plus two GWT JARs.
+            with self.subTest(name=name):
+                if name == 'management-ui':
+                    self.assertCountEqual(UI_JAR_INPUTS, [Path(src).name for src in sources])
+                else:
+                    self.assertEqual(PLUGIN_INPUT_COUNTS[name], len(sources), sources)
+                    self.assertEqual(len(sources), len(set(sources)), sources)
 
     def test_installer_and_helper_mappings_are_protected_code(self):
         for name in NAMES:
