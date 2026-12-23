@@ -3,17 +3,16 @@
 # SPDX-License-Identifier: EPL-2.0
 """Firewall compatibility checks, in a NEW disposable Linux container only."""
 import argparse
+import json
 import os
 from pathlib import Path
 import shutil
-import subprocess
 import sys
-import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 
 sys.dont_write_bytecode = True
-from test_sibling_package_security import NativePackageTests as Fixture, WORKSPACE, NS
+from test_sibling_package_security import PackageFixture, WORKSPACE, NS
 
 REPO = WORKSPACE / 'kura-networking'
 SOURCE = REPO / 'distrib-firewall'
@@ -41,26 +40,29 @@ class SourceTests(unittest.TestCase):
         self.assertTrue(helper)
 
 
-class FirewallTests(unittest.TestCase):
-    setUpClass = classmethod(Fixture.setUpClass.__func__)
-    stub = Fixture.stub
-    reset = Fixture.reset
-    metadata = staticmethod(Fixture.metadata)
-    execute = Fixture.execute
-    preserved = Fixture.preserved
+class FirewallTests(PackageFixture):
+    firewall_only = True
 
     def setUp(self):
-        Fixture.setUp(self)
-        self.stub('systemctl', 'echo "$*" >> "${FW_CALLS}"\nexit "${FW_SYSTEMCTL_STATUS:-0}"\n')
-        self.stub('iptables', 'echo "iptables $*" >> "${FW_CALLS}"\nexit "${FW_IPTABLES_STATUS:-0}"\n')
-        self.stub('ip6tables', 'echo "ip6tables $*" >> "${FW_CALLS}"\nexit 0\n')
-        self.stub('iptables-restore', 'cat >/dev/null\necho ipv4-restore >> "${FW_CALLS}"\nexit 37\n')
-        self.stub('ip6tables-restore', 'cat >/dev/null\necho ipv6-restore >> "${FW_CALLS}"\nexit 0\n')
+        super().setUp()
+        self.stub('systemctl', """echo "$*" >> "$FW_CALLS"
+case "$*" in
+    "show kura.service -p LoadState --value") echo loaded ;;
+    "show firewall.service -p FragmentPath --value") echo /usr/lib/systemd/system/firewall.service ;;
+    "stop firewall.service") exit "${FW_STOP_STATUS:-0}" ;;
+    daemon-reload) exit "${FW_SYSTEMCTL_STATUS:-0}" ;;
+esac
+""")
+        for tool in ('iptables', 'ip6tables'):
+            self.stub(tool, 'echo forbidden-$0 >> "$FW_CALLS"\nexit 91\n')
         self.calls = Path(self.tmp.name) / 'calls'
         self.env['FW_CALLS'] = str(self.calls)
         self.code = self.home / 'libexec/addons/firewall'
         shutil.copytree(SOURCE / 'src/main/resources/scripts', self.code)
-        shutil.copyfile(REPO / 'distrib/src/main/resources/scripts/sibling_registry.sh', self.code / 'sibling_registry.sh')
+        shared = REPO / 'distrib/src/main/resources/scripts'
+        for name in ('sibling_registry.sh', 'kura_network_options.py', 'kura_firewall_state.py',
+                     'kura_firewall_boot.py', 'kura_firewall_maintenance.py'):
+            shutil.copyfile(shared / name, self.code / name)
         self.snapshots = self.home / 'user/snapshots'
         self.snapshots.mkdir(mode=0o700)
         os.chown(self.snapshots, self.account.pw_uid, self.account.pw_gid)
@@ -69,7 +71,7 @@ class FirewallTests(unittest.TestCase):
         self.rules.write_bytes(b'original unrelated fixture rules\n')
 
     def tearDown(self):
-        Fixture.tearDown(self)
+        super().tearDown()
         if Path('/etc/kura').exists():
             shutil.rmtree('/etc/kura')
         for name in ('iptables', 'ip6tables', 'iptables.kura-firewall-only-disabled', 'ip6tables.kura-firewall-only-disabled'):
@@ -83,7 +85,7 @@ class FirewallTests(unittest.TestCase):
         return path
 
     def hook(self, hook, *arguments, **env):
-        return self.execute(['bash', str(SOURCE / 'deb/control' / hook), *arguments], **env)
+        return self.execute(['bash', str(self.controls / ('kura-firewall-only.' + hook)), *arguments], **env)
 
     def test_upgrade_hooks_preserve_encrypted_data_rules_and_install_order(self):
         path = self.snapshot(0, 'opaque encrypted fixture; no key material')
@@ -96,7 +98,7 @@ class FirewallTests(unittest.TestCase):
         self.assertEqual('first\nfirewall\nlast\n', self.registry.read_text())
         self.assertEqual(before, self.metadata(path))
         self.assertEqual(rules, self.metadata(self.rules))
-        self.assertNotIn('iptables', self.calls.read_text())
+        self.assertNotIn('forbidden-', self.calls.read_text())
         self.assertNotIn('disable', self.calls.read_text())
         self.preserved()
 
@@ -142,9 +144,13 @@ class FirewallTests(unittest.TestCase):
         self.assertEqual(0, result.returncode, result.stderr)
         result = self.hook('prerm', 'remove')
         self.assertEqual(0, result.returncode, result.stderr)
+        self.assertEqual('firewall\n', self.registry.read_text())
+        shutil.rmtree(self.code)
+        result = self.hook('postrm', 'remove')
+        self.assertEqual(0, result.returncode, result.stderr)
         self.assertEqual(before, self.metadata(snapshot))
         self.assertEqual(rules, self.metadata(self.rules))
-        self.assertNotIn('iptables', self.calls.read_text())
+        self.assertNotIn('forbidden-', self.calls.read_text())
         self.assertNotIn('disable', self.calls.read_text())
         self.assertEqual('', self.registry.read_text())
         self.preserved()
@@ -160,52 +166,71 @@ class FirewallTests(unittest.TestCase):
         self.assertFalse(self.calls.exists())
         self.preserved()
 
-    def test_kernel_failure_is_reported_and_registry_stays_registered(self):
+    def test_failed_launcher_stop_keeps_registry_and_does_not_change_live_rules(self):
         self.registry.write_text('first\nfirewall\nlast\n')
-        result = self.hook('prerm', 'remove', FW_IPTABLES_STATUS='37')
-        self.assertNotEqual(0, result.returncode)
+        rules = self.metadata(self.rules)
+        result = self.hook('prerm', 'remove', FW_STOP_STATUS='37')
+        self.assertEqual(37, result.returncode, result.stderr)
         self.assertEqual('first\nfirewall\nlast\n', self.registry.read_text())
-        self.assertNotIn('ip6tables', self.calls.read_text())
+        self.assertIn('stop firewall.service', self.calls.read_text().splitlines())
+        self.assertNotIn('forbidden-', self.calls.read_text())
+        self.assertEqual(rules, self.metadata(self.rules))
         self.preserved()
 
-    def test_both_boot_writers_propagate_ipv4_restore_failure(self):
+    def test_both_boot_writers_record_ipv4_preflight_failure_without_applying_rules(self):
+        # The real boot reader uses a fixed system PATH. Only add previously absent
+        # test tools in this fresh container, and reject any actual restore attempt.
+        for family in ('iptables', 'ip6tables'):
+            for verb in ('restore', 'save'):
+                path = Path('/usr/sbin') / (family + '-' + verb)
+                with path.open('x') as out:
+                    out.write(f'#!/bin/sh\necho "{path.name} $*" >> "{self.calls}"\n'
+                              'cat >/dev/null\n[ "$1" = --test ] && exit 37\nexit 91\n')
+                self.addCleanup(path.unlink)
+                path.chmod(0o755)
+        result = self.execute(['python3', '-I', str(self.code / 'kura_firewall_state.py')])
+        self.assertEqual(0, result.returncode, result.stderr)
         binary = self.home / 'bin/firewall'
         binary.parent.mkdir()
-        for source in (SOURCE / 'src/main/resources/scripts/firewall-only.init',
-                       REPO / 'distrib/src/main/resources/scripts/firewall.init'):
+        common = REPO / 'distrib/src/main/resources/scripts'
+        networking = self.code.with_name('networking')
+        networking.mkdir()
+        shutil.copyfile(common / 'kura_firewall_boot.py', networking / 'kura_firewall_boot.py')
+        refused = Path('/var/lib/kura-legacy-firewall/boot-restore/refused.json')
+        self.rules.with_name('ip6tables').write_bytes(b'other family must not be applied\n')
+        for profile, source in [('firewall-only', SOURCE / 'src/main/resources/scripts/firewall-only.init'),
+                                ('networking', common / 'firewall.init')]:
             with self.subTest(source=source.name):
                 self.calls.unlink(missing_ok=True)
+                refused.unlink(missing_ok=True)
                 shutil.copyfile(source, binary)
                 result = self.execute(['bash', str(binary)])
-                self.assertEqual(37, result.returncode)
-                self.assertEqual('ipv4-restore\n', self.calls.read_text())
+                self.assertEqual(1, result.returncode, result.stderr)
+                self.assertIn('exit status 37', result.stderr)
+                self.assertEqual('iptables-restore --test\n', self.calls.read_text())
+                record = json.loads(refused.read_text())
+                self.assertEqual(profile, record['profile'])
+                self.assertIn('exit status 37', record['reason'])
         self.preserved()
 
     def test_failed_systemd_reload_is_not_reported_as_success(self):
         self.registry.write_text('first\n')
         result = self.hook('postinst', 'configure', '1.0', FW_SYSTEMCTL_STATUS='43')
-        self.assertNotEqual(0, result.returncode)
+        self.assertEqual(43, result.returncode, result.stderr)
+        self.assertEqual(['daemon-reload'], self.calls.read_text().splitlines())
         self.assertEqual('first\n', self.registry.read_text())
         self.preserved()
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--linux', action='store_true')
-    parser.add_argument('--container', action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--linux', action='store_true')
+    mode.add_argument('--container', action='store_true')
     args = parser.parse_args()
     if args.container:
-        image = 'yofc-kura-sibling-package-tests:ubuntu24.04'
-        with tempfile.TemporaryDirectory(prefix='variant-test-image-') as directory:
-            shutil.copyfile(Path(__file__).with_name('test_sibling_package_security.Dockerfile'), Path(directory) / 'Dockerfile')
-            subprocess.run(['docker', 'build', '-t', image, directory], check=True)
-        command = ['docker', 'run', '--rm', '--network', 'none']
-        for folder in ('distrib-firewall', 'distrib'):
-            command += ['--mount', 'type=bind,src=' + str(REPO / folder) + ',dst=/workspace/kura-networking/' + folder + ',readonly']
-        for filename in (Path(__file__).name, 'test_sibling_package_security.py'):
-            command += ['--mount', 'type=bind,src=' + str(Path(__file__).with_name(filename)) + ',dst=/workspace/kura-management-console/scripts/' + filename + ',readonly']
-        command += [image, 'python3', '/workspace/kura-management-console/scripts/' + Path(__file__).name, '--linux']
-        raise SystemExit(subprocess.run(command).returncode)
+        from sibling_package_fixture import run_container
+        raise SystemExit(run_container(__file__, [SOURCE, REPO / 'distrib']))
     suite = unittest.defaultTestLoader.loadTestsFromTestCase(SourceTests)
     if args.linux:
         suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(FirewallTests))

@@ -3,8 +3,8 @@
 # SPDX-License-Identifier: EPL-2.0
 """Package-source checks; --linux additionally requires a NEW disposable container.
 
-Mount only each distrib source tree and this script, read-only. Never run the
-native cases in a gateway, an existing Kura container or a personal runtime.
+--container mounts distribution sources, Core broker inputs and tests read-only.
+Never run native cases in a gateway, an existing Kura container or a personal runtime.
 No key operation, backup, restore, generation publication or Main start occurs.
 """
 import argparse
@@ -106,12 +106,14 @@ class PackageSourceTests(unittest.TestCase):
                         self.assertNotRegex(source.read_text(), r'\.data/[^\s\"]*\.sh')
 
 
-class NativePackageTests(unittest.TestCase):
+class PackageFixture(unittest.TestCase):
+    firewall_only = False
+
     @classmethod
     def setUpClass(cls):
-        assert os.geteuid() == 0 and Path('/.dockerenv').exists()
-        for path in ('/etc/kura', '/var/lib/kura-key-service', '/var/lib/kura-networking', '/opt/eclipse'):
-            assert not os.path.lexists(path), 'Never adopt an installed gateway: ' + path
+        from sibling_package_fixture import prepare_hooks
+        tmp = cls.enterClassContext(tempfile.TemporaryDirectory(prefix='package-inputs-'))
+        cls.controls = prepare_hooks(Path(tmp), cls.firewall_only)
         subprocess.run(['useradd', '--system', 'kurad'], check=True)
         cls.account = pwd.getpwnam('kurad')
 
@@ -128,9 +130,7 @@ class NativePackageTests(unittest.TestCase):
         self.reset()
 
     def tearDown(self):
-        shutil.rmtree('/opt/eclipse')
-        if Path('/var/lib/kura-networking').exists():
-            shutil.rmtree('/var/lib/kura-networking')
+        self.clear_package_state()
         Path('/tmp/install_error').unlink(missing_ok=True)
 
     def stub(self, name, body):
@@ -138,11 +138,14 @@ class NativePackageTests(unittest.TestCase):
         path.write_text('#!/bin/sh\n' + body)
         path.chmod(0o755)
 
+    @staticmethod
+    def clear_package_state():
+        for state in ('/opt/eclipse', '/var/lib/kura-networking', '/var/lib/kura-legacy-firewall'):
+            if Path(state).exists():
+                shutil.rmtree(state)
+
     def reset(self):
-        if Path('/var/lib/kura-networking').exists():
-            shutil.rmtree('/var/lib/kura-networking')
-        if Path('/opt/eclipse').exists():
-            shutil.rmtree('/opt/eclipse')
+        self.clear_package_state()
         self.home = Path('/opt/eclipse/kura')
         self.framework = self.home / 'framework'
         self.framework.mkdir(parents=True, mode=0o755)
@@ -172,6 +175,13 @@ class NativePackageTests(unittest.TestCase):
 
     def execute(self, args, **env):
         return subprocess.run(args, capture_output=True, text=True, timeout=40, env=dict(self.env, **env))
+
+
+class NativePackageTests(PackageFixture):
+    def control(self, name, hook):
+        if name == 'networking' or (name == 'deployment' and hook == 'postrm'):
+            return self.controls / f'kura-{name}.{hook}'
+        return distrib(name) / 'deb/control' / hook
 
     def install(self, name):
         if name == 'networking':
@@ -226,9 +236,8 @@ class NativePackageTests(unittest.TestCase):
                         self.registry.symlink_to(self.target)
                     target_before = self.metadata(self.target)
                     self.assertNotEqual(0, self.install(name).returncode)
-                    if name != 'networking':
-                        result = self.execute(['bash', str(distrib(name) / 'deb/control/postrm'), 'remove'])
-                        self.assertNotEqual(0, result.returncode)
+                    result = self.execute(['bash', str(self.control(name, 'postrm')), 'remove'])
+                    self.assertNotEqual(0, result.returncode)
                     self.assertEqual(target_before, self.metadata(self.target))
 
     def test_unsafe_framework_and_lock_are_rejected(self):
@@ -255,29 +264,34 @@ class NativePackageTests(unittest.TestCase):
             with self.subTest(name=name):
                 self.reset()
                 dest = self.stage(name)
+                if name == 'deployment':
+                    gate = Path('/usr/libexec/kura-filemove')
+                    gate.mkdir()
+                    self.addCleanup(shutil.rmtree, gate)
+                    shutil.copyfile(distrib(name) / 'src/main/resources/filemove/main_maintenance.py',
+                                    gate / 'main_maintenance.py')
                 if name == 'networking':
-                    admission = self.execute(['bash', str(distrib(name) / 'deb/control/preinst'), 'upgrade', '1.0'])
+                    admission = self.execute(['bash', str(self.control(name, 'preinst')), 'upgrade', '1.0'])
                     self.assertEqual(0, admission.returncode, admission.stderr)
                 script = dest / installer_name(name)
                 script.write_text('#!/bin/bash\nexit 37\n')
-                postinst = distrib(name) / 'deb/control/postinst'
+                postinst = self.control(name, 'postinst')
                 result = self.execute(['bash', str(postinst), 'configure', '1.0'])
                 self.assertNotEqual(0, result.returncode)
                 self.assertIn('installation failed', result.stdout)
                 script.write_text('#!/bin/bash\necho completed\nexit 0\n')
                 result = self.execute(['bash', str(postinst), 'configure', '1.0'], YOFC_LOG_STATUS='29')
                 self.assertNotEqual(0, result.returncode)
+                self.assertIn('installation failed', result.stdout, result.stderr)
                 self.preserved()
 
     def test_postrm_removes_only_its_entry_after_payload_is_absent(self):
         for name in NAMES:
-            if name == 'networking':
-                continue  # Networking deregisters synchronously in prerm.
             with self.subTest(name=name):
                 self.reset()
                 self.registry.write_text('first\n' + name + '\nlast\n')
                 self.assertFalse((self.home / 'libexec').exists())
-                result = self.execute(['bash', str(distrib(name) / 'deb/control/postrm'), 'remove'])
+                result = self.execute(['bash', str(self.control(name, 'postrm')), 'remove'])
                 self.assertEqual(0, result.returncode, result.stderr)
                 self.assertEqual('first\nlast\n', self.registry.read_text())
                 self.assertEqual(0o644, self.registry.stat().st_mode & 0o777)
@@ -291,7 +305,7 @@ class NativePackageTests(unittest.TestCase):
                 before = self.metadata(self.registry)
                 hook = 'prerm' if name == 'networking' else 'postrm'
                 for phase in ('upgrade', 'failed-upgrade'):
-                    result = self.execute(['bash', str(distrib(name) / 'deb/control' / hook), phase, '1.0'])
+                    result = self.execute(['bash', str(self.control(name, hook)), phase, '1.0'])
                     self.assertEqual(0, result.returncode, result.stderr)
                 self.assertEqual(before, self.metadata(self.registry))
                 self.preserved()
@@ -322,6 +336,18 @@ class NativePackageTests(unittest.TestCase):
         self.assertEqual(sorted(NAMES), sorted(lines))
         self.preserved()
 
+    def test_network_preinst_rejects_mismatched_core_before_admission(self):
+        broker = Path('/usr/libexec/kura-bind-service/kura_bind_service.py')
+        original = broker.read_bytes()
+        self.addCleanup(broker.write_bytes, original)
+        broker.write_bytes(original + b'\n')
+        result = self.execute(['bash', str(self.control('networking', 'preinst')), 'install'])
+        self.assertNotEqual(0, result.returncode)
+        self.assertIn('asset fingerprint changed', result.stderr)
+        self.assertFalse(Path('/var/lib/kura-networking/install-mode').exists())
+        self.assertFalse(self.registry.exists())
+        self.preserved()
+
     def test_network_code_upgrade_accepts_encrypted_snapshot_without_rewriting_it(self):
         dest = self.stage('networking')
         snapshots = self.home / 'user/snapshots'
@@ -329,9 +355,9 @@ class NativePackageTests(unittest.TestCase):
         snapshot = snapshots / 'snapshot_0.xml'
         snapshot.write_bytes(b'opaque encrypted snapshot fixture; no real key')
         before = self.metadata(snapshot)
-        result = self.execute(['bash', str(distrib('networking') / 'deb/control/preinst'), 'upgrade', '1.0'])
+        result = self.execute(['bash', str(self.control('networking', 'preinst')), 'upgrade', '1.0'])
         self.assertEqual(0, result.returncode, result.stderr)
-        result = self.execute(['bash', str(distrib('networking') / 'deb/control/postinst'), 'configure', '1.0'])
+        result = self.execute(['bash', str(self.control('networking', 'postinst')), 'configure', '1.0'])
         self.assertEqual(0, result.returncode, result.stderr)
         self.assertEqual(before, self.metadata(snapshot))
         self.assertTrue((dest / 'customize_snapshot_network.py').exists())
@@ -339,24 +365,24 @@ class NativePackageTests(unittest.TestCase):
 
     def test_network_children_finish_and_propagate_failure_before_registration(self):
         dest = self.stage('networking')
-        admission = self.execute(['bash', str(distrib('networking') / 'deb/control/preinst'), 'install'])
+        admission = self.execute(['bash', str(self.control('networking', 'preinst')), 'install'])
         self.assertEqual(0, admission.returncode, admission.stderr)
         self.stub('java', 'exit 0\n')
         self.stub('keytool', 'exit 0\n')
         self.stub('systemctl', 'case "$1" in show) echo loaded;; daemon-reload) exit 47;; *) exit 0;; esac\n')
-        result = self.execute(['bash', str(distrib('networking') / 'deb/control/postinst'), 'configure'])
+        result = self.execute(['bash', str(self.control('networking', 'postinst')), 'configure'])
         self.assertNotEqual(0, result.returncode)
         self.assertFalse(self.registry.exists())
         # Fail at the first uninstall child; no network restore is performed.
         (dest / 'kura_network_options.sh').write_text('#!/bin/bash\nsleep 0.2\nexit 43\n')
-        result = self.execute(['bash', str(distrib('networking') / 'deb/control/prerm'), 'remove'])
+        result = self.execute(['bash', str(self.control('networking', 'prerm')), 'remove'])
         self.assertNotEqual(0, result.returncode)
         self.assertIn('uninstallation failed', result.stdout)
         self.preserved()
 
     def test_network_options_failure_prevents_registration(self):
         dest = self.stage('networking')
-        admission = self.execute(['bash', str(distrib('networking') / 'deb/control/preinst'), 'install'])
+        admission = self.execute(['bash', str(self.control('networking', 'preinst')), 'install'])
         self.assertEqual(0, admission.returncode, admission.stderr)
         marker = Path(self.tmp.name) / 'permissions-child-entered'
         (dest / 'kura_network_options.sh').write_text(
@@ -364,7 +390,7 @@ class NativePackageTests(unittest.TestCase):
         self.stub('java', 'exit 0\n')
         self.stub('keytool', 'exit 0\n')
         self.stub('systemctl', 'case "$1" in show) echo not-found; exit 4;; *) exit 0;; esac\n')
-        result = self.execute(['bash', str(distrib('networking') / 'deb/control/postinst'), 'configure'])
+        result = self.execute(['bash', str(self.control('networking', 'postinst')), 'configure'])
         self.assertNotEqual(0, result.returncode)
         self.assertTrue(marker.exists(), result.stderr + result.stdout)
         self.assertFalse(self.registry.exists())
@@ -377,10 +403,10 @@ class NativePackageTests(unittest.TestCase):
         os.chown(path, self.account.pw_uid, self.account.pw_gid)
         path.chmod(0o600)
         before = self.metadata(path)
-        result = self.execute(['bash', str(distrib('networking') / 'deb/control/preinst'), 'upgrade', '1.0'])
+        result = self.execute(['bash', str(self.control('networking', 'preinst')), 'upgrade', '1.0'])
         self.assertEqual(0, result.returncode, result.stderr)
         # This is the actual dpkg postinst shape when no old configure succeeded.
-        result = self.execute(['bash', str(distrib('networking') / 'deb/control/postinst'), 'configure'])
+        result = self.execute(['bash', str(self.control('networking', 'postinst')), 'configure'])
         self.assertEqual(0, result.returncode, result.stderr)
         self.assertEqual(before, self.metadata(path))
         self.assertEqual('networking\n', self.registry.read_text())
@@ -393,7 +419,7 @@ class NativePackageTests(unittest.TestCase):
         os.chown(properties, self.account.pw_uid, self.account.pw_gid)
         properties.chmod(0o600)
         before = self.metadata(properties)
-        postinst = distrib('networking') / 'deb/control/postinst'
+        postinst = self.control('networking', 'postinst')
         result = self.execute(['bash', str(postinst), 'configure'])
         self.assertNotEqual(0, result.returncode)
         state = Path('/var/lib/kura-networking/install-mode')
@@ -409,12 +435,12 @@ class NativePackageTests(unittest.TestCase):
                 state.chmod(0o666 if kind == 'writable' else 0o600)
             unrelated_before = self.metadata(target)
             for hook, arguments in [('preinst', ['upgrade', '1.0']), ('postinst', ['configure'])]:
-                result = self.execute(['bash', str(distrib('networking') / 'deb/control' / hook), *arguments])
+                result = self.execute(['bash', str(self.control('networking', hook)), *arguments])
                 self.assertNotEqual(0, result.returncode)
                 self.assertEqual(before, self.metadata(properties))
                 self.assertEqual(unrelated_before, self.metadata(target))
         state.unlink()
-        result = self.execute(['bash', str(distrib('networking') / 'deb/control/preinst'), 'abort-upgrade', '1.0'])
+        result = self.execute(['bash', str(self.control('networking', 'preinst')), 'abort-upgrade', '1.0'])
         self.assertEqual(0, result.returncode, result.stderr)
         self.assertFalse(state.exists())
         self.assertFalse(self.registry.exists())
@@ -469,21 +495,26 @@ class NativePackageTests(unittest.TestCase):
         paths += [Path('/etc/pam.d/su'), Path('/etc/resolv.conf')]
         before = {str(path): self.metadata(path) for path in paths}
         calls = Path(self.tmp.name) / 'systemctl-calls'
-        self.stub('systemctl', 'printf "%s\\n" "$*" >> ' + str(calls) + '\nexit 0\n')
+        self.stub('systemctl', 'printf "%s\\n" "$*" >> ' + str(calls) + '\n'
+                  'if [ "$1" = show ]; then echo loaded; fi\n')
         for command in ('netplan', 'udevadm', 'iptables', 'ip6tables', 'iptables-restore', 'nmcli'):
             self.stub(command, 'echo forbidden-system-write >&2\nexit 91\n')
         for hook, args in [('preinst', ['install']), ('postinst', ['configure']),
                            ('preinst', ['upgrade', '1.0']), ('postinst', ['configure', '1.0'])]:
-            result = self.execute(['bash', str(distrib('networking') / 'deb/control' / hook), *args])
+            result = self.execute(['bash', str(self.control('networking', hook)), *args])
             self.assertEqual(0, result.returncode, result.stderr + result.stdout)
         self.assertEqual(['daemon-reload', 'daemon-reload'], calls.read_text().splitlines())
         config = self.home / 'user/kura_custom.properties'
         self.assertIn(b'kura.have.net.admin=true', config.read_bytes())
         self.assertEqual(self.account.pw_uid, config.stat().st_uid)
-        result = self.execute(['bash', str(self.home / 'libexec/addons/networking/kura_network_uninstall.sh'),
-                               'remove', '/opt/eclipse', 'kura'])
+        result = self.execute(['bash', str(self.control('networking', 'prerm')), 'remove'])
         self.assertEqual(0, result.returncode, result.stderr + result.stdout)
-        self.assertEqual(['daemon-reload'] * 3, calls.read_text().splitlines())
+        self.assertEqual(['daemon-reload', 'daemon-reload', 'show kura.service -p LoadState --value',
+                          'stop kura.service', 'daemon-reload'], calls.read_text().splitlines())
+        self.assertIn('networking', self.registry.read_text().splitlines())
+        shutil.rmtree(self.home / 'libexec/addons/networking')
+        result = self.execute(['bash', str(self.control('networking', 'postrm')), 'remove'])
+        self.assertEqual(0, result.returncode, result.stderr)
         self.assertNotIn('networking', self.registry.read_text().splitlines())
         self.assertIn(b'kura.have.net.admin=false', config.read_bytes())
         self.assertEqual(before, {str(path): self.metadata(path) for path in paths})
@@ -497,7 +528,7 @@ class NativePackageTests(unittest.TestCase):
         self.addCleanup(lambda: path.unlink(missing_ok=True))
         before = self.metadata(path)
         self.stub('dpkg-query', 'echo ' + str(path) + '\n')
-        result = self.execute(['bash', str(distrib('networking') / 'deb/control/preinst'), 'upgrade', '1.0'])
+        result = self.execute(['bash', str(self.control('networking', 'preinst')), 'upgrade', '1.0'])
         self.assertNotEqual(0, result.returncode)
         self.assertIn('retained-configuration migration', result.stderr)
         self.assertEqual(before, self.metadata(path))
@@ -505,6 +536,8 @@ class NativePackageTests(unittest.TestCase):
 
     def test_network_properties_reject_links_and_leave_existing_flags_unchanged_on_repeat(self):
         dest = self.stage('networking')
+        admission = self.execute(['bash', str(self.control('networking', 'preinst')), 'install'])
+        self.assertEqual(0, admission.returncode, admission.stderr)
         path = self.home / 'user/kura_custom.properties'
         for hardlink in (False, True):
             with self.subTest(hardlink=hardlink):
@@ -513,16 +546,19 @@ class NativePackageTests(unittest.TestCase):
                 else:
                     path.symlink_to(self.target)
                 before = self.metadata(self.target)
-                result = self.execute(['bash', str(dest / 'kura_network_options.sh'), 'true'])
+                result = self.execute(['bash', str(dest / 'kura_network_options.sh'), 'install'])
                 self.assertNotEqual(0, result.returncode)
+                self.assertIn('Unsafe application properties' if hardlink else 'Too many levels', result.stderr)
                 self.assertEqual(before, self.metadata(self.target))
                 path.unlink()
         path.write_bytes(b'# personal configuration\ncustom.value=preserve\x00\n')
         os.chown(path, self.account.pw_uid, self.account.pw_gid)
         path.chmod(0o600)
-        for action in ('true', 'false'):
+        for action in ('install', 'remove'):
             result = self.execute(['bash', str(dest / 'kura_network_options.sh'), action])
             self.assertEqual(0, result.returncode, result.stderr)
+            expected = b'true' if action == 'install' else b'false'
+            self.assertIn(b'kura.have.net.admin=' + expected, path.read_bytes())
             before = self.metadata(path)
             result = self.execute(['bash', str(dest / 'kura_network_options.sh'), action])
             self.assertEqual(0, result.returncode, result.stderr)
@@ -546,21 +582,13 @@ class NativePackageTests(unittest.TestCase):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--linux', action='store_true')
-    parser.add_argument('--container', action='store_true', help='Build the declared test image and run the native suite in a fresh container')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--linux', action='store_true')
+    mode.add_argument('--container', action='store_true', help='Run the native suite in a fresh test container')
     args = parser.parse_args()
     if args.container:
-        assert not args.linux
-        image = 'yofc-kura-sibling-package-tests:ubuntu24.04'
-        with tempfile.TemporaryDirectory(prefix='sibling-test-image-') as directory:
-            shutil.copyfile(Path(__file__).with_suffix('.Dockerfile'), Path(directory) / 'Dockerfile')
-            subprocess.run(['docker', 'build', '-t', image, directory], check=True)
-        command = ['docker', 'run', '--rm', '--network', 'none']
-        for name in NAMES:
-            command += ['--mount', 'type=bind,src=' + str(distrib(name)) + ',dst=/workspace/kura-' + name + '/distrib,readonly']
-        command += ['--mount', 'type=bind,src=' + str(Path(__file__).resolve()) + ',dst=/workspace/kura-management-console/scripts/' + Path(__file__).name + ',readonly']
-        command += [image, 'python3', '/workspace/kura-management-console/scripts/' + Path(__file__).name, '--linux']
-        raise SystemExit(subprocess.run(command).returncode)
+        from sibling_package_fixture import run_container
+        raise SystemExit(run_container(__file__, [distrib(name) for name in NAMES]))
     suite = unittest.defaultTestLoader.loadTestsFromTestCase(PackageSourceTests)
     if args.linux:
         suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(NativePackageTests))

@@ -93,6 +93,8 @@ cargo build --release --workspace --locked
 
 ## 测试与端到端验证
 
+- 在完整多仓工作空间中，从本仓库运行 `python3 -B scripts/test_sibling_package_security.py` 检查各模块的 JAR 输入和安装脚本权限。管理 UI 按共享后端、React、Web2 和 CSV 依赖分别核对。防火墙独立包使用 `python3 -B scripts/test_networking_variants.py`。
+- 给上述命令加 `--container` 可在一次性 Ubuntu 容器内验证安装和卸载。脚本只读挂载源码，用 Core 的配套文件构建测试包并实际查询 dpkg 归属。systemd 和网络工具由测试替身提供。请勿在网关或已有运行环境直接执行内部参数 `--linux`。
 - 服务端单元测试：`cargo test --workspace`。
 - 前端：`npm run build` 内含 TypeScript 类型检查。
 - 在新网关上安装 Agent。由中心管理员[生成授权密钥](docs/manual/gateway-health-agent-first-20261212/index.html#trust)，在网关执行 `sudo yofcgw start --auth-key-stdin` 并粘贴密钥。确认看板显示在线后，再测试 Kura 安装或管理操作。[旧版 GWT 与外部 CA 的 CSR 配对记录](docs/checkpoints/20261201/client-ca-release-acceptance.md)。
