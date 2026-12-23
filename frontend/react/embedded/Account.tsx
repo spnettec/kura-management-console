@@ -2,7 +2,7 @@
 import { accountText } from "./i18n/account.ts";
 import { commonText } from "./i18n/common.ts";
 import { useState, type FormEvent } from "react";
-import { RequestError, useResource, type Identity, type LocalSession } from "./api";
+import { RequestError, useResource, type Identity, type LocalSession, type LoginPolicy } from "./api";
 import { tr, type Language } from "./language";
 import { Brand, Details, Feedback, Icon, Page } from "./ui";
 import { Hardware } from "./Hardware";
@@ -17,15 +17,18 @@ type Actions = {
   signedIn: (account: Identity) => void;
   signedOut: (message?: string) => void;
 };
-export function SignIn({ api, language, toggle, signedIn, signedOut, locked, message }: Actions & Preference & {
-  locked?: Identity; message: string;
+export function SignIn({ api, language, toggle, signedIn, signedOut, locked, message, initialPolicy }: Actions & Preference & {
+  locked?: Identity; message: string; initialPolicy?: LoginPolicy;
 }) {
-  const policy = useResource("login", () => api.policy());
+  const http = location.protocol === "http:";
+  const policy = useResource("login", signal => initialPolicy ? Promise.resolve(initialPolicy) : api.policy(signal));
+  const [revoked, setRevoked] = useState(false);
+  const blocked = revoked || policy.data?.httpBlocked;
   const [error, report] = useState("");
   const [busy, pending] = useState(false);
   const ports = (policy.data?.certificateAuthenticationPorts ?? [])
     .filter(port => Number.isInteger(port) && port >= 1 && port <= 65535);
-  const certificate = policy.data?.certificateAuthenticationEnabled;
+  const certificate = policy.data?.certificateAuthenticationEnabled && (!http || ports.length > 0);
   const password = policy.data?.passwordAuthenticationEnabled;
 
   async function login(form?: HTMLFormElement) {
@@ -37,6 +40,7 @@ export function SignIn({ api, language, toggle, signedIn, signedOut, locked, mes
         : await api.login();
       signedIn(account);
     } catch (e) {
+      if (e instanceof RequestError && e.code === "HTTP_BLOCKED") setRevoked(true);
       report(e instanceof RequestError && e.status === 401 ?
         tr(accountText.signInFailedCheckYourCredentialsOrClient) :
         (e as Error).message);
@@ -48,7 +52,7 @@ export function SignIn({ api, language, toggle, signedIn, signedOut, locked, mes
     <div className="signin-device">
       <Hardware/>
       <h2>{tr(accountText.localGateway)}</h2>
-      <div className="endpoint"><Icon name="lock" size={15}/>{location.host}</div>
+      <div className="endpoint"><Icon name={http ? "device" : "lock"} size={15}/>{location.host}</div>
     </div>
     <span className="powered">Eclipse Kura</span>
   </section>
@@ -56,9 +60,15 @@ export function SignIn({ api, language, toggle, signedIn, signedOut, locked, mes
     <Languages language={language} toggle={toggle}/>
     <div className="signin-form">
       <div className="compact-brand"><Brand/></div>
+      {blocked ? <>
+        <h1>{tr(accountText.httpUnavailable)}</h1>
+        <p role="status">{tr(accountText.httpPortPolicy, { port: location.port || "80" })}</p>
+        <button type="button" className="primary" onClick={() => location.reload()}>{tr(commonText.readAgain)}</button>
+      </> : <>
       <h1>{locked ? tr(accountText.setANewPassword) : tr(accountText.signIn)}</h1>
       <p>{locked ? tr(accountText.changeYourPasswordToContinue) :
         tr(accountText.useThisGatewaysKuraAccount)}</p>
+      {http && (locked || password) && <div className="notice" role="status">{tr(accountText.httpWarning)}</div>}
       {message && !error && <div className="notice" role="status">{message}</div>}
       {locked ? <ChangePassword {...{ api, signedIn, signedOut }} forced/> : <>
         <Feedback {...policy}/>
@@ -72,11 +82,12 @@ export function SignIn({ api, language, toggle, signedIn, signedOut, locked, mes
           <button className="primary" disabled={busy}>{busy ? tr(accountText.signingIn) : tr(accountText.signInAction)}</button>
         </form>}
         {certificate && <div className="certificate-login">
-          {!ports.length || ports.includes(Number(location.port || 443)) ?
+          {!http && (!ports.length || ports.includes(Number(location.port || 443))) ?
             <button type="button" className="with-icon" disabled={busy} onClick={() => void login()}>
               <Icon name="certificates"/>{tr(accountText.signInWithAClientCertificate)}</button> :
             ports.map(port => {
               const link = new URL("/console/", location.origin);
+              link.protocol = "https:";
               link.port = String(port);
               link.hash = location.hash;
               return <a key={port} className="with-icon" href={link.href}>
@@ -86,8 +97,9 @@ export function SignIn({ api, language, toggle, signedIn, signedOut, locked, mes
         {policy.data && !password && !certificate && <p role="alert">
           {tr(accountText.theGatewayHasNoEnabledSignInMethod)}</p>}
       </>}
+      </>}
     </div>
-    <div className="mobile-host"><Icon name="lock" size={14}/>{location.host}</div>
+    <div className="mobile-host"><Icon name={http ? "device" : "lock"} size={14}/>{location.host}</div>
   </section></main>;
 }
 

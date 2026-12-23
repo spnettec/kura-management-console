@@ -26,6 +26,7 @@ before(async () => {
 after(async () => browser?.close());
 
 async function load(t, options = {}) {
+  const gateway = options.origin ?? origin;
   const page = options.context ? await options.context.newPage() : await browser.newPage({ locale: "zh-CN", viewport: {width: 1440, height: 960} });
   const writes = [], errors = [];
   const features = options.features ?? ["network", "interfaces", "firewall"];
@@ -43,7 +44,7 @@ async function load(t, options = {}) {
   await page.route("**/*", async route => {
     const req = route.request(), url = new URL(req.url());
     const json = (data, status = 200) => route.fulfill({ status, json: data, headers: { Date: new Date(serverTime).toUTCString() } });
-    if (url.origin !== origin) { errors.push(url.origin); return route.abort(); }
+    if (url.origin !== gateway) { errors.push(url.origin); return route.abort(); }
     if (url.pathname === "/console/skin/theme.json") return json({});
     if (url.pathname.startsWith("/console/")) {
       const file = url.pathname === "/console/" ? "/console/index.html" : url.pathname;
@@ -53,6 +54,8 @@ async function load(t, options = {}) {
       return route.fulfill({ contentType, body: files.get(file) });
     }
     const path = url.pathname.slice(prefix.length);
+    options.observe?.(path, req);
+    if (options.policy && path === "session/v1/authenticationInfo") return route.fulfill(options.policy());
     if (path === "session/v1/xsrfToken") return token ? json({ xsrfToken: token }) : json({},401);
     if (options.signIn && path === "session/v1/authenticationInfo") return json(options.signIn);
     if (options.signIn && path.startsWith("session/v1/login/")) {
@@ -110,7 +113,7 @@ async function load(t, options = {}) {
     errors.push(req.method()+" "+path);
     return route.abort();
   });
-  await page.goto(origin+"/console/#/"+(options.view ?? "network"));
+  await page.goto(gateway+"/console/#/"+(options.view ?? "network"));
   await page.locator(options.signIn ? ".signin" : "[data-nav="+(options.view ?? "network")+"]").waitFor();
   const button = name => page.getByRole("button", {name, exact:true});
   const fill = (name, value) => page.locator('[name="'+name+'"]').fill(value);
@@ -196,6 +199,51 @@ test("a late page import never mounts or reads data in a replacement route", { t
   assert.deepEqual(writes,[]);
 });
 
+const httpOrigin = "http://gateway.invalid:8181";
+const httpPolicy = { passwordAuthenticationEnabled:true, certificateAuthenticationEnabled:true,
+  certificateAuthenticationPorts:[8444] };
+const allowedHttp = { status:200, json:httpPolicy, headers:{"X-Kura-HTTP-Session":"allowed"} };
+
+for (const status of [404, 403, 200]) test("HTTP shell waits for explicit REST permission, status "+status, async t => {
+  const calls = [];
+  const {page,writes} = await load(t, {origin:httpOrigin, signIn:httpPolicy,
+    policy:() => ({status, json:httpPolicy}), observe:path => calls.push(path)});
+  await page.getByRole("heading",{name:"当前端口未开放登录"}).waitFor();
+  assert.match(await page.getByRole("status").innerText(),/8181.*allowed\.ports/);
+  assert.equal(await page.locator("form,input,.certificate-login,[data-nav]").count(),0);
+  await page.getByRole("button",{name:"语言 / Language"}).click();
+  await page.getByRole("heading",{name:"Sign-in is unavailable on this port"}).waitFor();
+  assert.deepEqual(calls,["session/v1/authenticationInfo"]);
+  assert.deepEqual(writes,[]);
+});
+
+test("HTTP password sign-in uses the current origin and keeps certificate links on TLS", async t => {
+  const {page,writes,button,fill} = await load(t, {origin:httpOrigin, signIn:httpPolicy, policy:()=>allowedHttp});
+  await page.getByText(/明文传输/).waitFor();
+  assert.equal(await page.locator(".certificate-login a").getAttribute("href"),
+    "https://gateway.invalid:8444/console/#/network");
+  await fill("username","local");
+  await fill("password","fixture");
+  await button("登录").click();
+  await page.getByText("UP",{exact:true}).waitFor();
+  await button("退出").click();
+  await page.locator("#login-user").waitFor();
+  assert.deepEqual(writes.map(w => w.path),["session/v1/login/password","session/v1/logout"]);
+});
+
+test("HTTP permission withdrawn after form render prevents submitting credentials", async t => {
+  let allowed = true;
+  const {page,writes,button,fill} = await load(t, {origin:httpOrigin, signIn:httpPolicy,
+    policy:()=>allowed ? allowedHttp : {status:404, json:{}}});
+  await fill("username","local");
+  await fill("password","fixture");
+  allowed = false;
+  await button("登录").click();
+  await page.getByRole("heading",{name:"当前端口未开放登录"}).waitFor();
+  assert.equal(await page.locator("input").count(),0);
+  assert.deepEqual(writes,[]);
+});
+
 test("password rotation blocks deep links until the session and token are renewed", async t => {
   const {page,button,writes,fill} = await load(t, {locked:true, signIn:{
     passwordAuthenticationEnabled:true, certificateAuthenticationEnabled:true, certificateAuthenticationPorts:[4443]
@@ -238,11 +286,12 @@ const reviewed = {
   changes: [{ pid:"A", fields:1, removed:0, keys:["station"], action:"update" }],
 };
 
-test("services read one PID, switch metadata locale and preview a new factory instance", async t => {
+for (const gateway of [origin, httpOrigin]) test("services preview an automatic PID and localized factory on "+gateway, async t => {
   const reads = [], changes = [];
   const factory = "lab.logger";
   const { page, button, fill, writes } = await load(t, {
     view: "services", features: ["components", "configuration", "deployment"],
+    origin: gateway, policy: () => allowedHttp,
     async handle({ req, path, url, json }) {
       const locale = url.searchParams.get("locale"), zh = locale === "zh";
       if (path === "local/v1/components/services") await json({ locale, items: [
@@ -300,7 +349,8 @@ test("services read one PID, switch metadata locale and preview a new factory in
   await button("预览变更").click();
   await page.locator(".change-list").waitFor();
   assert.equal(changes.length,1);
-  assert.match(changes[0].pid,/^service-[0-9a-f-]{36}$/);
+  if (gateway === httpOrigin) assert.equal(await page.evaluate(() => typeof crypto.randomUUID), "undefined");
+  assert.match(changes[0].pid,/^service-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
   assert.deepEqual(changes[0],{action:"create",factory,pid:changes[0].pid,name:"线体 A",description:"配置更改"});
   assert.deepEqual(writes,[]);
 });

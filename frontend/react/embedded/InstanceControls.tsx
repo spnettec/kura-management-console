@@ -4,6 +4,7 @@ import { configurationText } from "./i18n/configuration.ts";
 import { useState } from "react";
 import { useResource, type Graph, type LocalSession, type Point } from "./api";
 import { metadataLocale, tr } from "./language";
+import { operationId } from "./operationId";
 import { Feedback } from "./ui";
 import { ChangeReview, Launch, type Management, type DialogTask } from "./ChangeReview";
 
@@ -22,7 +23,7 @@ function InstanceForm({ data, target, task }: { data: Catalog; target: Target; t
   const { kind, driver, graph, pid } = target;
   const wire = kind === "wire";
   const newService = kind === "component" && target.newService;
-  const [generatedPid] = useState(() => newService ? "service-" + crypto.randomUUID() : undefined);
+  const [generatedPid] = useState(() => newService ? "service-" + operationId() : undefined);
   const [mode, choose] = useState(pid ? (wire ? "detach" : "delete") : "create");
   const [factoryId, changeType] = useState("");
   const [existing, select] = useState("");

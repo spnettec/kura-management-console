@@ -5,6 +5,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { changeCsr, csrKey, foundOriginal, readCsr, validId, type CsrIntent } from "./CsrReference";
 import { type LocalSession, useResource } from "../api";
 import { useAction, download, completed } from "../actions";
+import { operationId } from "../operationId";
 import { Details, Feedback, List, Page, Refresh } from "../ui";
 import { tr } from "../language";
 
@@ -149,7 +150,7 @@ export default function Remote({api,self}:{api:LocalSession;self:string}){
     void action.run(async signal=>{
       const latest=await api.request<History>(prefix+"requests",{signal});
       if((latest.context??null)!==(context??null))throw new Error(tr(remoteText.requestContextChangedRefreshThePage));
-      const original={context:context??crypto.randomUUID(),request:crypto.randomUUID(),gateway:gateway.trim()};
+      const original={context:context??operationId(),request:operationId(),gateway:gateway.trim()};
       await record(original,"reserve",signal);
       select(original.request);
       const response=await api.request<Fields>(prefix+"action",{signal,body:{action:"prepare",...original},mutation:true,timeout:15000});
@@ -172,7 +173,7 @@ export default function Remote({api,self}:{api:LocalSession;self:string}){
       tr(remoteText.confirmThisLocalLegacyRequestCreateACorrelation)
       +"\n"+row.gatewayId+" · "+row.requestId+"\nSHA-256 · "+row.publicKeySha256))return;
     void action.run(async signal=>{
-      const next=crypto.randomUUID();
+      const next=operationId();
       const value=await submit<Fields>(signal,{action:"associate",context:next,request:row.requestId,
         gateway:row.gatewayId,publicKeySha256:row.publicKeySha256});
       if(value.context!==next||value.request!==row.requestId)throw new Error(tr(remoteText.refreshAndCheckTheRequest));
@@ -206,7 +207,7 @@ export default function Remote({api,self}:{api:LocalSession;self:string}){
       !confirm(tr(remoteText.applyTheReviewedClientCertificateRenewal)))return;
     const reviewed=review;setReview(undefined);
     void action.run(async signal=>{
-      const id=crypto.randomUUID();
+      const id=operationId();
       saveReference(renewKey,id);setOperation(id);setResult(undefined);
       const outcome=await submit<Fields>(signal,{action:"renew",...original,revision:reviewed.revision,
         previous:reviewed.previousReceiptSha256,operation:id,receipt});

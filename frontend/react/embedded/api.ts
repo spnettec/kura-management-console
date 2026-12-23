@@ -103,6 +103,7 @@ export type Identity = {
   message?: string;
 };
 export type LoginPolicy = {
+  httpBlocked?: boolean;
   passwordAuthenticationEnabled: boolean;
   certificateAuthenticationEnabled: boolean;
   certificateAuthenticationPorts?: number[];
@@ -278,7 +279,7 @@ export class LocalSession implements Workspace {
   private async send<T>(path: string, opts: RequestOptions, authentication = false): Promise<T> {
     if (!authentication && !this.token) throw failure("AUTH", 401);
     const url = new URL("/services/" + path, location.origin);
-    if (url.protocol !== "https:" || url.origin !== location.origin || !url.pathname.startsWith("/services/")
+    if (!["http:", "https:"].includes(url.protocol) || url.origin !== location.origin || !url.pathname.startsWith("/services/")
         || url.hash || path.includes("\\") || /(^|\/)(\.|\.\.)(\/|$)/.test(path.split("?")[0])) {
       throw failure("INVALID_ARGUMENT", 400);
     }
@@ -288,7 +289,8 @@ export class LocalSession implements Workspace {
     const signal = AbortSignal.any([lifetime, AbortSignal.timeout(opts.timeout ?? (mutation ? 90000 : 30000)),
       ...(opts.signal ? [opts.signal] : [])]);
     const headers = new Headers({ Accept: opts.response ? "*/*" : "application/json" });
-    if (this.token && path !== "session/v1/xsrfToken") headers.set("X-XSRF-Token", this.token);
+    const publicPolicy = path === "session/v1/authenticationInfo";
+    if (this.token && !publicPolicy && path !== "session/v1/xsrfToken") headers.set("X-XSRF-Token", this.token);
     if (opts.review) {
       headers.set("X-Operation-Id", opts.review.operationId);
       headers.set("X-Preview", opts.review.fingerprint);
@@ -302,7 +304,7 @@ export class LocalSession implements Workspace {
     }
     try {
       const response = await fetch(url, {
-        signal, method, headers, body, mode: "same-origin", credentials: "same-origin",
+        signal, method, headers, body, mode: "same-origin", credentials: publicPolicy ? "omit" : "same-origin",
         cache: "no-store", redirect: "error", referrerPolicy: "no-referrer",
       });
       signal.throwIfAborted();
@@ -335,8 +337,21 @@ export class LocalSession implements Workspace {
     return this.request<T>(path, { body, signal, mutation: body !== undefined && path.startsWith("workspace/") });
   }
 
-  policy() {
-    return this.send<LoginPolicy>("session/v1/authenticationInfo", {}, true);
+  async policy(signal?: AbortSignal): Promise<LoginPolicy> {
+    const http = location.protocol === "http:";
+    let allowed = !http;
+    try {
+      const policy = await this.send<LoginPolicy>("session/v1/authenticationInfo", {
+        signal, onHeaders(headers) {
+          // A 200 from an older Core with an unrestricted port list is not an explicit grant.
+          if (http) allowed = headers.get("X-Kura-HTTP-Session") === "allowed";
+        },
+      }, true);
+      if (allowed) return policy;
+    } catch (e) {
+      if (!http || !(e instanceof RequestError) || ![403, 404].includes(e.status)) throw e;
+    }
+    return { httpBlocked: true, passwordAuthenticationEnabled: false, certificateAuthenticationEnabled: false };
   }
 
   capabilities(signal: AbortSignal) {
@@ -368,6 +383,13 @@ export class LocalSession implements Workspace {
   async login(username?: string, password?: string) {
     this.forget();
     const certificate = username === undefined;
+    // The operator may have removed the port while the sign-in form was open.
+    if (location.protocol === "http:") {
+      if (certificate) throw failure("FORBIDDEN", 403);
+      const current = await this.policy();
+      if (current.httpBlocked) throw new RequestError("HTTP_BLOCKED", tr(apiText.yourAccountDoesNotHavePermissionToDo), 403);
+      if (!current.passwordAuthenticationEnabled) throw failure("FORBIDDEN", 403);
+    }
     const auth = await this.send<{ passwordChangeNeeded: boolean; message?: string }>(
       "session/v1/login/" + (certificate ? "certificate" : "password"),
       { method: "POST", body: certificate ? undefined : { username, password }, mutation: false }, true);

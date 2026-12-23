@@ -5,6 +5,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { RequestError, useResource, type LocalSession } from "./api";
 import { tr } from "./language";
 import { useAction } from "./actions";
+import { operationId } from "./operationId";
 import { Details, Feedback, List, Refresh } from "./ui";
 
 type Rules = "input" | "portForward" | "nat";
@@ -84,7 +85,7 @@ export function Firewall({ api }: { api: LocalSession }) {
     if (editing === "nat" || editing === "portForward") row.masquerade = values.has("masquerade");
     if (!confirm(tr(firewallText.thisTrialMayInterruptConnectivityVerifyAccessBefore)
       + "\n" + editing + " · " + confirmSeconds + " s\n" + JSON.stringify(row))) return;
-    dispatch("prepare", { requestId: crypto.randomUUID(), editId: data.editId, confirmSeconds,
+    dispatch("prepare", { requestId: operationId(), editId: data.editId, confirmSeconds,
       operation: policy ? "policy" : "append", section: editing, row });
   }
   function finish(op: "confirm" | "rollback") {
@@ -163,7 +164,7 @@ export function Firewall({ api }: { api: LocalSession }) {
             [r.inputInterface, r.excludedInterface && "!"+r.excludedInterface, r.outputInterface].filter(Boolean).join(" → ") || "—",
             r.automatic ? tr(firewallText.automatic) : writable && !editing && <button onClick={()=>{
               if (confirm(tr(firewallText.temporarilyRemoveFor90SecondsThisMayDisconnect)+"\n"+JSON.stringify(r)))
-                dispatch("prepare",{requestId:crypto.randomUUID(),editId:data.editId,confirmSeconds:90,section,operation:"remove",index});
+                dispatch("prepare",{requestId:operationId(),editId:data.editId,confirmSeconds:90,section,operation:"remove",index});
             }}>{tr(commonText.detach)}</button>]}/>
       </div>)}
     </>}

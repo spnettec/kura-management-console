@@ -4,13 +4,19 @@
 
 | 层次 | 中心 | 本机 |
 | --- | --- | --- |
-| 入口 | `src/main.tsx`，HTTP API 和中心会话，路由包含网关 ID | `embedded/index.html` 和 `embedded/main.tsx`，网关同源 HTTPS，使用 `/console/#/configuration` 等深链接 |
+| 入口 | `src/main.tsx`，HTTP API 和中心会话，路由包含网关 ID | `embedded/index.html` 和 `embedded/main.tsx`，网关同源 HTTPS 或快照允许的 HTTP，使用 `/console/#/configuration` 等深链接 |
 | 业务能力 | 中心身份、网关状态和已协商的 Agent 能力 | `embedded/api.ts` 访问 Kura 会话及服务，结合身份和 `local/v1/features` 决定菜单 |
 | 配置 | `src/features/configuration/centerReader.ts` 提交任务并查询同一任务 | `embedded/localReader.ts` 查询当前配置或指定历史版本，修改时校验预期修订 |
 | 快照 | `src/features/snapshots/centerSnapshots.ts` | `embedded/Snapshots.tsx`，含历史组件查询和文件交换 |
 | 专有操作 | 注册、监控、服务日志、系统包、Agent 与审计 | Wires、资产、OSGi、网关身份、独立密钥服务和已安装的业务模块 |
 
 共用 `src/features/gateways/GatewayWorkspace.tsx`、配置详情和编辑器、快照列表以及中英文文案。调用方负责过滤可见功能、绑定目标、创建读写接口、处理路由和清除过期会话。工具页只接受该入口已经绑定的操作。前端菜单不能替代服务端授权。
+
+## 本机登录
+
+推荐使用 HTTPS。普通登录页在密码按钮下方列出 REST 返回的客户端证书端口。点击链接会切换到同一主机的 HTTPS 地址，保留页面路由。浏览器完成客户端证书握手后，点击“使用客户端证书登录”建立本机会话，证书私钥由浏览器管理。
+
+启用 HTTP 监听即可打开页面。页面先匿名读取 `/services/session/v1/authenticationInfo`，仅在 Core 明确返回 `X-Kura-HTTP-Session: allowed` 后尝试恢复会话。提交密码前会复查许可。HTTP 密码登录需要 `RestService.allowed.ports` 明确列出当前端口，同时启用会话及密码认证。此时密码与管理请求为明文，主密钥操作仍需 HTTPS。
 
 ## 本机的实例和文件操作
 

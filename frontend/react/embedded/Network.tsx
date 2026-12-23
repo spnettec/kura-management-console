@@ -8,6 +8,7 @@ import { Firewall } from "./Firewall";
 import { RequestError, useResource, type LocalSession } from "./api";
 import { tr, dateTime } from "./language";
 import { useAction } from "./actions";
+import { operationId } from "./operationId";
 import { Details, Feedback, List, Page, Refresh } from "./ui";
 
 type Props = { available?: (key:string) => boolean; api: LocalSession; admin: boolean; interfaces?: boolean; transactions?: boolean; firewall?: boolean };
@@ -86,7 +87,7 @@ function Transactions({api,admin}:Props) {
     }
     if (!confirm(tr(networkText.thisTrialMayDisconnectYouVerifyConnectivityAnd)+"\n"+
       config.interface+" · "+(config.dhcp4 ? "DHCP" : config.addresses.join(", "))+" · "+confirmSeconds+" s")) return;
-    const requestId = crypto.randomUUID();
+    const requestId = operationId();
     void action.run(async signal => {
       identify(requestId); store(undefined); select(undefined);
       const result = await api.request<Transaction>(base,{signal,body:{requestId,change:{

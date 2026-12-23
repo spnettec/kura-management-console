@@ -4,7 +4,7 @@ import { shellText } from "./i18n/shell.ts";
 import { type ComponentType, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { GatewayWorkspace, type GatewaySection, type GatewayTool } from "../src/features/gateways/GatewayWorkspace";
-import { LocalSession, RequestError, type Identity, useResource } from "./api";
+import { LocalSession, RequestError, type Identity, type LoginPolicy, useResource } from "./api";
 import { chooseLanguage, initLanguage, tr, type Language } from "./language";
 import { Account, Languages, SignIn } from "./Account";
 import { Overview } from "./Overview";
@@ -83,6 +83,7 @@ function useRoute() {
 function App() {
   const [language, setLanguage] = useState(initLanguage);
   const [account, setAccount] = useState<Identity>();
+  const [initialPolicy, setInitialPolicy] = useState<LoginPolicy>();
   const [loading, setLoading] = useState(true);
   const [message, report] = useState("");
   const [session, next] = useState(0);
@@ -91,7 +92,7 @@ function App() {
     report(tr(shellText.sessionExpiredSignInAgain));
   }), []);
   function signedIn(account: Identity) {
-    report(""); setAccount(account); next(n => n + 1);
+    report(""); setInitialPolicy(undefined); setAccount(account); next(n => n + 1);
   }
   function signedOut(message = "") {
     setAccount(undefined); report(message);
@@ -102,7 +103,15 @@ function App() {
   const {brand,title}=useBranding();
   useEffect(() => { document.title = brand + " · " + title; }, [brand,title,language]);
   useEffect(() => {
-    api.restore().then(signedIn).catch(e => {
+    async function enter() {
+      if (location.protocol === "http:") {
+        const policy = await api.policy();
+        setInitialPolicy(policy);
+        if (policy.httpBlocked) return;
+      }
+      signedIn(await api.restore());
+    }
+    enter().catch(e => {
       if (!(e instanceof RequestError && e.status === 401)) report(e.message);
       api.forget();
     }).finally(() => setLoading(false));
@@ -120,7 +129,7 @@ function App() {
   }, [api]);
   if (loading) return <main className="splash"><Brand/><Feedback/></main>;
   if (!account || account.passwordChangeNeeded)
-    return <SignIn key={session} {...shared} locked={account} message={account?.message ?? message}/>;
+    return <SignIn key={session} {...shared} initialPolicy={initialPolicy} locked={account} message={account?.message ?? message}/>;
   return <Console key={session} account={account} {...shared}/>;
 }
 
