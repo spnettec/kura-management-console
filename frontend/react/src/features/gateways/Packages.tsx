@@ -10,6 +10,7 @@ import {
 import { errorText, useI18n } from "../../i18n/I18n";
 import { Icon } from "./HealthBoard";
 import { bytes } from "./health";
+import { readPackageSignature } from "./packageSignature";
 import type { components } from "../../api/schema";
 
 const modules = [
@@ -29,7 +30,9 @@ const modules = [
   "kura-firewall-only",
 ];
 type Installed = { package: string; version: string; state: string };
-type FileReceipt = components["schemas"]["GatewayPackageArtifact"];
+type FileReceipt = components["schemas"]["GatewayPackageArtifact"] & {
+  releaseSignature: string;
+};
 type Action = "install" | "upgrade" | "reinstall" | "remove";
 type Outcome = {
   installed?: boolean;
@@ -78,6 +81,7 @@ export function Packages({
   const [name, setName] = useState("kura-core");
   const [action, setAction] = useState<Action>("install");
   const [file, setFile] = useState<File>();
+  const [signature, setSignature] = useState<File>();
   const [staged, setStaged] = useState<FileReceipt>();
   const [confirmed, setConfirmed] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -110,10 +114,12 @@ export function Packages({
     g.online &&
     g.capabilities.includes("system.package.manage.v1");
   const disabled = !allowed || busy || uncertain;
-  const ready = action === "remove" || !!staged;
+  const supportsSigned = g.capabilities.includes("system.package.signed.v1");
+  const ready = action === "remove" || (supportsSigned && !!staged);
   const path = "/gateways/" + encodeURIComponent(g.id);
   function clearReview() {
     setFile(undefined);
+    setSignature(undefined);
     setStaged(undefined);
     setConfirmed(false);
     setFileKey((n) => n + 1);
@@ -128,7 +134,7 @@ export function Packages({
     setAction(list?.some((p) => p.package === next) ? "upgrade" : "install");
   }
   async function upload() {
-    if (!file || disabled) return;
+    if (!file || disabled || !supportsSigned) return;
     setBusy(true);
     setError(undefined);
     try {
@@ -138,6 +144,7 @@ export function Packages({
         file.size > 256 * 1024 * 1024
       )
         throw new Error("file");
+      const releaseSignature = await readPackageSignature(file, signature);
       const response = await fetch("/api/v1" + path + "/packages/upload", {
         method: "POST",
         credentials: "same-origin",
@@ -161,7 +168,13 @@ export function Packages({
         !/^[0-9a-f]{64}$/.test(result.sha256)
       )
         throw new ApiError("INVALID_ARGUMENT", 400);
-      setStaged(result);
+      setStaged({
+        filename: result.filename,
+        sizeBytes: result.sizeBytes,
+        sha256: result.sha256,
+        artifactId: result.artifactId,
+        releaseSignature,
+      });
       setConfirmed(false);
     } catch (e) {
       setError(e);
@@ -431,7 +444,10 @@ export function Packages({
                     ))}
                   </select>
                 </label>
-                {action !== "remove" && (
+                {action !== "remove" && !supportsSigned && (
+                  <Alert type="warning" showIcon title={t("pkg.agentUpgrade")} />
+                )}
+                {action !== "remove" && supportsSigned && (
                   <>
                     <p>{t("pkg.signed")}</p>
                     <label>
@@ -448,9 +464,23 @@ export function Packages({
                         }}
                       />
                     </label>
+                    <label>
+                      {t("pkg.signature")}
+                      <input
+                        type="file"
+                        accept=".sig"
+                        key={"sig-" + fileKey}
+                        onChange={(e) => {
+                          setSignature(e.target.files?.[0]);
+                          setStaged(undefined);
+                          setConfirmed(false);
+                          setError(undefined);
+                        }}
+                      />
+                    </label>
                     <div>
                       <Button
-                        disabled={disabled || !file || !!staged}
+                        disabled={disabled || !file || !signature || !!staged}
                         onClick={() => void upload()}
                       >
                         {t("pkg.check")}
@@ -518,7 +548,9 @@ export function Packages({
               ? t("pkg.storage")
               : error instanceof Error && error.message === "file"
                 ? t("pkg.invalid")
-                : errorText(error, t)
+                : error instanceof Error && error.message === "signature"
+                  ? t("pkg.invalidSignature")
+                  : errorText(error, t)
           }
           description={
             error instanceof ApiError && error.status === 0

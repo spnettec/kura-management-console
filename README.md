@@ -56,6 +56,17 @@ sudo yofcgw status
 
 ### 网关管理
 
+远程安装、升级和重装 Kura 模块需要支持 `system.package.signed.v1` 的 Agent。旧 Agent 可继续查询和卸载，安装前请先升级 Agent。在可信发行机上复核构建来源、软件包名称和 SHA-256，使用与网关已固定的公钥配套的发行私钥签名。
+
+```sh
+export YOFC_AGENT_SIGNING_KEY=/secure/offline/release.pem
+./scripts/sign-kura-release.sh /approved/kura-core.deb
+```
+
+在「管理 → 软件包管理」中读取已装模块，选择目标和操作，再选择 `kura-core.deb` 和 `kura-core.deb.sig`。签名是对完整 deb 做 `openssl dgst -sha256 -sign` 的二进制结果。API 的 `releaseSignature` 字段使用小写十六进制。网关先复制到受保护的临时目录，再用 `/etc/yofc-gateway/agent-update.pem` 验签。缺签、错误的密钥和被篡改的包均无法进入 dpkg。公钥缺失时由网关管理员从独立受信任的发行渠道核对并配置，不能随任务临时替换。中心只接收软件包和签名，禁止上传私钥。
+
+签名证明发行方批准了这些字节。已授权中心仍可发起允许的卸载、重装或重新安装已签名的历史版本。升级必须版本递增，重装必须版本一致。中心或账户疑似失陷时，在网关执行 `sudo yofcgw logout` 并核对原任务回执。
+
 新版原生 Agent 配对后自动检查并授权受支持的本机 Kura 服务。已通过 `kura-agent-pair` 配对的老网关可以安装独立兼容包，保留原证书和任务。首次授权时服务会短暂重启。看板依据 Agent 的实际连接心跳显示“已连接”，其他情况结合近期上报区分“未安装”“未授权”“连接异常”。缺少诊断信息时保留“未连接”。参见[本机桥接与旧网关升级](docs/manual/gateway-health-agent-first-20261212/index.html#bridge)。
 
 网关列表的“管理”打开独立详情页。“日志”按网关展示中心连接和操作记录。管理员安装配套的 Agent 日志组件后，还可以直接读取 Kura 应用日志及 Kura、Agent 的 systemd 日志。组件使用原配对证书，无需 Kura 进程在线。详见[日志安装与故障分析](docs/manual/gateway-health-agent-first-20261212/index.html#logs)。

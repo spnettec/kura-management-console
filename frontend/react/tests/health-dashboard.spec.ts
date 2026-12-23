@@ -151,6 +151,52 @@ test("JVM measurements refresh by event and an unreadable roster cannot keep sho
     page.getByRole("button", { name: "读取已装模块" }),
   ).toBeDisabled();
 });
+test("archive actions require the matching release signature and pass it with the original digest", async ({page}) => {
+  const deb = { name: "test.deb", mimeType: "application/octet-stream", buffer: Buffer.from("!<arch>\n") };
+  const sig = { name: "wrong.deb.sig", mimeType: "application/octet-stream", buffer: Buffer.alloc(71, 0xab) };
+  const receipt = { filename: deb.name, artifactId: crypto.randomUUID(), sizeBytes: deb.buffer.length, sha256: "f".repeat(64) };
+  let uploads = 0;
+  const requests: Record<string, unknown>[] = [];
+  await page.route("**/api/v1/gateways/device-1/packages/upload", (r) => {
+    uploads++;
+    expect(r.request().postDataBuffer()).toEqual(deb.buffer);
+    return r.fulfill({ json: receipt });
+  });
+  await page.route("**/api/v1/gateways/device-1/tasks", (r) => {
+    requests.push(r.request().postDataJSON().kuraPackageUpgrade);
+    return r.fulfill({ json: { id: "task-" + requests.length } });
+  });
+  await page.route("**/api/v1/tasks/task-*", (r) => {
+    const inventory = r.request().url().endsWith("task-1");
+    return r.fulfill({ json: {
+      id: inventory ? "task-1" : "task-2", gatewayId: "device-1", operation: 54, state: "SUCCEEDED",
+      result: inventory ? { packages: [] } : {
+        package: "kura-core", action: "install", version: "6.0.0-1", installed: true, sha256: receipt.sha256,
+      },
+    } });
+  });
+  await open(page, [{ ...gateway(1), capabilities: ["system.package.manage.v1", "system.package.upgrade.v1", "system.package.signed.v1"] }]);
+  await page.getByRole("link", { name: "管理", exact: true }).click();
+  await page.getByRole("link", { name: "软件包管理" }).click();
+  const d = page.getByRole("region", { name: "软件包管理" });
+  await d.getByRole("button", { name: "读取已装模块" }).click();
+  await d.getByLabel("选择 deb 文件").setInputFiles(deb);
+  const upload = d.getByRole("button", { name: "上传并核对" });
+  await expect(upload).toBeDisabled();
+  await d.getByLabel(/选择发行签名/).setInputFiles(sig);
+  await upload.click();
+  await expect(d).toContainText("同名并追加");
+  expect(uploads).toBe(0);
+  await d.getByLabel(/选择发行签名/).setInputFiles({ ...sig, name: "test.deb.sig" });
+  await upload.click();
+  await d.getByRole("checkbox").check();
+  await d.locator(".package-review button").click();
+  await expect.poll(() => requests.length).toBe(2);
+  expect(requests[1]).toEqual({
+    ...receipt, action: "install", packageName: "kura-core", expectedVersion: "", releaseSignature: "ab".repeat(71),
+  });
+});
+
 test("module removal pins inventory, needs confirmation, and never repeats an uncertain write", async ({
   page,
 }) => {
@@ -184,6 +230,7 @@ test("module removal pins inventory, needs confirmation, and never repeats an un
   const d = page.getByRole("region", { name: "软件包管理" });
   await d.getByRole("button", { name: "读取已装模块" }).click();
   await d.getByLabel("Kura 软件包").selectOption("kura-wires");
+  await expect(d).toContainText("请先升级 Agent");
   await d.getByLabel("操作类型").selectOption("remove");
   const submit = d.locator(".package-review button");
   await expect(submit).toBeDisabled();

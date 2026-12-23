@@ -2,6 +2,7 @@ import { Alert, Button, Input, Popconfirm, Space, Table, Tabs, Tag } from "antd"
 import { useRef, useState } from "react";
 import { ApiError, api, type Gateway, type Session, type Task } from "../../api/client";
 import { errorText, useI18n } from "../../i18n/I18n";
+import { readPackageSignature } from "../gateways/packageSignature";
 
 async function pollTask(taskId: string, timeoutMs = 45000): Promise<unknown> {
   const deadline = Date.now() + timeoutMs;
@@ -57,6 +58,7 @@ export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Sessio
   const [snapshotId, setSnapshotId] = useState("");
   const fileRef = useRef<HTMLInputElement | null>(null);
   const debFileRef = useRef<HTMLInputElement | null>(null);
+  const signatureRef = useRef<HTMLInputElement | null>(null);
 
   async function runCatalog(
     method: string,
@@ -210,11 +212,12 @@ export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Sessio
 
   async function uploadAndUpgradeDeb() {
     const file = debFileRef.current?.files?.[0];
-    if (!file || !canUpgrade || busy) return;
+    if (!file || !canUpgrade || !gateway.capabilities.includes("system.package.signed.v1") || busy) return;
     setBusy(true);
     setError(undefined);
     setNotice(undefined);
     try {
+      const releaseSignature = await readPackageSignature(file, signatureRef.current?.files?.[0]);
       const uploadRes = await fetch(
         `/api/v1/gateways/${encodeURIComponent(gateway.id)}/packages/upload`,
         {
@@ -242,6 +245,7 @@ export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Sessio
             filename: staged.filename,
             sizeBytes: staged.sizeBytes,
             sha256: staged.sha256,
+            releaseSignature,
           },
         },
         user.csrf,
@@ -253,6 +257,7 @@ export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Sessio
         }),
       );
       if (debFileRef.current) debFileRef.current.value = "";
+      if (signatureRef.current) signatureRef.current.value = "";
     } catch (e) {
       setError(e);
     } finally {
@@ -323,7 +328,7 @@ export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Sessio
     <section aria-label={t("catalog.title")} style={{ marginTop: 16 }}>
       <h3>{t("catalog.title")}</h3>
       <p className="muted">{t("catalog.scope")}</p>
-      {error != null && <Alert type="error" showIcon message={errorText(error, t)} style={{ marginBottom: 8 }} />}
+      {error != null && <Alert type="error" showIcon message={error instanceof Error && error.message === "signature" ? t("pkg.invalidSignature") : errorText(error, t)} style={{ marginBottom: 8 }} />}
       {notice != null && <Alert type="success" showIcon message={notice} style={{ marginBottom: 8 }} />}
       <Tabs
         size="small"
@@ -469,9 +474,14 @@ export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Sessio
                 <Button disabled={!canRead || busy} loading={busy} onClick={() => void loadSystemPackages()}>
                   {t("catalog.refresh")}
                 </Button>
-                {canUpgrade && (
+                {canUpgrade && !gateway.capabilities.includes("system.package.signed.v1") && (
+                  <Alert type="warning" showIcon title={t("pkg.agentUpgrade")} />
+                )}
+                {canUpgrade && gateway.capabilities.includes("system.package.signed.v1") && (
                   <Space wrap>
-                    <input ref={debFileRef} type="file" accept=".deb" aria-label={t("catalog.upgrade.label")} />
+                    <span>{t("pkg.signed")}</span>
+                    <input ref={debFileRef} disabled={busy} type="file" accept=".deb" aria-label={t("catalog.upgrade.label")} />
+                    <label>{t("pkg.signature")} <input ref={signatureRef} disabled={busy} type="file" accept=".sig" /></label>
                     <Button type="primary" disabled={busy} loading={busy} onClick={() => void uploadAndUpgradeDeb()}>
                       {t("catalog.upgrade.button")}
                     </Button>
