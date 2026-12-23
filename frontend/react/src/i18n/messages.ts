@@ -9,6 +9,8 @@ export const messages = {
   "pkg.unavailable": ["软件包状态已变化，请重新读取。", "Package state changed. Refresh installed packages."],
   "pkg.trust": ["需要已连接且支持软件包管理的 Agent 和管理员权限。", "An online Agent with package management and an administrator account are required."],
   "pkg.failed": ["操作失败，请检查依赖、架构和安装日志。", "Operation failed. Check dependencies, architecture and installation logs."],
+  "pkg.refused": ["网关拒绝了此软件包", "The gateway rejected this package"],
+  "pkg.checkRelease": ["请核对所选模块、deb 文件和发行签名是否匹配，并确认网关信任发行公钥且允许安装该模块。", "Check that the module, deb file and release signature match. Confirm that the gateway trusts the release key and permits this module."],
   "pkg.done": ["{name} {version} 已完成{action}", "{action} completed for {name} {version}"],
   "pkg.original": ["核对原任务", "Check original task"],
   "pkg.storage": ["无法核对本页的原请求，请检查浏览器存储和任务记录。", "Cannot verify the original request. Check browser storage and task history."],

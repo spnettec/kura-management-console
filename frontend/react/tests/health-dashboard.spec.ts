@@ -195,6 +195,63 @@ test("archive actions require the matching release signature and pass it with th
   expect(requests[1]).toEqual({
     ...receipt, action: "install", packageName: "kura-core", expectedVersion: "", releaseSignature: "ab".repeat(71),
   });
+  await expect(d).toContainText("已完成安装");
+});
+
+test("reconciling a refused release shows verification checks without mislabeling a center 403", async ({ page }) => {
+  await open(page, [{ ...gateway(1), capabilities: ["system.package.manage.v1", "system.package.signed.v1"] }]);
+  await page.evaluate(() => {
+    sessionStorage.setItem(
+      JSON.stringify(["yofc.package.v1", "test", "session", "device-1", 1]),
+      JSON.stringify({ key: "attempt", name: "kura-core", action: "upgrade", digest: "a".repeat(64) }),
+    );
+  });
+  await page.route("**/api/v1/gateways/device-1/task-intents/attempt", (route) =>
+    route.fulfill({ json: { id: "original" } }),
+  );
+  await page.route("**/api/v1/tasks/original", (route) =>
+    route.fulfill({ json: {
+      id: "original", operation: 54, gatewayId: "device-1", state: "FAILED", error: "FORBIDDEN",
+    } }),
+  );
+  await page.route("**/api/v1/gateways/device-1/tasks", (route) => {
+    expect(route.request().postDataJSON().kuraPackageUpgrade.action).toBe("inventory");
+    return route.fulfill({ status: 403, json: { error: { code: "FORBIDDEN" } } });
+  });
+  await page.getByRole("link", { name: "管理", exact: true }).click();
+  await page.getByRole("link", { name: "软件包管理" }).click();
+  const d = page.getByRole("region", { name: "软件包管理" });
+  await d.getByRole("button", { name: "核对原任务" }).click();
+  await expect(d).toContainText("网关拒绝了此软件包");
+  await expect(d).toContainText("发行签名是否匹配");
+  await expect(d).not.toContainText("当前账号没有此操作权限");
+  await d.getByRole("button", { name: "读取已装模块" }).click();
+  await expect(d).toContainText("当前账号没有此操作权限");
+  await expect(d).not.toContainText("网关拒绝了此软件包");
+});
+
+test("the legacy catalog also distinguishes a rejected signed module from an account denial", async ({ page }) => {
+  const deb = { name: "test.deb", mimeType: "application/octet-stream", buffer: Buffer.from("!<arch>\n") };
+  await page.route("**/api/v1/gateways/device-1/packages/upload", (r) =>
+    r.fulfill({ json: { filename: deb.name, artifactId: crypto.randomUUID(), sizeBytes: deb.buffer.length, sha256: "f".repeat(64) } }),
+  );
+  await page.route("**/api/v1/gateways/device-1/tasks", (r) => {
+    expect(r.request().postDataJSON().kuraPackageUpgrade.releaseSignature).toBe("cd".repeat(71));
+    return r.fulfill({ json: { id: "archive" } });
+  });
+  await page.route("**/api/v1/tasks/archive", (r) =>
+    r.fulfill({ json: { id: "archive", gatewayId: "device-1", operation: 54, state: "FAILED", error: "FORBIDDEN" } }),
+  );
+  await open(page, [{ ...gateway(1), capabilities: ["kura.catalog.read.v1", "system.package.upgrade.v1", "system.package.signed.v1"] }]);
+  await page.getByRole("link", { name: "管理", exact: true }).click();
+  await page.getByRole("link", { name: "配置和目录" }).click();
+  const panel = page.getByRole("region", { name: "网关目录与部署包" });
+  await panel.getByRole("tab", { name: "系统包" }).click();
+  await panel.getByLabel("上传 YOFC Kura .deb 软件包并安装升级").setInputFiles(deb);
+  await panel.getByLabel(/选择发行签名/).setInputFiles({ ...deb, name: "test.deb.sig", buffer: Buffer.alloc(71, 0xcd) });
+  await panel.getByRole("button", { name: "上传并升级 (.deb)" }).click();
+  await expect(panel).toContainText("网关拒绝了此软件包");
+  await expect(panel).toContainText("发行签名是否匹配");
 });
 
 test("module removal pins inventory, needs confirmation, and never repeats an uncertain write", async ({

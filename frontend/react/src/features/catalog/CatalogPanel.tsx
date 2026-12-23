@@ -2,7 +2,7 @@ import { Alert, Button, Input, Popconfirm, Space, Table, Tabs, Tag } from "antd"
 import { useRef, useState } from "react";
 import { ApiError, api, type Gateway, type Session, type Task } from "../../api/client";
 import { errorText, useI18n } from "../../i18n/I18n";
-import { readPackageSignature } from "../gateways/packageSignature";
+import { packageTaskError, readPackageSignature, RejectedRelease } from "../gateways/packageSignature";
 
 async function pollTask(taskId: string, timeoutMs = 45000): Promise<unknown> {
   const deadline = Date.now() + timeoutMs;
@@ -10,6 +10,7 @@ async function pollTask(taskId: string, timeoutMs = 45000): Promise<unknown> {
     const task = await api<Task>(`/tasks/${encodeURIComponent(taskId)}`);
     if (!["QUEUED", "RUNNING"].includes(task.state)) {
       if (task.state !== "SUCCEEDED") {
+        if (task.operation === 54 && task.state === "FAILED") throw packageTaskError(task, "install-deb");
         throw new ApiError(task.error ?? task.state, 0);
       }
       return task.result;
@@ -328,7 +329,21 @@ export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Sessio
     <section aria-label={t("catalog.title")} style={{ marginTop: 16 }}>
       <h3>{t("catalog.title")}</h3>
       <p className="muted">{t("catalog.scope")}</p>
-      {error != null && <Alert type="error" showIcon message={error instanceof Error && error.message === "signature" ? t("pkg.invalidSignature") : errorText(error, t)} style={{ marginBottom: 8 }} />}
+      {error != null && (
+        <Alert
+          type="error"
+          showIcon
+          title={
+            error instanceof RejectedRelease
+              ? t("pkg.refused")
+              : error instanceof Error && error.message === "signature"
+                ? t("pkg.invalidSignature")
+                : errorText(error, t)
+          }
+          description={error instanceof RejectedRelease ? t("pkg.checkRelease") : undefined}
+          style={{ marginBottom: 8 }}
+        />
+      )}
       {notice != null && <Alert type="success" showIcon message={notice} style={{ marginBottom: 8 }} />}
       <Tabs
         size="small"

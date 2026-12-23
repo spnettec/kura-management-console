@@ -10,7 +10,11 @@ import {
 import { errorText, useI18n } from "../../i18n/I18n";
 import { Icon } from "./HealthBoard";
 import { bytes } from "./health";
-import { readPackageSignature } from "./packageSignature";
+import {
+  packageTaskError,
+  readPackageSignature,
+  RejectedRelease,
+} from "./packageSignature";
 import type { components } from "../../api/schema";
 
 const modules = [
@@ -228,7 +232,7 @@ export function Packages({
       if (task.state === "SUCCEEDED")
         setOutcome(checkedOutcome(task, original));
       else if (task.state === "FAILED" || task.state === "EXPIRED")
-        setError(new ApiError(task.error ?? "INTERNAL", 0));
+        setError(packageTaskError(task, original.action));
       else return;
       setItems(undefined);
       setStaged(undefined);
@@ -314,7 +318,7 @@ export function Packages({
           finished = true;
           setItems(undefined);
           setStaged(undefined);
-          throw new ApiError(task.error ?? "INTERNAL", 0);
+          throw packageTaskError(task, operation);
         }
         if (task.state === "SUCCEEDED") {
           if (inventory) {
@@ -363,6 +367,7 @@ export function Packages({
     }
   }
 
+  const packageRefused = error instanceof RejectedRelease;
   return (
     <section className="package-panel" aria-label={t("pkg.title")}>
       {!allowed && <Alert showIcon type="warning" title={t("pkg.trust")} />}
@@ -550,12 +555,16 @@ export function Packages({
                 ? t("pkg.invalid")
                 : error instanceof Error && error.message === "signature"
                   ? t("pkg.invalidSignature")
-                  : errorText(error, t)
+                  : packageRefused
+                    ? t("pkg.refused")
+                    : errorText(error, t)
           }
           description={
-            error instanceof ApiError && error.status === 0
-              ? t("pkg.failed")
-              : undefined
+            packageRefused
+              ? t("pkg.checkRelease")
+              : error instanceof ApiError && error.status === 0
+                ? t("pkg.failed")
+                : undefined
           }
         />
       )}
