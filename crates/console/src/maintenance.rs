@@ -75,20 +75,46 @@ impl Gate {
         let mut options=OpenOptions::new();options.read(true).custom_flags(libc::O_NOFOLLOW|libc::O_CLOEXEC|libc::O_NONBLOCK);
         if !self.native { options.write(true).create(true).mode(0o600); }
         let file=options.open(self.directory.join("writers.lock"))?;
-        let metadata=file.metadata()?;
-        ensure!(metadata.is_file() && metadata.uid()==self.owner && metadata.mode() & if self.native{0o022}else{0o077}==0,
-            "invalid maintenance writer lease");
+        self.check_lease(&file)?;
         Ok(file)
     }
 
-    fn lock(&self,exclusive:bool)->Result<File> {
-        let file=self.open()?;
-        if unsafe{libc::flock(file.as_raw_fd(),(if exclusive{libc::LOCK_EX}else{libc::LOCK_SH})|libc::LOCK_NB)}!=0 {
-            let error=std::io::Error::last_os_error();
-            if error.kind()==std::io::ErrorKind::WouldBlock{return Err(Blocked::Busy.into());}
-            return Err(error.into());
+    fn check_lease(&self, file: &File) -> Result<()> {
+        let held = file.metadata()?;
+        let named = fs::symlink_metadata(self.directory.join("writers.lock"))?;
+        let forbidden = if self.native { 0o022 } else { 0o077 };
+        ensure!(
+            held.is_file() && held.nlink() == 1 && held.uid() == self.owner
+                && held.mode() & forbidden == 0 && named.is_file()
+                && (held.dev(), held.ino()) == (named.dev(), named.ino()),
+            "invalid or replaced maintenance writer lease"
+        );
+        Ok(())
+    }
+
+    fn lock(&self, exclusive: bool) -> Result<File> {
+        use std::time::{Duration, Instant};
+        let file = self.open()?;
+        let mode = if exclusive { libc::LOCK_EX } else { libc::LOCK_SH };
+        // A fork can keep a CLOEXEC descriptor alive until exec. Only the
+        // initial flock may wait. No fence decision or operation is replayed.
+        let deadline = Instant::now() + Duration::from_millis(25);
+        loop {
+            if unsafe { libc::flock(file.as_raw_fd(), mode | libc::LOCK_NB) } == 0 {
+                check_directory(&self.directory, self.owner, self.native)?;
+                self.check_lease(&file)?;
+                return Ok(file);
+            }
+            let error = std::io::Error::last_os_error();
+            if !matches!(error.kind(), std::io::ErrorKind::WouldBlock | std::io::ErrorKind::Interrupted) {
+                return Err(error.into());
+            }
+            let remaining = deadline.saturating_duration_since(Instant::now());
+            if remaining.is_zero() {
+                return Err(Blocked::Busy.into());
+            }
+            std::thread::sleep(remaining.min(Duration::from_millis(1)));
         }
-        Ok(file)
     }
 
     pub(crate) fn status(&self)->Result<Option<Value>> {
@@ -203,6 +229,44 @@ mod tests {
         let dir=tempfile::tempdir().unwrap();fs::set_permissions(dir.path(),fs::Permissions::from_mode(0o700)).unwrap();
         let gate=Gate::for_state(dir.path()).unwrap();(dir,gate)
     }
+    #[test]
+    fn initial_acquisition_tolerates_a_short_lived_duplicate() {
+        let (_dir, gate) = fixture();
+        for exclusive in [true, false] {
+            let held = gate.lock(!exclusive).unwrap();
+            let inherited = held.try_clone().unwrap();
+            drop(held);
+            let child = std::thread::spawn(move || {
+                std::thread::sleep(std::time::Duration::from_millis(3));
+                drop(inherited);
+            });
+            let result = gate.lock(exclusive);
+            child.join().unwrap();
+            drop(result.unwrap());
+        }
+    }
+
+    #[test]
+    fn lease_identity_and_permissions_must_survive_acquisition() {
+        let (_dir, gate) = fixture();
+        let file = gate.open().unwrap();
+        let path = gate.directory.join("writers.lock");
+        let old = gate.directory.join("other");
+        fs::set_permissions(&path, fs::Permissions::from_mode(0o666)).unwrap();
+        assert!(gate.check_lease(&file).is_err());
+        fs::set_permissions(&path, fs::Permissions::from_mode(0o600)).unwrap();
+        fs::hard_link(&path, &old).unwrap();
+        assert!(gate.lock(true).is_err());
+        fs::remove_file(&old).unwrap();
+        fs::rename(&path, &old).unwrap();
+        assert!(gate.check_lease(&file).is_err());
+        std::os::unix::fs::symlink(&old, &path).unwrap();
+        assert!(gate.check_lease(&file).is_err());
+        fs::remove_file(&path).unwrap();
+        let _replacement = gate.open().unwrap();
+        assert!(gate.check_lease(&file).is_err());
+    }
+
     #[tokio::test]
     async fn freeze_excludes_active_writers_persists_and_requires_original_completion(){
         let (dir,gate)=fixture();let id=Uuid::new_v4();
