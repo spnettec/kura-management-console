@@ -8477,8 +8477,17 @@
       "KuraPackageUpgrade": {
         "type": "object",
         "additionalProperties": false,
-        "description": "Admin only. Nonempty actions require system.package.manage.v1 and an active authenticated Agent. Inventory and remove omit the artifact fields.",
+        "description": "Admin only. Nonempty actions require system.package.manage.v1 and an active authenticated Agent. Every deb, including a legacy upload, requires system.package.signed.v1 and releaseSignature. Inventory and remove omit the artifact and signature fields.",
+        "anyOf": [
+          { "required": ["action"], "properties": { "action": { "enum": ["inventory", "remove"] } } },
+          { "required": ["artifactId", "filename", "sizeBytes", "sha256", "releaseSignature"] }
+        ],
         "properties": {
+          "releaseSignature": {
+            "type": "string",
+            "description": "Lowercase hex of the detached SHA-256 release signature over the exact deb bytes. The local gateway verifies it before inspecting or installing the package.",
+            "pattern": "^(?:[0-9a-f]{2}){8,512}$"
+          },
           "action": {
             "type": "string",
             "enum": [

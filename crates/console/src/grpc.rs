@@ -304,7 +304,7 @@ impl Control for ControlService {
             .ok_or(Status::unauthenticated("UNAUTHENTICATED"))?;
         let fingerprint = auth::hash(leaf.as_ref());
         let row = db::query(
-            "SELECT id,tenant_id FROM mgmt_gateways WHERE certificate_sha256=$1 AND enabled",
+            "SELECT id,tenant_id,capabilities,connection_epoch FROM mgmt_gateways WHERE certificate_sha256=$1 AND enabled",
         )
         .bind(&fingerprint)
         .fetch_optional(&self.pool)
@@ -331,7 +331,7 @@ impl Control for ControlService {
         let mut tx = self.pool.begin().await.map_err(internal)?;
         cipher.lock_storage(&mut tx).await.map_err(internal)?;
         let task_row = db::query(
-            "SELECT id,tenant_id,gateway_id,operation,input FROM mgmt_tasks \
+            "SELECT id,tenant_id,gateway_id,operation,input,dispatch_epoch FROM mgmt_tasks \
              WHERE id=$1 AND gateway_id=$2 AND tenant_id=$3 AND operation IN (50,54) AND state='RUNNING' AND expires_at>now()",
         )
         .bind(command_id)
@@ -347,6 +347,17 @@ impl Control for ControlService {
         drop(cipher);
 
         let expected_artifact = if task_op == 54 {
+            let caps: Vec<String> = serde_json::from_value(row.get::<Value, _>("capabilities"))
+                .unwrap_or_default();
+            let upgrade: yofc_management_protocol::v1::KuraPackageUpgrade =
+                serde_json::from_value(payload["kuraPackageUpgrade"].clone())
+                    .map_err(|_| Status::permission_denied("FORBIDDEN"))?;
+            let epoch = row.get::<Option<Uuid>, _>("connection_epoch");
+            if epoch.is_none() || task_row.get::<Option<Uuid>, _>("dispatch_epoch") != epoch
+                || !upgrade.valid() || !upgrade.requires_signature() || !upgrade.supported_by(&caps)
+            {
+                return Err(Status::permission_denied("FORBIDDEN"));
+            }
             payload["kuraPackageUpgrade"]["artifactId"].as_str()
         } else {
             payload["kuraDeploymentInstallUpload"]["artifactId"].as_str()

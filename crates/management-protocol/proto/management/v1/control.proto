@@ -213,6 +213,9 @@ message KuraPackageUpgrade {
   string action = 5;
   string package_name = 6;
   string expected_version = 7;
+  // For every deb, including the original empty action. Detached SHA-256
+  // release signature over the exact archive, encoded as lowercase hex.
+  string release_signature = 8;
 }
 // Bounded administrative Kura write action (R389 batch 2: factory, bundle, tamper, keystore).
 message KuraAdminAction {

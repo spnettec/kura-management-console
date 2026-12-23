@@ -4467,8 +4467,10 @@ export interface components {
             /** @description Version 2 proposed generation, exactly previous + 1. Only APPLIED proves it was committed. Null for old version 1 receipts or exhausted generation rejections. */
             bindingGeneration?: number | null;
         };
-        /** @description Admin only. Nonempty actions require system.package.manage.v1 and an active authenticated Agent. Inventory and remove omit the artifact fields. */
+        /** @description Admin only. Nonempty actions require system.package.manage.v1 and an active authenticated Agent. Every deb, including a legacy upload, requires system.package.signed.v1 and releaseSignature. Inventory and remove omit the artifact and signature fields. */
         KuraPackageUpgrade: {
+            /** @description Lowercase hex of the detached SHA-256 release signature over the exact deb bytes. The local gateway verifies it before inspecting or installing the package. */
+            releaseSignature?: string;
             /** @enum {string} */
             action?: "inventory" | "install" | "upgrade" | "reinstall" | "remove";
             packageName?: string;
@@ -4478,7 +4480,10 @@ export interface components {
             filename?: string;
             sizeBytes?: number;
             sha256?: string;
-        };
+        } | {
+            /** @enum {unknown} */
+            action: "inventory" | "remove";
+        } | unknown;
         GatewayPackageArtifact: {
             /** Format: uuid */
             artifactId: string;

@@ -22,6 +22,7 @@ pub const KURA_DEPLOYMENT_WRITE_CAPABILITY: &str = "kura.deployment.write.v1";
 pub const KURA_ADMIN_WRITE_CAPABILITY: &str = "kura.admin.write.v1";
 pub const SYSTEM_PACKAGE_UPGRADE_CAPABILITY: &str = "system.package.upgrade.v1";
 pub const PACKAGE_MANAGEMENT: &str = "system.package.manage.v1";
+pub const SIGNED_KURA_PACKAGE: &str = "system.package.signed.v1";
 pub const ADMIN_ACTION_METHODS: &[&str] = &[
     "kura.factory.create",
     "kura.factory.delete",
@@ -217,10 +218,28 @@ impl v1::KuraDeploymentUninstall {
     }
 }
 
+/// Wire encoding only. The gateway's privileged helper verifies the signature.
+pub fn valid_release_signature(value: &str) -> bool {
+    (16..=1024).contains(&value.len())
+        && value.len().is_multiple_of(2)
+        && value.bytes().all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+}
+
 impl v1::KuraPackageUpgrade {
+    pub fn requires_signature(&self) -> bool {
+        !matches!(self.action.as_str(), "inventory" | "remove")
+    }
+
+    pub fn supported_by(&self, capabilities: &[String]) -> bool {
+        let has = |c: &str| capabilities.iter().any(|entry| entry == c);
+        has(SYSTEM_PACKAGE_UPGRADE_CAPABILITY)
+            && (self.action.is_empty() || has(PACKAGE_MANAGEMENT))
+            && (!self.requires_signature() || has(SIGNED_KURA_PACKAGE))
+    }
+
     pub fn valid(&self) -> bool {
         let no_file = self.artifact_id.is_empty() && self.filename.is_empty()
-            && self.sha256.is_empty() && self.size_bytes == 0;
+            && self.sha256.is_empty() && self.size_bytes == 0 && self.release_signature.is_empty();
         let target = matches!(self.package_name.as_str(),
             "kura-core" | "kura-networking" | "kura-management-ui" | "kura-deployment"
             | "kura-wires" | "kura-artemis" | "kura-camel" | "kura-cloud" | "kura-container"
@@ -246,6 +265,7 @@ impl v1::KuraPackageUpgrade {
             && self.size_bytes > 0
             && self.size_bytes <= MAX_SOFTWARE_PACKAGE_BYTES
             && valid_sha256_hex(&self.sha256)
+            && valid_release_signature(&self.release_signature)
     }
 }
 
@@ -1172,7 +1192,7 @@ mod boot_contract_tests {
 
 #[cfg(test)]
 mod package_tests {
-    use super::v1::KuraPackageUpgrade;
+    use super::{v1::KuraPackageUpgrade, SYSTEM_PACKAGE_UPGRADE_CAPABILITY, PACKAGE_MANAGEMENT, SIGNED_KURA_PACKAGE};
     use serde_json::json;
     #[test]
     fn legacy_upload_and_inventory_are_distinct_from_removal() {
@@ -1180,11 +1200,20 @@ mod package_tests {
             "artifactId": uuid::Uuid::new_v4().to_string(), "filename":"core.deb",
             "sizeBytes": 2048, "sha256":"a".repeat(64)
         })).unwrap();
-        assert!(old.valid());
+        assert!(!old.valid());
+        let mut caps = vec![SYSTEM_PACKAGE_UPGRADE_CAPABILITY.to_owned(), PACKAGE_MANAGEMENT.to_owned()];
+        old.release_signature = "ab".repeat(71);
+        assert!(old.valid() && !old.supported_by(&caps));
+        caps.push(SIGNED_KURA_PACKAGE.to_owned());
+        assert!(old.supported_by(&caps));
         old.action="remove".into();
         assert!(!old.valid());
         let mut cmd: KuraPackageUpgrade = serde_json::from_value(json!({"action":"inventory"})).unwrap();
         assert!(cmd.valid());
+        assert!(cmd.supported_by(&caps[..2]));
+        cmd.release_signature = "ab".repeat(71);
+        assert!(!cmd.valid());
+        cmd.release_signature.clear();
         cmd.action="remove".into();
         cmd.package_name="kura-core".into();
         assert!(!cmd.valid());
@@ -1194,5 +1223,22 @@ mod package_tests {
         assert!(!cmd.valid());
         cmd.package_name="kura-wires; other".into();
         assert!(!cmd.valid());
+    }
+
+    #[test]
+    fn every_file_action_requires_a_bounded_canonical_signature() {
+        for action in ["install", "upgrade", "reinstall"] {
+            let mut cmd: KuraPackageUpgrade = serde_json::from_value(json!({
+                "artifactId": uuid::Uuid::new_v4().to_string(), "filename":"core.deb",
+                "sizeBytes": 2048, "sha256":"a".repeat(64), "action":action,
+                "packageName":"kura-core", "expectedVersion": if action == "install" { "" } else { "1" }
+            })).unwrap();
+            for bad in [String::new(), "01".repeat(513), "f".repeat(143), "AB".repeat(70), "zz".repeat(70)] {
+                cmd.release_signature = bad;
+                assert!(!cmd.valid());
+            }
+            cmd.release_signature = "ab".repeat(72);
+            assert!(cmd.valid());
+        }
     }
 }

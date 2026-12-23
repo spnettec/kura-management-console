@@ -1806,6 +1806,7 @@ async fn upload_software_package(
         || row.get::<Option<Uuid>,_>("connection_epoch").is_none()
         || row.get::<Option<DateTime<Utc>>,_>("last_seen").is_none_or(|at| Utc::now() - at >= chrono::Duration::seconds(15))
         || !caps.iter().any(|v| v == yofc_management_protocol::SYSTEM_PACKAGE_UPGRADE_CAPABILITY)
+        || !caps.iter().any(|v| v == yofc_management_protocol::SIGNED_KURA_PACKAGE)
     {
         return Err(ApiError::new(StatusCode::CONFLICT, "CONFLICT"));
     }
@@ -2198,7 +2199,8 @@ async fn create_task(
                 let seen: Option<DateTime<Utc>> = gw_row.get("last_seen");
                 let fresh = seen.is_some_and(|at| now_utc - at < chrono::Duration::seconds(15));
                 let has = |c: &str| caps.iter().any(|x| x == c);
-                let ok = fresh && has(capability) && (operation != 29 || has("recovery.ordinary.v1"));
+                let ok = fresh && has(capability) && (operation != 29 || has("recovery.ordinary.v1"))
+                    && input.kura_package_upgrade.as_ref().is_none_or(|pkg| pkg.supported_by(&caps));
                 let sys_ok = fresh
                     && gw_row.get::<bool, _>("online_reported")
                     && gw_row.get::<Option<Uuid>, _>("connection_epoch").is_some()
