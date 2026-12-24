@@ -747,6 +747,21 @@ async fn submission(
     .await
 }
 #[tokio::test]
+async fn setup_session_cookie_accepts_split_fields_and_still_requires_csrf() {
+    let (_dir, setup) = fixture().await;
+    let mut h = authenticated(&setup).await;
+    let setup_cookie = h.remove(header::COOKIE).unwrap();
+    h.append(header::COOKIE, "kura_session=unrelated".parse().unwrap());
+    h.append(header::COOKIE, setup_cookie);
+    assert!(setup.session(&h, true).is_ok());
+    h.remove("x-setup-csrf");
+    assert!(setup.session(&h, true).is_err());
+    assert!(setup.session(&h, false).is_ok());
+    h.append(header::COOKIE, "yofc_setup=duplicate".parse().unwrap());
+    assert!(setup.session(&h, false).is_err());
+}
+
+#[tokio::test]
 async fn initial_setup_http2_authority_authenticates_without_a_host_header() {
     let (_dir, setup) = fixture().await;
     let mut h = headers();

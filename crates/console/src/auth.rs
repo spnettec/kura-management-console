@@ -56,14 +56,25 @@ impl Principal {
         ["operator", "admin"].contains(&self.role.as_str())
     }
 }
-pub fn cookie(headers: &HeaderMap) -> Option<String> {
-    headers
-        .get("cookie")?
-        .to_str()
-        .ok()?
-        .split(';')
-        .find_map(|p| p.trim().strip_prefix("kura_session=").map(str::to_owned))
+// RFC 9113 §8.2.3 allows an HTTP/2 client to split a Cookie field.
+// Match exact names across all fields and never choose between two session tokens.
+pub(crate) fn cookie_value<'a>(headers: &'a HeaderMap, prefix: &[u8]) -> Option<&'a str> {
+    let mut matches = headers
+        .get_all(axum::http::header::COOKIE)
+        .iter()
+        .flat_map(|field| field.as_bytes().split(|&b| b == b';'))
+        .filter_map(|pair| pair.trim_ascii().strip_prefix(prefix));
+    let token = matches.next()?;
+    if matches.next().is_some() {
+        return None;
+    }
+    std::str::from_utf8(token).ok()
 }
+
+pub fn cookie(headers: &HeaderMap) -> Option<&str> {
+    cookie_value(headers, b"kura_session=")
+}
+
 pub async fn principal(pool: &DbPool, headers: &HeaderMap) -> Result<Principal, ApiError> {
     let token = cookie(headers).ok_or(ApiError::unauthorized())?;
     if token.len() != 64 {
@@ -164,6 +175,44 @@ pub async fn ensure_bootstrap_admin(pool: &DbPool) -> anyhow::Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn session_cookie_accepts_joined_and_split_fields() {
+        let mut headers = HeaderMap::new();
+        for value in [
+            "kura_session_backup=ignored; locale=zh",
+            "other=abc==; kura_session=expected",
+            "theme=dark",
+        ] {
+            headers.append("cookie", value.parse().unwrap());
+        }
+        assert_eq!(cookie(&headers), Some("expected"));
+        headers.insert(
+            "cookie",
+            "theme=dark; kura_session=expected; locale=zh"
+                .parse()
+                .unwrap(),
+        );
+        assert_eq!(cookie(&headers), Some("expected"));
+        headers.insert(
+            "cookie",
+            "theme=dark; yofc_setup=unrelated".parse().unwrap(),
+        );
+        assert!(cookie(&headers).is_none());
+    }
+
+    #[test]
+    fn session_cookie_rejects_ambiguous_tokens() {
+        let mut headers = HeaderMap::new();
+        headers.append("cookie", "kura_session=first".parse().unwrap());
+        headers.append("cookie", "other=1; kura_session=second".parse().unwrap());
+        assert!(cookie(&headers).is_none());
+        headers.insert(
+            "cookie",
+            "kura_session=first; kura_session=second".parse().unwrap(),
+        );
+        assert!(cookie(&headers).is_none());
+    }
+
     #[test]
     fn bootstrap_seed_uses_unchecked_hash() {
         // "admin" is far below the normal strength floor by design and must

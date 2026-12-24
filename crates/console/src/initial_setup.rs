@@ -234,13 +234,7 @@ impl Setup {
         Ok(())
     }
     fn session(&self, headers: &HeaderMap, write: bool) -> Result<Session, ApiError> {
-        let token = headers
-            .get(header::COOKIE)
-            .and_then(|v| v.to_str().ok())
-            .and_then(|s| {
-                s.split(';')
-                    .find_map(|v| v.trim().strip_prefix("yofc_setup="))
-            })
+        let token = auth::cookie_value(headers, b"yofc_setup=")
             .ok_or(error(StatusCode::UNAUTHORIZED, "UNAUTHENTICATED"))?;
         if token.len() != 64 {
             return Err(error(StatusCode::UNAUTHORIZED, "UNAUTHENTICATED"));
