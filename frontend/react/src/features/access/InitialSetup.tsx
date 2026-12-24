@@ -37,7 +37,7 @@ export function InitialSetup() {
     setPem(v => ({ ...v, cert: selection?.certificatePem ?? "", key: "" }));
     revision.current++; setConfirmed(false); setFingerprints(undefined);
   }, []);
-  const refresh = useCallback(async () => {
+  const refresh = useCallback(async (afterLogin = false) => {
     try {
       const value = await setupApi<Status>("/status"); setStatus(value);
         if (!value.configured && !defaultApplied.current) {
@@ -52,12 +52,18 @@ export function InitialSetup() {
         }
       if (value.configured && !value.maintenance) {
         try { setUser(await api<Session>("/session")); }
-        catch (e) { if (e instanceof ApiError && e.status === 401) setUser(null); else throw e; }
+        catch (e) {
+          if (!afterLogin && e instanceof ApiError && e.status === 401) setUser(null);
+          else throw e;
+        }
       }
       const raw = localStorage.getItem(savedKey), record: Saved | null = raw ? JSON.parse(raw) : null;
       if (record && (!/^[0-9a-f-]{36}$/i.test(record.operationId) || typeof record.origin !== "string")) throw new Error("Invalid saved setup");
       setSaved(record && record.installationId === value.installationId ? record : null);
-    } catch (e) { setError(e); }
+    } catch (e) {
+      if (afterLogin) throw e;
+      setError(e);
+    }
   }, []);
   useEffect(() => { void refresh(); }, [refresh]);
   const observe = useCallback(async (id: string, configured: boolean) => {
@@ -117,7 +123,7 @@ export function InitialSetup() {
     if (operation?.state !== "REJECTED") return;
     try { localStorage.removeItem(savedKey); setSaved(null); setOperation(undefined); setConfirmed(false); void refresh(); } catch (e) { setError(e); }
   }
-  if (status?.configured && !status.maintenance && user === null) return <Login onLogin={refresh} />;
+  if (status?.configured && !status.maintenance && user === null) return <Login onLogin={() => refresh(true)} />;
   const field = (key: keyof typeof draft, label: string, secret = false) => <label>{label}
     {secret ? <Input.Password aria-label={label} value={draft[key]} maxLength={256} disabled={busy || !!originalId} autoComplete="new-password" onChange={e => changed(key, e.target.value)} />
       : <Input aria-label={label} value={draft[key]} maxLength={256} disabled={busy || !!originalId} onChange={e => changed(key, e.target.value)} />}</label>;

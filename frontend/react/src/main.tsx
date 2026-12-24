@@ -82,7 +82,7 @@ function App() {
   const commands = location.pathname === "/commands";
   const keys = location.pathname === "/keys";
   const settings = keys || location.pathname === "/settings";
-  const loadSession = useCallback(async () => {
+  const loadSession = useCallback(async (afterLogin = false) => {
     clearSessionData();
     const generation = sessionGeneration.current;
     try {
@@ -90,6 +90,7 @@ function App() {
       if (generation === sessionGeneration.current) setUser(session);
     } catch (e) {
       if (generation !== sessionGeneration.current) return;
+      if (afterLogin) throw e;
       if (e instanceof ApiError && e.status === 401) {
         setUser(null);
       } else {
@@ -247,7 +248,7 @@ function App() {
         <Spin size="large" aria-label={t("app.loading")} />
       </div>
     );
-  if (!user) return <Login onLogin={loadSession} />;
+  if (!user) return <Login onLogin={() => loadSession(true)} />;
   if (user.mustChangePassword)
     return <ChangePassword user={user} onDone={loadSession} />;
   const title = keys ? t("join.title") : settings

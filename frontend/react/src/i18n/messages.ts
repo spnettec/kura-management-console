@@ -391,6 +391,10 @@ export const messages = {
   "login.password": ["密码", "Password"],
   "login.usernameRequired": ["请输入账号", "Enter your username"],
   "login.passwordRequired": ["请输入密码", "Enter your password"],
+  "login.sessionUnavailable": [
+    "账号验证成功，但登录会话未生效。请确认浏览器允许本站使用 Cookie，然后重试。",
+    "Your credentials were accepted, but the session could not be established. Allow cookies for this site and try again.",
+  ],
   "login.invalidCredentials": [
     "账号或密码错误",
     "Incorrect username or password.",

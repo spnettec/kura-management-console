@@ -11,16 +11,21 @@ export function Login({ onLogin }: { onLogin: () => Promise<void> }) {
   const { t } = useI18n();
   const [form] = Form.useForm();
   useLocalizedForm(form);
-  const [error, setError] = useState<unknown>(null);
+  const [error, setError] = useState<{
+    cause: unknown;
+    accepted: boolean;
+  } | null>(null);
   const [busy, setBusy] = useState(false);
   async function submit(values: { username: string; password: string }) {
     setBusy(true);
     setError(null);
+    let accepted = false;
     try {
       await api("/auth/login", "POST", values);
+      accepted = true;
       await onLogin();
     } catch (e) {
-      setError(e);
+      setError({ cause: e, accepted });
     } finally {
       setBusy(false);
     }
@@ -57,9 +62,9 @@ export function Login({ onLogin }: { onLogin: () => Promise<void> }) {
           {error != null && (
             <Alert
               title={
-                error instanceof ApiError && error.code === "UNAUTHENTICATED"
-                  ? t("login.invalidCredentials")
-                  : errorText(error, t)
+                error.cause instanceof ApiError && error.cause.status === 401
+                  ? t(error.accepted ? "login.sessionUnavailable" : "login.invalidCredentials")
+                  : errorText(error.cause, t)
               }
               type="error"
               showIcon
