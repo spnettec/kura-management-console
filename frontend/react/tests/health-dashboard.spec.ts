@@ -770,3 +770,129 @@ test("viewers see the full version but cannot initiate Agent upgrades", async ({
   await expect(page.locator(".gateway-heading .agent-version")).toContainText(signedGateway.agentUpdate.availableVersion);
   await expect(page.locator(".agent-version button")).toHaveCount(0);
 });
+
+test("per-gateway catalog shares the instance editor and checks task ownership before rendering", async ({page}) => {
+  const tasks = new Map<string, object>();
+  const posts: {gatewayId:string; body:any}[] = [];
+  const gateways = [1,2].map(n => ({ ...gateway(n), kuraAvailable:true,
+    capabilities:["kura.catalog.read.v1","kura.admin.write.v1","kura.configuration.list","kura.configuration.get","kura.configuration.update"] }));
+  await page.route("**/api/v1/tasks/*", r => r.fulfill({json:tasks.get(r.request().url().split("/").pop()!)}));
+  let running = true;
+  await page.route("**/api/v1/gateways/*/tasks", async r => {
+    const id = crypto.randomUUID(), body = r.request().postDataJSON(), gatewayId = r.request().url().split("/").at(-2)!;
+    posts.push({gatewayId,body});
+    const method = body.kuraCatalogRead?.method ?? body.kuraAdminAction?.method;
+    let result:unknown;
+    if (method === "kura.configuration.factoryPids") result = [
+      {pid:"line.a",factoryPid:"lab.mqtt"},{pid:"line.b",factoryPid:"lab.opcua"}];
+    else if (body.operation === "kura.configuration.get") result = {
+      pid:body.kuraConfiguration.pid,locale:"zh",revision:"c".repeat(64),writable:true,updateEnabled:true,
+      properties:[{id:"enabled",name:"自动启动",value:true,type:"BOOLEAN",redacted:false,present:true,editable:true}]};
+    else if (method === "kura.system.frameworkProperties") result = {deviceName:"Line A",modelName:"GW-200",javaVersion:"21"};
+    else if (method === "kura.inventory.bundles") result = {bundles:[
+      {id:1,name:"org.eclipse.osgi",version:"3.25.0",state:"ACTIVE",signed:true},
+      {id:4,name:"lab.mqtt",version:"1.0",state:running?"ACTIVE":"RESOLVED",signed:false}]};
+    else if (method === "kura.bundle.stop") {
+      running=false;
+      result={name:"lab.mqtt",version:"1.0",action:"STOPPED"};
+    } else throw Error("unexpected task "+body.operation);
+    tasks.set(id,{id,gatewayId:gatewayId==="device-2"?"device-1":gatewayId,state:"SUCCEEDED",
+      operation:body.kuraConfiguration ? 11 : body.kuraAdminAction ? 53 : 49,result});
+    await r.fulfill({status:202,json:{id}});
+  });
+  await open(page,gateways);
+  const tab = (name:string) => page.getByRole("tab",{name,exact:true}).click();
+  const button = (name:string|RegExp) => page.getByRole("button",{name,exact:true});
+  const enter = async (n:number) => {
+    await page.locator(".gateway-link").filter({hasText:"Gateway "+n}).click();
+    await page.locator(".gateway-nav").getByText("配置和目录").click();
+    await page.locator(".tool-nav").getByText("组件与工厂").click();
+  };
+  await enter(1);
+  await button("查看组件实例").click();
+  await page.locator('[data-service="line.a"]').click();
+  await expect(button("修改 自动启动")).toBeVisible();
+  await expect(button("读取配置详情")).toBeEnabled();
+  if (process.env.KURA_LAYOUT_EVIDENCE) await page.screenshot({path:process.env.KURA_LAYOUT_EVIDENCE+"/center-services.png",animations:"disabled"});
+  await button("修改 自动启动").click();
+  await page.getByRole("radio",{name:"否",exact:true}).check();
+  await expect(button("确认并提交")).toBeDisabled();
+  await page.getByRole("dialog").getByRole("button",{name:/取\s*消/}).click();
+  await page.locator(".tool-nav").getByText("网关目录与部署包").click();
+  await tab("运行模块");
+  await page.getByRole("tabpanel").getByRole("button",{name:/刷\s*新/}).click();
+  await expect(button(/^停\s*止$/)).toHaveCount(1);
+  await button(/^停\s*止$/).click();
+  await page.locator(".ant-popconfirm .ant-btn-primary").click();
+  await expect(button(/^启\s*动$/)).toBeVisible();
+  expect(posts.filter(p => p.body.kuraAdminAction).map(p => p.body.kuraAdminAction)).toEqual([
+    {method:"kura.bundle.stop",target:"lab.mqtt",version:"1.0"}]);
+  await tab("系统属性");
+  await button("框架属性").click();
+  await expect(page.locator(".gw-facts")).toContainText("GW-200");
+  // Losing only the bridge must also close an in-progress editor even if the Agent remains online.
+  await page.locator(".tool-nav").getByText("组件与工厂").click();
+  await button("修改 自动启动").click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  const before = posts.length;
+  gateways[0] = {...gateways[0], kuraAvailable:false};
+  await page.evaluate(() => (window as unknown as {healthStream: EventTarget}).healthStream.dispatchEvent(new Event("gateway")));
+  await expect(button("查看组件实例")).toBeDisabled();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  expect(posts.length).toBe(before);
+  await page.locator(".back-link").click();
+  await enter(2);
+  await expect(page.locator("[data-service]")).toHaveCount(0);
+  await button("查看组件实例").click();
+  await expect(page.locator(".ant-alert-error")).toBeVisible();
+  await expect(page.locator("[data-service]")).toHaveCount(0);
+  expect(posts.at(-1)?.gatewayId).toBe("device-2");
+});
+
+for (const role of ["admin","operator"]) test("service lifecycle uses the selected instance, role " + role, async ({page}) => {
+  const tasks = new Map<string, object>();
+  const admin = role === "admin";
+  const writes:object[] = [];
+  await page.route("**/api/v1/tasks/*",r => r.fulfill({json:tasks.get(r.request().url().split("/").pop()!)}));
+  await page.route("**/api/v1/gateways/device-1/tasks",async r => {
+    const id=crypto.randomUUID();
+    const {kuraCatalogRead:read,kuraAdminAction:write}=r.request().postDataJSON();
+    let result:unknown;
+    if (read?.method==="kura.factory.list") result=["lab.mqtt","lab.opcua"];
+    else if (read?.method==="kura.factory.definition") result={pid:read.target,locale:read.locale,
+      properties:[{id:"topic",type:"STRING",value:"lab/devices",present:true,redacted:false}]};
+    else if (read?.method==="kura.configuration.factoryPids") result=writes.length===1?[{pid:"line.a",factoryPid:"lab.mqtt"}]:[];
+    else if (write) {
+      writes.push(write);
+      result=write.method==="kura.factory.create"?{created:true,pid:write.target,factoryPid:write.pid}:{deleted:true,pid:write.pid};
+    } else throw Error("unexpected command");
+    tasks.set(id,{id,gatewayId:"device-1",operation:write?53:49,state:"SUCCEEDED",result});
+    await r.fulfill({status:202,json:{id}});
+  });
+  await open(page,[{...gateway(1),kuraAvailable:true,capabilities:["kura.catalog.read.v1","kura.admin.write.v1"]}],role);
+  await page.locator(".gateway-link").click();
+  await page.locator(".gateway-nav").getByText("配置和目录").click();
+  await page.locator(".tool-nav").getByText("组件与工厂").click();
+  const button=(name:string)=>page.getByRole("button",{name,exact:true});
+  await button("工厂列表").click();
+  await page.locator('[data-service="lab.mqtt"]').click();
+  await button("读取工厂定义").click();
+  await expect(page.locator(".gw-definition")).toContainText("lab/devices");
+  if (!admin) {
+    await expect(button("新建工厂实例")).toHaveCount(0);
+    expect(writes).toEqual([]);
+    return;
+  }
+  await button("生成 PID").click();
+  await expect(page.getByLabel("新实例 PID")).toHaveValue(/^service-/);
+  await page.getByLabel("新实例 PID").fill("line.a");
+  await button("新建工厂实例").click();
+  expect(writes).toEqual([]);
+  await page.locator(".ant-popconfirm .ant-btn-primary").click();
+  await expect(page.locator('[data-service="line.a"]')).toHaveAttribute("aria-pressed","true");
+  await button("删除工厂实例").click();
+  await page.locator(".ant-popconfirm .ant-btn-primary").click();
+  await expect(page.locator(".gw-directory")).toContainText("没有匹配的记录");
+  expect(writes).toEqual([{method:"kura.factory.create",pid:"lab.mqtt",target:"line.a",takeSnapshot:true},
+    {method:"kura.factory.delete",pid:"line.a",takeSnapshot:true}]);
+});

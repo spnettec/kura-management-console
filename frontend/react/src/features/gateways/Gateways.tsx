@@ -124,7 +124,13 @@ function GatewayPage({
     config.push({
       id: "catalog",
       title: t("catalog.title"),
-      content: <CatalogPanel {...panel} />,
+      content: <CatalogPanel {...panel} stale={stale} />,
+    });
+  if (has("kura.catalog.read.v1") && (admin || user.role === "operator"))
+    config.push({
+      id: "services",
+      title: t("catalog.tab.factories"),
+      content: <CatalogPanel {...panel} stale={stale} services />,
     });
   if (has("kura.snapshot.write") || has("kura.snapshot.list"))
     config.push({

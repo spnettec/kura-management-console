@@ -1,13 +1,22 @@
 import { Alert, Button, Input, Popconfirm, Space, Table, Tabs, Tag } from "antd";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ApiError, api, type Gateway, type Session, type Task } from "../../api/client";
 import { errorText, useI18n } from "../../i18n/I18n";
 import { packageTaskError, readPackageSignature, RejectedRelease } from "../gateways/packageSignature";
 
-async function pollTask(taskId: string, timeoutMs = 45000): Promise<unknown> {
+import { InventoryList, inventoryRows, bundleAction, type Item } from "../device/InventoryList";
+import { DeviceFacts } from "../device/DeviceFacts";
+import { ServiceBrowser } from "./ServiceBrowser";
+import { centerReader } from "../configuration/centerReader";
+
+const mismatch = () => new ApiError("PROTOCOL_MISMATCH", 0);
+async function pollTask(taskId: string, gatewayId: string, operation: number, signal: AbortSignal, timeoutMs = 45000): Promise<unknown> {
+  if (typeof taskId !== "string" || !taskId) throw mismatch();
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
-    const task = await api<Task>(`/tasks/${encodeURIComponent(taskId)}`);
+    const task = await api<Task>(`/tasks/${encodeURIComponent(taskId)}`, "GET", undefined, undefined, signal);
+    signal.throwIfAborted();
+    if (task.id !== taskId || task.gatewayId !== gatewayId || task.operation !== operation) throw mismatch();
     if (!["QUEUED", "RUNNING"].includes(task.state)) {
       if (task.state !== "SUCCEEDED") {
         if (task.operation === 54 && task.state === "FAILED") throw packageTaskError(task, "install-deb");
@@ -20,42 +29,49 @@ async function pollTask(taskId: string, timeoutMs = 45000): Promise<unknown> {
   throw new ApiError("TASK_PENDING", 0);
 }
 
-export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Session }) {
+export function CatalogPanel({ gateway, user, stale, services = false }: { gateway: Gateway; user: Session; stale: boolean; services?: boolean }) {
   const { t, locale } = useI18n();
-  const kuraLocale = locale === "zh-CN" ? "zh" : "en";
-  const canRead = gateway.online && gateway.capabilities.includes("kura.catalog.read.v1");
+  const zh = locale === "zh-CN";
+  const lifetime = useRef(new AbortController());
+  useEffect(() => {
+    const owner = new AbortController();
+    lifetime.current = owner;
+    return () => owner.abort();
+  }, []);
+  const ready = !stale && gateway.online && gateway.enabled !== false;
+  const invalid = () => setError(mismatch());
+  const canRead = ready && gateway.kuraAvailable && ["admin","operator"].includes(user.role) && gateway.capabilities.includes("kura.catalog.read.v1");
   const canDeploy =
     user.role === "admin" &&
-    gateway.online &&
+    ready && gateway.kuraAvailable &&
     gateway.capabilities.includes("kura.deployment.write.v1");
   const canAdmin =
     user.role === "admin" &&
-    gateway.online &&
+    ready && gateway.kuraAvailable &&
     gateway.capabilities.includes("kura.admin.write.v1");
   const canUpgrade =
     user.role === "admin" &&
-    gateway.online &&
+    ready &&
     gateway.capabilities.includes("system.package.upgrade.v1") &&
     !gateway.capabilities.includes("system.package.manage.v1");
 
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<unknown>();
+  const [uncertain, setUncertain] = useState("");
   const [notice, setNotice] = useState<string>();
 
-  const [dpList, setDpList] = useState<Array<Record<string, unknown>>>([]);
-  const [bundleList, setBundleList] = useState<Array<Record<string, unknown>>>([]);
-  const [sysPkgList, setSysPkgList] = useState<Array<Record<string, unknown>>>([]);
+  const [dpList, setDpList] = useState<Item[]>();
+  const [bundleList, setBundleList] = useState<Item[]>();
+  const [sysPkgList, setSysPkgList] = useState<Item[]>();
   const [summaryData, setSummaryData] = useState<unknown>();
   const [propRows, setPropRows] = useState<Array<{ key: string; value: string }>>([]);
-  const [factoryData, setFactoryData] = useState<unknown>();
+  const [framework, setFramework] = useState<Record<string, unknown>>();
   const [snapshotData, setSnapshotData] = useState<unknown>();
   const [tamperList, setTamperList] = useState<Array<Record<string, unknown>>>([]);
   const [keystoreList, setKeystoreList] = useState<Array<Record<string, unknown>>>([]);
   const [keystoreEntries, setKeystoreEntries] = useState<Array<Record<string, unknown>>>([]);
 
   const [installUrl, setInstallUrl] = useState("");
-  const [targetPid, setTargetPid] = useState("");
-  const [newInstancePid, setNewInstancePid] = useState("");
   const [snapshotId, setSnapshotId] = useState("");
   const fileRef = useRef<HTMLInputElement | null>(null);
   const debFileRef = useRef<HTMLInputElement | null>(null);
@@ -65,6 +81,7 @@ export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Sessio
     method: string,
     extra: { target?: string; locale?: string; snapshotId?: string } = {},
   ): Promise<unknown> {
+    if (!canRead || busy || lifetime.current.signal.aborted) return;
     setBusy(true);
     setError(undefined);
     setNotice(undefined);
@@ -79,7 +96,7 @@ export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Sessio
         },
         user.csrf,
       );
-      return await pollTask(accepted.id);
+      return await pollTask(accepted.id, gateway.id, 49, lifetime.current.signal);
     } catch (e) {
       setError(e);
       return undefined;
@@ -89,7 +106,8 @@ export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Sessio
   }
 
   async function runAdmin(action: Record<string, unknown>, detail: string): Promise<unknown> {
-    if (!canAdmin || busy) return undefined;
+    if (!canAdmin || busy || uncertain || lifetime.current.signal.aborted) return undefined;
+    let taskId = "";
     setBusy(true);
     setError(undefined);
     setNotice(undefined);
@@ -104,10 +122,19 @@ export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Sessio
         },
         user.csrf,
       );
-      const outcome = await pollTask(accepted.id);
+      taskId = accepted.id;
+      const outcome = await pollTask(accepted.id, gateway.id, 53, lifetime.current.signal);
+      const result = outcome as Record<string,unknown> | null;
+      if (action.method === "kura.factory.create" && (result?.created !== true || result.pid !== action.target || result.factoryPid !== action.pid)
+        || action.method === "kura.factory.delete" && (result?.deleted !== true || result.pid !== action.pid)
+        || (action.method === "kura.bundle.start" || action.method === "kura.bundle.stop") &&
+          (result?.name !== action.target || result?.version !== action.version ||
+            result?.action !== (action.method === "kura.bundle.start" ? "STARTED" : "STOPPED"))) throw mismatch();
       setNotice(t("catalog.success", { detail }));
       return outcome;
     } catch (e) {
+      if (!(e instanceof ApiError) || ["TASK_PENDING","PROTOCOL_MISMATCH","OUTCOME_UNKNOWN","UNKNOWN"].includes(e.code)
+          || e.status >= 500) setUncertain(taskId || detail);
       setError(e);
       return undefined;
     } finally {
@@ -115,31 +142,19 @@ export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Sessio
     }
   }
 
-  async function loadDeploymentPackages() {
-    const res = await runCatalog("kura.inventory.deploymentPackages");
-    if (res && typeof res === "object" && Array.isArray((res as Record<string, unknown>).deploymentPackages)) {
-      setDpList((res as { deploymentPackages: Array<Record<string, unknown>> }).deploymentPackages);
-    } else if (Array.isArray(res)) {
-      setDpList(res as Array<Record<string, unknown>>);
-    }
+  async function inventory(kind: "bundles" | "systemPackages" | "deploymentPackages", set: (rows?: Item[]) => void) {
+    set(undefined);
+    const result = await runCatalog("kura.inventory." + kind);
+    if (result === undefined) return;
+    const rows = inventoryRows(result, kind);
+    if (rows) set(rows); else invalid();
   }
 
-  async function loadBundles() {
-    const res = await runCatalog("kura.inventory.bundles");
-    if (res && typeof res === "object" && Array.isArray((res as Record<string, unknown>).bundles)) {
-      setBundleList((res as { bundles: Array<Record<string, unknown>> }).bundles);
-    } else if (Array.isArray(res)) {
-      setBundleList(res as Array<Record<string, unknown>>);
-    }
-  }
-
-  async function loadSystemPackages() {
-    const res = await runCatalog("kura.inventory.systemPackages");
-    if (res && typeof res === "object" && Array.isArray((res as Record<string, unknown>).systemPackages)) {
-      setSysPkgList((res as { systemPackages: Array<Record<string, unknown>> }).systemPackages);
-    } else if (Array.isArray(res)) {
-      setSysPkgList(res as Array<Record<string, unknown>>);
-    }
+  async function toggle(item: Item) {
+    const action = bundleAction(item, bundleList ?? []);
+    if (!action || !canAdmin || !canRead || busy) return;
+    const result = await runAdmin({ method: "kura.bundle." + action, target: item.name, version: item.version }, item.name);
+    if (result !== undefined) await inventory("bundles", setBundleList);
   }
 
   async function loadSummary() {
@@ -148,8 +163,10 @@ export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Sessio
   }
 
   async function loadProps(method: string) {
+    setFramework(undefined); setPropRows([]);
     const res = await runCatalog(method);
     if (res && typeof res === "object" && !Array.isArray(res)) {
+      if (method === "kura.system.frameworkProperties") setFramework(res as Record<string,unknown>);
       setPropRows(
         Object.entries(res as Record<string, unknown>).map(([key, val]) => ({
           key,
@@ -197,7 +214,7 @@ export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Sessio
         },
         user.csrf,
       );
-      const outcome = await pollTask(accepted.id, 180000);
+      const outcome = await pollTask(accepted.id, gateway.id, 50, lifetime.current.signal, 180000);
       setNotice(
         t("catalog.success", {
           detail: `${file.name} (${String((outcome as Record<string, unknown>)?.status ?? "REQUEST_RECEIVED")})`,
@@ -251,7 +268,7 @@ export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Sessio
         },
         user.csrf,
       );
-      const outcome = (await pollTask(accepted.id, 300000)) as Record<string, unknown>;
+      const outcome = (await pollTask(accepted.id, gateway.id, 54, lifetime.current.signal, 300000)) as Record<string, unknown>;
       setNotice(
         t("catalog.success", {
           detail: `${String(outcome?.package ?? file.name)} ${String(outcome?.version ?? "")}`.trim(),
@@ -282,7 +299,7 @@ export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Sessio
         },
         user.csrf,
       );
-      const outcome = await pollTask(accepted.id);
+      const outcome = await pollTask(accepted.id, gateway.id, 51, lifetime.current.signal);
       setNotice(
         t("catalog.success", {
           detail: `${installUrl.trim()} (${String((outcome as Record<string, unknown>)?.status ?? "REQUEST_RECEIVED")})`,
@@ -312,7 +329,7 @@ export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Sessio
         },
         user.csrf,
       );
-      const outcome = await pollTask(accepted.id);
+      const outcome = await pollTask(accepted.id, gateway.id, 52, lifetime.current.signal);
       setNotice(
         t("catalog.success", {
           detail: `${name} (${String((outcome as Record<string, unknown>)?.status ?? "REQUEST_RECEIVED")})`,
@@ -325,10 +342,12 @@ export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Sessio
     }
   }
 
+  const title = t(services ? "catalog.tab.factories" : "catalog.title");
   return (
-    <section aria-label={t("catalog.title")} style={{ marginTop: 16 }}>
-      <h3>{t("catalog.title")}</h3>
-      <p className="muted">{t("catalog.scope")}</p>
+    <section aria-label={title}>
+      <h3>{title}</h3>
+      <p className="muted">{t(services ? "catalog.servicesHint" : "catalog.scope")}</p>
+      {!gateway.kuraAvailable && <Alert type="warning" showIcon title={zh ? "Kura 桥接未连接" : "Kura bridge disconnected"}/>}
       {error != null && (
         <Alert
           type="error"
@@ -344,8 +363,11 @@ export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Sessio
           style={{ marginBottom: 8 }}
         />
       )}
-      {notice != null && <Alert type="success" showIcon message={notice} style={{ marginBottom: 8 }} />}
-      <Tabs
+      {uncertain && <Alert type="warning" showIcon title={zh ? "操作结果待核对，请先查看任务记录" : "Check the task history before another change"} description={uncertain}/>}
+      {notice != null && <Alert type="success" showIcon title={notice} style={{ marginBottom: 8 }} />}
+      {services ? <ServiceBrowser reader={centerReader(gateway,user,stale || !canRead)}
+        gatewayName={gateway.name} canRead={canRead} canAdmin={canAdmin && !uncertain} busy={busy}
+        read={runCatalog} write={runAdmin} invalid={invalid}/> : <Tabs
         size="small"
         items={[
           {
@@ -354,7 +376,7 @@ export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Sessio
             children: (
               <Space direction="vertical" style={{ width: "100%" }}>
                 <Space wrap>
-                  <Button disabled={!canRead || busy} loading={busy} onClick={() => void loadDeploymentPackages()}>
+                  <Button disabled={!canRead || busy} loading={busy} onClick={() => void inventory("deploymentPackages", setDpList)}>
                     {t("catalog.refresh")}
                   </Button>
                 </Space>
@@ -378,34 +400,11 @@ export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Sessio
                     </Space.Compact>
                   </Space>
                 )}
-                <Table
-                  size="small"
-                  pagination={{ pageSize: 8 }}
-                  rowKey={(r) => `${String(r.name ?? "")}@${String(r.version ?? "")}`}
-                  dataSource={dpList}
-                  columns={[
-                    { title: t("catalog.col.name"), dataIndex: "name", key: "name" },
-                    { title: t("catalog.col.version"), dataIndex: "version", key: "version" },
-                    ...(canDeploy
-                      ? [
-                          {
-                            title: t("catalog.col.actions"),
-                            key: "actions",
-                            render: (_: unknown, row: Record<string, unknown>) => (
-                              <Popconfirm
-                                title={t("catalog.uninstallConfirm")}
-                                onConfirm={() => void submitUninstall(String(row.name ?? ""))}
-                              >
-                                <Button size="small" danger disabled={busy}>
-                                  {t("catalog.uninstall")}
-                                </Button>
-                              </Popconfirm>
-                            ),
-                          },
-                        ]
-                      : []),
-                  ]}
-                />
+                {dpList && <InventoryList items={dpList} kind="deploymentPackages" zh={zh}
+                  action={!canDeploy ? undefined : row => <Popconfirm title={t("catalog.uninstallConfirm")}
+                    description={gateway.name+" · "+row.name} onConfirm={() => void submitUninstall(row.name)}>
+                    <Button size="small" danger disabled={busy || !row.name}>{t("catalog.uninstall")}</Button>
+                  </Popconfirm>}/>}
               </Space>
             ),
           },
@@ -414,70 +413,20 @@ export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Sessio
             label: t("catalog.tab.bundles"),
             children: (
               <Space direction="vertical" style={{ width: "100%" }}>
-                <Button disabled={!canRead || busy} loading={busy} onClick={() => void loadBundles()}>
+                <Button disabled={!canRead || busy} loading={busy} onClick={() => void inventory("bundles", setBundleList)}>
                   {t("catalog.refresh")}
                 </Button>
-                <Table
-                  size="small"
-                  pagination={{ pageSize: 10 }}
-                  rowKey={(r) => String(r.id ?? r.name ?? Math.random())}
-                  dataSource={bundleList}
-                  columns={[
-                    { title: t("catalog.col.name"), dataIndex: "name", key: "name" },
-                    { title: t("catalog.col.version"), dataIndex: "version", key: "version" },
-                    {
-                      title: t("catalog.col.state"),
-                      dataIndex: "state",
-                      key: "state",
-                      render: (v: unknown) => <Tag>{String(v ?? "")}</Tag>,
-                    },
-                    ...(canAdmin
-                      ? [
-                          {
-                            title: t("catalog.col.actions"),
-                            key: "actions",
-                            render: (_: unknown, row: Record<string, unknown>) => (
-                              <Space size="small">
-                                <Button
-                                  size="small"
-                                  disabled={busy}
-                                  onClick={() =>
-                                    void runAdmin(
-                                      {
-                                        method: "kura.bundle.start",
-                                        target: String(row.name ?? ""),
-                                        version: String(row.version ?? ""),
-                                      },
-                                      `${String(row.name ?? "")} start`,
-                                    )
-                                  }
-                                >
-                                  {t("catalog.bundle.start")}
-                                </Button>
-                                <Popconfirm
-                                  title={t("catalog.bundle.stopConfirm")}
-                                  onConfirm={() =>
-                                    void runAdmin(
-                                      {
-                                        method: "kura.bundle.stop",
-                                        target: String(row.name ?? ""),
-                                        version: String(row.version ?? ""),
-                                      },
-                                      `${String(row.name ?? "")} stop`,
-                                    )
-                                  }
-                                >
-                                  <Button size="small" danger disabled={busy}>
-                                    {t("catalog.bundle.stop")}
-                                  </Button>
-                                </Popconfirm>
-                              </Space>
-                            ),
-                          },
-                        ]
-                      : []),
-                  ]}
-                />
+                {bundleList && <InventoryList items={bundleList} kind="bundles" zh={zh}
+                  action={!canAdmin || !canRead || uncertain ? undefined : row => {
+                    const action = bundleAction(row,bundleList);
+                    if (!action) return;
+                    const label = t(action === "start" ? "catalog.bundle.start" : "catalog.bundle.stop");
+                    return <Popconfirm title={action === "start" ? label : t("catalog.bundle.stopConfirm")}
+                      description={gateway.name+" · "+row.name+" "+row.version}
+                      onConfirm={() => void toggle(row)}>
+                      <Button size="small" disabled={busy} danger={action==="stop"}>{label}</Button>
+                    </Popconfirm>;
+                  }}/>}
               </Space>
             ),
           },
@@ -486,7 +435,7 @@ export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Sessio
             label: t("catalog.tab.syspkg"),
             children: (
               <Space direction="vertical" style={{ width: "100%" }}>
-                <Button disabled={!canRead || busy} loading={busy} onClick={() => void loadSystemPackages()}>
+                <Button disabled={!canRead || busy} loading={busy} onClick={() => void inventory("systemPackages", setSysPkgList)}>
                   {t("catalog.refresh")}
                 </Button>
                 {canUpgrade && !gateway.capabilities.includes("system.package.signed.v1") && (
@@ -502,17 +451,7 @@ export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Sessio
                     </Button>
                   </Space>
                 )}
-                <Table
-                  size="small"
-                  pagination={{ pageSize: 10 }}
-                  rowKey={(r) => `${String(r.name ?? "")}@${String(r.version ?? "")}`}
-                  dataSource={sysPkgList}
-                  columns={[
-                    { title: t("catalog.col.name"), dataIndex: "name", key: "name" },
-                    { title: t("catalog.col.version"), dataIndex: "version", key: "version" },
-                    { title: t("catalog.col.type"), dataIndex: "type", key: "type" },
-                  ]}
-                />
+                {sysPkgList && <InventoryList items={sysPkgList} zh={zh} kind="systemPackages"/>}
               </Space>
             ),
           },
@@ -548,6 +487,7 @@ export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Sessio
                     {t("catalog.prop.extended")}
                   </Button>
                 </Space>
+                {framework && <DeviceFacts data={framework} zh={zh}/>}
                 <Table
                   size="small"
                   pagination={{ pageSize: 10 }}
@@ -558,113 +498,6 @@ export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Sessio
                     { title: t("catalog.col.value"), dataIndex: "value", key: "value", ellipsis: true },
                   ]}
                 />
-              </Space>
-            ),
-          },
-          {
-            key: "factories",
-            label: t("catalog.tab.factories"),
-            children: (
-              <Space direction="vertical" style={{ width: "100%" }}>
-                <Space wrap>
-                  <Button
-                    disabled={!canRead || busy}
-                    onClick={async () => {
-                      const res = await runCatalog("kura.configuration.factoryPids");
-                      if (res !== undefined) setFactoryData(res);
-                    }}
-                  >
-                    {t("catalog.factory.pids")}
-                  </Button>
-                  <Button
-                    disabled={!canRead || busy}
-                    onClick={async () => {
-                      const res = await runCatalog("kura.factory.list");
-                      if (res !== undefined) setFactoryData(res);
-                    }}
-                  >
-                    {t("catalog.factory.list")}
-                  </Button>
-                </Space>
-                <Space.Compact style={{ width: "100%" }}>
-                  <Input
-                    value={targetPid}
-                    placeholder={t("catalog.factory.pidPlaceholder")}
-                    onChange={(e) => setTargetPid(e.target.value)}
-                  />
-                  <Button
-                    disabled={!canRead || !targetPid.trim() || busy}
-                    onClick={async () => {
-                      const res = await runCatalog("kura.factory.definition", {
-                        target: targetPid.trim(),
-                        locale: kuraLocale,
-                      });
-                      if (res !== undefined) setFactoryData(res);
-                    }}
-                  >
-                    {t("catalog.factory.defBtn")}
-                  </Button>
-                  <Button
-                    disabled={!canRead || !targetPid.trim() || busy}
-                    onClick={async () => {
-                      const res = await runCatalog("kura.configuration.default", {
-                        target: targetPid.trim(),
-                        locale: kuraLocale,
-                      });
-                      if (res !== undefined) setFactoryData(res);
-                    }}
-                  >
-                    {t("catalog.factory.defaultBtn")}
-                  </Button>
-                </Space.Compact>
-                {canAdmin && (
-                  <Space.Compact style={{ width: "100%" }}>
-                    <Input
-                      value={newInstancePid}
-                      placeholder={t("catalog.factory.createPidPlaceholder")}
-                      onChange={(e) => setNewInstancePid(e.target.value)}
-                    />
-                    <Button
-                      type="primary"
-                      disabled={!targetPid.trim() || !newInstancePid.trim() || busy}
-                      onClick={() =>
-                        void runAdmin(
-                          {
-                            method: "kura.factory.create",
-                            pid: targetPid.trim(),
-                            target: newInstancePid.trim(),
-                            takeSnapshot: true,
-                          },
-                          `${targetPid.trim()} -> ${newInstancePid.trim()}`,
-                        )
-                      }
-                    >
-                      {t("catalog.factory.create")}
-                    </Button>
-                    <Popconfirm
-                      title={t("catalog.factory.deleteConfirm")}
-                      onConfirm={() =>
-                        void runAdmin(
-                          {
-                            method: "kura.factory.delete",
-                            pid: targetPid.trim(),
-                            takeSnapshot: true,
-                          },
-                          targetPid.trim(),
-                        )
-                      }
-                    >
-                      <Button danger disabled={!targetPid.trim() || busy}>
-                        {t("catalog.factory.delete")}
-                      </Button>
-                    </Popconfirm>
-                  </Space.Compact>
-                )}
-                {factoryData !== undefined && (
-                  <pre style={{ maxHeight: 320, overflow: "auto", fontSize: 12 }}>
-                    {JSON.stringify(factoryData, null, 2)}
-                  </pre>
-                )}
               </Space>
             ),
           },
@@ -732,7 +565,7 @@ export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Sessio
                         </Tag>
                       ),
                     },
-                    ...(canAdmin
+                    ...(canAdmin && !uncertain
                       ? [
                           {
                             title: t("catalog.col.actions"),
@@ -827,7 +660,7 @@ export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Sessio
                       { title: t("catalog.col.type"), dataIndex: "type", key: "type" },
                       { title: t("catalog.col.subject"), dataIndex: "subjectDN", key: "subjectDN", ellipsis: true },
                       { title: t("catalog.col.expires"), dataIndex: "expirationDate", key: "expirationDate" },
-                      ...(canAdmin
+                      ...(canAdmin && !uncertain
                         ? [
                             {
                               title: t("catalog.col.actions"),
@@ -861,7 +694,7 @@ export function CatalogPanel({ gateway, user }: { gateway: Gateway; user: Sessio
             ),
           },
         ]}
-      />
+      />}
     </section>
   );
 }

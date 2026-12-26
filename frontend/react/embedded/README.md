@@ -8,9 +8,15 @@
 | 业务能力 | 中心身份、网关状态和已协商的 Agent 能力 | `embedded/api.ts` 访问 Kura 会话及服务，结合身份和 `local/v1/features` 决定菜单 |
 | 配置 | `src/features/configuration/centerReader.ts` 提交任务并查询同一任务 | `embedded/localReader.ts` 查询当前配置或指定历史版本，修改时校验预期修订 |
 | 快照 | `src/features/snapshots/centerSnapshots.ts` | `embedded/Snapshots.tsx`，含历史组件查询和文件交换 |
-| 专有操作 | 注册、监控、服务日志、系统包、Agent 与审计 | Wires、资产、OSGi、网关身份、独立密钥服务和已安装的业务模块 |
+| 专有操作 | 注册、监控、服务日志、系统包、Agent 与审计 | Wires、资产、网关身份、独立密钥服务和已安装的业务模块 |
 
-共用 `src/features/gateways/GatewayWorkspace.tsx`、配置详情和编辑器、快照列表以及中英文文案。调用方负责过滤可见功能、绑定目标、创建读写接口、处理路由和清除过期会话。工具页只接受该入口已经绑定的操作。前端菜单不能替代服务端授权。
+共用 `src/features/gateways/GatewayWorkspace.tsx`、设备概况、OSGi 和部署包清单、组件列表、配置详情和编辑器、快照列表以及中英文文案。调用方负责过滤可见功能、绑定目标、创建读写接口、处理路由和清除过期会话。工具页只接受该入口已经绑定的操作。前端菜单不能替代服务端授权。
+
+## 组件与设备
+
+网关管理员从 `/console/#/services` 选择服务。按名称、实例 PID 或工厂过滤，属性行的“修改”只选中该字段。“修改配置”仍支持批量编辑。布尔值和枚举在标签下选择。普通配置浏览和历史快照的 PID 输入框只用于筛选，按方向键和回车选择，Esc 收起。
+
+本机 `/console/#/inventory` 根据可用事件增量刷新清单。中心通过已配对网关的任务刷新。两个入口共用组件，授权与请求仍由各自的适配器负责。详见[按操作对照 Web2 及中心权限](../../../docs/react-console-parity-20261227.md)。
 
 ## 本机登录
 
