@@ -1,0 +1,35 @@
+/* SPDX-License-Identifier: EPL-2.0 */
+.gw-facts, .gw-inventory, .gw-interfaces { min-width: 0; max-width: 100%; color: #19364a; font-size: 14px; }
+.gw-facts { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+.gw-facts section, .gw-interfaces { border: 1px solid #dce6ee; padding: 18px 20px; background: white; border-radius: 12px; min-width: 0; }
+.gw-facts h2, .gw-interfaces h2 { margin: 0; font-size: 17px; font-weight: 650; }
+.gw-facts dl, .gw-interfaces dl { margin: 12px 0 0; }
+.gw-facts dl > div, .gw-interfaces dl > div {
+  display: grid; grid-template-columns: 30% 1fr; align-items: baseline; gap: 10px; padding: 9px 0;
+  border-top: 1px solid #eaf0f4; overflow-wrap: anywhere; line-height: 1.5;
+}
+.gw-facts dt, .gw-interfaces dt { color: #536a80; }
+.gw-facts dd, .gw-interfaces dd { margin: 0; min-width: 0; user-select: all; }
+.gw-interfaces span, .gw-state { border-radius: 5px; padding: 3px 6px; background: #eef3f7; font-size: 12px; white-space: nowrap; }
+.gw-interfaces [data-up=true], .gw-state[data-state=ACTIVE], .gw-toolbar button[aria-pressed=true] {
+  background: #e2f4ef; color: #08604f; border-color: #afe0d2;
+}
+.gw-state[data-state=INSTALLED] { background: #fff0d9; color: #894200; }
+.gw-toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 10px 0; }
+.gw-toolbar input, .gw-toolbar button, .gw-inventory button:not(.ant-btn) {
+  border: 1px solid #cddae4; border-radius: 6px; padding: 6px 10px; background: white;
+  color: #2d4b61; font: inherit; min-width: 0; max-width: 100%; line-height: 1.5;
+}
+.gw-toolbar input { flex: 1 1 196px; max-width: min(100%, 340px); }
+.gw-inventory .gw-toolbar button[aria-pressed=true] { color: #075c4a; background: #e2f4ef; border-color: #afe0d2; }
+.gw-inventory button:not(:disabled), .gw-inventory summary { cursor: pointer; }
+.gw-inventory summary { color: #066857; margin-top: 4px; }
+.gw-table-scroll { max-width: 100%; overflow: auto; }
+.gw-inventory table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+.gw-inventory th { background: #f2f6fa; white-space: nowrap; }
+.gw-inventory td, .gw-inventory th { padding: 10px; border-bottom: 1px solid #e1eaf2; }
+.gw-inventory th button:not(.ant-btn) { padding: 0; border: none; background: transparent; }
+.gw-inventory td:has(code) { min-width: 150px; overflow-wrap: anywhere; }
+.gw-inventory code { font-size: 13px; white-space: normal; }
+.gw-inventory tr:hover td { background: #f7fbfa; }
+.gw-inventory button:disabled { opacity: .55; cursor: default; }

@@ -30,7 +30,7 @@
 .configuration-panel .ant-table-cell { overflow-wrap: anywhere; }
 @media (max-width: 830px) {
   .component-picker { grid-template-columns: minmax(0,1fr) auto; }
-  .component-picker .ant-select { grid-row: 2; grid-column: 1 / -1; }
+  .component-picker .gw-pids { grid-row: 2; grid-column: 1 / -1; }
   .component-picker .ant-btn { grid-column: 1 / -1; }
 }
 
@@ -38,3 +38,48 @@
 .configuration-import summary { color: #146d60; font-weight: 600; cursor: pointer; }
 .configuration-import input { max-width: 100%; }
 .compact-field-label { display: none; }
+
+.component-picker { position: relative; min-width: 0; }
+.component-picker:has(ul) { align-items: start; }
+.gw-pids { min-width: 0; }
+.gw-pids input { display: block; width: 100%; min-width: 0; padding: 7px 10px; background: white; color: #163449; border: 1px solid #c9d5e1; border-radius: 6px; font: inherit; }
+.gw-pids ul { max-height: min(30dvh, 236px); overflow: auto; list-style: none; padding: 4px; margin: 5px 0 0; background: white; border-radius: 6px; border: 1px solid #d3dee6; overscroll-behavior: contain; }
+.gw-pids li { padding: 8px; border-radius: 5px; cursor: pointer; overflow-wrap: anywhere; white-space: pre-wrap; }
+.gw-pids li[aria-selected=true] { color: #086152; font-weight: 600; }
+.gw-pids li:hover, .gw-pids li[data-active=true] { background: #e2f4ee; }
+.gw-edit-dialog .gw-edit-pid { display: block; font: 13px/1.5 monospace; color: #536a80; overflow-wrap: anywhere; }
+.gw-edit-dialog .ant-modal-body, .gw-edit-dialog .ant-checkbox-label { min-width: 0; overflow-wrap: anywhere; }
+.gw-edit-fields { max-height: min(48dvh, 530px); overflow: auto; margin: 12px 0; overscroll-behavior: contain; }
+.gw-edit-field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 12px; border-top: 1px solid #e4ebef; }
+.gw-edit-field:has(.ant-checkbox-checked) { background: #f4f8fa; }
+.gw-edit-dialog .ant-modal-footer .ant-space { flex-wrap: wrap; justify-content: end; }
+@media(max-width: 600px) {
+  .gw-edit-dialog { top: 12px; }
+  .gw-edit-dialog .ant-modal-container { padding: 14px; }
+  .gw-edit-fields { max-height: 40dvh; }
+}
+
+.service-detail, .gw-service-browser > section { container: service / inline-size; }
+@container service (max-width: 655px) {
+  /* Keep a property and its value together when a four-column table would scroll horizontally. */
+  .configuration-panel .ant-table-content :is(table, tbody) { display: block; width: 100% !important; }
+  .configuration-panel .ant-table-content colgroup { display: none; }
+  .configuration-panel .ant-table-thead {
+    position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden;
+  }
+  .configuration-panel .ant-table-tbody > tr.ant-table-row {
+    display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px;
+    padding: 14px 0; border-block-start: 1px solid var(--line); min-width: 0;
+  }
+  .configuration-panel .ant-table-tbody > tr.ant-table-row > td.ant-table-cell {
+    padding: 0; border: 0; min-width: 0; overflow-wrap: anywhere; font-size: 13px;
+  }
+  .configuration-panel .ant-table-row > td:is(:first-child, :last-child) { grid-column: 1 / -1; }
+  .configuration-panel .ant-table-row > td:last-child {
+    display: flex; flex-wrap: wrap; gap: 5px 12px; align-items: baseline;
+  }
+  .configuration-panel .ant-table-row > td:nth-child(2),
+  .configuration-panel .ant-table-row > td:nth-child(3) { color: var(--dim, #536a80); }
+  .configuration-panel .compact-field-label { display: inline-block; color: var(--dim, #536a80); }
+  .configuration-panel .configuration-value { min-width: 0; max-width: 100%; }
+}

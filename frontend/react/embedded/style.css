@@ -511,3 +511,17 @@ canvas:active {
 .channel-changes dl { max-height: 180px; overflow: auto; margin: 8px 0 0; }
 .channel-changes dl > div { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 13px; overflow-wrap: anywhere; }
 .channel-changes dd { margin: 0; white-space: pre-wrap; }
+
+.connect { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.connect label { display: grid; gap: 6px; min-width: 0; }
+.connect label input, .connect .target-search { width: 100%; min-width: 0; }
+.connect .target-search { grid-column: 1 / -1; }
+.formgrid label, .formgrid label > *, .controls > select { min-width: 0; max-width: 100%; }
+.formgrid:has(.driver-choice) { align-items: start; }
+.formgrid:has(.driver-choice) > label { align-content: start; }
+.driver-choice { min-width: 0; display: grid; gap: 6px; font-size: 13px; overflow-wrap: anywhere; }
+.driver-choice details { min-width: 0; margin: 0; padding: 0; }
+.driver-choice summary { font-size: 13px; font-weight: 450; padding: 8px 10px; background: #f3f7fa; border-radius: 6px; }
+.driver-choice details[open] summary { margin-bottom: 8px; }
+.driver-choice .field-choices label { padding: 6px 9px; }
+.driver-choice.changed .field-choices :has(input:checked) { border-color: #d8934d; background: #fffcf1; }

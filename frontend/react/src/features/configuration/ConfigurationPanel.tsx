@@ -1,12 +1,27 @@
 // SPDX-License-Identifier: EPL-2.0
-import { Alert, Button, Empty, Input, Pagination, Select, Space, Spin, Table, Tag } from "antd";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Alert, Button, Empty, Input, Pagination, Space, Spin, Table, Tag } from "antd";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { errorText, useI18n } from "../../i18n/I18n";
 import type { Configuration, Property } from "./model";
 import { displayDescription } from "./display";
 import { canWriteComponent, type ComponentReader, type ReadOptions, type Receipt } from "./ComponentReader";
-import { ConfigurationEditor, type ApplyObserver, type TextEditor } from "./ConfigurationEditor";
+import { ConfigurationEditor, type EditorHandle, type ApplyObserver, type TextEditor } from "./ConfigurationEditor";
+import { PidPicker } from "./PidPicker";
 import "./configuration.css";
+
+// Keep the exact stored value available for scripts even when the bundle supplies a label.
+function CurrentValue({ field }: { field: Property }) {
+  const { t } = useI18n();
+  const { value } = field;
+  const option = field.options?.find(o => o.value === String(value));
+  const label = typeof value === "boolean" || typeof value === "string"
+    ? option?.label || (typeof value === "boolean" ? t(value ? "configuration.yes" : "configuration.no") : undefined)
+    : undefined;
+  return <div>
+    {label && label !== value && <strong>{label}</strong>}
+    <pre className="configuration-value">{JSON.stringify(value, null, 2)}</pre>
+  </div>;
+}
 
 export function ConfigurationPanel({ reader, detailActions, textEditor, observer, selectedPid, renderPid, onWriting }: {
   /** A local service directory can select the PID. Remount for a different target. */
@@ -19,6 +34,7 @@ export function ConfigurationPanel({ reader, detailActions, textEditor, observer
   observer?: ApplyObserver;
 }) {
   const { t, locale } = useI18n();
+  const editor = useRef<EditorHandle>(null);
   const [pids, setPids] = useState<string[]>();
   const [pid, setPid] = useState<string | undefined>(selectedPid);
   const [view, setView] = useState<Configuration>();
@@ -33,7 +49,7 @@ export function ConfigurationPanel({ reader, detailActions, textEditor, observer
     return () => onWriting?.(false);
   }, [writing, onWriting]);
   const pending = useRef<AbortController | null>(null);
-  const options = useMemo(() => pids?.map(value => ({ value, label: value })), [pids]);
+  const [blocked, block] = useState(false);
   const fields = view?.properties.filter(field =>
     [field.name, field.id].some(s => s?.toLowerCase().includes(filter.trim().toLowerCase())));
   useEffect(() => {
@@ -44,7 +60,7 @@ export function ConfigurationPanel({ reader, detailActions, textEditor, observer
     } else if (reader.autoList) void read(true);
     return () => pending.current?.abort();
     // The entry point remounts this page when the target or session changes.
-  }, [reader.autoList, reader.canList, selectedPid]);
+  }, [reader.autoList, reader.canList, reader.canRead, selectedPid]);
 
   const language = locale === "zh-CN" ? "zh" : "en";
   useEffect(() => {
@@ -91,6 +107,7 @@ export function ConfigurationPanel({ reader, detailActions, textEditor, observer
       {selectedPid ? <div className="component-title">
         {renderPid ? renderPid(selectedPid) : <strong>{selectedPid}</strong>}
         {loading && <Spin size="small" aria-label={t("app.loading")}/>}
+        <Button disabled={!reader.canRead || busy} onClick={() => void read(false)}>{t("configuration.read")}</Button>
       </div> : <div className="component-title">
         <div><h3>{t(reader.historical ? "snapshot.components" : "configuration.title")}</h3><p className="muted">{t(reader.historical ? "snapshot.componentNote" : "configuration.note")}</p></div>
         <Button disabled={!reader.canList || busy} loading={loading && !pids} onClick={() => void read(true)}>
@@ -100,10 +117,9 @@ export function ConfigurationPanel({ reader, detailActions, textEditor, observer
       {error != null && <Alert type="error" showIcon title={errorText(error, t)} />}
       {pids?.length === 0 && <Empty description={t("configuration.empty")} />}
       {!!pids?.length && <div className="component-picker">
-        <label htmlFor="configuration-pid">{t("configuration.pid")}</label>
-        <Select id="configuration-pid" aria-label={t("configuration.pid")} showSearch
-          placeholder={t("configuration.choose")} value={pid} disabled={busy} options={options}
-          popupMatchSelectWidth onChange={value => { setPid(value); setView(undefined); setError(null); setReadback(undefined); }} />
+        <span>{t("configuration.pid")}</span>
+        <PidPicker pid={pid} disabled={busy} items={pids}
+          choose={value => { setPid(value); setView(undefined); setError(null); setReadback(undefined); }}/>
         <span className="muted">{t("configuration.count", { count: pids.length })}</span>
         <Button type="primary" disabled={!reader.canRead || busy || !pid}
           loading={loading && !!pids} onClick={() => void read(false)}>{t("configuration.read")}</Button>
@@ -121,7 +137,7 @@ export function ConfigurationPanel({ reader, detailActions, textEditor, observer
         {detailActions?.(view)}
         {readback && <Alert type="success" showIcon title={t(readback.state === "verified" ?
           "configuration.verified" : "configuration.writeSubmitted")} />}
-        {!reader.historical && <ConfigurationEditor observer={observer} textEditor={textEditor} key={JSON.stringify([view.pid, view.revision, view.fieldPage])} view={view} reader={reader} onBusy={setWriting}
+        {!reader.historical && <ConfigurationEditor ref={editor} onBlocked={block} observer={observer} textEditor={textEditor} key={JSON.stringify([view.pid, view.revision, view.fieldPage])} view={view} reader={reader} onBusy={setWriting}
           onReadback={receipt => { setView(receipt.view); setReadback(receipt); }} />}
         <Table<Property> rowKey="id" size="small" dataSource={fields} pagination={{ pageSize: 20, hideOnSinglePage: true, showSizeChanger: false }}
           scroll={{ x: 640 }} locale={{ emptyText: t("configuration.noProperties") }} columns={[
@@ -130,7 +146,10 @@ export function ConfigurationPanel({ reader, detailActions, textEditor, observer
             </div> },
             { title: t("configuration.type"), dataIndex: "type", width: 108 },
             { title: t("configuration.applicability"), key: "applicability", width: "20%", render: (_, field) =>
-              field.readOnlyReason ? <span className="muted">{t(`configuration.readOnly.${field.readOnlyReason}`)}</span>
+              field.editable && canWriteComponent(reader, view) && !field.redacted && !field.deferred && !field.readOnlyReason && field.type !== "UNKNOWN"
+                ? <Button size="small" disabled={busy || blocked} aria-label={t("configuration.editField", { name: field.name || field.id })}
+                    onClick={() => editor.current?.edit(field.id)}>{t("configuration.quickEdit")}</Button>
+              : field.readOnlyReason ? <span className="muted">{t(`configuration.readOnly.${field.readOnlyReason}`)}</span>
                 : <span>{t(field.editable === true && canWriteComponent(reader, view)
                   ? "configuration.fieldSupported" : "configuration.fieldReadOnly")}</span> },
             { title: t("configuration.value"), key: "value", render: (_, field) => <>
@@ -140,7 +159,7 @@ export function ConfigurationPanel({ reader, detailActions, textEditor, observer
                 {t("configuration.loadValue", { bytes: field.bytes! })}</Button>
               : field.redacted ? <Tag>{t(field.redaction === "SECRET" ? "configuration.redacted" : "configuration.unsupported")}</Tag>
               : !field.present ? <span className="muted">{t("configuration.absent")}</span>
-              : <pre className="configuration-value">{JSON.stringify(field.value, null, 2)}</pre>}
+              : <CurrentValue field={field}/>}
             </> },
           ]} />
         {view.fieldCount && view.fieldPageSize && view.fieldCount > view.fieldPageSize ?

@@ -10,6 +10,7 @@ export const configurationText = {
   copyManually: ["请选中 PID 手动复制", "Select the PID and copy it manually"],
   instanceName: ["名称", "Name"],
   serviceList: ["服务列表", "Service list"],
+  filterFactories: ["搜索组件工厂", "Search component factories"],
   filterServices: ["搜索服务名称或 PID", "Search by name or PID"],
   noServices: ["暂无可配置的服务", "No configurable services"],
   notRegistered: ["已保存配置，服务尚未注册。请稍后刷新列表。", "Configuration saved. Refresh the list after the service registers."],

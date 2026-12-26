@@ -1,47 +1,36 @@
 // SPDX-License-Identifier: EPL-2.0
 import { commonText } from "./i18n/common.ts";
 import { overviewText } from "./i18n/overview.ts";
-import { useState, type ReactNode } from "react";
+import { DeviceFacts, NetworkFacts } from "../src/features/device/DeviceFacts";
+import { useState } from "react";
 import { useResource, type LocalSession } from "./api";
-import { amount, dateTime, tr } from "./language";
-import { Details, Feedback, Icon, Page, Refresh, type Glyph } from "./ui";
+import { metadataLocale, amount, dateTime, tr } from "./language";
+import { Feedback, Icon, Page, Refresh, type Glyph } from "./ui";
 import { Hardware } from "./Hardware";
 
 type Device = Record<string, string | number | boolean>;
 export function Overview({ api, available }: { api: LocalSession; available: (id: string) => boolean }) {
   const [version, refresh] = useState(0);
   const stats = useResource("stats" + version, async signal => {
-    const [device, directory, history] = await Promise.allSettled([
+    const [device, directory, history, status] = await Promise.allSettled([
       available("device") ? api.request<Device>("system/v1/properties/framework", { signal }) : undefined,
       available("wires") ? api.directory(undefined, 0, "", signal) : undefined,
       available("snapshots") ? api.request<{ ids: number[] }>("configuration/v2/snapshots", { signal }) : undefined,
+      available("diagnostics") ? api.request<{ interfaces?: {name:string; up:boolean; addresses:string[]}[] }>(
+        "local/v1/diagnostics/status", { signal }) : undefined,
     ]);
     return {
       device: device.status === "fulfilled" ? device.value : undefined,
       directory: directory.status === "fulfilled" ? directory.value : undefined,
       history: history.status === "fulfilled" ? history.value?.ids : undefined,
-      failed: [device, directory, history].some(res => res.status === "rejected"),
+      status: status.status === "fulfilled" ? status.value : undefined,
+      failed: [device, directory, history, status].some(res => res.status === "rejected"),
       time: new Date().toLocaleTimeString(document.documentElement.lang, { hourCycle: "h23" }),
     };
   });
-  const { device, directory, history } = stats.data ?? {};
+  const { device, directory, history, status } = stats.data ?? {};
   const server = String(device?.deviceName || location.hostname);
-  const hardware: [string, ReactNode][] = [
-    [tr(commonText.deviceName), server],
-    [tr(commonText.os), String(device?.osName ?? "—") + " " + String(device?.osVersion || "").split(" ")[0]],
-    [tr(overviewText.architecture), device?.osArch],
-    [tr(overviewText.processors), device?.numberOfProcessors],
-    [tr(overviewText.primaryInterface), device?.primaryNetworkInterfaceName],
-    [tr(overviewText.firmware), device?.firmwareVersion],
-  ];
-  const platform: [string, ReactNode][] = [
-    [tr(overviewText.kuraVersion), String(device?.kuraVersion ?? "—").replace("YOFC SMART IOT EDGE GATEWAY ", "")],
-    ["Eclipse Equinox", device?.osgiFirmwareVersion],
-    [tr(overviewText.javaVersion), device?.javaVersion],
-    [tr(overviewText.javaVm), device?.javaVmName],
-    [tr(overviewText.javaVendor), device?.javaVendor],
-    [tr(overviewText.kuraHome), device?.kuraHomeDirectory],
-  ];
+  const zh = metadataLocale() === "zh";
   const tiles: Array<[Glyph, string, number | undefined, string]> = [];
   if (available("wires")) {
     tiles.push(["drivers", tr(commonText.drivers), directory?.drivers, "drivers"],
@@ -74,12 +63,8 @@ export function Overview({ api, available }: { api: LocalSession; available: (id
         <div><span>{label}</span><strong>{amount(value)}</strong></div><Icon name="next" size={16}/>
       </a>)}
     </section>}
-    {device && <div className="split">
-      <section className="surface"><h2 className="with-icon"><Icon name="device"/>{tr(overviewText.deviceInformation)}</h2>
-        <Details rows={hardware}/></section>
-      <section className="surface"><h2 className="with-icon"><Icon name="inventory"/>{tr(overviewText.runtime)}</h2>
-        <Details rows={platform}/></section>
-    </div>}
+    {device && <DeviceFacts data={device} zh={zh}/>}
+    {!!status?.interfaces?.length && <NetworkFacts interfaces={status.interfaces} zh={zh}/>}
     {history && history.length > 0 && <a className="latest-history" href="#/snapshots">
       <Icon name="clock" size={17}/>{tr(overviewText.mostRecentSnapshot)}
       <b>{dateTime(Math.max(...history))}</b><Icon name="next" size={14}/></a>}

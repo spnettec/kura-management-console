@@ -82,10 +82,10 @@ try {
     assert(![...status.keys()].some(path => path.includes("configurableComponents") || path.endsWith("/local/v1/configuration")));
     report.pages = await page.locator("[data-nav]").evaluateAll(items=>items.map(item=>item.dataset.nav));
     await nav("configuration").click();
-    await page.locator("#configuration-pid").waitFor();
+    await page.getByRole("combobox",{name:/配置 PID|Configuration PID/}).waitFor();
     stage = "deep link";
     await page.reload();
-    await page.locator("#configuration-pid").waitFor();
+    await page.getByRole("combobox",{name:/配置 PID|Configuration PID/}).waitFor();
     // Exercise the same deployed dialogs as an operator, without selecting or
     // uploading files. The route guard still permits only login/logout POSTs.
     async function inspectDialog(name, selector) {

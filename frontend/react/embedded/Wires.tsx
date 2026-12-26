@@ -579,7 +579,7 @@ function Canvas({
                         aria-label={tr(wiresText.filterReceivers)} placeholder={tr(wiresText.filterReceiversByNameOrPid)}
                         onChange={(e) => { filterTargets(e.target.value); targetPid(""); inPort(0); }} />
                     )}
-                    <select
+                    <select size={Math.min(6, Math.max(2, targets.length + 1))}
                       aria-label={tr(wiresText.targetNode)}
                       value={target}
                       onChange={(e) => {

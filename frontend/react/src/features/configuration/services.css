@@ -1,0 +1,29 @@
+/* SPDX-License-Identifier: EPL-2.0 */
+.gw-directory, .gw-search, .gw-directory .service-items, .gw-directory .service-items span { min-width: 0; }
+.gw-search { display: flex; align-items: center; gap: 8px; }
+.gw-search small { color: #536a80; font-size: 12px; white-space: nowrap; }
+.gw-search input { width: 100%; min-width: 0; background: #fff; border: 1px solid #c8d6e2; border-radius: 7px; padding: 8px 9px; font: inherit; }
+.gw-directory .service-items { max-height: min(60dvh,650px); overflow: auto; margin-top: 10px; }
+.gw-directory .service-items button {
+  display: flex; align-items: center; gap: 8px; width: 100%; padding: 11px 9px; font: inherit;
+  border: 0; border-radius: 7px; background: white; text-align: left; color: #17354b; cursor: pointer;
+  white-space: normal; overflow-wrap: anywhere;
+}
+.gw-directory .service-items button:hover { background: #f2f7fa; }
+.gw-directory .service-items button[aria-pressed=true] { color: #065f51; background: #e2f5ef; }
+.gw-directory .service-items small { display: block; color: #536a80; line-height: 1.5; }
+.gw-directory .service-items .gw-factory { display: block; margin-top: 3px; color: #52756e; font-size: 12px; }
+.gw-directory .service-items button:disabled { cursor: default; opacity: .7; }
+.gw-service-browser { display: grid; gap: 18px; grid-template-columns: minmax(200px,30%) minmax(0,1fr); }
+.gw-service-browser > section { min-width: 0; overflow-wrap: anywhere; }
+.gw-service-browser code { user-select: all; }
+.gw-service-browser .ant-space { max-width: 100%; }
+.gw-service-browser .ant-space-item { min-width: 0; }
+@media(max-width: 1050px) {
+  .gw-service-browser { grid-template-columns: minmax(0,1fr); }
+  .gw-directory .service-items { max-height: 230px; }
+}
+.gw-catalog-services { display: grid; grid-template-columns: minmax(0,1fr); gap: 16px; }
+.gw-definition { margin-block: 16px; overflow-wrap: anywhere; font-size: 13px; }
+.gw-catalog-services .configuration-panel { margin-top: 16px; }
+.gw-catalog-services .gw-toolbar .ant-btn-primary { background: #117461; color: white; }

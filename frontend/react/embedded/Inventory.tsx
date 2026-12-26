@@ -1,40 +1,60 @@
 // SPDX-License-Identifier: EPL-2.0
 import { commonText } from "./i18n/common.ts";
 import { inventoryText } from "./i18n/inventory.ts";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { RequestError, useResource, type LocalSession } from "./api";
-import { Feedback, List, Page, Refresh, Search } from "./ui";
-import { tr } from "./language";
+import { Feedback, Page, Refresh } from "./ui";
+import { metadataLocale, tr } from "./language";
 
-type Bundle = { id: number; name: string; version: string; state: string; signed: boolean };
-type Deployment = { name: string; version: string; signed?:boolean };
-const stateText = (state: string) => ({
-  ACTIVE: tr(inventoryText.active), INSTALLED: tr(inventoryText.installed),
-  RESOLVED: tr(inventoryText.resolved), STARTING: tr(inventoryText.starting), STOPPING: tr(inventoryText.stopping),
-}[state] ?? state);
+import { InventoryList, bundleAction, inventoryRows, type Item } from "../src/features/device/InventoryList";
 
-export default function Inventory({ api, admin }: { api: LocalSession; admin: boolean }) {
+export default function Inventory({ api, admin, events }: { api: LocalSession; admin: boolean; events: boolean }) {
   const [packages, show] = useState(false);
-  const [query, search] = useState("");
-  const [filter, select] = useState("");
+  const [watchError, warn] = useState(false);
+  const [retry, restart] = useState(0);
   const [busy, setBusy] = useState(false);
   const [message, report] = useState("");
   const [uncertain, block] = useState(false);
   const lock = useRef(false);
-  const rows = useResource(packages ? "deployment" : "bundles", async signal => {
-    if (packages) return { packages: (await api.request<{deploymentPackages: Deployment[]}>(
-      "inventory/v1/deploymentPackages", {signal})).deploymentPackages };
-    const { bundles } = await api.request<{bundles: Bundle[]}>("inventory/v1/bundles", {signal});
-    return { bundles: [...bundles].sort((a,b) => a.id-b.id) };
+  const kind = packages ? "deploymentPackages" : "bundles";
+  const rows = useResource(kind, async signal => {
+    const data = inventoryRows(await api.request("inventory/v1/" + kind, {signal}), kind);
+    if (!data) throw new Error(tr(inventoryText.unexpectedInventory));
+    return data;
   });
-  const bundles = rows.data?.bundles ?? [];
-  const items = rows.data?.packages ?? [];
-  const match = (value: string) => value.toLowerCase().includes(query.toLowerCase().trim());
-  const states = [...new Set(bundles.map(b => b.state))].sort();
+  const zh = metadataLocale() === "zh";
+  const reload = useRef(rows.reload);
+  reload.current = rows.reload;
+  useEffect(() => {
+    if (!events) return;
+    const controller = new AbortController();
+    const { signal } = controller;
+    let cursor = "", timer = 0, generation = "";
+    async function watch() {
+      if (!document.hidden) {
+        try {
+          const batch = await api.request<{generation:string; latest:number; gap:boolean; events:{topic:string}[]}>(
+            "local/v1/events" + cursor, {signal});
+          if (signal.aborted) return;
+          if (cursor && (batch.gap || generation !== batch.generation ||
+              batch.events.some(e => e.topic.includes("BundleEvent") || e.topic.includes("/agent/")))) reload.current();
+          generation = batch.generation;
+          cursor = "?generation=" + encodeURIComponent(generation) + "&after=" + batch.latest;
+        } catch {
+          if (!signal.aborted) warn(true);
+          return;
+        }
+      }
+      if (!signal.aborted) timer = window.setTimeout(watch, 2500);
+    }
+    void watch();
+    return () => { controller.abort(); clearTimeout(timer); };
+  }, [api, events, retry]);
 
-  async function toggle(bundle: Bundle) {
-    if (!admin || lock.current || uncertain) return;
-    const start = bundle.state !== "ACTIVE";
+  async function toggle(bundle: Item) {
+    const operation = bundleAction(bundle, rows.data ?? []);
+    if (!admin || lock.current || uncertain || !operation) return;
+    const start = operation === "start";
     const action = start ? tr(inventoryText.start) : tr(inventoryText.stop);
     if (!window.confirm(action + " " + bundle.name + " " + bundle.version + "?\n" +
           tr(inventoryText.dependentServicesMayBeInterrupted))) return;
@@ -49,38 +69,23 @@ export default function Inventory({ api, admin }: { api: LocalSession; admin: bo
       if (e instanceof RequestError && e.code === "OUTCOME_UNKNOWN") block(true);
     } finally { lock.current = false; setBusy(false); }
   }
-  const refresh = () => { report(""); block(false); rows.reload(); };
+  const refresh = () => { report(""); block(false); rows.reload(); if (watchError) { warn(false); restart(n => n+1); } };
   return <Page title={tr(commonText.osgiInventory)} tools={<Refresh busy={busy} reload={refresh}/>}>
     <div className="surface stack" data-dirty={busy}>
       <div className="local-tabs">
         {[tr(inventoryText.bundles), tr(inventoryText.deploymentPackages)].map((tab, i) =>
           <button key={i} disabled={busy} aria-pressed={packages === Boolean(i)}
-            onClick={() => { search(""); select(""); show(Boolean(i)); }}>{tab}</button>)}
+            onClick={() => { show(Boolean(i)); }}>{tab}</button>)}
       </div>
-      <div className="controls">
-        <Search label={tr(inventoryText.searchNameOrVersion)} value={query} onChange={search}/>
-        {!packages && <select aria-label={tr(inventoryText.bundleState)} value={filter} onChange={e => select(e.target.value)}>
-          <option value="">{tr(inventoryText.allStates)} ({bundles.length})</option>
-          {states.map(state => <option key={state} value={state}>{stateText(state)} ({bundles.filter(b => b.state===state).length})</option>)}
-        </select>}
-      </div>
+      {watchError && <p className="notice" role="status">{zh ? "自动刷新已暂停，请手动刷新。" : "Automatic updates paused. Refresh to resume."}</p>}
       {message && <p className="notice" role="status">{message}</p>}
       <Feedback {...rows}/>
-      {rows.data && (packages ? <List name={tr(inventoryText.deploymentPackages)} key={query}
-        items={items.filter(b => match(b.name + " " + b.version))} itemKey={b => b.name + b.version}
-        columns={[tr(commonText.name), tr(commonText.version), tr(commonText.signed)]} row={b => [b.name,b.version,b.signed===true?tr(commonText.present):b.signed===false?tr(commonText.absent):"—"]}/> :
-        <List name={tr(inventoryText.bundles)} key={filter + ":" + query}
-          items={bundles.filter(b => (!filter || b.state === filter) && match(b.id + " " + b.name + " " + b.version))}
-          itemKey={b => String(b.id)}
-          columns={["ID", tr(inventoryText.symbolicName), tr(commonText.version), tr(commonText.state),
-            tr(commonText.signed), ...(admin ? [tr(commonText.actions)] : [])]}
-          row={b => [b.id, <code>{b.name}</code>, b.version,
-            <span title={b.state} className={"tag " + (b.state === "ACTIVE" ? "good" : "")}>{stateText(b.state)}</span>,
-            b.signed ? tr(commonText.present) : tr(commonText.absent),
-            ...(admin ? [b.id === 0 || /^(org\.eclipse\.(osgi|equinox|kura\.(web|management|rest|core|configuration|http|identity))|org\.apache\.felix)/.test(b.name)
-              || !["ACTIVE", "RESOLVED"].includes(b.state) || bundles.some(x => x.id !== b.id && x.name === b.name && x.version === b.version)
-              ? "—" : <button className="quiet" disabled={busy || uncertain} onClick={() => void toggle(b)}>
-                  {b.state === "ACTIVE" ? tr(inventoryText.stop) : tr(inventoryText.start)}</button>] : [])]}/>)}
+      <InventoryList key={kind} items={rows.data ?? []} kind={kind} zh={zh}
+        action={!packages && admin ? b => {
+          const action = bundleAction(b, rows.data ?? []);
+          return action && <button disabled={busy || uncertain} onClick={() => void toggle(b)}>
+            {action === "stop" ? tr(inventoryText.stop) : tr(inventoryText.start)}</button>;
+        } : undefined}/>
     </div>
   </Page>;
 }

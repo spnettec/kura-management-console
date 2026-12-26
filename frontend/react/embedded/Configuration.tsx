@@ -7,6 +7,7 @@ import { Launch, ReceiptLookup, Popup, type Management } from "./ChangeReview";
 import { InstanceButton } from "./InstanceControls";
 import { useResource, type LocalSession } from "./api";
 import { I18nProvider } from "../src/i18n/I18n";
+import { ServiceList } from "../src/features/configuration/ServiceList";
 import { ConfigurationPanel } from "../src/features/configuration/ConfigurationPanel";
 import { localReader } from "./localReader";
 import { metadataLocale, tr, type Language } from "./language";
@@ -125,25 +126,21 @@ export function Services(props: Options & { deployment?: boolean }) {
   const path = "local/v1/components/services?locale=" + locale;
   const result = useResource(path, signal =>
     api.request<{ items: Service[]; locale: string }>(path, { signal }));
-  const [search, filter] = useState("");
   const [selected, select] = useState<Service>();
   const [created, setCreated] = useState<string>();
   const [generation, bump] = useState(0);
   const [writing, setWriting] = useState(false);
   const items = result.data?.items;
-  const query = search.trim().toLowerCase();
-  const matches = items?.filter(item => [item.name, item.pid, item.factory].some(value =>
-    value?.toLowerCase().includes(query)))
-    .sort((a, b) => a.name.localeCompare(b.name, language, { numeric: true }));
+  const ordered = items?.slice().sort((a,b) => a.name.localeCompare(b.name, language, {numeric:true}));
   useEffect(() => {
     if (!items) return;
     const item = items.find(service => service.pid === (created || selected?.pid));
     if (item && created) setCreated(undefined);
-    select(item ?? (created ? undefined : matches?.[0] ?? items[0]));
+    select(item ?? (created ? undefined : ordered?.[0]));
     // Filtering the list must not navigate away from the selected settings.
   }, [items]);
   const refresh = (pid?: string) => {
-    if (pid) { filter(""); setCreated(pid); select(undefined); }
+    if (pid) { setCreated(pid); select(undefined); }
     else bump(value => value + 1);
     result.reload();
   };
@@ -161,21 +158,12 @@ export function Services(props: Options & { deployment?: boolean }) {
   </>}>
     <div className="services-grid">
       <section className="surface service-list" aria-label={tr(configurationText.serviceList)}>
-        <h2>{tr(configurationText.serviceList)}
-          {items && <small>{tr(configurationText.serviceCount, { count: matches?.length ?? 0 })}</small>}
-        </h2>
-        <input type="search" value={search} onChange={e => filter(e.target.value)}
-          placeholder={tr(configurationText.filterServices)} aria-label={tr(configurationText.filterServices)}/>
+        <h2>{tr(configurationText.serviceList)}</h2>
         <Feedback {...result}/>
-        <div className="service-items">
-          {matches?.map(item => <button type="button" key={item.pid} data-service={item.pid}
-              aria-pressed={selected?.pid === item.pid} disabled={writing}
-              onClick={() => { setCreated(undefined); select(item); }}>
-            <Icon name="services" size={17}/>
-            <span><strong>{item.name}</strong><small dir="ltr">{item.pid}</small></span>
-          </button>)}
-        </div>
-        {items && !matches?.length && <Empty>{items.length ? tr(commonText.noMatches) : tr(configurationText.noServices)}</Empty>}
+        {ordered?.length ? <ServiceList items={ordered} selected={selected?.pid} disabled={writing}
+          zh={language === "zh-CN"} icon={<Icon name="services" size={17}/>}
+          select={item => { setCreated(undefined); select(item); }}/> :
+          items && <Empty>{tr(configurationText.noServices)}</Empty>}
       </section>
       <section className="surface service-detail" aria-label={tr(configurationText.serviceSettings)}>
         {selected ? <>

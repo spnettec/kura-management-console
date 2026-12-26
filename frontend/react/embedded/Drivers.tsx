@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: EPL-2.0
+import { FieldChoices } from "../src/features/configuration/FieldChoices";
 import { displayDescription } from "../src/features/configuration/display";
 import { commonText } from "./i18n/common.ts";
 import { driversText } from "./i18n/drivers.ts";
@@ -384,34 +385,33 @@ export function Inspector({ api, pid, access, changed, onLock }: {
           disabled={disabled} change={value => change(f,value)}/>
       </div>;
     }
-    return (
-      <label key={f.id} className={draft.changes.has(f.id) ? "changed" : ""}>
+    const className = draft.changes.has(f.id) ? "changed" : "";
+    if (options.length) {
+      const choices = (options.includes(value) ? options : [value,...options]).map(op => ({
+        value:op,
+        label:f.optionLabels && Object.hasOwn(f.optionLabels, op) ? f.optionLabels[op] :
+          scriptNode && f.id === "language" ? scriptLanguageName(op) :
+          op === "true" ? tr(commonText.yes) : op === "false" ? tr(commonText.no) : op,
+      }));
+      const input = <FieldChoices id={key} value={value} options={choices} disabled={disabled}
+        change={v => change(f,v)} zh={metadataLocale()==="zh"}/>;
+      return <div key={f.id} className={"driver-choice "+className}>
         <span title={hint}>{key}</span>
-        {options.length ? (
-          <select
-            value={value}
-            disabled={disabled}
-            onChange={(e) => change(f, e.target.value)}
-          >
-            {!options.includes(value) && (
-              <option value={value}>{value || "—"}</option>
-            )}
-            {options.map((op) => (
-              <option key={op} value={op}>
-                {f.optionLabels && Object.hasOwn(f.optionLabels, op) ? f.optionLabels[op] :
-                  scriptNode && f.id === "language" ? scriptLanguageName(op) :
-                  op === "true" ? tr(commonText.yes) : op === "false" ? tr(commonText.no) : op}
-              </option>
-            ))}
-          </select>
-        ) : (
+        {choices.length <= 3 ? input : <details>
+          <summary>{choices.find(o => o.value === value)?.label || "—"}</summary>
+          {input}
+        </details>}
+      </div>;
+    }
+    return (
+      <label key={f.id} className={className}>
+        <span title={hint}>{key}</span>
           <input
             aria-label={f.id}
             value={value}
             disabled={disabled}
             onChange={(e) => change(f, e.target.value)}
           />
-        )}
       </label>
     );
   }

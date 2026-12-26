@@ -1,5 +1,6 @@
-import { Alert, Button, Checkbox, Input, Modal, Select, Space } from "antd";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { Alert, Button, Checkbox, Input, Modal, Space } from "antd";
+import { FieldChoices } from "./FieldChoices";
+import { type Ref, useImperativeHandle, type ReactNode, useEffect, useRef, useState } from "react";
 import { ApiError } from "../../api/errors";
 import { canWriteComponent, dedicated, type ComponentReader, type Receipt } from "./ComponentReader";
 import { errorText, useI18n } from "../../i18n/I18n";
@@ -12,7 +13,10 @@ export type ApplyObserver = {
 export type TextEditor = (field: Property, value: string, change: (value: string) => void, disabled: boolean,
   read: (key: string) => string | undefined, pid: string) => ReactNode;
 
-export function ConfigurationEditor({ view, reader, onBusy, onReadback, textEditor, observer }: {
+export type EditorHandle = { edit: (id: string) => void };
+export function ConfigurationEditor({ ref, onBlocked, view, reader, onBusy, onReadback, textEditor, observer }: {
+  ref?: Ref<EditorHandle>;
+  onBlocked: (blocked: boolean) => void;
   view: Configuration;
   reader: ComponentReader;
   onBusy: (busy: boolean) => void;
@@ -20,12 +24,14 @@ export function ConfigurationEditor({ view, reader, onBusy, onReadback, textEdit
   textEditor?: TextEditor;
   observer?: ApplyObserver;
 }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const [single, setSingle] = useState<string>();
   const [open, setOpen] = useState(false);
   const [values, setValues] = useState<Record<string, string>>({});
   const [confirmed, setConfirmed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [blocked, setBlocked] = useState(false);
+  useEffect(() => onBlocked(blocked), [blocked, onBlocked]);
   const [error, setError] = useState<unknown>();
   const [imported, setImported] = useState<ReadonlySet<string>>(new Set());
   const [matched, setMatched] = useState(false);
@@ -40,6 +46,14 @@ export function ConfigurationEditor({ view, reader, onBusy, onReadback, textEdit
     if (field.redacted || !field.present) return isArray(field) ? "[]" : field.type === "BOOLEAN" ? "false" : "";
     return isArray(field) ? JSON.stringify(field.value) : String(field.value ?? "");
   }
+  useImperativeHandle(ref, () => ({
+    edit(id) {
+      const field = fields.find(f => f.id === id);
+      if (!field || !allowed || busy || blocked || open) return;
+      setSingle(id); setImported(new Set()); setConfirmed(false);
+      setValues({ [id]: initial(field) }); setOpen(true);
+    },
+  }));
   function read(key: string) {
     const field = view.properties.find(p => p.id === key);
     if (!field || field.deferred || field.redacted || field.type === "PASSWORD" || isArray(field)) return;
@@ -145,7 +159,7 @@ export function ConfigurationEditor({ view, reader, onBusy, onReadback, textEdit
         {taskId && <span>{t("configuration.taskId")}: {taskId}</span>}
         {taskId && reader.check && <Button loading={busy} disabled={busy} onClick={() => void check()}>{t("configuration.checkSubmission")}</Button>}
       </Space>} />}
-    <Button disabled={!allowed || blocked || busy || fields.length === 0} onClick={() => { setImported(new Set()); setOpen(true); }}>{t("configuration.edit")}</Button>
+    <Button disabled={!allowed || blocked || busy || fields.length === 0} onClick={() => { setSingle(undefined); setImported(new Set()); setOpen(true); }}>{t("configuration.edit")}</Button>
     {allowed && reader.preview && !blocked && (view.fieldCount ?? view.properties.length) <= 512 &&
       <details className="configuration-import">
         <summary>{t("configuration.previewFile")}</summary>
@@ -153,27 +167,25 @@ export function ConfigurationEditor({ view, reader, onBusy, onReadback, textEdit
         <input type="file" accept=".xml,.json" aria-label={t("configuration.previewFile")} disabled={busy || open}
           onChange={e => {
             const file = e.target.files?.[0]; e.target.value = "";
-            if (file) void preview(file);
+            if (file) { setSingle(undefined); void preview(file); }
           }}/>
         {matched && <p role="status">{t("configuration.previewUnchanged")}</p>}
       </details>}
-    <Modal destroyOnHidden open={open} title={t("configuration.edit")} onCancel={() => { if (!busy) { setOpen(false); setValues({}); setConfirmed(false); } }}
+    <Modal className="gw-edit-dialog" width={720} destroyOnHidden open={open} title={t("configuration.edit")} onCancel={() => { if (!busy) { setOpen(false); setValues({}); setConfirmed(false); } }}
       footer={<Space><Button disabled={busy} onClick={() => { setOpen(false); setValues({}); setConfirmed(false); }}>{t("configuration.cancel")}</Button>
         <Button type="primary" loading={busy} disabled={!allowed || !confirmed || selected.length === 0 || blocked || busy} onClick={() => void save()}>{t("configuration.submit")}</Button></Space>}>
-      <p>{t("configuration.writeKeep")}</p>
-      <p className="muted">{t("configuration.writeValues")}</p>
+      <code className="gw-edit-pid">{view.pid}</code><p>{t("configuration.writeKeep")}</p>
+      {!single && <p className="muted">{t("configuration.writeValues")}</p>}
       {error != null && <Alert type="error" showIcon title={errorText(error, t)} />}
-      <div style={{ maxHeight: "48vh", overflowY: "auto" }}>
-        {fields.sort((a, b) => Number(imported.has(b.id)) - Number(imported.has(a.id))).map(field => <div key={field.id} style={{ marginBlock: 12 }}>
+      <div className="gw-edit-fields">
+        {fields.filter(field => !single || single === field.id).sort((a, b) => Number(imported.has(b.id)) - Number(imported.has(a.id))).map(field => <div key={field.id} className="gw-edit-field">
           <Checkbox disabled={busy} checked={Object.hasOwn(values, field.id)} onChange={e => {
             setConfirmed(false); setValues(previous => { if (e.target.checked) return { ...previous, [field.id]: initial(field) }; const next = { ...previous }; delete next[field.id]; return next; });
           }}>{field.name || field.id} · {field.id} · {t("configuration.setValue")}</Checkbox>
           {Object.hasOwn(values, field.id) && (isArray(field)
             ? <Input.TextArea aria-label={field.id} disabled={busy} value={values[field.id]} onChange={e => change(field.id, e.target.value)} />
-            : field.options?.length ? <Select aria-label={field.id} disabled={busy} value={values[field.id]} style={{ width: "100%" }}
-              options={field.options.map(option => ({ value: option.value, label: option.label || option.value }))} onChange={value => change(field.id, value)} />
-            : field.type === "BOOLEAN" ? <Select aria-label={field.id} disabled={busy} value={values[field.id]} style={{ width: "100%" }}
-              options={[{ value: "true", label: "true" }, { value: "false", label: "false" }]} onChange={value => change(field.id, value)} />
+            : field.options?.length || field.type === "BOOLEAN" ? <FieldChoices id={field.id} disabled={busy}
+                zh={locale === "zh-CN"} options={field.options} value={values[field.id]} change={value => change(field.id, value)}/>
               : field.redacted ? <Input.Password aria-label={field.id} autoComplete="new-password" disabled={busy} value={values[field.id]} onChange={e => change(field.id, e.target.value)} />
                 : (field.type === "STRING" ? textEditor?.(field, values[field.id], value => change(field.id, value), busy, read, view.pid) : null)
                   ?? (field.type === "STRING" && (imported.has(field.id) || initial(field).includes("\n") || initial(field).length > 140) ? <Input.TextArea aria-label={field.id} autoSize={{minRows: 3, maxRows: 12}} disabled={busy} value={values[field.id]} onChange={e => change(field.id, e.target.value)} />

@@ -202,7 +202,7 @@ function Console({ api, account, language, signedIn, signedOut, toggle }: {
       ...tool("logs", tr(commonText.deviceLogs), <Logs api={api}/>),
       ...tool("diagnostics", tr(commonText.diagnostics), <Diagnostics {...parts} inventory={available("inventory")} properties={available("device")}/>),
       ...tool("events", tr(commonText.systemEvents), <Events api={api}/>),
-      ...tool("inventory", tr(commonText.osgiInventory), <Inventory api={api} admin={admin}/>),
+      ...tool("inventory", tr(commonText.osgiInventory), <Inventory api={api} admin={admin} events={available("events")}/>),
       ...tool("deployment", tr(shellText.deployment), <Extensions {...parts} id="deployment" inventory={available("inventory")}/>),
     ]},
     { title: tr(shellText.dataConnectivity), icon: "wires", tools: [

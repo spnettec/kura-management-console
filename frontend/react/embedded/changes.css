@@ -101,3 +101,19 @@ body:has(.change-dialog[open]) { overflow: hidden; }
   .wire-tools button { padding: 6px 8px; }
   .page > .title .actions { margin-left: 0; }
 }
+
+.local-form label { grid-template-columns: minmax(0, 1fr); }
+.local-form select.factory-options { padding: 4px; height: auto; max-height: min(216px, 30dvh); overflow: auto; }
+.factory-options option { padding: 7px 9px; border-radius: 4px; white-space: normal; overflow-wrap: anywhere; }
+.factory-options option:checked { background: #e1f5ee; color: #005d4b; }
+.change-body .local-form, .change-grid > *, .local-form label > * { min-width: 0; max-width: 100%; }
+@media (max-width: 560px) {
+  .change-grid { grid-template-columns: minmax(0, 1fr); }
+  .change-body { padding: 14px; }
+}
+.change-body > div:not([hidden]):has(> .instance-form) {
+  display: flex; flex-direction: column; min-height: 0; flex: 1 1 auto;
+}
+.change-body .instance-form { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+.instance-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-height: 0; overflow: auto; padding: 3px; }
+.instance-form .change-foot { flex: none; padding-top: 12px; margin-top: 0; }

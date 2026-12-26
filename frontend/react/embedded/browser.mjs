@@ -323,7 +323,7 @@ for (const gateway of [origin, httpOrigin]) test("services preview an automatic 
   await page.locator('[data-service="clock"]').click();
   await page.getByText("时钟主机",{exact:true}).waitFor();
   assert.equal(await page.getByText(/TextArea/).count(), 0);
-  assert.equal(await page.locator("#configuration-pid").count(), 0);
+  assert.equal(await page.getByRole("combobox",{name:"配置 PID"}).count(), 0);
   assert.equal(await button("删除实例").count(), 0);
   assert.equal(await page.getByRole("link",{name:"安装部署包"}).getAttribute("href"), "#/deployment");
   const filter = page.locator(".service-list input");
@@ -641,9 +641,10 @@ test("validation on a read-only copy never enables a write or includes protected
       else return false;
       return true;
     }});
-  const picker = page.locator("#configuration-pid");
+  const picker = page.getByRole("combobox",{name:"配置 PID"});
+  await picker.click();
   await picker.fill("A");
-  await page.locator(".ant-select-item-option").first().click();
+  await page.getByRole("listbox").getByRole("option").first().click();
   await button("读取配置详情").click();
   await button("校验副本 · initCode").click();
   await page.getByText("Groovy",{exact:true}).first().waitFor();
@@ -681,8 +682,10 @@ test("component script editing and log capture do not bypass confirmation or ret
       } else return false;
       return true;
     }});
-  await page.locator("#configuration-pid").fill("Test");
-  await page.locator(".ant-select-item-option").first().click();
+  const picker = page.getByRole("combobox",{name:"配置 PID"});
+  await picker.click();
+  await picker.fill("Test");
+  await page.getByRole("listbox").getByRole("option").first().click();
   await button("读取配置详情").click();
   await button("修改配置").click();
   await page.getByRole("checkbox",{name:/script.*设置新值/}).check();
@@ -995,4 +998,172 @@ test("a changed network provider or changed configuration invalidates an edit", 
   await page.getByText(/网络配置或服务已变化/).waitFor();
   assert.equal(read,2);
   assert.deepEqual(writes,[]);
+});
+
+async function capture(page, name) {
+  if (!process.env.KURA_LAYOUT_EVIDENCE) return;
+  await page.evaluate(() => Promise.allSettled(document.getAnimations().filter(a=>a.effect?.getTiming().iterations===1).map(a=>a.finished)));
+  await page.screenshot({
+    path: process.env.KURA_LAYOUT_EVIDENCE + "/" + name + ".png", animations: "disabled",
+  });
+}
+
+test("service choices stay below their labels and direct edit preserves the confirmation step", async t => {
+  const { page, button } = await load(t, { view:"services", features:["components","configuration"],
+    async handle({ path, json, url }) {
+      if (path === "local/v1/components/services") await json({locale:"zh",items:[
+        {pid:"mqtt.line-a",name:"MQTT 客户端连接",factory:"lab.mqtt",removable:true},
+        {pid:"opc.line-b",name:"OPC UA 服务器",factory:"lab.opcua",removable:true},
+      ]});
+      else if (path === "local/v1/configuration") await json({
+        pid:url.searchParams.get("pid"),locale:"zh",revision:"a".repeat(64),writable:true,updateEnabled:true,
+        fieldPage:0,fieldCount:3,fieldPageSize:128,properties:[
+          {id:"mode",name:"传输模式",type:"STRING",present:true,value:"A",redacted:false,editable:true,
+            options:[{value:"A",label:"自动"},{value:"B",label:"按需发送"},{value:"C",label:"仅接收"}]},
+          {id:"enabled",name:"自动连接",type:"BOOLEAN",present:true,value:true,redacted:false,editable:true},
+          {id:"host",name:"服务器地址",type:"STRING",present:true,value:"broker.example.test",redacted:false,editable:true},
+        ]});
+      else if (path === "local/v1/components/catalog") await json({
+        factories:["mqtt","opcua","log","time","tcp","archive","ext"].map(factory=>({factory,kind:"component"})),
+        labels:{mqtt:{name:"MQTT 客户端连接"},opcua:{name:"OPC UA 服务器"},log:{name:"日志提供程序"},
+          time:{name:"时间同步服务"},tcp:{name:"文本套接字客户端"},archive:{name:"归档"},ext:{name:"Ext".repeat(64)}},
+        instances:{},drivers:[],
+      });
+      else return false;
+      return true;
+    },
+  });
+  await page.locator('[data-service="mqtt.line-a"]').click();
+  await button("修改 传输模式").waitFor();
+  const mode = page.getByRole("row").filter({hasText:"传输模式"});
+  await mode.getByText("自动",{exact:true}).waitFor();
+  assert.equal(await mode.locator(".configuration-value").innerText(),'"A"');
+  await capture(page,"services");
+  for (const width of [1366,768,390]) {
+    await page.setViewportSize({width,height:844});
+    await button("修改 传输模式").click();
+    const dialog = page.getByRole("dialog");
+    await dialog.getByRole("radio",{name:"按需发送"}).check();
+    assert.ok(await button("确认并提交").isDisabled());
+    assert.ok(await dialog.evaluate(el => {
+      const label = el.querySelector(".gw-edit-field .ant-checkbox-wrapper");
+      const list = el.querySelector(".field-choices");
+      return label.getBoundingClientRect().bottom <= list.getBoundingClientRect().top &&
+        el.scrollWidth <= el.clientWidth+1 && document.documentElement.scrollWidth <= innerWidth+1;
+    }));
+    await capture(page,"edit-"+width);
+    await dialog.getByRole("button",{name:/取\s*消/}).click();
+    await dialog.waitFor({state:"hidden"});
+  }
+  await button("新建组件").click();
+  const picker = page.locator("select.factory-options");
+  await picker.selectOption("mqtt");
+  assert.ok(await picker.evaluate(el => el.size > 1 && el.closest("dialog").scrollWidth <= el.closest("dialog").clientWidth+1));
+  assert.ok(await picker.evaluate(el => {
+    const bounds = el.closest("dialog").getBoundingClientRect();
+    const footer = el.closest("form").querySelector(".change-foot").getBoundingClientRect();
+    return footer.bottom <= bounds.bottom && footer.top >= el.getBoundingClientRect().bottom;
+  }));
+  await capture(page,"factory-mobile");
+});
+
+test("OSGi event refresh retains filters and protects ambiguous and core targets", async t => {
+  let reads=0;
+  const { page, button } = await load(t, {view:"inventory",features:["events","inventory"],
+    async handle({path,json,url}) {
+      if (path === "inventory/v1/bundles") {
+        reads++;
+        const item = (id,name,state="ACTIVE") => ({id,name,state,version:"1.0.0",signed:true});
+        await json({bundles:[item(1,"org.eclipse.osgi"),item(4,"sample.duplicate"),item(5,"sample.duplicate"),
+          item(7,"sample.mqtt",reads===1?"RESOLVED":"ACTIVE")]});
+      } else if (path === "local/v1/events") await json({generation:"abc",latest:2,gap:false,
+        events:url.searchParams.has("after")?[{topic:"org/osgi/framework/BundleEvent/STARTED"}]:[]});
+      else if (path === "inventory/v1/deploymentPackages") await json({deploymentPackages:[
+        {name:"iot-services",version:"1.1",bundleInfos:[{name:"sample.mqtt",version:"1.0.0",state:"ACTIVE"}]},
+      ]});
+      else return false;
+      return true;
+    },
+  });
+  await button("启动").waitFor();
+  assert.equal(await button("停止").count(),0);
+  await page.locator(".gw-inventory input").fill("mqtt");
+  await button("停止").waitFor({timeout:6000});
+  assert.equal(await page.locator(".gw-inventory input").inputValue(),"mqtt");
+  await button("部署包").click();
+  await page.locator(".gw-inventory summary").click();
+  await page.getByText(/sample.mqtt/).waitFor();
+});
+
+test("overview includes the network addresses reported by the gateway", async t => {
+  const { page } = await load(t,{view:"home",features:["device","diagnostics"],
+    async handle({path,json}) {
+      if(path==="system/v1/properties/framework") await json({deviceName:"Test gateway",modelName:"Edge 1",
+        platform:"aarch64",javaVmVersion:"21",osName:"Linux",kuraVersion:"6.0",osgiFirmwareName:"Equinox"});
+      else if(path==="local/v1/diagnostics/status") await json({interfaces:[{name:"eth0",up:true,addresses:["192.0.2.5","2001:db8::5"]}]});
+      else return false;
+      return true;
+    }});
+  await page.getByText(/192.0.2.5.*2001:db8::5/).waitFor();
+  await capture(page,"overview");
+});
+
+test("long PID choices expand in flow and only a list selection can reach the reader", async t => {
+  const pids = Array.from({length:1250},(_,i)=>"com.example.sensors."+i);
+  const reads = [];
+  const { page, button } = await load(t,{view:"configuration",features:["configuration"],
+    async handle({path,url,json}) {
+      if (path==="configuration/v2/configurableComponents") await json({pids});
+      else if(path==="local/v1/configuration") {
+        const pid=url.searchParams.get("pid");
+        reads.push(pid);
+        await json({pid,locale:"zh",fieldPage:0,fieldCount:0,fieldPageSize:128,properties:[]});
+      } else return false;
+      return true;
+    }});
+  await page.setViewportSize({width:390,height:844});
+  const combo = page.getByRole("combobox",{name:"配置 PID"});
+  await combo.click();
+  assert.equal(await page.getByRole("option").count(),40);
+  await combo.fill("1249");
+  assert.ok(await combo.evaluate(el=>{
+    const container=el.closest(".component-picker");
+    const bounds=container.querySelector("ul").getBoundingClientRect();
+    return el.getBoundingClientRect().bottom <= bounds.top && bounds.bottom <= container.querySelector("button").getBoundingClientRect().top
+      && document.documentElement.scrollWidth <= innerWidth+1;
+  }));
+  await combo.press("ArrowDown");
+  await combo.press("Enter");
+  await button("读取配置详情").click();
+  await page.getByRole("table").first().waitFor();
+  assert.deepEqual(reads,[pids[1249]]);
+});
+
+test("driver options remain in the field grid with long translated labels", async t => {
+  const item = {pid:"lab.plc.1",name:"生产线模拟驱动",kind:"driver",factory:"lab.plc"};
+  const {page} = await load(t,{view:"drivers",features:["wires"],
+    async handle({path,json,url}) {
+      if(path==="workspace/v1/directory") await json({items:url.searchParams.has("driver")?[]:[item],drivers:1,
+        counts:{[item.pid]:0},assets:0,total:url.searchParams.has("driver")?0:1,page:0,size:30});
+      else if(path==="workspace/v1/detail") await json({item,page:0,size:50,total:0,revision:"test",channels:{},fields:[
+        {id:"enabled",type:"BOOLEAN",name:"启用采集",options:[],value:"true",writable:true},
+        {id:"mode",type:"STRING",name:"采集方式",value:"A",options:["A","B","C","D"],
+          optionLabels:{A:"定时采集",B:"按需读取",C:"监听变化",D:"按设备上报周期同步采集数据（保留源时间戳）"},writable:true},
+        {id:"host",type:"STRING",name:"主机",options:[],value:"192.0.2.11",writable:true},
+      ]});
+      else return false;
+      return true;
+    }});
+  await page.locator("[data-item]").first().click();
+  await page.locator(".driver-choice summary").click();
+  await page.getByRole("radio",{name:"按需读取"}).check();
+  for(const width of [1440,1024,390]){
+    await page.setViewportSize({width,height:900});
+    assert.ok(await page.locator(".driver-choice").last().evaluate(el => {
+      const label=el.querySelector("span"), choices=el.querySelector(".field-choices");
+      return label.getBoundingClientRect().bottom<=choices.getBoundingClientRect().top &&
+        el.scrollWidth <= el.clientWidth+1 && document.documentElement.scrollWidth<=innerWidth+1;
+    }));
+    if(width===1440) await capture(page,"drivers");
+  }
 });

@@ -1,0 +1,7 @@
+/* SPDX-License-Identifier: EPL-2.0 */
+.field-choices > input { width: 100%; border: 1px solid #bdcdd8; border-radius: 6px; padding: 7px 10px; margin-bottom: 8px; }
+.field-choices > div { display: flex; flex-wrap: wrap; gap: 6px; max-height: 172px; overflow: auto; }
+.field-choices label { display: flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 7px; border: 1px solid #d8e1e8; background: white; cursor: pointer; min-width: 0; }
+.field-choices label:has(:checked) { background: #e3f5ee; border-color: #76bba7; color: #075944; }
+.field-choices input[type=radio] { margin: 0; accent-color: #117461; flex: none; }
+.field-choices span { white-space: normal; overflow-wrap: anywhere; }

@@ -25,6 +25,7 @@ function InstanceForm({ data, target, task }: { data: Catalog; target: Target; t
   const newService = kind === "component" && target.newService;
   const [generatedPid] = useState(() => newService ? "service-" + operationId() : undefined);
   const [mode, choose] = useState(pid ? (wire ? "detach" : "delete") : "create");
+  const [factoryQuery, filterFactories] = useState("");
   const [factoryId, changeType] = useState("");
   const [existing, select] = useState("");
   const [query, search] = useState("");
@@ -57,7 +58,8 @@ function InstanceForm({ data, target, task }: { data: Catalog; target: Target; t
       mode === "detach" ? tr(configurationText.removeFromCanvas) : tr(commonText.deleteInstance);
     task.preview({ path: command, body, label: verb + " · " + id });
   }
-  return <form className="local-form" onSubmit={e => { e.preventDefault(); send(new FormData(e.currentTarget)); }}>
+  return <form className="local-form instance-form" onSubmit={e => { e.preventDefault(); send(new FormData(e.currentTarget)); }}>
+    <div className="instance-fields">
     {!pid && !newService && (kind === "component" || wire) && <div className="change-tabs">
       <button type="button" aria-pressed={create} onClick={() => choose("create")}>{tr(configurationText.createInstance)}</button>
       {wire && <button type="button" aria-pressed={mode === "place"} onClick={() => choose("place")}>
@@ -66,10 +68,14 @@ function InstanceForm({ data, target, task }: { data: Catalog; target: Target; t
         {wire ? tr(configurationText.deleteUnplaced) : tr(commonText.deleteInstance)}</button>
     </div>}
     {create ? <>
+      {types.length > 6 && <label>{tr(configurationText.filterFactories)}
+        <input type="search" value={factoryQuery} onChange={e => filterFactories(e.target.value)}/>
+      </label>}
       <label>{tr(configurationText.componentFactory)}
-        <select required name="factory" value={type?.factory ?? ""} onChange={e => changeType(e.target.value)}>
+        <select className="factory-options" size={Math.max(2, Math.min(types.length + Number(newService), 6))} required name="factory" value={type?.factory ?? ""} onChange={e => changeType(e.target.value)}>
           {newService && <option value="">{tr(configurationText.selectFactory)}</option>}
-          {types.map(t => <option key={t.factory} value={t.factory}>{label(t.factory)}</option>)}
+          {types.filter(t => t.factory === type?.factory ||
+            (label(t.factory) + " " + t.factory).toLowerCase().includes(factoryQuery.trim().toLowerCase())).map(t => <option key={t.factory} value={t.factory}>{label(t.factory)}</option>)}
         </select>
         {type && <small>{type.factory}</small>}
         {!types.length && <small>{tr(configurationText.noAvailableFactory)}</small>}
@@ -115,6 +121,7 @@ function InstanceForm({ data, target, task }: { data: Catalog; target: Target; t
     </div>}
     {mode === "delete" && <p className="change-warning">{tr(configurationText.deletingRemovesTheInstanceAndItsConfigurationRemove)}</p>}
     {mode === "detach" && <p className="change-warning">{tr(configurationText.removesTheNodeAndIncidentWiresTheInstance)}</p>}
+    </div>
     <div className="change-foot">
       <button type="button" disabled={task.busy} onClick={task.close}>{tr(commonText.cancel)}</button>
       <button type="submit" className="primary" disabled={task.busy || (create ? !type : !selected)}>
