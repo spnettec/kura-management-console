@@ -106,7 +106,7 @@ try {
       if (report.pages.includes("services")) {
         stage = "service directory and new component";
         await nav("services").click();
-        await page.locator(".service-list h2 small").waitFor();
+        await page.locator(".service-list .gw-search small").waitFor();
         ok("local/v1/components/services");
         await inspectDialog("新建组件",'select[name="factory"]');
         report.migration.push("services");
