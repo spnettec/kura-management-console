@@ -80,11 +80,12 @@ export function CatalogPanel({ gateway, user, stale, services = false }: { gatew
   async function runCatalog(
     method: string,
     extra: { target?: string; locale?: string; snapshotId?: string } = {},
+    afterWrite = false,
   ): Promise<unknown> {
     if (!canRead || busy || lifetime.current.signal.aborted) return;
     setBusy(true);
     setError(undefined);
-    setNotice(undefined);
+    if (!afterWrite) setNotice(undefined);
     try {
       const accepted = await api<{ id: string }>(
         `/gateways/${encodeURIComponent(gateway.id)}/tasks`,
@@ -142,9 +143,9 @@ export function CatalogPanel({ gateway, user, stale, services = false }: { gatew
     }
   }
 
-  async function inventory(kind: "bundles" | "systemPackages" | "deploymentPackages", set: (rows?: Item[]) => void) {
+  async function inventory(kind: "bundles" | "systemPackages" | "deploymentPackages", set: (rows?: Item[]) => void, afterWrite = false) {
     set(undefined);
-    const result = await runCatalog("kura.inventory." + kind);
+    const result = await runCatalog("kura.inventory." + kind, {}, afterWrite);
     if (result === undefined) return;
     const rows = inventoryRows(result, kind);
     if (rows) set(rows); else invalid();
@@ -154,7 +155,7 @@ export function CatalogPanel({ gateway, user, stale, services = false }: { gatew
     const action = bundleAction(item, bundleList ?? []);
     if (!action || !canAdmin || !canRead || busy) return;
     const result = await runAdmin({ method: "kura.bundle." + action, target: item.name, version: item.version }, item.name);
-    if (result !== undefined) await inventory("bundles", setBundleList);
+    if (result !== undefined) await inventory("bundles", setBundleList, true);
   }
 
   async function loadSummary() {

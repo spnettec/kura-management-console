@@ -24,7 +24,7 @@ function entries(data: unknown, factories: boolean): Entry[] | undefined {
 
 export function ServiceBrowser({ reader, canRead, canAdmin, busy, read, write, invalid, gatewayName }: {
   reader: ComponentReader; canRead: boolean; canAdmin: boolean; busy: boolean; gatewayName: string;
-  read: (method: string, params?: {target: string; locale: string}) => Promise<unknown>;
+  read: (method: string, params?: {target: string; locale: string}, afterWrite?: boolean) => Promise<unknown>;
   write: (body: Record<string, unknown>, detail: string) => Promise<unknown>;
   invalid: () => void;
 }) {
@@ -40,15 +40,22 @@ export function ServiceBrowser({ reader, canRead, canAdmin, busy, read, write, i
   function choose(entry?: Entry) {
     select(entry); setDetail(undefined); setPid("");
   }
-  async function load(factory: boolean, focus?: string) {
+  async function load(factory: boolean, focus?: string, afterWrite = false) {
     if (disabled || !canRead) return;
     choose(); setList(undefined); switchMode(factory);
-    const value = await read(factory ? "kura.factory.list" : "kura.configuration.factoryPids");
+    const value = await read(factory ? "kura.factory.list" : "kura.configuration.factoryPids", undefined, afterWrite);
     if (value === undefined) return;
     const rows = entries(value, factory);
     if (!rows) return invalid();
-    setList(rows);
-    if (focus) choose(rows.find(row => row.pid === focus));
+    // A new instance can sort after thousands of assets. Keep it in the first
+    // batch of results without expanding the whole list or moving later selections.
+    const created = focus && rows.find(row => row.pid === focus);
+    if (created) {
+      setList([created, ...rows.filter(row => row !== created)]);
+      choose(created);
+    } else {
+      setList(rows);
+    }
   }
   async function inspect(method: string, target: string) {
     setDetail(undefined);
@@ -66,7 +73,7 @@ export function ServiceBrowser({ reader, canRead, canAdmin, busy, read, write, i
     if (!target || (!create && !selected.factory)) return;
     const result = await write({method:create ? "kura.factory.create" : "kura.factory.delete",
       pid:selected.pid, ...(create ? {target} : {}), takeSnapshot:true}, target);
-    if (result !== undefined) await load(false, create ? target : undefined);
+    if (result !== undefined) await load(false, create ? target : undefined, true);
   }
   const factory = factories ? selected?.pid : selected?.factory;
   return <div className="gw-catalog-services">

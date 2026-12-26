@@ -86,6 +86,11 @@
 .tool-card h3 { margin-block-end: 10px; }
 .tool-card p { line-height: 1.7; }
 .tool-card .ant-table-content { overflow-x: auto; }
+/* Long OSGi targets must wrap within the value column. Ant sets the
+   automatic table layout inline when horizontal scrolling is enabled. */
+.tool-card .configuration-panel .ant-table-content > table { table-layout: fixed !important; }
+.tool-card .configuration-panel .configuration-value { white-space: pre-wrap; overflow-wrap: anywhere; }
+.tool-card .configuration-panel .ant-table-cell .ant-btn-sm { white-space: nowrap; }
 .tool-card .ant-input-number, .tool-card .ant-select { max-inline-size: 100%; }
 .tool-card .ant-btn, .package-panel .ant-btn { white-space: normal; block-size: auto; min-block-size: 35px; }
 .fingerprint { display: block; color: var(--secondary); margin-block: -6px 20px; }

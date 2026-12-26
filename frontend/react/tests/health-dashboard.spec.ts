@@ -787,7 +787,9 @@ test("per-gateway catalog shares the instance editor and checks task ownership b
       {pid:"line.a",factoryPid:"lab.mqtt"},{pid:"line.b",factoryPid:"lab.opcua"}];
     else if (body.operation === "kura.configuration.get") result = {
       pid:body.kuraConfiguration.pid,locale:"zh",revision:"c".repeat(64),writable:true,updateEnabled:true,
-      properties:[{id:"enabled",name:"自动启动",value:true,type:"BOOLEAN",redacted:false,present:true,editable:true}]};
+      properties:[{id:"enabled",name:"自动启动",value:true,type:"BOOLEAN",redacted:false,present:true,editable:true},
+        {id:"SslManagerService.target",type:"STRING",redacted:false,present:true,editable:false,
+          value:"(kura.service.pid="+"org.eclipse.kura.ssl.".repeat(14)+"SslManagerService)"}]};
     else if (method === "kura.system.frameworkProperties") result = {deviceName:"Line A",modelName:"GW-200",javaVersion:"21"};
     else if (method === "kura.inventory.bundles") result = {bundles:[
       {id:1,name:"org.eclipse.osgi",version:"3.25.0",state:"ACTIVE",signed:true},
@@ -813,6 +815,9 @@ test("per-gateway catalog shares the instance editor and checks task ownership b
   await page.locator('[data-service="line.a"]').click();
   await expect(button("修改 自动启动")).toBeVisible();
   await expect(button("读取配置详情")).toBeEnabled();
+  const table = page.locator(".gw-service-browser .ant-table-content");
+  expect(await table.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+  expect(await button("修改 自动启动").evaluate(el => el.clientWidth)).toBeGreaterThan(40);
   if (process.env.KURA_LAYOUT_EVIDENCE) await page.screenshot({path:process.env.KURA_LAYOUT_EVIDENCE+"/center-services.png",animations:"disabled"});
   await button("修改 自动启动").click();
   await page.getByRole("radio",{name:"否",exact:true}).check();
@@ -861,7 +866,8 @@ for (const role of ["admin","operator"]) test("service lifecycle uses the select
     if (read?.method==="kura.factory.list") result=["lab.mqtt","lab.opcua"];
     else if (read?.method==="kura.factory.definition") result={pid:read.target,locale:read.locale,
       properties:[{id:"topic",type:"STRING",value:"lab/devices",present:true,redacted:false}]};
-    else if (read?.method==="kura.configuration.factoryPids") result=writes.length===1?[{pid:"line.a",factoryPid:"lab.mqtt"}]:[];
+    else if (read?.method==="kura.configuration.factoryPids") result=writes.length===1
+      ? [...Array.from({length:1250},(_,i) => ({pid:"asset-"+i})),{pid:"line.a",factoryPid:"lab.mqtt"}] : [];
     else if (write) {
       writes.push(write);
       result=write.method==="kura.factory.create"?{created:true,pid:write.target,factoryPid:write.pid}:{deleted:true,pid:write.pid};
@@ -893,6 +899,7 @@ for (const role of ["admin","operator"]) test("service lifecycle uses the select
   await button("删除工厂实例").click();
   await page.locator(".ant-popconfirm .ant-btn-primary").click();
   await expect(page.locator(".gw-directory")).toContainText("没有匹配的记录");
+  await expect(page.locator(".ant-alert-success")).toContainText("line.a");
   expect(writes).toEqual([{method:"kura.factory.create",pid:"lab.mqtt",target:"line.a",takeSnapshot:true},
     {method:"kura.factory.delete",pid:"line.a",takeSnapshot:true}]);
 });
