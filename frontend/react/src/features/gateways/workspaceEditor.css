@@ -1,0 +1,21 @@
+/* SPDX-License-Identifier: EPL-2.0 */
+.remote-workspace {
+  --line: #dae3eb;
+  --green: #007765;
+  --dim: #5d7186;
+  font: 14px/1.5 system-ui, "PingFang SC", "Microsoft Yahei", sans-serif;
+  color: #172f47;
+  min-width: 0;
+}
+.remote-workspace .page { height: max(610px, calc(100dvh - 296px)); padding: 0; gap: 12px; }
+.remote-workspace .page .title, .remote-workspace .title .actions { flex-wrap: wrap; gap: 10px; }
+.remote-workspace .title h1 { font-size: 18px; }
+.remote-workspace .graphgrid { grid-template-columns: minmax(0, 1fr) minmax(360px, 34%); }
+.remote-workspace .inspector .subtitle { flex-wrap: wrap; }
+.remote-workspace .subtitle h2 { white-space: normal; }
+.remote-workspace .page .panel { min-width: 0; }
+@media (max-width: 820px) {
+  .remote-workspace .page { height: auto; }
+  .remote-workspace .graphgrid { grid-template-columns: minmax(0, 1fr); }
+  .remote-workspace .board { min-height: 380px; }
+}

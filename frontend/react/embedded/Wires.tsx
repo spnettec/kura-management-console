@@ -446,7 +446,7 @@ function Canvas({
       {notice && notice !== tr(wiresText.savedAndVerified) && <div role="alert">{notice}</div>}
       {!writable && (
         <div className="notice">
-          {tr(wiresText.thisTopologyExceedsTheConditionalWriteLimitYou)}
+          {api.readOnlyReason ?? tr(wiresText.thisTopologyExceedsTheConditionalWriteLimitYou)}
         </div>
       )}
       <div className="wire-tools">

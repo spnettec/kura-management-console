@@ -17,6 +17,8 @@ export function chooseLanguage(value: Language) {
   try { localStorage.setItem(storageKey, value); } catch { /* In memory only. */ }
   return value;
 }
+// A remote workspace follows the center locale without changing gateway preferences.
+export function useCenterLocale(value: Language) { language = value; }
 export function metadataLocale() { return language === "zh-CN" ? "zh" : "en"; }
 // Feature-specific resources ship with the page that uses them. OSGi metadata
 // is already localized by the gateway and must never be passed through here.

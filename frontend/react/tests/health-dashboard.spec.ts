@@ -903,3 +903,59 @@ for (const role of ["admin","operator"]) test("service lifecycle uses the select
   expect(writes).toEqual([{method:"kura.factory.create",pid:"lab.mqtt",target:"line.a",takeSnapshot:true},
     {method:"kura.factory.delete",pid:"line.a",takeSnapshot:true}]);
 });
+
+test("workspace uses revisioned center tasks only, locks unknown writes, and hides unauthorized controls", async ({ page }) => {
+  const assets = {pid:"Asset-001", name:"Asset-001", factory:"sim", driver:"PLC", kind:"asset"};
+  const driver = {pid:"PLC",name:"PLC",factory:"sim",driver:"",kind:"driver"};
+  const tasks = new Map<string,object>();
+  const edits:any[] = [];
+  const local:string[]=[];
+  page.on("request", r => {if (new URL(r.url()).pathname.startsWith("/services/")) local.push(r.url());});
+  await page.route("**/api/v1/tasks/*", r=>r.fulfill({json:tasks.get(r.request().url().split("/").pop()!)}));
+  await page.route("**/api/v1/gateways/device-1/tasks", async r=>{
+    const body=r.request().postDataJSON(), id=crypto.randomUUID();
+    const action=body.kuraCatalogRead ?? body.kuraAdminAction;
+    const paging = {page:0,size:20,total:1};
+    let result:unknown;
+    switch (action.method) {
+      case "kura.workspace.directory":
+        result={...paging,drivers:1,assets:1000,items:[action.workspace.driver===undefined?driver:assets],counts:{PLC:1}};
+        break;
+      case "kura.workspace.detail":
+        result={...paging,item:action.target==="PLC"?driver:assets,revision:action.target==="PLC"?undefined:"r1",
+          fields:[{id:"location",name:"Location",type:"STRING",options:[],writable:true,value:"Line 1"}],channels:{}};
+        break;
+      case "kura.workspace.properties": edits.push(action);break;
+      case "kura.workspace.topology":
+        result={nodes:[{...assets,inputs:1,outputs:1,x:0,y:0}],edges:[],layoutDelta:true};break;
+      default: throw Error(action.method);
+    }
+    tasks.set(id,{id,gatewayId:"device-1",state:body.kuraAdminAction?"UNKNOWN":"SUCCEEDED",
+      error:body.kuraAdminAction?"OUTCOME_UNKNOWN":undefined,operation:body.kuraAdminAction?53:49,result});
+    await r.fulfill({json:{id},status:202});
+  });
+  const gw = {...gateway(1),kuraAvailable:true,capabilities:["kura.workspace.v1","kura.admin.write.v1","kura.catalog.read.v1"]};
+  await open(page,[gw]);
+  await page.goto("/gateways?gateway=device-1&view=drivers");
+  const editor=page.locator(".remote-workspace");
+  await editor.locator('[data-item="PLC"]').click();
+  const location=editor.locator('[aria-label="location"]');
+  await expect(location).toBeDisabled();
+  await editor.locator('[data-item="Asset-001"]').click();
+  await editor.locator('[data-detail="Asset-001"] details > summary').first().click();
+  await location.fill("Line 2");
+  page.on("dialog", d=>d.accept());
+  const save=editor.locator(".inspector button.primary");
+  await save.click();
+  await expect(editor).toContainText("保存结果未确认");
+  await expect(save).toBeDisabled();
+  expect(edits).toEqual([{method:"kura.workspace.properties",pid:"Asset-001",
+    workspace:{revision:"r1",changes:{location:"Line 2"},moves:[],added:[],removed:[]}}]);
+  await page.locator('.gateway-nav a[href*="view=wires"]').click();
+  await expect(editor.locator("canvas").first()).toBeVisible();
+  await expect(editor.locator(".title button.primary")).toBeDisabled();
+  expect(local).toEqual([]);
+  await open(page,[gw],"operator");
+  await page.locator(".gateway-link").click();
+  await expect(page.locator('.gateway-nav a[href*="view=wires"], .gateway-nav a[href*="view=drivers"]')).toHaveCount(0);
+});

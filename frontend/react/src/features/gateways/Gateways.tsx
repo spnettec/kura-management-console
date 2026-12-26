@@ -1,5 +1,5 @@
 import { Button, Empty } from "antd";
-import { useEffect, useRef, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useRef, type ReactNode } from "react";
 import type { Gateway, Session } from "../../api/client";
 import { useI18n } from "../../i18n/I18n";
 import { centerReader } from "../configuration/centerReader";
@@ -23,6 +23,9 @@ import { Packages } from "./Packages";
 import { RotateCertificate } from "./RotateCertificate";
 import { GatewayWorkspace, type GatewaySection, type GatewayTool as Tool } from "./GatewayWorkspace";
 import { gatewayUrl, type GatewayRoute } from "./gatewayRoute";
+
+const WorkspaceEditor = lazy(() => import("./WorkspaceEditor"));
+const workspaceTool = (tool: Tool) => tool.id === "drivers" || tool.id === "wires";
 
 type Props = {
   stale: boolean;
@@ -112,6 +115,15 @@ function GatewayPage({
         },
       ],
     });
+  }
+  if (admin && has("kura.workspace.v1") && has("kura.catalog.read.v1")) {
+    for (const id of ["drivers", "wires"] as const) {
+      const title = t(id === "drivers" ? "workspace.drivers" : "workspace.wires");
+      groups.push({ title, icon: id === "drivers" ? "device" : "network",
+        tools: [{ id, title, content: <Suspense fallback={<p>{title}…</p>}>
+          <WorkspaceEditor {...panel} stale={stale} view={id}/>
+        </Suspense> }] });
+    }
   }
   const config: Tool[] = [];
   if (has("kura.configuration.list"))
@@ -256,10 +268,10 @@ function GatewayPage({
     heading.current?.focus({ preventScroll: true });
   }, []);
   return <GatewayWorkspace groups={groups} view={route.view}
-    retain={tool => !logTools.includes(tool)}
+    retain={tool => !logTools.includes(tool) && !workspaceTool(tool)}
     render={tool => logTools.includes(tool) ? tool.content : <>
       <h2 className="sr-only">{tool.title}</h2>
-      {tool.id === "resources" || tool.id === "packages" ? tool.content :
+      {tool.id === "resources" || tool.id === "packages" || workspaceTool(tool) ? tool.content :
         <div className="tool-card" inert={stale}>{tool.content}</div>}
     </>}
     layout={({ groups, group, current }, content) => {

@@ -7,6 +7,7 @@ COPY frontend/react/package.json frontend/react/package-lock.json ./frontend/rea
 COPY docs/openapi-v1.json ./docs/openapi-v1.json
 COPY frontend/react/index.html frontend/react/tsconfig.json frontend/react/vite.config.ts ./frontend/react/
 COPY frontend/react/src ./frontend/react/src
+COPY frontend/react/embedded ./frontend/react/embedded
 RUN cd frontend/react && npm ci --no-audit --no-fund && npm run build
 
 FROM rust:1.95-bookworm AS rust

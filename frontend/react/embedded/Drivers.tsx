@@ -261,7 +261,7 @@ function useSamples(
   useEffect(() => {
     display(new Map());
     fail("");
-    if (!live || !data) return;
+    if (!live || !data || !api.sample) return;
     const names = Object.entries(data.channels)
       .filter(([name, list]) => {
         const read = (suffix: string) =>
@@ -282,7 +282,7 @@ function useSamples(
     async function poll() {
       try {
         if (!document.hidden) {
-          const values = await api.sample(pid, names, signal);
+          const values = await api.sample!(pid, names, signal);
           if (!signal.aborted) display(new Map(values.map((r) => [r.name, r])));
         }
         if (!signal.aborted) timer = setTimeout(poll, 3000);
@@ -477,7 +477,7 @@ export function Inspector({ api, pid, access, changed, onLock }: {
             target={{kind:item.kind,pid}} reload={changed}/>
         </div>}
       {!revision && (
-        <p className="notice">{tr(driversText.noRevisionIsAvailableForSafeEditingRead)}</p>
+        <p className="notice">{api.readOnlyReason ?? tr(driversText.noRevisionIsAvailableForSafeEditingRead)}</p>
       )}
       {stale && <p role="alert">{tr(driversText.anotherSessionChangedThisConfigurationReloadBeforeEditing)}</p>}
       {draft.changes.size > 64 && (
@@ -498,13 +498,13 @@ export function Inspector({ api, pid, access, changed, onLock }: {
             <h3>
               {tr(driversText.channels)} <small>{data.total}</small>
             </h3>
-            <button
+            {api.sample && <button
               aria-pressed={live}
               disabled={dirty || busy}
               onClick={() => watch(!live)}
             >
               {live ? tr(driversText.stop) : tr(driversText.liveRead)}
-            </button>
+            </button>}
             <Search
               initial={q}
               placeholder={tr(driversText.searchChannels)}

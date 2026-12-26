@@ -55,7 +55,8 @@ export type Reading = {
 };
 export interface Workspace {
   activity?(signal: AbortSignal, resumeId?: string): Promise<Response>;
-  sample(
+  readOnlyReason?: string;
+  sample?(
     pid: string,
     channels: string[],
     signal: AbortSignal,

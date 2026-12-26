@@ -10,7 +10,7 @@ import { ServiceBrowser } from "./ServiceBrowser";
 import { centerReader } from "../configuration/centerReader";
 
 const mismatch = () => new ApiError("PROTOCOL_MISMATCH", 0);
-async function pollTask(taskId: string, gatewayId: string, operation: number, signal: AbortSignal, timeoutMs = 45000): Promise<unknown> {
+export async function pollTask(taskId: string, gatewayId: string, operation: number, signal: AbortSignal, timeoutMs = 45000): Promise<unknown> {
   if (typeof taskId !== "string" || !taskId) throw mismatch();
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
