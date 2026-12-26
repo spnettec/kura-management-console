@@ -229,6 +229,35 @@ message KuraAdminAction {
   string attributes = 8;
   string certificate_pem = 9;
   bool take_snapshot = 10;
+  WorkspaceEdit workspace = 11;
+}
+
+message WorkspaceEdit {
+  string revision = 1;
+  map<string, string> changes = 2;
+  repeated WorkspaceMove moves = 3;
+  repeated WorkspaceLink added = 4;
+  repeated WorkspaceLink removed = 5;
+}
+
+message WorkspaceMove {
+  string pid = 1;
+  double x = 2;
+  double y = 3;
+}
+
+message WorkspaceLink {
+  string emitter = 1;
+  int32 emitter_port = 2;
+  string receiver = 3;
+  int32 receiver_port = 4;
+}
+
+message WorkspaceQuery {
+  // Omitted lists drivers, empty lists all assets, a PID filters by driver.
+  optional string driver = 3;
+  uint32 page = 1;
+  string q = 2;
 }
 // Read-only catalog query routed to one of the 12 fixed bridge catalog methods.
 message KuraCatalogRead {
@@ -236,6 +265,7 @@ message KuraCatalogRead {
   string target = 2;
   string locale = 3;
   string snapshot_id = 4;
+  WorkspaceQuery workspace = 5;
 }
 // Install a deployment package staged on the console and downloaded via DownloadArtifact.
 message KuraDeploymentInstallUpload {

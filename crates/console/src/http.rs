@@ -2006,7 +2006,9 @@ async fn create_task(
             ));
         }
     };
-    if matches!(operation, 5..=7 | 10 | 12..=48 | 50..=54) && p.role != "admin" {
+    let workspace = input.kura_catalog_read.as_ref().is_some_and(|r| r.method.starts_with("kura.workspace."))
+        || input.kura_admin_action.as_ref().is_some_and(|r| r.method.starts_with("kura.workspace."));
+    if (workspace || matches!(operation, 5..=7 | 10 | 12..=48 | 50..=54)) && p.role != "admin" {
         db::audit(
             &app.pool,
             &p.tenant_id,
@@ -2110,7 +2112,7 @@ async fn create_task(
     if serde_json::to_vec(&payload)
         .map_err(|_| ApiError::new(StatusCode::BAD_REQUEST, "INVALID_ARGUMENT"))?
         .len()
-        > if matches!(operation,38..=48) {yofc_management_protocol::imported::MAX_PAYLOAD+512} else if operation == 53 {20480} else {16384}
+        > if matches!(operation,38..=48) {yofc_management_protocol::imported::MAX_PAYLOAD+512} else if workspace && operation == 53 {61440} else if operation == 53 {20480} else {16384}
     {
         return Err(ApiError::new(
             StatusCode::PAYLOAD_TOO_LARGE,
@@ -2199,7 +2201,8 @@ async fn create_task(
                 let seen: Option<DateTime<Utc>> = gw_row.get("last_seen");
                 let fresh = seen.is_some_and(|at| now_utc - at < chrono::Duration::seconds(15));
                 let has = |c: &str| caps.iter().any(|x| x == c);
-                let ok = fresh && has(capability) && (operation != 29 || has("recovery.ordinary.v1"))
+                let ok = fresh && has(capability) && (!workspace || has(yofc_management_protocol::WORKSPACE_CAPABILITY))
+                    && (operation != 29 || has("recovery.ordinary.v1"))
                     && input.kura_package_upgrade.as_ref().is_none_or(|pkg| pkg.supported_by(&caps));
                 let sys_ok = fresh
                     && gw_row.get::<bool, _>("online_reported")

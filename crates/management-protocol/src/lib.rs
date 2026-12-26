@@ -23,7 +23,11 @@ pub const KURA_ADMIN_WRITE_CAPABILITY: &str = "kura.admin.write.v1";
 pub const SYSTEM_PACKAGE_UPGRADE_CAPABILITY: &str = "system.package.upgrade.v1";
 pub const PACKAGE_MANAGEMENT: &str = "system.package.manage.v1";
 pub const SIGNED_KURA_PACKAGE: &str = "system.package.signed.v1";
+mod workspace;
+pub const WORKSPACE_CAPABILITY: &str = "kura.workspace.v1";
 pub const ADMIN_ACTION_METHODS: &[&str] = &[
+    "kura.workspace.properties",
+    "kura.workspace.delta",
     "kura.factory.create",
     "kura.factory.delete",
     "kura.bundle.start",
@@ -35,6 +39,9 @@ pub const ADMIN_ACTION_METHODS: &[&str] = &[
     "kura.keystore.entry.delete",
 ];
 pub const CATALOG_READ_METHODS: &[&str] = &[
+    "kura.workspace.directory",
+    "kura.workspace.detail",
+    "kura.workspace.topology",
     "kura.configuration.factoryPids",
     "kura.factory.list",
     "kura.factory.definition",
@@ -105,6 +112,10 @@ impl v1::KuraCatalogRead {
             .iter()
             .copied()
             .find(|candidate| *candidate == self.method)?;
+        if method.starts_with("kura.workspace.") {
+            return Some((method, Some(workspace::query(self)?)));
+        }
+        if self.workspace.is_some() { return None; }
         match method {
             "kura.factory.definition" => {
                 if !valid_pid(&self.target) || !self.snapshot_id.is_empty() {
@@ -280,6 +291,13 @@ impl v1::KuraAdminAction {
             && self.signature_algorithm.is_empty()
             && self.attributes.is_empty()
             && self.certificate_pem.is_empty();
+        if method.starts_with("kura.workspace.") {
+            if !no_extra_crypto || !self.target.is_empty() || !self.version.is_empty() || self.take_snapshot {
+                return None;
+            }
+            return Some((method, workspace::edit(self)?));
+        }
+        if self.workspace.is_some() { return None; }
         match method {
             "kura.factory.create" => {
                 if !valid_pid(&self.pid)
