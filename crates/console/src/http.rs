@@ -211,7 +211,7 @@ pub fn router(app: App) -> Router {
         .route("/api/v1/settings/task-key",get(settings_task_key).post(settings_task_key_backup))
         .route("/api/v1/settings/task-key/rotate",post(settings_task_key_rotate))
         .route("/api/v1/settings/task-key/restore",post(settings_task_key_restore))
-        .route("/api/v1/gateways/{id}/workspace/live",post(live_http::read))
+        .route("/api/v1/gateways/{id}/workspace/live",post(live_http::read).layer(DefaultBodyLimit::max(720000)))
         .route("/api/v1/gateways/{id}/tasks",post(create_task))
         .route(
             "/api/v1/gateways/{id}/deployment-packages/upload",
@@ -2205,7 +2205,9 @@ async fn create_task(
                 let fresh = seen.is_some_and(|at| now_utc - at < chrono::Duration::seconds(15));
                 let has = |c: &str| caps.iter().any(|x| x == c);
                 let point = input.kura_admin_action.as_ref().is_some_and(|r| r.method == "kura.workspace.write");
+                let apply = input.kura_admin_action.as_ref().is_some_and(|r| r.method == "kura.workspace.apply");
                 let ok = fresh && has(capability)
+                    && (!apply || has(yofc_management_protocol::EXCHANGE_CAPABILITY))
                     && (!point || has(yofc_management_protocol::LIVE_CAPABILITY))
                     && (!workspace || has(yofc_management_protocol::WORKSPACE_CAPABILITY))
                     && (operation != 29 || has("recovery.ordinary.v1"))

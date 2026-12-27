@@ -52,6 +52,7 @@ impl Drop for Pending {
 }
 pub async fn request(epoch: Uuid, q: LiveQuery) -> Option<LiveReply> {
     q.read_parameters()?;
+    let seconds = if q.exchange_json.is_empty() { 7 } else { 95 };
     let (tx, rx) = oneshot::channel();
     let _guard = Pending(epoch, q.id.clone());
     {
@@ -66,7 +67,7 @@ pub async fn request(epoch: Uuid, q: LiveQuery) -> Option<LiveReply> {
         }))
         .ok()?;
     }
-    tokio::time::timeout(Duration::from_secs(7), rx)
+    tokio::time::timeout(Duration::from_secs(seconds), rx)
         .await
         .ok()?
         .ok()

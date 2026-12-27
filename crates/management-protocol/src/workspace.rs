@@ -48,6 +48,14 @@ pub(super) fn edit(r: &KuraAdminAction) -> Option<Value> {
         return None;
     }
     let body = match r.method.as_str() {
+        "kura.workspace.apply"
+            if super::exchange::operation(&r.pid)
+                && super::valid_sha256_hex(&e.revision)
+                && count == 0
+                && e.changes.is_empty() =>
+        {
+            json!({"id":r.pid,"fingerprint":e.revision})
+        }
         "kura.workspace.write"
             if valid_pid(&r.pid)
                 && valid_pid(&e.driver)
@@ -167,6 +175,18 @@ impl LiveQuery {
     pub fn read_parameters(&self) -> Option<(&'static str, Value)> {
         if !super::canonical_uuid(&self.id) {
             return None;
+        }
+        if !self.exchange_json.is_empty() {
+            if self.exchange_json.len() > 700000
+                || !self.pid.is_empty()
+                || !self.channels.is_empty()
+                || !self.cursor.is_empty()
+                || self.export_page.is_some()
+            {
+                return None;
+            }
+            let v: super::exchange::Exchange = serde_json::from_slice(&self.exchange_json).ok()?;
+            return v.valid().then(|| ("kura.workspace.exchange", json!(v)));
         }
         if let Some(page) = self.export_page {
             return (page <= 204

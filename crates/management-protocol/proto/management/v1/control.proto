@@ -239,6 +239,7 @@ message LiveQuery {
   repeated string channels = 3;
   string cursor = 4;
   optional uint32 export_page = 5;
+  bytes exchange_json = 6;
 }
 message LiveReply {
   string id = 1;

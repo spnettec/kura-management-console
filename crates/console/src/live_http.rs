@@ -6,14 +6,23 @@ use yofc_management_protocol::{LIVE_CAPABILITY, v1::LiveQuery};
 #[serde(tag = "kind", rename_all = "camelCase", deny_unknown_fields)]
 pub(super) enum Read {
     Activity,
-    Sample { pid: String, channels: Vec<String> },
-    Export { pid: String, page: u32 },
+    Exchange {
+        request: yofc_management_protocol::exchange::Exchange,
+    },
+    Sample {
+        pid: String,
+        channels: Vec<String>,
+    },
+    Export {
+        pid: String,
+        page: u32,
+    },
 }
 
 fn unavailable() -> ApiError {
     ApiError::new(StatusCode::SERVICE_UNAVAILABLE, "KURA_UNAVAILABLE")
 }
-async fn check(app: &App, headers: &HeaderMap, id: &str) -> Result<Uuid, ApiError> {
+async fn check(app: &App, headers: &HeaderMap, id: &str, exchange: bool) -> Result<Uuid, ApiError> {
     let p = auth::principal(&app.pool, headers).await?;
     require_admin(&p)?;
     auth::csrf(headers, &p, &app.origin())?;
@@ -23,6 +32,14 @@ async fn check(app: &App, headers: &HeaderMap, id: &str) -> Result<Uuid, ApiErro
     let active = row
         .get::<Option<DateTime<Utc>>, _>("last_seen")
         .is_some_and(|t| Utc::now() - t < chrono::Duration::seconds(15));
+    if exchange
+        && !caps.as_array().is_some_and(|v| {
+            v.iter()
+                .any(|x| x == yofc_management_protocol::EXCHANGE_CAPABILITY)
+        })
+    {
+        return Err(ApiError::new(StatusCode::BAD_REQUEST, "UNSUPPORTED"));
+    }
     if !active
         || ![LIVE_CAPABILITY, "kura.catalog.read.v1", "kura.workspace.v1"]
             .iter()
@@ -47,7 +64,14 @@ async fn fetch(epoch: Uuid, q: LiveQuery) -> Result<Value, ApiError> {
         .await
         .ok_or_else(unavailable)?;
     if !reply.error.is_empty() {
-        return Err(unavailable());
+        return Err(match reply.error.as_str() {
+            "FORBIDDEN" => ApiError::new(StatusCode::FORBIDDEN, "FORBIDDEN"),
+            "RESOURCE_EXHAUSTED" => {
+                ApiError::new(StatusCode::PAYLOAD_TOO_LARGE, "RESOURCE_EXHAUSTED")
+            }
+            "UNSUPPORTED" => ApiError::new(StatusCode::BAD_REQUEST, "UNSUPPORTED"),
+            _ => unavailable(),
+        });
     }
     serde_json::from_slice(&reply.json).map_err(|_| unavailable())
 }
@@ -59,9 +83,14 @@ pub(super) async fn read(
 ) -> Result<Response, ApiError> {
     let Path(id) = path?;
     let Json(input) = body?;
-    let epoch = check(&app, &headers, &id).await?;
+    let exchange = matches!(input, Read::Exchange { .. });
+    let epoch = check(&app, &headers, &id, exchange).await?;
     let mut q = query();
     match input {
+        Read::Exchange { request } => {
+            q.exchange_json = serde_json::to_vec(&request)
+                .map_err(|_| ApiError::new(StatusCode::BAD_REQUEST, "INVALID_ARGUMENT"))?;
+        }
         Read::Sample { pid, channels } => {
             q.pid = pid;
             q.channels = channels;
@@ -81,7 +110,7 @@ pub(super) async fn read(
                 let _permit=permit;
                 let mut result=first;
                 loop {
-                    if check(&app,&headers,&id).await.ok()!=Some(epoch){break}
+                    if check(&app,&headers,&id,false).await.ok()!=Some(epoch){break}
                     let Some(cursor)=result["cursor"].as_str() else { break };
                     let batch=&result["batch"];
                     if !batch["pulses"].is_array(){break}
@@ -99,7 +128,7 @@ pub(super) async fn read(
         }
     }
     let value = fetch(epoch, q).await?;
-    if check(&app, &headers, &id).await? != epoch {
+    if check(&app, &headers, &id, exchange).await? != epoch {
         return Err(unavailable());
     }
     Ok(([(header::CACHE_CONTROL, "no-store")], Json(value)).into_response())
