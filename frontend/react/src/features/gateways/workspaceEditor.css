@@ -19,3 +19,22 @@
   .remote-workspace .graphgrid { grid-template-columns: minmax(0, 1fr); }
   .remote-workspace .board { min-height: 380px; }
 }
+
+/* Local dialog layouts also use the shell's control rows. Keep the rules
+   scoped to the remote editor instead of importing the entire gateway shell. */
+.remote-workspace .change-dialog .controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.remote-workspace .change-dialog .stack { display: grid; gap: 14px; min-width: 0; }
+.remote-workspace .change-dialog .stack > p { margin: 0; }
+.remote-workspace .change-dialog .pid-picker { display: grid; gap: 12px; }
+.remote-workspace .change-dialog .local-form { display: grid; gap: 14px; }
+.remote-workspace .change-dialog label:not(.change-checkbox, .pid-list label) {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.remote-workspace .change-dialog :is(input, select) { max-width: 100%; min-width: 0; }

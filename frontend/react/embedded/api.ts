@@ -57,7 +57,12 @@ export type Reading = {
 export type PointWriter = (body: {pid:string;driver:string;revision:string;
   entries:{channel:string;type:string;value:string}[]}, signal: AbortSignal) =>
     Promise<{pid:string;results:{name:string;status:"SUCCESS"|"FAILURE"|"UNKNOWN"}[]}>;
+export type ExchangeClient = Pick<LocalSession, "request" | "clearDetails"> & {
+  receiptKey?: string;
+  confirmTarget?: (operation: string) => void;
+};
 export interface Workspace {
+  legacy?: ExchangeClient;
   writePoints?: PointWriter;
   activity?(signal: AbortSignal, resumeId?: string): Promise<Response>;
   readOnlyReason?: string;
@@ -116,7 +121,7 @@ export type LoginPolicy = {
   message?: string;
 };
 export type Capabilities = { web2: boolean; features: string[] };
-type RequestOptions = {
+export type RequestOptions = {
   signal?: AbortSignal;
   body?: unknown;
   method?: "GET" | "PUT" | "POST" | "DELETE" | "PATCH";
@@ -203,7 +208,7 @@ export class RequestError extends Error {
   constructor(public code: string, message: string, public status = 0) { super(message); }
 }
 
-function failure(code: string, status = 0) {
+export function failure(code: string, status = 0) {
   const labels = messages();
   return new RequestError(code, Object.hasOwn(labels, code) ? labels[code] :
     tr(apiText.requestFailed) + " (HTTP " + status + ")", status);

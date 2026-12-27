@@ -3,7 +3,7 @@ import { changesText } from "./i18n/changes.ts";
 import { commonText } from "./i18n/common.ts";
 import { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { RequestError, type LocalSession } from "./api";
+import { RequestError, type LocalSession, type ExchangeClient } from "./api";
 import { useAction } from "./actions";
 import { useLogWatch } from "./maintenance/LogWatch";
 import { tr } from "./language";
@@ -153,15 +153,15 @@ function checkReceipt(value: Receipt, id: string) {
   return value;
 }
 
-async function readReceipt(api: LocalSession, id: string, signal: AbortSignal) {
+async function readReceipt(api: ExchangeClient, id: string, signal: AbortSignal) {
   if (!idPattern.test(id)) throw new Error(tr(changesText.checkTheOperationId));
   return checkReceipt(await api.request<Receipt>("local/v1/components/receipt?id="+id,{ signal }),id);
 }
 
-export function ReceiptLookup({ api, close }: { api: LocalSession; close: () => void }) {
+export function ReceiptLookup({ api, close }: { api: ExchangeClient; close: () => void }) {
   const action = useAction();
   const [id, set] = useState(() => {
-    try { return sessionStorage.getItem(lastId) ?? ""; } catch { return ""; }
+    try { return sessionStorage.getItem(api.receiptKey ?? lastId) ?? ""; } catch { return ""; }
   });
   const [result, save] = useState<Receipt>();
   const refresh = () => action.run(async signal => { save(await readReceipt(api,id,signal)); }, false);
@@ -179,13 +179,13 @@ export function ReceiptLookup({ api, close }: { api: LocalSession; close: () => 
 
 export function ChangeReview({ api, title, close, reload, children, selection, initial, logs }: {
   initial?: ChangeRequest; logs?: boolean;
-  api: LocalSession; title: string; close: () => void; reload: (pid?: string) => void;
+  api: ExchangeClient; title: string; close: () => void; reload: (pid?: string) => void;
   children: (dialog: DialogTask) => ReactNode;
   selection?: (p: Review, req: ChangeRequest, task: DialogTask) => ReactNode;
 }) {
   const [review, reviewSet] = useState<{ plan: Review; request: ChangeRequest }>();
   const [sent, mark] = useState<string>();
-  const log = useLogWatch(logs ? api : undefined);
+  const log = useLogWatch(logs && "policy" in api ? api as LocalSession : undefined);
   const [needsRefresh, changed] = useState(false);
   const [receipt, save] = useState<Receipt>();
   const [blocked, block] = useState(false);
@@ -219,9 +219,11 @@ export function ChangeReview({ api, title, close, reload, children, selection, i
     if (!review?.plan.changes.length || blocked || sent || action.busy) return;
     const { request, plan } = review;
     void action.run(async signal => {
+      // Cancelling the remote target check must not create a pending receipt.
+      api.confirmTarget?.(plan.operationId);
       if (!await log.start(request.label,signal)) return;
       mark(plan.operationId);
-      try { sessionStorage.setItem(lastId,plan.operationId); } catch { /* the ID remains visible */ }
+      try { sessionStorage.setItem(api.receiptKey ?? lastId,plan.operationId); } catch { /* the ID remains visible */ }
       try {
         const value = await api.request<Receipt>(request.path, { signal, body: request.body, selection: request.selection,
           review: plan, mutation: true, timeout: 180000 });

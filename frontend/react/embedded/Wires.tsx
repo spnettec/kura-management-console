@@ -452,6 +452,8 @@ function Canvas({
       <div className="wire-tools">
       {access && <InstanceButton access={access} target={{kind:"wire",graph,point:placement}}
         disabled={!writable || dirty || busy || blocked || inspecting} reload={reload}/>}
+      {api.legacy && <LegacyFiles api={api.legacy} scope="wires" reload={reload}
+        disabled={dirty || busy || blocked || inspecting}/>}
       {access?.exchange && <LegacyFiles api={access.api} scope="wires" reload={reload}
         disabled={dirty || busy || blocked || inspecting}/>}
       {api.exportGraph && <FileExchange format="JSON" filename="kura-layout.json"

@@ -7,6 +7,7 @@ import { Drivers } from "../../../embedded/Drivers";
 import { Wires } from "../../../embedded/Wires";
 import { RequestError, type Detail, type Graph, type Directory, type Workspace } from "../../../embedded/api";
 import { useCenterLocale } from "../../../embedded/language";
+import { remoteExchange } from "./remoteExchange";
 import { DialogRoot } from "../../../embedded/ChangeReview";
 import changes from "../../../embedded/changes.css?inline";
 import operations from "../../../embedded/operations/operations.css?inline";
@@ -51,7 +52,7 @@ export default function WorkspaceEditor({ gateway, user, stale, view }: Props) {
 
   const unknown = (id: string) => new RequestError("OUTCOME_UNKNOWN", t("workspace.verify") + " " + id);
   async function task<T>(method: string, args: object, signal?: AbortSignal): Promise<T> {
-    const write = method === "write" || method === "properties" || method === "delta";
+    const write = method === "apply" || method === "write" || method === "properties" || method === "delta";
     if (!ready || (write && !writable)) throw new RequestError("FORBIDDEN", t("workspace.unavailable"));
     if (write && uncertain.current) throw unknown(uncertain.current);
     const key = crypto.randomUUID();
@@ -71,7 +72,7 @@ export default function WorkspaceEditor({ gateway, user, stale, view }: Props) {
         "POST", body, user.csrf, active);
       id = accepted.id;
       const result = await pollTask(id, gateway.id, write ? 53 : 49, active);
-      if (!result || typeof result !== "object" || (write && method !== "write" && (result as {submitted?:boolean}).submitted !== true))
+      if (!result || typeof result !== "object" || (write && method !== "write" && method !== "apply" && (result as {submitted?:boolean}).submitted !== true))
         throw new ApiError("PROTOCOL_MISMATCH", 0);
       return result as T;
     } catch (e) {
@@ -90,6 +91,7 @@ export default function WorkspaceEditor({ gateway, user, stale, view }: Props) {
   }
 
   const io = gateway.capabilities.includes("kura.workspace.io.v1");
+  const files = gateway.capabilities.includes("kura.workspace.exchange.v1");
   const path = `/gateways/${encodeURIComponent(gateway.id)}/workspace/live`;
   async function read<T>(body:object, signal:AbortSignal):Promise<T> {
     if (!ready) throw new RequestError("FORBIDDEN",t("workspace.unavailable"));
@@ -102,6 +104,9 @@ export default function WorkspaceEditor({ gateway, user, stale, view }: Props) {
 
   // Heartbeats update the parent, but must not tear down the activity stream.
   const workspace: Workspace = useMemo<Workspace>(() => ({
+    legacy: files && io && writable ? remoteExchange(read,async (id,fingerprint,signal)=>{
+      return task("apply",{pid:id,workspace:{revision:fingerprint,changes:{},moves:[],added:[],removed:[]}},signal);
+    }, confirmEdit, "kura.exchange."+gateway.id+"."+gateway.bindingGeneration+"."+user.id) : undefined,
     activity: io && ready ? signal => fetch("/api/v1"+path,{
       method:"POST", redirect:"error", mode:"same-origin", credentials:"same-origin", cache:"no-store",
       headers:{"X-CSRF-Token":user.csrf,"Content-Type":"application/json","Accept":"text/event-stream"},
@@ -159,7 +164,7 @@ export default function WorkspaceEditor({ gateway, user, stale, view }: Props) {
       await task("delta", {workspace:{revision, changes:{}, moves, added, removed}});
     },
     async layout() { throw new RequestError("UNSUPPORTED", t("workspace.locked")); },
-  }),[io,ready,writable,gateway.id,gateway.name,user.csrf,locale,t]);
+  }),[files,io,ready,writable,user.id,gateway.bindingGeneration,gateway.id,gateway.name,user.csrf,locale,t]);
 
   return <div ref={root} className="remote-workspace">
     <style>{`@scope (.remote-workspace) { ${styles} ${changes} ${operations} }`}</style>

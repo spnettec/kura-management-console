@@ -2,9 +2,9 @@
 import { commonText } from "./i18n/common.ts";
 import { configurationText } from "./i18n/configuration.ts";
 import { useState } from "react";
-import { type LocalSession, useResource } from "./api";
+import { type ExchangeClient, useResource } from "./api";
 import { download, fileFrom, useAction } from "./actions";
-import { ChangeReview, Launch, Popup, type DialogTask, type ChangeRequest, type Review } from "./ChangeReview";
+import { ReceiptLookup, ChangeReview, Launch, Popup, type DialogTask, type ChangeRequest, type Review } from "./ChangeReview";
 import { Feedback, Icon } from "./ui";
 import { tr } from "./language";
 import { configurationPids } from "../src/features/configuration/model";
@@ -13,7 +13,7 @@ type Scope = "device" | "wires" | "channels";
 type Format = "xml" | "json" | "csv";
 type Export = { scope: Scope; format: Format; pid?: string; pids?: string[]; snapshot?: string };
 
-async function save(api: LocalSession, params: Export, signal: AbortSignal) {
+async function save(api: ExchangeClient, params: Export, signal: AbortSignal) {
   const file = await api.request<Blob>("local/v1/exchange/download", {
     body: params, mutation: false, signal, timeout: 120000, response: "blob",
   });
@@ -54,7 +54,7 @@ function Picker({ pids, selected, pick }: {
   </div>;
 }
 
-export function SelectionDownload({ api, snapshot, close }: { api: LocalSession; snapshot: string; close: () => void }) {
+export function SelectionDownload({ api, snapshot, close }: { api: ExchangeClient; snapshot: string; close: () => void }) {
   const state = useResource(snapshot, async signal => {
     const result = await api.request<{ snapshot: string; pids: unknown; portable: unknown }>(
       "local/v1/exchange/selection?snapshot=" + encodeURIComponent(snapshot), { signal });
@@ -134,7 +134,7 @@ function ChooseParts({ info, original, partial, task, cancel }: {
   </Popup>;
 }
 
-function Upload({ api, task, scope, pid }: { api: LocalSession; task: DialogTask; scope: Scope; pid?: string }) {
+function Upload({ api, task, scope, pid }: { api: ExchangeClient; task: DialogTask; scope: Scope; pid?: string }) {
   const csv = scope === "channels";
   const [choice, show] = useState<{ info: ArchiveIndex; original: ChangeRequest; partial: ChangeRequest }>();
   const [error, report] = useState("");
@@ -197,7 +197,7 @@ function Upload({ api, task, scope, pid }: { api: LocalSession; task: DialogTask
 }
 
 export function LegacyFiles({ api, scope, pid, disabled, reload }: {
-  api: LocalSession; scope: Scope; pid?: string; disabled?: boolean; reload: () => void;
+  api: ExchangeClient; scope: Scope; pid?: string; disabled?: boolean; reload: () => void;
 }) {
   const label = { device:tr(configurationText.importSnapshot), wires:tr(configurationText.wiresSnapshot),
     channels:tr(configurationText.legacyCsv) }[scope];
@@ -207,4 +207,41 @@ export function LegacyFiles({ api, scope, pid, disabled, reload }: {
       {task => <Upload {...{ pid,scope,api,task }}/> }
     </ChangeReview>}
   </Launch>;
+}
+
+function ArchiveExport({api,close}:{api:ExchangeClient;close:()=>void}) {
+  const snapshots=useResource("available",async signal=>{
+    const {snapshots}=await api.request<{snapshots:string[]}>("local/v1/exchange/snapshots",{signal});
+    if(!snapshots.length || !snapshots.every(s=>/^\d+$/.test(s))) throw new Error(tr(configurationText.invalidExport));
+    return snapshots;
+  });
+  const [chosen,pick]=useState("");
+  const snapshot=chosen || snapshots.data?.[0];
+  const action=useAction();
+  return <Popup title={tr(configurationText.bulkExport)} close={close} busy={action.busy}>
+    <p className="muted">{tr(configurationText.bulkScope)}</p>
+    {snapshot ? <>
+      <label>{tr(configurationText.snapshot)} <select value={snapshot} disabled={action.busy}
+        onChange={e=>pick(e.target.value)}>{snapshots.data?.map(id=><option key={id}>{id}</option>)}</select></label>
+      <div className="change-foot">
+        <Launch label={tr(configurationText.exportSelection)} disabled={action.busy}>
+          {done=><SelectionDownload api={api} snapshot={snapshot} close={done}/>}
+        </Launch>
+        {(["xml","json"] as const).map(format=><button type="button" key={format} disabled={action.busy}
+          onClick={()=>void action.run(async signal=>{
+            await save(api,{scope:"device",snapshot,format},signal);
+            return tr(configurationText.downloadStartedKeepTheFilePrivate);
+          },false)}>{tr(configurationText.export)}{format.toUpperCase()}</button>)}
+      </div>
+    </> : <Feedback {...snapshots}/>}
+    {action.notice}
+  </Popup>;
+}
+
+export function ArchiveControls({api,disabled,reload}:{api:ExchangeClient;disabled:boolean;reload:()=>void}) {
+  return <div className="actions archive-actions">
+    <Launch label={tr(configurationText.bulkExport)} disabled={disabled}>{close=><ArchiveExport api={api} close={close}/>}</Launch>
+    <LegacyFiles api={api} scope="device" disabled={disabled} reload={reload}/>
+    <Launch label={tr(configurationText.fileReceipt)}>{close=><ReceiptLookup api={api} close={close}/>}</Launch>
+  </div>;
 }

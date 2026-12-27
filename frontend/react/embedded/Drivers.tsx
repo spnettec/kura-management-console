@@ -7,7 +7,7 @@ import {ComponentIcon} from "./operations/Theme";
 import { DiscoveryButton, WriteButton } from "./operations/Points";
 import type { Management } from "./ChangeReview";
 import { InstanceButton } from "./InstanceControls";
-import { LegacyFiles } from "./LegacyFiles";
+import { LegacyFiles, ArchiveControls } from "./LegacyFiles";
 import { channelCsv, channelDraft } from "./ChannelFile";
 import { FileExchange } from "./FileExchange";
 import { metadataLocale, tr } from "./language.ts";
@@ -210,6 +210,7 @@ export function Drivers({ api, access }: { api: Workspace; access?: Management }
         >
           {all ? tr(driversText.groupByDriver) : tr(driversText.allAssets)}
         </button>
+        {api.legacy && <ArchiveControls api={api.legacy} disabled={locked} reload={()=>refresh()}/>}
         {access && <div className="actions">
           {access.points && <DiscoveryButton api={access.api} driver={driver?.pid}/>}
           <InstanceButton access={access} disabled={locked} target={{kind:"driver"}} reload={id => refresh(id,"driver")}/>
@@ -467,6 +468,8 @@ export function Inspector({ api, pid, access, changed, onLock }: {
       </div>
       {dirty && log.option(busy)}
       {log.panel}
+      {api.legacy && item.kind === "asset" && <LegacyFiles scope="channels" api={api.legacy} pid={pid}
+          disabled={busy || dirty || live || blocked || !revision} reload={reset}/>}
       {api.writePoints && data.pointWrite && item.kind === "asset" &&
         <div className="instance-actions"><WriteButton writer={api.writePoints} data={data}
           disabled={busy || dirty || live || blocked || !revision}/></div>}

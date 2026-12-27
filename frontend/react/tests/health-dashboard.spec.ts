@@ -1032,3 +1032,60 @@ test("live workspace keeps samples and exports out of tasks and checks the point
     revision:"r1",driver:"plc",entries:[{channel:"speed",type:"INTEGER",value:"456"}],
     changes:{},moves:[],added:[],removed:[]}}]);
 });
+
+test("remote Web2 preview sends ordered chunks, cancellation issues no task and apply submits only the proof", async ({page})=>{
+  const id="op-"+crypto.randomUUID(), fingerprint="a".repeat(64), token=crypto.randomUUID();
+  const data=Buffer.alloc(384*1024+10, 65);
+  const tasks=new Map<string,object>(), writes:object[]=[];
+  let offset=0;
+  await page.route("**/api/v1/tasks/*", r=>r.fulfill({json:tasks.get(r.request().url().split("/").pop()!)}));
+  await page.route("**/api/v1/gateways/device-1/tasks", async r=>{
+    const {kuraAdminAction:write,kuraCatalogRead:read}=r.request().postDataJSON();
+    const task=crypto.randomUUID();
+    if(write) writes.push(write);
+    else expect(read.method).toBe("kura.workspace.directory");
+    const result=write?{operationId:id,state:"CORE_COMMITTED"}:
+      {page:0,size:20,total:0,drivers:0,assets:0,items:[],counts:{}};
+    tasks.set(task,{id:task,gatewayId:"device-1",state:"SUCCEEDED",operation:write?53:49,result});
+    await r.fulfill({json:{id:task},status:202});
+  });
+  await page.route("**/api/v1/gateways/device-1/workspace/live", async r=>{
+    expect(r.request().headers()["x-csrf-token"]).toBe("csrf");
+    const {kind,request:q}=r.request().postDataJSON();
+    expect(kind).toBe("exchange");
+    if(q.action==="begin"){
+      expect(q.size).toBe(data.length);
+      return r.fulfill({json:{token}});
+    }
+    expect(q.token).toBe(token);
+    if(q.action==="append"){
+      expect(q.offset).toBe(offset);
+      const bytes=Buffer.from(q.data,"base64");
+      expect(bytes.equals(data.subarray(offset,offset+384*1024))).toBeTruthy();
+      offset+=bytes.length;
+      return r.fulfill({json:{offset}});
+    }
+    expect(q).toMatchObject({action:"preview",scope:"device",format:"xml"});
+    expect(offset).toBe(data.length);
+    await r.fulfill({json:{operationId:id,fingerprint,latest:"12",creates:0,updates:1,deletes:0,
+      excluded:[],unchanged:0,fields:1,changes:[{pid:"demo",keys:["desc"],action:"update",fields:1,removed:0}]}});
+  });
+  await open(page,[{...gateway(1),kuraAvailable:true,capabilities:[
+    "kura.workspace.v1","kura.admin.write.v1","kura.catalog.read.v1","kura.workspace.io.v1","kura.workspace.exchange.v1"]}]);
+  await page.goto("/gateways?gateway=device-1&view=drivers");
+  await page.locator(".archive-actions button").nth(1).click();
+  const dialog=page.locator("dialog[open]");
+  await dialog.locator("input[name=archive]").setInputFiles({name:"batch.xml",mimeType:"application/xml",buffer:data});
+  await dialog.locator("button.primary:visible").click();
+  await expect(dialog.locator("[data-change]")).toContainText("demo");
+  page.once("dialog",d=>d.dismiss());
+  await dialog.locator("button.primary:visible").click();
+  await expect(dialog.locator("[role=alert]")).toBeVisible();
+  expect(writes).toHaveLength(0);
+  await expect(dialog.locator("[data-receipt]")).toHaveCount(0);
+  page.once("dialog",d=>d.accept());
+  await dialog.locator("button.primary:visible").click();
+  await expect(dialog.locator("[data-receipt=CORE_COMMITTED]")).toBeVisible();
+  expect(writes).toEqual([{method:"kura.workspace.apply",pid:id,
+    workspace:{revision:fingerprint,changes:{},moves:[],added:[],removed:[]}}]);
+});
