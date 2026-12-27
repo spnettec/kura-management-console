@@ -479,6 +479,7 @@ async fn run_stream(
     .await
     .map_err(|_| Status::cancelled("disconnected"))?;
     let mut tick = tokio::time::interval(Duration::from_secs(1));
+    let _live = crate::live::connect(epoch, tx.clone());
     let mut last_heartbeat = tokio::time::Instant::now();
     loop {
         tokio::select! {
@@ -536,6 +537,7 @@ async fn run_stream(
                     Some(agent_frame::Payload::AgentUpgradeReport(r))=>{
                         crate::http::agent_upgrade::report(pool,tenant,gateway,epoch,binding_generation,r).await.map_err(internal)?;
                     }
+                    Some(agent_frame::Payload::Live(r))=>crate::live::deliver(epoch,r),
                     Some(agent_frame::Payload::Result(r))=>{
                         let cipher = ciphers.read().await;
                         apply_result(pool,&cipher,gateway,tenant,epoch,r).await?;

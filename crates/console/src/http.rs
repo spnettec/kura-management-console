@@ -6,6 +6,8 @@ mod join_http;
 mod server_csr_http;
 #[path = "ca_policy_http.rs"]
 mod ca_policy_http;
+#[path = "live_http.rs"]
+mod live_http;
 #[path = "gateway_log_http.rs"]
 mod gateway_log_http;
 #[path = "ca_enrollment_http.rs"]
@@ -209,6 +211,7 @@ pub fn router(app: App) -> Router {
         .route("/api/v1/settings/task-key",get(settings_task_key).post(settings_task_key_backup))
         .route("/api/v1/settings/task-key/rotate",post(settings_task_key_rotate))
         .route("/api/v1/settings/task-key/restore",post(settings_task_key_restore))
+        .route("/api/v1/gateways/{id}/workspace/live",post(live_http::read))
         .route("/api/v1/gateways/{id}/tasks",post(create_task))
         .route(
             "/api/v1/gateways/{id}/deployment-packages/upload",
@@ -2201,7 +2204,10 @@ async fn create_task(
                 let seen: Option<DateTime<Utc>> = gw_row.get("last_seen");
                 let fresh = seen.is_some_and(|at| now_utc - at < chrono::Duration::seconds(15));
                 let has = |c: &str| caps.iter().any(|x| x == c);
-                let ok = fresh && has(capability) && (!workspace || has(yofc_management_protocol::WORKSPACE_CAPABILITY))
+                let point = input.kura_admin_action.as_ref().is_some_and(|r| r.method == "kura.workspace.write");
+                let ok = fresh && has(capability)
+                    && (!point || has(yofc_management_protocol::LIVE_CAPABILITY))
+                    && (!workspace || has(yofc_management_protocol::WORKSPACE_CAPABILITY))
                     && (operation != 29 || has("recovery.ordinary.v1"))
                     && input.kura_package_upgrade.as_ref().is_none_or(|pkg| pkg.supported_by(&caps));
                 let sys_ok = fresh

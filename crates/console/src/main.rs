@@ -14,6 +14,7 @@ mod imported_tasks;
 mod gateway_registration;
 mod gateway_certificate;
 mod grpc;
+mod live;
 mod log_stream;
 mod http;
 mod provisioning;
