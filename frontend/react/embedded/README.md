@@ -8,9 +8,10 @@
 | 业务能力 | 中心身份、网关状态和已协商的 Agent 能力 | `embedded/api.ts` 访问 Kura 会话及服务，结合身份和 `local/v1/features` 决定菜单 |
 | 配置 | `src/features/configuration/centerReader.ts` 提交任务并查询同一任务 | `embedded/localReader.ts` 查询当前配置或指定历史版本，修改时校验预期修订 |
 | 快照 | `src/features/snapshots/centerSnapshots.ts` | `embedded/Snapshots.tsx`，含历史组件查询和文件交换 |
-| 专有操作 | 注册、监控、服务日志、系统包、Agent 与审计 | Wires、资产、网关身份、独立密钥服务和已安装的业务模块 |
+| 工作区 | `WorkspaceEditor.tsx` 通过任务执行变更，通过专用读接口获取活动流、采样和导出分页 | `embedded/api.ts` 直连本机工作区和资产服务 |
+| 专有操作 | 注册、监控、服务日志、系统包、Agent 与审计 | 旧版批量文件交换、网关身份、独立密钥服务和已安装的业务模块 |
 
-共用 `src/features/gateways/GatewayWorkspace.tsx`、设备概况、OSGi 和部署包清单、组件列表、配置详情和编辑器、快照列表以及中英文文案。调用方负责过滤可见功能、绑定目标、创建读写接口、处理路由和清除过期会话。工具页只接受该入口已经绑定的操作。前端菜单不能替代服务端授权。
+共用 `Drivers`、`Wires`、`FileExchange`、`WriteButton`、`src/features/gateways/GatewayWorkspace.tsx`、设备概况、OSGi 和部署包清单、组件列表、配置详情和编辑器、快照列表以及中英文文案。调用方负责过滤可见功能、绑定目标、创建读写接口、处理路由和清除过期会话。工具页只接受该入口已经绑定的操作。前端菜单不能替代服务端授权。
 
 ## 组件与设备
 

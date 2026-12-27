@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: EPL-2.0
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useMemo, useRef } from "react";
 import { api, ApiError, type Gateway, type Session } from "../../api/client";
 import { errorText, useI18n } from "../../i18n/I18n";
 import { pollTask } from "../catalog/CatalogPanel";
@@ -7,6 +7,9 @@ import { Drivers } from "../../../embedded/Drivers";
 import { Wires } from "../../../embedded/Wires";
 import { RequestError, type Detail, type Graph, type Directory, type Workspace } from "../../../embedded/api";
 import { useCenterLocale } from "../../../embedded/language";
+import { DialogRoot } from "../../../embedded/ChangeReview";
+import changes from "../../../embedded/changes.css?inline";
+import operations from "../../../embedded/operations/operations.css?inline";
 import styles from "../../../embedded/style.css?inline";
 import "./workspaceEditor.css";
 
@@ -23,7 +26,7 @@ export default function WorkspaceEditor({ gateway, user, stale, view }: Props) {
   const ready = !stale && gateway.enabled !== false && gateway.online && gateway.kuraAvailable;
   const writable = ready && gateway.capabilities.includes("kura.admin.write.v1");
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const controller = new AbortController();
     owner.current = controller;
     const dirty = () => !!root.current?.querySelector("[data-dirty=true]");
@@ -48,7 +51,7 @@ export default function WorkspaceEditor({ gateway, user, stale, view }: Props) {
 
   const unknown = (id: string) => new RequestError("OUTCOME_UNKNOWN", t("workspace.verify") + " " + id);
   async function task<T>(method: string, args: object, signal?: AbortSignal): Promise<T> {
-    const write = method === "properties" || method === "delta";
+    const write = method === "write" || method === "properties" || method === "delta";
     if (!ready || (write && !writable)) throw new RequestError("FORBIDDEN", t("workspace.unavailable"));
     if (write && uncertain.current) throw unknown(uncertain.current);
     const key = crypto.randomUUID();
@@ -68,7 +71,7 @@ export default function WorkspaceEditor({ gateway, user, stale, view }: Props) {
         "POST", body, user.csrf, active);
       id = accepted.id;
       const result = await pollTask(id, gateway.id, write ? 53 : 49, active);
-      if (!result || typeof result !== "object" || (write && (result as {submitted?:boolean}).submitted !== true))
+      if (!result || typeof result !== "object" || (write && method !== "write" && (result as {submitted?:boolean}).submitted !== true))
         throw new ApiError("PROTOCOL_MISMATCH", 0);
       return result as T;
     } catch (e) {
@@ -86,7 +89,50 @@ export default function WorkspaceEditor({ gateway, user, stale, view }: Props) {
       throw new RequestError("CANCELLED", t("workspace.cancel"));
   }
 
-  const workspace: Workspace = {
+  const io = gateway.capabilities.includes("kura.workspace.io.v1");
+  const path = `/gateways/${encodeURIComponent(gateway.id)}/workspace/live`;
+  async function read<T>(body:object, signal:AbortSignal):Promise<T> {
+    if (!ready) throw new RequestError("FORBIDDEN",t("workspace.unavailable"));
+    try {
+      return await api<T>(path,"POST",body,user.csrf,AbortSignal.any([signal,owner.current.signal]));
+    } catch (e) {
+      throw new RequestError(e instanceof ApiError ? e.code : "UNAVAILABLE",errorText(e,t));
+    }
+  }
+
+  // Heartbeats update the parent, but must not tear down the activity stream.
+  const workspace: Workspace = useMemo<Workspace>(() => ({
+    activity: io && ready ? signal => fetch("/api/v1"+path,{
+      method:"POST", redirect:"error", mode:"same-origin", credentials:"same-origin", cache:"no-store",
+      headers:{"X-CSRF-Token":user.csrf,"Content-Type":"application/json","Accept":"text/event-stream"},
+      body:JSON.stringify({kind:"activity"}),signal:AbortSignal.any([signal,owner.current.signal]),
+    }) : undefined,
+    sample: io ? async (pid,channels,signal) => {
+      const data=await read<{readings:import("../../../embedded/api").Reading[]}>({kind:"sample",pid,channels},signal);
+      if (!Array.isArray(data.readings) || data.readings.length !== channels.length ||
+          data.readings.some(r=>!channels.includes(r.name))) throw new ApiError("PROTOCOL_MISMATCH",0);
+      return data.readings;
+    } : undefined,
+    writePoints: io && writable ? async ({pid,driver,revision,entries},signal) => {
+      confirmEdit(pid);
+      return task("write",{pid,workspace:{revision,driver,entries,changes:{},moves:[],added:[],removed:[]}},signal);
+    } : undefined,
+    exportGraph: io ? signal=>workspace.topology(signal) : undefined,
+    exportChannels: io ? async (pid,signal) => {
+      const channels:import("../../../embedded/ChannelFile").ChannelFile["channels"]=[];
+      let revision:string|undefined, total=0;
+      for(let page=0;page<=204;page++){
+        const data=await read<Detail>({kind:"export",pid,page},signal);
+        if (!page) { revision=data.revision; total=data.total; }
+        if (data.item?.pid!==pid || data.item.kind!=="asset" || data.revision!==revision || data.page!==page ||
+            data.total!==total || total>4096 || data.size!==20)
+          throw new RequestError("CONFLICT",t("workspace.fileChanged"));
+        for(const [name,fields] of Object.entries(data.channels)) channels.push({name,fields});
+        if(channels.length===total) return {pid,revision,channels};
+        if(channels.length!==(page+1)*20) break;
+      }
+      throw new RequestError("CONFLICT",t("workspace.fileChanged"));
+    } : undefined,
     readOnlyReason: t("workspace.locked"),
     async directory(driver, page, q, signal) {
       const data = await task<Directory>("directory", {workspace:{driver, page, q}}, signal);
@@ -113,13 +159,15 @@ export default function WorkspaceEditor({ gateway, user, stale, view }: Props) {
       await task("delta", {workspace:{revision, changes:{}, moves, added, removed}});
     },
     async layout() { throw new RequestError("UNSUPPORTED", t("workspace.locked")); },
-  };
+  }),[io,ready,writable,gateway.id,gateway.name,user.csrf,locale,t]);
 
   return <div ref={root} className="remote-workspace">
-    <style>{`@scope (.remote-workspace) { ${styles} }`}</style>
+    <style>{`@scope (.remote-workspace) { ${styles} ${changes} ${operations} }`}</style>
     {!ready && <p role="alert">{t("workspace.unavailable")}</p>}
+    <DialogRoot.Provider value={root}>
     <div inert={!ready}>
       {view === "wires" ? <Wires api={workspace}/> : <Drivers api={workspace}/>}
     </div>
+    </DialogRoot.Provider>
   </div>;
 }

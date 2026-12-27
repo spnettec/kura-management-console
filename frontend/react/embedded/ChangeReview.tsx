@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: EPL-2.0
 import { changesText } from "./i18n/changes.ts";
 import { commonText } from "./i18n/common.ts";
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { RequestError, type LocalSession } from "./api";
 import { useAction } from "./actions";
@@ -9,6 +9,7 @@ import { useLogWatch } from "./maintenance/LogWatch";
 import { tr } from "./language";
 import { Icon, type Glyph } from "./ui";
 
+export const DialogRoot = createContext<{readonly current: HTMLElement | null} | null>(null);
 export type Management = { api: LocalSession; exchange: boolean; scripts?: boolean; logs?: boolean; points?: boolean; icons?: boolean };
 export type ChangeRequest = { path: string; body: unknown; selection?: string; label: string; next?: ChangeRequest };
 type Counts = { creates: number; updates: number; deletes: number };
@@ -55,13 +56,14 @@ export function Popup({ title, close, busy, children }: {
     dialog.showModal();
     return () => dialog.close();
   }, []);
+  const host = useContext(DialogRoot);
   return createPortal(<dialog ref={ref} className="change-dialog" aria-labelledby={heading}
     onCancel={e => { e.preventDefault(); if (!busy) close(); }}>
     <div className="change-head"><h2 id={heading}>{title}</h2>
       <button type="button" aria-label={tr(commonText.close)} disabled={busy} onClick={close}><Icon name="close"/></button>
     </div>
     <div className="change-body">{children}</div>
-  </dialog>, document.body);
+  </dialog>, host?.current ?? document.body);
 }
 
 function Summary({ plan }: { plan: Review }) {

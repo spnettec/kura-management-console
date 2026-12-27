@@ -30,6 +30,7 @@ export type Field = {
   writable: boolean;
 };
 export type Detail = Page & {
+  pointWrite?: boolean;
   item: Item;
   revision?: string;
   fields: Field[];
@@ -53,7 +54,11 @@ export type Reading = {
   unit?: string;
   channelStatus?: { channelFlag: string };
 };
+export type PointWriter = (body: {pid:string;driver:string;revision:string;
+  entries:{channel:string;type:string;value:string}[]}, signal: AbortSignal) =>
+    Promise<{pid:string;results:{name:string;status:"SUCCESS"|"FAILURE"|"UNKNOWN"}[]}>;
 export interface Workspace {
+  writePoints?: PointWriter;
   activity?(signal: AbortSignal, resumeId?: string): Promise<Response>;
   readOnlyReason?: string;
   sample?(

@@ -959,3 +959,76 @@ test("workspace uses revisioned center tasks only, locks unknown writes, and hid
   await page.locator(".gateway-link").click();
   await expect(page.locator('.gateway-nav a[href*="view=wires"], .gateway-nav a[href*="view=drivers"]')).toHaveCount(0);
 });
+
+test("live workspace keeps samples and exports out of tasks and checks the point receipt", async ({page}) => {
+  const asset = {pid:"rack",name:"rack",kind:"asset",driver:"plc",factory:"sim"};
+  const driver = {pid:"plc",name:"plc",kind:"driver",driver:"",factory:"sim"};
+  const fields = Object.entries({"+type":"READ_WRITE","+value.type":"INTEGER","+enabled":"true"})
+    .map(([suffix,value])=>({id:"speed#"+suffix,type:"STRING",options:[],value,writable:true}));
+  const paging = {page:0,size:20,total:1};
+  const detail = {...paging,item:asset,fields:[],channels:{speed:fields},revision:"r1",pointWrite:true};
+  const tasks = new Map<string,object>();
+  const writes:object[] = [];
+  const reads:string[] = [];
+  let stale=true;
+  await page.route("**/api/v1/tasks/*", r=>r.fulfill({json:tasks.get(r.request().url().split("/").pop()!)}));
+  await page.route("**/api/v1/gateways/device-1/tasks", async r=>{
+    const {kuraCatalogRead:read,kuraAdminAction:write}=r.request().postDataJSON();
+    const id=crypto.randomUUID();
+    let result;
+    if(write) {
+      writes.push(write);
+      result={pid:"rack",results:[{name:"speed",status:"SUCCESS"}]};
+    } else if(read.method==="kura.workspace.directory") {
+      result={...paging,drivers:1,assets:1,items:[read.workspace.driver===undefined?driver:asset],counts:{plc:1}};
+    } else {
+      expect(read.method).toBe("kura.workspace.detail");
+      result=read.target==="rack"?detail:{...detail,item:driver,channels:{},pointWrite:false};
+    }
+    tasks.set(id,{id,gatewayId:"device-1",state:"SUCCEEDED",operation:write?53:49,result});
+    await r.fulfill({json:{id},status:202});
+  });
+  await page.route("**/api/v1/gateways/device-1/workspace/live", async r=>{
+    const q=r.request().postDataJSON();
+    expect(r.request().headers()["x-csrf-token"]).toBe("csrf");
+    reads.push(q.kind);
+    if(q.kind==="sample") {
+      expect(q).toEqual({kind:"sample",pid:"rack",channels:["speed"]});
+      return r.fulfill({json:{readings:[{name:"speed",value:123,unit:"rpm"}]}});
+    }
+    expect(q).toEqual({kind:"export",pid:"rack",page:0});
+    await r.fulfill({json:{...detail,revision:stale?"r2":"r1"}});
+  });
+  await open(page,[{...gateway(1),kuraAvailable:true,capabilities:[
+    "kura.workspace.v1","kura.admin.write.v1","kura.catalog.read.v1","kura.workspace.io.v1"]}]);
+  await page.goto("/gateways?gateway=device-1&view=drivers");
+  const editor=page.locator(".remote-workspace");
+  await editor.locator('[data-item="plc"]').click();
+  await editor.locator('[data-item="rack"]').click();
+  const toggle=editor.locator(".inspector .subtitle button[aria-pressed]");
+  const write=editor.locator(".instance-actions button");
+  await toggle.click();
+  await expect(editor.locator("[data-live-value=speed]")).toHaveText("123 rpm");
+  await expect(write).toBeDisabled();
+  await toggle.click();
+  await editor.locator(".file-exchange > button").click();
+  const download=editor.locator(".file-exchange form button[type=button]");
+  await download.click();
+  await expect(editor.locator(".file-exchange")).toContainText(/重新|变化|改变/);
+  stale=false;
+  const file=page.waitForEvent("download");
+  await download.click();
+  expect((await file).suggestedFilename()).toBe("rack-channels.csv");
+  expect(reads).toEqual(["sample","export","export"]);
+  await write.click();
+  await editor.locator(".point-editor input[type=checkbox]").check();
+  await editor.locator('[aria-label="speed"]').fill("456");
+  await editor.locator(".change-foot button").click();
+  expect(writes).toEqual([]);
+  page.once("dialog",d=>d.accept());
+  await editor.locator(".change-danger").click();
+  await expect(editor.locator("[data-point-status=SUCCESS]")).toBeVisible();
+  expect(writes).toEqual([{method:"kura.workspace.write",pid:"rack",workspace:{
+    revision:"r1",driver:"plc",entries:[{channel:"speed",type:"INTEGER",value:"456"}],
+    changes:{},moves:[],added:[],removed:[]}}]);
+});

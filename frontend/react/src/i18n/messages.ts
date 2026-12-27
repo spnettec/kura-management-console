@@ -1125,6 +1125,7 @@ export const messages = {
   "catalog.tab.summary": ["清单摘要", "Summary"],
   "catalog.tab.props": ["系统属性", "System properties"],
   "catalog.servicesHint": ["按实例 PID 或工厂查找组件。可修改的属性由网关授权。", "Find components by instance PID or factory. The gateway determines which fields can be changed."],
+  "workspace.fileChanged": ["资产已变更或超出导出限制，请重新读取。","The asset changed or exceeded the export limit. Reload first."],
   "workspace.drivers": ["驱动与资产", "Drivers & assets"],
   "workspace.wires": ["Wires 画布", "Wires canvas"],
   "workspace.locked": ["此项只读。请检查网关的工作区授权和版本支持。", "Read-only. Check the gateway workspace permissions and version."],

@@ -2,7 +2,7 @@
 import { commonText } from "../i18n/common.ts";
 import { driversText } from "../i18n/drivers.ts";
 import { useState } from "react";
-import { type LocalSession, type Detail, RequestError, useResource } from "../api";
+import { type LocalSession, type PointWriter, type Detail, RequestError, useResource } from "../api";
 import { useAction } from "../actions";
 import { Launch, Popup } from "../ChangeReview";
 import { metadataLocale, tr } from "../language";
@@ -67,7 +67,7 @@ export function DiscoveryButton(props:{api:LocalSession;driver?:string}) {
 
 type Entry={channel:string;type:string;value:string};
 type Result={name:string;status:"SUCCESS"|"FAILURE"|"UNKNOWN"};
-function Write({api,data,close,points}:{api:LocalSession;data:Detail;close:()=>void;points:Entry[]}) {
+function Write({write,data,close,points}:{write:PointWriter;data:Detail;close:()=>void;points:Entry[]}) {
   const action=useAction();
   const [draft,set]=useState(new Map<string,Entry>());
   const [review,show]=useState(false);
@@ -81,8 +81,7 @@ function Write({api,data,close,points}:{api:LocalSession;data:Detail;close:()=>v
     set(next);
   };
   const dispatch=()=>action.run(async signal=>{
-    const response=await api.request<{pid:string;results:Result[]}>(base+"write",{
-      body:{pid,driver,revision:data.revision,entries:Object.fromEntries(entries.map((e,i)=>[i,e]))},signal});
+    const response=await write({pid,driver,revision:data.revision!,entries},signal);
     if (response?.pid!==pid || !Array.isArray(response.results) || response.results.length!==entries.length ||
       entries.some((e,i)=>response.results[i]?.name!==e.channel || !["SUCCESS","FAILURE","UNKNOWN"].includes(response.results[i].status)))
       throw new RequestError("OUTCOME_UNKNOWN",tr(driversText.unverifiedResponseReadThePointsBeforeAnotherWrite));
@@ -123,7 +122,9 @@ function Write({api,data,close,points}:{api:LocalSession;data:Detail;close:()=>v
   </Popup>;
 }
 
-export function WriteButton({api,data,disabled}:{api:LocalSession;data:Detail;disabled:boolean}) {
+export function WriteButton({api,writer,data,disabled}:{api?:LocalSession;writer?:PointWriter;data:Detail;disabled:boolean}) {
+  const write:PointWriter=writer ?? ((body,signal)=>api!.request(base+"write",{
+    body:{...body,entries:Object.fromEntries(body.entries.map((e,i)=>[i,e]))},signal}));
   const points=Object.entries(data.channels).flatMap(([channel,list])=>{
     const read=(suffix:string)=>list.find(f=>f.id===channel+"#"+suffix)?.value;
     const type=read("+value.type");
@@ -133,6 +134,6 @@ export function WriteButton({api,data,disabled}:{api:LocalSession;data:Detail;di
   const empty=tr(driversText.noEnabledWritableChannelsOnThisPage);
   return <Launch label={tr(driversText.writeChannelValues)} title={points.length?undefined:empty}
     disabled={disabled || !points.length || !data.item.driver}>
-    {close=><Write api={api} data={data} points={points} close={close}/>}
+    {close=><Write write={write} data={data} points={points} close={close}/>}
   </Launch>;
 }

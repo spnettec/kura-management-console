@@ -467,6 +467,9 @@ export function Inspector({ api, pid, access, changed, onLock }: {
       </div>
       {dirty && log.option(busy)}
       {log.panel}
+      {api.writePoints && data.pointWrite && item.kind === "asset" &&
+        <div className="instance-actions"><WriteButton writer={api.writePoints} data={data}
+          disabled={busy || dirty || live || blocked || !revision}/></div>}
       {access && changed && (item.kind === "asset" || item.kind === "driver") &&
         <div className="instance-actions">
           {access.points && item.kind === "asset" && <WriteButton api={access.api} data={data}
