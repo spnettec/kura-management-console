@@ -58,7 +58,7 @@ message ArtifactChunk {
   bool eof = 3;
 }
 message AgentFrame {
-  oneof payload { Hello hello = 1; Heartbeat heartbeat = 2; TaskResult result = 3; AgentUpgradeReport agent_upgrade_report = 4; }
+  oneof payload { Hello hello = 1; Heartbeat heartbeat = 2; TaskResult result = 3; AgentUpgradeReport agent_upgrade_report = 4; LiveReply live = 5; }
 }
 message Hello {
   uint32 protocol_major = 1;
@@ -102,7 +102,7 @@ message HotspotUsage {
   uint64 gc_collections = 5;
 }
 message ConsoleFrame {
-  oneof payload { Welcome welcome = 1; ReadCommand command = 2; TaskQuery task_query = 3; AgentUpgrade agent_upgrade = 4; }
+  oneof payload { Welcome welcome = 1; ReadCommand command = 2; TaskQuery task_query = 3; AgentUpgrade agent_upgrade = 4; LiveQuery live = 5; }
 }
 // Only the currently enrolled release server may supply the signed Agent deb.
 // No command, URL, signing key or shell arguments are accepted over Control.
@@ -232,12 +232,32 @@ message KuraAdminAction {
   WorkspaceEdit workspace = 11;
 }
 
+// Ephemeral read path. Never dispatch modifications on this path.
+message LiveQuery {
+  string id = 1;
+  string pid = 2;
+  repeated string channels = 3;
+  string cursor = 4;
+  optional uint32 export_page = 5;
+}
+message LiveReply {
+  string id = 1;
+  bytes json = 2;
+  string error = 3;
+}
+message PointWrite {
+  string channel = 1;
+  string type = 2;
+  string value = 3;
+}
 message WorkspaceEdit {
   string revision = 1;
   map<string, string> changes = 2;
   repeated WorkspaceMove moves = 3;
   repeated WorkspaceLink added = 4;
   repeated WorkspaceLink removed = 5;
+  string driver = 6;
+  repeated PointWrite entries = 7;
 }
 
 message WorkspaceMove {

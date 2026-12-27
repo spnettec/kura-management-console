@@ -24,8 +24,10 @@ pub const SYSTEM_PACKAGE_UPGRADE_CAPABILITY: &str = "system.package.upgrade.v1";
 pub const PACKAGE_MANAGEMENT: &str = "system.package.manage.v1";
 pub const SIGNED_KURA_PACKAGE: &str = "system.package.signed.v1";
 mod workspace;
+pub const LIVE_CAPABILITY: &str = "kura.workspace.io.v1";
 pub const WORKSPACE_CAPABILITY: &str = "kura.workspace.v1";
 pub const ADMIN_ACTION_METHODS: &[&str] = &[
+    "kura.workspace.write",
     "kura.workspace.properties",
     "kura.workspace.delta",
     "kura.factory.create",

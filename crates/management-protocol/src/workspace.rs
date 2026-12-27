@@ -44,7 +44,31 @@ pub(super) fn edit(r: &KuraAdminAction) -> Option<Value> {
         return None;
     }
     let count = e.moves.len() + e.added.len() + e.removed.len();
+    if r.method != "kura.workspace.write" && (!e.driver.is_empty() || !e.entries.is_empty()) {
+        return None;
+    }
     let body = match r.method.as_str() {
+        "kura.workspace.write"
+            if valid_pid(&r.pid)
+                && valid_pid(&e.driver)
+                && count == 0
+                && e.changes.is_empty()
+                && (1..=16).contains(&e.entries.len()) =>
+        {
+            let mut seen = std::collections::HashSet::new();
+            let mut points = serde_json::Map::new();
+            for (index, entry) in e.entries.iter().enumerate() {
+                if !valid_pid(&entry.channel)
+                    || !seen.insert(&entry.channel)
+                    || !valid_pid(&entry.r#type)
+                    || entry.value.len() > 16384
+                {
+                    return None;
+                }
+                points.insert(index.to_string(), json!(entry));
+            }
+            json!({"pid":r.pid,"revision":e.revision,"driver":e.driver,"entries":points})
+        }
         "kura.workspace.properties"
             if valid_pid(&r.pid) && count == 0 && (1..=64).contains(&e.changes.len()) =>
         {
@@ -136,5 +160,98 @@ mod tests {
         r.method = "kura.factory.delete".into();
         assert!(!r.valid());
         assert!(serde_json::from_value::<WorkspaceMove>(json!({"pid":"p","y":1})).is_err());
+    }
+}
+
+impl LiveQuery {
+    pub fn read_parameters(&self) -> Option<(&'static str, Value)> {
+        if !super::canonical_uuid(&self.id) {
+            return None;
+        }
+        if let Some(page) = self.export_page {
+            return (page <= 204
+                && valid_pid(&self.pid)
+                && self.channels.is_empty()
+                && self.cursor.is_empty())
+            .then(|| {
+                (
+                    "kura.workspace.detail",
+                    json!({"pid":self.pid,"page":page,"q":"","locale":"en"}),
+                )
+            });
+        }
+        if self.pid.is_empty()
+            && self.channels.is_empty()
+            && (self.cursor.is_empty() || super::canonical_uuid(&self.cursor))
+        {
+            return Some(("kura.workspace.activity", json!({"cursor":self.cursor})));
+        }
+        let mut names = std::collections::HashSet::new();
+        if self.cursor.is_empty()
+            && valid_pid(&self.pid)
+            && (1..=20).contains(&self.channels.len())
+            && self
+                .channels
+                .iter()
+                .all(|s| valid_pid(s) && names.insert(s))
+        {
+            return Some((
+                "kura.workspace.sample",
+                json!({"pid":self.pid,"channels":self.channels}),
+            ));
+        }
+        None
+    }
+}
+
+#[cfg(test)]
+mod io_tests {
+    use super::*;
+    #[test]
+    fn live_is_read_only_and_disjoint() {
+        let mut q = LiveQuery {
+            id: uuid::Uuid::new_v4().to_string(),
+            ..Default::default()
+        };
+        assert_eq!(q.read_parameters().unwrap().0, "kura.workspace.activity");
+        q.pid = "asset".into();
+        assert!(q.read_parameters().is_none());
+        q.export_page = Some(0);
+        assert_eq!(q.read_parameters().unwrap().0, "kura.workspace.detail");
+        q.channels.push("a".into());
+        assert!(q.read_parameters().is_none());
+        q.export_page = None;
+        assert_eq!(q.read_parameters().unwrap().0, "kura.workspace.sample");
+        q.channels.push("a".into());
+        assert!(q.read_parameters().is_none());
+    }
+
+    #[test]
+    fn write_requires_unique_points_and_a_driver() {
+        let point = PointWrite {
+            channel: "p".into(),
+            r#type: "LONG".into(),
+            value: "9007199254740993".into(),
+        };
+        let mut action = KuraAdminAction {
+            method: "kura.workspace.write".into(),
+            pid: "asset".into(),
+            workspace: Some(WorkspaceEdit {
+                revision: "r1".into(),
+                entries: vec![point.clone()],
+                ..Default::default()
+            }),
+            ..Default::default()
+        };
+        assert!(!action.valid());
+        action.workspace.as_mut().unwrap().driver = "d".into();
+        assert_eq!(
+            action.parameters().unwrap().1["entries"]["0"]["value"],
+            "9007199254740993"
+        );
+        action.workspace.as_mut().unwrap().entries.push(point);
+        assert!(!action.valid());
+        action.method = "kura.workspace.properties".into();
+        assert!(!action.valid());
     }
 }
